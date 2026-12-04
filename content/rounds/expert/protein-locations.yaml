@@ -1,0 +1,128 @@
+# Drafted by Claude (2026-12-04) from the user's seed (famous proteins and where they live, per the Human Protein Atlas).
+# Locations and reliability scores from HPA version 26.0, subcellular section, checked on 2026-12-04.
+# Needs review by a group member before it ships.
+id: protein-locations
+mode: expert
+type: pick
+status: draft
+topics: [subcellular-location, mitochondria, proteins]
+prompt:
+  en: "According to the Human Protein Atlas, which of these proteins live mainly in the mitochondria?"
+candidates:
+  - id: tomm20
+    label: { en: "TOMM20" }
+    valid: true
+    tier: 1
+    note: { en: "Outer-membrane import receptor and the go-to mitochondrial stain (HPA: mitochondria, Enhanced)." }
+  - id: hspd1
+    label: { en: "HSPD1 (HSP60)" }
+    valid: true
+    tier: 1
+    note: { en: "Matrix chaperonin that folds newly imported proteins (HPA: mitochondria, Enhanced)." }
+  - id: cs
+    label: { en: "CS (citrate synthase)" }
+    valid: true
+    tier: 2
+    note: { en: "First step of the TCA cycle, in the matrix; also a classic marker of mitochondrial content (HPA: mitochondria, Enhanced)." }
+  - id: sod2
+    label: { en: "SOD2" }
+    valid: true
+    tier: 2
+    note: { en: "Manganese superoxide dismutase, mopping up superoxide in the matrix (HPA: mitochondria, Supported)." }
+  - id: tfam
+    label: { en: "TFAM" }
+    valid: true
+    tier: 2
+    note: { en: "A transcription factor, but for mtDNA: it packages the mitochondrial genome into nucleoids and switches on its transcription (HPA: mitochondria, Enhanced)." }
+  - id: pc
+    label: { en: "PC (pyruvate carboxylase)" }
+    valid: true
+    tier: 3
+    note: { en: "Turns pyruvate into oxaloacetate in the matrix, the first step of gluconeogenesis (HPA: mitochondria, Enhanced)." }
+  - id: idh2
+    label: { en: "IDH2" }
+    valid: true
+    tier: 3
+    note: { en: "The NADP-dependent isocitrate dehydrogenase of the matrix (HPA: mitochondria, Supported)." }
+  - id: sod1
+    label: { en: "SOD1" }
+    valid: false
+    note: { en: "Copper-zinc SOD: HPA puts it mainly in the nucleoplasm, plus the cytosol. Only SOD2 is the mitochondrial one." }
+  - id: idh1
+    label: { en: "IDH1" }
+    valid: false
+    note: { en: "The cytosolic sister of IDH2 (HPA: cytosol, plus nuclear bodies), famous for its R132 mutations in glioma." }
+  - id: ldha
+    label: { en: "LDHA" }
+    valid: false
+    note: { en: "Lactate dehydrogenase works at the end of glycolysis, in the cytosol (HPA: cytosol, plus nucleoplasm)." }
+  - id: calr
+    label: { en: "CALR (calreticulin)" }
+    valid: false
+    note: { en: "A calcium-binding chaperone in the ER lumen (HPA: endoplasmic reticulum, Supported)." }
+  - id: npm1
+    label: { en: "NPM1 (nucleophosmin)" }
+    valid: false
+    note: { en: "A nucleolar protein (HPA: nucleoli rim, plus nucleoplasm and nucleoli), mutated in many acute myeloid leukaemias." }
+reveal:
+  en: "The Human Protein Atlas maps protein locations by antibody immunofluorescence in human cell lines. Isozyme pairs are a classic trap: SOD2 and IDH2 work in mitochondria, while SOD1 and IDH1 mostly stay outside. And TFAM, a transcription factor, works on mtDNA inside mitochondria."
+sources:
+  - kind: database
+    label: "Human Protein Atlas v26.0, subcellular: TOMM20 (mitochondria, Enhanced)"
+    url: "https://www.proteinatlas.org/ENSG00000173726-TOMM20/subcellular"
+  - kind: database
+    label: "Human Protein Atlas v26.0, subcellular: HSPD1 (mitochondria, Enhanced)"
+    url: "https://www.proteinatlas.org/ENSG00000144381-HSPD1/subcellular"
+  - kind: database
+    label: "Human Protein Atlas v26.0, subcellular: CS (mitochondria, Enhanced)"
+    url: "https://www.proteinatlas.org/ENSG00000062485-CS/subcellular"
+  - kind: database
+    label: "Human Protein Atlas v26.0, subcellular: SOD2 (mitochondria, Supported)"
+    url: "https://www.proteinatlas.org/ENSG00000291237-SOD2/subcellular"
+  - kind: database
+    label: "Human Protein Atlas v26.0, subcellular: TFAM (mitochondria, Enhanced)"
+    url: "https://www.proteinatlas.org/ENSG00000108064-TFAM/subcellular"
+  - kind: database
+    label: "Human Protein Atlas v26.0, subcellular: PC (mitochondria, Enhanced)"
+    url: "https://www.proteinatlas.org/ENSG00000173599-PC/subcellular"
+  - kind: database
+    label: "Human Protein Atlas v26.0, subcellular: IDH2 (mitochondria, Supported)"
+    url: "https://www.proteinatlas.org/ENSG00000182054-IDH2/subcellular"
+  - kind: database
+    label: "Human Protein Atlas v26.0, subcellular: SOD1 (nucleoplasm; additional: cytosol; Enhanced)"
+    url: "https://www.proteinatlas.org/ENSG00000142168-SOD1/subcellular"
+  - kind: database
+    label: "Human Protein Atlas v26.0, subcellular: IDH1 (cytosol; additional: nuclear bodies; Supported)"
+    url: "https://www.proteinatlas.org/ENSG00000138413-IDH1/subcellular"
+  - kind: database
+    label: "Human Protein Atlas v26.0, subcellular: LDHA (cytosol; additional: nucleoplasm; Supported)"
+    url: "https://www.proteinatlas.org/ENSG00000134333-LDHA/subcellular"
+  - kind: database
+    label: "Human Protein Atlas v26.0, subcellular: CALR (endoplasmic reticulum, Supported)"
+    url: "https://www.proteinatlas.org/ENSG00000179218-CALR/subcellular"
+  - kind: database
+    label: "Human Protein Atlas v26.0, subcellular: NPM1 (nucleoli rim; additional: nucleoplasm, nucleoli; Supported)"
+    url: "https://www.proteinatlas.org/ENSG00000181163-NPM1/subcellular"
+  - kind: literature
+    label: "Thul et al. (2017) A subcellular map of the human proteome. Science 356:eaal3321"
+    url: "https://doi.org/10.1126/science.aal3321"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    All main locations and reliability scores were read from the HPA v26.0 API
+    (search_download, columns scml/scal/relce) on 2026-12-04; re-check on each HPA release.
+    Only Enhanced or Supported proteins are used. Labels add the protein name where the
+    gene symbol alone is ambiguous (CS, PC) or less famous. Subtle decoys on purpose:
+    SOD1 and IDH1 (isozymes of valid SOD2 and IDH2) and LDHA. Expert objections to
+    pre-empt: a small SOD1 pool sits in the mitochondrial intermembrane space; mitochondrial
+    LDH has been reported but is debated; IDH1 is also peroxisomal; HSPD1 has minor
+    extramitochondrial pools. The prompt says "according to the Human Protein Atlas" and
+    "mainly", so HPA's main location is the arbiter. Rejected candidates: ACO1 (HPA main
+    location is mitochondria AND cytosol, so not a clean decoy), CPS1 (HPA main location
+    nucleoli, likely an antibody issue), MDH1 (HPA main: centrosome and cytosol, odd),
+    OPA1 (Approved only, with nucleoplasm), BCL2 (HPA: mitochondria, Enhanced, but
+    textbook ER/nuclear envelope localisation would start arguments), VDAC1, ACTB, LAMP1,
+    PINK1 (no HPA subcellular call returned). Possible overlap with the parallel
+    mito-proteins-many / hpa-mito-images rounds: make sure a session does not serve them
+    back to back.

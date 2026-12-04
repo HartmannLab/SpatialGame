@@ -1,0 +1,121 @@
+# Drafted by Claude (2026-12-04) from the user's seed (BioNumbers-based size comparisons).
+# Every size is from BioNumbers (bionumbers.hms.harvard.edu); BNIDs checked on 2026-12-04.
+# Needs review by a group member before it ships.
+id: bigger-than
+mode: expert
+type: pick
+status: draft
+topics: [scale, cell-biology, sequencing-based]
+prompt:
+  en: "Which of these are larger than a 55 µm Visium spot? Compare each one's longest dimension (diameter, or length for long cells)."
+candidates:
+  - id: human-oocyte
+    label: { en: "A human oocyte" }
+    valid: true
+    tier: 1
+    note: { en: "About 120 µm across at the Graafian stage: the largest human cell by volume (BNID 102187)." }
+  - id: spine-to-toe-neuron
+    label: { en: "A motor neuron reaching the big toe (axon included)" }
+    valid: true
+    tier: 1
+    note: { en: "Up to about 1 m from the base of the spine to the foot: the longest human cells (BNID 104901)." }
+  - id: islet
+    label: { en: "A pancreatic islet of Langerhans" }
+    valid: true
+    tier: 2
+    note: { en: "Mean diameter about 130 µm, more than twice the width of a spot (BNID 109970)." }
+  - id: alveolus
+    label: { en: "A lung alveolus" }
+    valid: true
+    tier: 2
+    note: { en: "Mean volume about 4.2 million µm³, i.e. roughly 200 µm across if it were a sphere (BNID 101477)." }
+  - id: adipocyte
+    label: { en: "A human white fat cell (adipocyte)" }
+    valid: true
+    tier: 3
+    note: { en: "Mean volumes of 470,000 (omental) to 660,000 µm³ (subcutaneous) mean about 95-110 µm across: a single fat cell can fill a whole spot (BNID 107668)." }
+  - id: alveolar-macrophage
+    label: { en: "A human alveolar macrophage" }
+    valid: false
+    note: { en: "Big for an immune cell, but only about 21 µm across (BNID 103565)." }
+  - id: neuron-soma
+    label: { en: "The cell body of a vasopressin neuron (hypothalamus)" }
+    valid: false
+    note: { en: "These are large neurons, yet the soma is only about 15 × 25 µm: the length is all in the axon (BNID 103017)." }
+  - id: hela
+    label: { en: "A HeLa cell (in suspension)" }
+    valid: false
+    note: { en: "About 15 µm across, a typical size for cultured human cells (BNID 108873)." }
+  - id: neutrophil
+    label: { en: "A neutrophil" }
+    valid: false
+    note: { en: "About 8.4 µm across (BNID 100510)." }
+  - id: red-blood-cell
+    label: { en: "A red blood cell" }
+    valid: false
+    note: { en: "About 7.8 µm across and 2 µm thick: dozens fit in one spot (BNID 100509)." }
+reveal:
+  en: "A 55 µm Visium spot is wider than most single cells (often 10-20 µm), so each spot usually mixes several cells and needs deconvolution. But oocytes, fat cells, islets and alveoli rival or dwarf it, and one neuron can be a metre long."
+sources:
+  - kind: website
+    label: "Space Ranger glossary: Visium v1/v2 capture areas with ~5,000 barcoded spots, 55 µm in diameter, 100 µm apart"
+    url: "https://www.10xgenomics.com/support/software/space-ranger/latest/getting-started/space-ranger-glossary"
+  - kind: database
+    label: "BioNumbers BNID 102187: diameter of a human oocyte at the Graafian stage, 120 µm (Griffin et al. 2006)"
+    url: "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=102187"
+  - kind: database
+    label: "BioNumbers BNID 104901: length of a neuron from the base of the spine to the big toe, up to 1 m (Fletcher & Theriot 2004)"
+    url: "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=104901"
+  - kind: database
+    label: "BioNumbers BNID 109970: mean diameter of a human islet of Langerhans, 130 µm (Rorsman & Braun 2013)"
+    url: "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=109970"
+  - kind: database
+    label: "BioNumbers BNID 101477: volume of a human alveolus, 4.2 × 10^6 µm³ (Ochs et al. 2004)"
+    url: "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=101477"
+  - kind: database
+    label: "BioNumbers BNID 107668: volume of human fat cells, 469,000 µm³ omental and 660,000 µm³ subcutaneous (Livingston et al. 1984)"
+    url: "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=107668"
+  - kind: database
+    label: "BioNumbers BNID 103565: diameter of a human alveolar macrophage, 21.2 µm (Krombach et al. 1997)"
+    url: "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=103565"
+  - kind: database
+    label: "BioNumbers BNID 103017: diameter of a vasopressin neuron soma in the human supraoptic nucleus, 19.7 µm mean (14.8 × 24.6 µm) (Ishunina & Swaab 1999)"
+    url: "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=103017"
+  - kind: database
+    label: "BioNumbers BNID 108873: diameter of HeLa cells 4 days after seeding, ~15 µm (Luciani et al. 2001)"
+    url: "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=108873"
+  - kind: database
+    label: "BioNumbers BNID 100510: diameter of a human neutrophil, 8.4 µm (Downey et al. 1990)"
+    url: "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=100510"
+  - kind: database
+    label: "BioNumbers BNID 100509: diameter of a human erythrocyte, 7.81 µm (Fabry et al. 1981)"
+    url: "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=100509"
+  - kind: database
+    label: "BioNumbers BNID 100798: red blood cell dimensions, ~8 µm diameter and 2 µm thick"
+    url: "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=100798"
+  - kind: database
+    label: "BioNumbers BNID 100432: typical mammalian cell diameter, 15 µm (10-20 µm)"
+    url: "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=100432"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    Reference: a standard Visium (v1/v2) spot, 55 µm in diameter (Visium HD and the 11 mm
+    CytAssist slides are not meant). Every candidate size has a BNID; items without one
+    were skipped (hepatocyte: BNIDs conflict, 18 µm HepG2 vs "large liver cells 50-100 µm";
+    megakaryocyte: BNIDs conflict, 19 µm vs ~100 µm before platelet release; human sperm:
+    BNID 106851 models it as a 40 µm cylinder, but total length with tail is often quoted
+    at 50-60 µm, too close to call; hair: 15-120 µm, too variable; cardiomyocyte: rat data
+    only). Derived numbers to check: the alveolus "~200 µm across" is a sphere-equivalent
+    diameter from BNID 101477's volume (4.2 × 10^6 µm³; BNID 115524's surface area gives a
+    similar order), and the adipocyte 95-110 µm is a sphere-equivalent diameter from BNID
+    107668, which comes from a study of insulin receptors in obesity (Livingston 1984), so
+    the volumes may reflect obese subjects; lean human adipocytes are smaller but usually
+    still wider than 55 µm, which is why the adipocyte is valid at tier 3 (valid answers
+    may be subtle; only decoys must be unarguable). HeLa: BNID 108873 is a Coulter-type
+    diameter of rounded cells; spread adherent HeLa cells can reach ~30-40 µm in length,
+    still below 55 µm, hence "(in suspension)" in the label. The vasopressin neuron soma
+    pairs with the spine-to-toe neuron on purpose (soma vs whole cell). The oocyte note's
+    "largest human cell by volume" is standard textbook knowledge (BNID 102187 gives only
+    the diameter). The reveal's "often 10-20 µm" cites BNID 100432 (cultured cells); tissue
+    cells vary.

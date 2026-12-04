@@ -132,3 +132,39 @@ Append-only. Each entry gives a date, the decision, and why. If a decision chang
 - **Name:** "Spatial Visitors" stays as the working title.
 - **Licence:** AGPL-3.0 plus a paid commercial licence (dual licensing).
 - **Images:** check whether HPA and other resources can be used within their terms and licences.
+
+## 2026-12-04: Round 6 feedback on v0.2
+
+- **Hosts renamed to Lumma and Noly.**
+  - Noly gets thick rectangular dark glasses, like his inspiration's.
+  - Lumma gets a dark armoured space suit with white panels and red accents, like her inspiration's character in the sci-fi game.
+  - Idle motion is irregular, randomised per character, and the hosts blink.
+  - Spelling is "Noly"; the user also wrote "Nolly" once, so confirm.
+- **Abductions:**
+  - Rarer and more irregular: at least 5 s apart, about 12 s on average.
+  - Abductees fade out completely before reaching the UFO.
+  - The round cell icon (which looked like a nipple) is replaced by a polygonal tissue cell, and the cell is no longer abducted.
+- **Intro:** Lumma's reply now starts with "Right, you've been telling us for years!", and the text types faster.
+- **Fonts:** Pixelify Sans for display text and Nunito for body text, both OFL and bundled.
+- **No companies in questions:** company names can change, and some companies might not like being cited or left out. Technology and product names are fine.
+- **Licensing for now:**
+  - This is an education/outreach edition, so NonCommercial images (e.g. Allen Institute) may be used.
+  - They must be tracked (`npm run licences`) so a commercial edition can drop them.
+  - Copyright holder still open: the author personally (side project outside working hours, not the author's paid research topic) or the research centre if the lab becomes officially involved.
+- **Images:** start including real images from the reviewed sources; the user reviews them.
+- **Phones:** the user tests on Android with an APK.
+- **Reviewing:** reviewers play the app and record feedback in a shared Google Drive sheet with these columns:
+  - round ID
+  - approved / corrected (+ what to change) / rejected (+ why: not fun, too hard…)
+  - reviewer name
+
+  The user shares the results periodically.
+- **Credits** screen in the main menu: game design, reviewers, translation, "Inspired by Krillion and CyteSeeing", "Implemented with Claude Code".
+- **Seed questions from the user:**
+  - famous protein locations (HPA)
+  - bigger/smaller than a biological unit (BioNumbers)
+  - what is longer than the DNA in one cell
+  - "name as many X as you can in 45 seconds" (e.g. mitochondrial proteins)
+  - "select the organelles"
+
+  This adds a **multi-answer Name it** mode (name as many as you can; distinct answers add up towards a par score).

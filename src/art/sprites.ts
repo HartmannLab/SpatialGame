@@ -4,34 +4,36 @@
 export const PALETTE: Record<string, string> = {
   k: "#2b2140", // outline
   w: "#ffffff",
-  g: "#8fe3b0", // Lumi's skin
+  g: "#8fe3b0", // Lumma's skin
   G: "#3fbf6a", // bright green (protein stain)
   p: "#ff9fb5", // cheeks, antenna tips
-  y: "#ffd75e", // Lumi's hair
+  y: "#ffd75e", // Lumma's hair
   b: "#9fd8f7",
   s: "#d9d4e6",
   S: "#9a93ad",
-  l: "#c9b6ff", // Nolo's skin
-  h: "#f2f0f8", // Nolo's white beard
-  H: "#b3aec9", // Nolo's silver hair
-  n: "#3a4a8c", // Nolo's blazer
+  l: "#c9b6ff", // Noly's skin
+  h: "#f2f0f8", // Noly's white beard
+  H: "#b3aec9", // Noly's silver hair
+  n: "#3a4a8c", // Noly's blazer
   N: "#26305e",
-  o: "#ffb06b", // Lumi's flight jacket
-  O: "#e07b39",
+  d: "#5a5570", // Lumma's space suit
+  D: "#3b3752",
+  o: "#ffb06b",
   v: "#4f7bff", // blue (nucleus stain)
-  r: "#e8475f", // red (microtubule stain)
+  r: "#e8475f", // red (suit accents, microtubule stain)
 };
 
+export type Mood = "happy" | "wow" | "sad";
 // Mouth rows per mood, swapped into each character's base map.
-type Mood = "happy" | "wow" | "sad";
 const MOUTHS: Record<Mood, [string, string]> = { happy: ["k..k", ".kk."], wow: [".kk.", ".kk."], sad: [".kk.", "k..k"] };
 const mouth = (m: Mood, fill: string): [string, string] => [MOUTHS[m][0].replaceAll(".", fill), MOUTHS[m][1].replaceAll(".", fill)];
 
 /**
- * Lumi: a playful, fictional nod to a pioneer of spatial proteomics and citizen science
- * (long blonde hair, a pilot's jacket, a badge in protein-atlas stain colours). Not a portrait.
+ * Lumma: a playful, fictional nod to a pioneer of spatial proteomics and citizen science
+ * (blonde hair pulled back, a dark armoured space suit with white panels and red accents, like her
+ * sci-fi game character, and a patch in protein-atlas stain colours). Not a portrait.
  */
-function lumi(m: Mood): string[] {
+function lumma(m: Mood, blink: boolean): string[] {
   const [m1, m2] = mouth(m, "g");
   return [
     "....p..........p....",
@@ -42,30 +44,31 @@ function lumi(m: Mood): string[] {
     "...kyyyyyyyyyyyyk...",
     "..kyyyyyyyyyyyyyyk..",
     "..kyyyggggggggyyyk..",
-    ".kyyggggggggggggyyk.",
-    ".kyyggwwggggwwggyyk.",
-    ".kyyggwkggggwkggyyk.",
-    ".kyypggggggggggpyyk.",
-    `.kyygggg${m1}ggggyyk.`,
-    `.kyyyggg${m2}gggyyyk.`,
-    ".kyyykggggggggkyyyk.",
-    ".kyyyykkkkkkkkyyyyk.",
-    ".kyyyyooooooooyyyyk.",
-    ".kyyyooooooooooyyyk.",
-    "..kyyooGvoooooooyyk.",
-    "..kyyoovroooooooyyk.",
-    "..kgoooooooooooogk..",
-    "...kOOOOOOOOOOOOk...",
-    "....kOOOk..kOOOk....",
+    "..kyggggggggggggyk..",
+    blink ? "..kyggggggggggggyk.." : "..kyggwwggggwwggyk..",
+    blink ? "..kyggkkggggkkggyk.." : "..kyggwkggggwkggyk..",
+    "..kypggggggggggpyk..",
+    `..kygggg${m1}ggggyk..`,
+    `...kgggg${m2}ggggk...`,
+    "....kggggggggggk....",
+    ".....kkkkkkkkkk.....",
+    "....kdddwwwwdddk....",
+    "...kwwddddddddwwk...",
+    "..kdwddGvddrrddwdk..",
+    "..kdwddvrddrrddwdk..",
+    "..kgdddddrrdddddgk..",
+    "...kDDDDDDDDDDDDk...",
+    "....kDDDk..kDDDk....",
     "....kkkkk..kkkkk....",
   ];
 }
 
 /**
- * Nolo: a playful, fictional nod to a spatial-biology pioneer with a soft spot for UFOs
- * (silver crop, short white beard, navy blazer, a multi-coloured "multiplexed" antenna). Not a portrait.
+ * Noly: a playful, fictional nod to a spatial-biology pioneer with a soft spot for UFOs
+ * (silver crop, thick rectangular dark glasses, short white beard, navy blazer, a multi-coloured
+ * "multiplexed" antenna). Not a portrait.
  */
-function nolo(m: Mood): string[] {
+function noly(m: Mood, blink: boolean): string[] {
   const [m1, m2] = mouth(m, "h");
   return [
     ".........yp.........",
@@ -76,10 +79,10 @@ function nolo(m: Mood): string[] {
     "...kHHHHHHHHHHHHk...",
     "..kHHHHHHHHHHHHHHk..",
     "..kHHllllllllllHHk..",
-    ".kllllllllllllllllk.",
-    ".klllwwllllllwwlllk.",
-    ".klllwkllllllwklllk.",
-    ".kllpllllllllllpllk.",
+    ".kllkkkkkkkkkkkkllk.",
+    blink ? ".kllkllkllllkllkllk." : ".kllkwwkllllkwwkllk.",
+    blink ? ".kllkkkkllllkkkkllk." : ".kllkwkkllllkwkkllk.",
+    ".klpkkkkllllkkkkplk.",
     ".kllllllllllllllllk.",
     `.kllllhh${m1}hhllllk.`,
     `..klllhh${m2}hhlllk..`,
@@ -96,13 +99,17 @@ function nolo(m: Mood): string[] {
   ];
 }
 
+const hosts: Record<string, string[]> = {};
+for (const [id, draw] of [["lumma", lumma], ["noly", noly]] as const) {
+  for (const m of ["happy", "wow", "sad"] as const) {
+    const base = m === "happy" ? id : `${id}-${m}`;
+    hosts[base] = draw(m, false);
+    hosts[`${base}-blink`] = draw(m, true);
+  }
+}
+
 export const TEXT_SPRITES: Record<string, string[]> = {
-  lumi: lumi("happy"),
-  "lumi-wow": lumi("wow"),
-  "lumi-sad": lumi("sad"),
-  nolo: nolo("happy"),
-  "nolo-wow": nolo("wow"),
-  "nolo-sad": nolo("sad"),
+  ...hosts,
   ufo: [
     "......kkkk......",
     ".....kbbbbk.....",
@@ -223,12 +230,17 @@ const ICONS: Record<string, Draw> = {
     disc(c, 10.2, 11.8, 2.8, 2.8, "#fde725");
   },
   cell: (c) => {
-    disc(c, 10, 10, 9, 8.5, "#ffe3ec");
-    disc(c, 10.5, 10, 3.8, 3.6, "#8e74d9");
-    disc(c, 11, 9.5, 1.2, 1.2, "#5a3f99");
-    disc(c, 4.5, 8, 1.4, 0.9, "#ffb06b");
-    disc(c, 15, 13.5, 1.4, 0.9, "#ffb06b");
-    disc(c, 6, 14, 0.9, 0.9, "#c9b6ff");
+    // A polygonal tissue cell (like a hepatocyte), nucleus off-centre, a few organelles.
+    c.fillStyle = "#d9f4e4";
+    c.beginPath();
+    [[3, 4], [11, 1], [18, 5], [18, 14], [10, 19], [2, 15]].forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
+    c.closePath();
+    c.fill();
+    disc(c, 12.5, 8.5, 3.2, 3, "#6c8cff");
+    disc(c, 13, 8, 1, 1, "#3c5bd6");
+    disc(c, 6, 12, 2, 1, "#ffb06b");
+    disc(c, 9.5, 15, 1.6, 0.9, "#ffb06b");
+    line(c, [[5, 7], [8, 6], [9, 9]], "#b39ae0", 1);
   },
   rbc: (c) => {
     disc(c, 10, 10, 9, 9, "#e8475f");

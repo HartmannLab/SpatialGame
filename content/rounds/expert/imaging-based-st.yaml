@@ -11,17 +11,17 @@ candidates:
     label: { en: "MERFISH" }
     valid: true
     tier: 1
-    note: { en: "Multiplexed error-robust FISH: combinatorial barcodes read over rounds of smFISH imaging (Chen et al. 2015). Commercialised as Vizgen MERSCOPE." }
+    note: { en: "Multiplexed error-robust FISH: combinatorial barcodes read over rounds of smFISH imaging (Chen et al. 2015). Commercialised as MERSCOPE." }
   - id: xenium
     label: { en: "Xenium" }
     valid: true
     tier: 1
-    note: { en: "10x Genomics' in situ platform: padlock probes, rolling-circle amplification and cyclic fluorescent decoding on the instrument." }
+    note: { en: "Commercial in situ platform: padlock probes, rolling-circle amplification and cyclic fluorescent decoding on the instrument." }
   - id: cosmx
     label: { en: "CosMx SMI" }
     valid: true
     tier: 1
-    note: { en: "Bruker (formerly NanoString) Spatial Molecular Imager: cyclic in situ hybridisation with fluorescent reporters, read by imaging." }
+    note: { en: "Spatial Molecular Imager: cyclic in situ hybridisation with fluorescent reporters, read by imaging." }
   - id: seqfish
     label: { en: "seqFISH+" }
     valid: true
@@ -61,7 +61,7 @@ candidates:
   - id: seq-scope
     label: { en: "Seq-Scope" }
     valid: false
-    note: { en: "Sequencing-based: repurposes an Illumina flow cell as a sub-micron barcoded capture surface (Cho et al. 2021)." }
+    note: { en: "Sequencing-based: repurposes a short-read sequencing flow cell as a sub-micron barcoded capture surface (Cho et al. 2021)." }
 reveal:
   en: "Imaging-based methods detect each RNA molecule in place through rounds of fluorescent imaging. Sequencing-based methods tag RNA with spatial barcodes and decode them on a sequencer: broader gene coverage, but no single-molecule positions."
 sources:
@@ -113,4 +113,6 @@ review:
     bead positions optically, and untargeted ExSeq combines in situ sequencing with ex situ
     NGS for read identity (targeted ExSeq is fully in situ). If ExSeq feels ambiguous,
     swap it for FISSEQ, HybISS or EEL FISH. seqFISH and seqFISH+ are merged into one
-    "seqFISH+" button. HDST left out to keep the grid at 12.
+    "seqFISH+" button. HDST left out to keep the grid at 12. Company-free policy
+    (2026-12-04, round 6 decision): company names removed from the notes (MERFISH,
+    Xenium, CosMx, Seq-Scope); technology names kept.

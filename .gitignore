@@ -27,3 +27,6 @@ data/cache/
 # Secrets
 .env
 .env.*
+
+# Generated review sheet (npm run review-sheet)
+review/review-sheet.csv

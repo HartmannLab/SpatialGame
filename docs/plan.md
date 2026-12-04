@@ -1,11 +1,11 @@
 # Game plan (living document)
 
-Status: **prototype v0.2** (2026-12-04). Planning rounds 1–5 are answered (see `decisions.md`). Items marked _TBD_ are listed under Open questions.
+Status: **prototype v0.3** (2026-12-04). Planning rounds 1–6 are answered (see `decisions.md`). Items marked _TBD_ are listed under Open questions.
 
 ## Pitch
 
 A cute browser game about spatial omics, played on your phone.
-- **Story:** two aliens, Lumi and Nolo, study humans from orbit ("spatial", as in from space). They're puzzled that humans are so robust, yet so many things can go wrong, and they recruit the player as a citizen scientist. They are fictional easter eggs; see `characters.md`.
+- **Story:** two aliens, Lumma and Noly, study humans from orbit ("spatial", as in from space). They're puzzled that humans are so robust, yet so many things can go wrong, and they recruit the player as a citizen scientist. They are fictional easter eggs; see `characters.md`.
 - **Score:** every round helps them zoom in. Your score decides how small a thing you "observed" today, from planet Earth down to the DNA helix.
 - **Share line:** for example "🔬 I observed glomeruli (200 µm)".
 
@@ -23,7 +23,7 @@ These are settled; see `decisions.md`.
 | Type | Mechanic | Used in |
 |---|---|---|
 | **Pick until you bust** | A grid of text or image candidates. Tap valid ones one by one: tier 1 = 10 pts, tier 2 = 25, tier 3 = 50. **Stop** banks the points. A wrong pick ends the round and halves its points. | Education (main), Expert |
-| **Name it** | Type one answer before the timer ends. Retries are allowed until time's up. The answer scores by tier, so obvious answers float. Only for closed answer sets. Matching is exact on canonical names and aliases after normalisation. One typo is forgiven only for answers of 8 characters or more. | Mostly Expert |
+| **Name it** | Single mode: type one answer before the timer ends. Multi mode: name as many as you can (e.g. 45 s); distinct answers add up towards a par score. Retries are allowed until time's up. The answer scores by tier, so obvious answers float. Only for closed answer sets. Matching is exact on canonical names and aliases after normalisation. One typo is forgiven only for answers of 8 characters or more. | Mostly Expert |
 | **Spot the region** | Tap on a tissue image or spatial map. Each distinct target found counts, up to the number of taps. | Both |
 
 Each round scores a fraction from 0 to 1. A session is 5 rounds. The mean fraction maps linearly onto the 15-level scale ladder.
@@ -38,9 +38,10 @@ Later types: Order it, Higher/lower, Guess the gene from its pattern.
 ## Content
 
 - **Format:** one YAML file per round (see `src/content/schema.ts`), validated at build and in tests. Drafts carry a "draft" badge in playtest builds and are excluded from `build:release`.
+- **No companies** are named in questions; technology names are fine.
 - **Review workflow:**
   1. Claude drafts rounds with the `new-round` skill and fact-checks them with the `content-reviewer` agent.
-  2. Group members check rounds on the in-game **content review page** (`#review`: every answer, decoy, tier, note and source).
+  2. Group members play a playtest build (each round shows its id) and check rounds on the **content review page** (`#review`). They record verdicts in a shared Google Sheet made from `npm run review-sheet`: approved, corrected (+ what to change) or rejected (+ why), plus the reviewer's name.
   3. The developer applies corrections and sets `status: reviewed` with the reviewer's name.
 - **Images:**
   - code-drawn synthetic placeholders (exact ground truth)
@@ -50,29 +51,28 @@ Later types: Order it, Higher/lower, Guess the gene from its pattern.
   File images go in `content/images/` with credit and licence.
 - **In-house ground truths** are cited as "Hartmann Lab datasets".
 
-Prototype pool (all drafts):
+Prototype pool (all drafts, 21 rounds):
 - **Education:**
-  - cell contents (pick)
-  - what spatial omics measures (pick)
-  - blood cells (pick)
-  - organs vs organelles (pick)
-  - blood vessels in H&E (spot)
+  - cell contents, what spatial omics measures, blood cells, organs vs smaller things, select the organelles, longer than the DNA in one cell (pick)
+  - colon tumour vs normal tiles (image pick; real Commons H&E)
+  - blood vessels: synthetic H&E, and a real umbilical cord H&E (spot)
   - spot the tumour (spot)
 - **Expert:**
-  - myeloid markers (name)
-  - mitochondrial genome genes (name)
-  - spatial platforms (name)
-  - imaging-based ST (pick)
-  - deconvolution methods (pick)
-  - TLS panels (image pick)
+  - myeloid markers, spatial technologies (name)
+  - mitochondrial genome genes, mitochondrial proteins from HPA (name as many as you can, 45 s)
+  - imaging-based ST, deconvolution methods, bigger than a Visium spot, protein locations: mitochondria and nucleoli (pick)
+  - TLS panels (synthetic) and HPA mitochondrial staining (real HPA images) (image pick)
   - Visium-like artefact (spot)
+
+The data tool `tools/hpa_mito_round.py` (uv) regenerates the HPA mitochondrial-protein round.
 
 ## Look and feel
 
 - Cute, light 2D pixel sprites on a pastel night-sky background, with chunky outlined cards.
 - Small scripted moments:
   - a skippable intro (the UFO arrives and the hosts explain the mission), shown on the first visit and replayable from the title
-  - the UFO hovers over Earth on the title screen and now and then beams up a tiny cow, human, flask or molecule
+  - the UFO hovers over Earth on the title screen and, at irregular intervals, beams up a tiny cow, human, flask or molecule, which fades out before it reaches the saucer
+  - the hosts sway irregularly (each in their own way) and blink
   - after each round, a zoom strip shows how far you've zoomed so far
   - the summary zooms through the scale ladder in a microscope view
 - Reveals: in Education, the hosts react in a short dialogue, and the first speaker's face matches your result. In Expert, a neutral note.
@@ -88,7 +88,7 @@ Prototype pool (all drafts):
 ## Phases
 
 0. ~~Plan~~ (rounds 1–4).
-1. ~~Skeleton~~ → ~~prototype v0.1~~ → **v0.2**: Lumi and Nolo, intro, abductions, zoom progress per round, themed emojis, expert notes, AGPL licence.
+1. ~~Skeleton~~ → ~~prototype v0.1~~ → ~~v0.2~~ → **v0.3**: Lumma and Noly (glasses, space suit, idle motion, blinks), new fonts, credits screen, multi-answer Name it, seed rounds from the user, first real images, company-free questions, review sheet, Android APK via CI.
 2. **Iterate with the user** (about 6 rounds of feedback):
    - art and theme
    - the name
@@ -107,6 +107,7 @@ Prototype pool (all drafts):
 ## Open questions
 
 - **Name:** "Spatial Visitors" is a working title. Alternatives: Lost in Spatial, Spatial Odyssey, Close Encounters of the Cellular Kind…
+- **Copyright holder:** the author personally, or the research centre if the lab becomes officially involved.
 - **Licence details:**
   - AGPL-3.0-or-later plus a commercial licence is decided.
   - Still open: the copyright holder's name, a contact for commercial licensing, a contributor licence agreement, and sign-off from the institute's tech transfer office.

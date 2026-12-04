@@ -1,0 +1,81 @@
+# Drafted by Claude (2026-12-04). First real H&E image: Ed Uthman's umbilical cord section (CC BY 2.0, Wikimedia Commons).
+# Original in data/raw/commons/ (gitignored); game copy is a square crop downscaled to 800 px.
+# Needs review by a group member before it ships.
+id: blood-vessels-he
+mode: education
+type: spot
+status: draft
+topics: [histology]
+prompt:
+  en: "A real slice of umbilical cord, stained pink and purple the way pathologists do (H&E). Tap the blood vessels: you have 3 taps."
+image:
+  src: blood-vessels-he/umbilical-cord-uthman.jpg
+  alt: { en: "H&E-stained cross-section of an umbilical cord: a pale pink disc with two small red-filled vessels above one large red-filled vessel, arranged like a smiling face." }
+  credit: "Ed Uthman, \"Happy Hallowe'en!\", CC BY 2.0, via Wikimedia Commons (cropped and resized)"
+  license: CC-BY-2.0
+  source_url: "https://commons.wikimedia.org/wiki/File:Happy_Halloween!_(284183160).jpg"
+  modified: true
+taps: 3
+targets:
+  - shape: circle
+    cx: 0.245
+    cy: 0.26
+    r: 0.14
+    label: { en: "Umbilical artery" }
+  - shape: circle
+    cx: 0.61
+    cy: 0.355
+    r: 0.125
+    label: { en: "Umbilical artery" }
+  - shape: polygon
+    points:
+      - [0.15, 0.64]
+      - [0.21, 0.60]
+      - [0.40, 0.59]
+      - [0.60, 0.58]
+      - [0.80, 0.575]
+      - [0.85, 0.61]
+      - [0.85, 0.70]
+      - [0.80, 0.79]
+      - [0.70, 0.86]
+      - [0.55, 0.92]
+      - [0.40, 0.955]
+      - [0.30, 0.95]
+      - [0.22, 0.88]
+      - [0.17, 0.80]
+      - [0.15, 0.72]
+    label: { en: "Umbilical vein" }
+reveal:
+  - speaker: lumma
+    text: { en: "An umbilical cord has three blood vessels: two arteries with thick muscular walls and one wide vein. Here all three are packed with red blood cells." }
+  - speaker: noly
+    text: { en: "And together they make a smiley face! The pale stuff around them is Wharton's jelly, a soft cushion that keeps the vessels from being squeezed." }
+sources:
+  - kind: website
+    label: "Ed Uthman, \"Happy Hallowe'en!\" (umbilical cord, H&E), CC BY 2.0, Wikimedia Commons file page (Flickr review passed)"
+    url: "https://commons.wikimedia.org/wiki/File:Happy_Halloween!_(284183160).jpg"
+    note: "Original 2992x2764 px. Game copy: crop x 464-2618, y 336-2490 (2154 px square), downscaled to 800 px JPEG."
+  - kind: website
+    label: "Original upload on Flickr by Ed Uthman (photo 284183160)"
+    url: "https://www.flickr.com/photos/euthman/284183160/"
+  - kind: textbook
+    label: "Brahmandam G, Lipsett BJ. Anatomy, Abdomen and Pelvis: Umbilical Cord. StatPearls (2025)"
+    url: "https://www.ncbi.nlm.nih.gov/books/NBK557389/"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    Real H&E replacing the synthetic image of blood-vessels for a first test (the synthetic round is unchanged).
+    Licence verified on the Commons file page and through the Commons API on 2026-12-04: CC BY 2.0, author Ed
+    Uthman, Flickr review passed; the author's description is "From a haunted umbilical cord". I picked it over
+    the colon whole-mount from docs/image-sources.md because the three vessels are unambiguous at phone size;
+    in the colon crop I tried, one thin-walled empty vessel and several small slivers made a fair hit hard to
+    define. The colon original is kept in data/raw/commons/ if the group prefers it (it would make a harder round).
+    Annotations are approximate and need checking: two circles (the arteries, including their muscular walls)
+    and one polygon (the vein lumen plus a margin for its wall), drawn by eye on the 800 px crop in normalised
+    coordinates. The crop removes two unrelated tissue fragments in the lower corners of the original. A tiny
+    dark-red speck between the "eyes" (about x 0.47, y 0.23) is not a target: it has no visible wall and looks
+    like debris or a small clot; check that it is not a vessel. Identification of arteries (smaller lumen,
+    thick wall) vs vein (wide lumen) is from standard umbilical cord anatomy; please confirm. This makes an easy
+    round (three big red vessels). I could not open the StatPearls page (it showed a captcha), so that source
+    is a pointer for the standard anatomy, not checked text.

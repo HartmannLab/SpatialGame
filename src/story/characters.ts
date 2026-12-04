@@ -5,14 +5,14 @@ import type { SpeakerT } from "../content/schema";
 export type Mood = "happy" | "wow" | "sad";
 
 export interface Character {
-  nameKey: "char.lumi" | "char.nolo";
+  nameKey: "char.lumma" | "char.noly";
   /** Which side of the screen the character speaks from. */
   side: "left" | "right";
 }
 
 export const CHARACTERS: Record<SpeakerT, Character> = {
-  lumi: { nameKey: "char.lumi", side: "left" },
-  nolo: { nameKey: "char.nolo", side: "right" },
+  lumma: { nameKey: "char.lumma", side: "left" },
+  noly: { nameKey: "char.noly", side: "right" },
 };
 
 export function spriteId(speaker: SpeakerT, mood: Mood): string {

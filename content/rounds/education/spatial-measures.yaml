@@ -57,11 +57,11 @@ candidates:
   - id: favourite-song
     label: { en: "Its favourite song" }
     valid: false
-    note: { en: "No gene for musical taste has ever been found in a liver slice. Nolo checked." }
+    note: { en: "No gene for musical taste has ever been found in a liver slice. Noly checked." }
 reveal:
-  - speaker: nolo
+  - speaker: noly
     text: { en: "A tissue slice is a treasure map!" }
-  - speaker: lumi
+  - speaker: lumma
     text: { en: "Spatial omics can read RNA, proteins, fats, sugars and even DNA changes, without losing track of where each one sits." }
 sources:
   - kind: literature

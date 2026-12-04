@@ -6,8 +6,10 @@ type: name
 status: draft
 topics: [genes, mitochondria, quality-control]
 prompt:
-  en: "Name a gene encoded by the human mitochondrial genome."
-time_limit_s: 25
+  en: "Name as many genes of the human mitochondrial genome as you can in 45 seconds."
+time_limit_s: 45
+multi: true
+par_points: 200
 answers:
   # --- 13 protein-coding genes ---
   - canonical: "MT-CO1"
@@ -154,16 +156,16 @@ wrong:
     note: { en: "Two of those. Which one: 12S or 16S?" }
   - text: "cytochrome c oxidase"
     aliases: ["COX", "complex IV"]
-    note: { en: "Three of its subunits are mitochondrially encoded. Name one!" }
+    note: { en: "Three of its subunits are mitochondrially encoded. Name them one by one!" }
   - text: "complex I"
     aliases: ["NADH dehydrogenase", "NADH:ubiquinone oxidoreductase"]
-    note: { en: "Seven of its subunits are mitochondrially encoded. Name one!" }
+    note: { en: "Seven of its subunits are mitochondrially encoded. Name them one by one!" }
   - text: "complex III"
     aliases: ["cytochrome bc1", "ubiquinol-cytochrome c reductase"]
     note: { en: "Only one of its subunits is mitochondrially encoded. Which?" }
   - text: "ATP synthase"
     aliases: ["complex V", "ATPase"]
-    note: { en: "Two of its subunits are mitochondrially encoded. Name one!" }
+    note: { en: "Two of its subunits are mitochondrially encoded. Name them one by one!" }
   - text: "complex II"
     aliases: ["SDHA", "SDHB", "SDHC", "SDHD", "succinate dehydrogenase"]
     note: { en: "Complex II is the one respiratory complex that is entirely nuclear-encoded." }
@@ -232,3 +234,11 @@ review:
     (protein-coding seen in every QC plot) is a judgement call too. Check the tRNA notes
     (m.3243A>G MELAS in MT-TL1, m.8344A>G MERRF in MT-TK, MT-TS2 lacking the D-arm) and
     the m.11778G>A LHON note on MT-ND4.
+    Multi mode (2026-12-04, round 6): 45 s to name as many as possible, par_points 200.
+    Point budget: 6 tier-1 genes (60 pts), 9 tier-2 (225 pts), 22 tRNAs + MT-LIPCAR at tier
+    3 (1,150 pts). Par 200 means "nearly all 13 protein-coding genes" (all 13 = 235 pts),
+    or the QC-plot favourites plus a few rRNAs/tRNAs (e.g. 6 tier-1 + 4 tier-2 + 1 tRNA =
+    210). Short aliases (ND1, CO1, ATP6...) make typing fast, so 150 (the default) felt too
+    easy for experts in 45 s, while 250+ would demand tRNAs from almost everyone. Someone
+    who types the ~8 genes seen in QC plots scores about 110 (55%). Tune after playtesting
+    on phones.

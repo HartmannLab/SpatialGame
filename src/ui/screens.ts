@@ -1,6 +1,6 @@
 // Title screen, session flow (rounds + reveals with zoom progress) and the zoom-in summary.
 import { sprite } from "../art/sprites";
-import { allRounds, ladder, roundsFor } from "../content";
+import { INCLUDE_DRAFTS, allRounds, ladder, roundsFor } from "../content";
 import type { RoundT } from "../content/schema";
 import { dailyNumber, dailyPick, dateKey, loadDaily, quickPick, saveDaily, type Mode } from "../game/daily";
 import { ladderIndex, resultTile, sessionFraction, type RoundResult } from "../game/scoring";
@@ -11,6 +11,7 @@ import { playPick } from "../rounds/pick";
 import { playSpot } from "../rounds/spot";
 import { note, revealView, say } from "./dialogue";
 import { clear, clicked, h, wait } from "./dom";
+import { showCredits } from "./credits";
 import { showIntro } from "./intro";
 import { zoomStrip } from "./zoom";
 
@@ -44,10 +45,11 @@ const ABDUCTEES: [string, number][] = [
   ["flask", 2],
   ["microscope", 2],
   ["dna", 1],
-  ["cell", 1],
   ["mitochondrion", 1],
   ["antibody", 1],
 ];
+/** Irregular gaps: at least 5 s, about 12 s on average, occasionally much longer. */
+const nextAbduction = () => Math.min(30_000, 5000 - Math.log(1 - Math.random()) * 7000);
 function startAbductions(scene: HTMLElement): void {
   const tick = () => {
     if (!scene.isConnected) return;
@@ -59,9 +61,9 @@ function startAbductions(scene: HTMLElement): void {
       item.remove();
       scene.classList.remove("abducting");
     });
-    setTimeout(tick, 4500 + Math.random() * 4000);
+    setTimeout(tick, nextAbduction());
   };
-  setTimeout(tick, 1800);
+  setTimeout(tick, 2500 + Math.random() * 6000);
 }
 
 export function showTitle(): void {
@@ -84,7 +86,7 @@ export function showTitle(): void {
   root.append(
     h("header", { class: "title" }, h("h1", {}, t("title")), h("span", { class: "working" }, t("workingTitle"))),
     scene,
-    say("lumi", t("tagline")),
+    say("lumma", t("tagline")),
     h(
       "section",
       { class: "card menu" },
@@ -96,6 +98,7 @@ export function showTitle(): void {
         daily ? t("play.dailyDone") : t("play.daily"),
       ),
       h("button", { class: "btn big", type: "button", onclick: () => runSession("quick") }, t("play.quick")),
+      h("button", { class: "btn credits-btn", type: "button", onclick: () => showCredits(showTitle) }, t("play.credits")),
     ),
     h(
       "footer",
@@ -156,6 +159,7 @@ async function runSession(kind: Kind): Promise<void> {
         score,
       ),
       dots,
+      INCLUDE_DRAFTS ? h("p", { class: "round-id" }, `id: ${round.id}`) : "",
       h("section", { class: "card prompt" }, h("h2", {}, lt(round.prompt))),
       body,
     );
@@ -248,7 +252,7 @@ async function showSummary(results: RoundResult[], kind: Kind, animate: boolean)
     if (await copy(shareText(results, kind))) shareBtn.textContent = t("summary.copied");
   });
   root.append(
-    mode === "education" ? say("nolo", lt(level.fact), idx >= levels.length / 2 ? "wow" : "happy") : note(lt(level.fact)),
+    mode === "education" ? say("noly", lt(level.fact), idx >= levels.length / 2 ? "wow" : "happy") : note(lt(level.fact)),
     h(
       "section",
       { class: "card result" },

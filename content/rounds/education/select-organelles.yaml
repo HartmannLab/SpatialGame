@@ -1,0 +1,98 @@
+# Drafted by Claude (2026-12-04) from the user's seed (membrane-bound organelles vs clear non-organelles).
+# Needs review by a group member before it ships.
+id: select-organelles
+mode: education
+type: pick
+status: draft
+topics: [cell-biology, organelles]
+prompt:
+  en: "Which of these are organelles in human cells?"
+candidates:
+  - id: nucleus
+    label: { en: "Nucleus" }
+    valid: true
+    tier: 1
+    note: { en: "The cell's control room, wrapped in a double membrane, where the DNA is kept." }
+  - id: mitochondrion
+    label: { en: "Mitochondrion" }
+    valid: true
+    tier: 1
+    note: { en: "A power station with two membranes that turns food into usable energy. It even has its own tiny genome." }
+  - id: endoplasmic-reticulum
+    label: { en: "Endoplasmic reticulum" }
+    valid: true
+    tier: 2
+    note: { en: "A maze of membrane sheets and tubes where many proteins and fats are made." }
+  - id: golgi
+    label: { en: "Golgi apparatus" }
+    valid: true
+    tier: 2
+    note: { en: "A stack of flat membrane pouches that finishes, sorts and labels proteins for delivery, like a post office." }
+  - id: lysosome
+    label: { en: "Lysosome" }
+    valid: true
+    tier: 3
+    note: { en: "A small bag of digestive enzymes: the cell's recycling centre." }
+  - id: peroxisome
+    label: { en: "Peroxisome" }
+    valid: true
+    tier: 3
+    note: { en: "A tiny bag that breaks down fatty acids and destroys hydrogen peroxide, a harsh by-product." }
+  - id: chloroplast
+    label: { en: "Chloroplast" }
+    valid: false
+    note: { en: "A real organelle, but only in plants and algae, where it captures sunlight. Human cells have none." }
+  - id: cell-wall
+    label: { en: "Cell wall" }
+    valid: false
+    note: { en: "Plants, fungi and bacteria build a stiff wall around their cells. Human cells only have a soft, flexible membrane." }
+  - id: heart
+    label: { en: "Heart" }
+    valid: false
+    note: { en: "That's an organ, built from billions of cells. Organelles are the tiny 'organs' inside a single cell." }
+  - id: red-blood-cell
+    label: { en: "A red blood cell" }
+    valid: false
+    note: { en: "A whole cell, not a part of one. Funnily enough, it throws out its nucleus and mitochondria as it matures!" }
+  - id: haemoglobin
+    label: { en: "Haemoglobin" }
+    valid: false
+    note: { en: "A protein molecule that carries oxygen inside red blood cells. Far, far smaller than an organelle." }
+reveal:
+  - speaker: lumma
+    text: { en: "Organelles are little rooms inside a cell, each with its own job. I love knowing which proteins live in which room!" }
+  - speaker: noly
+    text: { en: "And the mitochondria were once free-living bacteria that moved in for good, more than a billion years ago!" }
+sources:
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e, section 3.2: The cytoplasm and cellular organelles"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-2-the-cytoplasm-and-cellular-organelles"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e, section 3.3: The nucleus and DNA replication"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-3-the-nucleus-and-dna-replication"
+  - kind: textbook
+    label: "OpenStax Biology 2e, section 4.3: Eukaryotic cells (plant-only structures: cell wall, chloroplasts, central vacuole)"
+    url: "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
+  - kind: textbook
+    label: "Alberts et al., Molecular Biology of the Cell, 4th ed., chapter 12: The compartmentalization of cells. NCBI Bookshelf NBK26907"
+    url: "https://www.ncbi.nlm.nih.gov/books/NBK26907/"
+  - kind: literature
+    label: "Roger, Muñoz-Gómez & Kamikawa (2017) The origin and diversification of mitochondria. Curr Biol 27:R1177-R1192"
+    url: "https://doi.org/10.1016/j.cub.2017.09.015"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    Valid answers are only unambiguous membrane-bound organelles (nucleus, mitochondrion,
+    ER, Golgi, lysosome, peroxisome). Contested items left out on purpose: ribosome
+    (OpenStax A&P calls it an organelle, many cell biologists call it a molecular
+    machine), centrosome/centrioles, nucleolus and other membraneless condensates,
+    vesicles/endosomes (borderline "organelles"), vacuoles (small vacuoles exist in some
+    animal cells), cilia and the sperm flagellum (human sperm do have one). Decoys: a
+    plant-only organelle (chloroplast), a plant/fungal/bacterial structure (cell wall), an
+    organ (heart), a whole cell (red blood cell) and a molecule (haemoglobin). The
+    red-blood-cell note says it ejects its nucleus and mitochondria as it matures (true for
+    mammalian erythrocytes). Haemoglobin is ~5-6 nm across vs ~0.1-1 µm for the smallest
+    organelles (lysosomes, peroxisomes), hence the deliberately vague "far, far smaller".
+    Endosymbiosis timing: mitochondria arose roughly 1.5-2 billion years ago;
+    "more than a billion" is the safe rounding.

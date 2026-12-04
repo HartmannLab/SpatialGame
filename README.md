@@ -1,6 +1,6 @@
 # Spatial Visitors (working title)
 
-A cute browser game about spatial omics. Two aliens, Lumi and Nolo, study humans from orbit, and every round helps them zoom in, from planet Earth down to the DNA helix. The game has two modes:
+A cute browser game about spatial omics. Two aliens, Lumma and Noly, study humans from orbit, and every round helps them zoom in, from planet Earth down to the DNA helix. The game has two modes:
 - **Education**, for people new to the field
 - **Expert**, for researchers
 
@@ -19,7 +19,7 @@ Open `dist/index.html` in any browser. It's a single self-contained file: you ca
 
 ## Run from source
 
-Requires Node.js 22 or newer.
+Requires Node.js 24 or newer.
 
 ```bash
 npm install
@@ -27,9 +27,16 @@ npm run dev        # then open the printed localhost URL (add --host to try it o
 npm run build      # writes dist/index.html
 ```
 
+## Try it on a phone
+
+- **Same Wi-Fi:** run `npm run dev -- --host` and open the printed network URL on the phone.
+- **Android APK:** the GitHub Actions workflow "Android APK" builds a debug APK. Download the `spatial-visitors-apk` artifact and install it (allow installs from unknown sources). Locally, `npm run android:apk` does the same if JDK 21 and the Android SDK are installed.
+
 ## Review content
 
-Open the game, then follow **content review** at the bottom of the title screen (or add `#review` to the URL). The page lists every round with its answers, decoys, rarity tiers, notes and sources. Send corrections with the round id.
+Open the game, then follow **content review** at the bottom of the title screen (or add `#review` to the URL). The page lists every round with its answers, decoys, rarity tiers, notes and sources. Send corrections with the round id. In playtest builds, each round shows its id under the progress bar.
+
+For a shared review sheet, run `npm run review-sheet` and import `review/review-sheet.csv` into Google Sheets. It has one row per round, with columns for status (approved, corrected or rejected), what to change or why, and the reviewer's name.
 
 ## For contributors
 

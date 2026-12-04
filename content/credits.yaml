@@ -1,0 +1,9 @@
+# Shown on the credits screen (main menu). Reviewers named in round files (review.reviewed_by) are added automatically.
+design:
+  - "Loan Vulliard (labs of Felix Hartmann and Julio Saez-Rodriguez)"
+reviewers: []
+translation: []
+inspired_by:
+  - "Krillion"
+  - "CyteSeeing"
+implemented_with: "Claude Code"

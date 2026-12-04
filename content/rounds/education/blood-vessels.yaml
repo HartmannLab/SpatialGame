@@ -9,9 +9,9 @@ prompt:
 image: { generator: he-vessels, seed: 11, params: { vessels: 4, fat: 2 } }
 taps: 3
 reveal:
-  - speaker: lumi
+  - speaker: lumma
     text: { en: "Blood vessels are tubes lined by flat cells, often with bright red blood cells inside." }
-  - speaker: nolo
+  - speaker: noly
     text: { en: "And those big empty bubbles without red cells? Fat cells! The stain makes nuclei purple and most other things pink." }
 sources:
   - kind: synthetic

@@ -68,7 +68,8 @@ export async function playSpot(round: SpotRoundT, mount: HTMLElement): Promise<R
     }
   };
   draw(false);
-  mount.append(h("div", { class: "spot-wrap" }, canvas), counter);
+  const credit = "src" in round.image ? h("p", { class: "img-credit" }, `${t("images.credit")}: ${round.image.credit} (${round.image.license})`) : "";
+  mount.append(h("div", { class: "spot-wrap" }, canvas), credit, counter);
 
   return new Promise((resolve) => {
     let done = false;

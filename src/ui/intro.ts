@@ -1,21 +1,22 @@
-// Short, skippable intro: the UFO arrives, Lumi and Nolo explain why they need the player's help.
+// Short, skippable intro: the UFO arrives, Lumma and Noly explain why they need the player's help.
 // Shown automatically on the first visit; replayable from the title screen.
 import { sprite } from "../art/sprites";
+import { hostSprite, type Host } from "./host";
 import type { SpeakerT } from "../content/schema";
 import { t } from "../i18n";
-import { CHARACTERS, spriteId, type Mood } from "../story/characters";
+import { CHARACTERS, type Mood } from "../story/characters";
 import { clear, h } from "./dom";
 
 type IntroKey = "intro.1" | "intro.2" | "intro.3" | "intro.4" | "intro.5" | "intro.6" | "intro.7";
 
 const SCRIPT: { speaker: SpeakerT; key: IntroKey; mood: Mood }[] = [
-  { speaker: "nolo", key: "intro.1", mood: "wow" },
-  { speaker: "lumi", key: "intro.2", mood: "happy" },
-  { speaker: "nolo", key: "intro.3", mood: "happy" },
-  { speaker: "lumi", key: "intro.4", mood: "wow" },
-  { speaker: "nolo", key: "intro.5", mood: "sad" },
-  { speaker: "lumi", key: "intro.6", mood: "happy" },
-  { speaker: "nolo", key: "intro.7", mood: "wow" },
+  { speaker: "noly", key: "intro.1", mood: "wow" },
+  { speaker: "lumma", key: "intro.2", mood: "happy" },
+  { speaker: "noly", key: "intro.3", mood: "happy" },
+  { speaker: "lumma", key: "intro.4", mood: "wow" },
+  { speaker: "noly", key: "intro.5", mood: "sad" },
+  { speaker: "lumma", key: "intro.6", mood: "happy" },
+  { speaker: "noly", key: "intro.7", mood: "wow" },
 ];
 
 const SEEN_KEY = "labgame:introSeen";
@@ -41,10 +42,12 @@ export function showIntro(done: () => void): void {
   clear(root);
   window.scrollTo(0, 0);
 
-  const holders: Record<SpeakerT, HTMLElement> = { lumi: h("div", { class: "crew-member" }), nolo: h("div", { class: "crew-member" }) };
-  const setMood = (s: SpeakerT, mood: Mood) => holders[s].replaceChildren(sprite(spriteId(s, mood), 4));
-  setMood("lumi", "happy");
-  setMood("nolo", "happy");
+  const hosts: Record<SpeakerT, Host> = { lumma: hostSprite("lumma", "happy", 4), noly: hostSprite("noly", "happy", 4) };
+  const holders: Record<SpeakerT, HTMLElement> = {
+    lumma: h("div", { class: "crew-member" }, hosts.lumma.el),
+    noly: h("div", { class: "crew-member" }, hosts.noly.el),
+  };
+  const setMood = (s: SpeakerT, mood: Mood) => hosts[s].setMood(mood);
 
   const name = h("span", { class: "speaker" });
   const text = h("p", { class: "intro-text" });
@@ -56,7 +59,7 @@ export function showIntro(done: () => void): void {
     { class: "intro" },
     skip,
     h("div", { class: "intro-stage", "aria-hidden": "true" }, h("div", { class: "intro-ufo" }, sprite("ufo", 5)), sprite("earth", 6, "intro-earth")),
-    h("div", { class: "intro-crew" }, holders.lumi, holders.nolo),
+    h("div", { class: "intro-crew" }, holders.lumma, holders.noly),
     box,
   );
   root.append(scene);
@@ -88,19 +91,20 @@ export function showIntro(done: () => void): void {
     if (i >= SCRIPT.length) return finish();
     const line = SCRIPT[i];
     setMood(line.speaker, line.mood);
-    for (const s of ["lumi", "nolo"] as const) holders[s].classList.toggle("talking", s === line.speaker);
+    for (const s of ["lumma", "noly"] as const) holders[s].classList.toggle("talking", s === line.speaker);
     box.classList.toggle("from-right", CHARACTERS[line.speaker].side === "right");
     name.textContent = t(CHARACTERS[line.speaker].nameKey);
     full = t(line.key);
     text.textContent = "";
     let n = 0;
     typing = window.setInterval(() => {
-      text.textContent = full.slice(0, ++n);
+      n = Math.min(full.length, n + 2);
+      text.textContent = full.slice(0, n);
       if (n >= full.length) {
         clearInterval(typing);
         typing = 0;
       }
-    }, 22);
+    }, 16);
     hint.textContent = i === SCRIPT.length - 1 ? t("intro.start") : t("intro.tap");
   };
 

@@ -1,25 +1,33 @@
-// Name it: type one answer before the timer ends. Retries are allowed until time is up.
+// Name it. Single mode: type one answer before the timer ends (retries allowed until time is up).
+// Multi mode: name as many as you can before time runs out; distinct answers add up towards par.
 import type { NameRoundT, TierT } from "../content/schema";
 import { matchAnswer } from "../game/match";
-import { scoreName, TIER_POINTS } from "../game/scoring";
+import { scoreName, scoreNameMulti, TIER_POINTS } from "../game/scoring";
 import { lt, t } from "../i18n";
 import { h } from "../ui/dom";
 import { moodFor, replay, type RoundOutcome } from "./common";
 
 const SHOWN_PER_TIER = 10;
 
-function answerList(round: NameRoundT, chosen: number | null): HTMLElement {
+/** Every accepted answer by tier; the player's answers come first and are highlighted. */
+function answerList(round: NameRoundT, found: number[]): HTMLElement {
   const el = h("div", { class: "answer-list" });
-  if (chosen !== null) {
-    const a = round.answers[chosen];
+  const mine = new Set(found);
+  if (!round.multi && found.length) {
+    const a = round.answers[found[0]];
     el.append(h("p", { class: "your-answer" }, h("strong", {}, `${t("name.yourAnswer")}: ${a.canonical}`), a.note ? ` · ${lt(a.note)}` : ""));
+  } else if (round.multi) {
+    el.append(h("p", { class: "your-answer" }, h("strong", {}, t("name.youNamed", { n: mine.size }))));
   }
   for (const tier of [3, 2, 1] as TierT[]) {
-    const names = round.answers.filter((a) => a.tier === tier).map((a) => a.canonical);
-    if (!names.length) continue;
-    const shown = names.slice(0, SHOWN_PER_TIER).join(", ");
-    const more = names.length > SHOWN_PER_TIER ? ` ${t("name.more", { n: names.length - SHOWN_PER_TIER })}` : "";
-    el.append(h("p", { class: `tier-line tier-${tier}` }, h("span", { class: "tier-tag" }, `${t(`tier.${tier}`)} · ${TIER_POINTS[tier]}`), ` ${shown}${more}`));
+    const idx = round.answers.map((a, i) => (a.tier === tier ? i : -1)).filter((i) => i >= 0);
+    if (!idx.length) continue;
+    idx.sort((a, b) => Number(mine.has(b)) - Number(mine.has(a)));
+    const shown = idx.slice(0, Math.max(SHOWN_PER_TIER, idx.filter((i) => mine.has(i)).length));
+    const line = h("p", { class: `tier-line tier-${tier}` }, h("span", { class: "tier-tag" }, `${t(`tier.${tier}`)} · ${TIER_POINTS[tier]}`), " ");
+    shown.forEach((i, k) => line.append(k ? ", " : "", mine.has(i) ? h("strong", { class: "found" }, round.answers[i].canonical) : round.answers[i].canonical));
+    if (idx.length > shown.length) line.append(` ${t("name.more", { n: idx.length - shown.length })}`);
+    el.append(line);
   }
   return el;
 }
@@ -33,31 +41,41 @@ export function playName(round: NameRoundT, mount: HTMLElement): Promise<RoundOu
     autocorrect: "off",
     autocapitalize: "off",
     spellcheck: "false",
-    enterkeyhint: "go",
+    enterkeyhint: round.multi ? "next" : "go",
     "aria-label": t("name.placeholder"),
   });
   const go = h("button", { class: "btn primary", type: "submit" }, t("name.submit"));
   const form = h("form", { class: "name-form" }, input, go);
   const fill = h("div", { class: "timer-fill" });
-  const feedback = h("p", { class: "status" }, t("name.hint"));
+  const feedback = h("p", { class: "status" }, round.multi ? t("name.multiHint") : t("name.hint"));
+  const chips = h("div", { class: "found-chips" });
+  const tally = h("p", { class: "status tally" });
+  const doneBtn = h("button", { class: "btn secondary", type: "button" }, t("name.done"));
   mount.append(h("div", { class: "timer" }, fill), form, feedback);
+  if (round.multi) mount.append(tally, chips, h("div", { class: "actions" }, doneBtn));
   setTimeout(() => input.focus(), 50);
 
   return new Promise((resolve) => {
     const total = round.time_limit_s * 1000;
     const start = performance.now();
+    const found: number[] = [];
+    let points = 0;
     let done = false;
     let raf = 0;
 
-    const end = (idx: number | null, message: string, good: boolean) => {
+    const updateTally = () => (tally.textContent = t("name.tally", { n: found.length, points }));
+    if (round.multi) updateTally();
+
+    const end = (message: string, good: boolean) => {
       done = true;
       cancelAnimationFrame(raf);
       input.disabled = true;
       go.disabled = true;
+      doneBtn.remove();
       feedback.textContent = message;
       feedback.classList.add(good ? "good-text" : "bad-text");
-      const result = scoreName(round, idx);
-      resolve({ result, details: answerList(round, idx), mood: moodFor(result) });
+      const result = round.multi ? scoreNameMulti(round, found) : scoreName(round, found.length ? found[0] : null);
+      resolve({ result, details: answerList(round, found), mood: moodFor(result) });
     };
 
     const tick = () => {
@@ -65,23 +83,42 @@ export function playName(round: NameRoundT, mount: HTMLElement): Promise<RoundOu
       const left = total - (performance.now() - start);
       fill.style.width = `${Math.max(0, left / total) * 100}%`;
       fill.classList.toggle("hurry", left < 5000);
-      if (left <= 0) end(null, t("name.timeUp"), false);
+      if (left <= 0) end(t("name.timeUp"), found.length > 0);
       else raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
+
+    const reject = (message: string) => {
+      feedback.textContent = message;
+      replay(input, "shake");
+      input.select();
+    };
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       if (done || !input.value.trim()) return;
       const m = matchAnswer(round, input.value);
-      if (m.kind === "answer") {
-        const a = round.answers[m.index];
-        end(m.index, t("name.accepted", { answer: a.canonical, tier: t(`tier.${a.tier}`), points: TIER_POINTS[a.tier] }), true);
+      if (m.kind === "wrong") return reject(lt(round.wrong[m.index].note));
+      if (m.kind === "none") return reject(t("name.notFound"));
+      const a = round.answers[m.index];
+      const msg = t("name.accepted", { answer: a.canonical, tier: t(`tier.${a.tier}`), points: TIER_POINTS[a.tier] });
+      if (!round.multi) {
+        found.push(m.index);
+        end(msg, true);
         return;
       }
-      feedback.textContent = m.kind === "wrong" ? lt(round.wrong[m.index].note) : t("name.notFound");
-      replay(input, "shake");
-      input.select();
+      if (found.includes(m.index)) return reject(t("name.already"));
+      found.push(m.index);
+      points += TIER_POINTS[a.tier];
+      feedback.textContent = msg;
+      const chip = h("span", { class: `chip tier-${a.tier}` }, a.canonical);
+      chips.prepend(chip);
+      replay(chip, "pop");
+      updateTally();
+      input.value = "";
+      input.focus();
+      if (found.length === round.answers.length) end(t("pick.perfect"), true);
     });
+    doneBtn.addEventListener("click", () => !done && end(t("name.tally", { n: found.length, points }), found.length > 0));
   });
 }

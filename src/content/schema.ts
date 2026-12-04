@@ -25,8 +25,11 @@ export const FileImage = z.object({
   alt: Text,
   /** Attribution text exactly as the source asks for it. */
   credit: z.string().min(1),
-  /** SPDX-style licence id, e.g. "CC-BY-4.0". NonCommercial licences are not allowed. */
-  license: z.string().min(1).refine((l) => !/(^|-)NC(-|$)/i.test(l), "NonCommercial (NC) images can't be bundled"),
+  /**
+   * SPDX-style licence id, e.g. "CC-BY-4.0". NonCommercial images are allowed in the outreach edition
+   * but are tracked (see isCommercialOk and `npm run licences`) so a commercial edition can drop them.
+   */
+  license: z.string().min(1),
   /** Where the original came from. */
   source_url: z.url(),
   /** True if cropped, recoloured or otherwise adapted (target outlines drawn by the game don't count). */
@@ -52,7 +55,7 @@ export const Target = z.discriminatedUnion("shape", [
 ]);
 
 /** The two alien hosts. Education reveals are short dialogues between them. */
-export const Speaker = z.enum(["lumi", "nolo"]);
+export const Speaker = z.enum(["lumma", "noly"]);
 export const DialogueLine = z.object({ speaker: Speaker, text: Text });
 /** A neutral note (required in expert mode) or a dialogue (education mode). */
 export const Reveal = z.union([Text, z.array(DialogueLine).min(1)]);
@@ -114,6 +117,10 @@ export const NameRound = z.object({
   ...base,
   type: z.literal("name"),
   time_limit_s: z.number().int().min(5).max(120).default(25),
+  /** false: one answer counts (Krillion-style). true: name as many as you can before time runs out. */
+  multi: z.boolean().default(false),
+  /** Multi mode only: points needed for a full score (default 150). */
+  par_points: z.number().int().positive().optional(),
   answers: z.array(NameAnswer).min(1),
   wrong: z.array(WrongAnswer).default([]),
 });
@@ -148,6 +155,20 @@ export const Round = z
     }
   });
 
+/** Credits screen. Reviewers listed in round files are added automatically. */
+export const Credits = z.object({
+  design: z.array(z.string().min(1)).min(1),
+  reviewers: z.array(z.string().min(1)).default([]),
+  translation: z.array(z.string().min(1)).default([]),
+  inspired_by: z.array(z.string().min(1)).default([]),
+  implemented_with: z.string().min(1),
+});
+
+/** True for licences that also allow commercial use (everything except NonCommercial and "all rights reserved"). */
+export function isCommercialOk(license: string): boolean {
+  return !/(^|[-\s])NC([-\s]|$)/i.test(license) && !/non-?commercial|all rights reserved/i.test(license);
+}
+
 export const ScaleLevel = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   name: Text,
@@ -181,3 +202,4 @@ export type SpotRoundT = z.infer<typeof SpotRound>;
 export type RoundT = z.infer<typeof Round>;
 export type ScaleLevelT = z.infer<typeof ScaleLevel>;
 export type ScaleLadderT = z.infer<typeof ScaleLadder>;
+export type CreditsT = z.infer<typeof Credits>;

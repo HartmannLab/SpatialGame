@@ -1,0 +1,126 @@
+# Drafted by Claude (2026-12-04): second compartment for the user's "protein locations" seed.
+# Locations and reliability scores from HPA version 26.0, subcellular section, checked on 2026-12-04.
+# Needs review by a group member before it ships.
+id: protein-locations-nucleoli
+mode: expert
+type: pick
+status: draft
+topics: [subcellular-location, nucleus, proteins]
+prompt:
+  en: "According to the Human Protein Atlas, which of these proteins live mainly in the nucleoli (fibrillar centres and nucleolar rim included)?"
+candidates:
+  - id: npm1
+    label: { en: "NPM1 (nucleophosmin)" }
+    valid: true
+    tier: 1
+    note: { en: "Granular-component chaperone of ribosome assembly (HPA: nucleoli rim, plus nucleoplasm and nucleoli; Supported)." }
+  - id: fbl
+    label: { en: "FBL (fibrillarin)" }
+    valid: true
+    tier: 1
+    note: { en: "The methyltransferase of box C/D snoRNPs, a textbook nucleolar marker (HPA: nucleoli fibrillar center; Supported)." }
+  - id: ncl
+    label: { en: "NCL (nucleolin)" }
+    valid: true
+    tier: 2
+    note: { en: "Abundant nucleolar protein involved in rDNA transcription and pre-rRNA processing (HPA: nucleoli and nucleoli rim; Supported)." }
+  - id: mki67
+    label: { en: "MKI67 (Ki-67)" }
+    valid: true
+    tier: 2
+    note: { en: "The proliferation marker from every pathology panel coats the nucleolar rim in interphase, and the chromosomes in mitosis (HPA: nucleoli rim; Supported)." }
+  - id: polr1a
+    label: { en: "POLR1A" }
+    valid: true
+    tier: 2
+    note: { en: "Largest subunit of RNA polymerase I, which transcribes the rRNA genes (HPA: nucleoli fibrillar center; Enhanced)." }
+  - id: ubtf
+    label: { en: "UBTF (UBF)" }
+    valid: true
+    tier: 3
+    note: { en: "Upstream binding factor coats active rDNA repeats; HPA uses it as a fibrillar-centre marker (HPA: nucleoli fibrillar center; Enhanced)." }
+  - id: srrm2
+    label: { en: "SRRM2" }
+    valid: false
+    note: { en: "A nuclear speckle scaffold (HPA: nuclear speckles; Enhanced). Fun fact: the classic 'SC35' speckle antibody mainly recognises SRRM2." }
+  - id: pml
+    label: { en: "PML" }
+    valid: false
+    note: { en: "Builds its own namesake structures, PML bodies (HPA: nuclear bodies; Enhanced)." }
+  - id: coil
+    label: { en: "COIL (coilin)" }
+    valid: false
+    note: { en: "The Cajal body marker (HPA: nuclear bodies, with some nucleoplasm and fibrillar-centre signal as additional locations; Supported)." }
+  - id: lmnb1
+    label: { en: "LMNB1 (lamin B1)" }
+    valid: false
+    note: { en: "Lines the inner nuclear membrane as part of the lamina (HPA: nuclear membrane; Supported)." }
+  - id: hnrnpa1
+    label: { en: "HNRNPA1" }
+    valid: false
+    note: { en: "A pre-mRNA-binding protein spread through the nucleoplasm (HPA: nucleoplasm; Enhanced)." }
+reveal:
+  en: "The nucleus has many membraneless compartments. Nucleoli build ribosomes: rRNA genes are transcribed at the edge of the fibrillar centres, the transcripts are processed in the dense fibrillar component and subunits are assembled in the granular component, with a thin rim where proteins such as Ki-67 sit. Speckles, PML bodies and Cajal bodies are separate neighbours."
+sources:
+  - kind: database
+    label: "Human Protein Atlas v26.0: the nucleoli (substructures: nucleoli, fibrillar center, nucleoli rim; MKI67 at the rim, UBTF as fibrillar-centre marker)"
+    url: "https://www.proteinatlas.org/humanproteome/subcellular/nucleoli"
+  - kind: database
+    label: "Human Protein Atlas v26.0, subcellular: NPM1 (nucleoli rim; additional: nucleoplasm, nucleoli; Supported)"
+    url: "https://www.proteinatlas.org/ENSG00000181163-NPM1/subcellular"
+  - kind: database
+    label: "Human Protein Atlas v26.0, subcellular: FBL (nucleoli fibrillar center; additional: nucleoplasm; Supported)"
+    url: "https://www.proteinatlas.org/ENSG00000105202-FBL/subcellular"
+  - kind: database
+    label: "Human Protein Atlas v26.0, subcellular: NCL (nucleoli, nucleoli rim; Supported)"
+    url: "https://www.proteinatlas.org/ENSG00000115053-NCL/subcellular"
+  - kind: database
+    label: "Human Protein Atlas v26.0, subcellular: MKI67 (nucleoli rim; additional: nucleoplasm, mitotic chromosome; Supported)"
+    url: "https://www.proteinatlas.org/ENSG00000148773-MKI67/subcellular"
+  - kind: database
+    label: "Human Protein Atlas v26.0, subcellular: POLR1A (nucleoli fibrillar center; Enhanced)"
+    url: "https://www.proteinatlas.org/ENSG00000068654-POLR1A/subcellular"
+  - kind: database
+    label: "Human Protein Atlas v26.0, subcellular: UBTF (nucleoli fibrillar center; Enhanced)"
+    url: "https://www.proteinatlas.org/ENSG00000108312-UBTF/subcellular"
+  - kind: database
+    label: "Human Protein Atlas v26.0, subcellular: SRRM2 (nuclear speckles; Enhanced)"
+    url: "https://www.proteinatlas.org/ENSG00000167978-SRRM2/subcellular"
+  - kind: database
+    label: "Human Protein Atlas v26.0, subcellular: PML (nuclear bodies; Enhanced)"
+    url: "https://www.proteinatlas.org/ENSG00000140464-PML/subcellular"
+  - kind: database
+    label: "Human Protein Atlas v26.0, subcellular: COIL (nuclear bodies; additional: nucleoplasm, nucleoli fibrillar center; Supported)"
+    url: "https://www.proteinatlas.org/ENSG00000121058-COIL/subcellular"
+  - kind: database
+    label: "Human Protein Atlas v26.0, subcellular: LMNB1 (nuclear membrane; Supported)"
+    url: "https://www.proteinatlas.org/ENSG00000113368-LMNB1/subcellular"
+  - kind: database
+    label: "Human Protein Atlas v26.0, subcellular: HNRNPA1 (nucleoplasm; Enhanced)"
+    url: "https://www.proteinatlas.org/ENSG00000135486-HNRNPA1/subcellular"
+  - kind: literature
+    label: "Ilık et al. (2020) SON and SRRM2 are essential for nuclear speckle formation (the SC35 mAb mainly recognises SRRM2). eLife 9:e60579"
+    url: "https://doi.org/10.7554/eLife.60579"
+  - kind: literature
+    label: "Cuylen et al. (2016) Ki-67 acts as a biological surfactant to disperse mitotic chromosomes. Nature 535:308-312"
+    url: "https://doi.org/10.1038/nature18610"
+  - kind: literature
+    label: "Thul et al. (2017) A subcellular map of the human proteome. Science 356:eaal3321"
+    url: "https://doi.org/10.1126/science.aal3321"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    Second compartment for the protein-locations seed (the first round covers mitochondria).
+    Main locations and reliability from the HPA v26.0 API (scml/scal/relce) on 2026-12-04;
+    re-check on each release. HPA treats "nucleoli fibrillar center" and "nucleoli rim" as
+    substructures of the nucleoli, and the prompt says so explicitly. Only Enhanced or
+    Supported proteins. Subtle decoy: COIL has nucleolar fibrillar-centre signal as an
+    additional location and Cajal bodies often touch nucleoli, but HPA's main call is
+    nuclear bodies; drop it if the group finds it too mean. Rejected: LMNA (HPA main
+    location is nuclear speckles, odd, likely antibody-specific), SRSF2 (Approved only, and
+    nucleoplasm), SMN1 (nuclear bodies AND cytosol), NOLC1/TCOF1/NOP56/NOP58/DKC1 (valid
+    but obscure; swap in if the grid needs harder valid answers). Check the reveal's
+    tripartite nucleolus wording (FC / DFC / GC) and the NPM1 "granular-component" note.
+    Ki-67 at the nucleolar rim in interphase and on chromosomes in mitosis: HPA page plus
+    Cuylen et al. 2016.

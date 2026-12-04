@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { PALETTE, TEXT_SPRITES } from "../src/art/sprites";
 import { dailyPick, dateKey } from "../src/game/daily";
 import { matchAnswer, normalizeAnswer } from "../src/game/match";
-import { ladderIndex, resultTile, scoreName, scorePick, scoreSpot, sessionFraction } from "../src/game/scoring";
+import { ladderIndex, resultTile, scoreName, scoreNameMulti, scorePick, scoreSpot, sessionFraction } from "../src/game/scoring";
 import { hitTarget, pointInPolygon } from "../src/images/geometry";
 
 const nameRound = {
@@ -54,6 +54,12 @@ describe("scoring", () => {
     expect(scoreName({ id: "n", answers: nameRound.answers }, 0).fraction).toBeCloseTo(0.2);
     expect(scoreName({ id: "n", answers: nameRound.answers }, 2).fraction).toBe(1);
     expect(scoreName({ id: "n", answers: nameRound.answers }, null).points).toBe(0);
+  });
+  it("name (multi): distinct answers add up towards par", () => {
+    const round = { id: "m", answers: nameRound.answers, par_points: 100 };
+    expect(scoreNameMulti(round, [0, 1, 1]).points).toBe(35); // duplicates count once
+    expect(scoreNameMulti(round, [0, 1, 2]).fraction).toBe(0.85);
+    expect(scoreNameMulti({ ...round, par_points: 50 }, [0, 1, 2]).fraction).toBe(1); // capped
   });
   it("spot: score is capped by taps and targets", () => {
     expect(scoreSpot("s", 2, 3, 4).fraction).toBeCloseTo(2 / 3);

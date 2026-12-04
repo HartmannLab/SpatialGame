@@ -1,0 +1,147 @@
+# Drafted by Claude (2026-12-04). Real H&E tiles of normal colon vs colorectal adenocarcinoma, all by one
+# Wikimedia Commons author (CoRus13, CC BY-SA 4.0), so stain and camera are the same on both sides.
+# Originals in data/raw/commons/corus13/ (gitignored); game copies are square crops downscaled to 400 px.
+# Needs review by a group member before it ships.
+id: tumour-tiles
+mode: education
+type: pick
+status: draft
+topics: [histology, cancer]
+prompt:
+  en: "Real slices of the large intestine (colon), stained pink and purple (H&E). Healthy colon lining has tidy rows of tube-shaped glands dotted with pale, bubbly mucus cells. Which tiles show cancer?"
+candidates:
+  # --- valid: colorectal adenocarcinoma ---
+  - id: tumour-fat
+    image:
+      src: tumour-tiles/tumour-pt3.jpg
+      alt: { en: "H&E micrograph: round purple glands filled with debris, squeezed between large empty fat cells." }
+      credit: "CoRus13, \"Colorectal adenocarcinoma - pT3, high mag.1\", CC BY-SA 4.0, via Wikimedia Commons (cropped and resized; this version is also CC BY-SA 4.0)"
+      license: CC-BY-SA-4.0
+      source_url: "https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_-_pT3,_high_mag.1.jpg"
+      modified: true
+    valid: true
+    tier: 1
+    note: { en: "Cancer glands that have broken out into the fat around the colon, with dead-cell debris inside them." }
+  - id: tumour-muscle
+    image:
+      src: tumour-tiles/tumour-pt2.jpg
+      alt: { en: "H&E micrograph: small, irregular purple glands with debris, scattered through streaming pink tissue." }
+      credit: "CoRus13, \"Colorectal adenocarcinoma - pT2, intermed. mag.\", CC BY-SA 4.0, via Wikimedia Commons (cropped and resized; this version is also CC BY-SA 4.0)"
+      license: CC-BY-SA-4.0
+      source_url: "https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_-_pT2,_intermed._mag.jpg"
+      modified: true
+    valid: true
+    tier: 1
+    note: { en: "Cancer glands scattered through the pink muscle wall of the colon, where glands don't belong." }
+  - id: tumour-cribriform
+    image:
+      src: tumour-tiles/tumour-cribriform.jpg
+      alt: { en: "H&E micrograph: a crowded purple sheet of cells punched with many round holes." }
+      credit: "CoRus13, \"Colorectal adenocarcinoma - cribriform pattern, intermed. mag.\", CC BY-SA 4.0, via Wikimedia Commons (cropped and resized; this version is also CC BY-SA 4.0)"
+      license: CC-BY-SA-4.0
+      source_url: "https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_-_cribriform_pattern,_intermed._mag.jpg"
+      modified: true
+    valid: true
+    tier: 2
+    note: { en: "Cancer cells growing as a crowded sheet full of holes (a 'cribriform', sieve-like pattern), with no tidy glands left." }
+  - id: tumour-lowgrade
+    image:
+      src: tumour-tiles/tumour-lowgrade.jpg
+      alt: { en: "H&E micrograph: long, branching purple glands with dark, crowded nuclei and few pale cells." }
+      credit: "CoRus13, \"Low-grade colorectal adenocarcinoma, intermed. mag.\", CC BY-SA 4.0, via Wikimedia Commons (cropped and resized; this version is also CC BY-SA 4.0)"
+      license: CC-BY-SA-4.0
+      source_url: "https://commons.wikimedia.org/wiki/File:Low-grade_colorectal_adenocarcinoma,_intermed._mag.jpg"
+      modified: true
+    valid: true
+    tier: 3
+    note: { en: "A low-grade cancer: the glands are still tube-like, but crowded and branching, with dark, stacked nuclei and hardly any mucus cells." }
+  # --- decoys: normal colon mucosa ---
+  - id: normal-a
+    image:
+      src: tumour-tiles/normal-intermed-a.jpg
+      alt: { en: "H&E micrograph: straight, evenly spaced glands running down from the surface, full of pale round cells." }
+      credit: "CoRus13, \"Colon, intermed. mag.\", CC BY-SA 4.0, via Wikimedia Commons (cropped and resized; this version is also CC BY-SA 4.0)"
+      license: CC-BY-SA-4.0
+      source_url: "https://commons.wikimedia.org/wiki/File:Colon,_intermed._mag.jpg"
+      modified: true
+    valid: false
+    note: { en: "Healthy colon lining: straight, evenly spaced glands (crypts) packed with pale goblet cells that make mucus." }
+  - id: normal-b
+    image:
+      src: tumour-tiles/normal-intermed-b.jpg
+      alt: { en: "H&E micrograph: rows of parallel test-tube-shaped glands full of pale round cells, resting on a thin pink band." }
+      credit: "CoRus13, \"Colon, intermed. mag.\", CC BY-SA 4.0, via Wikimedia Commons (cropped and resized; this version is also CC BY-SA 4.0)"
+      license: CC-BY-SA-4.0
+      source_url: "https://commons.wikimedia.org/wiki/File:Colon,_intermed._mag.jpg"
+      modified: true
+    valid: false
+    note: { en: "Healthy colon: the crypts end neatly at the bottom of the lining, like test tubes in a rack." }
+  - id: normal-c
+    image:
+      src: tumour-tiles/normal-high-a.jpg
+      alt: { en: "H&E micrograph, close up: parallel glands lined by one row of cells, with many pale mucus cells." }
+      credit: "CoRus13, \"Colon, high mag.\", CC BY-SA 4.0, via Wikimedia Commons (cropped and resized; this version is also CC BY-SA 4.0)"
+      license: CC-BY-SA-4.0
+      source_url: "https://commons.wikimedia.org/wiki/File:Colon,_high_mag.jpg"
+      modified: true
+    valid: false
+    note: { en: "Healthy colon, close up: one neat row of cells per gland, with small nuclei at the bottom and pale mucus above." }
+  - id: normal-d
+    image:
+      src: tumour-tiles/normal-high-b.jpg
+      alt: { en: "H&E micrograph, close up: round glands cut across, each a ring of pale mucus cells, between purple connective tissue." }
+      credit: "CoRus13, \"Colon, high mag.\", CC BY-SA 4.0, via Wikimedia Commons (cropped and resized; this version is also CC BY-SA 4.0)"
+      license: CC-BY-SA-4.0
+      source_url: "https://commons.wikimedia.org/wiki/File:Colon,_high_mag.jpg"
+      modified: true
+    valid: false
+    note: { en: "Healthy colon: glands cut across look like little flowers of pale goblet cells." }
+reveal:
+  - speaker: lumma
+    text: { en: "Healthy colon glands line up like test tubes, packed with pale goblet cells that make mucus." }
+  - speaker: noly
+    text: { en: "Cancer glands lose that order: crowded, oddly shaped, with dark nuclei, and they push into places they don't belong, like muscle and fat!" }
+sources:
+  - kind: website
+    label: "CoRus13, \"Colorectal adenocarcinoma - pT3, high mag.1\" (own work, CC BY-SA 4.0), Wikimedia Commons"
+    url: "https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_-_pT3,_high_mag.1.jpg"
+    note: "Author's description: adenocarcinoma in pericolonic fat, pT3. Original 4272x2848; crop x 342-2692, y 285-2635."
+  - kind: website
+    label: "CoRus13, \"Colorectal adenocarcinoma - pT2, intermed. mag.\" (own work, CC BY-SA 4.0), Wikimedia Commons"
+    url: "https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_-_pT2,_intermed._mag.jpg"
+    note: "Author's description: adenocarcinoma invading the muscularis propria, pT2. Original 4272x2848; crop x 1282-2991, y 285-1994."
+  - kind: website
+    label: "CoRus13, \"Colorectal adenocarcinoma - cribriform pattern, intermed. mag.\" (own work, CC BY-SA 4.0), Wikimedia Commons"
+    url: "https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_-_cribriform_pattern,_intermed._mag.jpg"
+    note: "Original 4272x2848; crop x 2350-4059, y 285-1994."
+  - kind: website
+    label: "CoRus13, \"Low-grade colorectal adenocarcinoma, intermed. mag.\" (own work, CC BY-SA 4.0), Wikimedia Commons"
+    url: "https://commons.wikimedia.org/wiki/File:Low-grade_colorectal_adenocarcinoma,_intermed._mag.jpg"
+    note: "Author's description: tumour on the right, normal mucosa on the left. Only the right part is used: original 4272x2848; crop x 2350-4144, y 57-1851."
+  - kind: website
+    label: "CoRus13, \"Colon, intermed. mag.\" (own work, CC BY-SA 4.0; normal colon), Wikimedia Commons"
+    url: "https://commons.wikimedia.org/wiki/File:Colon,_intermed._mag.jpg"
+    note: "Two crops of a 4272x2848 original: x 769-2478, y 285-1994 (normal-a) and x 2478-4187, y 570-2279 (normal-b)."
+  - kind: website
+    label: "CoRus13, \"Colon, high mag.\" (own work, CC BY-SA 4.0; normal colon), Wikimedia Commons"
+    url: "https://commons.wikimedia.org/wiki/File:Colon,_high_mag.jpg"
+    note: "Two crops of a 4272x2848 original: x 0-2136, y 712-2848 (normal-c) and x 2136-4272, y 285-2421 (normal-d)."
+  - kind: literature
+    label: "Fleming M et al. (2012) Colorectal carcinoma: Pathologic aspects. J Gastrointest Oncol 3:153-173"
+    url: "https://doi.org/10.3978/j.issn.2078-6891.2012.030"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    Licences verified on each Commons file page and through the Commons API on 2026-12-04: all six files are
+    "own work" by CoRus13, CC BY-SA 4.0, H&E, with the author's own diagnosis in the description (normal colon
+    vs colorectal adenocarcinoma, with pT stage). CC BY-SA: the cropped tiles must stay CC BY-SA 4.0, and the
+    credit says so. I did not use the Kather NCT-CRC-HE-100K tiles suggested in docs/image-sources.md: they are
+    only available as a bulk zip on Zenodo, which was out of scope. Using one author for both classes avoids
+    colour or camera cues. A pathologist should confirm: (1) every tumour crop shows tumour only (the low-grade
+    original has normal mucosa on its left third; my crop starts at 55% of the width); (2) the normal crops show
+    no dysplasia; (3) tiers: glands in fat and in muscle are the easiest for laypeople (tier 1), the cribriform
+    sheet is tier 2, and the low-grade glands are tier 3 because they still look tube-like. Possible giveaway:
+    one normal tile (normal-a) shows the gut surface with white space at the top, which no tumour tile has. The tiles are 85 to 126 KB
+    each (fine texture compresses poorly), about 870 KB for the round; re-encode at lower quality if the build
+    gets too large. Two decoys come from each of the two normal photographs.

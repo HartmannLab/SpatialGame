@@ -1,0 +1,128 @@
+# Drafted by Claude (2026-12-04) from the user's seed (Eiffel Tower, killer whale, James Bond's car vs Brad Pitt, newborn giraffe).
+# Needs review by a group member before it ships.
+id: dna-length
+mode: education
+type: pick
+status: draft
+topics: [dna, scale, cell-biology]
+prompt:
+  en: "Unwind all the DNA packed inside just one of your cells and stretch it into a single thread. Which of these measure more than that thread? Compare the height or length given in brackets."
+candidates:
+  - id: eiffel-tower
+    label: { en: "The Eiffel Tower (height)" }
+    valid: true
+    tier: 1
+    note: { en: "330 m tall with its antennas: more than 150 times longer than the DNA thread from one cell." }
+  - id: t-rex
+    label: { en: "A T. rex skeleton (length)" }
+    valid: true
+    tier: 1
+    note: { en: "The most complete T. rex skeleton ever found is about 12 m long, nose to tail." }
+  - id: killer-whale
+    label: { en: "An adult killer whale (length)" }
+    valid: true
+    tier: 2
+    note: { en: "Adults are about 7 to 8 m long. Even a newborn killer whale is already 2 to 2.4 m!" }
+  - id: adult-giraffe
+    label: { en: "An adult giraffe (height)" }
+    valid: true
+    tier: 2
+    note: { en: "Adult giraffes stand roughly 4 to 5.5 m tall: about twice the DNA thread, or more." }
+  - id: bond-car
+    label: { en: "James Bond's car (length)" }
+    valid: true
+    tier: 3
+    note: { en: "His famous silver 1960s sports car is about 4.6 m long: more than twice the DNA thread." }
+  - id: brad-pitt
+    label: { en: "Brad Pitt (height)" }
+    valid: false
+    note: { en: "About 1.80 m tall. A good height, but the DNA from a single one of his cells is longer!" }
+  - id: newborn-giraffe
+    label: { en: "A newborn giraffe (height)" }
+    valid: false
+    note: { en: "About 1.8 m tall on its first day: so close! The DNA thread wins by a whisker." }
+  - id: emperor-penguin
+    label: { en: "An emperor penguin (height)" }
+    valid: false
+    note: { en: "The tallest penguin alive, but only about 1.1 m when standing." }
+  - id: baguette
+    label: { en: "A French baguette (length)" }
+    valid: false
+    note: { en: "Usually 55 to 65 cm long. You would need more than three baguettes end to end to match one cell's DNA." }
+  - id: newborn-baby
+    label: { en: "A newborn human baby (length)" }
+    valid: false
+    note: { en: "About 50 cm long, yet a single one of its cells holds about 2 m of DNA: four times the whole baby!" }
+reveal:
+  - speaker: noly
+    text: { en: "Surprise! Each Earthling cell hides about 2 metres of DNA. That beats a newborn giraffe standing tall!" }
+  - speaker: lumma
+    text: { en: "And it's all neatly folded into a nucleus less than a hundredth of a millimetre wide. Now that's tidy packing!" }
+sources:
+  - kind: database
+    label: "BioNumbers BNID 108957: human genome length, 2 m per cell (3 × 10^9 bp × 0.34 nm per bp × 2 copies)"
+    url: "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=108957"
+  - kind: literature
+    label: "Watson & Crick (1953) Molecular structure of nucleic acids: a structure for deoxyribose nucleic acid (3.4 Å per base pair). Nature 171:737-738"
+    url: "https://doi.org/10.1038/171737a0"
+  - kind: literature
+    label: "Nurk et al. (2022) The complete sequence of a human genome (T2T-CHM13, 3.055 Gbp haploid). Science 376:44-53"
+    url: "https://doi.org/10.1126/science.abj6987"
+  - kind: database
+    label: "BioNumbers BNID 109953: diameter of a typical mammalian nucleus, 5-10 µm"
+    url: "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=109953"
+  - kind: website
+    label: "Official Eiffel Tower website: from 300 to 330 metres, the story of the tower's height"
+    url: "https://www.toureiffel.paris/en/news/history-and-culture/300-330-meters-story-towers-height"
+  - kind: website
+    label: "Field Museum: How well do you know SUE? (40.5 feet, about 12.3 m long)"
+    url: "https://www.fieldmuseum.org/blog/how-well-do-you-know-sue"
+  - kind: website
+    label: "Animal Diversity Web: Orcinus orca (adult males ~8 m, females ~7 m; newborns 2-2.4 m)"
+    url: "https://animaldiversity.org/accounts/Orcinus_orca/"
+  - kind: website
+    label: "NOAA Fisheries: killer whale species page (up to 32 feet)"
+    url: "https://www.fisheries.noaa.gov/species/killer-whale"
+  - kind: website
+    label: "San Diego Zoo Wildlife Alliance: giraffe (females up to 4.3 m, males up to 5.5 m, 1.8 m at birth)"
+    url: "https://animals.sandiegozoo.org/animals/giraffe"
+  - kind: website
+    label: "Wikipedia: specifications of the 1964 James Bond film car (saloon length 4,570 mm)"
+    url: "https://en.wikipedia.org/wiki/Aston_Martin_DB5"
+  - kind: website
+    label: "IMDb biography: Brad Pitt, 5 ft 11 in (1.80 m)"
+    url: "https://m.imdb.com/name/nm0000093/bio"
+  - kind: website
+    label: "Wikipedia: emperor penguin (measured standing height up to ~1.1 m)"
+    url: "https://en.wikipedia.org/wiki/Emperor_penguin"
+  - kind: website
+    label: "France.fr: Object of desire, the baguette (55 to 65 cm)"
+    url: "https://www.france.fr/en/article/object-of-desire-the-baguette/"
+  - kind: database
+    label: "WHO Child Growth Standards: length-for-age (median length at birth about 49-50 cm)"
+    url: "https://www.who.int/tools/child-growth-standards/standards/length-height-for-age"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    The number (about 2 m) is kept out of the prompt and given in the reveal. DNA length:
+    BNID 108957 uses 3 × 10^9 bp × 0.34 nm × 2 = 2.04 m; with the T2T genome (3.055 Gbp
+    haploid) a diploid cell holds about 6.0-6.1 Gbp, i.e. 2.05-2.08 m. Caveats a pedant
+    could raise: a cell that has copied its DNA before dividing (G2) holds about 4 m; sperm
+    and eggs hold about 1 m; red blood cells hold none. The prompt says "one of your cells"
+    and the reveal says "each Earthling cell" for simplicity; tighten the wording if the
+    group prefers. To survive the G2 objection, valid items are above ~4.1 m (the Bond car
+    is 4.57 m), except perhaps small adult female giraffes (San Diego Zoo: females "up to
+    4.3 m", males up to 5.5 m). The adult giraffe is kept as a fun pair with the newborn
+    giraffe; swap it for a bus if the G2 point matters for an outreach audience. Labels give the dimension to compare (height
+    or length) so "longer or taller" is never ambiguous. Deliberate near-miss decoys (the
+    user's): Brad Pitt (1.80 m as listed on IMDb; celebrity heights are not official
+    measurements) and the newborn giraffe (1.8 m per San Diego Zoo; individual calves range
+    from about 1.6 m to 2 m, so "wins by a whisker" is about the typical calf). Other
+    decoys are far below 2 m. James Bond's car: the note avoids the brand (company-free
+    policy); the note is about the 1964 film car (4.57 m). Other Bond cars are also well
+    over 2 m long, but a pedant could pick a different one. Emperor penguin standing height is reported from
+    ~1.0 to 1.3 m depending on the source; all well below 2 m. WHO median birth length is
+    49.9 cm (boys) and 49.1 cm (girls), in the linked tables. "A single one of its cells"
+    means a typical cell with a nucleus (red blood cells have no DNA). Brad Pitt is a real person named
+    only as a height comparison (user's choice); he does not appear in the reveal.

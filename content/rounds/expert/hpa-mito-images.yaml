@@ -1,0 +1,160 @@
+# Drafted by Claude (2026-12-04). First real images: Human Protein Atlas subcellular IF (CC BY 4.0).
+# Originals in data/raw/hpa/ (gitignored); game copies cropped to a ~half-width square and downscaled to 400 px.
+# Needs review by a group member before it ships.
+id: hpa-mito-images
+mode: expert
+type: pick
+status: draft
+topics: [subcellular, protein-localisation, imaging]
+prompt:
+  en: "Human Protein Atlas immunofluorescence of cultured human cells. Green = the protein of interest, blue = nucleus (DAPI), red = microtubules; green on red looks yellow, green on blue looks cyan. Which images show a mitochondrial protein?"
+candidates:
+  # --- valid: mitochondria ---
+  - id: tomm20
+    image:
+      src: hpa-mito-images/tomm20-u251mg.jpg
+      alt: { en: "Fluorescence micrograph of cultured cells: blue nuclei, faint red microtubules, bright green branching threads spread through the cytoplasm." }
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000173726-TOMM20/subcellular"
+      modified: true
+    valid: true
+    tier: 1
+    note: { en: "TOMM20, import receptor of the outer mitochondrial membrane. Mitochondria (U-251MG cells): a branching network of threads through the cytoplasm." }
+  - id: cs
+    image:
+      src: hpa-mito-images/cs-u2os.jpg
+      alt: { en: "Fluorescence micrograph of cultured cells: blue nuclei, red microtubules, green threads packed around each nucleus and reaching into the cytoplasm." }
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000062485-CS/subcellular"
+      modified: true
+    valid: true
+    tier: 1
+    note: { en: "Citrate synthase (CS), first enzyme of the TCA cycle, in the mitochondrial matrix. Mitochondria (U2OS cells): a dense tubular network around the nucleus." }
+  - id: hspd1
+    image:
+      src: hpa-mito-images/hspd1-a431.jpg
+      alt: { en: "Fluorescence micrograph of tightly packed cells: large blue nuclei, strong red microtubules, thin green threads forming rings around the nuclei." }
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000144381-HSPD1/subcellular"
+      modified: true
+    valid: true
+    tier: 2
+    note: { en: "HSPD1 (HSP60), chaperonin of the mitochondrial matrix. Mitochondria (A-431 cells): in these compact, crowded cells the network shows as thin threads ringing the nucleus." }
+  - id: tfam
+    image:
+      src: hpa-mito-images/tfam-u2os.jpg
+      alt: { en: "Fluorescence micrograph of cultured cells: blue nuclei, red microtubules, many small green dots lined up in the cytoplasm around the nuclei." }
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000108064-TFAM/subcellular"
+      modified: true
+    valid: true
+    tier: 3
+    note: { en: "TFAM, which packages mitochondrial DNA into nucleoids. Mitochondria (U2OS cells): beaded dots along the network rather than continuous threads." }
+  # --- decoys: other compartments ---
+  - id: nop56
+    image:
+      src: hpa-mito-images/nop56-u2os.jpg
+      alt: { en: "Fluorescence micrograph of cultured cells: blue nuclei with a few small green dots inside them, red microtubules filling the cytoplasm." }
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000101361-NOP56/subcellular"
+      modified: true
+    valid: false
+    note: { en: "NOP56, a box C/D snoRNP protein. Nucleoli (HPA: nucleoli fibrillar center), U2OS cells: green dots inside the nucleus, none in the cytoplasm." }
+  - id: golgb1
+    image:
+      src: hpa-mito-images/golgb1-u251mg.jpg
+      alt: { en: "Fluorescence micrograph of cultured cells: blue nuclei, dense red microtubules, a compact cluster of green dots and rings next to each nucleus." }
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000173230-GOLGB1/subcellular"
+      modified: true
+    valid: false
+    note: { en: "GOLGB1 (giantin). Golgi apparatus (U-251MG cells): a compact cap on one side of the nucleus, not a network spread through the cytoplasm." }
+  - id: canx
+    image:
+      src: hpa-mito-images/canx-u2os.jpg
+      alt: { en: "Fluorescence micrograph of cultured cells: blue nuclei outlined by a thin green rim, a fine green and yellow lace filling the cytoplasm, red microtubules." }
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000127022-CANX/subcellular"
+      modified: true
+    valid: false
+    note: { en: "Calnexin (CANX). Endoplasmic reticulum (U2OS cells): a fine lace through the cytoplasm that also rims the nucleus, because the nuclear envelope is continuous with the ER." }
+  - id: nup153
+    image:
+      src: hpa-mito-images/nup153-u251mg.jpg
+      alt: { en: "Fluorescence micrograph of cultured cells: blue-green nuclei with a bright cyan outline and fine dots on their surface, red microtubules in the cytoplasm." }
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000124789-NUP153/subcellular"
+      modified: true
+    valid: false
+    note: { en: "NUP153, a protein of the nuclear pore basket. Nuclear membrane (U-251MG cells): a rim and pore dots on the nucleus (green on blue shows as cyan)." }
+reveal:
+  en: "In immunofluorescence, mitochondria look like threads or a branching network spread through the cytoplasm, often densest around the nucleus. Matrix and membrane proteins (TOMM20, citrate synthase, HSP60) outline the whole network; TFAM, which binds mitochondrial DNA, shows beaded nucleoids along it. The decoys: nucleoli (dots inside the nucleus), Golgi (a compact cap beside the nucleus), ER (a fine lace continuous with the nuclear envelope) and nuclear membrane (a rim around the nucleus). Images: Human Protein Atlas v26, CC BY 4.0, cropped and downscaled."
+sources:
+  - kind: website
+    label: "Human Protein Atlas, licence and citation guidelines (CC BY 4.0; image credit: Human Protein Atlas)"
+    url: "https://www.proteinatlas.org/about/licence"
+  - kind: literature
+    label: "Thul PJ et al. (2017) A subcellular map of the human proteome. Science 356:eaal3321"
+    url: "https://doi.org/10.1126/science.aal3321"
+  - kind: database
+    label: "Human Protein Atlas v26: TOMM20 (ENSG00000173726), subcellular, U-251MG"
+    url: "https://v26.proteinatlas.org/ENSG00000173726-TOMM20/subcellular"
+    note: "Gene reliability Enhanced, location Mitochondria. Antibody CAB005585. Original image https://images.proteinatlas.org/5585/666_G5_1_blue_red_green.jpg (2048 px); crop x 164-1270, y 164-1270, downscaled to 400 px."
+  - kind: database
+    label: "Human Protein Atlas v26: CS (ENSG00000062485), subcellular, U2OS"
+    url: "https://v26.proteinatlas.org/ENSG00000062485-CS/subcellular"
+    note: "Gene reliability Enhanced, location Mitochondria. Antibody HPA038460. Original image https://images.proteinatlas.org/38460/492_D3_2_blue_red_green.jpg (2048 px); crop x 0-1065, y 123-1188, downscaled to 400 px."
+  - kind: database
+    label: "Human Protein Atlas v26: HSPD1 (ENSG00000144381), subcellular, A-431"
+    url: "https://v26.proteinatlas.org/ENSG00000144381-HSPD1/subcellular"
+    note: "Gene reliability Enhanced, location Mitochondria. Antibody HPA001523. Original image https://images.proteinatlas.org/1523/30_C6_1_blue_red_green.jpg (1728 px); crop x 829-1728, y 829-1728, downscaled to 400 px."
+  - kind: database
+    label: "Human Protein Atlas v26: TFAM (ENSG00000108064), subcellular, U2OS"
+    url: "https://v26.proteinatlas.org/ENSG00000108064-TFAM/subcellular"
+    note: "Gene reliability Enhanced, location Mitochondria. Antibody HPA063684. Original image https://images.proteinatlas.org/63684/1156_F1_1_blue_red_green.jpg (2048 px); crop x 922-1946, y 717-1741, downscaled to 400 px."
+  - kind: database
+    label: "Human Protein Atlas v26: NOP56 (ENSG00000101361), subcellular, U2OS"
+    url: "https://v26.proteinatlas.org/ENSG00000101361-NOP56/subcellular"
+    note: "Gene reliability Enhanced, location Nucleoli fibrillar center. Antibody HPA049918. Original image https://images.proteinatlas.org/49918/736_G9_1_blue_red_green.jpg (2048 px); crop x 0-1024, y 410-1434, downscaled to 400 px."
+  - kind: database
+    label: "Human Protein Atlas v26: GOLGB1 (ENSG00000173230), subcellular, U-251MG"
+    url: "https://v26.proteinatlas.org/ENSG00000173230-GOLGB1/subcellular"
+    note: "Gene reliability Enhanced, location Golgi apparatus. Antibody HPA011008. Original image https://images.proteinatlas.org/11008/52_G2_1_blue_red_green.jpg (1728 px); crop x 0-950, y 35-985, downscaled to 400 px."
+  - kind: database
+    label: "Human Protein Atlas v26: CANX (ENSG00000127022), subcellular, U2OS"
+    url: "https://v26.proteinatlas.org/ENSG00000127022-CANX/subcellular"
+    note: "Gene reliability Enhanced, location Endoplasmic reticulum. Antibody HPA009433. Original image https://images.proteinatlas.org/9433/47_H6_1_blue_red_green.jpg (1728 px); crop x 35-934, y 86-985, downscaled to 400 px."
+  - kind: database
+    label: "Human Protein Atlas v26: NUP153 (ENSG00000124789), subcellular, U-251MG"
+    url: "https://v26.proteinatlas.org/ENSG00000124789-NUP153/subcellular"
+    note: "Gene reliability Enhanced, location Nuclear membrane. Antibody HPA027897. Original image https://images.proteinatlas.org/27897/273_C8_1_blue_red_green.jpg (2048 px); crop x 676-1700, y 922-1946, downscaled to 400 px."
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    Images: HPA v26 subcellular IF composites ("blue_red_green": blue = DAPI nucleus, red = anti-tubulin
+    microtubules, green = target protein; the yellow ER channel is not in these composites), checked in the
+    HPA XML channel list and the licence page on 2026-12-04. All eight genes have IF reliability Enhanced
+    and a single main location (no additional locations), via the HPA API. Each image was cropped to a
+    square of about half the field (to show 2 to 5 cells large enough on a phone) and downscaled to 400 px
+    JPEG with sips, so modified: true; crop boxes are in the source notes, originals in data/raw/hpa/.
+    TOMM20 and NOP56 images come from antibodies whose own validation is "supported" (gene-level reliability is
+    Enhanced); the other six antibodies are "enhanced". Check: (1) Tiers: TOMM20 and CS are textbook networks
+    (tier 1); HSPD1 in crowded A-431 cells is a thinner perinuclear ring (tier 2); TFAM shows beaded nucleoids
+    that could be read as vesicles (tier 3). (2) Fairness of decoys: Golgi (compact, juxtanuclear) and ER
+    (reticular, yellow where it overlaps microtubules) are the subtle ones; confirm they are unambiguous at
+    phone size. (3) Attribution: HPA asks for a visible credit with the image plus a versioned URL. The credit
+    text deliberately omits the gene name so it can be shown during the round without giving the answer away;
+    the per-image versioned URL is in source_url (it contains the gene symbol, so show it only in the reveal or
+    on the credits screen). The credits screen currently lists credit + licence only and dedups identical lines,
+    so the eight images collapse to one HPA line without their URLs: the app should also list source_url there.
+    (4) v26.proteinatlas.org currently redirects to www.proteinatlas.org (v26 is the current release); the
+    versioned URL is what HPA asks for and should keep working after v27.

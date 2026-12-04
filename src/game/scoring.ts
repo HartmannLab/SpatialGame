@@ -34,6 +34,15 @@ export function scoreName(round: Pick<NameRoundT, "id" | "answers">, answerIndex
   return { roundId: round.id, type: "name", points, maxPoints, fraction: points / maxPoints };
 }
 
+export const DEFAULT_PAR_POINTS = 150;
+
+/** Name as many as you can: distinct accepted answers add up; reaching par gives a full score. */
+export function scoreNameMulti(round: Pick<NameRoundT, "id" | "answers" | "par_points">, answerIndices: number[]): RoundResult {
+  const par = round.par_points ?? DEFAULT_PAR_POINTS;
+  const points = [...new Set(answerIndices)].reduce((sum, i) => sum + TIER_POINTS[round.answers[i].tier], 0);
+  return { roundId: round.id, type: "name", points, maxPoints: par, fraction: Math.min(1, points / par) };
+}
+
 /** Spot the region: each distinct target hit counts, up to the number of taps. */
 export function scoreSpot(roundId: string, hits: number, taps: number, targetCount: number): RoundResult {
   const reachable = Math.max(1, Math.min(taps, targetCount));

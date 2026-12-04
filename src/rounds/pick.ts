@@ -40,7 +40,9 @@ export function playPick(round: PickRoundT, mount: HTMLElement): Promise<RoundOu
     buttons.set(c.id, btn);
     grid.append(btn);
   }
-  mount.append(usesMultiplex ? legend() : "", grid, status, h("div", { class: "actions" }, stopBtn));
+  const credits = [...new Set(order.flatMap((c) => (c.image && "src" in c.image ? [`${c.image.credit} (${c.image.license})`] : [])))];
+  const creditLine = credits.length ? h("p", { class: "img-credit" }, `${t("images.credit")}: ${credits.join("; ")}`) : "";
+  mount.append(usesMultiplex ? legend() : "", grid, creditLine, status, h("div", { class: "actions" }, stopBtn));
 
   return new Promise((resolve) => {
     const finish = (busted: boolean, message: string) => {

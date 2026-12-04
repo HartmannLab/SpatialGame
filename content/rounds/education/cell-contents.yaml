@@ -54,9 +54,9 @@ candidates:
     valid: false
     note: { en: "That's how plants capture sunlight. Humans can't photosynthesise, sadly." }
 reveal:
-  - speaker: lumi
+  - speaker: lumma
     text: { en: "Human cells are tiny bags of membrane, packed with proteins, RNA and small molecules." }
-  - speaker: nolo
+  - speaker: noly
     text: { en: "Odd detail: counted one by one, most of their cells are red blood cells, with no nucleus and no mitochondria at all!" }
 sources:
   - kind: textbook

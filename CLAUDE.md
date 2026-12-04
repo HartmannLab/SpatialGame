@@ -1,6 +1,6 @@
 # LabGame: a spatial omics edugame
 
-A side project of a Spatial Omics research group (the Hartmann Lab). It is a cute browser game played on phones. Two aliens, Lumi and Nolo, study human biology from space ("spatial" pun), and the player, as their citizen scientist, helps them zoom in from planet Earth down to molecules. Krillion inspired one idea: rarer valid answers score more. The rest is our own design.
+A side project of a Spatial Omics research group (the Hartmann Lab). It is a cute browser game played on phones. Two aliens, Lumma and Noly, study human biology from space ("spatial" pun), and the player, as their citizen scientist, helps them zoom in from planet Earth down to molecules. Krillion inspired one idea: rarer valid answers score more. The rest is our own design.
 
 - **Education mode** is for people outside the field.
 - **Expert mode** is for spatial omics researchers.
@@ -26,6 +26,9 @@ npm run typecheck      # tsc (TypeScript 7)
 npm run build          # dist/index.html: one self-contained file, works from disk, drafts included
 npm run build:release  # same, but only reviewed rounds
 npm run check          # typecheck + test + build
+npm run review-sheet   # review/review-sheet.csv for the reviewers' Google Sheet
+npm run licences       # bundled image files and their licences (flags NonCommercial)
+npm run android:apk    # debug APK (needs JDK 21 + Android SDK; CI does it: .github/workflows/android-apk.yml)
 ```
 
 ## Layout
@@ -38,7 +41,10 @@ npm run check          # typecheck + test + build
 - `src/images/`: synthetic image generators (H&E, multiplex, spot maps). They return the exact targets.
 - `src/art/sprites.ts`: pixel sprites. Characters are text maps; ladder icons are drawn in code, snapped to pixels and outlined.
 - `src/ui/`: the screens (intro, title, session, summary), dialogue bubbles, the zoom strip and the `#review` content-review page.
-- `src/story/characters.ts`: the two hosts (names, sides, sprite moods).
+- `src/story/characters.ts`: the two hosts (names, sides, sprite moods); `src/ui/host.ts` handles their idle motion and blinks.
+- `content/credits.yaml`: the credits screen (reviewers from round files are added automatically).
+- `android/`: the Capacitor Android project (generated; web assets are copied in by `cap sync`).
+- `src/fonts/`: bundled OFL fonts (Pixelify Sans for display text, Nunito for body text).
 - `src/i18n/en.json`: every UI string. Content text uses `{ en: ... }` maps.
 
 ## Hard constraints
@@ -54,8 +60,9 @@ These are all in `docs/decisions.md`.
 - Every round is sourced. Ground truth computed on unshared lab data is cited as `kind: inhouse`, "Hartmann Lab datasets".
 - Claude drafts rounds with `status: draft`. Only a group member marks a round `reviewed`, and release builds ship reviewed rounds only. Use the `new-round` skill to draft and the `content-reviewer` agent to fact-check.
 - "Name it" rounds only for closed answer sets that can be listed fully.
-- Reveals: in education rounds, a short Lumi/Nolo dialogue; in expert rounds, a neutral note (no character narration). The schema enforces the expert rule.
-- Check image and data licences before anything enters the repo.
+- Reveals: in education rounds, a short Lumma/Noly dialogue; in expert rounds, a neutral note (no character narration). The schema enforces the expert rule.
+- Check image and data licences before anything enters the repo. NonCommercial images are allowed in the outreach edition, but `license` must say so.
+- Questions never name companies; technology and product names are fine.
 
 ## Guardrails
 

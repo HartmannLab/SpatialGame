@@ -63,9 +63,9 @@ candidates:
     valid: false
     note: { en: "A stretch of a DNA molecule holding the recipe for one product. That's the molecular level, the smallest of all here." }
 reveal:
-  - speaker: nolo
+  - speaker: noly
     text: { en: "Earthlings are built like nesting dolls: organs, then tissues, then cells, organelles and molecules." }
-  - speaker: lumi
+  - speaker: lumma
     text: { en: "Spatial omics reads the molecules while keeping track of which cell and which organ they sit in." }
 sources:
   - kind: textbook
