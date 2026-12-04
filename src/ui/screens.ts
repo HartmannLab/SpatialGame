@@ -1,0 +1,216 @@
+// Title screen, session flow (rounds + reveals) and the zoom-in summary.
+import { sprite } from "../art/sprites";
+import { allRounds, ladder, roundsFor } from "../content";
+import type { RoundT } from "../content/schema";
+import { dailyNumber, dailyPick, dateKey, loadDaily, quickPick, saveDaily, type Mode } from "../game/daily";
+import { ladderIndex, resultTile, sessionFraction, type RoundResult } from "../game/scoring";
+import { lt, t } from "../i18n";
+import { alienSays, type RoundOutcome } from "../rounds/common";
+import { playName } from "../rounds/name";
+import { playPick } from "../rounds/pick";
+import { playSpot } from "../rounds/spot";
+import { clear, clicked, h, wait } from "./dom";
+
+type Kind = "daily" | "quick";
+
+const app = () => document.getElementById("app")!;
+
+function loadMode(): Mode {
+  try {
+    return localStorage.getItem("labgame:mode") === "expert" ? "expert" : "education";
+  } catch {
+    return "education";
+  }
+}
+let mode: Mode = loadMode();
+function setMode(m: Mode): void {
+  mode = m;
+  try {
+    localStorage.setItem("labgame:mode", m);
+  } catch {
+    /* ignore */
+  }
+}
+
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+export function showTitle(): void {
+  const root = app();
+  clear(root);
+  window.scrollTo(0, 0);
+  const daily = loadDaily(dateKey(), mode);
+  const modeBtn = (m: Mode) =>
+    h(
+      "button",
+      { class: `seg ${m === mode ? "on" : ""}`, type: "button", "aria-pressed": String(m === mode), onclick: () => (setMode(m), showTitle()) },
+      t(`mode.${m}`),
+    );
+  root.append(
+    h("header", { class: "title" }, h("h1", {}, t("title")), h("span", { class: "working" }, t("workingTitle"))),
+    h(
+      "div",
+      { class: "title-scene", "aria-hidden": "true" },
+      h("div", { class: "ufo-wrap" }, sprite("ufo", 5, "ufo"), h("div", { class: "beam" })),
+      sprite("earth", 6, "earth"),
+    ),
+    alienSays(t("tagline")),
+    h(
+      "section",
+      { class: "card menu" },
+      h("div", { class: "segmented", role: "group" }, modeBtn("education"), modeBtn("expert")),
+      h("p", { class: "mode-desc" }, t(`mode.${mode}.desc`)),
+      h(
+        "button",
+        { class: "btn primary big", type: "button", onclick: () => (daily ? showSummary(daily.results, "daily", false) : runSession("daily")) },
+        daily ? t("play.dailyDone") : t("play.daily"),
+      ),
+      h("button", { class: "btn big", type: "button", onclick: () => runSession("quick") }, t("play.quick")),
+    ),
+    h("footer", { class: "footer" }, t("footer", { count: allRounds.length }), " · ", h("a", { href: "#review" }, "content review")),
+  );
+}
+
+function play(round: RoundT, mount: HTMLElement): Promise<RoundOutcome> {
+  if (round.type === "pick") return playPick(round, mount);
+  if (round.type === "name") return playName(round, mount);
+  return playSpot(round, mount);
+}
+
+function sourcesEl(round: RoundT): HTMLElement {
+  return h(
+    "details",
+    { class: "sources" },
+    h("summary", {}, t("reveal.sources")),
+    h("ul", {}, ...round.sources.map((s) => h("li", {}, s.url ? h("a", { href: s.url, target: "_blank", rel: "noopener" }, s.label) : s.label))),
+  );
+}
+
+async function runSession(kind: Kind): Promise<void> {
+  const pool = roundsFor(mode);
+  const root = app();
+  if (!pool.length) {
+    clear(root);
+    root.append(h("p", {}, t("empty")), h("button", { class: "btn", onclick: showTitle }, t("summary.home")));
+    return;
+  }
+  const rounds = kind === "daily" ? dailyPick(pool, dateKey(), mode) : quickPick(pool);
+  const results: RoundResult[] = [];
+  let total = 0;
+  for (let i = 0; i < rounds.length; i++) {
+    const round = rounds[i];
+    clear(root);
+    window.scrollTo(0, 0);
+    const dots = h("div", { class: "progress" }, ...rounds.map((_, j) => h("span", { class: j < i ? "done" : j === i ? "now" : "" })));
+    const score = h("span", { class: "score" }, `${total} pts`);
+    const body = h("div", { class: "round-body" });
+    root.append(
+      h(
+        "div",
+        { class: "round-header" },
+        h("button", { class: "home", type: "button", onclick: showTitle, "aria-label": t("summary.home") }, "⌂"),
+        h("span", { class: "counter" }, t("round.counter", { i: i + 1, n: rounds.length })),
+        round.status === "draft" ? h("span", { class: "badge" }, t("draft")) : null,
+        score,
+      ),
+      dots,
+      h("section", { class: "card prompt" }, h("h2", {}, lt(round.prompt))),
+      body,
+    );
+    const outcome = await play(round, body);
+    results.push(outcome.result);
+    total += outcome.result.points;
+    score.textContent = `${total} pts`;
+    const next = h("button", { class: "btn primary big", type: "button" }, i === rounds.length - 1 ? t("reveal.finish") : t("reveal.next"));
+    const reveal = h(
+      "section",
+      { class: "card reveal" },
+      h("div", { class: `points ${outcome.result.busted ? "bust" : ""}` }, `${resultTile(outcome.result)} ${t("reveal.points", { points: outcome.result.points })}`),
+      outcome.details,
+      alienSays(lt(round.reveal), outcome.mood),
+      sourcesEl(round),
+      next,
+    );
+    root.append(reveal);
+    await wait(500);
+    reveal.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    await clicked(next);
+  }
+  if (kind === "daily") {
+    const fraction = sessionFraction(results);
+    saveDaily({ key: dateKey(), mode, results, fraction, levelId: ladder.levels[ladderIndex(fraction, ladder.levels.length)].id });
+  }
+  await showSummary(results, kind, true);
+}
+
+function shareText(results: RoundResult[], kind: Kind): string {
+  const level = ladder.levels[ladderIndex(sessionFraction(results), ladder.levels.length)];
+  const header =
+    kind === "daily"
+      ? t("share.header", { n: dailyNumber(dateKey()), mode: t(`mode.${mode}`) })
+      : `👽 ${t("title")} · ${t("play.quick")} · ${t(`mode.${mode}`)}`;
+  return [header, t("share.observed", { name: lt(level.name), size: level.size_label }), results.map(resultTile).join("")].join("\n");
+}
+
+async function copy(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    const ta = h("textarea", {}, text);
+    document.body.append(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    ta.remove();
+    return ok;
+  }
+}
+
+async function showSummary(results: RoundResult[], kind: Kind, animate: boolean): Promise<void> {
+  const root = app();
+  clear(root);
+  window.scrollTo(0, 0);
+  const levels = ladder.levels;
+  const idx = ladderIndex(sessionFraction(results), levels.length);
+  const level = levels[idx];
+  const heading = h("h2", { class: "summary-title" }, t("summary.zooming"));
+  const scope = h("div", { class: "scope" });
+  const caption = h("p", { class: "scope-caption" });
+  const rungs = levels.map((lv) => h("span", { class: "rung", title: `${lt(lv.name)} (${lv.size_label})` }));
+  root.append(heading, scope, caption, h("div", { class: "ladder" }, ...rungs));
+
+  const show = (i: number) => {
+    scope.replaceChildren(sprite(levels[i].sprite ?? "", 7, "zoom-in"));
+    caption.textContent = `${capitalize(lt(levels[i].name))} · ${levels[i].size_label}`;
+    rungs.forEach((r, j) => r.classList.toggle("on", j <= i));
+  };
+  if (animate) {
+    for (let i = 0; i <= idx; i++) {
+      show(i);
+      await wait(i === idx ? 200 : 330);
+    }
+  } else show(idx);
+
+  heading.textContent = t("summary.observed", { name: lt(level.name) });
+  const shareBtn = h("button", { class: "btn primary", type: "button" }, t("summary.share"));
+  shareBtn.addEventListener("click", async () => {
+    if (await copy(shareText(results, kind))) shareBtn.textContent = t("summary.copied");
+  });
+  root.append(
+    alienSays(lt(level.fact), idx >= levels.length / 2 ? "wow" : "happy"),
+    h(
+      "section",
+      { class: "card result" },
+      h("p", { class: "tiles" }, results.map(resultTile).join(" ")),
+      h("p", { class: "total" }, `${results.reduce((s, r) => s + r.points, 0)} pts`),
+      h("pre", { class: "share-preview" }, shareText(results, kind)),
+      shareBtn,
+      kind === "daily" ? h("p", { class: "muted" }, t("summary.dailyDone")) : null,
+    ),
+    h(
+      "div",
+      { class: "actions" },
+      kind === "quick" ? h("button", { class: "btn big", type: "button", onclick: () => runSession("quick") }, t("summary.again")) : null,
+      h("button", { class: "btn big secondary", type: "button", onclick: showTitle }, t("summary.home")),
+    ),
+  );
+}

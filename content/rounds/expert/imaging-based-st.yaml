@@ -1,0 +1,116 @@
+# Drafted by Claude (2026-12-04). Needs review by a group member before it ships.
+id: imaging-based-st
+mode: expert
+type: pick
+status: draft
+topics: [technologies, spatial-transcriptomics]
+prompt:
+  en: "Which of these are imaging-based spatial transcriptomics technologies?"
+candidates:
+  - id: merfish
+    label: { en: "MERFISH" }
+    valid: true
+    tier: 1
+    note: { en: "Multiplexed error-robust FISH: combinatorial barcodes read over rounds of smFISH imaging (Chen et al. 2015). Commercialised as Vizgen MERSCOPE." }
+  - id: xenium
+    label: { en: "Xenium" }
+    valid: true
+    tier: 1
+    note: { en: "10x Genomics' in situ platform: padlock probes, rolling-circle amplification and cyclic fluorescent decoding on the instrument." }
+  - id: cosmx
+    label: { en: "CosMx SMI" }
+    valid: true
+    tier: 1
+    note: { en: "Bruker (formerly NanoString) Spatial Molecular Imager: cyclic in situ hybridisation with fluorescent reporters, read by imaging." }
+  - id: seqfish
+    label: { en: "seqFISH+" }
+    valid: true
+    tier: 2
+    note: { en: "Sequential FISH from the Cai lab: barcodes read over many hybridisation rounds; seqFISH+ reached ~10,000 genes (Eng et al. 2019)." }
+  - id: starmap
+    label: { en: "STARmap" }
+    valid: true
+    tier: 2
+    note: { en: "In situ sequencing in hydrogel-embedded tissue, read out by imaging (sequencing by ligation, SEDAL), in 3D (Wang et al. 2018)." }
+  - id: osmfish
+    label: { en: "osmFISH" }
+    valid: true
+    tier: 3
+    note: { en: "Cyclic-ouroboros smFISH: non-barcoded smFISH, a few genes per round, used to map the mouse somatosensory cortex (Codeluppi et al. 2018)." }
+  - id: exseq
+    label: { en: "ExSeq" }
+    valid: true
+    tier: 3
+    note: { en: "Expansion sequencing: expand the tissue, then sequence RNA in situ by imaging (Alon et al. 2021)." }
+  - id: visium
+    label: { en: "Visium" }
+    valid: false
+    note: { en: "Sequencing-based: spatially barcoded capture spots on a slide, read out by NGS. The imaging step is just the H&E." }
+  - id: slide-seq
+    label: { en: "Slide-seq" }
+    valid: false
+    note: { en: "Sequencing-based: barcoded 10 µm beads on a puck. Bead positions are decoded optically once, but the transcripts are read by NGS." }
+  - id: stereo-seq
+    label: { en: "Stereo-seq" }
+    valid: false
+    note: { en: "Sequencing-based: DNA nanoball arrays with sub-micron barcoded spots, read out by NGS (Chen et al. 2022)." }
+  - id: dbit-seq
+    label: { en: "DBiT-seq" }
+    valid: false
+    note: { en: "Sequencing-based: barcodes delivered by crossed microfluidic channels, creating a grid of pixels, read out by NGS (Liu et al. 2020)." }
+  - id: seq-scope
+    label: { en: "Seq-Scope" }
+    valid: false
+    note: { en: "Sequencing-based: repurposes an Illumina flow cell as a sub-micron barcoded capture surface (Cho et al. 2021)." }
+reveal:
+  en: "Zib's notes: Imaging-based methods read each RNA molecule where it sits, through rounds of fluorescent imaging. Sequencing-based methods tag RNA with a spatial barcode and decode it on a sequencer: more genes, but you lose the single molecule."
+sources:
+  - kind: literature
+    label: "Moses & Pachter (2022) Museum of spatial transcriptomics. Nat Methods 19:534-546"
+    url: "https://doi.org/10.1038/s41592-022-01409-2"
+  - kind: literature
+    label: "Chen et al. (2015) Spatially resolved, highly multiplexed RNA profiling in single cells (MERFISH). Science 348:aaa6090"
+    url: "https://doi.org/10.1126/science.aaa6090"
+  - kind: literature
+    label: "Janesick et al. (2023) High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis (Xenium). Nat Commun 14:8353"
+    url: "https://doi.org/10.1038/s41467-023-43458-x"
+  - kind: literature
+    label: "He et al. (2022) High-plex imaging of RNA and proteins at subcellular resolution in fixed tissue by spatial molecular imaging (CosMx SMI). Nat Biotechnol 40:1794-1806"
+    url: "https://doi.org/10.1038/s41587-022-01483-z"
+  - kind: literature
+    label: "Eng et al. (2019) Transcriptome-scale super-resolved imaging in tissues by RNA seqFISH+. Nature 568:235-239"
+    url: "https://doi.org/10.1038/s41586-019-1049-y"
+  - kind: literature
+    label: "Wang et al. (2018) Three-dimensional intact-tissue sequencing of single-cell transcriptional states (STARmap). Science 361:eaat5691"
+    url: "https://doi.org/10.1126/science.aat5691"
+  - kind: literature
+    label: "Codeluppi et al. (2018) Spatial organization of the somatosensory cortex revealed by osmFISH. Nat Methods 15:932-935"
+    url: "https://doi.org/10.1038/s41592-018-0175-z"
+  - kind: literature
+    label: "Alon et al. (2021) Expansion sequencing: spatially precise in situ transcriptomics in intact biological systems (ExSeq). Science 371:eaax2656"
+    url: "https://doi.org/10.1126/science.aax2656"
+  - kind: literature
+    label: "Ståhl et al. (2016) Visualization and analysis of gene expression in tissue sections by spatial transcriptomics (precursor of Visium). Science 353:78-82"
+    url: "https://doi.org/10.1126/science.aaf2403"
+  - kind: literature
+    label: "Rodriques et al. (2019) Slide-seq: a scalable technology for measuring genome-wide expression at high spatial resolution. Science 363:1463-1467"
+    url: "https://doi.org/10.1126/science.aaw1219"
+  - kind: literature
+    label: "Chen et al. (2022) Spatiotemporal transcriptomic atlas of mouse organogenesis using DNA nanoball-patterned arrays (Stereo-seq). Cell 185:1777-1792"
+    url: "https://doi.org/10.1016/j.cell.2022.04.003"
+  - kind: literature
+    label: "Liu et al. (2020) High-spatial-resolution multi-omics sequencing via deterministic barcoding in tissue (DBiT-seq). Cell 183:1665-1681"
+    url: "https://doi.org/10.1016/j.cell.2020.10.026"
+  - kind: literature
+    label: "Cho et al. (2021) Microscopic examination of spatial transcriptome using Seq-Scope. Cell 184:3559-3572"
+    url: "https://doi.org/10.1016/j.cell.2021.05.010"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    Classification follows Moses & Pachter 2022 (imaging: smFISH and in situ sequencing;
+    sequencing: barcoded capture). Possible pedantry to pre-empt: Slide-seq and HDST decode
+    bead positions optically, and untargeted ExSeq combines in situ sequencing with ex situ
+    NGS for read identity (targeted ExSeq is fully in situ). If ExSeq feels ambiguous,
+    swap it for FISSEQ, HybISS or EEL FISH. seqFISH and seqFISH+ are merged into one
+    "seqFISH+" button. HDST left out to keep the grid at 12.

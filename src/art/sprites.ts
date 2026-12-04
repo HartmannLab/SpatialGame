@@ -1,0 +1,298 @@
+// Pixel sprites. Characters are hand-drawn as text maps; scale-ladder icons are drawn small in code,
+// then snapped to hard pixels and outlined so everything shares one sprite-art look.
+
+export const PALETTE: Record<string, string> = {
+  k: "#2b2140", // outline
+  w: "#ffffff",
+  g: "#8fe3b0", // alien green
+  G: "#5cc28a",
+  p: "#ff9fb5",
+  y: "#ffd75e",
+  b: "#9fd8f7",
+  s: "#d9d4e6",
+  S: "#9a93ad",
+};
+
+const FACE_TOP = [
+  "...y........y...",
+  "...k........k...",
+  "....k......k....",
+  ".....kkkkkk.....",
+  "...kkggggggkk...",
+  "..kggggggggggk..",
+  ".kggwwggggwwggk.",
+  ".kggwkggggwkggk.",
+  ".kggggggggggggk.",
+];
+const BODY = ["...kkggggggkk...", "....kGGGGGGk....", "...kGGkGGkGGk...", "...kk..kk..kk...", "................"];
+
+export const TEXT_SPRITES: Record<string, string[]> = {
+  alien: [...FACE_TOP, ".kgpggkggkggpgk.", "..kggggkkggggk..", ...BODY],
+  "alien-wow": [...FACE_TOP, ".kgpgggkkgggpgk.", "..kggggkkggggk..", ...BODY],
+  "alien-sad": [...FACE_TOP, ".kgpgggkkgggpgk.", "..kgggkggkgggk..", ...BODY],
+  ufo: [
+    "......kkkk......",
+    ".....kbbbbk.....",
+    "....kbwbbbbk....",
+    "....kbbgbbbk....",
+    "..kkkkkkkkkkkk..",
+    ".kssssssssssssk.",
+    "kSsysSsysSsysSsk",
+    ".kSSSSSSSSSSSSk.",
+    "..kkkkkkkkkkkk..",
+    "...k.k....k.k...",
+  ],
+};
+
+type Draw = (c: CanvasRenderingContext2D) => void;
+
+const disc = (c: CanvasRenderingContext2D, x: number, y: number, rx: number, ry: number, fill: string) => {
+  c.fillStyle = fill;
+  c.beginPath();
+  c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+  c.fill();
+};
+const line = (c: CanvasRenderingContext2D, pts: number[][], stroke: string, w: number) => {
+  c.strokeStyle = stroke;
+  c.lineWidth = w;
+  c.lineCap = "round";
+  c.beginPath();
+  pts.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
+  c.stroke();
+};
+
+/** 20x20 drawings, one per scale-ladder sprite id. */
+const ICONS: Record<string, Draw> = {
+  earth: (c) => {
+    disc(c, 10, 10, 9, 9, "#4fa3e0");
+    disc(c, 6.5, 7, 3.2, 2.4, "#6fcf7f");
+    disc(c, 13.5, 12, 3.4, 2.8, "#6fcf7f");
+    disc(c, 6, 14, 2, 1.5, "#6fcf7f");
+    disc(c, 12.5, 4.5, 1.8, 1.2, "#6fcf7f");
+    disc(c, 10, 1.8, 3, 1, "#ffffff");
+  },
+  city: (c) => {
+    c.fillStyle = "#9fa8d6";
+    c.fillRect(1, 9, 4, 10);
+    c.fillRect(6, 4, 4, 15);
+    c.fillRect(11, 7, 3, 12);
+    c.fillRect(15, 11, 4, 8);
+    c.fillStyle = "#ffd75e";
+    [[7, 6], [8, 9], [7, 12], [2, 11], [12, 9], [12, 13], [16, 13]].forEach(([x, y]) => c.fillRect(x, y, 1.2, 1.2));
+  },
+  human: (c) => {
+    disc(c, 10, 4, 3, 3, "#ffd2b8");
+    c.fillStyle = "#7ec8f2";
+    c.fillRect(7, 8, 6, 6);
+    c.fillStyle = "#ffd2b8";
+    c.fillRect(4.5, 8.5, 2, 5);
+    c.fillRect(13.5, 8.5, 2, 5);
+    c.fillStyle = "#4b5fb0";
+    c.fillRect(7, 14, 2.5, 5);
+    c.fillRect(10.5, 14, 2.5, 5);
+  },
+  kidney: (c) => {
+    disc(c, 9, 10, 6.5, 8.5, "#d9606f");
+    c.globalCompositeOperation = "destination-out";
+    disc(c, 15.5, 10, 3.2, 3.2, "#000");
+    c.globalCompositeOperation = "source-over";
+    line(c, [[12.5, 10], [18, 9]], "#e8475f", 1.6);
+    line(c, [[12.5, 11], [18, 13]], "#7ec8f2", 1.6);
+  },
+  slide: (c) => {
+    c.fillStyle = "#dff3ff";
+    c.fillRect(0.5, 5.5, 19, 9);
+    c.fillStyle = "#f4f4f4";
+    c.fillRect(0.5, 5.5, 5, 9);
+    disc(c, 12.5, 10, 4.5, 3, "#f08fb0");
+    disc(c, 13.5, 9.5, 1.5, 1, "#c94f75");
+  },
+  lobule: (c) => {
+    c.fillStyle = "#e8a07a";
+    c.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const t = (i / 6) * Math.PI * 2 + Math.PI / 6;
+      const x = 10 + Math.cos(t) * 9;
+      const y = 10 + Math.sin(t) * 9;
+      i ? c.lineTo(x, y) : c.moveTo(x, y);
+    }
+    c.fill();
+    for (let i = 0; i < 6; i++) {
+      const t = (i / 6) * Math.PI * 2 + Math.PI / 6;
+      line(c, [[10, 10], [10 + Math.cos(t) * 7, 10 + Math.sin(t) * 7]], "#c97a55", 1);
+      disc(c, 10 + Math.cos(t) * 8, 10 + Math.sin(t) * 8, 1.3, 1.3, "#d9606f");
+    }
+    disc(c, 10, 10, 2, 2, "#ffffff");
+  },
+  glomerulus: (c) => {
+    disc(c, 10, 10, 9, 9, "#ffe0ea");
+    disc(c, 10, 10.5, 6.5, 6.5, "#f08fb0");
+    c.strokeStyle = "#c94f75";
+    c.lineWidth = 1.1;
+    [[8, 8, 2.2], [12, 9, 2.4], [9, 13, 2.3], [13, 13, 1.8]].forEach(([x, y, r]) => {
+      c.beginPath();
+      c.arc(x, y, r, 0, Math.PI * 2);
+      c.stroke();
+    });
+    line(c, [[10, 17], [10, 19.5]], "#e8475f", 2);
+  },
+  spot: (c) => {
+    for (let row = 0; row < 4; row++)
+      for (let col = 0; col < 4; col++) {
+        const x = 3 + col * 4.6 + (row % 2) * 2.3;
+        const y = 3 + row * 4.4;
+        if (x < 19) disc(c, x, y, 1.7, 1.7, "#3b528b");
+      }
+    disc(c, 10.2, 11.8, 2.8, 2.8, "#fde725");
+  },
+  cell: (c) => {
+    disc(c, 10, 10, 9, 8.5, "#ffe3ec");
+    disc(c, 10.5, 10, 3.8, 3.6, "#8e74d9");
+    disc(c, 11, 9.5, 1.2, 1.2, "#5a3f99");
+    disc(c, 4.5, 8, 1.4, 0.9, "#ffb06b");
+    disc(c, 15, 13.5, 1.4, 0.9, "#ffb06b");
+    disc(c, 6, 14, 0.9, 0.9, "#c9b6ff");
+  },
+  rbc: (c) => {
+    disc(c, 10, 10, 9, 9, "#e8475f");
+    disc(c, 10, 10, 4, 4, "#f58796");
+  },
+  mitochondrion: (c) => {
+    disc(c, 10, 10, 9.5, 5.5, "#ffb06b");
+    disc(c, 10, 10, 7.8, 3.9, "#ffd8a8");
+    line(c, [[3.5, 10], [5, 7], [6.5, 13], [8, 7], [9.5, 13], [11, 7], [12.5, 13], [14, 7], [15.5, 13], [16.5, 10]], "#e07b39", 1.1);
+  },
+  lysosome: (c) => {
+    disc(c, 10, 10, 8, 8, "#c9b6ff");
+    [[7, 7], [12, 6.5], [13.5, 11], [8, 12.5], [10.5, 9.5], [11, 14]].forEach(([x, y]) => disc(c, x, y, 1.2, 1.2, "#7d5fd0"));
+  },
+  ribosome: (c) => {
+    disc(c, 10, 12.5, 8, 5.5, "#7ec8f2");
+    disc(c, 10, 6, 5.5, 3.5, "#b9e6ff");
+    line(c, [[0.5, 9.2], [19.5, 9.2]], "#e8475f", 1.3);
+  },
+  antibody: (c) => {
+    line(c, [[10, 19], [10, 10.5], [4, 3]], "#5cc28a", 3);
+    line(c, [[10, 10.5], [16, 3]], "#5cc28a", 3);
+    line(c, [[6.5, 10.5], [2, 5]], "#8fe3b0", 2);
+    line(c, [[13.5, 10.5], [18, 5]], "#8fe3b0", 2);
+  },
+  dna: (c) => {
+    const a: number[][] = [];
+    const b: number[][] = [];
+    for (let y = 0.5; y <= 19.5; y += 0.5) {
+      a.push([10 + 6 * Math.sin(y * 0.5), y]);
+      b.push([10 - 6 * Math.sin(y * 0.5), y]);
+    }
+    for (let y = 1.5; y < 19; y += 2.6) line(c, [[10 + 6 * Math.sin(y * 0.5), y], [10 - 6 * Math.sin(y * 0.5), y]], "#ffd75e", 1);
+    line(c, a, "#7ec8f2", 2);
+    line(c, b, "#ff9fb5", 2);
+  },
+};
+
+const OUTLINE = [0x2b, 0x21, 0x40];
+const baseCache = new Map<string, HTMLCanvasElement>();
+
+function fromText(rows: string[]): HTMLCanvasElement {
+  const canvas = document.createElement("canvas");
+  canvas.width = rows[0].length;
+  canvas.height = rows.length;
+  const c = canvas.getContext("2d")!;
+  rows.forEach((row, y) =>
+    [...row].forEach((ch, x) => {
+      if (ch === ".") return;
+      c.fillStyle = PALETTE[ch] ?? "#ff00ff";
+      c.fillRect(x, y, 1, 1);
+    }),
+  );
+  return canvas;
+}
+
+const hexToRgb = (hex: string): number[] => {
+  const n = parseInt(hex.slice(1).replace(/^(.)(.)(.)$/, "$1$1$2$2$3$3"), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+};
+
+/** Record every colour a drawing uses, so anti-aliased pixels can be snapped back to that palette. */
+function recordColours(c: CanvasRenderingContext2D): number[][] {
+  const used: number[][] = [];
+  for (const prop of ["fillStyle", "strokeStyle"] as const) {
+    const desc = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, prop)!;
+    Object.defineProperty(c, prop, {
+      get: () => desc.get!.call(c),
+      set: (v: string) => {
+        if (/^#[0-9a-f]{3,6}$/i.test(v)) used.push(hexToRgb(v));
+        desc.set!.call(c, v);
+      },
+    });
+  }
+  return used;
+}
+
+function fromDrawing(draw: Draw): HTMLCanvasElement {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 22;
+  const c = canvas.getContext("2d")!;
+  const palette = recordColours(c);
+  c.translate(1, 1);
+  draw(c);
+  const img = c.getImageData(0, 0, 22, 22);
+  const d = img.data;
+  const solid = new Uint8Array(22 * 22);
+  for (let i = 0; i < solid.length; i++) {
+    solid[i] = d[i * 4 + 3] >= 110 ? 1 : 0;
+    d[i * 4 + 3] = solid[i] ? 255 : 0;
+    if (solid[i] && palette.length) {
+      // Snap to the nearest colour the drawing actually used: hard pixel edges, no blur.
+      const px = [d[i * 4], d[i * 4 + 1], d[i * 4 + 2]];
+      let best = palette[0];
+      let bestDist = Infinity;
+      for (const p of palette) {
+        const dist = (p[0] - px[0]) ** 2 + (p[1] - px[1]) ** 2 + (p[2] - px[2]) ** 2;
+        if (dist < bestDist) [best, bestDist] = [p, dist];
+      }
+      d.set(best, i * 4);
+    }
+  }
+  for (let y = 0; y < 22; y++)
+    for (let x = 0; x < 22; x++) {
+      const i = y * 22 + x;
+      if (solid[i]) continue;
+      const near = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => {
+        const nx = x + dx;
+        const ny = y + dy;
+        return nx >= 0 && ny >= 0 && nx < 22 && ny < 22 && solid[ny * 22 + nx];
+      });
+      if (near) d.set([...OUTLINE, 255], i * 4);
+    }
+  c.putImageData(img, 0, 0);
+  return canvas;
+}
+
+function base(id: string): HTMLCanvasElement {
+  let cv = baseCache.get(id);
+  if (!cv) {
+    if (TEXT_SPRITES[id]) cv = fromText(TEXT_SPRITES[id]);
+    else if (ICONS[id]) cv = fromDrawing(ICONS[id]);
+    else cv = fromDrawing((c) => disc(c, 10, 10, 8, 8, "#d9d4e6"));
+    baseCache.set(id, cv);
+  }
+  return cv;
+}
+
+export function hasSprite(id: string): boolean {
+  return id in TEXT_SPRITES || id in ICONS;
+}
+
+/** A fresh canvas element showing the sprite, scaled up with crisp pixels. */
+export function sprite(id: string, scale = 4, className = ""): HTMLCanvasElement {
+  const src = base(id);
+  const cv = document.createElement("canvas");
+  cv.width = src.width;
+  cv.height = src.height;
+  cv.getContext("2d")!.drawImage(src, 0, 0);
+  cv.className = `sprite ${className}`.trim();
+  cv.style.width = `${src.width * scale}px`;
+  cv.style.height = `${src.height * scale}px`;
+  return cv;
+}

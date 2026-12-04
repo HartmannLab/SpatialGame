@@ -84,3 +84,33 @@ Append-only. Each entry gives a date, the decision, and why. If a decision chang
   - The game ships in English only.
   - All player-facing text (UI strings and content) lives in data files keyed by language, so German or another language can be added without code changes.
 - **Why:** This keeps content review work down now and leaves the door open for local outreach in German.
+
+## 2026-12-04: Round 4 answers
+
+- **Example rounds from the user** (the seed content for the prototype):
+  - Education, pick until you bust: "What do you find in most human cells?" Valid: lipid membrane, nucleus, mitochondria, mRNAs, proteins, metabolites. Decoys: docking station, sulfuric acid, cyanide, chlorophyll.
+  - Education, spot the region: "Where are the blood vessels in this H&E?"
+  - Expert, name it: "Which markers can you use for myeloid cells or myeloid subpopulations?" (CD14, CD68, CD163, ARG1, …).
+  - Expert, image choice: "Which of these multiplexed images show a TLS?" The candidates are images (TLS, germinal centres, immune infiltrates, …).
+
+  So **pick-until-bust candidates can be text or images**.
+- **Sourcing:**
+  - Every round is sourced.
+  - The group provides only images it knows can be shared, on request. If we need, say, colorectal crypts, they supply suitable images.
+  - Ground truths computed on larger in-house datasets that aren't shared are cited as "Source: Hartmann Lab datasets".
+- **People:** the user develops, with Claude. Group members with different sub-expertise suggest and validate rounds, so validation must work for non-developers.
+- **Theme:**
+  - Progression is **scale, not depth**: the better you score, the smaller the thing you resolve.
+  - The Daily share line is "today I observed glomeruli (200 µm)", or "lysosomes (500 nm)" for a better day, instead of percentile ranks.
+  - Art is cute, light 2D sprite art, less grown-up than CyteSeeing. There's no walking around, but small scripted visual moments are welcome.
+  - The story is a pun on "spatial" (biology) and space: cute aliens trying to understand human biology and disease, puzzled that humans are so robust yet so many things can go wrong.
+- **Pace:** get a playable prototype early, within about six rounds of back-and-forth. Claude implements features proactively, and the user reviews and gives feedback each round.
+- **Repo and licence:**
+  - Linked to the lab's GitHub, private first, published when ready.
+  - Open source, but commercial derivatives need extra licensing.
+  - Licences must stay compatible with the tools and data the game builds on. The exact licences are still _open_.
+- **Distribution:**
+  - No central web server.
+  - For testers: HTML files, or run it locally from a terminal.
+  - Later on smartphones, either as an installable web app or an APK.
+- **Daily** comes early. Rounds repeating across days is fine while the pool is small.

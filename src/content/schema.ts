@@ -1,0 +1,165 @@
+// Content schema: the single source of truth for what a round file may contain.
+// Used at build time (vite.config.ts) and in tests; the app imports only the types.
+import { z } from "zod";
+
+/** Player-facing text, keyed by language. English is required; other languages are optional. */
+export const Text = z.object({ en: z.string().min(1) }).catchall(z.string());
+
+export const Source = z.object({
+  kind: z.enum(["literature", "database", "inhouse", "synthetic", "textbook", "website"]),
+  label: z.string().min(1),
+  url: z.url().optional(),
+  note: z.string().optional(),
+});
+
+/** An image drawn in code by a generator in src/images/ (synthetic, exact ground truth). */
+export const GeneratedImage = z.object({
+  generator: z.string().min(1),
+  seed: z.number().int().default(1),
+  params: z.record(z.string(), z.unknown()).default({}),
+});
+
+/** An image file shipped in public/images/. Credit and licence are mandatory. */
+export const FileImage = z.object({
+  src: z.string().min(1),
+  alt: Text,
+  credit: z.string().min(1),
+  license: z.string().min(1),
+});
+
+export const ImageRef = z.union([GeneratedImage, FileImage]);
+
+/** Target regions use normalised image coordinates (0..1, origin top-left). */
+export const Target = z.discriminatedUnion("shape", [
+  z.object({
+    shape: z.literal("circle"),
+    cx: z.number().min(0).max(1),
+    cy: z.number().min(0).max(1),
+    r: z.number().positive().max(1),
+    label: Text.optional(),
+  }),
+  z.object({
+    shape: z.literal("polygon"),
+    points: z.array(z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)])).min(3),
+    label: Text.optional(),
+  }),
+]);
+
+/** Rarity tier: 1 = obvious, 2 = uncommon, 3 = rare. Rarer valid answers score more. */
+export const Tier = z.union([z.literal(1), z.literal(2), z.literal(3)]);
+
+export const PickCandidate = z
+  .object({
+    id: z.string().regex(/^[a-z0-9-]+$/),
+    label: Text.optional(),
+    image: ImageRef.optional(),
+    valid: z.boolean(),
+    tier: Tier.optional(),
+    /** Shown in the reveal: why it is valid, or why it is a decoy. */
+    note: Text.optional(),
+  })
+  .refine((c) => c.label || c.image, "a candidate needs a label or an image")
+  .refine((c) => !c.valid || c.tier !== undefined, "valid candidates need a tier");
+
+export const NameAnswer = z.object({
+  canonical: z.string().min(1),
+  aliases: z.array(z.string().min(1)).default([]),
+  tier: Tier,
+  note: Text.optional(),
+});
+
+/** Common wrong answers that deserve a friendly explanation instead of a bare "no". */
+export const WrongAnswer = z.object({
+  text: z.string().min(1),
+  aliases: z.array(z.string().min(1)).default([]),
+  note: Text,
+});
+
+const base = {
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  mode: z.enum(["education", "expert"]),
+  status: z.enum(["draft", "reviewed"]),
+  topics: z.array(z.string()).default([]),
+  prompt: Text,
+  /** The alien's teaching line, shown after the round. */
+  reveal: Text,
+  sources: z.array(Source).min(1),
+  review: z.object({
+    drafted_by: z.string().min(1),
+    reviewed_by: z.array(z.string()).default([]),
+    reviewed_on: z.string().optional(),
+    notes: z.string().optional(),
+  }),
+};
+
+export const PickRound = z.object({
+  ...base,
+  type: z.literal("pick"),
+  candidates: z.array(PickCandidate).min(3),
+});
+
+export const NameRound = z.object({
+  ...base,
+  type: z.literal("name"),
+  time_limit_s: z.number().int().min(5).max(120).default(25),
+  answers: z.array(NameAnswer).min(1),
+  wrong: z.array(WrongAnswer).default([]),
+});
+
+export const SpotRound = z.object({
+  ...base,
+  type: z.literal("spot"),
+  image: ImageRef,
+  /** How many taps the player gets. */
+  taps: z.number().int().min(1).max(10).default(1),
+  /** Required for file images; generated images supply their own targets. */
+  targets: z.array(Target).optional(),
+});
+
+export const Round = z
+  .discriminatedUnion("type", [PickRound, NameRound, SpotRound])
+  .superRefine((r, ctx) => {
+    if (r.status === "reviewed" && r.review.reviewed_by.length === 0) {
+      ctx.addIssue({ code: "custom", message: "status 'reviewed' requires review.reviewed_by" });
+    }
+    if (r.type === "pick") {
+      const ids = r.candidates.map((c) => c.id);
+      if (new Set(ids).size !== ids.length) ctx.addIssue({ code: "custom", message: "duplicate candidate ids" });
+      if (!r.candidates.some((c) => c.valid)) ctx.addIssue({ code: "custom", message: "pick round needs a valid candidate" });
+      if (!r.candidates.some((c) => !c.valid)) ctx.addIssue({ code: "custom", message: "pick round needs a decoy" });
+    }
+    if (r.type === "spot" && "src" in r.image && !r.targets?.length) {
+      ctx.addIssue({ code: "custom", message: "spot rounds with an image file need targets" });
+    }
+  });
+
+export const ScaleLevel = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  name: Text,
+  size_m: z.number().positive(),
+  size_label: z.string().min(1),
+  sprite: z.string().optional(),
+  fact: Text,
+  sources: z.array(Source).min(1),
+});
+
+export const ScaleLadder = z
+  .object({ levels: z.array(ScaleLevel).min(5) })
+  .refine(
+    (l) => l.levels.every((lv, i) => i === 0 || lv.size_m < l.levels[i - 1].size_m),
+    "levels must go from largest to smallest",
+  );
+
+export type LocalText = z.infer<typeof Text>;
+export type SourceT = z.infer<typeof Source>;
+export type ImageRefT = z.infer<typeof ImageRef>;
+export type GeneratedImageT = z.infer<typeof GeneratedImage>;
+export type TargetT = z.infer<typeof Target>;
+export type TierT = z.infer<typeof Tier>;
+export type PickCandidateT = z.infer<typeof PickCandidate>;
+export type PickRoundT = z.infer<typeof PickRound>;
+export type NameRoundT = z.infer<typeof NameRound>;
+export type SpotRoundT = z.infer<typeof SpotRound>;
+export type RoundT = z.infer<typeof Round>;
+export type ScaleLevelT = z.infer<typeof ScaleLevel>;
+export type ScaleLadderT = z.infer<typeof ScaleLadder>;

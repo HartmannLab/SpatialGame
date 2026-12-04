@@ -1,0 +1,98 @@
+# Drafted by Claude (2026-12-04). Needs review by a group member before it ships.
+id: spatial-measures
+mode: education
+type: pick
+status: draft
+topics: [spatial-omics, technologies]
+prompt:
+  en: "Which of these can spatial omics measure in a slice of tissue?"
+candidates:
+  - id: rna
+    label: { en: "RNA (active genes)" }
+    valid: true
+    tier: 1
+    note: { en: "The classic readout: which genes are switched on, and exactly where in the tissue." }
+  - id: proteins
+    label: { en: "Proteins" }
+    valid: true
+    tier: 1
+    note: { en: "Antibodies tagged with dyes, metals or DNA barcodes can light up dozens of proteins on one slice." }
+  - id: cell-types
+    label: { en: "Which cell sits where" }
+    valid: true
+    tier: 1
+    note: { en: "Read enough genes or proteins and you can name every cell, then draw a map of who lives next to whom." }
+  - id: metabolites
+    label: { en: "Sugars and metabolites" }
+    valid: true
+    tier: 2
+    note: { en: "Mass spectrometry imaging (for example MALDI) maps small molecules such as sugars across a slice." }
+  - id: lipids
+    label: { en: "Fats (lipids)" }
+    valid: true
+    tier: 2
+    note: { en: "The same mass spectrometry imaging maps hundreds of different fats. The brain has a very distinctive fat map!" }
+  - id: drugs
+    label: { en: "Where a medicine went" }
+    valid: true
+    tier: 3
+    note: { en: "Mass spectrometry imaging can track a drug molecule, to check whether it really reached the tumour." }
+  - id: open-chromatin
+    label: { en: "Unpacked DNA" }
+    valid: true
+    tier: 3
+    note: { en: "DNA is tightly packed. Spatial ATAC-seq maps which stretches are unpacked ('open chromatin') and ready to be read." }
+  - id: dna-mutations
+    label: { en: "DNA mutations" }
+    valid: true
+    tier: 3
+    note: { en: "Spatial DNA methods show where tumour cells carrying different mutations or extra DNA copies grow." }
+  - id: star-sign
+    label: { en: "Its star sign" }
+    valid: false
+    note: { en: "Cells don't know their owner's birthday, and the stars have no say in biology." }
+  - id: owner-name
+    label: { en: "The owner's name" }
+    valid: false
+    note: { en: "DNA says a lot about a person, which is why tissue data is handled with care. But no name is written in it!" }
+  - id: weather
+    label: { en: "Tomorrow's weather" }
+    valid: false
+    note: { en: "A tissue slice tells you about the past and present of the tissue, not about the sky." }
+  - id: favourite-song
+    label: { en: "Its favourite song" }
+    valid: false
+    note: { en: "No gene for musical taste has ever been found in a liver slice. Zib checked." }
+reveal:
+  en: "Zib's notes: Earthling tissue slices are treasure maps! Spatial omics reads RNA, proteins, fats, sugars and even DNA changes, without losing track of where each one sits."
+sources:
+  - kind: literature
+    label: "Bressan, Battistoni & Hannon (2023) The dawn of spatial omics. Science 381:eabq4964"
+    url: "https://doi.org/10.1126/science.abq4964"
+  - kind: literature
+    label: "Moses & Pachter (2022) Museum of spatial transcriptomics. Nat Methods 19:534-546"
+    url: "https://doi.org/10.1038/s41592-022-01409-2"
+  - kind: literature
+    label: "Buchberger et al. (2018) Mass spectrometry imaging: a review of emerging advancements and future insights. Anal Chem 90:240-265"
+    url: "https://doi.org/10.1021/acs.analchem.7b04733"
+  - kind: literature
+    label: "Deng et al. (2022) Spatial profiling of chromatin accessibility in mouse and human tissues (spatial ATAC-seq). Nature 609:375-383"
+    url: "https://doi.org/10.1038/s41586-022-05094-1"
+  - kind: literature
+    label: "Zhao et al. (2022) Spatial genomics enables multi-modal study of clonal heterogeneity in tissues (slide-DNA-seq). Nature 601:85-91"
+    url: "https://doi.org/10.1038/s41586-021-04217-4"
+  - kind: literature
+    label: "Lomakin et al. (2022) Spatial genomics maps the structure, nature and evolution of cancer clones (BaSISS). Nature 611:594-602"
+    url: "https://doi.org/10.1038/s41586-022-05425-2"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    Decoys were chosen to be clearly impossible rather than merely hard (no temperature,
+    blood type, age or eye colour, which are arguable). "The owner's name": DNA can identify
+    a person, which the note says, but a name is not encoded; confirm the note's tone is
+    right for outreach. "Unpacked DNA" is a lay rewording of open chromatin; check it is
+    not misleading. "Which cell sits where" is inferred from the molecular readout rather
+    than measured directly; fine for laypeople, but flag if you prefer stricter wording.
+    "Where a medicine went" (MALDI drug imaging) could be seen as overlapping with
+    metabolites; kept as a separate, surprising tier-3 item.

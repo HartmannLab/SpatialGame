@@ -1,0 +1,20 @@
+id: visium-artefact
+mode: expert
+type: spot
+status: draft
+topics: [quality-control, sequencing-based]
+prompt:
+  en: "Total UMIs per spot on a spot-based capture array. Tap the most likely technical artefact."
+image: { generator: visium-artefact, seed: 21 }
+taps: 1
+reveal:
+  en: "Zib's notes: A sharp-edged, round hole with almost no counts usually means something blocked capture, such as an air bubble trapped over the tissue during a reaction step. The softer low-count zone fades gradually and follows tissue structure: that is biology."
+sources:
+  - kind: synthetic
+    label: "Synthetic spot map drawn in code"
+  - kind: website
+    label: "10x Genomics Visium Spatial Gene Expression user guides: troubleshooting (bubbles during permeabilization and reaction steps)"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: "Check the artefact explanation wording; consider adding variants (tissue fold, edge effect, lateral diffusion) and a real example from lab data."

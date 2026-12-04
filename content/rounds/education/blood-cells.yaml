@@ -1,0 +1,87 @@
+# Drafted by Claude (2026-12-04). Needs review by a group member before it ships.
+id: blood-cells
+mode: education
+type: pick
+status: draft
+topics: [cell-biology, immunology, blood]
+prompt:
+  en: "Which of these cells travel in your blood?"
+candidates:
+  - id: red-blood-cells
+    label: { en: "Red blood cells" }
+    valid: true
+    tier: 1
+    note: { en: "They carry oxygen, and they are the most numerous cells in your body. They even throw out their nucleus to make room." }
+  - id: white-blood-cells
+    label: { en: "White blood cells" }
+    valid: true
+    tier: 1
+    note: { en: "The family name for the immune cells in blood. Several of its members are hiding on this board!" }
+  - id: neutrophils
+    label: { en: "Neutrophils" }
+    valid: true
+    tier: 2
+    note: { en: "The most common white blood cells: fast first responders that rush to fight bacteria." }
+  - id: t-cells
+    label: { en: "T cells" }
+    valid: true
+    tier: 2
+    note: { en: "Immune cells that kill infected cells and coordinate the rest of the immune response." }
+  - id: b-cells
+    label: { en: "B cells" }
+    valid: true
+    tier: 2
+    note: { en: "They make antibodies, the molecules that tag invaders for destruction." }
+  - id: monocytes
+    label: { en: "Monocytes" }
+    valid: true
+    tier: 3
+    note: { en: "They leave the blood and settle in tissues, where many become macrophages, the clean-up crew." }
+  - id: eosinophils
+    label: { en: "Eosinophils" }
+    valid: true
+    tier: 3
+    note: { en: "Parasite fighters that also join in allergies. They stain bright pink with the dye eosin, hence the name." }
+  - id: basophils
+    label: { en: "Basophils" }
+    valid: true
+    tier: 3
+    note: { en: "The rarest white blood cells (under 1%). They release histamine during allergic reactions." }
+  - id: neurons
+    label: { en: "Neurons" }
+    valid: false
+    note: { en: "Nerve cells stay put in the brain, spinal cord and nerves. Some stretch over a metre, from your spine to your toes!" }
+  - id: hepatocytes
+    label: { en: "Hepatocytes (liver)" }
+    valid: false
+    note: { en: "Liver cells stay in the liver, cleaning and processing the blood that flows past them." }
+  - id: muscle-fibres
+    label: { en: "Muscle fibres" }
+    valid: false
+    note: { en: "Giant cells with hundreds of nuclei, often centimetres long. Far too big to squeeze through blood vessels." }
+  - id: osteocytes
+    label: { en: "Osteocytes (bone)" }
+    valid: false
+    note: { en: "They live sealed inside hard bone, chatting with their neighbours through tiny channels." }
+reveal:
+  en: "Zib's notes: A pinhead-sized drop of Earthling blood (1 µL) carries about 5 million red cells and several thousand white cells. Most other cells stay home in their tissue, which is why spatial omics maps them right where they live!"
+sources:
+  - kind: textbook
+    label: "Dean L. (2005) Blood Groups and Red Cell Antigens, chapter 1: Blood and the cells it contains. NCBI Bookshelf NBK2263"
+    url: "https://www.ncbi.nlm.nih.gov/books/NBK2263/"
+  - kind: textbook
+    label: "Murphy & Weaver, Janeway's Immunobiology (general immunology: leukocyte types and functions)"
+  - kind: literature
+    label: "Sender, Fuchs & Milo (2016) Revised estimates for the number of human and bacteria cells in the body. PLoS Biol 14:e1002533"
+    url: "https://doi.org/10.1371/journal.pbio.1002533"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    Platelets are left out on purpose (cell fragments, ambiguous). Decoys avoid cells that
+    do circulate in small numbers (stem cells, endothelial cells, circulating tumour cells,
+    osteoclast precursors), which is why the decoy is "osteocytes" rather than "bone cells".
+    Hepatocytes can be found in blood in rare pathological cases; judged negligible for an
+    education round. "White blood cells" is a category, not a cell type; kept as a second
+    tier-1 answer so beginners have two easy picks. Check the reveal numbers: ~4-6 million
+    red cells and ~4,000-11,000 white cells per µL in healthy adults.

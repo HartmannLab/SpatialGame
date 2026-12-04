@@ -1,0 +1,71 @@
+# Reference example for the round format. Seeded by the user's example (2026-12-04).
+id: cell-contents
+mode: education
+type: pick
+status: draft
+topics: [cell-biology]
+prompt:
+  en: "What do you find in most types of human cells?"
+candidates:
+  - id: membrane
+    label: { en: "A lipid membrane" }
+    valid: true
+    tier: 1
+    note: { en: "Every cell is wrapped in a thin, oily skin, only two molecules thick." }
+  - id: nucleus
+    label: { en: "A nucleus" }
+    valid: true
+    tier: 1
+    note: { en: "The nucleus stores the DNA instructions. Red blood cells throw theirs out as they mature." }
+  - id: proteins
+    label: { en: "Proteins" }
+    valid: true
+    tier: 1
+    note: { en: "The cell's workers: they build, carry, sense and signal." }
+  - id: mitochondria
+    label: { en: "Mitochondria" }
+    valid: true
+    tier: 2
+    note: { en: "Power stations that turn food into usable energy. They even carry their own small genome." }
+  - id: mrna
+    label: { en: "mRNAs" }
+    valid: true
+    tier: 2
+    note: { en: "Working copies of genes. Spatial transcriptomics maps where each one sits in a tissue." }
+  - id: metabolites
+    label: { en: "Metabolites" }
+    valid: true
+    tier: 3
+    note: { en: "Small molecules such as sugars, amino acids and lipids: the cell's fuel and building blocks." }
+  - id: docking-station
+    label: { en: "A docking station" }
+    valid: false
+    note: { en: "Cells have plenty of 'docking' proteins (receptors), but nothing you could plug a phone into." }
+  - id: sulfuric-acid
+    label: { en: "Sulfuric acid" }
+    valid: false
+    note: { en: "Far too corrosive. Cells keep their insides close to neutral pH." }
+  - id: cyanide
+    label: { en: "Cyanide" }
+    valid: false
+    note: { en: "A poison that blocks the mitochondria's energy production." }
+  - id: chlorophyll
+    label: { en: "Chlorophyll" }
+    valid: false
+    note: { en: "That's how plants capture sunlight. Humans can't photosynthesise, sadly." }
+reveal:
+  en: "Zib's notes: Human cells are tiny bags of membrane, packed with proteins, RNA and small molecules. Odd detail: counted one by one, most human cells are red blood cells, which have no nucleus and no mitochondria at all!"
+sources:
+  - kind: textbook
+    label: "Alberts et al., Molecular Biology of the Cell (general cell biology)"
+  - kind: literature
+    label: "Sender, Fuchs & Milo (2016) Revised estimates for the number of human and bacteria cells in the body. PLoS Biol 14:e1002533"
+    url: "https://doi.org/10.1371/journal.pbio.1002533"
+review:
+  drafted_by: "user example, formatted by Claude"
+  reviewed_by: []
+  notes: >-
+    Prompt changed from "most human cells" to "most types of human cells": by count,
+    most human cells are red blood cells (no nucleus, no mitochondria).
+    Reviewer check: tiny amounts of endogenous cyanide production have been reported
+    in mammalian cells; confirm "cyanide" is still a fair decoy, or swap it.

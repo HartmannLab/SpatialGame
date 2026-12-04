@@ -1,0 +1,63 @@
+# Seeded by the user's example (2026-12-04). Synthetic placeholder panels until the group provides real multiplex images.
+id: tls-panels
+mode: expert
+type: pick
+status: draft
+topics: [immunology, multiplex-imaging, cancer]
+prompt:
+  en: "Multiplexed immunofluorescence of tumour tissue. Which panels show a tertiary lymphoid structure (TLS)?"
+candidates:
+  - id: tls-a
+    image: { generator: multiplex, seed: 3, params: { variant: tls } }
+    valid: true
+    tier: 1
+    note: { en: "CD20+ B-cell follicle with a CD21+ FDC network, a CD3+ T-cell zone and PNAd+ HEVs." }
+  - id: tls-b
+    image: { generator: multiplex, seed: 8, params: { variant: tls } }
+    valid: true
+    tier: 1
+    note: { en: "Organised follicle with T-cell zone and HEVs." }
+  - id: tls-small
+    image: { generator: multiplex, seed: 5, params: { variant: tls-small } }
+    valid: true
+    tier: 3
+    note: { en: "Small, but organised: B-cell core with FDCs, T-cell rim and an HEV." }
+  - id: infiltrate-a
+    image: { generator: multiplex, seed: 4, params: { variant: infiltrate } }
+    valid: false
+    note: { en: "Lots of T cells, but scattered: a diffuse infiltrate, not an organised structure." }
+  - id: infiltrate-b
+    image: { generator: multiplex, seed: 12, params: { variant: infiltrate } }
+    valid: false
+    note: { en: "Diffuse T-cell infiltrate reaching into tumour nests." }
+  - id: desert
+    image: { generator: multiplex, seed: 9, params: { variant: desert } }
+    valid: false
+    note: { en: "Hardly any immune cells: an immune desert." }
+  - id: macrophages-a
+    image: { generator: multiplex, seed: 6, params: { variant: macrophages } }
+    valid: false
+    note: { en: "CD68+ macrophage clusters, no B-cell follicle." }
+  - id: macrophages-b
+    image: { generator: multiplex, seed: 14, params: { variant: macrophages } }
+    valid: false
+    note: { en: "Myeloid-rich region without lymphoid organisation." }
+reveal:
+  en: "Zib's notes: Humans build mini lymph nodes inside tumours! A TLS has a B-cell follicle (often with follicular dendritic cells), a surrounding T-cell zone and high endothelial venules. In several cancers, TLS are associated with better outcomes and response to immunotherapy."
+sources:
+  - kind: literature
+    label: "Schumacher & Thommen (2022) Tertiary lymphoid structures in cancer. Science 375:eabf9419"
+    url: "https://doi.org/10.1126/science.abf9419"
+  - kind: literature
+    label: "Sautès-Fridman et al. (2019) Tertiary lymphoid structures in the era of cancer immunotherapy. Nat Rev Cancer 19:307-325"
+    url: "https://doi.org/10.1038/s41568-019-0144-6"
+  - kind: synthetic
+    label: "Synthetic panels drawn in code; placeholders until the lab provides real multiplex images"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    Synthetic panels are crude. Replace with real multiplex images covering TLS maturation
+    stages (early aggregates vs primary/secondary follicle-like), germinal centres in
+    secondary lymphoid organs (decoy or not, depending on the prompt), and immune infiltrates.
+    Verify both DOIs.

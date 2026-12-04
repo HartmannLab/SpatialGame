@@ -1,0 +1,20 @@
+id: spot-tumour
+mode: education
+type: spot
+status: draft
+topics: [histology, cancer]
+prompt:
+  en: "Pathologists hunt for cells that look wrong. Tap the area that looks like cancer."
+image: { generator: he-tumour, seed: 7 }
+taps: 1
+reveal:
+  en: "Zib's notes: Cancer cells often crowd together, with big, dark, irregular nuclei, unlike the neat rings of the healthy glands around them. Spatial omics adds a molecular map on top of pictures like this."
+sources:
+  - kind: synthetic
+    label: "Synthetic image drawn in code; placeholder until the lab provides a real H&E image"
+  - kind: textbook
+    label: "Standard histopathology: nuclear pleomorphism, hyperchromasia and crowding as features of malignancy"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: "Highly stylised. A real H&E with an annotated tumour region (e.g. colorectal adenocarcinoma next to normal crypts) would be much better."

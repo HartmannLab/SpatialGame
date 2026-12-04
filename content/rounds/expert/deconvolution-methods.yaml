@@ -1,0 +1,113 @@
+# Drafted by Claude (2026-12-04). Needs review by a group member before it ships.
+id: deconvolution-methods
+mode: expert
+type: pick
+status: draft
+topics: [computational-methods, deconvolution]
+prompt:
+  en: "Which of these are deconvolution methods for spot-based spatial transcriptomics?"
+candidates:
+  - id: cell2location
+    label: { en: "cell2location" }
+    valid: true
+    tier: 1
+    note: { en: "Bayesian model that maps reference cell-type signatures onto spots and estimates absolute cell abundances (Kleshchevnikov et al. 2022)." }
+  - id: rctd
+    label: { en: "RCTD" }
+    valid: true
+    tier: 1
+    note: { en: "Robust Cell Type Decomposition: Poisson-based, with explicit correction for platform effects between reference and spatial data (Cable et al. 2022)." }
+  - id: spotlight
+    label: { en: "SPOTlight" }
+    valid: true
+    tier: 2
+    note: { en: "Seeded NMF regression: learns cell-type topic profiles from scRNA-seq, then deconvolutes each spot (Elosua-Bayes et al. 2021)." }
+  - id: card
+    label: { en: "CARD" }
+    valid: true
+    tier: 2
+    note: { en: "Conditional autoregressive deconvolution: borrows information from neighbouring spots, and can impute a refined map (Ma & Zhou 2022)." }
+  - id: stereoscope
+    label: { en: "stereoscope" }
+    valid: true
+    tier: 2
+    note: { en: "Probabilistic negative-binomial model fitted on single-cell data, one of the first spot deconvolution tools (Andersson et al. 2020)." }
+  - id: destvi
+    label: { en: "DestVI" }
+    valid: true
+    tier: 3
+    note: { en: "Deconvolution with latent variables in scvi-tools: estimates proportions plus continuous within-cell-type variation per spot (Lopez et al. 2022)." }
+  - id: stdeconvolve
+    label: { en: "STdeconvolve" }
+    valid: true
+    tier: 3
+    note: { en: "Reference-free: latent Dirichlet allocation finds cell-type topics without any single-cell reference (Miller et al. 2022)." }
+  - id: spagcn
+    label: { en: "SpaGCN" }
+    valid: false
+    note: { en: "Real, but a graph convolutional network for spatial domains and spatially variable genes, using histology too. No cell-type proportions." }
+  - id: bayesspace
+    label: { en: "BayesSpace" }
+    valid: false
+    note: { en: "Real, but for spatial clustering and sub-spot resolution enhancement of gene expression, not cell-type deconvolution." }
+  - id: squidpy
+    label: { en: "Squidpy" }
+    valid: false
+    note: { en: "Real: a Python framework for spatial graphs, neighbourhood statistics and image features. It can call other tools but does not deconvolve itself." }
+  - id: spotsieve
+    label: { en: "SpotSieve" }
+    valid: false
+    note: { en: "Made up! It only sounds like SpotSweeper, a real spatially aware QC tool, or SPOTlight." }
+  - id: spotunmix
+    label: { en: "spotUnmix" }
+    valid: false
+    note: { en: "Made up! A suspiciously helpful name, but no such tool exists (as of December 2026)." }
+reveal:
+  en: "Zib's notes: A 55 µm Visium spot catches RNA from a handful of cells at once. Deconvolution estimates which cell types are mixed in each spot, usually with a single-cell reference, sometimes without one."
+sources:
+  - kind: literature
+    label: "Kleshchevnikov et al. (2022) Cell2location maps fine-grained cell types in spatial transcriptomics. Nat Biotechnol 40:661-671"
+    url: "https://doi.org/10.1038/s41587-021-01139-4"
+  - kind: literature
+    label: "Cable et al. (2022) Robust decomposition of cell type mixtures in spatial transcriptomics (RCTD). Nat Biotechnol 40:517-526"
+    url: "https://doi.org/10.1038/s41587-021-00830-w"
+  - kind: literature
+    label: "Elosua-Bayes et al. (2021) SPOTlight: seeded NMF regression to deconvolute spatial transcriptomics spots with single-cell transcriptomes. Nucleic Acids Res 49:e50"
+    url: "https://doi.org/10.1093/nar/gkab043"
+  - kind: literature
+    label: "Ma & Zhou (2022) Spatially informed cell-type deconvolution for spatial transcriptomics (CARD). Nat Biotechnol 40:1349-1359"
+    url: "https://doi.org/10.1038/s41587-022-01273-7"
+  - kind: literature
+    label: "Andersson et al. (2020) Single-cell and spatial transcriptomics enables probabilistic inference of cell type topography (stereoscope). Commun Biol 3:565"
+    url: "https://doi.org/10.1038/s42003-020-01247-y"
+  - kind: literature
+    label: "Lopez et al. (2022) DestVI identifies continuums of cell types in spatial transcriptomics data. Nat Biotechnol 40:1360-1369"
+    url: "https://doi.org/10.1038/s41587-022-01272-8"
+  - kind: literature
+    label: "Miller et al. (2022) Reference-free cell type deconvolution of multi-cellular pixel-resolution spatially resolved transcriptomics data (STdeconvolve). Nat Commun 13:2339"
+    url: "https://doi.org/10.1038/s41467-022-30033-z"
+  - kind: literature
+    label: "Hu et al. (2021) SpaGCN: integrating gene expression, spatial location and histology to identify spatial domains and spatially variable genes. Nat Methods 18:1342-1351"
+    url: "https://doi.org/10.1038/s41592-021-01255-8"
+  - kind: literature
+    label: "Zhao et al. (2021) Spatial transcriptomics at subspot resolution with BayesSpace. Nat Biotechnol 39:1375-1384"
+    url: "https://doi.org/10.1038/s41587-021-00935-2"
+  - kind: literature
+    label: "Palla et al. (2022) Squidpy: a scalable framework for spatial omics analysis. Nat Methods 19:171-178"
+    url: "https://doi.org/10.1038/s41592-021-01358-2"
+  - kind: literature
+    label: "Sang-aram et al. (2024) Spotless, a reproducible pipeline for benchmarking cell type deconvolution in spatial transcriptomics. eLife 12:RP88431"
+    url: "https://doi.org/10.7554/eLife.88431"
+  - kind: website
+    label: "Name check for the invented decoys (2026-12-04): no hits for 'SpotSieve' or 'spotUnmix' in web search, PyPI, CRAN, Bioconductor or GitHub repository search"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    Invented decoys: "SpotSieve" and "spotUnmix", checked on 2026-12-04 (web search, PyPI,
+    CRAN, Bioconductor, GitHub repo search: no matches). Re-check before shipping, since new
+    tools appear constantly. Classification calls to confirm: BayesSpace does sub-spot
+    enhancement of expression, not cell-type proportions, so it is a decoy; Squidpy wraps
+    other tools in tutorials but has no deconvolution method of its own. Tangram was left out
+    on purpose (cell mapping that can also deconvolve: ambiguous). SpatialDWLS is valid but
+    was dropped to keep the grid at 12.

@@ -1,0 +1,21 @@
+# Seeded by the user's example (2026-12-04). Synthetic placeholder image until the group provides a real H&E.
+id: blood-vessels
+mode: education
+type: spot
+status: draft
+topics: [histology]
+prompt:
+  en: "This pink-and-purple picture is a thin slice of tissue, stained the way pathologists do (H&E). Tap the blood vessels: you have 3 taps."
+image: { generator: he-vessels, seed: 11, params: { vessels: 4, fat: 2 } }
+taps: 3
+reveal:
+  en: "Zib's notes: Blood vessels are tubes lined by flat cells, often with bright red blood cells inside. The big empty-looking bubbles without red cells are fat cells. The stain colours nuclei purple (haematoxylin) and most other things pink (eosin)."
+sources:
+  - kind: synthetic
+    label: "Synthetic image drawn in code; placeholder until the lab provides a real H&E image"
+  - kind: textbook
+    label: "Standard histology: H&E staining; morphology of blood vessels and adipose tissue"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: "Replace with a real, shareable H&E (e.g. skin, lymph node or tumour stroma) and annotate vessels as polygons."

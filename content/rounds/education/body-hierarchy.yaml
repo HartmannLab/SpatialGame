@@ -1,0 +1,87 @@
+# Drafted by Claude (2026-12-04). Needs review by a group member before it ships.
+id: body-hierarchy
+mode: education
+type: pick
+status: draft
+topics: [anatomy, scale]
+prompt:
+  en: "Which of these are organs of the human body?"
+candidates:
+  - id: heart
+    label: { en: "Heart" }
+    valid: true
+    tier: 1
+    note: { en: "A muscular pump that beats about 100,000 times a day." }
+  - id: brain
+    label: { en: "Brain" }
+    valid: true
+    tier: 1
+    note: { en: "About 86 billion neurons, plus as many support cells, all in one organ." }
+  - id: liver
+    label: { en: "Liver" }
+    valid: true
+    tier: 1
+    note: { en: "The body's chemical factory, built from tiny repeating units called lobules." }
+  - id: spleen
+    label: { en: "Spleen" }
+    valid: true
+    tier: 2
+    note: { en: "Filters the blood and recycles old red blood cells." }
+  - id: pancreas
+    label: { en: "Pancreas" }
+    valid: true
+    tier: 2
+    note: { en: "Makes digestive juices and the hormone insulin." }
+  - id: thymus
+    label: { en: "Thymus" }
+    valid: true
+    tier: 3
+    note: { en: "A small organ behind the breastbone where T cells go to school. It shrinks after puberty." }
+  - id: skin
+    label: { en: "Skin" }
+    valid: true
+    tier: 3
+    note: { en: "Your largest organ: about 2 square metres in an adult, made of several layers of tissue." }
+  - id: blood
+    label: { en: "Blood" }
+    valid: false
+    note: { en: "Blood is a tissue, a liquid one: cells floating in plasma. Tissues are the level below organs." }
+  - id: neuron
+    label: { en: "A neuron" }
+    valid: false
+    note: { en: "One single cell. Billions of them, plus other cells, build the brain." }
+  - id: mitochondrion
+    label: { en: "A mitochondrion" }
+    valid: false
+    note: { en: "An organelle: a tiny 'organ' inside a cell, about a micrometre long, that makes energy." }
+  - id: ribosome
+    label: { en: "A ribosome" }
+    valid: false
+    note: { en: "A protein-making machine inside cells, built from RNA and proteins, only about 25 nanometres wide." }
+  - id: gene
+    label: { en: "A gene" }
+    valid: false
+    note: { en: "A stretch of a DNA molecule holding the recipe for one product. That's the molecular level, the smallest of all here." }
+reveal:
+  en: "Zib's notes: Earthlings are built like nesting dolls: organs are made of tissues, tissues of cells, cells hold organelles, and everything is made of molecules. Spatial omics reads the molecules while keeping track of which cell, tissue and organ they sit in."
+sources:
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e, section 1.2: Structural organization of the human body"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-2-structural-organization-of-the-human-body"
+  - kind: textbook
+    label: "Alberts et al., Molecular Biology of the Cell (organelles, ribosomes)"
+  - kind: literature
+    label: "Azevedo et al. (2009) Equal numbers of neuronal and nonneuronal cells make the human brain an isometrically scaled-up primate brain. J Comp Neurol 513:532-541"
+    url: "https://doi.org/10.1002/cne.21974"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    Contested items avoided (interstitium, mesentery, lymph nodes, single muscles or bones,
+    adipose tissue as an endocrine organ). Decoys cover one level each: tissue (blood),
+    cell (neuron), organelle (mitochondrion), molecular machine (ribosome) and molecule
+    (gene). Check: "blood is a tissue" (fluid connective tissue) is textbook-standard, but a
+    few popular sources call blood an organ; swap for "cartilage" if that worries you.
+    Ribosomes are non-membrane-bound, so the note calls them a machine rather than an
+    organelle. Numbers to confirm: heart ~100,000 beats/day (70 bpm x 1440 min),
+    brain ~86 billion neurons (Azevedo 2009), skin ~2 m2 (often quoted 1.5-2 m2).

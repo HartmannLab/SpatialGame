@@ -1,35 +1,59 @@
 # LabGame: a spatial omics edugame
 
-A side project of a Spatial Omics research group. It is a browser "edugame". Its core loop is inspired by Krillion: name one thing that fits a prompt, and rarer valid answers score more. The content, theme, name and art are our own, and they are about spatial omics.
+A side project of a Spatial Omics research group (the Hartmann Lab). It is a cute browser game played on phones. Aliens study human biology from space ("spatial" pun), and the player helps them zoom in from planet Earth down to molecules. Krillion inspired one idea: rarer valid answers score more. The rest is our own design.
 
-There are two audiences:
-- **Education mode** is for people outside the field. Prompts are easy and every round teaches something.
-- **Expert mode** is for spatial omics researchers. Prompts are hard enough to be fun for people in the field.
+- **Education mode** is for people outside the field.
+- **Expert mode** is for spatial omics researchers.
+- Working title: "Spatial Visitors". The final name isn't decided yet.
 
-Prototypes are built mostly with Claude Code and playtested inside the group.
+The user develops with Claude. Group members suggest and validate rounds.
 
-## Status
+## Docs
 
-We are in the planning phase and there is no code yet.
-- `docs/plan.md` is the living design doc: what we intend to build, phases, open questions.
-- `docs/decisions.md` is the dated log of settled decisions.
+- `docs/plan.md` is the living design doc.
+- `docs/decisions.md` is the dated log of settled decisions. Read both before proposing design changes. Don't re-open a logged decision unless the user does. When the user settles something new, append it there and update the plan.
 - `docs/reference-games.md` has notes on Krillion and CyteSeeing.
 
-## How to work in this repo
+## Commands
 
-- Read `docs/plan.md` and `docs/decisions.md` before proposing design changes. Don't re-open a logged decision unless the user does.
-- When the user settles a question, append it to `docs/decisions.md` (date, decision, why) and update `docs/plan.md` to match.
-- Keep scope small. Each phase must end in something the group can actually play.
-- Hard constraints, all logged in `docs/decisions.md`:
-  - static site, no backend or third-party services, zero running cost
-  - no collection of player answers
-  - mobile-first
-  - all player-facing text in per-language data files
-- Planned stack: TypeScript + Vite + Vitest/Playwright for the game, and Python (`uv`) for offline content tooling. Add build/test commands here once the skeleton exists.
+```bash
+npm install            # once
+npm run dev            # local dev server with hot reload
+npm test               # Vitest: game logic + content validation
+npm run typecheck      # tsc (TypeScript 7)
+npm run build          # dist/index.html: one self-contained file, works from disk, drafts included
+npm run build:release  # same, but only reviewed rounds
+npm run check          # typecheck + test + build
+```
+
+## Layout
+
+- `content/rounds/<mode>/<id>.yaml`: one file per round. The format is `src/content/schema.ts`, and `vite.config.ts` and `tests/content.test.ts` validate it.
+- `content/scale-ladder.yaml`: score-to-scale levels (Earth to DNA), with the share-text names.
+- `content/images/`: real image files, if any. They're inlined into the build.
+- `src/game/`: pure logic (scoring, matching, daily seeding, RNG). Keep it DOM-free and unit-tested.
+- `src/rounds/`: one UI module per round type (`pick`, `name`, `spot`).
+- `src/images/`: synthetic image generators (H&E, multiplex, spot maps). They return the exact targets.
+- `src/art/sprites.ts`: pixel sprites. Characters are text maps; ladder icons are drawn in code, snapped to pixels and outlined.
+- `src/ui/`: the screens (title, session, summary) and the `#review` content-review page.
+- `src/i18n/en.json`: every UI string. Content text uses `{ en: ... }` maps.
+
+## Hard constraints
+
+These are all in `docs/decisions.md`.
+- Static, with no backend and no third-party services or CDNs at runtime. Zero running cost. The build must keep working as a single HTML file opened from disk.
+- No collection of player answers or personal data. Rarity comes from offline priors (tiers).
+- Mobile-first.
+- All player-facing text goes in i18n files or `{ en: ... }` content maps, never hard-coded.
+
+## Content rules
+
+- Every round is sourced. Ground truth computed on unshared lab data is cited as `kind: inhouse`, "Hartmann Lab datasets".
+- Claude drafts rounds with `status: draft`. Only a group member marks a round `reviewed`, and release builds ship reviewed rounds only. Use the `new-round` skill to draft and the `content-reviewer` agent to fact-check.
+- "Name it" rounds only for closed answer sets that can be listed fully.
+- Check image and data licences before anything enters the repo.
 
 ## Guardrails
 
-- We take mechanic inspiration only. Don't copy Krillion's or CyteSeeing's name, text, art, ocean/depth theme or assets. CyteSeeing is BSD-3-Clause: if we ever reuse its code, keep its licence notice.
-- Scientific correctness matters more than volume. Every answer set records its sources and who reviewed it. Claude may draft answer sets, but a group member signs them off before they ship.
-- Check the licence of every external data source (gene databases, tool lists, images) before its content goes into the repo.
-- Don't collect personal data (names, emails, answer logs tied to people) unless `docs/decisions.md` records an explicit decision to.
+- We take mechanic inspiration only. Don't copy Krillion's or CyteSeeing's name, text, art, ocean/depth theme or assets. CyteSeeing is BSD-3-Clause: if we ever reuse its code, keep its notice.
+- The tone is cute and light (2D sprite art), not sci-fi or grown-up.
