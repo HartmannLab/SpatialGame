@@ -4,32 +4,105 @@
 export const PALETTE: Record<string, string> = {
   k: "#2b2140", // outline
   w: "#ffffff",
-  g: "#8fe3b0", // alien green
-  G: "#5cc28a",
-  p: "#ff9fb5",
-  y: "#ffd75e",
+  g: "#8fe3b0", // Lumi's skin
+  G: "#3fbf6a", // bright green (protein stain)
+  p: "#ff9fb5", // cheeks, antenna tips
+  y: "#ffd75e", // Lumi's hair
   b: "#9fd8f7",
   s: "#d9d4e6",
   S: "#9a93ad",
+  l: "#c9b6ff", // Nolo's skin
+  h: "#f2f0f8", // Nolo's white beard
+  H: "#b3aec9", // Nolo's silver hair
+  n: "#3a4a8c", // Nolo's blazer
+  N: "#26305e",
+  o: "#ffb06b", // Lumi's flight jacket
+  O: "#e07b39",
+  v: "#4f7bff", // blue (nucleus stain)
+  r: "#e8475f", // red (microtubule stain)
 };
 
-const FACE_TOP = [
-  "...y........y...",
-  "...k........k...",
-  "....k......k....",
-  ".....kkkkkk.....",
-  "...kkggggggkk...",
-  "..kggggggggggk..",
-  ".kggwwggggwwggk.",
-  ".kggwkggggwkggk.",
-  ".kggggggggggggk.",
-];
-const BODY = ["...kkggggggkk...", "....kGGGGGGk....", "...kGGkGGkGGk...", "...kk..kk..kk...", "................"];
+// Mouth rows per mood, swapped into each character's base map.
+type Mood = "happy" | "wow" | "sad";
+const MOUTHS: Record<Mood, [string, string]> = { happy: ["k..k", ".kk."], wow: [".kk.", ".kk."], sad: [".kk.", "k..k"] };
+const mouth = (m: Mood, fill: string): [string, string] => [MOUTHS[m][0].replaceAll(".", fill), MOUTHS[m][1].replaceAll(".", fill)];
+
+/**
+ * Lumi: a playful, fictional nod to a pioneer of spatial proteomics and citizen science
+ * (long blonde hair, a pilot's jacket, a badge in protein-atlas stain colours). Not a portrait.
+ */
+function lumi(m: Mood): string[] {
+  const [m1, m2] = mouth(m, "g");
+  return [
+    "....p..........p....",
+    "....k..........k....",
+    ".....k........k.....",
+    "......kyyyyyyk......",
+    "....kkyyyyyyyykk....",
+    "...kyyyyyyyyyyyyk...",
+    "..kyyyyyyyyyyyyyyk..",
+    "..kyyyggggggggyyyk..",
+    ".kyyggggggggggggyyk.",
+    ".kyyggwwggggwwggyyk.",
+    ".kyyggwkggggwkggyyk.",
+    ".kyypggggggggggpyyk.",
+    `.kyygggg${m1}ggggyyk.`,
+    `.kyyyggg${m2}gggyyyk.`,
+    ".kyyykggggggggkyyyk.",
+    ".kyyyykkkkkkkkyyyyk.",
+    ".kyyyyooooooooyyyyk.",
+    ".kyyyooooooooooyyyk.",
+    "..kyyooGvoooooooyyk.",
+    "..kyyoovroooooooyyk.",
+    "..kgoooooooooooogk..",
+    "...kOOOOOOOOOOOOk...",
+    "....kOOOk..kOOOk....",
+    "....kkkkk..kkkkk....",
+  ];
+}
+
+/**
+ * Nolo: a playful, fictional nod to a spatial-biology pioneer with a soft spot for UFOs
+ * (silver crop, short white beard, navy blazer, a multi-coloured "multiplexed" antenna). Not a portrait.
+ */
+function nolo(m: Mood): string[] {
+  const [m1, m2] = mouth(m, "h");
+  return [
+    ".........yp.........",
+    "..........k.........",
+    "..........k.........",
+    "......kkkkkkkk......",
+    "....kkHHHHHHHHkk....",
+    "...kHHHHHHHHHHHHk...",
+    "..kHHHHHHHHHHHHHHk..",
+    "..kHHllllllllllHHk..",
+    ".kllllllllllllllllk.",
+    ".klllwwllllllwwlllk.",
+    ".klllwkllllllwklllk.",
+    ".kllpllllllllllpllk.",
+    ".kllllllllllllllllk.",
+    `.kllllhh${m1}hhllllk.`,
+    `..klllhh${m2}hhlllk..`,
+    "...kllhhhhhhhhllk...",
+    ".....kkhhhhhhkk.....",
+    ".......kkkkkk.......",
+    "....kknnnwwwwnnnkk..",
+    "...knnnnnwwnnnnnk...",
+    "..knnnnnnwwnnnnnnk..",
+    "..knlnnnnwwnnnnlnk..",
+    "..knnnnnnnnnnnnnnk..",
+    "...kNNNk....kNNNk...",
+    "...kkkkk....kkkkk...",
+  ];
+}
 
 export const TEXT_SPRITES: Record<string, string[]> = {
-  alien: [...FACE_TOP, ".kgpggkggkggpgk.", "..kggggkkggggk..", ...BODY],
-  "alien-wow": [...FACE_TOP, ".kgpgggkkgggpgk.", "..kggggkkggggk..", ...BODY],
-  "alien-sad": [...FACE_TOP, ".kgpgggkkgggpgk.", "..kgggkggkgggk..", ...BODY],
+  lumi: lumi("happy"),
+  "lumi-wow": lumi("wow"),
+  "lumi-sad": lumi("sad"),
+  nolo: nolo("happy"),
+  "nolo-wow": nolo("wow"),
+  "nolo-sad": nolo("sad"),
   ufo: [
     "......kkkk......",
     ".....kbbbbk.....",
@@ -42,6 +115,10 @@ export const TEXT_SPRITES: Record<string, string[]> = {
     "..kkkkkkkkkkkk..",
     "...k.k....k.k...",
   ],
+  // Tiny abductees for the title screen.
+  cow: ["........kk", ".kkkkkkkwk", "kwwkwwwwwk", "kwkkwwkwwk", ".kwwwwwwk.", ".k.k..k.k.", ".k.k..k.k."],
+  flask: ["..kkkk..", "..kssk..", "..kssk..", ".kssssk.", ".kppppk.", "kppppppk", "kppppppk", ".kkkkkk."],
+  microscope: ["....kk...", "...kssk..", "....kssk.", "....kssk.", "..kkkssk.", ".k.kkkk..", ".k...kk..", ".kk..kk..", "..kkkkk..", ".kSSSSSSk"],
 };
 
 type Draw = (c: CanvasRenderingContext2D) => void;

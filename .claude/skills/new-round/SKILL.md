@@ -12,7 +12,7 @@ description: Draft a new LabGame round (pick-until-you-bust, name-it, or spot-th
    - `pick`: 8–12 candidates, tiers 1 (obvious) to 3 (rare). Decoys must be clearly wrong to someone who knows, never arguable. An invented decoy name must be checked (web search) to make sure no real tool has it. Candidates can be text or images.
    - `spot`: a generator image (`src/images/`) or a file in `content/images/` with `credit` and `license`, plus polygon/circle targets in normalised coordinates.
 4. **Source everything**: DOIs for methods and papers, HGNC/NCBI for genes, vendor docs for platforms. Ground truth computed on the group's unshared data is cited as `kind: inhouse`, `label: "Hartmann Lab datasets"`. Synthetic images get a `kind: synthetic` source.
-5. **Reveal**: one to three sentences voiced by the alien, starting "Zib's notes:"; cute, light, accurate.
+5. **Reveal**: education rounds use a two-line dialogue between the hosts (`- speaker: lumi|nolo`, `text: { en: ... }`), cute, light and accurate (see `docs/characters.md` for their personalities). Expert rounds use a neutral note (`reveal: { en: ... }`), with no character narration.
 6. **Status**: always `status: draft`, `review.drafted_by: "Claude (draft)"`, `review.reviewed_by: []`. Never mark a round reviewed; only a group member does that. Put anything uncertain in `review.notes`.
 7. **Validate**: `npx vitest run tests/content.test.ts`.
 8. **Optionally** run the `content-reviewer` agent on the new file, then report the reviewer flags to the user.

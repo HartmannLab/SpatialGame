@@ -43,7 +43,7 @@ candidates:
     valid: false
     note: { en: "Myeloid-rich region without lymphoid organisation." }
 reveal:
-  en: "Zib's notes: Humans build mini lymph nodes inside tumours! A TLS has a B-cell follicle (often with follicular dendritic cells), a surrounding T-cell zone and high endothelial venules. In several cancers, TLS are associated with better outcomes and response to immunotherapy."
+  en: "TLS are ectopic lymphoid aggregates: a B-cell follicle (often with follicular dendritic cells), a surrounding T-cell zone and high endothelial venules. In several cancers, their presence is associated with better outcomes and response to immunotherapy."
 sources:
   - kind: literature
     label: "Schumacher & Thommen (2022) Tertiary lymphoid structures in cancer. Science 375:eabf9419"

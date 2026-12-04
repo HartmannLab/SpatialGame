@@ -1,6 +1,6 @@
 # Spatial Visitors (working title)
 
-A cute browser game about spatial omics. Zib's alien crew studies humans from orbit, and every round helps them zoom in, from planet Earth down to the DNA helix. The game has two modes:
+A cute browser game about spatial omics. Two aliens, Lumi and Nolo, study humans from orbit, and every round helps them zoom in, from planet Earth down to the DNA helix. The game has two modes:
 - **Education**, for people new to the field
 - **Expert**, for researchers
 
@@ -36,3 +36,7 @@ Open the game, then follow **content review** at the bottom of the title screen 
 - Planning: [docs/plan.md](docs/plan.md) and [docs/decisions.md](docs/decisions.md).
 - Rounds are YAML files in `content/rounds/`. Their format is defined in `src/content/schema.ts`.
 - `npm run check` runs the type check, tests and build.
+
+## Licence
+
+The game is dual-licensed: [GNU AGPL-3.0-or-later](LICENSE), or a separate paid commercial licence. Third-party images keep their own licences. See [LICENSING.md](LICENSING.md).

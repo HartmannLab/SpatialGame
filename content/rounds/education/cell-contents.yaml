@@ -54,7 +54,10 @@ candidates:
     valid: false
     note: { en: "That's how plants capture sunlight. Humans can't photosynthesise, sadly." }
 reveal:
-  en: "Zib's notes: Human cells are tiny bags of membrane, packed with proteins, RNA and small molecules. Odd detail: counted one by one, most human cells are red blood cells, which have no nucleus and no mitochondria at all!"
+  - speaker: lumi
+    text: { en: "Human cells are tiny bags of membrane, packed with proteins, RNA and small molecules." }
+  - speaker: nolo
+    text: { en: "Odd detail: counted one by one, most of their cells are red blood cells, with no nucleus and no mitochondria at all!" }
 sources:
   - kind: textbook
     label: "Alberts et al., Molecular Biology of the Cell (general cell biology)"

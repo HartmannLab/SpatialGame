@@ -64,7 +64,10 @@ candidates:
     valid: false
     note: { en: "They live sealed inside hard bone, chatting with their neighbours through tiny channels." }
 reveal:
-  en: "Zib's notes: A pinhead-sized drop of Earthling blood (1 µL) carries about 5 million red cells and several thousand white cells. Most other cells stay home in their tissue, which is why spatial omics maps them right where they live!"
+  - speaker: nolo
+    text: { en: "One tiny drop of Earthling blood holds about 5 million red cells and thousands of white cells!" }
+  - speaker: lumi
+    text: { en: "But most of their cells stay at home in their tissue. That's why spatial omics maps them right where they live." }
 sources:
   - kind: textbook
     label: "Dean L. (2005) Blood Groups and Red Cell Antigens, chapter 1: Blood and the cells it contains. NCBI Bookshelf NBK2263"

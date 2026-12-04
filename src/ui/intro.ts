@@ -1,0 +1,122 @@
+// Short, skippable intro: the UFO arrives, Lumi and Nolo explain why they need the player's help.
+// Shown automatically on the first visit; replayable from the title screen.
+import { sprite } from "../art/sprites";
+import type { SpeakerT } from "../content/schema";
+import { t } from "../i18n";
+import { CHARACTERS, spriteId, type Mood } from "../story/characters";
+import { clear, h } from "./dom";
+
+type IntroKey = "intro.1" | "intro.2" | "intro.3" | "intro.4" | "intro.5" | "intro.6" | "intro.7";
+
+const SCRIPT: { speaker: SpeakerT; key: IntroKey; mood: Mood }[] = [
+  { speaker: "nolo", key: "intro.1", mood: "wow" },
+  { speaker: "lumi", key: "intro.2", mood: "happy" },
+  { speaker: "nolo", key: "intro.3", mood: "happy" },
+  { speaker: "lumi", key: "intro.4", mood: "wow" },
+  { speaker: "nolo", key: "intro.5", mood: "sad" },
+  { speaker: "lumi", key: "intro.6", mood: "happy" },
+  { speaker: "nolo", key: "intro.7", mood: "wow" },
+];
+
+const SEEN_KEY = "labgame:introSeen";
+
+export function introSeen(): boolean {
+  try {
+    return localStorage.getItem(SEEN_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function markSeen(): void {
+  try {
+    localStorage.setItem(SEEN_KEY, "1");
+  } catch {
+    /* ignore */
+  }
+}
+
+export function showIntro(done: () => void): void {
+  const root = document.getElementById("app")!;
+  clear(root);
+  window.scrollTo(0, 0);
+
+  const holders: Record<SpeakerT, HTMLElement> = { lumi: h("div", { class: "crew-member" }), nolo: h("div", { class: "crew-member" }) };
+  const setMood = (s: SpeakerT, mood: Mood) => holders[s].replaceChildren(sprite(spriteId(s, mood), 4));
+  setMood("lumi", "happy");
+  setMood("nolo", "happy");
+
+  const name = h("span", { class: "speaker" });
+  const text = h("p", { class: "intro-text" });
+  const hint = h("p", { class: "intro-hint" }, t("intro.tap"));
+  const box = h("div", { class: "intro-box bubble" }, name, text, hint);
+  const skip = h("button", { class: "btn secondary intro-skip", type: "button" }, t("intro.skip"));
+  const scene = h(
+    "div",
+    { class: "intro" },
+    skip,
+    h("div", { class: "intro-stage", "aria-hidden": "true" }, h("div", { class: "intro-ufo" }, sprite("ufo", 5)), sprite("earth", 6, "intro-earth")),
+    h("div", { class: "intro-crew" }, holders.lumi, holders.nolo),
+    box,
+  );
+  root.append(scene);
+
+  let i = -1;
+  let typing = 0;
+  let full = "";
+  let finished = false;
+
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    clearInterval(typing);
+    document.removeEventListener("keydown", onKey);
+    markSeen();
+    done();
+  };
+
+  const next = () => {
+    if (finished) return;
+    if (typing) {
+      // First tap completes the current line.
+      clearInterval(typing);
+      typing = 0;
+      text.textContent = full;
+      return;
+    }
+    i++;
+    if (i >= SCRIPT.length) return finish();
+    const line = SCRIPT[i];
+    setMood(line.speaker, line.mood);
+    for (const s of ["lumi", "nolo"] as const) holders[s].classList.toggle("talking", s === line.speaker);
+    box.classList.toggle("from-right", CHARACTERS[line.speaker].side === "right");
+    name.textContent = t(CHARACTERS[line.speaker].nameKey);
+    full = t(line.key);
+    text.textContent = "";
+    let n = 0;
+    typing = window.setInterval(() => {
+      text.textContent = full.slice(0, ++n);
+      if (n >= full.length) {
+        clearInterval(typing);
+        typing = 0;
+      }
+    }, 22);
+    hint.textContent = i === SCRIPT.length - 1 ? t("intro.start") : t("intro.tap");
+  };
+
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === "Escape") finish();
+    else if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      next();
+    }
+  };
+  document.addEventListener("keydown", onKey);
+  skip.addEventListener("click", (e) => {
+    e.stopPropagation();
+    finish();
+  });
+  scene.addEventListener("click", next);
+  // Let the UFO arrive before the first line.
+  setTimeout(() => i < 0 && next(), 1300);
+}

@@ -6,6 +6,7 @@ import { TIER_POINTS } from "../game/scoring";
 import { lt } from "../i18n";
 import { cloneCanvas, renderImage } from "../images";
 import { makeCanvas, pathPolygon } from "../images/geometry";
+import { revealText } from "./dialogue";
 import { clear, h } from "./dom";
 
 function withTargets(src: HTMLCanvasElement, targets: TargetT[]): HTMLCanvasElement {
@@ -88,7 +89,7 @@ export function showReview(): void {
         h("p", { class: "muted" }, `${r.id} · ${r.mode} · ${r.type} · `, h("span", { class: r.status === "draft" ? "badge" : "badge ok" }, r.status)),
         h("h2", {}, lt(r.prompt)),
         body(r),
-        h("p", {}, h("strong", {}, "Reveal: "), lt(r.reveal)),
+        h("p", {}, h("strong", {}, "Reveal: "), revealText(r.reveal)),
         h("p", {}, h("strong", {}, "Sources: "), ...r.sources.map((s, i) => [i ? "; " : "", s.url ? h("a", { href: s.url, target: "_blank", rel: "noopener" }, s.label) : s.label]).flat()),
         h(
           "p",

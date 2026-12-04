@@ -186,7 +186,7 @@ wrong:
     aliases: ["MT-DLOOP", "control region"]
     note: { en: "The control region holds the replication origin and promoters, but no gene." }
 reveal:
-  en: "Zib's notes: Mitochondria keep a mini genome of 16,569 base pairs: 13 proteins, 2 rRNAs and 22 tRNAs. In single-cell and spatial QC, a high fraction of MT- reads often flags stressed or broken cells, but some tissues (hello, heart and kidney) are naturally mito-rich!"
+  en: "The human mitochondrial genome (16,569 bp) encodes 13 proteins, 2 rRNAs and 22 tRNAs. In single-cell and spatial QC, a high fraction of MT- reads often flags stressed or damaged cells, but some tissues, such as heart and kidney, are naturally mitochondria-rich."
 sources:
   - kind: database
     label: "HGNC gene group 1974: Mitochondrially encoded protein coding genes (symbols, aliases, previous symbols; CC0)"

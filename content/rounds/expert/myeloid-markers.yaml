@@ -329,7 +329,7 @@ wrong:
     aliases: ["CD326"]
     note: { en: "An epithelial marker: great for finding tumour cells, not myeloid ones." }
 reveal:
-  en: "Zib's notes: Myeloid cells are the immune system's eaters and alarm-raisers: monocytes, macrophages, DCs, granulocytes and mast cells. Few markers are truly exclusive, so spatial panels combine several, like CD68 with CD163, or CD14 with CD16."
+  en: "Myeloid cells include monocytes, macrophages, dendritic cells, granulocytes and mast cells. Few markers are exclusive, so spatial panels combine several, such as CD68 with CD163, or CD14 with CD16."
 sources:
   - kind: database
     label: "HGNC: approved symbols, alias and previous symbols (CC0), fetched 2026-12-04"

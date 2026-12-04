@@ -1,11 +1,11 @@
 # Game plan (living document)
 
-Status: **prototype v0.1** (2026-12-04). Planning rounds 1–4 are answered (see `decisions.md`). The first playable build exists. Items marked _TBD_ are listed under Open questions.
+Status: **prototype v0.2** (2026-12-04). Planning rounds 1–5 are answered (see `decisions.md`). Items marked _TBD_ are listed under Open questions.
 
 ## Pitch
 
 A cute browser game about spatial omics, played on your phone.
-- **Story:** Zib and an alien crew study humans from orbit ("spatial", as in from space). They're puzzled that humans are so robust, yet so many things can go wrong.
+- **Story:** two aliens, Lumi and Nolo, study humans from orbit ("spatial", as in from space). They're puzzled that humans are so robust, yet so many things can go wrong, and they recruit the player as a citizen scientist. They are fictional easter eggs; see `characters.md`.
 - **Score:** every round helps them zoom in. Your score decides how small a thing you "observed" today, from planet Earth down to the DNA helix.
 - **Share line:** for example "🔬 I observed glomeruli (200 µm)".
 
@@ -70,7 +70,13 @@ Prototype pool (all drafts):
 ## Look and feel
 
 - Cute, light 2D pixel sprites on a pastel night-sky background, with chunky outlined cards.
-- Small scripted moments: the UFO hovers over Earth on the title screen, Zib comments after each round with a mood that matches your result, and the summary zooms through the scale ladder in a microscope view.
+- Small scripted moments:
+  - a skippable intro (the UFO arrives and the hosts explain the mission), shown on the first visit and replayable from the title
+  - the UFO hovers over Earth on the title screen and now and then beams up a tiny cow, human, flask or molecule
+  - after each round, a zoom strip shows how far you've zoomed so far
+  - the summary zooms through the scale ladder in a microscope view
+- Reveals: in Education, the hosts react in a short dialogue, and the first speaker's face matches your result. In Expert, a neutral note.
+- Score emojis follow the scale theme: 🧬 great, 🔬 good, 🫁 a start, 🌍 missed, 💥 bust.
 - The current sprites are programmer art, to be iterated on.
 
 ## Architecture
@@ -82,7 +88,7 @@ Prototype pool (all drafts):
 ## Phases
 
 0. ~~Plan~~ (rounds 1–4).
-1. ~~Skeleton~~ → **prototype v0.1**: all three round types, both modes, Daily + Quick play, scale-ladder summary with share text, review page.
+1. ~~Skeleton~~ → ~~prototype v0.1~~ → **v0.2**: Lumi and Nolo, intro, abductions, zoom progress per round, themed emojis, expert notes, AGPL licence.
 2. **Iterate with the user** (about 6 rounds of feedback):
    - art and theme
    - the name
@@ -101,10 +107,8 @@ Prototype pool (all drafts):
 ## Open questions
 
 - **Name:** "Spatial Visitors" is a working title. Alternatives: Lost in Spatial, Spatial Odyssey, Close Encounters of the Cellular Kind…
-- **Licence:**
-  - Option 1: code under a noncommercial licence (for example PolyForm Noncommercial) or AGPL with commercial dual licensing, plus content under CC BY-NC(-SA) 4.0.
-  - Check compatibility with data sources: CC BY-SA sources would force ShareAlike, which doesn't mix with NC.
-  - The institute's tech-transfer rules may apply.
-- **Alien crew:** names and personalities (Zib is a placeholder).
+- **Licence details:**
+  - AGPL-3.0-or-later plus a commercial licence is decided.
+  - Still open: the copyright holder's name, a contact for commercial licensing, a contributor licence agreement, and sign-off from the institute's tech transfer office.
 - **Scoring feel:** are tier points (10/25/50) and the linear ladder mapping right?
 - **Player-facing sources:** reveal cards currently show them in a collapsible list.

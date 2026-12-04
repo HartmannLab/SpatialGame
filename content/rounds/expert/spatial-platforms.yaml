@@ -18,6 +18,10 @@ answers:
     aliases: ["Xenium Analyzer", "Xenium In Situ", "10x Xenium", "Xenium Prime", "Xenium Prime 5K", "Xenium Protein"]
     tier: 1
     note: { en: "10x Genomics' in situ imaging platform, now with 5K-gene panels and same-section protein." }
+  - canonical: "Atera"
+    aliases: ["Atera In Situ", "10x Atera"]
+    tier: 3
+    note: { en: "10x Genomics' whole-transcriptome in situ platform, launched at AACR in April 2026 and shipping from the second half of 2026." }
   - canonical: "CosMx"
     aliases: ["CosMx SMI", "CosMx Spatial Molecular Imager", "Spatial Molecular Imager", "SMI", "CosMx WTX"]
     tier: 1
@@ -116,7 +120,7 @@ wrong:
   # --- company names ---
   - text: "10x Genomics"
     aliases: ["10x"]
-    note: { en: "That's the company! Zib wants an instrument, and they make more than one." }
+    note: { en: "That's the company! Name an instrument; they make more than one." }
   - text: "NanoString"
     aliases: ["NanoString Technologies"]
     note: { en: "That's a company name, and its spatial platforms now belong to Bruker. Which instrument?" }
@@ -203,8 +207,11 @@ wrong:
     aliases: ["MALDI", "MALDI-MSI", "MSI", "mass spectrometry imaging"]
     note: { en: "That's a technique, not a product. Which instrument?" }
 reveal:
-  en: "Zib's notes: Earthling spatial companies merge faster than cells divide! NanoString went to Bruker, Akoya to Quanterix, Lunaphore to Bio-Techne and Curio to Takara Bio, so check the label before you cite."
+  en: "The vendor landscape moves fast: NanoString went to Bruker, Akoya to Quanterix, Lunaphore to Bio-Techne and Curio to Takara Bio, and 10x Genomics launched Atera in 2026. Check current names before citing."
 sources:
+  - kind: website
+    label: "10x Genomics press release (2026-04-18): 10x Genomics Introduces Atera"
+    url: "https://investors.10xgenomics.com/news/news-details/2026/10x-Genomics-Introduces-Atera-a-New-Platform-to-Redefine-How-Biology-is-Measured-and-Understood/default.aspx"
   - kind: website
     label: "Fraunhofer IIS: Commercial Spatial Biology Solutions (vendor list, last updated 2025-12-04)"
     url: "https://www.iis.fraunhofer.de/content/dam/iis/de/doc/sse/Fraunhofer%20IIS%20-%20Commercial%20Spatial%20Biology%20Solutions.pdf"

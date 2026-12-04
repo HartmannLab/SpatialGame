@@ -8,7 +8,10 @@ prompt:
 image: { generator: he-tumour, seed: 7 }
 taps: 1
 reveal:
-  en: "Zib's notes: Cancer cells often crowd together, with big, dark, irregular nuclei, unlike the neat rings of the healthy glands around them. Spatial omics adds a molecular map on top of pictures like this."
+  - speaker: lumi
+    text: { en: "Cancer cells often crowd together, with big, dark, irregular nuclei." }
+  - speaker: nolo
+    text: { en: "Unlike the neat rings of the healthy glands around them! Spatial omics adds a molecular map on top of pictures like this." }
 sources:
   - kind: synthetic
     label: "Synthetic image drawn in code; placeholder until the lab provides a real H&E image"

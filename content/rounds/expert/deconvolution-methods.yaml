@@ -63,7 +63,7 @@ candidates:
     valid: false
     note: { en: "Made up! A suspiciously helpful name, but no such tool exists (as of December 2026)." }
 reveal:
-  en: "Zib's notes: A 55 µm Visium spot catches RNA from a handful of cells at once. Deconvolution estimates which cell types are mixed in each spot, usually with a single-cell reference, sometimes without one."
+  en: "A 55 µm Visium spot captures RNA from several cells at once. Deconvolution estimates the cell-type mixture of each spot, usually from a single-cell reference, sometimes reference-free."
 sources:
   - kind: literature
     label: "Kleshchevnikov et al. (2022) Cell2location maps fine-grained cell types in spatial transcriptomics. Nat Biotechnol 40:661-671"

@@ -32,11 +32,6 @@ candidates:
     valid: true
     tier: 2
     note: { en: "The same mass spectrometry imaging maps hundreds of different fats. The brain has a very distinctive fat map!" }
-  - id: drugs
-    label: { en: "Where a medicine went" }
-    valid: true
-    tier: 3
-    note: { en: "Mass spectrometry imaging can track a drug molecule, to check whether it really reached the tumour." }
   - id: open-chromatin
     label: { en: "Unpacked DNA" }
     valid: true
@@ -62,9 +57,12 @@ candidates:
   - id: favourite-song
     label: { en: "Its favourite song" }
     valid: false
-    note: { en: "No gene for musical taste has ever been found in a liver slice. Zib checked." }
+    note: { en: "No gene for musical taste has ever been found in a liver slice. Nolo checked." }
 reveal:
-  en: "Zib's notes: Earthling tissue slices are treasure maps! Spatial omics reads RNA, proteins, fats, sugars and even DNA changes, without losing track of where each one sits."
+  - speaker: nolo
+    text: { en: "A tissue slice is a treasure map!" }
+  - speaker: lumi
+    text: { en: "Spatial omics can read RNA, proteins, fats, sugars and even DNA changes, without losing track of where each one sits." }
 sources:
   - kind: literature
     label: "Bressan, Battistoni & Hannon (2023) The dawn of spatial omics. Science 381:eabq4964"
@@ -94,5 +92,5 @@ review:
     right for outreach. "Unpacked DNA" is a lay rewording of open chromatin; check it is
     not misleading. "Which cell sits where" is inferred from the molecular readout rather
     than measured directly; fine for laypeople, but flag if you prefer stricter wording.
-    "Where a medicine went" (MALDI drug imaging) could be seen as overlapping with
-    metabolites; kept as a separate, surprising tier-3 item.
+    Round 5: "Where a medicine went" was removed; reinstate only with an unambiguous
+    example of a drug mapped (e.g. by MALDI-MSI) in human tissue harvested after dosing.

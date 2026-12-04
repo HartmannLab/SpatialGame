@@ -1,6 +1,6 @@
 # LabGame: a spatial omics edugame
 
-A side project of a Spatial Omics research group (the Hartmann Lab). It is a cute browser game played on phones. Aliens study human biology from space ("spatial" pun), and the player helps them zoom in from planet Earth down to molecules. Krillion inspired one idea: rarer valid answers score more. The rest is our own design.
+A side project of a Spatial Omics research group (the Hartmann Lab). It is a cute browser game played on phones. Two aliens, Lumi and Nolo, study human biology from space ("spatial" pun), and the player, as their citizen scientist, helps them zoom in from planet Earth down to molecules. Krillion inspired one idea: rarer valid answers score more. The rest is our own design.
 
 - **Education mode** is for people outside the field.
 - **Expert mode** is for spatial omics researchers.
@@ -13,6 +13,8 @@ The user develops with Claude. Group members suggest and validate rounds.
 - `docs/plan.md` is the living design doc.
 - `docs/decisions.md` is the dated log of settled decisions. Read both before proposing design changes. Don't re-open a logged decision unless the user does. When the user settles something new, append it there and update the plan.
 - `docs/reference-games.md` has notes on Krillion and CyteSeeing.
+- `docs/characters.md` covers the two hosts and the guardrails for these easter eggs. Read it before touching characters, dialogue or sprites.
+- `docs/image-sources.md` lists which image sources may be bundled, and under what terms.
 
 ## Commands
 
@@ -35,7 +37,8 @@ npm run check          # typecheck + test + build
 - `src/rounds/`: one UI module per round type (`pick`, `name`, `spot`).
 - `src/images/`: synthetic image generators (H&E, multiplex, spot maps). They return the exact targets.
 - `src/art/sprites.ts`: pixel sprites. Characters are text maps; ladder icons are drawn in code, snapped to pixels and outlined.
-- `src/ui/`: the screens (title, session, summary) and the `#review` content-review page.
+- `src/ui/`: the screens (intro, title, session, summary), dialogue bubbles, the zoom strip and the `#review` content-review page.
+- `src/story/characters.ts`: the two hosts (names, sides, sprite moods).
 - `src/i18n/en.json`: every UI string. Content text uses `{ en: ... }` maps.
 
 ## Hard constraints
@@ -51,9 +54,12 @@ These are all in `docs/decisions.md`.
 - Every round is sourced. Ground truth computed on unshared lab data is cited as `kind: inhouse`, "Hartmann Lab datasets".
 - Claude drafts rounds with `status: draft`. Only a group member marks a round `reviewed`, and release builds ship reviewed rounds only. Use the `new-round` skill to draft and the `content-reviewer` agent to fact-check.
 - "Name it" rounds only for closed answer sets that can be listed fully.
+- Reveals: in education rounds, a short Lumi/Nolo dialogue; in expert rounds, a neutral note (no character narration). The schema enforces the expert rule.
 - Check image and data licences before anything enters the repo.
 
 ## Guardrails
 
+- Licence: AGPL-3.0-or-later plus a paid commercial licence (see `LICENSING.md`). Third-party images keep their own licences; never bundle NonCommercial (NC) material.
+- The characters are fictional easter eggs. Never use the real people's names in the game, and never suggest that they endorse it.
 - We take mechanic inspiration only. Don't copy Krillion's or CyteSeeing's name, text, art, ocean/depth theme or assets. CyteSeeing is BSD-3-Clause: if we ever reuse its code, keep its notice.
 - The tone is cute and light (2D sprite art), not sci-fi or grown-up.

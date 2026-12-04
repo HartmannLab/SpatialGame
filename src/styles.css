@@ -87,7 +87,7 @@ a {
 
 .title-scene {
   position: relative;
-  height: 210px;
+  height: 250px;
   display: flex;
   justify-content: center;
   align-items: flex-end;
@@ -107,11 +107,28 @@ a {
 }
 .beam {
   width: 70px;
-  height: 64px;
+  height: 92px;
   margin-top: -4px;
   background: linear-gradient(180deg, rgba(255, 215, 94, 0.55), rgba(255, 215, 94, 0));
   clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
   animation: beam 2.6s ease-in-out infinite;
+}
+.title-scene.abducting .beam {
+  animation: none;
+  opacity: 1;
+  filter: brightness(1.25);
+}
+.abductee {
+  position: absolute;
+  left: 50%;
+  bottom: 136px;
+  animation: abduct 2.8s ease-in forwards;
+}
+@keyframes abduct {
+  0% { transform: translate(-50%, 0); opacity: 0; }
+  15% { transform: translate(-50%, 0); opacity: 1; }
+  30% { transform: translate(-50%, -4px) rotate(-8deg); }
+  100% { transform: translate(-50%, -78px) scale(0.35) rotate(20deg); opacity: 0; }
 }
 @keyframes hover {
   0%, 100% { transform: translate(-50%, 0); }
@@ -122,14 +139,17 @@ a {
   50% { opacity: 1; }
 }
 
-/* ---------- alien speech ---------- */
-.alien-says {
+/* ---------- hosts: speech bubbles ---------- */
+.say {
   display: flex;
   align-items: flex-end;
   gap: 10px;
   margin: 12px 0;
 }
-.alien-says .sprite {
+.say.right {
+  flex-direction: row-reverse;
+}
+.say .sprite {
   flex: none;
 }
 .bob {
@@ -144,18 +164,99 @@ a {
   background: var(--cream);
   border: 3px solid var(--ink);
   border-radius: var(--radius);
-  padding: 10px 12px;
+  padding: 8px 12px 10px;
   font-size: 15px;
   line-height: 1.4;
   box-shadow: 0 3px 0 var(--ink);
 }
-.bubble::before {
+.say.left .bubble::before,
+.say.right .bubble::before {
   content: "";
   position: absolute;
-  left: -11px;
   bottom: 12px;
   border: 8px solid transparent;
+}
+.say.left .bubble::before {
+  left: -17px;
   border-right-color: var(--ink);
+}
+.say.right .bubble::before {
+  right: -17px;
+  border-left-color: var(--ink);
+}
+.speaker {
+  display: block;
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+.dialogue .say + .say {
+  margin-top: 4px;
+}
+.note {
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 10px 0;
+}
+.note-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+/* ---------- zoom progress after each round ---------- */
+.zoom-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--night-1);
+  color: var(--cream);
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  padding: 8px 10px;
+  margin: 8px 0 10px;
+}
+.mini-scope {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  box-shadow: 0 0 0 3px var(--lavender);
+  background: radial-gradient(circle, #fffdf6 55%, #efe4cf);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.zoom-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.zoom-text .muted {
+  color: var(--lavender);
+  font-size: 12px;
+}
+.ladder.small {
+  justify-content: flex-start;
+  gap: 3px;
+  margin-top: 4px;
+}
+.ladder.small .rung {
+  width: 9px;
+  height: 9px;
+  border-width: 1.5px;
 }
 
 /* ---------- cards & buttons ---------- */
@@ -500,7 +601,7 @@ a {
   font-size: 22px;
   font-weight: 900;
 }
-.reveal .alien-says .bubble {
+.reveal .say .bubble {
   background: #fff;
 }
 .sources {
@@ -566,6 +667,10 @@ a {
   text-align: center;
   margin: 4px 0;
 }
+.legend-line {
+  text-align: center;
+  margin: 0 0 6px;
+}
 .result .total {
   text-align: center;
   font-weight: 900;
@@ -583,6 +688,73 @@ a {
 .muted {
   color: var(--muted);
   font-size: 13px;
+}
+
+/* intro */
+.intro {
+  min-height: calc(100vh - 32px);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  user-select: none;
+}
+.intro-skip {
+  align-self: flex-end;
+  font-size: 13px;
+  padding: 6px 10px;
+}
+.intro-stage {
+  position: relative;
+  height: 230px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+.intro-ufo {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  animation: fly-in 1.3s ease-out both, hover-intro 2.6s ease-in-out 1.3s infinite;
+}
+@keyframes fly-in {
+  from { transform: translate(-260%, -60px) rotate(-12deg); }
+  to { transform: translate(-50%, 0); }
+}
+@keyframes hover-intro {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, -8px); }
+}
+.intro-crew {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 12px;
+  margin-top: -40px;
+}
+.crew-member {
+  transition: transform 0.2s;
+  filter: saturate(0.6) brightness(0.85);
+}
+.crew-member.talking {
+  transform: translateY(-6px);
+  filter: none;
+}
+.intro-box {
+  margin-top: 12px;
+  min-height: 120px;
+}
+.intro-box.from-right .speaker {
+  text-align: right;
+}
+.intro-text {
+  margin: 4px 0 6px;
+  font-size: 17px;
+}
+.intro-hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: right;
 }
 
 /* review page */

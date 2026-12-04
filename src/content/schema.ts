@@ -19,12 +19,18 @@ export const GeneratedImage = z.object({
   params: z.record(z.string(), z.unknown()).default({}),
 });
 
-/** An image file shipped in public/images/. Credit and licence are mandatory. */
+/** An image file in content/images/. Provenance is mandatory (see docs/image-sources.md). */
 export const FileImage = z.object({
   src: z.string().min(1),
   alt: Text,
+  /** Attribution text exactly as the source asks for it. */
   credit: z.string().min(1),
-  license: z.string().min(1),
+  /** SPDX-style licence id, e.g. "CC-BY-4.0". NonCommercial licences are not allowed. */
+  license: z.string().min(1).refine((l) => !/(^|-)NC(-|$)/i.test(l), "NonCommercial (NC) images can't be bundled"),
+  /** Where the original came from. */
+  source_url: z.url(),
+  /** True if cropped, recoloured or otherwise adapted (target outlines drawn by the game don't count). */
+  modified: z.boolean().default(false),
 });
 
 export const ImageRef = z.union([GeneratedImage, FileImage]);
@@ -44,6 +50,12 @@ export const Target = z.discriminatedUnion("shape", [
     label: Text.optional(),
   }),
 ]);
+
+/** The two alien hosts. Education reveals are short dialogues between them. */
+export const Speaker = z.enum(["lumi", "nolo"]);
+export const DialogueLine = z.object({ speaker: Speaker, text: Text });
+/** A neutral note (required in expert mode) or a dialogue (education mode). */
+export const Reveal = z.union([Text, z.array(DialogueLine).min(1)]);
 
 /** Rarity tier: 1 = obvious, 2 = uncommon, 3 = rare. Rarer valid answers score more. */
 export const Tier = z.union([z.literal(1), z.literal(2), z.literal(3)]);
@@ -81,8 +93,8 @@ const base = {
   status: z.enum(["draft", "reviewed"]),
   topics: z.array(z.string()).default([]),
   prompt: Text,
-  /** The alien's teaching line, shown after the round. */
-  reveal: Text,
+  /** Shown after the round: a dialogue between the hosts (education) or a neutral note (expert). */
+  reveal: Reveal,
   sources: z.array(Source).min(1),
   review: z.object({
     drafted_by: z.string().min(1),
@@ -122,6 +134,9 @@ export const Round = z
     if (r.status === "reviewed" && r.review.reviewed_by.length === 0) {
       ctx.addIssue({ code: "custom", message: "status 'reviewed' requires review.reviewed_by" });
     }
+    if (r.mode === "expert" && Array.isArray(r.reveal)) {
+      ctx.addIssue({ code: "custom", message: "expert rounds use a neutral note as reveal, not a dialogue" });
+    }
     if (r.type === "pick") {
       const ids = r.candidates.map((c) => c.id);
       if (new Set(ids).size !== ids.length) ctx.addIssue({ code: "custom", message: "duplicate candidate ids" });
@@ -156,6 +171,9 @@ export type ImageRefT = z.infer<typeof ImageRef>;
 export type GeneratedImageT = z.infer<typeof GeneratedImage>;
 export type TargetT = z.infer<typeof Target>;
 export type TierT = z.infer<typeof Tier>;
+export type SpeakerT = z.infer<typeof Speaker>;
+export type DialogueLineT = z.infer<typeof DialogueLine>;
+export type RevealT = z.infer<typeof Reveal>;
 export type PickCandidateT = z.infer<typeof PickCandidate>;
 export type PickRoundT = z.infer<typeof PickRound>;
 export type NameRoundT = z.infer<typeof NameRound>;

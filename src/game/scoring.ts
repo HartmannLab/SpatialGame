@@ -57,10 +57,11 @@ export function ladderLevel<T extends ScaleLevelT>(fraction: number, levels: T[]
   return levels[ladderIndex(fraction, levels.length)];
 }
 
+/** One emoji per round, on the game's scale theme: how deep that round let you zoom. */
 export function resultTile(r: RoundResult): string {
   if (r.busted) return "💥";
-  if (r.fraction >= 0.75) return "🟩";
-  if (r.fraction >= 0.4) return "🟨";
-  if (r.fraction > 0) return "🟧";
-  return "⬛";
+  if (r.fraction >= 0.75) return "🧬";
+  if (r.fraction >= 0.4) return "🔬";
+  if (r.fraction > 0) return "🫁";
+  return "🌍";
 }

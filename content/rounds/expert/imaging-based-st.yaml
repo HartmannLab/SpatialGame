@@ -63,7 +63,7 @@ candidates:
     valid: false
     note: { en: "Sequencing-based: repurposes an Illumina flow cell as a sub-micron barcoded capture surface (Cho et al. 2021)." }
 reveal:
-  en: "Zib's notes: Imaging-based methods read each RNA molecule where it sits, through rounds of fluorescent imaging. Sequencing-based methods tag RNA with a spatial barcode and decode it on a sequencer: more genes, but you lose the single molecule."
+  en: "Imaging-based methods detect each RNA molecule in place through rounds of fluorescent imaging. Sequencing-based methods tag RNA with spatial barcodes and decode them on a sequencer: broader gene coverage, but no single-molecule positions."
 sources:
   - kind: literature
     label: "Moses & Pachter (2022) Museum of spatial transcriptomics. Nat Methods 19:534-546"

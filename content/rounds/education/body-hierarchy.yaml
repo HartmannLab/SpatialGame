@@ -42,10 +42,10 @@ candidates:
     valid: true
     tier: 3
     note: { en: "Your largest organ: about 2 square metres in an adult, made of several layers of tissue." }
-  - id: blood
-    label: { en: "Blood" }
+  - id: red-blood-cell
+    label: { en: "A red blood cell" }
     valid: false
-    note: { en: "Blood is a tissue, a liquid one: cells floating in plasma. Tissues are the level below organs." }
+    note: { en: "One single cell, carrying oxygen. Organs are built from billions of cells working together." }
   - id: neuron
     label: { en: "A neuron" }
     valid: false
@@ -63,7 +63,10 @@ candidates:
     valid: false
     note: { en: "A stretch of a DNA molecule holding the recipe for one product. That's the molecular level, the smallest of all here." }
 reveal:
-  en: "Zib's notes: Earthlings are built like nesting dolls: organs are made of tissues, tissues of cells, cells hold organelles, and everything is made of molecules. Spatial omics reads the molecules while keeping track of which cell, tissue and organ they sit in."
+  - speaker: nolo
+    text: { en: "Earthlings are built like nesting dolls: organs, then tissues, then cells, organelles and molecules." }
+  - speaker: lumi
+    text: { en: "Spatial omics reads the molecules while keeping track of which cell and which organ they sit in." }
 sources:
   - kind: textbook
     label: "OpenStax Anatomy and Physiology 2e, section 1.2: Structural organization of the human body"
@@ -78,10 +81,10 @@ review:
   reviewed_by: []
   notes: >-
     Contested items avoided (interstitium, mesentery, lymph nodes, single muscles or bones,
-    adipose tissue as an endocrine organ). Decoys cover one level each: tissue (blood),
-    cell (neuron), organelle (mitochondrion), molecular machine (ribosome) and molecule
-    (gene). Check: "blood is a tissue" (fluid connective tissue) is textbook-standard, but a
-    few popular sources call blood an organ; swap for "cartilage" if that worries you.
+    adipose tissue as an endocrine organ). Decoys are all below the organ level: cells (neuron,
+    red blood cell), organelle (mitochondrion), molecular machine (ribosome) and molecule
+    (gene). Round 5: the "blood" (tissue) decoy was replaced by a red blood cell, because
+    "blood is a tissue, skin is an organ" felt arbitrary for newcomers.
     Ribosomes are non-membrane-bound, so the note calls them a machine rather than an
     organelle. Numbers to confirm: heart ~100,000 beats/day (70 bpm x 1440 min),
     brain ~86 billion neurons (Azevedo 2009), skin ~2 m2 (often quoted 1.5-2 m2).

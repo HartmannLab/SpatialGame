@@ -9,7 +9,10 @@ prompt:
 image: { generator: he-vessels, seed: 11, params: { vessels: 4, fat: 2 } }
 taps: 3
 reveal:
-  en: "Zib's notes: Blood vessels are tubes lined by flat cells, often with bright red blood cells inside. The big empty-looking bubbles without red cells are fat cells. The stain colours nuclei purple (haematoxylin) and most other things pink (eosin)."
+  - speaker: lumi
+    text: { en: "Blood vessels are tubes lined by flat cells, often with bright red blood cells inside." }
+  - speaker: nolo
+    text: { en: "And those big empty bubbles without red cells? Fat cells! The stain makes nuclei purple and most other things pink." }
 sources:
   - kind: synthetic
     label: "Synthetic image drawn in code; placeholder until the lab provides a real H&E image"

@@ -8,7 +8,7 @@ prompt:
 image: { generator: visium-artefact, seed: 21 }
 taps: 1
 reveal:
-  en: "Zib's notes: A sharp-edged, round hole with almost no counts usually means something blocked capture, such as an air bubble trapped over the tissue during a reaction step. The softer low-count zone fades gradually and follows tissue structure: that is biology."
+  en: "A sharp-edged, round hole with near-zero counts usually means something blocked capture, such as an air bubble trapped over the tissue during a reaction step. The softer low-count zone fades gradually and follows tissue structure: that is biology."
 sources:
   - kind: synthetic
     label: "Synthetic spot map drawn in code"

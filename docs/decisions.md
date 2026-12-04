@@ -114,3 +114,21 @@ Append-only. Each entry gives a date, the decision, and why. If a decision chang
   - For testers: HTML files, or run it locally from a terminal.
   - Later on smartphones, either as an installable web app or an APK.
 - **Daily** comes early. Rounds repeating across days is fine while the pool is small.
+
+## 2026-12-04: Round 5 feedback on prototype v0.1
+
+- **Characters:** Zib is replaced by a pair of aliens who talk to each other. They are fictionalised, playful easter eggs, never caricatures, and must not imply endorsement:
+  - one is inspired by Garry Nolan (spatial biology and UFOs)
+  - one is inspired by Emma Lundberg (spatial proteomics; citizen science through a character in a sci-fi video game)
+
+  Key visual features may be borrowed for humanoid sprites, but photos must not be reproduced and the sprites must not aim at realism. Both researchers will be told as a courtesy once there is a working draft.
+- **Expert mode** reveals are neutral notes, not alien narration.
+- **Zoom progress** shows after every round, not only in the final summary. Score symbols are thematic emojis instead of abstract coloured squares.
+- **Visuals:** the art style is fine for now, and slightly more visual elements are welcome. The UFO on the title screen occasionally abducts tiny characters (humans, animals, science items). There is a short, skippable intro animation that gives context.
+- **Content:**
+  - Education rounds avoid arbitrary-feeling distinctions (blood counted as "tissue, not organ" next to skin as "organ").
+  - "Where a medicine went" is only valid with unambiguous human-tissue examples, for example drug mapping by MALDI-MSI in tissue harvested after dosing.
+  - Atera (10x Genomics) is a valid spatial omics platform.
+- **Name:** "Spatial Visitors" stays as the working title.
+- **Licence:** AGPL-3.0 plus a paid commercial licence (dual licensing).
+- **Images:** check whether HPA and other resources can be used within their terms and licences.

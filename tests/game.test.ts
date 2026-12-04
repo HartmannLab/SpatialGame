@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { PALETTE, TEXT_SPRITES } from "../src/art/sprites";
 import { dailyPick, dateKey } from "../src/game/daily";
 import { matchAnswer, normalizeAnswer } from "../src/game/match";
-import { ladderIndex, scoreName, scorePick, scoreSpot, sessionFraction } from "../src/game/scoring";
+import { ladderIndex, resultTile, scoreName, scorePick, scoreSpot, sessionFraction } from "../src/game/scoring";
 import { hitTarget, pointInPolygon } from "../src/images/geometry";
 
 const nameRound = {
@@ -58,6 +58,10 @@ describe("scoring", () => {
   it("spot: score is capped by taps and targets", () => {
     expect(scoreSpot("s", 2, 3, 4).fraction).toBeCloseTo(2 / 3);
     expect(scoreSpot("s", 1, 1, 1).fraction).toBe(1);
+  });
+  it("gives themed emojis per round", () => {
+    const r = (fraction: number, busted = false) => ({ roundId: "x", type: "pick" as const, points: 0, maxPoints: 1, fraction, busted });
+    expect([r(1), r(0.5), r(0.1), r(0), r(0.3, true)].map(resultTile).join("")).toBe("🧬🔬🫁🌍💥");
   });
   it("maps session score onto the ladder", () => {
     expect(ladderIndex(0, 15)).toBe(0);

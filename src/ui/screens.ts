@@ -1,15 +1,18 @@
-// Title screen, session flow (rounds + reveals) and the zoom-in summary.
+// Title screen, session flow (rounds + reveals with zoom progress) and the zoom-in summary.
 import { sprite } from "../art/sprites";
 import { allRounds, ladder, roundsFor } from "../content";
 import type { RoundT } from "../content/schema";
 import { dailyNumber, dailyPick, dateKey, loadDaily, quickPick, saveDaily, type Mode } from "../game/daily";
 import { ladderIndex, resultTile, sessionFraction, type RoundResult } from "../game/scoring";
 import { lt, t } from "../i18n";
-import { alienSays, type RoundOutcome } from "../rounds/common";
+import type { RoundOutcome } from "../rounds/common";
 import { playName } from "../rounds/name";
 import { playPick } from "../rounds/pick";
 import { playSpot } from "../rounds/spot";
+import { note, revealView, say } from "./dialogue";
 import { clear, clicked, h, wait } from "./dom";
+import { showIntro } from "./intro";
+import { zoomStrip } from "./zoom";
 
 type Kind = "daily" | "quick";
 
@@ -34,6 +37,33 @@ function setMode(m: Mode): void {
 
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
+/** Every few seconds the UFO beams up something tiny from the planet's surface. */
+const ABDUCTEES: [string, number][] = [
+  ["cow", 2],
+  ["human", 1],
+  ["flask", 2],
+  ["microscope", 2],
+  ["dna", 1],
+  ["cell", 1],
+  ["mitochondrion", 1],
+  ["antibody", 1],
+];
+function startAbductions(scene: HTMLElement): void {
+  const tick = () => {
+    if (!scene.isConnected) return;
+    const [id, scale] = ABDUCTEES[Math.floor(Math.random() * ABDUCTEES.length)];
+    const item = sprite(id, scale, "abductee");
+    scene.append(item);
+    scene.classList.add("abducting");
+    item.addEventListener("animationend", () => {
+      item.remove();
+      scene.classList.remove("abducting");
+    });
+    setTimeout(tick, 4500 + Math.random() * 4000);
+  };
+  setTimeout(tick, 1800);
+}
+
 export function showTitle(): void {
   const root = app();
   clear(root);
@@ -45,15 +75,16 @@ export function showTitle(): void {
       { class: `seg ${m === mode ? "on" : ""}`, type: "button", "aria-pressed": String(m === mode), onclick: () => (setMode(m), showTitle()) },
       t(`mode.${m}`),
     );
+  const scene = h(
+    "div",
+    { class: "title-scene", "aria-hidden": "true" },
+    h("div", { class: "ufo-wrap" }, sprite("ufo", 5, "ufo"), h("div", { class: "beam" })),
+    sprite("earth", 6, "earth"),
+  );
   root.append(
     h("header", { class: "title" }, h("h1", {}, t("title")), h("span", { class: "working" }, t("workingTitle"))),
-    h(
-      "div",
-      { class: "title-scene", "aria-hidden": "true" },
-      h("div", { class: "ufo-wrap" }, sprite("ufo", 5, "ufo"), h("div", { class: "beam" })),
-      sprite("earth", 6, "earth"),
-    ),
-    alienSays(t("tagline")),
+    scene,
+    say("lumi", t("tagline")),
     h(
       "section",
       { class: "card menu" },
@@ -66,8 +97,17 @@ export function showTitle(): void {
       ),
       h("button", { class: "btn big", type: "button", onclick: () => runSession("quick") }, t("play.quick")),
     ),
-    h("footer", { class: "footer" }, t("footer", { count: allRounds.length }), " · ", h("a", { href: "#review" }, "content review")),
+    h(
+      "footer",
+      { class: "footer" },
+      t("footer", { count: allRounds.length }),
+      h("br", {}),
+      h("a", { href: "#", onclick: (e: Event) => (e.preventDefault(), showIntro(showTitle)) }, t("play.intro")),
+      " · ",
+      h("a", { href: "#review" }, "content review"),
+    ),
   );
+  startAbductions(scene);
 }
 
 function play(round: RoundT, mount: HTMLElement): Promise<RoundOutcome> {
@@ -94,8 +134,11 @@ async function runSession(kind: Kind): Promise<void> {
     return;
   }
   const rounds = kind === "daily" ? dailyPick(pool, dateKey(), mode) : quickPick(pool);
+  const levels = ladder.levels;
   const results: RoundResult[] = [];
   let total = 0;
+  let cumulative = 0;
+  let levelIdx = 0;
   for (let i = 0; i < rounds.length; i++) {
     const round = rounds[i];
     clear(root);
@@ -120,24 +163,33 @@ async function runSession(kind: Kind): Promise<void> {
     results.push(outcome.result);
     total += outcome.result.points;
     score.textContent = `${total} pts`;
+
+    // Each round adds its share of the ladder, so zoom only ever moves inwards during a session.
+    cumulative += outcome.result.fraction;
+    const zoom = zoomStrip(levels, levelIdx);
+    const newIdx = ladderIndex(cumulative / rounds.length, levels.length);
+
     const next = h("button", { class: "btn primary big", type: "button" }, i === rounds.length - 1 ? t("reveal.finish") : t("reveal.next"));
     const reveal = h(
       "section",
       { class: "card reveal" },
       h("div", { class: `points ${outcome.result.busted ? "bust" : ""}` }, `${resultTile(outcome.result)} ${t("reveal.points", { points: outcome.result.points })}`),
+      zoom.el,
       outcome.details,
-      alienSays(lt(round.reveal), outcome.mood),
+      revealView(round.reveal, mode, outcome.mood),
       sourcesEl(round),
       next,
     );
     root.append(reveal);
-    await wait(500);
+    await wait(400);
     reveal.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    void zoom.goTo(newIdx);
+    levelIdx = newIdx;
     await clicked(next);
   }
   if (kind === "daily") {
     const fraction = sessionFraction(results);
-    saveDaily({ key: dateKey(), mode, results, fraction, levelId: ladder.levels[ladderIndex(fraction, ladder.levels.length)].id });
+    saveDaily({ key: dateKey(), mode, results, fraction, levelId: levels[ladderIndex(fraction, levels.length)].id });
   }
   await showSummary(results, kind, true);
 }
@@ -186,7 +238,7 @@ async function showSummary(results: RoundResult[], kind: Kind, animate: boolean)
   if (animate) {
     for (let i = 0; i <= idx; i++) {
       show(i);
-      await wait(i === idx ? 200 : 330);
+      await wait(i === idx ? 200 : 220);
     }
   } else show(idx);
 
@@ -196,11 +248,12 @@ async function showSummary(results: RoundResult[], kind: Kind, animate: boolean)
     if (await copy(shareText(results, kind))) shareBtn.textContent = t("summary.copied");
   });
   root.append(
-    alienSays(lt(level.fact), idx >= levels.length / 2 ? "wow" : "happy"),
+    mode === "education" ? say("nolo", lt(level.fact), idx >= levels.length / 2 ? "wow" : "happy") : note(lt(level.fact)),
     h(
       "section",
       { class: "card result" },
       h("p", { class: "tiles" }, results.map(resultTile).join(" ")),
+      h("p", { class: "legend-line muted" }, t("summary.legend")),
       h("p", { class: "total" }, `${results.reduce((s, r) => s + r.points, 0)} pts`),
       h("pre", { class: "share-preview" }, shareText(results, kind)),
       shareBtn,
