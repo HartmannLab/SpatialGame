@@ -1,0 +1,29 @@
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Node
+node_modules/
+dist/
+.vite/
+coverage/
+playwright-report/
+test-results/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Data pipeline: raw downloads are fetched by scripts and never committed
+data/raw/
+data/cache/
+
+# Claude Code: personal settings stay local
+.claude/settings.local.json
+
+# Secrets
+.env
+.env.*
