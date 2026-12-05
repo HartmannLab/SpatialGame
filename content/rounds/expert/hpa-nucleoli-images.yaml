@@ -1,0 +1,160 @@
+# Drafted by Claude (2026-12-04). Human Protein Atlas subcellular IF (CC BY 4.0), same format as hpa-mito-images.
+# Originals in data/raw/hpa/ (gitignored); game copies are square crops of about half the field, downscaled to 320-340 px.
+# Needs review by a group member before it ships.
+id: hpa-nucleoli-images
+mode: expert
+type: pick
+status: draft
+topics: [subcellular, protein-localisation, imaging, nucleus]
+prompt:
+  en: "Human Protein Atlas immunofluorescence of cultured human cells. Green = the protein of interest, blue = nucleus (DAPI), red = microtubules; green on red looks yellow, green on blue looks cyan. Which images show a nucleolar protein?"
+candidates:
+  # --- valid: nucleoli ---
+  - id: nop16
+    image:
+      src: hpa-nucleoli-images/nop16-mcf7.jpg
+      alt: { en: "Fluorescence micrograph of a tight cluster of cells: blue nuclei, each with one or two round, bright green bodies inside, dense red microtubules around them." }
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000048162-NOP16/subcellular"
+      modified: true
+    valid: true
+    tier: 1
+    note: { en: "NOP16, a nucleolar protein of ribosome biogenesis. Nucleoli (MCF-7 cells): one or two compact, rounded bodies per nucleus." }
+  - id: ddx50
+    image:
+      src: hpa-nucleoli-images/ddx50-u2os.jpg
+      alt: { en: "Fluorescence micrograph of large flat cells: blue nuclei containing several bright green irregular bodies, fine red microtubules in the cytoplasm." }
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000107625-DDX50/subcellular"
+      modified: true
+    valid: true
+    tier: 1
+    note: { en: "DDX50, a DEAD-box RNA helicase (paralogue of the nucleolar helicase DDX21). Nucleoli (U2OS cells): a few bright, irregular bodies per nucleus, nothing in the cytoplasm." }
+  - id: tbl3
+    image:
+      src: hpa-nucleoli-images/tbl3-u2os.jpg
+      alt: { en: "Fluorescence micrograph of spread cells with dense red microtubules: blue nuclei with two to five small green patches inside each." }
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000183751-TBL3/subcellular"
+      modified: true
+    valid: true
+    tier: 2
+    note: { en: "TBL3 (UTP13), a component of the small-subunit processome that processes pre-18S rRNA. Nucleoli (U2OS cells): several small nucleoli per nucleus, with a weaker signal." }
+  - id: ubtf
+    image:
+      src: hpa-nucleoli-images/ubtf-u2os.jpg
+      alt: { en: "Fluorescence micrograph of a few spread cells: blue nuclei with clusters of tiny green beads grouped in a few spots, red microtubules in the cytoplasm." }
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000108312-UBTF/subcellular"
+      modified: true
+    valid: true
+    tier: 3
+    note: { en: "UBTF (UBF), the RNA polymerase I transcription factor that binds the rDNA repeats. Nucleoli fibrillar center (U2OS cells): clusters of small beads, one cluster per nucleolus, instead of whole nucleoli." }
+  # --- decoys: other compartments ---
+  - id: hnrnpa1
+    image:
+      src: hpa-nucleoli-images/hnrnpa1-pc3.jpg
+      alt: { en: "Fluorescence micrograph of cultured cells: whole nuclei bright cyan-green, each with two or three round dark holes, thin red microtubules around them." }
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000135486-HNRNPA1/subcellular"
+      modified: true
+    valid: false
+    note: { en: "HNRNPA1, an abundant RNA-binding protein of pre-mRNA processing. Nucleoplasm (PC-3 cells): it fills the nucleus and leaves the nucleoli as dark holes, the negative of a nucleolar pattern." }
+  - id: srrm2
+    image:
+      src: hpa-nucleoli-images/srrm2-u2os.jpg
+      alt: { en: "Fluorescence micrograph of cultured cells: blue nuclei packed with many bright green irregular blobs, red microtubules around them." }
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000167978-SRRM2/subcellular"
+      modified: true
+    valid: false
+    note: { en: "SRRM2 (SRm300), a scaffold protein of nuclear speckles. Nuclear speckles (U2OS cells): twenty or more irregular, partly connected blobs spread through the nucleoplasm, not a few compact nucleoli." }
+  - id: tmpo
+    image:
+      src: hpa-nucleoli-images/tmpo-a431.jpg
+      alt: { en: "Fluorescence micrograph of crowded cells: large blue nuclei outlined by a sharp bright cyan-green rim, faint red microtubules between them." }
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000120802-TMPO/subcellular"
+      modified: true
+    valid: false
+    note: { en: "TMPO (LAP2), a lamina-associated protein of the inner nuclear membrane. Nuclear membrane (A-431 cells): a rim around each nucleus." }
+  - id: g3bp1
+    image:
+      src: hpa-nucleoli-images/g3bp1-u251mg.jpg
+      alt: { en: "Fluorescence micrograph of cultured cells: dark blue nuclei surrounded by bright green filling the whole cytoplasm." }
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000145907-G3BP1/subcellular"
+      modified: true
+    valid: false
+    note: { en: "G3BP1, an RNA-binding protein that nucleates stress granules. Cytosol (U-251MG cells): diffuse staining of the whole cytoplasm, none in the nucleus." }
+reveal:
+  en: "In immunofluorescence, nucleoli are one to a few compact, rounded bodies per nucleus, in DAPI-poor regions. Proteins of the whole nucleolus (NOP16, DDX50, TBL3) fill these bodies; UBTF, which binds rDNA, marks only the fibrillar centres, as clusters of small beads inside each nucleolus. The decoys: nucleoplasm (HNRNPA1 fills the nucleus and leaves the nucleoli as dark holes), nuclear speckles (SRRM2: many irregular blobs through the nucleoplasm), nuclear membrane (TMPO: a rim) and cytosol (G3BP1). Images: Human Protein Atlas v26, CC BY 4.0, cropped and downscaled."
+sources:
+  - kind: website
+    label: "Human Protein Atlas, licence and citation guidelines (CC BY 4.0; image credit: Human Protein Atlas)"
+    url: "https://www.proteinatlas.org/about/licence"
+  - kind: literature
+    label: "Thul PJ et al. (2017) A subcellular map of the human proteome. Science 356:eaal3321"
+    url: "https://doi.org/10.1126/science.aal3321"
+  - kind: database
+    label: "Human Protein Atlas v26: NOP16 (ENSG00000048162), subcellular, MCF-7"
+    url: "https://v26.proteinatlas.org/ENSG00000048162-NOP16/subcellular"
+    note: "Gene reliability Enhanced, location Nucleoli. Antibody HPA058147. Original image https://images.proteinatlas.org/58147/1148_E1_1_blue_red_green.jpg (2048 px); crop x 256-1280, y 768-1792, downscaled to 320 px (JPEG quality 65)."
+  - kind: database
+    label: "Human Protein Atlas v26: DDX50 (ENSG00000107625), subcellular, U2OS"
+    url: "https://v26.proteinatlas.org/ENSG00000107625-DDX50/subcellular"
+    note: "Gene reliability Enhanced, location Nucleoli. Antibody HPA037389. Original image https://images.proteinatlas.org/37389/1130_H2_2_blue_red_green.jpg (2048 px); crop x 512-1536, y 0-1024, downscaled to 340 px (JPEG quality 70)."
+  - kind: database
+    label: "Human Protein Atlas v26: TBL3 (ENSG00000183751), subcellular, U2OS"
+    url: "https://v26.proteinatlas.org/ENSG00000183751-TBL3/subcellular"
+    note: "Gene reliability Enhanced, location Nucleoli. Antibody HPA055695. Original image https://images.proteinatlas.org/55695/894_F12_2_blue_red_green.jpg (2048 px); crop x 256-1408, y 512-1664, downscaled to 340 px (JPEG quality 70)."
+  - kind: database
+    label: "Human Protein Atlas v26: UBTF (ENSG00000108312), subcellular, U2OS"
+    url: "https://v26.proteinatlas.org/ENSG00000108312-UBTF/subcellular"
+    note: "Gene reliability Enhanced, location Nucleoli fibrillar center. Antibody CAB004611. Original image https://images.proteinatlas.org/4611/667_C2_2_blue_red_green.jpg (2048 px); crop x 256-1280, y 768-1792, downscaled to 340 px (JPEG quality 70)."
+  - kind: database
+    label: "Human Protein Atlas v26: HNRNPA1 (ENSG00000135486), subcellular, PC-3"
+    url: "https://v26.proteinatlas.org/ENSG00000135486-HNRNPA1/subcellular"
+    note: "Gene reliability Enhanced, location Nucleoplasm. Antibody HPA005812. Original image https://images.proteinatlas.org/5812/1216_D12_2_blue_red_green.jpg (2048 px); crop x 512-1536, y 512-1536, downscaled to 340 px (JPEG quality 70)."
+  - kind: database
+    label: "Human Protein Atlas v26: SRRM2 (ENSG00000167978), subcellular, U2OS"
+    url: "https://v26.proteinatlas.org/ENSG00000167978-SRRM2/subcellular"
+    note: "Gene reliability Enhanced, location Nuclear speckles. Antibody HPA041411. Original image https://images.proteinatlas.org/41411/490_E10_3_blue_red_green.jpg (2048 px); crop x 256-1280, y 256-1280, downscaled to 340 px (JPEG quality 70)."
+  - kind: database
+    label: "Human Protein Atlas v26: TMPO (ENSG00000120802), subcellular, A-431"
+    url: "https://v26.proteinatlas.org/ENSG00000120802-TMPO/subcellular"
+    note: "Gene reliability Enhanced, location Nuclear membrane. Antibody CAB009847. Original image https://images.proteinatlas.org/9847/921_H7_3_blue_red_green.jpg (2048 px); crop x 640-1664, y 256-1280, downscaled to 320 px (JPEG quality 65)."
+  - kind: database
+    label: "Human Protein Atlas v26: G3BP1 (ENSG00000145907), subcellular, U-251MG"
+    url: "https://v26.proteinatlas.org/ENSG00000145907-G3BP1/subcellular"
+    note: "Gene reliability Enhanced, location Cytosol. Antibody HPA072698. Original image https://images.proteinatlas.org/72698/2174_C2_2_blue_red_green.jpg (2048 px); crop x 0-1024, y 256-1280, downscaled to 340 px (JPEG quality 70)."
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    Same pipeline as hpa-mito-images. Images: HPA v26 subcellular IF composites ("blue_red_green": blue = DAPI
+    nucleus, red = anti-tubulin microtubules, green = target protein). Reliability and locations from the HPA v26
+    subcellular_location.tsv (data/raw/hpa_v26_subcellular_location.tsv.zip): all eight genes are Enhanced with a
+    single main location and no additional location; the image list, antibody and cell line of each image, and the
+    per-image location column (it matches the gene's location for every image used) come from each gene's v26
+    subcellular page, checked on 2026-12-04. TMPO has gene-level single-cell intensity variation (not flagged for
+    the A-431 images). Antibody-level validation scores were not checked. Each image is a square crop of about half
+    the field (2 to 8 cells), downscaled with sips to 320-340 px JPEG (quality 65-70, all under 40 KB), so
+    modified: true; crop boxes are in the source notes, originals in data/raw/hpa/. Check: (1) Tiers: NOP16 and
+    DDX50 are textbook nucleoli (tier 1); TBL3 has smaller, dimmer nucleoli (tier 2); UBTF shows the fibrillar-centre
+    pattern, beaded clusters rather than whole nucleoli, which only imaging specialists may read as nucleolar (tier
+    3). (2) Decoys: the nuclear-speckle image (SRRM2) is the closest pattern, many bright blobs in the nucleus; it
+    should still be unambiguous to experts (dozens of irregular, interconnected speckles versus a few compact
+    nucleoli), but confirm at phone size. I avoided nuclear bodies (PML, Cajal) as decoys because their dots are
+    too close to fibrillar centres. HNRNPA1 is the negative image of nucleoli (dark holes), a deliberate trap. (3)
+    Attribution: as in hpa-mito-images, the credit omits the gene name so it can be shown during play; the
+    versioned source_url contains the gene symbol. (4) The HNRNPA1 decoy and the HNRNPA1 tile in the education
+    round hpa-nucleus-images come from different fields of the same well (different files).

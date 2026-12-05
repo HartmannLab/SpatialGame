@@ -1,5 +1,11 @@
 {
   "appId": "org.labgame.spatialvisitors",
   "appName": "Spatial Visitors",
-  "webDir": "dist"
+  "webDir": "dist",
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "native",
+      "style": "DARK"
+    }
+  }
 }

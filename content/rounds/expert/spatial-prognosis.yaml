@@ -1,0 +1,127 @@
+# Drafted by Claude (2026-12-05) for the round 7 disease-relevance push.
+# Needs review by a group member before it ships.
+id: spatial-prognosis
+mode: expert
+type: pick
+status: draft
+topics: [cancer, immunology, spatial-biomarkers, digital-pathology]
+prompt:
+  en: "Which of these spatial features have been linked to a better outcome (prognosis or response to immune checkpoint blockade) in cancer?"
+candidates:
+  - id: immunoscore
+    label: { en: "Colon cancer: dense CD3+ and CD8+ T cells in tumour core and invasive margin" }
+    valid: true
+    tier: 1
+    note: { en: "Galon et al. 2006; the consensus Immunoscore, validated in 2,681 stage I–III colon cancer patients (Pagès et al. 2018), predicts a lower risk of recurrence." }
+  - id: mature-tls
+    label: { en: "Mature tertiary lymphoid structures (with germinal centres) before checkpoint blockade" }
+    valid: true
+    tier: 1
+    note: { en: "Vanhersecke et al. 2021: mature TLS were associated with better response, PFS and OS on anti-PD-1/PD-L1 across solid tumours, independently of PD-L1 and CD8 density. See also the 2020 trio in melanoma, renal cell carcinoma and sarcoma." }
+  - id: margin-cd8
+    label: { en: "Melanoma: CD8+ T cells at the invasive margin before anti-PD-1" }
+    valid: true
+    tier: 2
+    note: { en: "Tumeh et al. 2014: pre-treatment CD8+ density at the invasive margin predicted response to pembrolizumab." }
+  - id: stils-tnbc
+    label: { en: "Early triple-negative breast cancer: high stromal TILs" }
+    valid: true
+    tier: 2
+    note: { en: "Pooled analysis of 2,148 patients (Loi et al. 2019): stromal TILs added independent prognostic information for invasive disease-free, distant disease-free and overall survival." }
+  - id: ovarian-intraepithelial
+    label: { en: "Ovarian cancer: T cells inside tumour-cell islets" }
+    valid: true
+    tier: 2
+    note: { en: "Zhang et al. 2003: intratumoral CD3+ T cells, seen in about 55% of advanced ovarian carcinomas, correlated with longer progression-free and overall survival." }
+  - id: compartmentalised
+    label: { en: "Triple-negative breast cancer: compartmentalised rather than mixed tumour–immune architecture" }
+    valid: true
+    tier: 3
+    note: { en: "Keren et al. 2018 (MIBI-TOF, 41 patients): tumours with immune and tumour cells in separate compartments, with ordered structures along the border, had better survival than mixed tumours." }
+  - id: desert
+    label: { en: "Immune-desert tumours (few T cells anywhere)" }
+    valid: false
+    note: { en: "Immune deserts are the phenotype least likely to respond to checkpoint blockade (Chen & Mellman 2017)." }
+  - id: excluded
+    label: { en: "Urothelial cancer: CD8+ T cells confined to the peritumoural stroma (immune-excluded)" }
+    valid: false
+    note: { en: "Mariathasan et al. 2018: exclusion with a fibroblast TGF-β signature was associated with lack of response to anti-PD-L1." }
+  - id: budding
+    label: { en: "Colorectal cancer: high tumour budding at the invasive front" }
+    valid: false
+    note: { en: "Tumour budding (single cells or clusters of up to four) is an independent adverse factor: it predicts nodal metastasis in pT1 and worse survival in stage II disease (ITBCC 2016, Lugli et al. 2017)." }
+  - id: stroma-high
+    label: { en: "Colon cancer: stroma-high primary tumour (more than 50% stroma)" }
+    valid: false
+    note: { en: "A high tumour–stroma ratio predicts shorter overall and disease-free survival in stage II–III colon cancer (Huijbers et al. 2013, VICTOR trial)." }
+reveal:
+  en: "Where immune cells sit can carry more information than how many there are. T cells in the tumour core and invasive margin, mature TLS and compartmentalised tumour–immune borders track with better outcomes, while immune exclusion, immune deserts, tumour budding and stroma-rich tumours track with worse ones. Most of these are associations from retrospective cohorts; the consensus Immunoscore and stromal TILs in breast cancer are the most validated."
+sources:
+  - kind: literature
+    label: "Galon J et al. (2006) Type, density, and location of immune cells within human colorectal tumors predict clinical outcome. Science 313:1960-1964"
+    url: "https://doi.org/10.1126/science.1129139"
+  - kind: literature
+    label: "Pagès F et al. (2018) International validation of the consensus Immunoscore for the classification of colon cancer: a prognostic and accuracy study. Lancet 391:2128-2139"
+    url: "https://doi.org/10.1016/S0140-6736(18)30789-X"
+  - kind: literature
+    label: "Vanhersecke L et al. (2021) Mature tertiary lymphoid structures predict immune checkpoint inhibitor efficacy in solid tumors independently of PD-L1 expression. Nat Cancer 2:794-802"
+    url: "https://doi.org/10.1038/s43018-021-00232-6"
+  - kind: literature
+    label: "Helmink BA et al. (2020) B cells and tertiary lymphoid structures promote immunotherapy response. Nature 577:549-555"
+    url: "https://doi.org/10.1038/s41586-019-1922-8"
+  - kind: literature
+    label: "Cabrita R et al. (2020) Tertiary lymphoid structures improve immunotherapy and survival in melanoma. Nature 577:561-565"
+    url: "https://doi.org/10.1038/s41586-019-1914-8"
+  - kind: literature
+    label: "Petitprez F et al. (2020) B cells are associated with survival and immunotherapy response in sarcoma. Nature 577:556-560"
+    url: "https://doi.org/10.1038/s41586-019-1906-8"
+  - kind: literature
+    label: "Tumeh PC et al. (2014) PD-1 blockade induces responses by inhibiting adaptive immune resistance. Nature 515:568-571"
+    url: "https://doi.org/10.1038/nature13954"
+  - kind: literature
+    label: "Loi S et al. (2019) Tumor-infiltrating lymphocytes and prognosis: a pooled individual patient analysis of early-stage triple-negative breast cancers. J Clin Oncol 37:559-569"
+    url: "https://doi.org/10.1200/JCO.18.01010"
+  - kind: literature
+    label: "Zhang L et al. (2003) Intratumoral T cells, recurrence, and survival in epithelial ovarian cancer. N Engl J Med 348:203-213"
+    url: "https://doi.org/10.1056/NEJMoa020177"
+  - kind: literature
+    label: "Keren L et al. (2018) A structured tumor-immune microenvironment in triple negative breast cancer revealed by multiplexed ion beam imaging. Cell 174:1373-1387"
+    url: "https://doi.org/10.1016/j.cell.2018.08.039"
+  - kind: literature
+    label: "Chen DS & Mellman I (2017) Elements of cancer immunity and the cancer-immune set point. Nature 541:321-330"
+    url: "https://doi.org/10.1038/nature21349"
+  - kind: literature
+    label: "Mariathasan S et al. (2018) TGFβ attenuates tumour response to PD-L1 blockade by contributing to exclusion of T cells. Nature 554:544-548"
+    url: "https://doi.org/10.1038/nature25501"
+  - kind: literature
+    label: "Lugli A et al. (2017) Recommendations for reporting tumor budding in colorectal cancer based on the International Tumor Budding Consensus Conference (ITBCC) 2016. Mod Pathol 30:1299-1311"
+    url: "https://doi.org/10.1038/modpathol.2017.46"
+  - kind: literature
+    label: "Huijbers A et al. (2013) The proportion of tumor-stroma as a strong prognosticator for stage II and III colon cancer patients: validation in the VICTOR trial. Ann Oncol 24:179-185"
+    url: "https://doi.org/10.1093/annonc/mds246"
+  - kind: literature
+    label: "Bruni D, Angell HK & Galon J (2020) The immune contexture and Immunoscore in cancer prognosis and therapeutic efficacy. Nat Rev Cancer 20:662-680"
+    url: "https://doi.org/10.1038/s41568-020-0285-7"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New expert round with a disease angle (round 7): established spatial biomarkers in cancer.
+    Valid answers are features whose association with a better outcome is reported in the cited
+    papers (DOIs and abstracts checked on Crossref and Europe PMC, 2026-12-05). Tiers: Immunoscore
+    and mature TLS are what most of the field would say (1); invasive-margin CD8 in melanoma, stromal
+    TILs in TNBC and intraepithelial T cells in ovarian cancer need solid working knowledge (2); the
+    compartmentalised TNBC architecture from MIBI-TOF is subfield knowledge (3). Decoys are features
+    linked to a worse outcome or to non-response, so each is unambiguous to someone who knows that
+    literature. Points to check: (1) Keren et al. 2018: the abstract only says the structures were
+    "linked to survival"; the direction (compartmentalised better than mixed) comes from the paper's
+    survival analysis as reported in summaries I found, so a reviewer should confirm it in the
+    figure; the cohort is small (41 patients); (2) the immune-excluded decoy rests mainly on one large
+    urothelial cohort (Mariathasan 2018) plus the Chen & Mellman framework; it says
+    "urothelial cancer" to stay precise; (3) tumour budding and tumour–stroma ratio are H&E features
+    rather than omics readouts, included because they are spatial pathology biomarkers that spatial
+    omics papers often reference; swap them for omics-only decoys if the group prefers; (4) I left
+    out immature TLS as a decoy because the evidence that they lack predictive value is less
+    clear-cut; (5) Immunoscore is a product name and pembrolizumab a drug name; no company is named.
+    All citation details, including Zhang et al. 2003 (348:203-213), match Crossref. Labels are long for phone chips;
+    shorten if needed.

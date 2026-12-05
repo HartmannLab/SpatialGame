@@ -1,6 +1,5 @@
 {
   "title": "Spatial Visitors",
-  "workingTitle": "working title",
   "tagline": "We're studying Earthlings from orbit. Help us zoom in, from planet Earth down to molecules!",
   "char.lumma": "Lumma",
   "char.noly": "Noly",
@@ -81,5 +80,6 @@
   "credits.implemented": "Implemented with",
   "credits.characters": "Lumma and Noly are fictional aliens: playful nods to the field, not portraits of real people, and no endorsement is implied.",
   "credits.licence": "Code and original content: AGPL-3.0-or-later, or a commercial licence. Images keep their own licences.",
-  "images.credit": "Images"
+  "images.credit": "Images",
+  "version": "v{version}"
 }

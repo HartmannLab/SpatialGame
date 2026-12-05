@@ -168,3 +168,20 @@ Append-only. Each entry gives a date, the decision, and why. If a decision chang
   - "select the organelles"
 
   This adds a **multi-answer Name it** mode (name as many as you can; distinct answers add up towards a par score).
+
+## 2026-12-04: Round 7 feedback (APK tested on Android)
+
+- **APK works.** Fixes:
+  - Content now keeps clear of the notch and status bar: safe-area insets with `viewport-fit=cover`.
+  - Status-bar icons are light on the dark background.
+  - Digits are excluded from the pixel font, because its "5" looked odd. Numbers render in Nunito everywhere.
+  - The menu shows the version (v0.4.0) instead of "working title".
+- **"Name as many" prompts:** no duration in the question (the timer shows it). A less prominent `prompt_note` gives the source (e.g. "(source: Human Protein Atlas)"), which explains why some answers aren't listed. Details go in the reveal.
+- **Review page:** long lists are folded by default and expand on tap.
+- **More HPA image rounds** for other organelles, following the mitochondria one the user liked.
+- **Disease relevance:** the pool should show relevance to diseases, especially in Education.
+- **Education audience**, written up in `docs/content-guidelines.md`. It's for a large audience:
+  - Player A (very basic biology, non-scientific school focus) can play but may not get everything right.
+  - Player B (high-school science) fails only on the hardest or trickiest items.
+  - Player C (BSc molecular biology) gets everything right.
+  - Tiers map 1 = A, 2 = B, 3 = C. "Fun, unrealistic" decoys are good for player A.

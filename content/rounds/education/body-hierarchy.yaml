@@ -31,7 +31,7 @@ candidates:
     label: { en: "Pancreas" }
     valid: true
     tier: 2
-    note: { en: "Makes digestive juices and the hormone insulin." }
+    note: { en: "Makes digestive juices and the hormone insulin. In type 1 diabetes, the immune system destroys its insulin-making cells." }
   - id: thymus
     label: { en: "Thymus" }
     valid: true
@@ -40,24 +40,24 @@ candidates:
   - id: skin
     label: { en: "Skin" }
     valid: true
-    tier: 3
+    tier: 2
     note: { en: "Your largest organ: about 2 square metres in an adult, made of several layers of tissue." }
   - id: red-blood-cell
     label: { en: "A red blood cell" }
     valid: false
     note: { en: "One single cell, carrying oxygen. Organs are built from billions of cells working together." }
   - id: neuron
-    label: { en: "A neuron" }
+    label: { en: "A nerve cell" }
     valid: false
-    note: { en: "One single cell. Billions of them, plus other cells, build the brain." }
+    note: { en: "One single cell (a neuron). Billions of them, plus other cells, build the brain." }
   - id: mitochondrion
     label: { en: "A mitochondrion" }
     valid: false
     note: { en: "An organelle: a tiny 'organ' inside a cell, about a micrometre long, that makes energy." }
-  - id: ribosome
-    label: { en: "A ribosome" }
+  - id: butterflies
+    label: { en: "Butterflies in your stomach" }
     valid: false
-    note: { en: "A protein-making machine inside cells, built from RNA and proteins, only about 25 nanometres wide." }
+    note: { en: "Just a fluttery feeling when you're nervous. Your stomach itself is a real organ, though!" }
   - id: gene
     label: { en: "A gene" }
     valid: false
@@ -66,13 +66,16 @@ reveal:
   - speaker: noly
     text: { en: "Earthlings are built like nesting dolls: organs, then tissues, then cells, organelles and molecules." }
   - speaker: lumma
-    text: { en: "Spatial omics reads the molecules while keeping track of which cell and which organ they sit in." }
+    text: { en: "Spatial omics reads the molecules while keeping track of which cell and which organ they sit in. That's how researchers see which cells change when an organ gets sick." }
 sources:
   - kind: textbook
     label: "OpenStax Anatomy and Physiology 2e, section 1.2: Structural organization of the human body"
     url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-2-structural-organization-of-the-human-body"
   - kind: textbook
     label: "Alberts et al., Molecular Biology of the Cell (organelles, ribosomes)"
+  - kind: website
+    label: "NIDDK (NIH): Type 1 diabetes (the immune system destroys the cells in the pancreas that make insulin)"
+    url: "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/type-1-diabetes"
   - kind: literature
     label: "Azevedo et al. (2009) Equal numbers of neuronal and nonneuronal cells make the human brain an isometrically scaled-up primate brain. J Comp Neurol 513:532-541"
     url: "https://doi.org/10.1002/cne.21974"
@@ -88,3 +91,11 @@ review:
     Ribosomes are non-membrane-bound, so the note calls them a machine rather than an
     organelle. Numbers to confirm: heart ~100,000 beats/day (70 bpm x 1440 min),
     brain ~86 billion neurons (Azevedo 2009), skin ~2 m2 (often quoted 1.5-2 m2).
+    Round 7 audience audit (2026-12-04): skin moved from tier 3 to tier 2 ("skin is your largest
+    organ" is something player B knows, and many A players have heard it); thymus stays the only
+    tier 3. The round had no fun decoy, so the ribosome (a C-level decoy, redundant with the
+    mitochondrion) became "Butterflies in your stomach" (fun, player A). "A neuron" became "A nerve
+    cell" (plain word; the note keeps "neuron"). Decoys now: butterflies, red blood cell, nerve cell,
+    gene (player A) and mitochondrion (player B). Disease links: the pancreas note mentions type 1
+    diabetes (NIDDK), and Lumma's reveal line adds that spatial omics shows which cells change when
+    an organ gets sick. 12 candidates, 3 tier-1 valid answers.

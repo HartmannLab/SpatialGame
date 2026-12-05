@@ -17,6 +17,9 @@ function legend(): HTMLElement {
   );
 }
 
+/** Above this many characters, a label no longer fits half a phone screen comfortably. */
+const LONG_LABEL = 34;
+
 export function playPick(round: PickRoundT, mount: HTMLElement): Promise<RoundOutcome> {
   const order = shuffled(round.candidates);
   const hasImages = order.some((c) => c.image);
@@ -26,7 +29,9 @@ export function playPick(round: PickRoundT, mount: HTMLElement): Promise<RoundOu
   let ended = false;
 
   const status = h("p", { class: "status" }, t("pick.hint"));
-  const grid = h("div", { class: `pick-grid ${hasImages ? "images" : "chips"}` });
+  // Long text labels get one full-width button per row, so they stay readable on a phone.
+  const longLabels = !hasImages && order.some((c) => c.label && lt(c.label).length > LONG_LABEL);
+  const grid = h("div", { class: `pick-grid ${hasImages ? "images" : "chips"}${longLabels ? " single" : ""}` });
   const stopBtn = h("button", { class: "btn secondary", type: "button" }, t("pick.stopEmpty"));
   const buttons = new Map<string, HTMLButtonElement>();
   for (const c of order) {

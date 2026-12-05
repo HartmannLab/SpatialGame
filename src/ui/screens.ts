@@ -43,7 +43,8 @@ const ABDUCTEES: [string, number][] = [
   ["cow", 2],
   ["human", 1],
   ["flask", 2],
-  ["microscope", 2],
+  ["microscope", 1],
+  ["scientist", 1],
   ["dna", 1],
   ["mitochondrion", 1],
   ["antibody", 1],
@@ -84,7 +85,7 @@ export function showTitle(): void {
     sprite("earth", 6, "earth"),
   );
   root.append(
-    h("header", { class: "title" }, h("h1", {}, t("title")), h("span", { class: "working" }, t("workingTitle"))),
+    h("header", { class: "title" }, h("h1", {}, t("title")), h("span", { class: "working" }, t("version", { version: __APP_VERSION__ }))),
     scene,
     say("lumma", t("tagline")),
     h(
@@ -160,7 +161,7 @@ async function runSession(kind: Kind): Promise<void> {
       ),
       dots,
       INCLUDE_DRAFTS ? h("p", { class: "round-id" }, `id: ${round.id}`) : "",
-      h("section", { class: "card prompt" }, h("h2", {}, lt(round.prompt))),
+      h("section", { class: "card prompt" }, h("h2", {}, lt(round.prompt)), round.prompt_note ? h("p", { class: "prompt-note" }, lt(round.prompt_note)) : null),
       body,
     );
     const outcome = await play(round, body);

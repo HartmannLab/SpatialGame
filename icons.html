@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spatial Visitors · icon designer</title>
+    <style>
+      body { margin: 0; padding: 16px; background: #e9e6f0; font-family: system-ui, sans-serif; color: #2b2140; }
+      h1 { font-size: 18px; margin: 0 0 4px; }
+      p { margin: 0 0 12px; font-size: 13px; }
+      #icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 12px; }
+      .icon-card { background: #fff; border-radius: 12px; padding: 10px 12px; }
+      .icon-card h3 { font-size: 14px; margin: 0 0 8px; }
+      .row { display: flex; align-items: center; gap: 14px; }
+      canvas { image-rendering: pixelated; }
+      .circle { border-radius: 50%; }
+      .squircle { border-radius: 24%; }
+    </style>
+  </head>
+  <body>
+    <h1>App icon candidates</h1>
+    <p>Each icon as a phone shows it: circle mask, rounded-square mask, then actual home-screen size (48 px).</p>
+    <div id="icons"></div>
+    <script type="module" src="/src/dev/icons.ts"></script>
+  </body>
+</html>

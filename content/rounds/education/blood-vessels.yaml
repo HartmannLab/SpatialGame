@@ -5,12 +5,14 @@ type: spot
 status: draft
 topics: [histology]
 prompt:
-  en: "This pink-and-purple picture is a thin slice of tissue, stained the way pathologists do (H&E). Tap the blood vessels: you have 3 taps."
+  en: "A thin slice of tissue under the microscope, stained pink and purple the way hospital labs do (H&E). Tap the blood vessels: you have 3 taps."
+prompt_note:
+  en: "Tip: vessels are tubes cut across, so they look like rings, often with bright red blood cells inside."
 image: { generator: he-vessels, seed: 11, params: { vessels: 4, fat: 2 } }
 taps: 3
 reveal:
   - speaker: lumma
-    text: { en: "Blood vessels are tubes lined by flat cells, often with bright red blood cells inside." }
+    text: { en: "Blood vessels are tubes lined by flat cells. Tumours even send out signals to grow new ones to feed themselves, and some cancer medicines block this." }
   - speaker: noly
     text: { en: "And those big empty bubbles without red cells? Fat cells! The stain makes nuclei purple and most other things pink." }
 sources:
@@ -18,7 +20,18 @@ sources:
     label: "Synthetic image drawn in code; placeholder until the lab provides a real H&E image"
   - kind: textbook
     label: "Standard histology: H&E staining; morphology of blood vessels and adipose tissue"
+  - kind: website
+    label: "National Cancer Institute: Angiogenesis inhibitors fact sheet (tumours give off signals that stimulate blood vessel growth; these drugs aim to starve tumours of blood supply)"
+    url: "https://www.cancer.gov/about-cancer/treatment/types/immunotherapy/angiogenesis-inhibitors-fact-sheet"
 review:
   drafted_by: "Claude (draft)"
   reviewed_by: []
-  notes: "Replace with a real, shareable H&E (e.g. skin, lymph node or tumour stroma) and annotate vessels as polygons."
+  notes: >-
+    Replace with a real, shareable H&E (e.g. skin, lymph node or tumour stroma) and annotate vessels as polygons.
+    Round 7 audience audit (2026-12-04): the prompt now tells player A what to look for, in a
+    prompt_note tip (rings, often with red blood cells inside), and "the way pathologists do" became
+    "the way hospital labs do" (no unexplained jargon). The tip does not mention fat cells, so the
+    empty bubbles stay a fair trap. Because the tip now describes vessels, Lumma's reveal line
+    switched to a disease link: tumours signal new vessels to grow (angiogenesis), and angiogenesis
+    inhibitors are an established class of cancer medicines (NCI fact sheet). Noly's line about fat
+    cells is unchanged.

@@ -22,18 +22,18 @@ candidates:
     valid: true
     tier: 1
     note: { en: "Read enough genes or proteins and you can name every cell, then draw a map of who lives next to whom." }
+  - id: germs
+    label: { en: "Germs hiding in the tissue" }
+    valid: true
+    tier: 2
+    note: { en: "Viruses and bacteria carry their own RNA, so spatial maps can show where they hide: the COVID-19 virus in lungs, or bacteria inside some tumours." }
   - id: metabolites
-    label: { en: "Sugars and metabolites" }
+    label: { en: "Sugars and fats" }
     valid: true
     tier: 2
-    note: { en: "Mass spectrometry imaging (for example MALDI) maps small molecules such as sugars across a slice." }
-  - id: lipids
-    label: { en: "Fats (lipids)" }
-    valid: true
-    tier: 2
-    note: { en: "The same mass spectrometry imaging maps hundreds of different fats. The brain has a very distinctive fat map!" }
+    note: { en: "Mass spectrometry imaging (for example MALDI) maps hundreds of small molecules, such as sugars and fats, across a slice. The brain has a very distinctive fat map!" }
   - id: open-chromatin
-    label: { en: "Unpacked DNA" }
+    label: { en: "Which DNA is unpacked, ready to be read" }
     valid: true
     tier: 3
     note: { en: "DNA is tightly packed. Spatial ATAC-seq maps which stretches are unpacked ('open chromatin') and ready to be read." }
@@ -50,19 +50,23 @@ candidates:
     label: { en: "The owner's name" }
     valid: false
     note: { en: "DNA says a lot about a person, which is why tissue data is handled with care. But no name is written in it!" }
-  - id: weather
-    label: { en: "Tomorrow's weather" }
+  - id: live-video
+    label: { en: "A live video of the cells moving" }
     valid: false
-    note: { en: "A tissue slice tells you about the past and present of the tissue, not about the sky." }
+    note: { en: "A slice is a snapshot: the tissue is preserved, so nothing moves any more. Other microscopes film living cells." }
+  - id: blood-flow
+    label: { en: "How fast the blood was flowing" }
+    valid: false
+    note: { en: "Blood flow can only be measured in a living body, for example with ultrasound. A slice has no flowing blood left." }
   - id: favourite-song
     label: { en: "Its favourite song" }
     valid: false
     note: { en: "No gene for musical taste has ever been found in a liver slice. Noly checked." }
 reveal:
   - speaker: noly
-    text: { en: "A tissue slice is a treasure map!" }
+    text: { en: "A tissue slice is a treasure map! Researchers used maps like these to see where the COVID-19 virus was hiding in lungs." }
   - speaker: lumma
-    text: { en: "Spatial omics can read RNA, proteins, fats, sugars and even DNA changes, without losing track of where each one sits." }
+    text: { en: "Spatial omics reads RNA, proteins, fats, sugars and even DNA changes, without losing track of where each one sits." }
 sources:
   - kind: literature
     label: "Bressan, Battistoni & Hannon (2023) The dawn of spatial omics. Science 381:eabq4964"
@@ -73,6 +77,12 @@ sources:
   - kind: literature
     label: "Buchberger et al. (2018) Mass spectrometry imaging: a review of emerging advancements and future insights. Anal Chem 90:240-265"
     url: "https://doi.org/10.1021/acs.analchem.7b04733"
+  - kind: literature
+    label: "Delorey et al. (2021) COVID-19 tissue atlases reveal SARS-CoV-2 pathology and cellular targets. Nature 595:107-113 (spatial lung atlases with and without viral RNA)"
+    url: "https://doi.org/10.1038/s41586-021-03570-8"
+  - kind: literature
+    label: "Galeano Niño et al. (2022) Effect of the intratumoral microbiota on spatial and cellular heterogeneity in cancer. Nature 611:810-817 (bacteria located in tumours by spatial transcriptomics)"
+    url: "https://doi.org/10.1038/s41586-022-05435-0"
   - kind: literature
     label: "Deng et al. (2022) Spatial profiling of chromatin accessibility in mouse and human tissues (spatial ATAC-seq). Nature 609:375-383"
     url: "https://doi.org/10.1038/s41586-022-05094-1"
@@ -94,3 +104,15 @@ review:
     than measured directly; fine for laypeople, but flag if you prefer stricter wording.
     Round 5: "Where a medicine went" was removed; reinstate only with an unambiguous
     example of a drug mapped (e.g. by MALDI-MSI) in human tissue harvested after dosing.
+    Round 7 audience audit (2026-12-04): all four decoys were fun ones, so player A could rule
+    out every decoy and get everything right. Now: two fun decoys stay for player A (star sign,
+    favourite song), "the owner's name" stays (fun for A, with a privacy note), "Tomorrow's weather"
+    is replaced by two plausible decoys that player B rules out ("A live video of the cells moving":
+    a slice is a fixed snapshot; "How fast the blood was flowing": flow needs a living body). New
+    valid answer with a disease link, "Germs hiding in the tissue" (tier 2), sourced to Delorey et al.
+    2021 (viral RNA mapped in COVID-19 lung) and Galeano Niño et al. 2022 (bacteria located in
+    tumours with spatial transcriptomics). "Sugars and metabolites" and "Fats (lipids)" merged into
+    "Sugars and fats" (one tier-2 answer; same technology) to keep 12 candidates. "Unpacked DNA"
+    became "Which DNA is unpacked, ready to be read" (clearer; does not reveal validity). Reveal now
+    mentions the COVID-19 lung maps. Check: "blood flow" could be argued by a specialist via
+    shear-stress genes in endothelium (e.g. KLF2), but those give no flow speed, so the decoy holds.

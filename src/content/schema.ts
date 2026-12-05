@@ -96,6 +96,8 @@ const base = {
   status: z.enum(["draft", "reviewed"]),
   topics: z.array(z.string()).default([]),
   prompt: Text,
+  /** Optional small line under the prompt, e.g. "(source: Human Protein Atlas)". */
+  prompt_note: Text.optional(),
   /** Shown after the round: a dialogue between the hosts (education) or a neutral note (expert). */
   reveal: Reveal,
   sources: z.array(Source).min(1),

@@ -6,7 +6,9 @@ type: name
 status: draft
 topics: [genes, mitochondria, quality-control]
 prompt:
-  en: "Name as many genes of the human mitochondrial genome as you can in 45 seconds."
+  en: "Name as many genes of the human mitochondrial genome as you can."
+prompt_note:
+  en: "(source: HGNC)"
 time_limit_s: 45
 multi: true
 par_points: 200

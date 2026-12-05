@@ -1,0 +1,112 @@
+# Drafted by Claude (2026-12-04) for the round 7 disease-relevance push.
+# Needs review by a group member before it ships.
+id: cancer-cell-clues
+mode: education
+type: pick
+status: draft
+topics: [cancer, cell-biology, histology]
+prompt:
+  en: "Doctors and researchers look closely at cells in a tissue. Which of these are signs that cells might be cancerous?"
+candidates:
+  - id: divide-nonstop
+    label: { en: "They keep dividing without stopping" }
+    valid: true
+    tier: 1
+    note: { en: "Healthy cells divide only when they get the signal to, and stop when told. Cancer cells ignore those signals." }
+  - id: invade
+    label: { en: "They push into places they don't belong" }
+    valid: true
+    tier: 1
+    note: { en: "Cancer cells can invade nearby tissue and spread, while most healthy cells stay put." }
+  - id: messy-nuclei
+    label: { en: "Big, dark, oddly shaped nuclei" }
+    valid: true
+    tier: 2
+    note: { en: "Under the microscope, cancer nuclei often look larger and darker, partly because they hold extra DNA: a classic clue for pathologists." }
+  - id: mixed-sizes
+    label: { en: "Cells of very different sizes and shapes" }
+    valid: true
+    tier: 2
+    note: { en: "Healthy cells of one kind look alike. In many cancers they come in all sizes and shapes, in a disorganised pattern." }
+  - id: new-vessels
+    label: { en: "They make new blood vessels grow towards them" }
+    valid: true
+    tier: 2
+    note: { en: "Tumours send out chemical signals that make new blood vessels grow and feed them. Some cancer medicines block this." }
+  - id: hide-immune
+    label: { en: "They hide from the immune system" }
+    valid: true
+    tier: 3
+    note: { en: "The immune system normally removes faulty cells. Cancer cells find tricks to hide, and some newer medicines help the immune system spot them again." }
+  - id: chromosomes
+    label: { en: "The wrong number of chromosomes" }
+    valid: true
+    tier: 3
+    note: { en: "Cancer cells pile up chromosome changes: extra copies, missing pieces, sometimes double the usual number." }
+  - id: crab-shape
+    label: { en: "Cells lined up in the shape of a crab" }
+    valid: false
+    note: { en: "The word cancer comes from the Greek for crab: a tumour with its spreading arms reminded Hippocrates of one. But cells never line up as a crab!" }
+  - id: sunglasses
+    label: { en: "Cells wearing tiny sunglasses" }
+    valid: false
+    note: { en: "Only Noly wears dark glasses around here. Cells have no eyes to protect!" }
+  - id: neat-row
+    label: { en: "One neat row of look-alike cells" }
+    valid: false
+    note: { en: "That's what healthy lining tissue looks like: tidy rows of matching cells." }
+  - id: small-pale-nuclei
+    label: { en: "Small, pale nuclei that all look the same" }
+    valid: false
+    note: { en: "That's the calm look of healthy cells. Cancer nuclei tend to be bigger, darker and more varied." }
+  - id: stop-when-touching
+    label: { en: "They stop growing when they touch their neighbours" }
+    valid: false
+    note: { en: "That's what healthy cells do. Cancer cells lose this good manner and keep piling up." }
+reveal:
+  - speaker: lumma
+    text: { en: "Pathologists spot many of these clues in tissue slices. Spatial omics adds a map of which genes are switched on in each cell, right where it sits." }
+  - speaker: noly
+    text: { en: "And cancer found early is often easier to treat, so these clues really matter. Go, Earthling detectives!" }
+sources:
+  - kind: website
+    label: "National Cancer Institute: What is cancer? (differences between cancer cells and normal cells: ignore stop signals, invade, make blood vessels grow toward tumours, hide from the immune system, accumulate chromosome changes; normal cells stop growing when they touch other cells). Updated 2026-08-28"
+    url: "https://www.cancer.gov/about-cancer/understanding/what-is-cancer"
+  - kind: website
+    label: "American Cancer Society: Testing biopsy and cytology specimens for cancer, what doctors look for (larger, darker nuclei with extra DNA; varied size and shape; disorganised pattern)"
+    url: "https://www.cancer.org/cancer/diagnosis-staging/tests/testing-biopsy-and-cytology-specimens-for-cancer/what-doctors-look-for.html"
+  - kind: website
+    label: "National Cancer Institute: Angiogenesis inhibitors fact sheet"
+    url: "https://www.cancer.gov/about-cancer/treatment/types/immunotherapy/angiogenesis-inhibitors-fact-sheet"
+  - kind: literature
+    label: "Hanahan D (2022) Hallmarks of cancer: new dimensions. Cancer Discov 12:31-46"
+    url: "https://doi.org/10.1158/2159-8290.CD-21-1059"
+  - kind: literature
+    label: "Ben-David U & Amon A (2020) Context is everything: aneuploidy in cancer. Nat Rev Genet 21:44-62"
+    url: "https://doi.org/10.1038/s41576-019-0171-x"
+  - kind: website
+    label: "NCI SEER Training: Cancer, a historic perspective (Hippocrates named it karkinoma, Greek for crab)"
+    url: "https://training.seer.cancer.gov/disease/history/"
+  - kind: website
+    label: "WHO fact sheet: Cancer (when identified early, cancer is more likely to respond to treatment)"
+    url: "https://www.who.int/news-room/fact-sheets/detail/cancer"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New disease-relevance round (round 7). The prompt says "signs that cells might be cancerous",
+    so the valid answers are clues, not proof (big dark nuclei also occur in reactive, non-cancer
+    cells). Valid answers follow the NCI "What is cancer?" list and the ACS page on what
+    pathologists look for. Tiers: A knows cancer is uncontrolled growth that spreads (tier 1: divide
+    nonstop, invade); B knows nuclei and can reason about blood supply (tier 2: nuclei, sizes and
+    shapes, new vessels); C knows immune evasion and aneuploidy (tier 3). Decoys: two fun ones for
+    player A (crab shape, sunglasses; the sunglasses note is a light nod to Noly's look), two
+    healthy-looking descriptions that player A or B rules out (neat row, small pale nuclei), and one
+    that may need player C ("stop growing when they touch their neighbours" = contact inhibition,
+    a normal-cell trait that the NCI page contrasts with cancer). Points to check: (1) "One neat row
+    of look-alike cells" is not a cancer sign, but some well-differentiated cancers can look fairly
+    orderly; the label describes healthy lining, so I judge it unambiguous; (2) the reveal line
+    "cancer found early is often easier to treat" paraphrases the WHO fact sheet; it is general,
+    not advice to any player, but reviewers may prefer to drop it; (3) "some newer medicines help
+    the immune system spot them again" paraphrases NCI ("some treatments help the immune system
+    better detect and kill cancer cells"). Tone kept curious and hopeful; nothing graphic.

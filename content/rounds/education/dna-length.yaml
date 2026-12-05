@@ -126,3 +126,12 @@ review:
     49.9 cm (boys) and 49.1 cm (girls), in the linked tables. "A single one of its cells"
     means a typical cell with a nucleus (red blood cells have no DNA). Brad Pitt is a real person named
     only as a height comparison (user's choice); he does not appear in the reveal.
+    Round 7 audience audit (2026-12-04): fits, unchanged. Player A cannot know the length (about
+    2 m) but can score safely on the Eiffel Tower and the T. rex (tier 1), then decide how far to
+    dare. Player B is assumed to know the textbook figure "about 2 m of DNA per cell" and can then
+    rule out every decoy, including the two near-misses at 1.8 m (Brad Pitt, newborn giraffe), which
+    are the round's deliberately tricky items (the user's seed). If reviewers judge "2 m" to be
+    C-level knowledge, those two near-misses would both need player C, one more than the guidelines
+    allow; the fix would be to drop one of them. No fun decoy that player A can rule out without
+    knowing the length exists for this question; the baguette and newborn baby play that role for
+    anyone who guesses the thread is "long".

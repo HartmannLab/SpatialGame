@@ -4,20 +4,36 @@ type: spot
 status: draft
 topics: [histology, cancer]
 prompt:
-  en: "Pathologists hunt for cells that look wrong. Tap the area that looks like cancer."
+  en: "Pathologists, doctors who study tissue under the microscope, hunt for cells that look wrong. Tap the area that looks like cancer."
+prompt_note:
+  en: "Tip: each purple dot is a cell's nucleus. Healthy tissue here is tidy, with neat ring-shaped glands. Cancer looks crowded and messy."
 image: { generator: he-tumour, seed: 7 }
 taps: 1
 reveal:
   - speaker: lumma
-    text: { en: "Cancer cells often crowd together, with big, dark, irregular nuclei." }
+    text: { en: "Cancer cells crowd together with big, dark, irregular nuclei, and lose the neat glands of the healthy tissue around them." }
   - speaker: noly
-    text: { en: "Unlike the neat rings of the healthy glands around them! Spatial omics adds a molecular map on top of pictures like this." }
+    text: { en: "And see the tiny dots gathering at its edge? Immune cells, checking on the tumour! Spatial omics maps who sits where, inside and around it." }
 sources:
   - kind: synthetic
     label: "Synthetic image drawn in code; placeholder until the lab provides a real H&E image"
   - kind: textbook
     label: "Standard histopathology: nuclear pleomorphism, hyperchromasia and crowding as features of malignancy"
+  - kind: website
+    label: "American Cancer Society: Testing biopsy and cytology specimens for cancer, what doctors look for (larger, darker nuclei; varied size and shape; disorganised tissue)"
+    url: "https://www.cancer.org/cancer/diagnosis-staging/tests/testing-biopsy-and-cytology-specimens-for-cancer/what-doctors-look-for.html"
+  - kind: literature
+    label: "Bruni, Angell & Galon (2020) The immune contexture and Immunoscore in cancer prognosis and therapeutic efficacy. Nat Rev Cancer 20:662-680 (immune cells in the tumour core and at the invasive margin)"
+    url: "https://doi.org/10.1038/s41568-020-0285-7"
 review:
   drafted_by: "Claude (draft)"
   reviewed_by: []
-  notes: "Highly stylised. A real H&E with an annotated tumour region (e.g. colorectal adenocarcinoma next to normal crypts) would be much better."
+  notes: >-
+    Highly stylised. A real H&E with an annotated tumour region (e.g. colorectal adenocarcinoma next to normal crypts) would be much better.
+    Round 7 audience audit (2026-12-04): the prompt now glosses "pathologists" and a prompt_note
+    tip tells player A what to look for (purple dots are nuclei; healthy = tidy ring-shaped glands;
+    cancer = crowded and messy). This makes the synthetic round easy, which suits player A; a real
+    image would make it harder. Reveal: Lumma now sums up the cancer features; Noly points at the
+    small dark dots the generator draws along the tumour border (src/images/he.ts: "Lymphocytes
+    gather at the invasive margin") and links them to immune cells at the invasive margin (Bruni et
+    al. 2020 review). Check that those dots are visible enough on a phone for the line to make sense.

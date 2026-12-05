@@ -1,0 +1,159 @@
+# Drafted by Claude (2026-12-04). Human Protein Atlas subcellular IF (CC BY 4.0), same format as hpa-mito-images.
+# Originals in data/raw/hpa/ (gitignored); game copies are square crops of about half the field, downscaled to 320-340 px.
+# Needs review by a group member before it ships.
+id: hpa-golgi-images
+mode: expert
+type: pick
+status: draft
+topics: [subcellular, protein-localisation, imaging]
+prompt:
+  en: "Human Protein Atlas immunofluorescence of cultured human cells. Green = the protein of interest, blue = nucleus (DAPI), red = microtubules; green on red looks yellow, green on blue looks cyan. Which images show a Golgi apparatus protein?"
+candidates:
+  # --- valid: Golgi apparatus ---
+  - id: gorasp2
+    image:
+      src: hpa-golgi-images/gorasp2-u251mg.jpg
+      alt: { en: "Fluorescence micrograph of small cultured cells: blue nuclei, each with a compact bright green cluster pressed against one side, faint red microtubules." }
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000115806-GORASP2/subcellular"
+      modified: true
+    valid: true
+    tier: 1
+    note: { en: "GORASP2 (GRASP55), which links Golgi cisternae into stacks. Golgi apparatus (U-251MG cells): a compact cap of ribbon beside each nucleus." }
+  - id: golim4
+    image:
+      src: hpa-golgi-images/golim4-u2os.jpg
+      alt: { en: "Fluorescence micrograph of two large cells with strong red microtubules: a crescent of green and yellow dots and short strands hugging one side of each blue nucleus." }
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000173905-GOLIM4/subcellular"
+      modified: true
+    valid: true
+    tier: 1
+    note: { en: "GOLIM4 (GPP130), a membrane protein of the early (cis) Golgi. Golgi apparatus (U2OS cells): a crescent of stacks hugging one side of the nucleus." }
+  - id: golga2
+    image:
+      src: hpa-golgi-images/golga2-u2os.jpg
+      alt: { en: "Fluorescence micrograph of flat cells with a fine red microtubule mesh: short green strands and dots grouped beside and over the blue nuclei." }
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000167110-GOLGA2/subcellular"
+      modified: true
+    valid: true
+    tier: 2
+    note: { en: "GOLGA2 (GM130), a golgin of the cis-Golgi matrix. Golgi apparatus (U2OS cells): in these flat cells the stacks spread out as separate short elements beside and over the nucleus." }
+  - id: tmem165
+    image:
+      src: hpa-golgi-images/tmem165-a431.jpg
+      alt: { en: "Fluorescence micrograph of crowded cells with dense red microtubules: bright green and yellow bands curling partly around the blue nuclei." }
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000134851-TMEM165/subcellular"
+      modified: true
+    valid: true
+    tier: 3
+    note: { en: "TMEM165, a Golgi manganese transporter needed for glycosylation. Golgi apparatus (A-431 cells): in these compact, crowded cells the ribbon curls around part of the nucleus and can be mistaken for a perinuclear rim." }
+  # --- decoys: other compartments ---
+  - id: calu
+    image:
+      src: hpa-golgi-images/calu-bj.jpg
+      alt: { en: "Fluorescence micrograph of large fibroblasts: a fine, grainy green network filling the cytoplasm around the blue nuclei and reaching far out, faint red microtubules." }
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000128595-CALU/subcellular"
+      modified: true
+    valid: false
+    note: { en: "Calumenin (CALU), a calcium-binding protein of the ER lumen. Endoplasmic reticulum (BJ fibroblasts): a fine network through the whole cytoplasm, densest near the nucleus but not a compact cap." }
+  - id: abcd3
+    image:
+      src: hpa-golgi-images/abcd3-u251mg.jpg
+      alt: { en: "Fluorescence micrograph of cells with strong red microtubules: many small, evenly sized green dots scattered across the whole cytoplasm." }
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000117528-ABCD3/subcellular"
+      modified: true
+    valid: false
+    note: { en: "ABCD3 (PMP70), an ABC transporter of the peroxisomal membrane. Peroxisomes (U-251MG cells): many small round dots spread through the cytoplasm, not clustered beside the nucleus." }
+  - id: grsf1
+    image:
+      src: hpa-golgi-images/grsf1-u2os.jpg
+      alt: { en: "Fluorescence micrograph of spread cells: green threads and short tubes branching around the blue nuclei and out into the cytoplasm, faint red microtubules." }
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000132463-GRSF1/subcellular"
+      modified: true
+    valid: false
+    note: { en: "GRSF1, an RNA-binding protein of mitochondrial RNA granules. Mitochondria (U2OS cells): a network of threads reaching across the cytoplasm." }
+  - id: dhx33
+    image:
+      src: hpa-golgi-images/dhx33-u2os.jpg
+      alt: { en: "Fluorescence micrograph of elongated cells: small green dots and patches inside the blue nuclei, red microtubules in the cytoplasm." }
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000005100-DHX33/subcellular"
+      modified: true
+    valid: false
+    note: { en: "DHX33, a DEAH-box RNA helicase involved in ribosomal RNA synthesis. Nucleoli (U2OS cells): dots inside the nucleus, none in the cytoplasm." }
+reveal:
+  en: "In immunofluorescence, the Golgi is a compact ribbon or cap of stacks on one side of the nucleus, around the centrosome where microtubules converge. GORASP2 and GOLIM4 show the classic juxtanuclear cap; in flat U2OS cells GOLGA2 (GM130) stacks spread into separate elements, and in crowded A-431 cells TMEM165 curls around the nucleus. The decoys: ER (calumenin, a fine network filling the cytoplasm), peroxisomes (ABCD3, many small dots everywhere), mitochondria (GRSF1, threads across the cytoplasm) and nucleoli (DHX33, dots inside the nucleus). Images: Human Protein Atlas v26, CC BY 4.0, cropped and downscaled."
+sources:
+  - kind: website
+    label: "Human Protein Atlas, licence and citation guidelines (CC BY 4.0; image credit: Human Protein Atlas)"
+    url: "https://www.proteinatlas.org/about/licence"
+  - kind: literature
+    label: "Thul PJ et al. (2017) A subcellular map of the human proteome. Science 356:eaal3321"
+    url: "https://doi.org/10.1126/science.aal3321"
+  - kind: database
+    label: "Human Protein Atlas v26: GORASP2 (ENSG00000115806), subcellular, U-251MG"
+    url: "https://v26.proteinatlas.org/ENSG00000115806-GORASP2/subcellular"
+    note: "Gene reliability Enhanced, location Golgi apparatus. Antibody HPA035275. Original image https://images.proteinatlas.org/35275/397_D6_1_blue_red_green.jpg (2048 px); crop x 512-1536, y 256-1280, downscaled to 340 px (JPEG quality 70)."
+  - kind: database
+    label: "Human Protein Atlas v26: GOLIM4 (ENSG00000173905), subcellular, U2OS"
+    url: "https://v26.proteinatlas.org/ENSG00000173905-GOLIM4/subcellular"
+    note: "Gene reliability Enhanced, location Golgi apparatus. Antibody HPA001677. Original image https://images.proteinatlas.org/1677/13_C10_1_blue_red_green.jpg (1728 px); crop x 600-1500, y 640-1540, downscaled to 340 px (JPEG quality 70)."
+  - kind: database
+    label: "Human Protein Atlas v26: GOLGA2 (ENSG00000167110), subcellular, U2OS"
+    url: "https://v26.proteinatlas.org/ENSG00000167110-GOLGA2/subcellular"
+    note: "Gene reliability Enhanced, location Golgi apparatus. Antibody HPA021799. Original image https://images.proteinatlas.org/21799/1773_A11_7_blue_red_green.jpg (2048 px); crop x 1024-2048, y 1024-2048, downscaled to 340 px (JPEG quality 70)."
+  - kind: database
+    label: "Human Protein Atlas v26: TMEM165 (ENSG00000134851), subcellular, A-431"
+    url: "https://v26.proteinatlas.org/ENSG00000134851-TMEM165/subcellular"
+    note: "Gene reliability Enhanced, location Golgi apparatus. Antibody HPA038299. Original image https://images.proteinatlas.org/38299/440_E10_1_blue_red_green.jpg (2048 px); crop x 256-1280, y 128-1152, downscaled to 320 px (JPEG quality 60)."
+  - kind: database
+    label: "Human Protein Atlas v26: CALU (ENSG00000128595), subcellular, BJ fibroblasts"
+    url: "https://v26.proteinatlas.org/ENSG00000128595-CALU/subcellular"
+    note: "Gene reliability Enhanced, location Endoplasmic reticulum. Antibody HPA071040. Original image https://images.proteinatlas.org/71040/2095_D12_1_blue_red_green.jpg (2048 px); crop x 0-1152, y 384-1536, downscaled to 340 px (JPEG quality 70)."
+  - kind: database
+    label: "Human Protein Atlas v26: ABCD3 (ENSG00000117528), subcellular, U-251MG"
+    url: "https://v26.proteinatlas.org/ENSG00000117528-ABCD3/subcellular"
+    note: "Gene reliability Enhanced, location Peroxisomes. Antibody HPA032027. Original image https://images.proteinatlas.org/32027/383_A2_2_blue_red_green.jpg (2048 px); crop x 640-1664, y 128-1152, downscaled to 340 px (JPEG quality 65)."
+  - kind: database
+    label: "Human Protein Atlas v26: GRSF1 (ENSG00000132463), subcellular, U2OS"
+    url: "https://v26.proteinatlas.org/ENSG00000132463-GRSF1/subcellular"
+    note: "Gene reliability Enhanced, location Mitochondria. Antibody HPA036985. Original image https://images.proteinatlas.org/36985/432_A3_3_blue_red_green.jpg (2048 px); crop x 512-1536, y 256-1280, downscaled to 340 px (JPEG quality 70)."
+  - kind: database
+    label: "Human Protein Atlas v26: DHX33 (ENSG00000005100), subcellular, U2OS"
+    url: "https://v26.proteinatlas.org/ENSG00000005100-DHX33/subcellular"
+    note: "Gene reliability Enhanced, location Nucleoli. Antibody HPA073875. Original image https://images.proteinatlas.org/73875/1406_A11_3_blue_red_green.jpg (2048 px); crop x 768-1792, y 1024-2048, downscaled to 340 px (JPEG quality 70)."
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    Same pipeline as hpa-mito-images. Images: HPA v26 subcellular IF composites ("blue_red_green": blue = DAPI
+    nucleus, red = anti-tubulin microtubules, green = target protein). Reliability and locations from the HPA v26
+    subcellular_location.tsv (data/raw/hpa_v26_subcellular_location.tsv.zip): all eight genes are Enhanced with a
+    single main location, no additional location and no single-cell variation; the image list, antibody and cell
+    line of each image, and the per-image location column (it matches the gene's location for every image used)
+    come from each gene's v26 subcellular page, checked on 2026-12-04. Antibody-level validation scores were not
+    checked. Each image is a square crop of about half the field, downscaled with sips to 320-340 px JPEG (quality
+    60-70, all under 40 KB), so modified: true; crop boxes are in the source notes, originals in data/raw/hpa/.
+    Check: (1) Tiers: GORASP2 and GOLIM4 show the textbook juxtanuclear cap (tier 1); GOLGA2 in flat U2OS cells is
+    split into separate elements partly over the nucleus (tier 2); TMEM165 in crowded A-431 cells curls around the
+    nucleus and could be read as a perinuclear rim or ER at phone size (tier 3). (2) Decoys: ER and mitochondria
+    are both densest near the nucleus; they should still be clearly distinguishable from a compact Golgi cap
+    (both reach far into the cytoplasm), but confirm at phone size. Peroxisomes (ABCD3) are small dots
+    everywhere, some over the nucleus in this projection. I screened a centrosome decoy (SLC1A4) and dropped it:
+    the single dot was invisible at phone size. Vesicle and endosome proteins were avoided because fragmented
+    Golgi can look vesicular. (3) Attribution: as in hpa-mito-images, the credit omits the gene name so it can be
+    shown during play; the versioned source_url contains the gene symbol.

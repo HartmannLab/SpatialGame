@@ -8,7 +8,9 @@ type: pick
 status: draft
 topics: [histology, cancer]
 prompt:
-  en: "Real slices of the large intestine (colon), stained pink and purple (H&E). Healthy colon lining has tidy rows of tube-shaped glands dotted with pale, bubbly mucus cells. Which tiles show cancer?"
+  en: "Real slices of the large intestine (colon), stained pink and purple (H&E). Which tiles show cancer?"
+prompt_note:
+  en: "Tip: healthy colon lining has tidy, evenly spaced tube-shaped glands (round rings when cut across), dotted with pale, bubbly mucus cells."
 candidates:
   # --- valid: colorectal adenocarcinoma ---
   - id: tumour-fat
@@ -145,3 +147,12 @@ review:
     one normal tile (normal-a) shows the gut surface with white space at the top, which no tumour tile has. The tiles are 85 to 126 KB
     each (fine texture compresses poorly), about 870 KB for the round; re-encode at lower quality if the build
     gets too large. Two decoys come from each of the two normal photographs.
+    Round 7 audience audit (2026-12-04): the description of healthy colon moved from the prompt
+    into a prompt_note tip (shorter heading on phones) and now adds that glands cut across look
+    like round rings: one healthy tile (normal-d) shows glands in cross-section, which the old
+    "tidy rows of tube-shaped glands" did not cover, so player A could mistake it for cancer.
+    Tiers kept: glands in fat and muscle (player A, tier 1), cribriform sheet (tier 2), low-grade
+    glands (tier 3). The low-grade tile is solvable without pathology training by comparing with
+    the tip (no pale mucus cells, crowded dark nuclei), so it stays within a BSc-level player C.
+    No fun decoy is possible in an all-image round without new images (content/images was out of
+    scope for this audit). Reveal unchanged (already disease-focused).

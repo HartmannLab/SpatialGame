@@ -7,7 +7,9 @@ type: spot
 status: draft
 topics: [histology]
 prompt:
-  en: "A real slice of umbilical cord, stained pink and purple the way pathologists do (H&E). Tap the blood vessels: you have 3 taps."
+  en: "A real slice of umbilical cord, which links an unborn baby to its mother, stained pink and purple (H&E). Tap the blood vessels: you have 3 taps."
+prompt_note:
+  en: "Tip: blood vessels are tubes, so here they look like round openings packed with red blood cells."
 image:
   src: blood-vessels-he/umbilical-cord-uthman.jpg
   alt: { en: "H&E-stained cross-section of an umbilical cord: a pale pink disc with two small red-filled vessels above one large red-filled vessel, arranged like a smiling face." }
@@ -47,9 +49,9 @@ targets:
     label: { en: "Umbilical vein" }
 reveal:
   - speaker: lumma
-    text: { en: "An umbilical cord has three blood vessels: two arteries with thick muscular walls and one wide vein. Here all three are packed with red blood cells." }
+    text: { en: "An umbilical cord has three blood vessels: one wide vein brings oxygen and food to the baby, and two muscular arteries carry used blood and waste back to the placenta." }
   - speaker: noly
-    text: { en: "And together they make a smiley face! The pale stuff around them is Wharton's jelly, a soft cushion that keeps the vessels from being squeezed." }
+    text: { en: "And here they make a smiley face! The pale stuff around them is Wharton's jelly, a soft cushion that keeps the vessels from being squeezed." }
 sources:
   - kind: website
     label: "Ed Uthman, \"Happy Hallowe'en!\" (umbilical cord, H&E), CC BY 2.0, Wikimedia Commons file page (Flickr review passed)"
@@ -58,6 +60,9 @@ sources:
   - kind: website
     label: "Original upload on Flickr by Ed Uthman (photo 284183160)"
     url: "https://www.flickr.com/photos/euthman/284183160/"
+  - kind: website
+    label: "Cleveland Clinic: Umbilical cord (the vein brings oxygen-rich blood from the placenta to the baby; the two arteries carry oxygen-poor blood back)"
+    url: "https://my.clevelandclinic.org/health/body/umbilical-cord"
   - kind: textbook
     label: "Brahmandam G, Lipsett BJ. Anatomy, Abdomen and Pelvis: Umbilical Cord. StatPearls (2025)"
     url: "https://www.ncbi.nlm.nih.gov/books/NBK557389/"
@@ -79,3 +84,11 @@ review:
     thick wall) vs vein (wide lumen) is from standard umbilical cord anatomy; please confirm. This makes an easy
     round (three big red vessels). I could not open the StatPearls page (it showed a captcha), so that source
     is a pointer for the standard anatomy, not checked text.
+    Round 7 audience audit (2026-12-04): the prompt now says what an umbilical cord is ("links an
+    unborn baby to its mother") and dropped "the way pathologists do" (jargon for player A); a
+    prompt_note tip tells player A what to look for (round openings packed with red blood cells).
+    Reveal: Lumma's line now gives the everyday link (the vein brings oxygen and food to the baby,
+    the arteries carry used blood back to the placenta), sourced from the Cleveland Clinic page
+    (checked 2026-12-04; the search summary also matched NCBI's anatomy overview). The "thick
+    muscular walls" detail is shortened to "muscular arteries". Noly's line is unchanged apart from
+    "together" becoming "here". Still an easy round, which suits player A.

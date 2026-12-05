@@ -125,7 +125,6 @@ export const TEXT_SPRITES: Record<string, string[]> = {
   // Tiny abductees for the title screen.
   cow: ["........kk", ".kkkkkkkwk", "kwwkwwwwwk", "kwkkwwkwwk", ".kwwwwwwk.", ".k.k..k.k.", ".k.k..k.k."],
   flask: ["..kkkk..", "..kssk..", "..kssk..", ".kssssk.", ".kppppk.", "kppppppk", "kppppppk", ".kkkkkk."],
-  microscope: ["....kk...", "...kssk..", "....kssk.", "....kssk.", "..kkkssk.", ".k.kkkk..", ".k...kk..", ".kk..kk..", "..kkkkk..", ".kSSSSSSk"],
 };
 
 type Draw = (c: CanvasRenderingContext2D) => void;
@@ -260,6 +259,44 @@ const ICONS: Record<string, Draw> = {
     disc(c, 10, 6, 5.5, 3.5, "#b9e6ff");
     line(c, [[0.5, 9.2], [19.5, 9.2]], "#e8475f", 1.3);
   },
+  microscope: (c) => {
+    // Classic upright microscope, facing left. Parts get distinct colours so the silhouette reads at icon size.
+    c.fillStyle = "#3a4a8c";
+    c.fillRect(3, 17, 14, 2.6); // base
+    c.fillStyle = "#b9b4cf";
+    c.fillRect(13.2, 10.5, 2.6, 7); // pillar
+    line(c, [[14.5, 11], [14, 7.5], [11.8, 5.2]], "#b9b4cf", 2.6); // arm
+    line(c, [[11.2, 10.2], [7.2, 2.6]], "#f4f2fa", 3.4); // body tube
+    c.fillStyle = "#3a4a8c";
+    c.fillRect(5, 0.4, 3.8, 2.2); // eyepiece
+    c.fillRect(10.1, 9.8, 2.4, 2.4); // objective
+    c.fillStyle = "#5a5570";
+    c.fillRect(4.5, 12.8, 9, 1.7); // stage
+    c.fillStyle = "#9fd8f7";
+    c.fillRect(6.5, 12, 4.5, 0.9); // slide
+    disc(c, 16.4, 13.6, 1.3, 1.3, "#ff9fb5"); // focus knob
+    disc(c, 10.8, 15.7, 1.1, 0.9, "#ffd75e"); // light
+  },
+  scientist: (c) => {
+    // A tiny scientist in a lab coat with glasses, arms up as if being beamed up.
+    line(c, [[7, 9.5], [4, 4.5]], "#f4f2fa", 2.2); // arms (coat sleeves)
+    line(c, [[13, 9.5], [16, 4.5]], "#f4f2fa", 2.2);
+    disc(c, 3.8, 3.8, 1.3, 1.3, "#ffd2b8"); // hands
+    disc(c, 16.2, 3.8, 1.3, 1.3, "#ffd2b8");
+    c.fillStyle = "#f4f2fa";
+    c.fillRect(6.5, 8.5, 7, 7.5); // coat
+    c.fillStyle = "#7ec8f2";
+    c.fillRect(9.4, 8.5, 1.4, 3.6); // shirt
+    c.fillStyle = "#4b5fb0";
+    c.fillRect(7.5, 16, 2, 3.5); // legs
+    c.fillRect(10.6, 16, 2, 3.5);
+    disc(c, 10, 5, 3.4, 3.3, "#ffd2b8"); // head
+    disc(c, 10, 2.6, 3.6, 1.7, "#8a5a36"); // hair
+    c.fillStyle = "#3a4a8c";
+    c.fillRect(7.6, 4.4, 2, 1.4); // glasses
+    c.fillRect(10.5, 4.4, 2, 1.4);
+    c.fillRect(9.6, 4.8, 0.9, 0.6);
+  },
   antibody: (c) => {
     line(c, [[10, 19], [10, 10.5], [4, 3]], "#5cc28a", 3);
     line(c, [[10, 10.5], [16, 3]], "#5cc28a", 3);
@@ -318,16 +355,19 @@ function recordColours(c: CanvasRenderingContext2D): number[][] {
   return used;
 }
 
-function fromDrawing(draw: Draw): HTMLCanvasElement {
+/** Render a 20×20 drawing at `inner` pixels (default 20), snapped to its palette and outlined. */
+function fromDrawing(draw: Draw, inner = 20): HTMLCanvasElement {
+  const N = inner + 2;
   const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = 22;
+  canvas.width = canvas.height = N;
   const c = canvas.getContext("2d")!;
   const palette = recordColours(c);
   c.translate(1, 1);
+  c.scale(inner / 20, inner / 20);
   draw(c);
-  const img = c.getImageData(0, 0, 22, 22);
+  const img = c.getImageData(0, 0, N, N);
   const d = img.data;
-  const solid = new Uint8Array(22 * 22);
+  const solid = new Uint8Array(N * N);
   for (let i = 0; i < solid.length; i++) {
     solid[i] = d[i * 4 + 3] >= 110 ? 1 : 0;
     d[i * 4 + 3] = solid[i] ? 255 : 0;
@@ -343,14 +383,14 @@ function fromDrawing(draw: Draw): HTMLCanvasElement {
       d.set(best, i * 4);
     }
   }
-  for (let y = 0; y < 22; y++)
-    for (let x = 0; x < 22; x++) {
-      const i = y * 22 + x;
+  for (let y = 0; y < N; y++)
+    for (let x = 0; x < N; x++) {
+      const i = y * N + x;
       if (solid[i]) continue;
       const near = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => {
         const nx = x + dx;
         const ny = y + dy;
-        return nx >= 0 && ny >= 0 && nx < 22 && ny < 22 && solid[ny * 22 + nx];
+        return nx >= 0 && ny >= 0 && nx < N && ny < N && solid[ny * N + nx];
       });
       if (near) d.set([...OUTLINE, 255], i * 4);
     }
@@ -367,6 +407,12 @@ function base(id: string): HTMLCanvasElement {
     baseCache.set(id, cv);
   }
   return cv;
+}
+
+/** A drawn icon rendered larger (more pixels, same pixel style), e.g. for the app icon. */
+export function largeIcon(id: string, inner: number): HTMLCanvasElement {
+  if (!ICONS[id]) throw new Error(`No drawn icon '${id}'`);
+  return fromDrawing(ICONS[id], inner);
 }
 
 export function hasSprite(id: string): boolean {

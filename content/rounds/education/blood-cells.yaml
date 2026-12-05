@@ -1,11 +1,12 @@
-# Drafted by Claude (2026-12-04). Needs review by a group member before it ships.
+# Drafted by Claude (2026-12-04). Reworked in the round 7 audience audit (2026-12-04).
+# Needs review by a group member before it ships.
 id: blood-cells
 mode: education
 type: pick
 status: draft
 topics: [cell-biology, immunology, blood]
 prompt:
-  en: "Which of these cells travel in your blood?"
+  en: "Your blood is a busy river. Which of these normally travel along in it?"
 candidates:
   - id: red-blood-cells
     label: { en: "Red blood cells" }
@@ -16,62 +17,62 @@ candidates:
     label: { en: "White blood cells" }
     valid: true
     tier: 1
-    note: { en: "The family name for the immune cells in blood. Several of its members are hiding on this board!" }
-  - id: neutrophils
-    label: { en: "Neutrophils" }
+    note: { en: "The germ fighters. Several kinds of them are hiding on this board!" }
+  - id: platelets
+    label: { en: "Platelets" }
     valid: true
     tier: 2
-    note: { en: "The most common white blood cells: fast first responders that rush to fight bacteria." }
+    note: { en: "Not whole cells but tiny cell fragments. They plug leaks and help your blood clot when you cut yourself." }
   - id: t-cells
     label: { en: "T cells" }
     valid: true
     tier: 2
-    note: { en: "Immune cells that kill infected cells and coordinate the rest of the immune response." }
+    note: { en: "White blood cells that kill infected cells and direct the rest of the immune team." }
   - id: b-cells
     label: { en: "B cells" }
     valid: true
     tier: 2
-    note: { en: "They make antibodies, the molecules that tag invaders for destruction." }
-  - id: monocytes
-    label: { en: "Monocytes" }
+    note: { en: "White blood cells that make antibodies, the molecules that tag germs for destruction. Vaccines train them." }
+  - id: neutrophils
+    label: { en: "Neutrophils" }
     valid: true
     tier: 3
-    note: { en: "They leave the blood and settle in tissues, where many become macrophages, the clean-up crew." }
-  - id: eosinophils
-    label: { en: "Eosinophils" }
-    valid: true
-    tier: 3
-    note: { en: "Parasite fighters that also join in allergies. They stain bright pink with the dye eosin, hence the name." }
-  - id: basophils
-    label: { en: "Basophils" }
-    valid: true
-    tier: 3
-    note: { en: "The rarest white blood cells (under 1%). They release histamine during allergic reactions." }
-  - id: neurons
-    label: { en: "Neurons" }
+    note: { en: "The most common white blood cells (about half to two-thirds of them): fast first responders that rush out to swallow bacteria." }
+  - id: alien-spaceship
+    label: { en: "A tiny alien spaceship" }
     valid: false
-    note: { en: "Nerve cells stay put in the brain, spinal cord and nerves. Some stretch over a metre, from your spine to your toes!" }
-  - id: hepatocytes
-    label: { en: "Hepatocytes (liver)" }
+    note: { en: "Not even ours! We study Earthlings from orbit, and our ship is far too big for a blood vessel." }
+  - id: nerve-cells
+    label: { en: "Nerve cells" }
     valid: false
-    note: { en: "Liver cells stay in the liver, cleaning and processing the blood that flows past them." }
-  - id: muscle-fibres
-    label: { en: "Muscle fibres" }
+    note: { en: "They stay put in the brain, spinal cord and nerves. Some stretch over a metre, from your spine to your toes!" }
+  - id: muscle-cells
+    label: { en: "Muscle cells" }
     valid: false
-    note: { en: "Giant cells with hundreds of nuclei, often centimetres long. Far too big to squeeze through blood vessels." }
-  - id: osteocytes
-    label: { en: "Osteocytes (bone)" }
+    note: { en: "They stay anchored in your muscles (and in the walls of your blood vessels!). Arm and leg muscle cells can be centimetres long: far too big to ride along." }
+  - id: liver-cells
+    label: { en: "Liver cells" }
     valid: false
-    note: { en: "They live sealed inside hard bone, chatting with their neighbours through tiny channels." }
+    note: { en: "They stay in the liver, cleaning and processing the blood that flows past them." }
+  - id: fat-cells
+    label: { en: "Fat cells" }
+    valid: false
+    note: { en: "They stay in your fat tissue. The fats measured in a blood test travel as tiny packages of fat and protein, not as cells." }
 reveal:
   - speaker: noly
-    text: { en: "One tiny drop of Earthling blood holds about 5 million red cells and thousands of white cells!" }
+    text: { en: "A pinhead-sized drop of Earthling blood holds millions of red cells and thousands of white cells. Doctors count them in a blood test: extra white cells can mean the body is fighting an infection!" }
   - speaker: lumma
-    text: { en: "But most of their cells stay at home in their tissue. That's why spatial omics maps them right where they live." }
+    text: { en: "But most of their cells stay at home in their tissue. That's why spatial omics maps cells right where they live." }
 sources:
   - kind: textbook
     label: "Dean L. (2005) Blood Groups and Red Cell Antigens, chapter 1: Blood and the cells it contains. NCBI Bookshelf NBK2263"
     url: "https://www.ncbi.nlm.nih.gov/books/NBK2263/"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e, section 18.4: Leukocytes and platelets (platelets are cell fragments; neutrophils are 50-70% of leukocytes; 5,000-10,000 leukocytes per µL)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-4-leukocytes-and-platelets"
+  - kind: website
+    label: "MedlinePlus (NIH): Complete Blood Count (CBC). A high white cell count may signal an infection"
+    url: "https://medlineplus.gov/lab-tests/complete-blood-count-cbc/"
   - kind: textbook
     label: "Murphy & Weaver, Janeway's Immunobiology (general immunology: leukocyte types and functions)"
   - kind: literature
@@ -81,10 +82,24 @@ review:
   drafted_by: "Claude (draft)"
   reviewed_by: []
   notes: >-
-    Platelets are left out on purpose (cell fragments, ambiguous). Decoys avoid cells that
-    do circulate in small numbers (stem cells, endothelial cells, circulating tumour cells,
-    osteoclast precursors), which is why the decoy is "osteocytes" rather than "bone cells".
-    Hepatocytes can be found in blood in rare pathological cases; judged negligible for an
-    education round. "White blood cells" is a category, not a cell type; kept as a second
-    tier-1 answer so beginners have two easy picks. Check the reveal numbers: ~4-6 million
-    red cells and ~4,000-11,000 white cells per µL in healthy adults.
+    Round 7 audience audit (2026-12-04): reworked for players A/B/C. The old round relied on
+    monocytes, eosinophils and basophils (three tier-3 names that only someone with at least
+    high-school science knows), which the guidelines say calls for a rethink rather than glosses.
+    Now: tier 1 = red and white blood cells (player A); tier 2 = platelets, T cells, B cells
+    (player B: "types of blood cells", immune system and vaccines in broad strokes); tier 3 =
+    neutrophils only (player C). Monocytes, eosinophils and basophils removed. Prompt reworded
+    ("Which of these normally travel along in it?" instead of "Which of these cells travel in
+    your blood?") so platelets, which are cell fragments, are fairly valid, and "normally"
+    excludes rare pathological cases (liver cells or circulating tumour cells in disease, fat
+    droplets after fractures). Decoys: one fun decoy for player A (a tiny alien spaceship, a nod to
+    the hosts), nerve and muscle cells (player A), liver and fat cells (player B; the fat-cell note
+    explains that blood fats travel as lipoproteins). Jargon labels "Hepatocytes (liver)" and
+    "Osteocytes (bone)" replaced by plain words; bone cells stay out because osteoclast precursors
+    (monocyte lineage) circulate. "Neurons" became "Nerve cells", "Muscle fibres" became "Muscle
+    cells" (note now mentions smooth muscle in vessel walls, which sits in the wall rather than in
+    the blood). Reveal: everyday link added (blood test, high white count may signal an infection,
+    as MedlinePlus says); the spatial line is kept. Check: "a pinhead-sized drop" is taken as about
+    1 µL (4-6 million red cells, 4,000-11,000 white cells per µL in healthy adults), so "millions"
+    and "thousands" hold. Platelets are left out of the reveal on purpose. Earlier notes still
+    apply: decoys avoid cells that do circulate in small numbers (stem cells, endothelial cells,
+    circulating tumour cells).

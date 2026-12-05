@@ -6,7 +6,7 @@ type: pick
 status: draft
 topics: [cell-biology, organelles]
 prompt:
-  en: "Which of these are organelles in human cells?"
+  en: "Organelles are the little compartments inside a cell, each with its own job. Which of these are organelles found in human cells?"
 candidates:
   - id: nucleus
     label: { en: "Nucleus" }
@@ -31,8 +31,8 @@ candidates:
   - id: lysosome
     label: { en: "Lysosome" }
     valid: true
-    tier: 3
-    note: { en: "A small bag of digestive enzymes: the cell's recycling centre." }
+    tier: 2
+    note: { en: "A small bag of digestive enzymes: the cell's recycling centre. When one of its enzymes is missing, waste piles up and causes rare 'storage' diseases." }
   - id: peroxisome
     label: { en: "Peroxisome" }
     valid: true
@@ -54,6 +54,10 @@ candidates:
     label: { en: "A red blood cell" }
     valid: false
     note: { en: "A whole cell, not a part of one. Funnily enough, it throws out its nucleus and mitochondria as it matures!" }
+  - id: belly-button
+    label: { en: "Belly button" }
+    valid: false
+    note: { en: "That's the little scar left by your umbilical cord, on the outside of your whole body. It's made of millions of cells!" }
   - id: haemoglobin
     label: { en: "Haemoglobin" }
     valid: false
@@ -77,6 +81,9 @@ sources:
     label: "Alberts et al., Molecular Biology of the Cell, 4th ed., chapter 12: The compartmentalization of cells. NCBI Bookshelf NBK26907"
     url: "https://www.ncbi.nlm.nih.gov/books/NBK26907/"
   - kind: literature
+    label: "Platt FM et al. (2018) Lysosomal storage diseases. Nat Rev Dis Primers 4:27 (over 70 rare diseases in which lysosomal defects cause storage of undigested material)"
+    url: "https://doi.org/10.1038/s41572-018-0025-4"
+  - kind: literature
     label: "Roger, Muñoz-Gómez & Kamikawa (2017) The origin and diversification of mitochondria. Curr Biol 27:R1177-R1192"
     url: "https://doi.org/10.1016/j.cub.2017.09.015"
 review:
@@ -96,3 +103,11 @@ review:
     organelles (lysosomes, peroxisomes), hence the deliberately vague "far, far smaller".
     Endosymbiosis timing: mitochondria arose roughly 1.5-2 billion years ago;
     "more than a billion" is the safe rounding.
+    Round 7 audience audit (2026-12-04): the prompt now explains "organelle" in plain words
+    (player A may not know the term); the explanation does not single out any candidate. Lysosome
+    moved from tier 3 to tier 2 (lysosomes are part of high-school cell biology, player B);
+    peroxisome stays the only tier 3. Added a fun decoy for player A, "Belly button" (a nod to the
+    umbilical-cord round; the navel is the scar where the cord was attached). Decoys now: belly
+    button, heart, red blood cell (player A); chloroplast, cell wall, haemoglobin (player B).
+    Disease link added to the lysosome note (lysosomal storage diseases, Platt et al. 2018 review),
+    worded gently with "rare". Reveal unchanged. 12 candidates.

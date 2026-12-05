@@ -1,6 +1,6 @@
 # Game plan (living document)
 
-Status: **prototype v0.3** (2026-12-04). Planning rounds 1–6 are answered (see `decisions.md`). Items marked _TBD_ are listed under Open questions.
+Status: **v0.4** (2026-12-04). Planning rounds 1–7 are answered (see `decisions.md`). The APK runs on Android. Audience rules are in `content-guidelines.md`. Items marked _TBD_ are listed under Open questions.
 
 ## Pitch
 
@@ -88,7 +88,7 @@ The data tool `tools/hpa_mito_round.py` (uv) regenerates the HPA mitochondrial-p
 ## Phases
 
 0. ~~Plan~~ (rounds 1–4).
-1. ~~Skeleton~~ → ~~prototype v0.1~~ → ~~v0.2~~ → **v0.3**: Lumma and Noly (glasses, space suit, idle motion, blinks), new fonts, credits screen, multi-answer Name it, seed rounds from the user, first real images, company-free questions, review sheet, Android APK via CI.
+1. ~~Skeleton~~ → ~~prototype v0.1~~ → ~~v0.2~~ → ~~v0.3~~ → **v0.4**: notch-safe layout, version label, review folding, audience guidelines, Education audit, disease rounds, more HPA image rounds. **v0.3** brought: Lumma and Noly (glasses, space suit, idle motion, blinks), new fonts, credits screen, multi-answer Name it, seed rounds from the user, first real images, company-free questions, review sheet, Android APK via CI.
 2. **Iterate with the user** (about 6 rounds of feedback):
    - art and theme
    - the name
@@ -103,6 +103,29 @@ The data tool `tools/hpa_mito_round.py` (uv) regenerates the HPA mitochondrial-p
    - QR poster
    - optional PWA or APK wrapper
 5. **Later:** more round types, German, a teacher page.
+
+## Next steps (proposal, 2026-12-04)
+
+1. **First review round (1–2 weeks):**
+   - Import `npm run review-sheet` into the shared Google Sheet.
+   - Send the APK or single HTML file to 3–5 group members with different sub-expertise.
+   - Apply their verdicts and mark rounds `reviewed`, so the first release build contains reviewed rounds only.
+2. **Playtests by audience:** one lab-meeting session for Expert mode, plus a few players A and B (friends, family, admin staff) for Education. Watch whether the rules are understood without help, where people get stuck, how fun it is, and whether the difficulty matches A/B/C.
+3. **Content volume:** about 40 rounds per mode, so Daily rarely repeats.
+   - Generate more rounds with the data tools (HPA, BioNumbers).
+   - Add in-house ground truths ("Hartmann Lab datasets").
+   - Use real shareable images from the group (multiplex panels for TLS, artefacts in real spot data).
+4. **Game feel:**
+   - optional sound and haptics (off by default)
+   - a colour-blind check of stain colours
+   - a German translation (the i18n is ready)
+5. **Going public:**
+   - Settle the copyright holder and contact.
+   - Make the repo public.
+   - Host on GitHub Pages (public URL plus a QR-code poster).
+   - Build a signed release APK.
+   - Later, maybe the Play Store (developer account, privacy statement: no data collected), and iOS or a PWA.
+6. **Courtesy notes** to the two researchers behind Lumma and Noly once the draft is stable.
 
 ## Open questions
 

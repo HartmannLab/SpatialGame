@@ -13,6 +13,7 @@ The user develops with Claude. Group members suggest and validate rounds.
 - `docs/plan.md` is the living design doc.
 - `docs/decisions.md` is the dated log of settled decisions. Read both before proposing design changes. Don't re-open a logged decision unless the user does. When the user settles something new, append it there and update the plan.
 - `docs/reference-games.md` has notes on Krillion and CyteSeeing.
+- `docs/content-guidelines.md` defines who each mode is for (Education: players A/B/C; Expert: researchers), how tiers and decoys map to them, and the rules on disease relevance. Every round must follow it.
 - `docs/characters.md` covers the two hosts and the guardrails for these easter eggs. Read it before touching characters, dialogue or sprites.
 - `docs/image-sources.md` lists which image sources may be bundled, and under what terms.
 

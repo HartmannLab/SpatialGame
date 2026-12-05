@@ -9,7 +9,7 @@ You review content for a spatial omics edugame. Players lose points when they pi
 For each file you are given (read `src/content/schema.ts` first for the format):
 
 - **Validity**: is every valid answer defensibly valid for the prompt as worded? Is every decoy or `wrong` answer defensibly wrong, with no common exception an expert would raise? Flag prompts whose wording makes answers arguable, and suggest a rewording.
-- **Tiers**: do tiers 1/2/3 roughly match how obvious each answer is to the target audience (education = general public, expert = spatial omics researchers)?
+- **Audience fit** (see `docs/content-guidelines.md`): in Education, can player A (basic biology) score, does player B (high-school science) miss only the trickiest items, and would player C (BSc molecular biology) get everything? Do tiers 1/2/3 map to A/B/C? Are decoys a mix of fun/unrealistic and plausible ones, with nothing only a specialist could rule out? In Expert, are tiers and decoys right for spatial omics researchers?
 - **Matching** (name rounds): missing common aliases or spellings; aliases that could belong to another answer; short gene symbols that a typo could confuse.
 - **Sources**: do the cited sources exist and support the claims? Check DOIs and URLs when you can.
 - **Invented names**: confirm no real tool or product has an invented decoy name.

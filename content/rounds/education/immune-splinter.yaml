@@ -1,0 +1,104 @@
+# Drafted by Claude (2026-12-04) for the round 7 disease-relevance push.
+# Needs review by a group member before it ships.
+id: immune-splinter
+mode: education
+type: pick
+status: draft
+topics: [immunology, infection, disease]
+prompt:
+  en: "Ouch, a splinter! A few bacteria sneaked into your finger with it. Which of these help your body find and fight them?"
+candidates:
+  - id: redness-swelling
+    label: { en: "Redness, warmth and swelling" }
+    valid: true
+    tier: 1
+    note: { en: "Signs of inflammation: nearby blood vessels widen and leak a little, bringing more blood and more defenders to the spot." }
+  - id: white-cells-exit
+    label: { en: "White blood cells squeezing out of blood vessels" }
+    valid: true
+    tier: 1
+    note: { en: "They slip between the cells of the vessel wall to reach the splinter." }
+  - id: germ-eaters
+    label: { en: "Cells that swallow and digest bacteria" }
+    valid: true
+    tier: 2
+    note: { en: "Phagocytes such as neutrophils and macrophages gulp bacteria down and break them apart." }
+  - id: alarm-signals
+    label: { en: "Chemical 'come here' signals" }
+    valid: true
+    tier: 2
+    note: { en: "Cells at the scene release messengers (chemokines) that call more defenders from further away." }
+  - id: antibodies
+    label: { en: "Antibodies that stick to the bacteria" }
+    valid: true
+    tier: 2
+    note: { en: "Y-shaped proteins made by B cells. They tag germs so other cells can destroy them more easily." }
+  - id: lymph-nodes
+    label: { en: "Nearby lymph nodes" }
+    valid: true
+    tier: 2
+    note: { en: "Fluid from the finger drains to lymph nodes, where T and B cells meet the invader and get ready to fight. That's why 'glands' can swell when you're ill." }
+  - id: hole-punchers
+    label: { en: "Blood proteins that punch holes in bacteria" }
+    valid: true
+    tier: 3
+    note: { en: "The complement system: proteins that tag bacteria and can poke holes in many of them." }
+  - id: knights
+    label: { en: "Tiny knights with swords" }
+    valid: false
+    note: { en: "Cute, but your defenders are cells and proteins, not knights." }
+  - id: ask-nicely
+    label: { en: "Asking the bacteria nicely to leave" }
+    valid: false
+    note: { en: "Bacteria don't listen. Lumma tried." }
+  - id: red-cells-eat
+    label: { en: "Red blood cells gobbling up the bacteria" }
+    valid: false
+    note: { en: "Red blood cells carry oxygen. They have no nucleus and can't swallow anything." }
+  - id: insulin
+    label: { en: "Insulin rushing in to kill the bacteria" }
+    valid: false
+    note: { en: "Insulin is a hormone that helps your cells take up sugar. It's not a germ killer." }
+reveal:
+  - speaker: noly
+    text: { en: "What a team! Alarm signals call white blood cells out of the vessels, and the germ-eaters clean up the splinter site." }
+  - speaker: lumma
+    text: { en: "Where each defender sits matters, and spatial omics can map them. Vaccines train this same team before a germ ever shows up!" }
+sources:
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e, section 21.2: Barrier defenses and the innate immune response (heat, redness, pain and swelling; phagocytes; chemokines attract cells from longer distances; complement membrane attack complex kills certain pathogens)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-2-barrier-defenses-and-the-innate-immune-response"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e, section 18.4: Leukocytes and platelets (leukocytes squeeze through adjacent cells in a blood vessel wall)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-4-leukocytes-and-platelets"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e, section 21.1: Anatomy of the lymphatic and immune systems (lymph nodes filter lymph and are the site of adaptive immune responses; they swell during infection)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems"
+  - kind: website
+    label: "MedlinePlus (NIH) Medical Encyclopedia: Immune response (inflammation, phagocytes, antibodies, immune memory and vaccines). Reviewed 2026-01-20"
+    url: "https://medlineplus.gov/ency/article/000821.htm"
+  - kind: website
+    label: "Cleveland Clinic: Inflammation (flushed skin, heat, swelling and pain; inflammatory cells trap germs and start healing)"
+    url: "https://my.clevelandclinic.org/health/symptoms/21660-inflammation"
+  - kind: website
+    label: "WHO: How do vaccines work? (vaccines train the immune system; memory cells respond quickly later)"
+    url: "https://www.who.int/news-room/feature-stories/detail/how-do-vaccines-work"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New disease-relevance round (round 7): how the immune system finds and fights invaders in a
+    tissue, framed as an everyday infection (a splinter) so it stays light and non-graphic (pus is
+    left out on purpose). Tiers: A knows the signs of inflammation and that white blood cells fight
+    germs (tier 1); B knows phagocytes, signalling, antibodies and lymph nodes from school immunology
+    (tier 2); complement is C-level (tier 3). Decoys: two fun ones for player A (knights, asking
+    nicely) and two plausible ones that player B rules out (red blood cells eating bacteria;
+    insulin as a germ killer). No C-level decoy. Points to check: (1) antibodies against a first-time
+    germ take days to appear, but most people already carry antibodies to common skin bacteria, and
+    the prompt asks what helps, not what acts first; (2) red blood cells can bind complement-tagged
+    germs and carry them to the liver and spleen (immune adherence), but they cannot phagocytose,
+    so "gobbling up" stays wrong; (3) the complement note says "many of them" because the membrane
+    attack complex works mainly on Gram-negative bacteria (OpenStax: "especially effective against
+    a broad range of bacteria"); (4) the body makes antimicrobial peptides, so I avoided any decoy
+    like "your own antibiotics". The NCBI InformedHealth page on inflammation (NBK279298) would be a
+    good extra source but showed a browser check when I tried to open it.

@@ -8,7 +8,7 @@ prompt:
   en: "What do you find in most types of human cells?"
 candidates:
   - id: membrane
-    label: { en: "A lipid membrane" }
+    label: { en: "An oily outer membrane" }
     valid: true
     tier: 1
     note: { en: "Every cell is wrapped in a thin, oily skin, only two molecules thick." }
@@ -45,10 +45,14 @@ candidates:
     label: { en: "Sulfuric acid" }
     valid: false
     note: { en: "Far too corrosive. Cells keep their insides close to neutral pH." }
-  - id: cyanide
-    label: { en: "Cyanide" }
+  - id: tiny-brain
+    label: { en: "A tiny brain" }
     valid: false
-    note: { en: "A poison that blocks the mitochondria's energy production." }
+    note: { en: "Cells have no brain! Yet they make clever decisions with networks of signalling proteins." }
+  - id: starch
+    label: { en: "Starch" }
+    valid: false
+    note: { en: "That's how plants store sugar, in potatoes or rice. Your cells store theirs as glycogen instead." }
   - id: chlorophyll
     label: { en: "Chlorophyll" }
     valid: false
@@ -70,5 +74,12 @@ review:
   notes: >-
     Prompt changed from "most human cells" to "most types of human cells": by count,
     most human cells are red blood cells (no nucleus, no mitochondria).
-    Reviewer check: tiny amounts of endogenous cyanide production have been reported
-    in mammalian cells; confirm "cyanide" is still a fair decoy, or swap it.
+    Round 7 audience audit (2026-12-04): "cyanide" swapped out, as the earlier reviewer check
+    suggested: small amounts of endogenous cyanide have been reported in mammalian cells, so only a
+    specialist could rule it out. In its place: "A tiny brain" (fun decoy, player A) and "Starch"
+    (plausible decoy, player B: plants store starch, animal cells store glycogen; starch eaten as
+    food is digested in the gut, not stored in cells). The round now has two fun decoys for player A
+    (docking station, tiny brain), sulfuric acid (player A: "acid is dangerous") and two plausible
+    decoys for player B (chlorophyll, starch). Label "A lipid membrane" became "An oily outer
+    membrane" ("lipid" is a B-level word; the note already says "oily skin"). Tiers unchanged:
+    membrane, nucleus, proteins (A); mitochondria, mRNAs (B); metabolites (C). Reveal unchanged.

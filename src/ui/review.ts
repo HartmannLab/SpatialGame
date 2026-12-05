@@ -2,7 +2,7 @@
 // so group members can validate content in the browser without touching git or YAML.
 import { allRounds, ladder } from "../content";
 import type { RoundT, TargetT } from "../content/schema";
-import { TIER_POINTS } from "../game/scoring";
+import { DEFAULT_PAR_POINTS, TIER_POINTS } from "../game/scoring";
 import { lt } from "../i18n";
 import { cloneCanvas, renderImage } from "../images";
 import { makeCanvas, pathPolygon } from "../images/geometry";
@@ -23,6 +23,14 @@ function withTargets(src: HTMLCanvasElement, targets: TargetT[]): HTMLCanvasElem
     ctx.stroke();
   }
   return canvas;
+}
+
+/** Long lists are folded by default so the question itself stays easy to read. */
+const FOLD_OVER = 12;
+function collapsible(title: string, items: HTMLElement[]): HTMLElement {
+  const list = h("ul", { class: "review-list" }, ...items);
+  if (items.length <= FOLD_OVER) return h("div", {}, h("p", { class: "list-title" }, title), list);
+  return h("details", { class: "review-fold" }, h("summary", {}, `${title}: tap to expand`), list);
 }
 
 function body(r: RoundT): HTMLElement {
@@ -48,25 +56,24 @@ function body(r: RoundT): HTMLElement {
     );
   }
   if (r.type === "name") {
+    const answers = r.answers.map((a) =>
+      h(
+        "li",
+        { class: "ok" },
+        h("strong", {}, a.canonical),
+        ` · tier ${a.tier}`,
+        a.aliases.length ? h("span", { class: "muted" }, ` · also: ${a.aliases.join(", ")}`) : null,
+        a.note ? h("div", { class: "muted" }, lt(a.note)) : null,
+      ),
+    );
+    const wrong = r.wrong.map((w) => h("li", { class: "no" }, h("strong", {}, `✗ ${w.text}`), h("div", { class: "muted" }, lt(w.note))));
+    const tiers = ([1, 2, 3] as const).map((t) => `tier ${t}: ${r.answers.filter((a) => a.tier === t).length}`).join(", ");
     return h(
       "div",
       {},
-      h("p", { class: "muted" }, `Timer: ${r.time_limit_s} s · ${r.answers.length} accepted answers`),
-      h(
-        "ul",
-        { class: "review-list" },
-        ...r.answers.map((a) =>
-          h(
-            "li",
-            { class: "ok" },
-            h("strong", {}, a.canonical),
-            ` · tier ${a.tier}`,
-            a.aliases.length ? h("span", { class: "muted" }, ` · also: ${a.aliases.join(", ")}`) : null,
-            a.note ? h("div", { class: "muted" }, lt(a.note)) : null,
-          ),
-        ),
-        ...r.wrong.map((w) => h("li", { class: "no" }, h("strong", {}, `✗ ${w.text}`), h("div", { class: "muted" }, lt(w.note)))),
-      ),
+      h("p", { class: "muted" }, `${r.multi ? "Name as many as you can" : "One answer"} · timer ${r.time_limit_s} s${r.multi ? ` · par ${r.par_points ?? DEFAULT_PAR_POINTS} pts` : ""}`),
+      collapsible(`${r.answers.length} accepted answers (${tiers})`, answers),
+      wrong.length ? collapsible(`${wrong.length} known wrong answers`, wrong) : null,
     );
   }
   const holder = h("div", { class: "review-spot" });
@@ -88,6 +95,7 @@ export function showReview(): void {
         { class: "card review", id: r.id },
         h("p", { class: "muted" }, `${r.id} · ${r.mode} · ${r.type} · `, h("span", { class: r.status === "draft" ? "badge" : "badge ok" }, r.status)),
         h("h2", {}, lt(r.prompt)),
+        r.prompt_note ? h("p", { class: "prompt-note" }, lt(r.prompt_note)) : null,
         body(r),
         h("p", {}, h("strong", {}, "Reveal: "), revealText(r.reveal)),
         h("p", {}, h("strong", {}, "Sources: "), ...r.sources.map((s, i) => [i ? "; " : "", s.url ? h("a", { href: s.url, target: "_blank", rel: "noopener" }, s.label) : s.label]).flat()),

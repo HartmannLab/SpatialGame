@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { parse } from "yaml";
 import type { Plugin } from "vite";
 import { defineConfig } from "vitest/config";
@@ -24,7 +25,10 @@ function contentYaml(): Plugin {
   };
 }
 
+const { version } = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8")) as { version: string };
+
 export default defineConfig({
+  define: { __APP_VERSION__: JSON.stringify(version) },
   // Relative asset paths, so the build works from any folder or straight from disk.
   base: "./",
   plugins: [contentYaml(), viteSingleFile()],
