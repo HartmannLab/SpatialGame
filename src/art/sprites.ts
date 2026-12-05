@@ -21,6 +21,8 @@ export const PALETTE: Record<string, string> = {
   o: "#ffb06b",
   v: "#4f7bff", // blue (nucleus stain)
   r: "#e8475f", // red (suit accents, microtubule stain)
+  F: "#ffd2b8", // skin (scientist)
+  z: "#8a5a36", // brown hair (scientist)
 };
 
 export type Mood = "happy" | "wow" | "sad";
@@ -121,6 +123,29 @@ export const TEXT_SPRITES: Record<string, string[]> = {
     ".kSSSSSSSSSSSSk.",
     "..kkkkkkkkkkkk..",
     "...k.k....k.k...",
+  ],
+  // A tiny, gender-neutral scientist being beamed up: chin-length bob, dot eyes, and a long lab coat
+  // (lapels in a V, front opening, breast pocket with a pen) over a plain top.
+  scientist: [
+    ".kk............kk.",
+    "kFFk...kkkk...kFFk",
+    "kFFk..kzzzzk..kFFk",
+    ".kwwkkzzzzzzkkwwk.",
+    "..kwwkzFFFFzkwwk..",
+    "..kwwkzkFFkzkwwk..",
+    "...kwkzFFFFzkwk...",
+    "...kwkkFppFkkwk...",
+    "....kwkkFFkkwk....",
+    "....kwsggggswk....",
+    "....kwwsggswwk....",
+    "....kwvwwswwwk....",
+    "....kwsswswwwk....",
+    "....kwwwwswwwk....",
+    "....kwwwwswwwk....",
+    "....kwwwwswwwk....",
+    "....kkkkkkkkkk....",
+    ".....knnk.knnk....",
+    ".....kkkk.kkkk....",
   ],
   // Tiny abductees for the title screen.
   cow: ["........kk", ".kkkkkkkwk", "kwwkwwwwwk", "kwkkwwkwwk", ".kwwwwwwk.", ".k.k..k.k.", ".k.k..k.k."],
@@ -276,26 +301,6 @@ const ICONS: Record<string, Draw> = {
     c.fillRect(6.5, 12, 4.5, 0.9); // slide
     disc(c, 16.4, 13.6, 1.3, 1.3, "#ff9fb5"); // focus knob
     disc(c, 10.8, 15.7, 1.1, 0.9, "#ffd75e"); // light
-  },
-  scientist: (c) => {
-    // A tiny scientist in a lab coat with glasses, arms up as if being beamed up.
-    line(c, [[7, 9.5], [4, 4.5]], "#f4f2fa", 2.2); // arms (coat sleeves)
-    line(c, [[13, 9.5], [16, 4.5]], "#f4f2fa", 2.2);
-    disc(c, 3.8, 3.8, 1.3, 1.3, "#ffd2b8"); // hands
-    disc(c, 16.2, 3.8, 1.3, 1.3, "#ffd2b8");
-    c.fillStyle = "#f4f2fa";
-    c.fillRect(6.5, 8.5, 7, 7.5); // coat
-    c.fillStyle = "#7ec8f2";
-    c.fillRect(9.4, 8.5, 1.4, 3.6); // shirt
-    c.fillStyle = "#4b5fb0";
-    c.fillRect(7.5, 16, 2, 3.5); // legs
-    c.fillRect(10.6, 16, 2, 3.5);
-    disc(c, 10, 5, 3.4, 3.3, "#ffd2b8"); // head
-    disc(c, 10, 2.6, 3.6, 1.7, "#8a5a36"); // hair
-    c.fillStyle = "#3a4a8c";
-    c.fillRect(7.6, 4.4, 2, 1.4); // glasses
-    c.fillRect(10.5, 4.4, 2, 1.4);
-    c.fillRect(9.6, 4.8, 0.9, 0.6);
   },
   antibody: (c) => {
     line(c, [[10, 19], [10, 10.5], [4, 3]], "#5cc28a", 3);

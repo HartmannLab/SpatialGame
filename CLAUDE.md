@@ -29,6 +29,7 @@ npm run build:release  # same, but only reviewed rounds
 npm run check          # typecheck + test + build
 npm run review-sheet   # review/review-sheet.csv for the reviewers' Google Sheet
 npm run licences       # bundled image files and their licences (flags NonCommercial)
+npm run icons          # regenerate the app icon (Android adaptive vector icon, favicon, 512 px store icon)
 npm run android:apk    # debug APK (needs JDK 21 + Android SDK; CI does it: .github/workflows/android-apk.yml)
 ```
 
@@ -45,6 +46,7 @@ npm run android:apk    # debug APK (needs JDK 21 + Android SDK; CI does it: .git
 - `src/story/characters.ts`: the two hosts (names, sides, sprite moods); `src/ui/host.ts` handles their idle motion and blinks.
 - `content/credits.yaml`: the credits screen (reviewers from round files are added automatically).
 - `android/`: the Capacitor Android project (generated; web assets are copied in by `cap sync`).
+- `scripts/icons.ts` and `src/dev/icons.ts` (`/icons.html`): the app icon generator and the icon designer page.
 - `src/fonts/`: bundled OFL fonts (Pixelify Sans for display text, Nunito for body text).
 - `src/i18n/en.json`: every UI string. Content text uses `{ en: ... }` maps.
 

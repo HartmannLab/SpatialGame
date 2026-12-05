@@ -147,7 +147,7 @@ export const DESIGNS: IconDesign[] = [
     foreground: (c) => {
       spr(c, "ufo", 16, 9);
       beam(c, 24, 19, 39, 4, 18);
-      c.drawImage(largeIcon("scientist", 24), 11, 19);
+      spr(c, "scientist", 15, 21);
     },
   },
   {

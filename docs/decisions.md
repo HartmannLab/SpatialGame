@@ -185,3 +185,13 @@ Append-only. Each entry gives a date, the decision, and why. If a decision chang
   - Player B (high-school science) fails only on the hardest or trickiest items.
   - Player C (BSc molecular biology) gets everything right.
   - Tiers map 1 = A, 2 = B, 3 = C. "Fun, unrealistic" decoys are good for player A.
+
+## 2026-12-05: App icon
+
+- **Decision:** the app icon is the UFO beaming up a scientist. The scientist is a small, gender-neutral figure with a chin-length bob, dot eyes and a long lab coat (lapels, front opening, pocket with a pen). The beam keeps the original translucent look.
+- **How it's built:** `npm run icons` (`scripts/icons.ts`) generates it from the game's pixel maps:
+  - the Android adaptive icon as vector drawables, crisp at every density (minSdk 26, so no bitmap icons are needed)
+  - the web favicon and touch icon
+  - a 512 px store icon in `design/icons/`
+
+  Other candidates stay available in the designer page `/icons.html`.

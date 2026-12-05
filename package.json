@@ -15,7 +15,8 @@
     "review-sheet": "node scripts/review-sheet.ts",
     "licences": "node scripts/licences.ts",
     "android:sync": "npm run build && cap sync android",
-    "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug"
+    "android:apk": "npm run android:sync && cd android && ./gradlew assembleDebug",
+    "icons": "node scripts/icons.ts"
   },
   "devDependencies": {
     "@capacitor/android": "^9.0.0",
