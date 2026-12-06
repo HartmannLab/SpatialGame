@@ -1,0 +1,136 @@
+# Drafted by Claude (2026-12-05) for round 8 (round-plan Expert #11: analyses that use spatial coordinates directly).
+# Needs review by a group member before it ships.
+id: spatial-statistics
+mode: expert
+type: pick
+status: draft
+topics: [computational-methods, spatial-statistics]
+prompt:
+  en: "Which of these analyses use the spatial coordinates in their computation?"
+candidates:
+  - id: svg
+    label: { en: "Spatially variable genes (e.g. SpatialDE, SPARK)" }
+    valid: true
+    tier: 1
+    note: { en: "Tests whether a gene's expression depends on location, through spatial covariance kernels or similar models." }
+  - id: nhood-enrichment
+    label: { en: "Neighbourhood enrichment between cell types" }
+    valid: true
+    tier: 1
+    note: { en: "Counts how often cell types touch on a spatial neighbour graph, against label permutations." }
+  - id: co-occurrence
+    label: { en: "Cell-type co-occurrence across distances" }
+    valid: true
+    tier: 1
+    note: { en: "How likely two cell types are to be found together as the distance between them grows." }
+  - id: morans-i
+    label: { en: "Moran's I" }
+    valid: true
+    tier: 1
+    note: { en: "Global spatial autocorrelation: needs a spatial weights matrix built from the coordinates. Often used to rank spatially variable genes." }
+  - id: ripleys-k
+    label: { en: "Ripley's K (or L) function" }
+    valid: true
+    tier: 2
+    note: { en: "Point-pattern statistic: are cells of a type clustered, random or dispersed at each radius?" }
+  - id: spatial-domains
+    label: { en: "Spatial domains with neighbour smoothing (e.g. BANKSY)" }
+    valid: true
+    tier: 2
+    note: { en: "BayesSpace, BANKSY and similar tools borrow information from neighbouring spots or cells, so domains are spatially coherent." }
+  - id: spatial-ccc
+    label: { en: "Optimal-transport cell–cell communication (e.g. COMMOT)" }
+    valid: true
+    tier: 3
+    note: { en: "Ligand–receptor signalling is only allowed, or weighted, within a distance limit, using optimal transport over the coordinates." }
+  - id: getis-ord
+    label: { en: "Getis–Ord Gi* hotspots" }
+    valid: true
+    tier: 3
+    note: { en: "A local statistic from geography: is a value higher around this location than expected? Needs spatial weights." }
+  - id: hvg
+    label: { en: "Highly variable gene selection" }
+    valid: false
+    note: { en: "Variance across spots or cells, ignoring where they are. A gene can be highly variable with no spatial pattern at all." }
+  - id: leiden-expression
+    label: { en: "Leiden clustering on an expression kNN graph" }
+    valid: false
+    note: { en: "The neighbours are in expression (PCA) space, not in the tissue. Clusters can be plotted on the tissue afterwards, but space plays no part in the computation." }
+  - id: wilcoxon-de
+    label: { en: "Differential expression between clusters (Wilcoxon)" }
+    valid: false
+    note: { en: "Compares groups of spots or cells, wherever they sit." }
+  - id: nonspatial-deconv
+    label: { en: "Spot deconvolution with RCTD or SPOTlight" }
+    valid: false
+    note: { en: "Both estimate each spot's mixture on its own (RCTD stores the coordinates but does not use them to deconvolve); spatially aware deconvolution (e.g. CARD) was developed precisely to add neighbourhood information." }
+reveal:
+  en: "Many spatial analyses are single-cell analyses run on spatial data, and never look at the coordinates. Spatially variable genes, autocorrelation (Moran's I, Gi*), point patterns (Ripley's K), neighbourhood statistics, smoothed domains and distance-limited communication are the ones that do."
+sources:
+  - kind: literature
+    label: "Palla et al. (2022) Squidpy: a scalable framework for spatial omics analysis. Nat Methods 19:171-178"
+    url: "https://doi.org/10.1038/s41592-021-01358-2"
+  - kind: literature
+    label: "Svensson, Teichmann & Stegle (2018) SpatialDE: identification of spatially variable genes. Nat Methods 15:343-346"
+    url: "https://doi.org/10.1038/nmeth.4636"
+  - kind: literature
+    label: "Sun, Zhu & Zhou (2020) Statistical analysis of spatial expression patterns for spatially resolved transcriptomic studies (SPARK). Nat Methods 17:193-200"
+    url: "https://doi.org/10.1038/s41592-019-0701-7"
+  - kind: literature
+    label: "Moran (1950) Notes on continuous stochastic phenomena. Biometrika 37:17-23"
+    url: "https://doi.org/10.1093/biomet/37.1-2.17"
+  - kind: literature
+    label: "Ripley (1977) Modelling spatial patterns. J R Stat Soc B 39:172-192"
+    url: "https://doi.org/10.1111/j.2517-6161.1977.tb01615.x"
+  - kind: literature
+    label: "Getis & Ord (1992) The analysis of spatial association by use of distance statistics. Geogr Anal 24:189-206"
+    url: "https://doi.org/10.1111/j.1538-4632.1992.tb00261.x"
+  - kind: literature
+    label: "Zhao et al. (2021) Spatial transcriptomics at subspot resolution with BayesSpace. Nat Biotechnol 39:1375-1384"
+    url: "https://doi.org/10.1038/s41587-021-00935-2"
+  - kind: literature
+    label: "Singhal et al. (2024) BANKSY unifies cell typing and tissue domain segmentation for scalable spatial omics data analysis. Nat Genet 56:431-441"
+    url: "https://doi.org/10.1038/s41588-024-01664-3"
+  - kind: literature
+    label: "Cang et al. (2023) Screening cell–cell communication in spatial transcriptomics via collective optimal transport (COMMOT). Nat Methods 20:218-228"
+    url: "https://doi.org/10.1038/s41592-022-01728-4"
+  - kind: literature
+    label: "Hao et al. (2021) Integrated analysis of multimodal single-cell data (Seurat v4; variable features, clustering, differential expression). Cell 184:3573-3587"
+    url: "https://doi.org/10.1016/j.cell.2021.04.048"
+  - kind: literature
+    label: "Traag, Waltman & van Eck (2019) From Louvain to Leiden: guaranteeing well-connected communities. Sci Rep 9:5233"
+    url: "https://doi.org/10.1038/s41598-019-41695-z"
+  - kind: literature
+    label: "Ma & Zhou (2022) Spatially informed cell-type deconvolution for spatial transcriptomics (CARD). Nat Biotechnol 40:1349-1359"
+    url: "https://doi.org/10.1038/s41587-022-01273-7"
+  - kind: literature
+    label: "Cable et al. (2022) Robust decomposition of cell type mixtures in spatial transcriptomics (RCTD). Nat Biotechnol 40:517-526"
+    url: "https://doi.org/10.1038/s41587-021-00830-w"
+  - kind: literature
+    label: "Elosua-Bayes et al. (2021) SPOTlight: seeded NMF regression to deconvolute spatial transcriptomics spots with single-cell transcriptomes. Nucleic Acids Res 49:e50"
+    url: "https://doi.org/10.1093/nar/gkab043"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New expert round (round-plan Expert #11). Asks a principle (does the method use the
+    coordinates?) rather than tool names; tools appear only as examples. Tiers: SVG detection,
+    neighbourhood enrichment and co-occurrence are what most of the field would say (1); Moran's
+    I, Ripley's K and neighbour-smoothed domains need solid working knowledge (2);
+    distance-constrained communication and Getis–Ord Gi* (borrowed from geography) are
+    specialist (3). Decoys are standard single-cell steps that look spatial in a spatial
+    workflow: HVG selection (trap against SVGs), Leiden on an expression kNN graph (the word
+    "neighbours" is a trap), cluster DE, and non-spatial deconvolution. Points to check: (1)
+    the deconvolution decoy names only RCTD and SPOTlight: cell2location was left out because
+    the OSTA online book lists it among methods that use spatial information (I believe its
+    model does not use coordinates, but it is not a safe decoy), and CARD explicitly positions
+    itself as the spatial alternative to non-spatial methods; (2) Leiden can be run on a
+    spatial or joint graph (e.g. BANKSY), hence "expression kNN graph" in the label.
+    12 candidates: 8 valid (weights 3×10+3×25+2×50), 4 decoys. DOIs checked on Crossref
+    (2026-12-05), Getis & Ord 1992 checked separately.
+    Round 8 fact-check (2026-12-05): prompt changed from "take the spatial coordinates as an
+    input" to "use the spatial coordinates in their computation", because RCTD's data object
+    requires coordinates even though the deconvolution ignores them; the RCTD/SPOTlight note
+    says so. The communication candidate is now "Optimal-transport cell–cell communication
+    (e.g. COMMOT)", so the label no longer gives away the distance constraint; it stays tier 3.
+    Moran's I moved to tier 1 (nit). Tiers now 4×1, 2×2, 2×3 (weights 40+50+100).

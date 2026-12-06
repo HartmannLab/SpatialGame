@@ -1,0 +1,130 @@
+# Drafted by Claude (2026-12-05) for round 8 (round-plan Expert #7: standard QC filters for spot- or cell-level data).
+# Needs review by a group member before it ships.
+id: qc-filters
+mode: expert
+type: pick
+status: draft
+topics: [quality-control, computational-methods]
+prompt:
+  en: "Which of these are standard quality-control filters in spatial transcriptomics workflows (spot arrays or imaging)?"
+candidates:
+  - id: low-counts
+    label: { en: "Drop spots or cells with very low total counts" }
+    valid: true
+    tier: 1
+    note: { en: "Low library size flags damaged cells, poor capture or empty areas. Thresholds should respect the tissue: some regions are naturally sparse." }
+  - id: low-genes
+    label: { en: "Drop spots or cells with very few detected genes" }
+    valid: true
+    tier: 1
+    note: { en: "The companion of the count filter, inherited from single-cell best practice." }
+  - id: high-mito
+    label: { en: "Flag a high mitochondrial read fraction" }
+    valid: true
+    tier: 1
+    note: { en: "A classic sign of damaged or dying cells, with tissue-aware thresholds: heart, kidney or muscle are naturally mitochondria-rich." }
+  - id: off-tissue
+    label: { en: "Drop barcoded spots outside the tissue" }
+    valid: true
+    tier: 1
+    note: { en: "Spot arrays cover more than the section; spots off the tissue only pick up background and diffused RNA." }
+  - id: rare-genes
+    label: { en: "Drop genes detected in very few spots or cells" }
+    valid: true
+    tier: 2
+    note: { en: "A standard gene-level filter: genes seen almost nowhere mostly add noise." }
+  - id: negative-controls
+    label: { en: "Flag genes or cells near negative-control levels" }
+    valid: true
+    tier: 2
+    note: { en: "Imaging panels include negative-control probes and unused (blank) codewords, which estimate false detections; genes near that level are unreliable." }
+  - id: q-score
+    label: { en: "Drop decoded transcripts with low quality scores" }
+    valid: true
+    tier: 3
+    note: { en: "Imaging-based platforms give each decoded transcript a quality score (e.g. Xenium's Q-score, with a default cut-off of 20) and drop low-confidence calls before counting." }
+  - id: cell-area
+    label: { en: "Drop cells with too few counts for their area" }
+    valid: true
+    tier: 3
+    note: { en: "Each cell is a slice through a 3D tissue, so counts should scale with segmented area; cells far below that trend (e.g. 3 MADs) are flagged, along with implausibly tiny or huge masks." }
+  - id: mixed-spots
+    label: { en: "Remove spots that contain more than one cell type" }
+    valid: false
+    note: { en: "Spots mix cells by design: that is what deconvolution is for. Removing them like scRNA-seq doublets would throw away most of the data." }
+  - id: svg
+    label: { en: "Discard spatially variable genes before clustering" }
+    valid: false
+    note: { en: "Spatially variable genes are the signal, not noise: they drive spatial domains." }
+  - id: any-mito
+    label: { en: "Remove every spot with any mitochondrial reads" }
+    valid: false
+    note: { en: "Almost every spot or cell has some mitochondrial reads. The filter is on an unusually high fraction, not on presence." }
+  - id: fixed-cutoff
+    label: { en: "Use one fixed count cut-off for every tissue and platform" }
+    valid: false
+    note: { en: "Best practice is the opposite: thresholds are set per dataset (often in median absolute deviations), and spatially aware QC exists because regions differ in counts." }
+reveal:
+  en: "Spatial QC borrows the single-cell basics (counts, detected genes, mitochondrial fraction, rare genes), adds off-tissue spots for arrays, and adds decoding quality, negative controls and segmentation sanity checks for imaging. Thresholds should be tissue-aware, since low counts or high mitochondrial fractions can be real biology in some regions."
+sources:
+  - kind: literature
+    label: "Luecken & Theis (2019) Current best practices in single-cell RNA-seq analysis: a tutorial. Mol Syst Biol 15:e8746"
+    url: "https://doi.org/10.15252/msb.20188746"
+  - kind: literature
+    label: "Heumos et al. (2023) Best practices for single-cell analysis across modalities. Nat Rev Genet 24:550-572"
+    url: "https://doi.org/10.1038/s41576-023-00586-w"
+  - kind: website
+    label: "Orchestrating Spatial Transcriptomics Analysis with Bioconductor (OSTA), quality-control chapters"
+    url: "https://bioconductor.org/books/release/OSTA/"
+  - kind: website
+    label: "OSTA, imaging-based quality control chapter (counts versus cell area, negative-control probes, MAD thresholds)"
+    url: "https://bioconductor.org/books/release/OSTA/pages/img-quality-control.html"
+  - kind: literature
+    label: "Totty et al. (2025) SpotSweeper: spatially aware quality control for spatial transcriptomics. Nat Methods 22:1520-1530"
+    url: "https://doi.org/10.1038/s41592-025-02713-3"
+  - kind: literature
+    label: "Marco Salas et al. (2025) Optimizing Xenium In Situ data utility by quality assessment and best-practice analysis workflows. Nat Methods 22:813-823"
+    url: "https://doi.org/10.1038/s41592-025-02617-2"
+  - kind: literature
+    label: "Chen et al. (2015) Spatially resolved, highly multiplexed RNA profiling in single cells (MERFISH; blank barcodes to estimate misidentification). Science 348:aaa6090"
+    url: "https://doi.org/10.1126/science.aaa6090"
+  - kind: literature
+    label: "He et al. (2022) High-plex imaging of RNA and proteins at subcellular resolution in fixed tissue by spatial molecular imaging (CosMx SMI; negative-control probes). Nat Biotechnol 40:1794-1806"
+    url: "https://doi.org/10.1038/s41587-022-01483-z"
+  - kind: literature
+    label: "Svensson, Teichmann & Stegle (2018) SpatialDE: identification of spatially variable genes. Nat Methods 15:343-346"
+    url: "https://doi.org/10.1038/nmeth.4636"
+  - kind: literature
+    label: "Cable et al. (2022) Robust decomposition of cell type mixtures in spatial transcriptomics (RCTD). Nat Biotechnol 40:517-526"
+    url: "https://doi.org/10.1038/s41587-021-00830-w"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New expert round (round-plan Expert #7). Valid answers cover both data types: sequencing
+    spot arrays (counts, genes, mito fraction, off-tissue spots, rare genes) and imaging-based
+    cell data (negative controls, decoding quality, segmented area). Tiers: the four filters
+    everyone applies (1); gene-level filtering and negative controls (2); transcript quality
+    scores and cell-area filters, which only people who process imaging-based data themselves
+    meet (3). Decoys are filters that look plausible but contradict how spatial data work:
+    doublet-style removal of mixed spots (spots are mixtures by design), discarding spatially
+    variable genes, and removing any spot with mitochondrial reads (presence, not fraction).
+    Points to check: (1) the cell-area filter is common practice in MERFISH and Xenium
+    workflows, but I did not find it stated as a rule in one consensus paper: a reviewer should
+    confirm it is "standard" enough, or swap it for "exclude areas with folds or tears"; (2)
+    the Q-score default of 20 is from the Xenium documentation and Marco Salas et al.;
+    (3) OSTA URL points to the current release of the online book (not checked chapter by
+    chapter). Considered and dropped: "remove spots that differ from their neighbours"
+    (SpotSweeper does flag local outliers, so not a safe decoy). 11 candidates: 8 valid
+    (weights 4×10+2×25+2×50), 3 decoys. DOIs checked on Crossref (2026-12-05).
+    Round 8 fact-check (2026-12-05): the round was judged too easy by elimination, so a
+    tempting but firmly false decoy was added: "Use one fixed count cut-off for every tissue
+    and platform" (best practice uses dataset-specific, often MAD-based thresholds: Luecken &
+    Theis 2019, OSTA; SpotSweeper argues against global thresholds). Prompt now says "in
+    spatial transcriptomics workflows (spot arrays or imaging)", since the quality-score
+    filter acts on transcripts rather than spots or cells. Negative-control label now "Flag
+    genes or cells near negative-control levels". The cell-area item is now "Drop cells with
+    too few counts for their area", which is what the OSTA imaging QC chapter does (it states
+    that cells are slices through a 3D system, so counts should track area, and thresholds on
+    counts per area at 3 MADs); this resolves my earlier doubt about area filters. Rare-genes
+    note softened to "mostly add noise". Now 12 candidates: 8 valid, 4 decoys.

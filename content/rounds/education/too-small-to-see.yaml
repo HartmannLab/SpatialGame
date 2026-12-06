@@ -1,0 +1,148 @@
+# Drafted by Claude (2026-12-05) for the round 8 starting set (Education plan #9).
+# Needs review by a group member before it ships.
+id: too-small-to-see
+mode: education
+type: pick
+status: draft
+topics: [scale, cell-biology, microscopy]
+prompt:
+  en: "Earthling eyes can make out things down to about a tenth of a millimetre. Which of these are too small to see without a microscope?"
+candidates:
+  - id: bacterium
+    label: { en: "A typical bacterium" }
+    valid: true
+    tier: 1
+    note: { en: "A typical bacterium is about a thousandth of a millimetre long: a hundred times too small for your eyes. A few rare giant bacteria are big enough to see, but they're the exceptions." }
+  - id: flu-virus
+    label: { en: "A flu virus" }
+    valid: true
+    tier: 1
+    note: { en: "Just under a ten-thousandth of a millimetre. Viruses are so small that you need an electron microscope to see their shape." }
+  - id: red-blood-cell
+    label: { en: "A red blood cell" }
+    valid: true
+    tier: 1
+    note: { en: "About 8 thousandths of a millimetre across: about 250 of them would fit across a pinhead." }
+  - id: dna-molecule
+    label: { en: "One DNA molecule" }
+    valid: true
+    tier: 2
+    note: { en: "It can be centimetres long, but it is only 2 millionths of a millimetre wide: far too thin to see." }
+  - id: capillary
+    label: { en: "A capillary (a kind of blood vessel)" }
+    valid: true
+    tier: 2
+    note: { en: "Capillaries are only 5 to 10 thousandths of a millimetre wide, just wide enough for a red blood cell to squeeze through. The veins you can see are much bigger." }
+  - id: ribosome
+    label: { en: "A ribosome" }
+    valid: true
+    tier: 2
+    note: { en: "The cell's protein-making machine is about 20 to 30 millionths of a millimetre across. An ordinary light microscope can't make one out." }
+  - id: nerve-fibre
+    label: { en: "A single nerve fibre running from your spine to your toe" }
+    valid: true
+    tier: 3
+    note: { en: "It can be about a metre long, but it is only 1 to 20 thousandths of a millimetre thick. The nerves you could see are bundles of many fibres." }
+  - id: moon
+    label: { en: "The Moon, seen from Earth" }
+    valid: false
+    note: { en: "It looks small, but it's gigantic and easy to see on a clear night. We sometimes park our ship behind it!" }
+  - id: ant
+    label: { en: "An ant" }
+    valid: false
+    note: { en: "Even small ants are easy to spot marching across the kitchen floor." }
+  - id: salt-grain
+    label: { en: "A grain of table salt" }
+    valid: false
+    note: { en: "Small, but you can see each grain sparkle on your plate." }
+  - id: lymph-node
+    label: { en: "A lymph node" }
+    valid: false
+    note: { en: "Lymph nodes are small, bean-shaped and usually up to 2.5 cm long: easy to see. Doctors can feel swollen ones in your neck when you're ill." }
+  - id: dna-clump
+    label: { en: "A clump of DNA pulled out of strawberries" }
+    valid: false
+    note: { en: "In this classic school experiment, countless DNA strands clump together into white threads you can see. One molecule on its own stays invisible." }
+reveal:
+  - speaker: noly
+    text: { en: "Germs, cells, even the DNA of a whole cell: all invisible to Earthling eyes! The biggest human cell by volume, the egg, is only just big enough to see." }
+  - speaker: lumma
+    text: { en: "That's why doctors look at blood and tissue under microscopes to spot infections and sick cells. Spatial omics zooms further still, down to molecules, and keeps track of where each one sits." }
+sources:
+  - kind: textbook
+    label: "OpenStax Biology 2e, section 4.2: Prokaryotic cells, Figure 4.6 (relative sizes: the naked eye is used for things 100 µm and up; bacteria and mitochondria are about 1 µm; a flu virus is just under 100 nm; light microscopes from about 100 nm)"
+    url: "https://openstax.org/books/biology-2e/pages/4-2-prokaryotic-cells"
+  - kind: textbook
+    label: "OpenStax Biology 2e, section 4.1: Studying cells (with few exceptions, individual cells can't be seen with the naked eye; a red blood cell is about 8 µm; about 250 fit on a 2 mm pinhead)"
+    url: "https://openstax.org/books/biology-2e/pages/4-1-studying-cells"
+  - kind: textbook
+    label: "OpenStax Microbiology, section 2.3: Instruments of microscopy (light microscopes show bacteria but not smaller objects such as viruses)"
+    url: "https://openstax.org/books/microbiology/pages/2-3-instruments-of-microscopy"
+  - kind: textbook
+    label: "OpenStax Biology 2e, section 14.2: DNA structure and sequencing (the DNA double helix is 2 nm in diameter)"
+    url: "https://openstax.org/books/biology-2e/pages/14-2-dna-structure-and-sequencing"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e, section 12.2: Nervous tissue (axon diameters can be as small as 1 to 20 micrometres)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-2-nervous-tissue"
+  - kind: website
+    label: "Merck Manual Consumer Version, quick facts: Overview of the nervous system (a single nerve fibre may run from your spinal cord all the way to your toe; the fibres are bundled together for strength and protection)"
+    url: "https://www.merckmanuals.com/home/quick-facts-brain-spinal-cord-and-nerve-disorders/biology-of-the-nervous-system/overview-of-the-nervous-system"
+  - kind: literature
+    label: "Volland J-M et al. (2022) A centimeter-long bacterium with DNA contained in metabolically active, membrane-bound organelles. Science 376:1453-1458 (a rare giant bacterium visible to the naked eye)"
+    url: "https://doi.org/10.1126/science.abb3634"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e, section 20.1: Structure and function of blood vessels (capillary lumen 5-10 µm; the smallest are just wide enough for an erythrocyte to squeeze through)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels"
+  - kind: website
+    label: "Encyclopaedia Britannica: Ribosome (the E. coli ribosome is about 200 Å, i.e. 20 nm, in diameter; eukaryotic ribosomes are somewhat larger)"
+    url: "https://www.britannica.com/science/ribosome"
+  - kind: website
+    label: "NCI SEER Training Modules: Lymph nodes (small bean-shaped structures, usually less than 2.5 cm long)"
+    url: "https://training.seer.cancer.gov/anatomy/lymphatic/components/nodes.html"
+  - kind: website
+    label: "USDA Agricultural Research Service AgLab: Extracting DNA from strawberries (white, stringy clumps of strawberry DNA appear; alcohol and salt help the DNA clump together and become visible)"
+    url: "https://aglab.ars.usda.gov/projects/extracting-dna-strawberries"
+  - kind: website
+    label: "NIGMS (NIH) image gallery: Egg comparison (human eggs are about 150 µm across; you can just barely see one with the naked eye; the largest human cell by volume)"
+    url: "https://nigms.nih.gov/node/119281"
+  - kind: website
+    label: "MedlinePlus (NIH): Blood smear (blood cells examined under a microscope to help diagnose disorders and infections)"
+    url: "https://medlineplus.gov/lab-tests/blood-smear/"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New round for the round 8 starting set (Education plan #9, scale theme). The prompt gives the
+    naked-eye limit (about 0.1 mm, OpenStax Figure 4.6: "100 µm and up") so the round tests a sense of
+    size rather than eyesight trivia. All items were chosen far from the 0.1 mm line on either side:
+    I left out borderline ones (human egg, dust mites, tardigrades, pollen, fat cells, single hairs and
+    spider silk, which are visible as thin bright lines despite being narrower than the limit). The
+    egg appears only in the reveal, as the "just barely visible" fun fact (NIGMS). Tiers: A knows germs
+    and blood cells need a microscope (tier 1); B knows that DNA is a molecule, that capillaries are
+    tiny and that ribosomes are tinier than organelles (tier 2; the DNA molecule is a small trap,
+    since the dna-length round says a cell's DNA is about 2 m long); C knows that a metre-long nerve
+    fibre is still a single, very thin cell branch (tier 3). Decoys: the Moon (fun, with a nod to
+    the hosts' ship), an ant and a grain of salt (player A), a lymph node (player B: A may think it is
+    tiny), and a clump of strawberry DNA (player B or C: the school experiment; this is the one
+    decoy that may need C, and it pairs with the valid "one DNA molecule"). Points to check: (1)
+    "centimetres long" for one DNA molecule: chromosome 1 is about 249 million base pairs x 0.34 nm,
+    about 8.5 cm; (2) ribosome size: Britannica gives about 20 nm for the bacterial ribosome, and
+    25-30 nm is the usual eukaryotic figure in encyclopedic sources (the note says "about 20 to
+    30"); a cell biology textbook figure would be a better citation; Britannica blocked my automated
+    check, so please confirm the URL in a browser; (3) "even a good light microscope can't
+    show one" holds because light microscopes resolve down to roughly 200 nm, ten times the ribosome
+    size (OpenStax Figure 4.6 says light microscopes go "from 100 nm"); (4) the salt and ant notes
+    give no numbers on purpose (both are everyday observations); (5) the lymph node note uses the
+    SEER figure (some tiny nodes are about 1 mm, still ten times the limit).
+    Round 8 fact-check (2026-12-05): (1) the capillary label no longer gives the answer away ("A
+    capillary (a kind of blood vessel)" instead of "One of your tiniest blood vessels"); the red
+    "broken capillaries" sometimes visible on skin are widened vessels, not normal capillaries;
+    (2) the ribosome moved to tier 2 (B knows ribosomes are tiny), and the mitochondrion (redundant
+    with the bacterium, same size) was replaced by a real C-level trap: "A single nerve fibre running
+    from your spine to your toe" (tier 3; about a metre long but 1-20 µm thick, OpenStax 12.2 and
+    the Merck Manual consumer quick facts; the label says "single" so it is not confused with a
+    whole nerve, which is a visible bundle); (3) StatPearls NBK557717 was dropped (it showed a
+    browser check, so I could not confirm its title or the 1-20 mm figure); the lymph node note now
+    uses the SEER figure only ("usually up to 2.5 cm"); (4) nits: "A typical bacterium", with the
+    rare giants mentioned (Volland et al. 2022); ribosome note "An ordinary light microscope can't
+    make one out"; reveal "the biggest human cell by volume". Tiers now: T1 3, T2 3, T3 1.

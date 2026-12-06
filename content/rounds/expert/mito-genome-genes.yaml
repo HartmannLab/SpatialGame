@@ -11,7 +11,6 @@ prompt_note:
   en: "(source: HGNC)"
 time_limit_s: 45
 multi: true
-par_points: 200
 answers:
   # --- 13 protein-coding genes ---
   - canonical: "MT-CO1"
@@ -236,7 +235,7 @@ review:
     (protein-coding seen in every QC plot) is a judgement call too. Check the tRNA notes
     (m.3243A>G MELAS in MT-TL1, m.8344A>G MERRF in MT-TK, MT-TS2 lacking the D-arm) and
     the m.11778G>A LHON note on MT-ND4.
-    Multi mode (2026-12-04, round 6): 45 s to name as many as possible, par_points 200.
+    Multi mode (2026-12-04, round 6): 45 s to name as many as possible. Round 8 (2026-12-05): the full score now means scoring non-stop at about one answer every 5 s, not finding all answers.
     Point budget: 6 tier-1 genes (60 pts), 9 tier-2 (225 pts), 22 tRNAs + MT-LIPCAR at tier
     3 (1,150 pts). Par 200 means "nearly all 13 protein-coding genes" (all 13 = 235 pts),
     or the QC-plot favourites plus a few rRNAs/tRNAs (e.g. 6 tier-1 + 4 tier-2 + 1 tRNA =

@@ -1,0 +1,124 @@
+# Drafted by Claude (2026-12-05) for the round 8 starting set (Education plan #17).
+# Needs review by a group member before it ships.
+id: infection-in-tissue
+mode: education
+type: pick
+status: draft
+topics: [infection, immunology, spatial-omics, disease]
+prompt:
+  en: "Researchers make a map of a thin slice of infected tissue, showing which cells and molecules sit where: for example a lung with COVID-19 or tuberculosis. Which of these could the map show?"
+candidates:
+  - id: where-germs
+    label: { en: "Where the germs are" }
+    valid: true
+    tier: 1
+    note: { en: "Germs carry their own RNA and proteins, so a map can show where they sit. In COVID-19 lungs, the virus showed up in some patches and not in others." }
+  - id: immune-crowds
+    label: { en: "Where immune cells have gathered" }
+    valid: true
+    tier: 1
+    note: { en: "Maps of COVID-19 lungs showed crowds of immune cells, many of them macrophages, in the damaged areas." }
+  - id: infected-cells
+    label: { en: "Which kinds of cells the germ got into" }
+    valid: true
+    tier: 2
+    note: { en: "In COVID-19 lungs, maps found the virus in the cells lining the tiny air sacs, among others." }
+  - id: alarm-genes
+    label: { en: "Which genes nearby cells switch on to fight back" }
+    valid: true
+    tier: 2
+    note: { en: "Patches with the virus switched on different alarm genes (interferon response genes) from patches without it." }
+  - id: damage
+    label: { en: "Which parts of the tissue are damaged" }
+    valid: true
+    tier: 2
+    note: { en: "Maps showed where the lung's delicate structure was disrupted, and where repair cells built up." }
+  - id: granulomas
+    label: { en: "Little balls of immune cells built around germs" }
+    valid: true
+    tier: 3
+    note: { en: "In tuberculosis, immune cells gather around the bacteria in balls called granulomas. They can hold germs in, though some bacteria survive inside. Maps show who sits where in each one." }
+  - id: hiding-in-immune
+    label: { en: "Germs hiding inside immune cells" }
+    valid: true
+    tier: 3
+    note: { en: "TB bacteria can survive inside macrophages, the very cells meant to eat them. In COVID-19 lungs, viral RNA also turned up inside some immune cells." }
+  - id: breakfast
+    label: { en: "What the germs had for breakfast" }
+    valid: false
+    note: { en: "Germs don't sit down for breakfast. A map shows where they are, not their menu!" }
+  - id: which-shop
+    label: { en: "Which shop the person caught the germ in" }
+    valid: false
+    note: { en: "A tissue can't remember where a germ came from. Tracing that is a job for disease detectives (epidemiologists)." }
+  - id: whole-body
+    label: { en: "How many germs are in the whole body" }
+    valid: false
+    note: { en: "A slice is a thin sample of one small piece of one organ. It shows where germs sit in that slice, not the total in the body." }
+  - id: sure-cure
+    label: { en: "A medicine that is sure to cure it" }
+    valid: false
+    note: { en: "Maps help researchers understand a disease and look for better treatments, but no map can promise a cure." }
+reveal:
+  - speaker: noly
+    text: { en: "Germs, defenders and damage, all on one map! Maps like these showed how COVID-19 harms the lungs, patch by patch." }
+  - speaker: lumma
+    text: { en: "In tuberculosis, they show how immune cells gather around bacteria in little balls. TB is preventable and curable, and knowing who sits where helps researchers look for even better treatments." }
+sources:
+  - kind: literature
+    label: "Holdener C et al. (2025) Spatial transcriptomics to study virus-host interactions. Annu Rev Virol 12:379-399 (review)"
+    url: "https://doi.org/10.1146/annurev-virology-092623-104926"
+  - kind: literature
+    label: "Rendeiro AF et al. (2021) The spatial landscape of lung pathology during COVID-19 progression. Nature 593:564-569 (imaging mass cytometry: disordered structure of the injured lung, extensive immune infiltration, macrophage infiltration a hallmark of COVID-19, SARS-CoV-2 predominantly in alveolar epithelial cells, more fibroblasts as disease progresses)"
+    url: "https://doi.org/10.1038/s41586-021-03475-6"
+  - kind: literature
+    label: "Delorey TM et al. (2021) COVID-19 tissue atlases reveal SARS-CoV-2 pathology and cellular targets. Nature 595:107-113 (viral RNA enriched in mononuclear phagocytes and endothelial cells; spatial analysis distinguished host responses in lung regions with and without viral RNA)"
+    url: "https://doi.org/10.1038/s41586-021-03570-8"
+  - kind: literature
+    label: "Desai N et al. (2020) Temporal and spatial heterogeneity of host response to SARS-CoV-2 pulmonary infection. Nat Commun 11:6319 (viral presence corresponds to distinct spatial expression of interferon response genes)"
+    url: "https://doi.org/10.1038/s41467-020-20139-7"
+  - kind: literature
+    label: "McCaffrey EF et al. (2022) The immunoregulatory landscape of human tuberculosis granulomas. Nat Immunol 23:318-329 (multiplexed imaging of the cells in each granuloma)"
+    url: "https://doi.org/10.1038/s41590-021-01121-x"
+  - kind: literature
+    label: "Ramakrishnan L (2012) Revisiting the role of the granuloma in tuberculosis. Nat Rev Immunol 12:352-366 (review: granulomas of macrophages and other immune cells; the classic view of granulomas as containing the infection is revisited, as mycobacteria can survive and even expand inside them)"
+    url: "https://doi.org/10.1038/nri3211"
+  - kind: literature
+    label: "Pagán AJ & Ramakrishnan L (2018) The formation and function of granulomas. Annu Rev Immunol 36:639-665 (review)"
+    url: "https://doi.org/10.1146/annurev-immunol-032712-100022"
+  - kind: website
+    label: "WHO fact sheet: Tuberculosis (caused by bacteria, most often affects the lungs; preventable and curable)"
+    url: "https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New disease-relevance round for the round 8 starting set (Education plan #17): what a spatial map
+    of an infected tissue can show. Examples are COVID-19 lung and tuberculosis, both named plainly
+    and without graphic detail. Tiers: A can reason that a map shows where germs and defenders are
+    (tier 1); B can follow infected cell types, response genes and tissue damage (tier 2); C knows
+    granulomas and that some germs live inside immune cells (tier 3). Decoys: one fun decoy for player
+    A (breakfast), one A/B decoy (which shop: tissue keeps no record of where a germ was caught), and
+    two for player B (germ count in the whole body: a slice is a tiny sample; a medicine sure to cure
+    it: no map promises a cure). No C-level decoy. 11 candidates. Points to check: (1) the COVID-19
+    notes combine Rendeiro et al. 2021 (virus predominantly in alveolar epithelial cells; macrophage
+    infiltration; disordered lung structure; fibroblasts increasing, "possibly as a result of attempts
+    to repair") and Delorey et al. 2021 (viral RNA enriched in phagocytes and endothelial cells), which
+    disagree on the main infected cell type; the infected-cells note names the air-sac lining cells
+    "among others", and the immune-cell finding goes to the hiding-in-immune note; (2) "patches with the virus switched on
+    different alarm genes" paraphrases Desai et al. 2020 (interferon response genes track viral
+    presence) and Delorey et al. 2021 (responses in regions with and without viral RNA); (3) "Maps
+    show who sits where in each one" for granulomas is McCaffrey et al. 2022 (MIBI), supported by the
+    granuloma reviews; (4) "TB is preventable and curable" is quoted from the WHO fact sheet, the same
+    line as in disease-maps; (5) the whole-body decoy: researchers can estimate germ load from other
+    samples, but not from one slice, which is what the label says. Autopsy tissue is not mentioned
+    (most COVID-19 maps come from people who died of the disease), to keep the tone light.
+    Round 8 fact-check (2026-12-05): (1) the granuloma item no longer says immune cells "wall off"
+    the germs, which the cited Ramakrishnan review argues against (bacteria can survive and expand in
+    granulomas); label now "Little balls of immune cells built around germs", note "they can hold
+    germs in, though some bacteria survive inside", and the reveal says immune cells "gather around
+    bacteria in little balls"; (2) "mainly" was dropped from the infected-cells note ("among
+    others"), since Rendeiro 2021 and Delorey 2021 disagree on the main infected cell type;
+    (3) nits: "interferon response genes" (Desai 2020's wording); "where repair cells built up"
+    (Rendeiro reports more fibroblasts, possibly from repair attempts); the prompt explains the map
+    in plain words ("showing which cells and molecules sit where") instead of "spatial map".

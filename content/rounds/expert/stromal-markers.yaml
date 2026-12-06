@@ -1,0 +1,134 @@
+# Drafted by Claude (2026-12-05) for round 8 (Expert plan row #15).
+# Textbook-level markers of fibroblasts, endothelial cells and pericytes vs epithelial and immune markers.
+# Needs review by a group member before it ships.
+id: stromal-markers
+mode: expert
+type: pick
+status: draft
+topics: [markers, stroma, fibroblasts, vasculature, cell-identity]
+prompt:
+  en: "Which of these are standard markers of stromal cells (fibroblasts, endothelial cells or pericytes), rather than of epithelial or immune cells?"
+candidates:
+  - id: pecam1
+    label: { en: "CD31 (PECAM1)" }
+    valid: true
+    tier: 1
+    note: { en: "The classic pan-endothelial marker. It is also on platelets and many leukocytes, so panels read it together with CD45." }
+  - id: acta2
+    label: { en: "αSMA (ACTA2)" }
+    valid: true
+    tier: 1
+    note: { en: "Alpha smooth muscle actin: myofibroblasts (including myCAFs), pericytes and vascular smooth muscle. Myoepithelial cells also carry it." }
+  - id: col1a1
+    label: { en: "Collagen I (COL1A1)" }
+    valid: true
+    tier: 1
+    note: { en: "The main product of fibroblasts and a top fibroblast transcript in every single-cell atlas." }
+  - id: pdgfrb
+    label: { en: "PDGFRβ (PDGFRB)" }
+    valid: true
+    tier: 2
+    note: { en: "On pericytes and other mural cells, and on many fibroblasts: a standard mesenchymal marker." }
+  - id: cdh5
+    label: { en: "VE-cadherin (CDH5)" }
+    valid: true
+    tier: 2
+    note: { en: "The adherens-junction cadherin of endothelial cells, the vascular counterpart of epithelial E-cadherin." }
+  - id: fap
+    label: { en: "FAP (fibroblast activation protein)" }
+    valid: true
+    tier: 2
+    note: { en: "A surface protease of activated fibroblasts, high on cancer-associated fibroblasts and in wound healing and fibrosis." }
+  - id: rgs5
+    label: { en: "RGS5" }
+    valid: true
+    tier: 3
+    note: { en: "A classic pericyte marker in single-cell atlases of the mouse vasculature, and strongly expressed by pericytes of remodelling and tumour vessels in mouse models." }
+  - id: col17a1
+    label: { en: "Collagen XVII (COL17A1)" }
+    valid: false
+    note: { en: "A collagen, but an epithelial one: the transmembrane hemidesmosome protein of basal keratinocytes (BP180, the bullous pemphigoid antigen)." }
+  - id: cdh1
+    label: { en: "E-cadherin (CDH1)" }
+    valid: false
+    note: { en: "The adherens-junction cadherin of epithelial cells. Endothelial cells use VE-cadherin instead." }
+  - id: pan-ck
+    label: { en: "Pan-cytokeratin (e.g. AE1/AE3)" }
+    valid: false
+    note: { en: "Keratin intermediate filaments mark epithelial cells; pan-cytokeratin is the usual tumour or epithelium channel in spatial panels." }
+  - id: ptprc
+    label: { en: "CD45 (PTPRC)" }
+    valid: false
+    note: { en: "The pan-leukocyte marker, on virtually all leukocytes: used to exclude immune cells from stromal gates." }
+  - id: itgb6
+    label: { en: "Integrin β6 (ITGB6)" }
+    valid: false
+    note: { en: "Integrin αvβ6 is restricted to epithelial cells: low in healthy tissue, induced in wound healing, fibrosis and carcinomas, where it activates TGF-β that then acts on fibroblasts." }
+reveal:
+  en: "Stromal cells are usually defined by what they express and what they lack: fibroblasts carry collagen I, PDGFRα/β and, when activated, FAP or αSMA; endothelial cells CD31 and VE-cadherin; pericytes PDGFRβ, RGS5 and αSMA. A clean stromal gate is also negative for epithelial (EpCAM, E-cadherin, cytokeratins) and immune (CD45) markers, which is how most spatial panels separate the three compartments."
+sources:
+  - kind: literature
+    label: "Sahai E et al. (2020) A framework for advancing our understanding of cancer-associated fibroblasts. Nat Rev Cancer 20:174-186 (consensus statement: CAF markers, and exclusion of epithelial, endothelial and leukocyte markers)"
+    url: "https://doi.org/10.1038/s41568-019-0238-1"
+  - kind: literature
+    label: "Kalluri R (2016) The biology and function of fibroblasts in cancer. Nat Rev Cancer 16:582-598"
+    url: "https://doi.org/10.1038/nrc.2016.73"
+  - kind: literature
+    label: "Armulik A, Genové G & Betsholtz C (2011) Pericytes: developmental, physiological, and pathological perspectives, problems, and promises. Dev Cell 21:193-215"
+    url: "https://doi.org/10.1016/j.devcel.2011.07.001"
+  - kind: literature
+    label: "Pusztaszeri MP, Seelentag W & Bosman FT (2006) Immunohistochemical expression of endothelial markers CD31, CD34, von Willebrand factor, and Fli-1 in normal human tissues. J Histochem Cytochem 54:385-395"
+    url: "https://doi.org/10.1369/jhc.4A6514.2005"
+  - kind: literature
+    label: "Dejana E (2004) Endothelial cell-cell junctions: happy together. Nat Rev Mol Cell Biol 5:261-270"
+    url: "https://doi.org/10.1038/nrm1357"
+  - kind: literature
+    label: "Muhl L et al. (2020) Single-cell analysis uncovers fibroblast heterogeneity and criteria for fibroblast and mural cell identification and discrimination. Nat Commun 11:3953"
+    url: "https://doi.org/10.1038/s41467-020-17740-1"
+  - kind: literature
+    label: "Vanlandewijck M et al. (2018) A molecular atlas of cell types and zonation in the brain vasculature. Nature 554:475-480"
+    url: "https://doi.org/10.1038/nature25739"
+  - kind: literature
+    label: "Trzpis M et al. (2007) Epithelial cell adhesion molecule: more than a carcinoma marker and adhesion molecule. Am J Pathol 171:386-395"
+    url: "https://doi.org/10.2353/ajpath.2007.070152"
+  - kind: literature
+    label: "Moll R, Divo M & Langbein L (2008) The human keratins: biology and pathology. Histochem Cell Biol 129:705-733"
+    url: "https://doi.org/10.1007/s00418-008-0435-6"
+  - kind: literature
+    label: "Nishie W (2020) Collagen XVII processing and blistering skin diseases. Acta Derm Venereol 100:adv00054"
+    url: "https://doi.org/10.2340/00015555-3399"
+  - kind: literature
+    label: "Koivisto L et al. (2018) Integrin αvβ6: structure, function and role in health and disease. Int J Biochem Cell Biol 99:186-196"
+    url: "https://doi.org/10.1016/j.biocel.2018.04.013"
+  - kind: literature
+    label: "Hermiston ML, Xu Z & Weiss A (2003) CD45: a critical regulator of signaling thresholds in immune cells. Annu Rev Immunol 21:107-137"
+    url: "https://doi.org/10.1146/annurev.immunol.21.120601.140946"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New expert round (round 8, plan row #15): textbook-level compartment markers, the kind every
+    spatial panel uses to split tumour/epithelium, immune and stroma. DOIs checked on Crossref
+    (2026-12-05). Tiers: CD31, αSMA and collagen I are what most of the field would say (1); PDGFRβ,
+    VE-cadherin and FAP need solid working knowledge (2); RGS5 is single-cell or vascular-biology
+    knowledge (3). Weights 10+10+10+25+25+25+50: a typical expert who takes the tier-1 markers plus
+    one or two tier-2 ones banks 30-45%; a strong expert gets everything. The prompt says "standard
+    markers ... rather than of epithelial or immune cells" so that known off-target expression does
+    not turn a valid answer into a trap: CD31 is also on platelets and leukocytes, αSMA on
+    myoepithelial cells, PDGFRβ on some non-stromal cells; notes mention the main caveats. Decoys are
+    unambiguous compartment markers: EpCAM, E-cadherin and pan-cytokeratin (epithelial; mesothelium
+    is keratin-positive but is a lining epithelium, not stroma) and CD45 and CD3 (immune). The
+    VE-cadherin / E-cadherin pair is a deliberate trap for hasty readers. Avoided as candidates:
+    vimentin (also in immune cells), S100A4/FSP1 (also in macrophages), CD34 (endothelium, but also
+    haematopoietic progenitors and fibroblasts), PDPN (also on lymphatic endothelium, FRCs and some
+    epithelia), THY1/CD90 (also on T cells in mouse), CD68 (some fibroblasts stain).
+    Round 8 fact-check (2026-12-05): the round was too easy (lineage decoys nobody picks), so EpCAM and
+    CD3 were replaced with plausible but firmly epithelial markers: collagen XVII (COL17A1, a
+    hemidesmosomal collagen of basal keratinocytes, a trap next to collagen I) and integrin β6
+    (ITGB6, epithelial-restricted αvβ6 that activates TGF-β in fibrosis and cancer, a trap for anyone
+    thinking "fibrosis = stroma"). Sources added (Nishie 2020; Koivisto 2018; DOIs checked on Crossref).
+    Re-estimate: a typical expert now risks busting on COL17A1 or ITGB6 after the tier-1 picks, so
+    expected scores drop to about 25-45%; a strong expert still gets 100. RGS5 note softened to mouse
+    evidence (Vanlandewijck 2018, Armulik 2011); a human source was not verified (the adult heart atlas
+    mentions RGS5 only in a smooth-muscle context). CD45 note now says "virtually all leukocytes".
+    EpCAM is still named in the reveal as an epithelial marker (Trzpis 2007 kept as its source).

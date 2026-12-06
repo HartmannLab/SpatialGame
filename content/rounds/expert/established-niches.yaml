@@ -1,0 +1,145 @@
+# Drafted by Claude (2026-12-05) for round 8 (Expert plan row #19). Replaces disease-niches (single-paper findings).
+# Textbook tissue niches and architecture only; every decoy contradicts a histology-textbook fact.
+# Needs review by a group member before it ships.
+id: established-niches
+mode: expert
+type: pick
+status: draft
+topics: [tissue-architecture, niches, stem-cells, immunology, histology]
+prompt:
+  en: "Classic tissue architecture: which of these placements are correct?"
+candidates:
+  - id: crypt-base
+    label: { en: "Small intestine: Lgr5+ stem cells at the crypt base" }
+    valid: true
+    tier: 1
+    note: { en: "Crypt-base columnar stem cells sit between Paneth cells, which with surrounding mesenchymal cells supply Wnt, EGF and Notch signals; their progeny move up onto the villi." }
+  - id: gc-zones
+    label: { en: "Germinal centre: centroblasts dark zone, FDCs light zone" }
+    valid: true
+    tier: 1
+    note: { en: "Dividing, hypermutating centroblasts fill the dark zone; centrocytes are selected on follicular dendritic cells with T follicular helper cells in the light zone." }
+  - id: granuloma
+    label: { en: "TB granuloma: macrophage core inside a lymphocyte cuff" }
+    valid: true
+    tier: 1
+    note: { en: "Epithelioid and foamy macrophages and multinucleated giant cells surround the centre, often caseous necrosis, ringed by T and B lymphocytes and, in older lesions, a fibrous capsule." }
+  - id: bulge
+    label: { en: "Hair follicle: epithelial stem cells in the bulge" }
+    valid: true
+    tier: 2
+    note: { en: "Slow-cycling bulge stem cells, below the sebaceous gland at the arrector pili insertion, regenerate the follicle each hair cycle and help repair the epidermis after wounding." }
+  - id: thymus-medulla
+    label: { en: "Thymus: AIRE+ epithelial cells in the medulla" }
+    valid: true
+    tier: 2
+    note: { en: "Medullary thymic epithelial cells express AIRE and display tissue-restricted self-antigens for negative selection; positive selection happens mostly in the cortex." }
+  - id: satellite
+    label: { en: "Muscle: satellite cells under each fibre's basal lamina" }
+    valid: true
+    tier: 2
+    note: { en: "Muscle stem cells sit between the fibre's plasma membrane and its basal lamina, which is how they were first seen by electron microscopy (Mauro 1961)." }
+  - id: hsc-perivascular
+    label: { en: "Bone marrow: most HSCs right next to blood vessels" }
+    valid: true
+    tier: 3
+    note: { en: "Most haematopoietic stem cells sit next to sinusoids, supported by perivascular stromal cells (LepR+, CXCL12-abundant) and endothelium; this perivascular niche has largely replaced the older endosteal view." }
+  - id: paneth-villus
+    label: { en: "Small intestine: Paneth cells at the villus tips" }
+    valid: false
+    note: { en: "Paneth cells sit at the bottom of the crypts, next to the stem cells. Villus tips are where old enterocytes are shed." }
+  - id: brunner-ileum
+    label: { en: "Small intestine: Brunner's glands in the ileum" }
+    valid: false
+    note: { en: "Brunner's (duodenal) glands sit in the submucosa of the duodenum, where their alkaline mucus meets acid from the stomach. The ileum has Peyer's patches instead." }
+  - id: gc-red-pulp
+    label: { en: "Spleen: germinal centres in the red pulp" }
+    valid: false
+    note: { en: "Germinal centres form in B-cell follicles of the white pulp. The red pulp filters blood with its macrophages." }
+  - id: macula-densa-pt
+    label: { en: "Kidney: macula densa in the proximal tubule" }
+    valid: false
+    note: { en: "The macula densa is a patch of the distal tubule wall where it touches its own glomerulus's arterioles, part of the juxtaglomerular apparatus that senses salt." }
+  - id: hassall-cortex
+    label: { en: "Thymus: Hassall's corpuscles in the cortex" }
+    valid: false
+    note: { en: "Hassall's corpuscles, whorls of keratinised epithelial cells, are a hallmark of the thymic medulla." }
+reveal:
+  en: "Tissue architecture is the original spatial biology. Stem cells live in niches that hold and instruct them (crypt base, hair follicle bulge, under the muscle basal lamina, next to marrow vessels), and immune tissues split tasks by place (germinal centre dark and light zones, thymic cortex and medulla, granulomas walling off mycobacteria). These textbook structures make good positive controls for any new spatial method."
+sources:
+  - kind: literature
+    label: "Sato T et al. (2011) Paneth cells constitute the niche for Lgr5 stem cells in intestinal crypts. Nature 469:415-418"
+    url: "https://doi.org/10.1038/nature09637"
+  - kind: literature
+    label: "Gehart H & Clevers H (2019) Tales from the crypt: new insights into intestinal stem cells. Nat Rev Gastroenterol Hepatol 16:19-34"
+    url: "https://doi.org/10.1038/s41575-018-0081-y"
+  - kind: literature
+    label: "Victora GD & Nussenzweig MC (2022) Germinal centers. Annu Rev Immunol 40:413-442"
+    url: "https://doi.org/10.1146/annurev-immunol-120419-022408"
+  - kind: literature
+    label: "Ramakrishnan L (2012) Revisiting the role of the granuloma in tuberculosis. Nat Rev Immunol 12:352-366"
+    url: "https://doi.org/10.1038/nri3211"
+  - kind: literature
+    label: "Cadena AM, Fortune SM & Flynn JL (2017) Heterogeneity in tuberculosis. Nat Rev Immunol 17:691-702"
+    url: "https://doi.org/10.1038/nri.2017.69"
+  - kind: literature
+    label: "Blanpain C & Fuchs E (2009) Epidermal homeostasis: a balancing act of stem cells in the skin. Nat Rev Mol Cell Biol 10:207-217"
+    url: "https://doi.org/10.1038/nrm2636"
+  - kind: literature
+    label: "Klein L, Kyewski B, Allen PM & Hogquist KA (2014) Positive and negative selection of the T cell repertoire: what thymocytes see (and don't see). Nat Rev Immunol 14:377-391"
+    url: "https://doi.org/10.1038/nri3667"
+  - kind: literature
+    label: "Mauro A (1961) Satellite cell of skeletal muscle fibers. J Biophys Biochem Cytol 9:493-495"
+    url: "https://doi.org/10.1083/jcb.9.2.493"
+  - kind: literature
+    label: "Relaix F & Zammit PS (2012) Satellite cells are essential for skeletal muscle regeneration: the cell on the edge returns centre stage. Development 139:2845-2856"
+    url: "https://doi.org/10.1242/dev.069088"
+  - kind: literature
+    label: "Morrison SJ & Scadden DT (2014) The bone marrow niche for haematopoietic stem cells. Nature 505:327-334"
+    url: "https://doi.org/10.1038/nature12984"
+  - kind: literature
+    label: "Crane GM, Jeffery E & Morrison SJ (2017) Adult haematopoietic stem cell niches. Nat Rev Immunol 17:573-590"
+    url: "https://doi.org/10.1038/nri.2017.53"
+  - kind: literature
+    label: "Watanabe N et al. (2005) Hassall's corpuscles instruct dendritic cells to induce CD4+CD25+ regulatory T cells in human thymus. Nature 436:1181-1185 (Hassall's corpuscles in the thymic medulla)"
+    url: "https://doi.org/10.1038/nature03886"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e, 21.1: splenic white pulp with germinal centres; red pulp filters the blood (CC BY 4.0)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e, 25.4 Microscopic Anatomy of the Kidney: the macula densa is part of the distal convoluted tubule wall (CC BY 4.0)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-4-microscopic-anatomy-of-the-kidney"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e, 23.5: the duodenal submucosa is the only site of Brunner's glands (CC BY 4.0)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New expert round (round 8, plan row #19), replacing disease-niches, whose valid answers rested
+    on single defining papers (DAM, myCAF/iCAF, aberrant basaloid cells, SAMacs, LAMs, MIMS, IDO1+
+    granuloma myeloid cells). Here every valid answer is textbook or review-level tissue
+    architecture, and every decoy contradicts a histology-textbook fact (OpenStax pages checked on
+    2026-12-05; DOIs checked on Crossref). Disease angle kept through the TB granuloma. Tiers: crypt
+    base, germinal-centre zones and granuloma organisation are what most of the field would say (1);
+    bulge stem cells, AIRE+ medullary epithelium and satellite cells need solid working knowledge (2);
+    the perivascular HSC niche is tier 3 because the older endosteal model still circulates (the label
+    says "most HSCs right next to blood vessels" to match Morrison & Scadden 2014 without taking sides
+    on sinusoidal vs arteriolar niches). Weights 10+10+10+25+25+25+50: a typical expert banks about half
+    by taking the tier-1 answers and two tier-2 ones. Decoys avoid pairing with a valid label (the crypt
+    label does not mention Paneth cells, so the Paneth decoy still needs knowledge). Lymph node
+    architecture was left out on purpose: it is the subject of the separate lymph-node-architecture
+    spot round. Granuloma wording: human TB granulomas are heterogeneous (Cadena et al. 2017), but the
+    macrophage core with a lymphocyte cuff is the consensus organisation; B-cell aggregates sit in
+    the cuff.
+    Round 8 fact-check (2026-12-05): prompt changed to "which of these placements are correct?" (the
+    old "where textbooks place them" fitted the perivascular HSC item poorly, as older textbooks
+    describe an endosteal niche). The round was too easy, so three decoys a non-histologist could
+    rule out were replaced with harder, still clearly false ones: Brunner's glands in the ileum (they
+    are duodenal), the macula densa in the proximal tubule (distal tubule) and Hassall's corpuscles
+    in the thymic cortex (medulla); dropped melanocytes in the cornified layer, podocytes lining
+    collecting ducts and type II pneumocytes lining bronchi. Kept the Paneth and splenic red-pulp
+    decoys. Crypt-base note now credits mesenchymal niche cells too. Added Crane, Jeffery & Morrison
+    2017 for perivascular HSCs and Watanabe 2005 for Hassall's corpuscles (DOIs checked on Crossref);
+    OpenStax kidney and duodenum statements checked on 2026-12-05. Typical experts are now more likely
+    to bust on a histology decoy, so expected scores drop to roughly 35-50%.

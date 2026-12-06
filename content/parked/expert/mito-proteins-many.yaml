@@ -13,7 +13,6 @@ prompt_note:
   en: "(source: Human Protein Atlas)"
 time_limit_s: 45
 multi: true
-par_points: 200
 answers:
   - { canonical: "AARS2", aliases: ["AARSL"], tier: 1 }
   - { canonical: "ABAT", aliases: ["GABA-T"], tier: 3 }
@@ -595,18 +594,17 @@ review:
     textbook mitochondrial proteins (TCA cycle, PDH, beta-oxidation, Fe-S and heme, import,
     proteases, dynamics, MCU complex, mtDNA replication and expression, apoptosis, redox), plus any
     gene whose symbol stem (text before the first digit) is shared by 2+ accepted genes (CHCHD*,
-    ALDH*, FASTKD*, TMEM*, other SLC*...), so mechanical enumeration never earns 50 points; tier 3 =
-    everything else. PAR: 200 points in 45 s, about ten answers mixing tier 1 and tier 2;
-    enumerating a family by number hits roughly every other guess and lands near 100. FLAGS: famous
-    mitochondrial proteins with no HPA immunofluorescence data, so not accepted: HSPE1, VDAC1,
-    PINK1, SDHC, SDHD, UCP1, TWNK, BAK1, SIRT3, ALDH2, CYP11A1, MAOB, TAFAZZIN, PDK4, CKMT2, GOT2,
-    SPG7, MT-CO2, MT-ATP6, MT-ND1. Famous ones that fail the rule: PRKN (main location Nuclear
-    speckles); DNM1L (main location Cytosol); ACO2 (mitochondria is a main location but only
-    Approved); CYC1 (mitochondria is a main location but only Approved); BAX (main location
-    Vesicles); BCL2L1 (mitochondria is a main location but only Approved); CPS1 (main location
-    Nucleoli;Nucleoli rim); DLD (mitochondria is a main location but only Approved); DLST
-    (mitochondria only an additional location (main: Nucleoplasm)); MTCH2 (mitochondria is a main
-    location but only Approved); NNT (mitochondria is a main location but only Approved). Some
-    accepted genes are surprising for a mitochondrial list (HPA antibody calls in cell lines, e.g.
-    CCR7, S1PR4, ORAI2, SLC6A13, EFEMP1, CCN6, AIM2, ILF3, GSTP1): keep them as the source says, or
-    list them in EXCLUDE in the script.
+    ALDH*, FASTKD*, TMEM*, other SLC*...), so mechanical enumeration never earns the top value; tier
+    3 = everything else. SCORING: the full score means scoring non-stop at about one answer every 5
+    s for 45 s (game-wide rule, round 8). FLAGS: famous mitochondrial proteins with no HPA
+    immunofluorescence data, so not accepted: HSPE1, VDAC1, PINK1, SDHC, SDHD, UCP1, TWNK, BAK1,
+    SIRT3, ALDH2, CYP11A1, MAOB, TAFAZZIN, PDK4, CKMT2, GOT2, SPG7, MT-CO2, MT-ATP6, MT-ND1. Famous
+    ones that fail the rule: PRKN (main location Nuclear speckles); DNM1L (main location Cytosol);
+    ACO2 (mitochondria is a main location but only Approved); CYC1 (mitochondria is a main location
+    but only Approved); BAX (main location Vesicles); BCL2L1 (mitochondria is a main location but
+    only Approved); CPS1 (main location Nucleoli;Nucleoli rim); DLD (mitochondria is a main location
+    but only Approved); DLST (mitochondria only an additional location (main: Nucleoplasm)); MTCH2
+    (mitochondria is a main location but only Approved); NNT (mitochondria is a main location but
+    only Approved). Some accepted genes are surprising for a mitochondrial list (HPA antibody calls
+    in cell lines, e.g. CCR7, S1PR4, ORAI2, SLC6A13, EFEMP1, CCN6, AIM2, ILF3, GSTP1): keep them as
+    the source says, or list them in EXCLUDE in the script.

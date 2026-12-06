@@ -158,3 +158,9 @@ review:
     Attribution: as in hpa-mito-images, the credit omits the gene name so it can be shown during play; the
     versioned source_url contains the gene symbol. (4) The HNRNPA1 decoy and the HNRNPA1 tile in the education
     round hpa-nucleus-images come from different fields of the same well (different files).
+    Round 8 balance (2026-12-05): tiers re-checked by visual difficulty at phone size (each tile viewed
+    downscaled to ~160 px) and kept as they were. NOP16 and DDX50 show one to a few bright, compact bodies per
+    nucleus (tier 1). TBL3's nucleoli are smaller and dimmer and could pass for nuclear bodies (tier 2). UBTF's
+    beaded fibrillar centres are not resolved at phone size and look like small clustered dots, the closest to a
+    nuclear-body pattern (tier 3). Decoys stay clear at that size: SRRM2 fills the nucleus with many speckles,
+    HNRNPA1 is the negative image, TMPO a rim, G3BP1 cytoplasmic. Images and notes unchanged.

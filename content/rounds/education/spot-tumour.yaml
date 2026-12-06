@@ -1,39 +1,64 @@
+# Reworked by Claude (2026-12-05): the synthetic generator image is replaced by a real H&E of colorectal adenocarcinoma
+# next to normal colon lining (Nephron, CC BY-SA 3.0, Wikimedia Commons). Original in data/raw/edu-real-images/commons/
+# (gitignored); game copy is a square crop downscaled to 640 px. Needs review by a group member before it ships.
 id: spot-tumour
 mode: education
 type: spot
 status: draft
 topics: [histology, cancer]
 prompt:
-  en: "Pathologists, doctors who study tissue under the microscope, hunt for cells that look wrong. Tap the area that looks like cancer."
+  en: "Pathologists, doctors who study tissue under the microscope, hunt for cells that look wrong. This real slice of large intestine (colon), stained pink and purple (H&E), shows healthy lining and a cancer side by side. Tap the cancer."
 prompt_note:
-  en: "Tip: each purple dot is a cell's nucleus. Healthy tissue here is tidy, with neat ring-shaped glands. Cancer looks crowded and messy."
-image: { generator: he-tumour, seed: 7 }
+  en: "Tip: each purple dot is a cell's nucleus. Healthy lining here is tidy, with neat ring-shaped glands full of pale, bubbly cells. Cancer looks crowded, darker and messy."
+image:
+  src: spot-tumour/colorectal-adenocarcinoma-nephron.jpg
+  alt: { en: "H&E micrograph of the colon: on the left, neat round and tube-shaped glands filled with pale bubbly cells; in the middle, a narrow pink band dotted with small dark cells; on the right, crowded, dark purple, branching glands in pink tissue." }
+  credit: "Nephron, \"Colorectal adenocarcinoma - alt -- low mag\", CC BY-SA 3.0, via Wikimedia Commons (cropped and resized; this version is also CC BY-SA 3.0)"
+  license: CC-BY-SA-3.0
+  source_url: "https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_-_alt_--_low_mag.jpg"
+  modified: true
 taps: 1
+targets:
+  - shape: polygon
+    points:
+      - [0.55, 0.0]
+      - [1.0, 0.0]
+      - [1.0, 1.0]
+      - [0.575, 1.0]
+      - [0.57, 0.75]
+      - [0.575, 0.5]
+      - [0.56, 0.25]
+    label: { en: "Colorectal adenocarcinoma (cancer)" }
 reveal:
   - speaker: lumma
-    text: { en: "Cancer cells crowd together with big, dark, irregular nuclei, and lose the neat glands of the healthy tissue around them." }
+    text: { en: "Cancer cells crowd together with big, dark nuclei and build messy, branching glands instead of the neat round ones of the healthy lining." }
   - speaker: noly
-    text: { en: "And see the tiny dots gathering at its edge? Immune cells, checking on the tumour! Spatial omics maps who sits where, inside and around it." }
+    text: { en: "And the pale bubbles on the healthy side? Mucus-making cells that keep the gut slippery. The cancer glands have lost most of them!" }
 sources:
-  - kind: synthetic
-    label: "Synthetic image drawn in code; placeholder until the lab provides a real H&E image"
-  - kind: textbook
-    label: "Standard histopathology: nuclear pleomorphism, hyperchromasia and crowding as features of malignancy"
+  - kind: website
+    label: "Nephron, \"Colorectal adenocarcinoma - alt -- low mag\" (H&E), CC BY-SA 3.0 (also GFDL), Wikimedia Commons file page"
+    url: "https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_-_alt_--_low_mag.jpg"
+    note: "Original 4272x2848 px. Game copy: crop x 160-3008, y 0-2848 (2848 px square), downscaled to 640 px JPEG (sips, quality 38, 77 KB)."
   - kind: website
     label: "American Cancer Society: Testing biopsy and cytology specimens for cancer, what doctors look for (larger, darker nuclei; varied size and shape; disorganised tissue)"
     url: "https://www.cancer.org/cancer/diagnosis-staging/tests/testing-biopsy-and-cytology-specimens-for-cancer/what-doctors-look-for.html"
-  - kind: literature
-    label: "Bruni, Angell & Galon (2020) The immune contexture and Immunoscore in cancer prognosis and therapeutic efficacy. Nat Rev Cancer 20:662-680 (immune cells in the tumour core and at the invasive margin)"
-    url: "https://doi.org/10.1038/s41568-020-0285-7"
+  - kind: textbook
+    label: "Standard histology and histopathology: colonic crypts lined by mucus-secreting goblet cells; colorectal adenocarcinoma with crowded, irregular, branching glands, enlarged hyperchromatic nuclei and loss of goblet cells"
 review:
   drafted_by: "Claude (draft)"
   reviewed_by: []
   notes: >-
-    Highly stylised. A real H&E with an annotated tumour region (e.g. colorectal adenocarcinoma next to normal crypts) would be much better.
-    Round 7 audience audit (2026-12-04): the prompt now glosses "pathologists" and a prompt_note
-    tip tells player A what to look for (purple dots are nuclei; healthy = tidy ring-shaped glands;
-    cancer = crowded and messy). This makes the synthetic round easy, which suits player A; a real
-    image would make it harder. Reveal: Lumma now sums up the cancer features; Noly points at the
-    small dark dots the generator draws along the tumour border (src/images/he.ts: "Lymphocytes
-    gather at the invasive margin") and links them to immune cells at the invasive margin (Bruni et
-    al. 2020 review). Check that those dots are visible enough on a phone for the line to make sense.
+    Rework 2026-12-05: the synthetic he-tumour image is replaced by a real H&E. Licence verified on the Commons file
+    page (wikitext and API) on 2026-12-05: CC BY-SA 3.0 and GFDL, own work by Nephron; I use CC BY-SA 3.0 and the
+    adapted crop stays CC BY-SA 3.0. The file description only says "colorectal adenocarcinoma"; that the left part
+    is normal colonic mucosa (round and tubular crypts full of goblet cells, regular lamina propria) and the right
+    part is invasive adenocarcinoma (crowded, branching glands with stratified dark nuclei, without goblet cells, in
+    pink desmoplastic stroma) is my reading by eye: please have a pathologist confirm. The crop keeps about half
+    normal lining and half tumour so a random tap is not a sure hit. Annotation: one generous polygon covering
+    everything right of the pink band (muscularis mucosae with lymphocytes, around x 0.47-0.55), i.e. the glandular
+    tumour at the top right and the paler stroma with sparse tumour glands and inflammatory cells at the bottom
+    right; it covers about 44% of the image. Approximate, drawn by eye on the 640 px copy and checked with an
+    overlay. Taps on the band itself or on the normal glands miss. The old reveal pointed at immune cells along the
+    synthetic tumour edge; in this image I could not say confidently which dark cells are tumour-associated, so
+    Noly's line now uses the goblet cells (healthy side) instead. Game copy at 640 px rather than 800: dense H&E
+    texture compresses poorly, and the spot canvas is 600 px.

@@ -1,0 +1,143 @@
+# Drafted by Claude (2026-12-05) for round 8 (round-plan Expert #12: textbook ligand–receptor pairs vs mismatched pairs).
+# Needs review by a group member before it ships.
+id: ligand-receptor-pairs
+mode: expert
+type: pick
+status: draft
+topics: [cell-communication, immunology, computational-methods]
+prompt:
+  en: "Which of these are genuine ligand–receptor pairs (ligand – receptor)?"
+candidates:
+  - id: pdl1-pd1
+    label: { en: "PD-L1 – PD-1" }
+    valid: true
+    tier: 1
+    note: { en: "CD274 on tumour and myeloid cells engages PDCD1 on T cells: the checkpoint targeted by anti-PD-1/PD-L1 therapy (Freeman et al. 2000)." }
+  - id: cxcl12-cxcr4
+    label: { en: "CXCL12 – CXCR4" }
+    valid: true
+    tier: 1
+    note: { en: "SDF-1 and its receptor: homing to bone marrow niches and a classic stromal–immune axis. CXCL12 also binds ACKR3 (CXCR7)." }
+  - id: cd86-cd28
+    label: { en: "CD86 – CD28" }
+    valid: true
+    tier: 2
+    note: { en: "B7-2 on antigen-presenting cells co-stimulates T cells through CD28; CTLA-4 competes for the same ligands." }
+  - id: ccl21-ccr7
+    label: { en: "CCL21 – CCR7" }
+    valid: true
+    tier: 2
+    note: { en: "CCL19 and CCL21 bring CCR7+ T cells and dendritic cells into lymph node T-cell zones and tertiary lymphoid structures." }
+  - id: cxcl13-cxcr5
+    label: { en: "CXCL13 – CXCR5" }
+    valid: true
+    tier: 2
+    note: { en: "Organises B-cell follicles and attracts Tfh cells; CXCL13 is a common TLS marker in spatial studies." }
+  - id: cd47-sirpa
+    label: { en: "CD47 – SIRPα" }
+    valid: true
+    tier: 2
+    note: { en: "The 'don't eat me' signal: CD47 on target cells inhibits phagocytosis by SIRPα+ macrophages." }
+  - id: mif-cd74
+    label: { en: "MIF – CD74" }
+    valid: true
+    tier: 3
+    note: { en: "MIF binds CD74 (Leng et al. 2003), which signals with CD44 (Shi et al. 2006): one of the most frequent hits in communication analyses." }
+  - id: spp1-cd44
+    label: { en: "SPP1 – CD44" }
+    valid: true
+    tier: 3
+    note: { en: "Osteopontin binds CD44 (Weber et al. 1996) as well as integrins; SPP1+ macrophage signalling is a recurring theme in tumours and fibrosis." }
+  - id: pdl1-ctla4
+    label: { en: "PD-L1 – CTLA-4" }
+    valid: false
+    note: { en: "Mismatched checkpoints: CTLA-4 binds CD80 and CD86. PD-L1 binds PD-1 (and CD80)." }
+  - id: csf1-kit
+    label: { en: "CSF1 – KIT" }
+    valid: false
+    note: { en: "Related receptor family, wrong partner: CSF1 (M-CSF) binds CSF1R; KIT binds stem cell factor (KITLG)." }
+  - id: vegfa-egfr
+    label: { en: "VEGFA – EGFR" }
+    valid: false
+    note: { en: "VEGF-A binds VEGFR1, VEGFR2 (KDR) and neuropilins. EGFR binds EGF, TGF-α and other EGF-family ligands." }
+  - id: cxcl12-cxcr5
+    label: { en: "CXCL12 – CXCR5" }
+    valid: false
+    note: { en: "CXCR5's only known chemokine ligand is CXCL13. CXCL12 binds CXCR4 and ACKR3." }
+reveal:
+  en: "Ligand–receptor inference (CellPhoneDB, CellChat and the like) is only as good as its curated pairs. The well-known axes in tissue maps include checkpoints (PD-L1–PD-1, CD80/86–CD28), homing chemokines (CXCL12–CXCR4, CCL19/21–CCR7, CXCL13–CXCR5) and myeloid signals (CD47–SIRPα, MIF–CD74, SPP1–CD44). Look-alike names do not imply binding."
+sources:
+  - kind: literature
+    label: "Freeman et al. (2000) Engagement of the PD-1 immunoinhibitory receptor by a novel B7 family member leads to negative regulation of lymphocyte activation. J Exp Med 192:1027-1034"
+    url: "https://doi.org/10.1084/jem.192.7.1027"
+  - kind: literature
+    label: "Chen & Flies (2013) Molecular mechanisms of T cell co-stimulation and co-inhibition. Nat Rev Immunol 13:227-242"
+    url: "https://doi.org/10.1038/nri3405"
+  - kind: literature
+    label: "Bachelerie et al. (2014) International Union of Basic and Clinical Pharmacology. LXXXIX. Update on the extended family of chemokine receptors and introducing a new nomenclature for atypical chemokine receptors. Pharmacol Rev 66:1-79"
+    url: "https://doi.org/10.1124/pr.113.007724"
+  - kind: literature
+    label: "Bleul et al. (1996) The lymphocyte chemoattractant SDF-1 is a ligand for LESTR/fusin and blocks HIV-1 entry. Nature 382:829-833"
+    url: "https://doi.org/10.1038/382829a0"
+  - kind: literature
+    label: "Förster, Davalos-Misslitz & Rot (2008) CCR7 and its ligands: balancing immunity and tolerance. Nat Rev Immunol 8:362-371"
+    url: "https://doi.org/10.1038/nri2297"
+  - kind: literature
+    label: "Legler et al. (1998) B cell-attracting chemokine 1, a human CXC chemokine expressed in lymphoid tissues, selectively attracts B lymphocytes via BLR1/CXCR5. J Exp Med 187:655-660"
+    url: "https://doi.org/10.1084/jem.187.4.655"
+  - kind: literature
+    label: "Barclay & van den Berg (2014) The interaction between signal regulatory protein alpha (SIRPα) and CD47: structure, function, and therapeutic target. Annu Rev Immunol 32:25-50"
+    url: "https://doi.org/10.1146/annurev-immunol-032713-120142"
+  - kind: literature
+    label: "Leng et al. (2003) MIF signal transduction initiated by binding to CD74. J Exp Med 197:1467-1476"
+    url: "https://doi.org/10.1084/jem.20030286"
+  - kind: literature
+    label: "Shi et al. (2006) CD44 is the signaling component of the macrophage migration inhibitory factor-CD74 receptor complex. Immunity 25:595-606"
+    url: "https://doi.org/10.1016/j.immuni.2006.08.020"
+  - kind: literature
+    label: "Weber et al. (1996) Receptor-ligand interaction between CD44 and osteopontin (Eta-1). Science 271:509-512"
+    url: "https://doi.org/10.1126/science.271.5248.509"
+  - kind: literature
+    label: "Stanley & Chitu (2014) CSF-1 receptor signaling in myeloid cells. Cold Spring Harb Perspect Biol 6:a021857"
+    url: "https://doi.org/10.1101/cshperspect.a021857"
+  - kind: literature
+    label: "Lennartsson & Rönnstrand (2012) Stem cell factor receptor/c-Kit: from basic science to clinical implications. Physiol Rev 92:1619-1649"
+    url: "https://doi.org/10.1152/physrev.00046.2011"
+  - kind: literature
+    label: "Simons, Gordon & Claesson-Welsh (2016) Mechanisms and regulation of endothelial VEGF receptor signalling. Nat Rev Mol Cell Biol 17:611-625"
+    url: "https://doi.org/10.1038/nrm.2016.87"
+  - kind: literature
+    label: "Efremova et al. (2020) CellPhoneDB: inferring cell–cell communication from combined expression of multi-subunit ligand–receptor complexes. Nat Protoc 15:1484-1506"
+    url: "https://doi.org/10.1038/s41596-020-0292-x"
+  - kind: literature
+    label: "Jin et al. (2021) Inference and analysis of cell-cell communication using CellChat. Nat Commun 12:1088"
+    url: "https://doi.org/10.1038/s41467-021-21246-9"
+  - kind: database
+    label: "IUPHAR/BPS Guide to Pharmacology: receptor and ligand pages (CXCR4, CXCR5, CCR7, CSF1R, KIT, VEGFR, EGFR, CTLA-4)"
+    url: "https://www.guidetopharmacology.org/"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New expert round (round-plan Expert #12, a "specifics" round). Valid pairs are textbook
+    interactions that also appear in the curated databases behind communication tools
+    (CellPhoneDB, CellChatDB). Decoys pair a real ligand with a plausible but wrong receptor
+    from the same context (checkpoint with checkpoint, class III RTK with class III RTK,
+    angiogenic growth factor with RTK, homeostatic chemokine with homeostatic chemokine
+    receptor); each rests on the well-characterised specificity of the receptor (IUPHAR/BPS,
+    Bachelerie et al. 2014 for chemokines), not on absence of evidence. Tiers: PD-L1–PD-1,
+    CXCL12–CXCR4 and CD86–CD28 are what most of the field would say (1); the lymphoid homing
+    chemokines and CD47–SIRPα need solid working knowledge (2); MIF–CD74 and SPP1–CD44 are
+    frequent in communication analyses but less textbook (3). Points to check: (1) notes
+    mention that CXCL12 also binds ACKR3 (CXCR7) so nobody confuses "CXCR7" with "CCR7"; (2)
+    PD-L1 also binds CD80 in cis, mentioned in the PD-L1–CTLA-4 decoy note so the decoy stays
+    precise; (3) labels use common protein names (PD-L1, SIRPα) rather than HGNC symbols, to
+    keep chips short; HGNC symbols are in the notes where helpful. Left out on purpose:
+    TGF-β–EGFR (transactivation exists, so not a clean decoy), CXCL13–CXCR3 (a weak human
+    interaction has been reported), galectin-9–TIM-3 (debated as the functional ligand).
+    12 candidates: 8 valid (weights 3×10+3×25+2×50), 4 decoys. DOIs checked on Crossref
+    (2026-12-05).
+    Round 8 fact-check (2026-12-05): MIF note now separates binding (MIF–CD74, Leng et al.
+    2003) from signalling (CD74 with CD44, Shi et al. 2006, added to sources and checked on
+    Crossref). CD86–CD28 moved to tier 2 (nit: co-stimulation is textbook immunology but less
+    present in spatial papers than PD-L1–PD-1 or CXCL12–CXCR4). Tiers now 2×1, 4×2, 2×3.

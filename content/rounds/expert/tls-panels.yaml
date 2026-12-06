@@ -1,63 +1,169 @@
-# Seeded by the user's example (2026-12-04). Synthetic placeholder panels until the group provides real multiplex images.
+# Reworked by Claude (2026-12-05): synthetic multiplex panels replaced by real H&E images from a CC BY 4.0
+# article (Hayashi et al. 2023, Br J Cancer, Fig. 1b) and Wikimedia Commons / PLOS ONE (CC BY-SA 3.0, CC0,
+# CC BY 4.0). Originals in data/raw/expert-tls/ (gitignored); game copies are square crops resized to 320 px.
+# Needs review by a group member before it ships.
 id: tls-panels
 mode: expert
 type: pick
 status: draft
-topics: [immunology, multiplex-imaging, cancer]
+topics: [immunology, histology, cancer]
 prompt:
-  en: "Multiplexed immunofluorescence of tumour tissue. Which panels show a tertiary lymphoid structure (TLS)?"
+  en: "Human tissue sections stained with H&E: haematoxylin colours nuclei purple-blue, eosin colours cytoplasm and stroma pink. Which panels show a tertiary lymphoid structure (TLS)?"
+prompt_note:
+  en: "Lymphocytes are small round cells with a dark nucleus and almost no cytoplasm; packed together they form dark purple sheets."
 candidates:
-  - id: tls-a
-    image: { generator: multiplex, seed: 3, params: { variant: tls } }
+  # --- valid: TLS at different maturation stages ---
+  - id: tls-secondary-follicle
+    image:
+      src: tls-panels/tls-secondary-follicle.jpg
+      alt: { en: "H&E micrograph: an oval, sharply bounded cluster of densely packed small dark cells with a paler centre of larger cells, lying in pink fibrous tissue." }
+      credit: "Hayashi Y et al. (2023) Br J Cancer 128:2175, Fig. 1b, CC BY 4.0 (cropped and resized)"
+      license: CC-BY-4.0
+      source_url: "https://doi.org/10.1038/s41416-023-02235-9"
+      modified: true
     valid: true
     tier: 1
-    note: { en: "CD20+ B-cell follicle with a CD21+ FDC network, a CD3+ T-cell zone and PNAd+ HEVs." }
-  - id: tls-b
-    image: { generator: multiplex, seed: 8, params: { variant: tls } }
+    note: { en: "Secondary follicle-like TLS next to an oesophageal squamous cell carcinoma: a round follicle with a pale germinal centre of larger cells, ringed by small lymphocytes (the authors confirmed CD21+ and CD23+ follicular dendritic cell networks)." }
+  - id: tls-crohn-like
+    image:
+      src: tls-panels/tls-crohn-like.jpg
+      alt: { en: "H&E micrograph at lower magnification: an elongated oval aggregate of dark purple small cells with a paler centre, set in bands of pink fibrous tissue, with a second smaller aggregate at the top right." }
+      credit: "Nephron, \"Peritumour lymphocytic response - low mag\", CC BY-SA 3.0, via Wikimedia Commons (cropped and resized; this adaptation is CC BY-SA 3.0)"
+      license: CC-BY-SA-3.0
+      source_url: "https://commons.wikimedia.org/wiki/File:Peritumour_lymphocytic_response_-_low_mag.jpg"
+      modified: true
     valid: true
-    tier: 1
-    note: { en: "Organised follicle with T-cell zone and HEVs." }
-  - id: tls-small
-    image: { generator: multiplex, seed: 5, params: { variant: tls-small } }
+    tier: 2
+    note: { en: "Crohn's-like lymphoid reaction beyond the invasive edge of a colorectal carcinoma: discrete lymphoid aggregates, here one with a pale germinal-centre-like core. These aggregates are TLS." }
+  - id: tls-primary-follicle
+    image:
+      src: tls-panels/tls-primary-follicle.jpg
+      alt: { en: "H&E micrograph: a dense, roughly round cluster of small dark purple cells in the middle of pink stroma, without a paler centre." }
+      credit: "Hayashi Y et al. (2023) Br J Cancer 128:2175, Fig. 1b, CC BY 4.0 (cropped and resized)"
+      license: CC-BY-4.0
+      source_url: "https://doi.org/10.1038/s41416-023-02235-9"
+      modified: true
+    valid: true
+    tier: 2
+    note: { en: "Primary follicle-like TLS (oesophageal cancer): a round, dense cluster of small lymphocytes without a germinal centre (CD21+ follicular dendritic cells, CD23-negative)." }
+  - id: tls-early
+    image:
+      src: tls-panels/tls-early.jpg
+      alt: { en: "H&E micrograph: an irregular patch of densely packed small dark cells in pale pink fibrous tissue, next to a small blood vessel." }
+      credit: "Hayashi Y et al. (2023) Br J Cancer 128:2175, Fig. 1b, CC BY 4.0 (cropped and resized)"
+      license: CC-BY-4.0
+      source_url: "https://doi.org/10.1038/s41416-023-02235-9"
+      modified: true
     valid: true
     tier: 3
-    note: { en: "Small, but organised: B-cell core with FDCs, T-cell rim and an HEV." }
-  - id: infiltrate-a
-    image: { generator: multiplex, seed: 4, params: { variant: infiltrate } }
+    note: { en: "Early TLS (oesophageal cancer): a dense but loosely bounded lymphocyte aggregate without a follicular dendritic cell network (CD21- and CD23-negative), the first maturation stage." }
+  # --- decoys: immune cells or nodules that are not TLS ---
+  - id: tils-stromal
+    image:
+      src: tls-panels/tils-stromal.jpg
+      alt: { en: "H&E micrograph: purple tumour glands with stroma between them containing many small dark round cells scattered singly." }
+      credit: "Iseki Y et al. (2018) PLOS ONE 13:e0192744, Fig. 1, CC BY 4.0, via Wikimedia Commons (cropped and resized)"
+      license: CC-BY-4.0
+      source_url: "https://commons.wikimedia.org/wiki/File:Examples_of_the_evaluation_of_tumor_infiltrating_lymphocytes.png"
+      modified: true
     valid: false
-    note: { en: "Lots of T cells, but scattered: a diffuse infiltrate, not an organised structure." }
-  - id: infiltrate-b
-    image: { generator: multiplex, seed: 12, params: { variant: infiltrate } }
+    note: { en: "Stromal tumour-infiltrating lymphocytes between colorectal cancer glands (the authors' 50% TIL example): many lymphocytes, but scattered, with no aggregate or follicle." }
+  - id: tils-intraepithelial
+    image:
+      src: tls-panels/tils-intraepithelial.jpg
+      alt: { en: "H&E micrograph: elongated purple tumour glands in streams, with occasional small dark round nuclei between the tumour cells." }
+      credit: "Nephron, \"Tumour infiltrating lymphocytes in colorectal carcinoma - high mag\", CC BY-SA 3.0, via Wikimedia Commons (cropped and resized; this adaptation is CC BY-SA 3.0)"
+      license: CC-BY-SA-3.0
+      source_url: "https://commons.wikimedia.org/wiki/File:Tumour_infiltrating_lymphocytes_in_colorectal_carcinoma_-_high_mag.jpg"
+      modified: true
     valid: false
-    note: { en: "Diffuse T-cell infiltrate reaching into tumour nests." }
-  - id: desert
-    image: { generator: multiplex, seed: 9, params: { variant: desert } }
+    note: { en: "Intraepithelial tumour-infiltrating lymphocytes in a colorectal carcinoma: single lymphocytes between tumour cells, not an organised structure." }
+  - id: stroma-sparse
+    image:
+      src: tls-panels/stroma-sparse.jpg
+      alt: { en: "H&E micrograph: pink tumour glands on the left and streaming pink fibrous stroma with scattered cells on the right, with two small empty vessels." }
+      credit: "Nephron, \"Peritumour lymphocytic response - intermed mag\", CC BY-SA 3.0, via Wikimedia Commons (cropped and resized; this adaptation is CC BY-SA 3.0)"
+      license: CC-BY-SA-3.0
+      source_url: "https://commons.wikimedia.org/wiki/File:Peritumour_lymphocytic_response_-_intermed_mag.jpg"
+      modified: true
     valid: false
-    note: { en: "Hardly any immune cells: an immune desert." }
-  - id: macrophages-a
-    image: { generator: multiplex, seed: 6, params: { variant: macrophages } }
+    note: { en: "Colorectal carcinoma glands and fibrous (desmoplastic) stroma with only scattered immune cells: no lymphoid aggregate in this field." }
+  - id: granuloma
+    image:
+      src: tls-panels/granuloma.jpg
+      alt: { en: "H&E micrograph: a round pale pink nodule of large cells with abundant cytoplasm in the middle, surrounded by small dark cells and round gut crypts." }
+      credit: "Mikael Häggström, \"Histopathology of granuloma of colonic mucosa\", CC0, via Wikimedia Commons (cropped and resized)"
+      license: CC0-1.0
+      source_url: "https://commons.wikimedia.org/wiki/File:Histopathology_of_granuloma_of_colonic_mucosa.jpg"
+      modified: true
     valid: false
-    note: { en: "CD68+ macrophage clusters, no B-cell follicle." }
-  - id: macrophages-b
-    image: { generator: multiplex, seed: 14, params: { variant: macrophages } }
-    valid: false
-    note: { en: "Myeloid-rich region without lymphoid organisation." }
+    note: { en: "A non-necrotising granuloma in Crohn's colitis: a compact nodule of pale epithelioid macrophages (histiocytes) with lymphocytes around it, not a lymphoid follicle." }
 reveal:
-  en: "TLS are ectopic lymphoid aggregates: a B-cell follicle (often with follicular dendritic cells), a surrounding T-cell zone and high endothelial venules. In several cancers, their presence is associated with better outcomes and response to immunotherapy."
+  en: "A TLS is an organised lymphoid aggregate that forms in non-lymphoid tissue: a B-cell follicle, often with a follicular dendritic cell network and, when mature, a germinal centre, next to a T-cell zone with high endothelial venules. On H&E, maturation runs from dense lymphocyte aggregates (early TLS) to round primary and secondary follicle-like TLS, the latter with a pale germinal centre; the Crohn's-like reaction of colorectal cancer is made of such aggregates. Not TLS: lymphocytes scattered in tumour epithelium or stroma (TILs), stroma with few immune cells, and a granuloma, a compact cluster of epithelioid macrophages. In several cancers, TLS, especially mature ones, are associated with better outcomes and response to immune checkpoint blockade. Images: Hayashi et al. 2023 and Iseki et al. 2018 (CC BY 4.0), Wikimedia Commons (Nephron, CC BY-SA 3.0; M. Häggström, CC0); cropped and resized."
 sources:
   - kind: literature
-    label: "Schumacher & Thommen (2022) Tertiary lymphoid structures in cancer. Science 375:eabf9419"
+    label: "Hayashi Y, Makino T, Sato E et al. (2023) Density and maturity of peritumoral tertiary lymphoid structures in oesophageal squamous cell carcinoma predicts patient survival and response to immune checkpoint inhibitors. Br J Cancer 128:2175-2185 (CC BY 4.0)"
+    url: "https://doi.org/10.1038/s41416-023-02235-9"
+    note: "Fig. 1b, H&E row (E-TLS, PFL-TLS, SFL-TLS; staging by H&E plus CD21/CD23 IHC). Figure file https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41416-023-02235-9/MediaObjects/41416_2023_2235_Fig1_HTML.png (1803 x 2459 px). Crops: tls-early x 686-958, y 52-324; tls-primary-follicle x 1055-1327, y 52-324; tls-secondary-follicle x 1506-1766, y 52-312 (scale bars and labels left out); each resized to 320 px, JPEG quality 45."
+  - kind: website
+    label: "Nephron, \"Peritumour lymphocytic response - low mag\" (Crohn's-like reaction in colorectal carcinoma, H&E), CC BY-SA 3.0, Wikimedia Commons"
+    url: "https://commons.wikimedia.org/wiki/File:Peritumour_lymphocytic_response_-_low_mag.jpg"
+    note: "Original 4272 x 2848 px. tls-crohn-like: crop x 2670-4138, y 734-2202 (1468 px square), resized to 320 px, JPEG quality 45."
+  - kind: website
+    label: "Nephron, \"Peritumour lymphocytic response - intermed mag\", CC BY-SA 3.0, Wikimedia Commons"
+    url: "https://commons.wikimedia.org/wiki/File:Peritumour_lymphocytic_response_-_intermed_mag.jpg"
+    note: "Original 4272 x 2848 px. stroma-sparse: crop x 200-2069, y 500-2369 (1869 px square, left of the lymphoid aggregate), resized to 320 px, JPEG quality 45."
+  - kind: website
+    label: "Nephron, \"Tumour infiltrating lymphocytes in colorectal carcinoma - high mag\", CC BY-SA 3.0, Wikimedia Commons"
+    url: "https://commons.wikimedia.org/wiki/File:Tumour_infiltrating_lymphocytes_in_colorectal_carcinoma_-_high_mag.jpg"
+    note: "Original 4272 x 2848 px. tils-intraepithelial: crop x 834-3682, y 0-2848 (full-height square), resized to 320 px, JPEG quality 45."
+  - kind: literature
+    label: "Iseki Y et al. (2018) A new method for evaluating tumor-infiltrating lymphocytes (TILs) in colorectal cancer using hematoxylin and eosin (H-E)-stained tumor sections. PLOS ONE 13:e0192744 (CC BY 4.0); Fig. 1 via Wikimedia Commons"
+    url: "https://doi.org/10.1371/journal.pone.0192744"
+    note: "Commons file https://commons.wikimedia.org/wiki/File:Examples_of_the_evaluation_of_tumor_infiltrating_lymphocytes.png (1850 x 1402 px). tils-stromal: the \"50%\" panel, crop x 120-720, y 800-1400 (600 px square, label box left out), resized to 320 px, JPEG quality 45."
+  - kind: website
+    label: "Mikael Häggström, \"Histopathology of granuloma of colonic mucosa\" (non-necrotising granuloma, Crohn's disease, H&E), CC0, Wikimedia Commons"
+    url: "https://commons.wikimedia.org/wiki/File:Histopathology_of_granuloma_of_colonic_mucosa.jpg"
+    note: "Original 1465 x 1313 px. granuloma: crop x 137-1237, y 137-1237 (1100 px square), resized to 320 px, JPEG quality 45."
+  - kind: literature
+    label: "Schumacher TN, Thommen DS (2022) Tertiary lymphoid structures in cancer. Science 375:eabf9419"
     url: "https://doi.org/10.1126/science.abf9419"
   - kind: literature
-    label: "Sautès-Fridman et al. (2019) Tertiary lymphoid structures in the era of cancer immunotherapy. Nat Rev Cancer 19:307-325"
+    label: "Sautès-Fridman C et al. (2019) Tertiary lymphoid structures in the era of cancer immunotherapy. Nat Rev Cancer 19:307-325"
     url: "https://doi.org/10.1038/s41568-019-0144-6"
-  - kind: synthetic
-    label: "Synthetic panels drawn in code; placeholders until the lab provides real multiplex images"
+  - kind: literature
+    label: "Väyrynen JP et al. (2014) Characteristics and significance of colorectal cancer associated lymphoid reaction. Int J Cancer 134:2126-2135 (Crohn's-like reaction aggregates as TLS)"
+    url: "https://doi.org/10.1002/ijc.28533"
+  - kind: literature
+    label: "Schürch CM et al. (2020) Coordinated cellular neighborhoods orchestrate antitumoral immunity at the colorectal cancer invasive front. Cell 182:1341-1359 (Crohn's-like reaction patients with abundant TLS vs diffuse inflammatory infiltration)"
+    url: "https://doi.org/10.1016/j.cell.2020.07.005"
+  - kind: literature
+    label: "Pagán AJ, Ramakrishnan L (2018) The formation and function of granulomas. Annu Rev Immunol 36:639-665"
+    url: "https://doi.org/10.1146/annurev-immunol-032712-100022"
 review:
   drafted_by: "Claude (draft)"
   reviewed_by: []
   notes: >-
-    Synthetic panels are crude. Replace with real multiplex images covering TLS maturation
-    stages (early aggregates vs primary/secondary follicle-like), germinal centres in
-    secondary lymphoid organs (decoy or not, depending on the prompt), and immune infiltrates.
-    Verify both DOIs.
+    Real images replacing the synthetic multiplex panels (the generator images are gone). Stain change: I found
+    no single openly licensed set of multiplex images with both TLS and clearly non-TLS fields. Hayashi et al.
+    2023 (CC BY 4.0, checked on the Europe PMC record PMC10241865; Fig. 1 has no third-party credit) gives three
+    author-staged TLS in H&E, so the round is now H&E throughout (prompt explains the stain), which keeps the
+    panels comparable. Decoys come from other sources: Commons (Nephron, CC BY-SA 3.0; Häggström, CC0) and Iseki
+    et al. 2018 (PLOS ONE, CC BY 4.0, via Commons). Licences read from the Commons API (extmetadata) and file
+    pages on 2026-12-05. CC BY-SA 3.0 tiles must stay CC BY-SA 3.0 as adapted, which the credit says. Labels:
+    the three Hayashi tiles are the authors' own classification (E-TLS, PFL-TLS, SFL-TLS, confirmed with CD21 and
+    CD23 IHC); tls-crohn-like, stroma-sparse and tils-intraepithelial rely on the uploader's (a pathologist's)
+    description of the whole image, and the crops are my choice: please confirm that the crop for tls-crohn-like
+    shows one of the reaction's aggregates (the pale centre reads as a germinal centre) and that the
+    stroma-sparse crop really has no aggregate. Tiers by visual difficulty: classic follicle with germinal
+    centre tier 1; Crohn's-like aggregate (lower magnification, elongated) and primary follicle-like (dense
+    round cluster, no germinal centre) tier 2; early TLS (loose aggregate) tier 3, which some experts might
+    call a "lymphoid aggregate" rather than a TLS; it follows the E-TLS stage of the maturation scheme used by
+    Hayashi et al. and others, but drop it if the group disagrees. Decoys: stromal and intraepithelial TILs and
+    immune-poor stroma are firmly not TLS by definition; the granuloma is the look-alike nodule. Possible tells:
+    the three Hayashi tiles share a colour balance and all are valid, so a player could learn the source style;
+    magnification also varies (fields roughly 0.35 to 1 mm). Earlier options checked and not used: Frontiers
+    Immunol 2022 (EBV gastric cancer, CC BY) H&E panels have arrows on every panel, Frontiers Immunol 2021
+    (melanoma 7-colour mIHC, CC BY) shows TLS only, and idr0073 (CD3/CD20 duplex IHC, CC BY 4.0) has pale whole
+    slides that IDR could not render. A secondary lymphoid organ decoy was left out, as the brief allows it only
+    with an explicit prompt.

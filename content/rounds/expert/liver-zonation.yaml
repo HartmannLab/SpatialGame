@@ -1,0 +1,118 @@
+# Drafted by Claude (2026-12-05) for round 8 (Expert plan row #17).
+# Only zonation markers replicated across classic histochemistry, mouse single-cell/spatial and human studies.
+# Needs review by a group member before it ships.
+id: liver-zonation
+mode: expert
+type: pick
+status: draft
+topics: [tissue-architecture, liver, zonation, metabolism]
+prompt:
+  en: "In the mammalian liver lobule (mouse and human; for CYP3A4, human), which of these genes are expressed mainly by pericentral hepatocytes, around the central vein?"
+candidates:
+  - id: glul
+    label: { en: "GLUL (glutamine synthetase)" }
+    valid: true
+    tier: 1
+    note: { en: "The gold-standard pericentral marker: only the few hepatocyte layers around the central vein express it, mopping up the ammonia that escaped the periportal urea cycle." }
+  - id: cyp2e1
+    label: { en: "CYP2E1" }
+    valid: true
+    tier: 1
+    note: { en: "Pericentral (extending into midzonal) P450 that metabolises ethanol and paracetamol: one reason toxic damage starts around the central vein." }
+  - id: cyp1a2
+    label: { en: "CYP1A2" }
+    valid: true
+    tier: 2
+    note: { en: "Another pericentral P450, zonated in both mouse and human single-cell data." }
+  - id: axin2
+    label: { en: "AXIN2" }
+    valid: true
+    tier: 2
+    note: { en: "A Wnt/β-catenin target. Wnt ligands from central-vein endothelium switch on the pericentral programme, and AXIN2 reads it out." }
+  - id: cyp3a4
+    label: { en: "CYP3A4" }
+    valid: true
+    tier: 3
+    note: { en: "The main drug-metabolising P450 of the human liver, highest in pericentral hepatocytes (immunostaining and human single-cell atlases)." }
+  - id: cps1
+    label: { en: "CPS1" }
+    valid: false
+    note: { en: "Carbamoyl-phosphate synthetase 1, first step of the urea cycle: periportal, the mirror image of glutamine synthetase." }
+  - id: pck1
+    label: { en: "PCK1 (PEPCK)" }
+    valid: false
+    note: { en: "The rate-limiting enzyme of gluconeogenesis, a textbook periportal function in the oxygen-rich zone 1." }
+  - id: hal
+    label: { en: "HAL (histidase)" }
+    valid: false
+    note: { en: "Histidine ammonia-lyase: amino acid catabolism, periportal in both mouse and human." }
+  - id: sds
+    label: { en: "SDS (serine dehydratase)" }
+    valid: false
+    note: { en: "Gluconeogenic amino acid breakdown, a periportal landmark conserved between mouse and human." }
+  - id: gls2
+    label: { en: "GLS2 (liver glutaminase)" }
+    valid: false
+    note: { en: "Periportal: it frees ammonia from glutamine to feed the urea cycle, while glutamine synthetase scavenges what is left downstream." }
+reveal:
+  en: "Hepatocytes divide labour along the porto-central axis. Oxygen-rich periportal blood and Wnt signals from the central vein set the gradient: periportal hepatocytes run gluconeogenesis (PCK1), the urea cycle (CPS1) and amino acid catabolism (HAL, SDS, GLS2), while pericentral ones express glutamine synthetase, Wnt targets such as AXIN2 and drug-metabolising P450s (CYP2E1, CYP1A2, CYP3A4). GLUL and CYP2E1 are the usual landmarks for zonation in spatial data."
+sources:
+  - kind: literature
+    label: "Jungermann K & Kietzmann T (1996) Zonation of parenchymal and nonparenchymal metabolism in liver. Annu Rev Nutr 16:179-203"
+    url: "https://doi.org/10.1146/annurev.nu.16.070196.001143"
+  - kind: literature
+    label: "Häussinger D (1990) Nitrogen metabolism in liver: structural and functional organization and physiological relevance. Biochem J 267:281-290 (periportal glutaminase and urea cycle, perivenous glutamine synthetase)"
+    url: "https://doi.org/10.1042/bj2670281"
+  - kind: literature
+    label: "Kietzmann T (2017) Metabolic zonation of the liver: the oxygen gradient revisited. Redox Biol 11:622-630"
+    url: "https://doi.org/10.1016/j.redox.2017.01.012"
+  - kind: literature
+    label: "Ben-Moshe S & Itzkovitz S (2019) Spatial heterogeneity in the mammalian liver. Nat Rev Gastroenterol Hepatol 16:395-410"
+    url: "https://doi.org/10.1038/s41575-019-0134-x"
+  - kind: literature
+    label: "Paris J & Henderson NC (2022) Liver zonation, revisited. Hepatology 76:1219-1230 (human pericentral CYP3A4, ADH4, GLUL, BCHE; periportal HAL, CPS1, HMGCS1)"
+    url: "https://doi.org/10.1002/hep.32408"
+  - kind: literature
+    label: "Halpern KB et al. (2017) Single-cell spatial reconstruction reveals global division of labour in the mammalian liver. Nature 542:352-356"
+    url: "https://doi.org/10.1038/nature21065"
+  - kind: literature
+    label: "Benhamouche S et al. (2006) Apc tumor suppressor gene is the 'zonation-keeper' of mouse liver. Dev Cell 10:759-770"
+    url: "https://doi.org/10.1016/j.devcel.2006.03.015"
+  - kind: literature
+    label: "Wang B et al. (2015) Self-renewing diploid Axin2+ cells fuel homeostatic renewal of the liver. Nature 524:180-185 (pericentral Axin2 expression)"
+    url: "https://doi.org/10.1038/nature14863"
+  - kind: literature
+    label: "MacParland SA et al. (2018) Single cell RNA sequencing of human liver reveals distinct intrahepatic macrophage populations. Nat Commun 9:4383 (HAL, PCK1, CPS1 in a periportal hepatocyte cluster; CYP3A4 in a zone-3 cluster)"
+    url: "https://doi.org/10.1038/s41467-018-06318-7"
+  - kind: literature
+    label: "Aizarani N et al. (2019) A human liver cell atlas reveals heterogeneity and epithelial progenitors. Nature 572:199-204 (GLUL central; CYP1A2, CYP2E1 central/midzonal; PCK1, CPS1 periportal)"
+    url: "https://doi.org/10.1038/s41586-019-1373-2"
+  - kind: literature
+    label: "Brosch M et al. (2018) Epigenomic map of human liver reveals principles of zonated morphogenic and metabolic control. Nat Commun 9:4150 (GLUL, CYP2E1, SDS conserved with mouse; AXIN2 zonated; periportal HAL, GLS2)"
+    url: "https://doi.org/10.1038/s41467-018-06611-5"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New expert round (round 8, plan row #17). Every candidate's zone is supported by classic
+    histochemistry or reviews plus single-cell or microdissection data; DOIs checked on Crossref and
+    the human statements checked in the full texts of Aizarani 2019, MacParland 2018, Brosch 2018 and
+    Paris & Henderson 2022 (Europe PMC, 2026-12-05). The prompt says "human or mouse" because AXIN2's
+    pericentral pattern is best documented in mouse (Brosch 2018 also finds it zonated in human), and
+    CYP3A4 is a human gene (zone 3 in MacParland 2018 and in the clusters cited by Paris & Henderson).
+    Decoys are periportal in both species (CPS1, PCK1, HAL, SDS; GLS2 in rat and human). Tiers: GLUL
+    and CYP2E1 are the landmarks of every liver spatial dataset (1); CYP1A2 and AXIN2 need solid
+    working knowledge of zonation (2); CYP3A4 zonation is hepatology or pharmacology knowledge (3).
+    Weights 10+10+25+25+50: a typical expert with GLUL, CYP2E1 and CYP1A2 banks about 40%. Points to
+    check: (1) CYP2E1 and CYP1A2 extend into the midzone in human data ("central/midzonal" in
+    Aizarani), which still makes them pericentral rather than periportal; (2) Aizarani et al. note
+    only limited conservation of zonation between mouse and human overall, so only landmark genes
+    reported in both (or explicitly framed as human) were used. Rejected: OAT, RHBG, LECT2, CYP2F2
+    (mainly rodent data), LGR5 and TBX3 (low expression; fine as harder answers if the group wants a
+    second tier-3 item), ALB, ARG1 and ASS1 (graded or less clear in human), E-cadherin (periportal
+    in mouse; human evidence less consistent).
+    Round 8 fact-check (2026-12-05): prompt now reads "mammalian liver lobule (mouse and human; for
+    CYP3A4, human)", so every candidate's species basis is explicit. Periportal HAL is supported in
+    mouse by Halpern 2017 and in human by MacParland 2018 (periportal cluster with HAL, PCK1, CPS1),
+    Paris & Henderson 2022 (HAL, CPS1, HMGCS1) and Brosch 2018 (HAL and GLS2 periportal, from human
+    microdissection); source labels now say so. No new citations.

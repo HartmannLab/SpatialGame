@@ -2,7 +2,7 @@
 // Multi mode: name as many as you can before time runs out; distinct answers add up towards par.
 import type { NameRoundT, TierT } from "../content/schema";
 import { matchAnswer } from "../game/match";
-import { scoreName, scoreNameMulti, TIER_POINTS } from "../game/scoring";
+import { multiAnswerPoints, multiPointsSoFar, nameAnswerPoints, scoreName, scoreNameMulti } from "../game/scoring";
 import { lt, t } from "../i18n";
 import { h } from "../ui/dom";
 import { moodFor, replay, type RoundOutcome } from "./common";
@@ -24,7 +24,7 @@ function answerList(round: NameRoundT, found: number[]): HTMLElement {
     if (!idx.length) continue;
     idx.sort((a, b) => Number(mine.has(b)) - Number(mine.has(a)));
     const shown = idx.slice(0, Math.max(SHOWN_PER_TIER, idx.filter((i) => mine.has(i)).length));
-    const line = h("p", { class: `tier-line tier-${tier}` }, h("span", { class: "tier-tag" }, `${t(`tier.${tier}`)} · ${TIER_POINTS[tier]}`), " ");
+    const line = h("p", { class: `tier-line tier-${tier}` }, h("span", { class: "tier-tag" }, round.multi ? t(`tier.${tier}`) : `${t(`tier.${tier}`)} · ${nameAnswerPoints(tier)}`), " ");
     shown.forEach((i, k) => line.append(k ? ", " : "", mine.has(i) ? h("strong", { class: "found" }, round.answers[i].canonical) : round.answers[i].canonical));
     if (idx.length > shown.length) line.append(` ${t("name.more", { n: idx.length - shown.length })}`);
     el.append(line);
@@ -101,7 +101,8 @@ export function playName(round: NameRoundT, mount: HTMLElement): Promise<RoundOu
       if (m.kind === "wrong") return reject(lt(round.wrong[m.index].note));
       if (m.kind === "none") return reject(t("name.notFound"));
       const a = round.answers[m.index];
-      const msg = t("name.accepted", { answer: a.canonical, tier: t(`tier.${a.tier}`), points: TIER_POINTS[a.tier] });
+      const gain = round.multi ? multiAnswerPoints(round, a.tier) : nameAnswerPoints(a.tier);
+      const msg = t("name.accepted", { answer: a.canonical, tier: t(`tier.${a.tier}`), points: gain });
       if (!round.multi) {
         found.push(m.index);
         end(msg, true);
@@ -109,7 +110,7 @@ export function playName(round: NameRoundT, mount: HTMLElement): Promise<RoundOu
       }
       if (found.includes(m.index)) return reject(t("name.already"));
       found.push(m.index);
-      points += TIER_POINTS[a.tier];
+      points = multiPointsSoFar(round, found);
       feedback.textContent = msg;
       const chip = h("span", { class: `chip tier-${a.tier}` }, a.canonical);
       chips.prepend(chip);

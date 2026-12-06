@@ -1,5 +1,6 @@
 # Drafted by Claude (2026-12-04) from the user's seed (CD14, CD68, CD163, ARG1...).
 # Canonical = HGNC symbol; aliases from HGNC (fetched 2026-12-04) plus common CD and protein names.
+# Round 8 (2026-12-05): retiered by how commonly each marker is used in spatial, IHC and IF panels.
 # Needs review by a group member before it ships.
 id: myeloid-markers
 mode: expert
@@ -7,88 +8,91 @@ type: name
 status: draft
 topics: [immunology, markers, myeloid]
 prompt:
-  en: "Name a marker you would use to identify myeloid cells or a myeloid subpopulation."
+  en: "Name a marker you would use to identify human myeloid cells, or a myeloid subpopulation, in tissue."
 time_limit_s: 25
 answers:
-  # --- tier 1: what most people say ---
+  # --- tier 1: the first markers most people name; common in myeloid IHC, multiplex IF and IMC panels ---
   - canonical: "CD68"
     aliases: ["macrosialin"]
     tier: 1
     note: { en: "Lysosomal pan-macrophage marker; also in monocytes and DCs, and at low levels in some non-immune cells." }
-  - canonical: "CD14"
-    aliases: []
-    tier: 1
-    note: { en: "Classical (CD14++) monocytes and many macrophages." }
   - canonical: "CD163"
     aliases: []
     tier: 1
     note: { en: "Haemoglobin-haptoglobin scavenger receptor on monocytes and macrophages, often read as 'M2-like' or resident." }
+  - canonical: "CD14"
+    aliases: []
+    tier: 1
+    note: { en: "Classical (CD14++) monocytes and many macrophages." }
   - canonical: "ITGAM"
     aliases: ["CD11b", "Mac-1", "CR3", "integrin alpha M"]
     tier: 1
     note: { en: "CD11b: monocytes, macrophages and granulocytes, but also NK cells and some lymphocytes." }
+  - canonical: "ITGAX"
+    aliases: ["CD11c"]
+    tier: 1
+    note: { en: "CD11c: dendritic cells and many macrophages (alveolar ones are bright); also some B and NK cells." }
+  - canonical: "MRC1"
+    aliases: ["CD206", "mannose receptor"]
+    tier: 1
+    note: { en: "CD206: 'M2-like' and resident macrophages, some DCs, and also liver sinusoidal and lymphatic endothelium." }
+  # --- tier 2: well known, common in panels, or the standard stain for one myeloid lineage ---
+  - canonical: "HLA-DRA"
+    aliases: ["HLA-DR", "MHC-II", "MHCII", "MHC class II"]
+    tier: 2
+    note: { en: "MHC-II on monocytes, macrophages and DCs (low on MDSCs), but also on B cells and activated T cells." }
   - canonical: "CD33"
     aliases: ["Siglec-3"]
-    tier: 1
+    tier: 2
     note: { en: "Pan-myeloid, including progenitors; a staple of MDSC panels (with low HLA-DR)." }
-  # --- tier 2: monocytes and macrophages ---
   - canonical: "FCGR3A"
-    aliases: ["CD16", "CD16a", "FcγRIIIa"]
+    aliases: ["CD16", "CD16a", "FcγRIIIa", "FcgRIIIa"]
     tier: 2
     note: { en: "CD16a marks non-classical and intermediate monocytes and some macrophages, but also NK cells. Neutrophils carry the sister CD16b (FCGR3B)." }
+  - canonical: "FCGR1A"
+    aliases: ["CD64", "FcγRI", "FcgRI"]
+    tier: 2
+    note: { en: "CD64: monocytes and macrophages; induced on neutrophils in sepsis." }
   - canonical: "CSF1R"
     aliases: ["CD115", "M-CSFR", "M-CSF-R", "c-fms"]
     tier: 2
     note: { en: "Receptor for M-CSF and IL-34: monocytes, macrophages and microglia." }
-  - canonical: "CCR2"
-    aliases: ["CD192"]
+  - canonical: "AIF1"
+    aliases: ["Iba1"]
     tier: 2
-    note: { en: "Classical monocytes heading into inflamed tissue; also some T cells." }
-  - canonical: "CX3CR1"
-    aliases: ["fractalkine receptor"]
-    tier: 2
-    note: { en: "Non-classical monocytes, microglia and some macrophages; also NK and some T cells." }
+    note: { en: "Iba1: the go-to microglia stain, also on other macrophages." }
   - canonical: "LYZ"
     aliases: ["lysozyme"]
     tier: 2
     note: { en: "A top monocyte and macrophage transcript in scRNA-seq; also made by Paneth cells." }
   - canonical: "S100A8"
-    aliases: ["MRP8", "calgranulin A", "calprotectin"]
+    aliases: ["MRP8", "calgranulin A", "calprotectin", "S100A8/A9"]
     tier: 2
     note: { en: "Neutrophils and monocytes. Pairs with S100A9 to form calprotectin." }
   - canonical: "S100A9"
     aliases: ["MRP14", "calgranulin B", "MAC387"]
     tier: 2
     note: { en: "Neutrophils and monocytes; MAC387 is a classic antibody against it." }
-  - canonical: "MRC1"
-    aliases: ["CD206", "mannose receptor"]
-    tier: 2
-    note: { en: "CD206: 'M2-like' and resident macrophages, some DCs, and also liver sinusoidal and lymphatic endothelium." }
-  - canonical: "FCGR1A"
-    aliases: ["CD64", "FcγRI"]
-    tier: 2
-    note: { en: "CD64: monocytes and macrophages; induced on neutrophils in sepsis." }
   - canonical: "TREM2"
     aliases: []
     tier: 2
     note: { en: "Lipid-associated macrophages, many TAMs and microglia." }
-  - canonical: "AIF1"
-    aliases: ["Iba1"]
+  - canonical: "CD209"
+    aliases: ["DC-SIGN"]
     tier: 2
-    note: { en: "Iba1: the go-to microglia stain, also on other macrophages." }
-  - canonical: "SPI1"
-    aliases: ["PU.1"]
+    note: { en: "DC-SIGN: monocyte-derived DCs and some macrophages." }
+  - canonical: "SIGLEC1"
+    aliases: ["CD169", "sialoadhesin"]
     tier: 2
-    note: { en: "PU.1: master transcription factor of the myeloid lineage, but B cells express it too." }
-  - canonical: "HLA-DRA"
-    aliases: ["HLA-DR"]
+    note: { en: "CD169: sinus macrophages in lymphoid organs; interferon-inducible on monocytes." }
+  - canonical: "CD86"
+    aliases: ["B7-2"]
     tier: 2
-    note: { en: "MHC-II on monocytes, macrophages and DCs (low on MDSCs), but also on B cells and activated T cells." }
-  - canonical: "ITGAX"
-    aliases: ["CD11c"]
+    note: { en: "Co-stimulatory on DCs, monocytes and macrophages, but also on activated B cells." }
+  - canonical: "CD80"
+    aliases: ["B7-1", "B7.1"]
     tier: 2
-    note: { en: "CD11c: dendritic cells and many macrophages (alveolar ones are bright); also some B and NK cells." }
-  # --- tier 2: granulocytes and mast cells ---
+    note: { en: "Co-stimulatory B7-1 on activated DCs and macrophages (a common 'M1-like' panel marker, with CD86), but also on activated B cells." }
   - canonical: "MPO"
     aliases: ["myeloperoxidase"]
     tier: 2
@@ -102,7 +106,7 @@ answers:
     tier: 2
     note: { en: "CD15 is the Lewis X glycan made by FUT4: neutrophils and eosinophils (and Reed-Sternberg cells)." }
   - canonical: "ARG1"
-    aliases: ["arginase 1"]
+    aliases: ["arginase 1", "arginase"]
     tier: 2
     note: { en: "In humans mainly neutrophils and PMN-MDSCs (in mice, a classic M2 macrophage marker); also hepatocytes." }
   - canonical: "KIT"
@@ -113,7 +117,35 @@ answers:
     aliases: ["tryptase", "mast cell tryptase"]
     tier: 2
     note: { en: "Mast cell tryptase: the go-to mast cell marker." }
-  # --- tier 3: specialist subpopulation markers ---
+  - canonical: "CCR2"
+    aliases: ["CD192"]
+    tier: 2
+    note: { en: "Classical monocytes heading into inflamed tissue; also some T cells." }
+  - canonical: "CX3CR1"
+    aliases: ["fractalkine receptor"]
+    tier: 2
+    note: { en: "Non-classical monocytes, microglia and some macrophages; also NK and some T cells." }
+  - canonical: "SPI1"
+    aliases: ["PU.1"]
+    tier: 2
+    note: { en: "PU.1: master transcription factor of the myeloid lineage, but B cells express it too." }
+  - canonical: "SPP1"
+    aliases: ["osteopontin", "OPN"]
+    tier: 2
+    note: { en: "SPP1+ TAMs and fibrosis-associated macrophages; also epithelia and bone cells." }
+  - canonical: "C1QA"
+    aliases: ["C1q"]
+    tier: 2
+    note: { en: "Complement C1q: hallmark of tissue-resident and C1Q+ tumour-associated macrophages." }
+  - canonical: "C1QB"
+    aliases: []
+    tier: 2
+    note: { en: "Complement C1q: hallmark of tissue-resident and C1Q+ tumour-associated macrophages." }
+  - canonical: "C1QC"
+    aliases: []
+    tier: 2
+    note: { en: "Complement C1q: hallmark of tissue-resident and C1Q+ tumour-associated macrophages." }
+  # --- tier 3: harder to recall; mostly single-cell transcriptomics or subtype-specific markers ---
   - canonical: "FCN1"
     aliases: ["ficolin-1"]
     tier: 3
@@ -126,26 +158,10 @@ answers:
     aliases: ["SCARA2"]
     tier: 3
     note: { en: "Scavenger receptor of alveolar, marginal-zone and some tumour-associated macrophages." }
-  - canonical: "C1QA"
-    aliases: []
-    tier: 3
-    note: { en: "Complement C1q: hallmark of tissue-resident and C1Q+ tumour-associated macrophages." }
-  - canonical: "C1QB"
-    aliases: []
-    tier: 3
-    note: { en: "Complement C1q: hallmark of tissue-resident and C1Q+ tumour-associated macrophages." }
-  - canonical: "C1QC"
-    aliases: []
-    tier: 3
-    note: { en: "Complement C1q: hallmark of tissue-resident and C1Q+ tumour-associated macrophages." }
   - canonical: "APOE"
     aliases: ["apolipoprotein E"]
     tier: 3
     note: { en: "Lipid-handling TAM and microglia marker in scRNA-seq, but astrocytes and hepatocytes make lots of it too." }
-  - canonical: "SPP1"
-    aliases: ["osteopontin", "OPN"]
-    tier: 3
-    note: { en: "SPP1+ TAMs and fibrosis-associated macrophages; also epithelia and bone cells." }
   - canonical: "FOLR2"
     aliases: ["folate receptor beta"]
     tier: 3
@@ -154,10 +170,6 @@ answers:
     aliases: []
     tier: 3
     note: { en: "Perivascular resident macrophages, but also lymphatic and liver sinusoidal endothelium." }
-  - canonical: "SIGLEC1"
-    aliases: ["CD169", "sialoadhesin"]
-    tier: 3
-    note: { en: "CD169: sinus macrophages in lymphoid organs; interferon-inducible on monocytes." }
   - canonical: "CD5L"
     aliases: []
     tier: 3
@@ -174,10 +186,6 @@ answers:
     aliases: []
     tier: 3
     note: { en: "Efferocytosis receptor; with CD64, a classic way to tell macrophages from DCs." }
-  - canonical: "CD209"
-    aliases: ["DC-SIGN"]
-    tier: 3
-    note: { en: "DC-SIGN: monocyte-derived DCs and some macrophages." }
   - canonical: "P2RY12"
     aliases: ["P2Y12"]
     tier: 3
@@ -186,15 +194,10 @@ answers:
     aliases: []
     tier: 3
     note: { en: "Tells microglia apart from infiltrating macrophages." }
-  - canonical: "CD86"
-    aliases: ["B7-2"]
-    tier: 3
-    note: { en: "Co-stimulatory on DCs, monocytes and macrophages, but also on activated B cells." }
   - canonical: "ANPEP"
     aliases: ["CD13", "aminopeptidase N"]
     tier: 3
     note: { en: "CD13: pan-myeloid in flow cytometry, but also kidney and gut epithelium and fibroblasts." }
-  # --- tier 3: dendritic cells ---
   - canonical: "CD1C"
     aliases: ["BDCA-1"]
     tier: 3
@@ -228,12 +231,11 @@ answers:
     tier: 3
     note: { en: "Mature, migratory 'mregDCs', e.g. in tumours and lymph nodes." }
   - canonical: "FCER1A"
-    aliases: ["FcεRIα"]
+    aliases: ["FcεRIα", "FceRIa"]
     tier: 3
     note: { en: "High-affinity IgE receptor alpha: mast cells, basophils and cDC2." }
-  # --- tier 3: neutrophils and MDSCs ---
   - canonical: "FCGR3B"
-    aliases: ["CD16b", "FcγRIIIb"]
+    aliases: ["CD16b", "FcγRIIIb", "FcgRIIIb"]
     tier: 3
     note: { en: "The neutrophil CD16 isoform (GPI-anchored)." }
   - canonical: "ELANE"
@@ -260,7 +262,6 @@ answers:
     aliases: ["LOX-1"]
     tier: 3
     note: { en: "LOX-1: proposed marker of PMN-MDSCs in human cancer; also on endothelium." }
-  # --- tier 3: mast cells, basophils, eosinophils ---
   - canonical: "TPSB2"
     aliases: []
     tier: 3
@@ -274,7 +275,7 @@ answers:
     tier: 3
     note: { en: "Chymase marks connective-tissue-type (MC-TC) mast cells." }
   - canonical: "MS4A2"
-    aliases: ["FcεRIβ", "FCER1B"]
+    aliases: ["FcεRIβ", "FCER1B", "FceRIb"]
     tier: 3
     note: { en: "FcεRI beta chain: mast cells and basophils." }
   - canonical: "HDC"
@@ -312,7 +313,7 @@ answers:
 wrong:
   - text: "PTPRC"
     aliases: ["CD45", "LCA"]
-    note: { en: "CD45 is on all immune cells, so it is not specific to myeloid cells." }
+    note: { en: "CD45 is on all leukocytes, so it is not specific to myeloid cells." }
   - text: "CD3E"
     aliases: ["CD3", "CD3e"]
     note: { en: "That's the T-cell marker! Myeloid cells don't carry the CD3 complex." }
@@ -322,14 +323,11 @@ wrong:
   - text: "MS4A1"
     aliases: ["CD20"]
     note: { en: "CD20 is a B-cell marker." }
-  - text: "NCAM1"
-    aliases: ["CD56"]
-    note: { en: "CD56 is the classic NK-cell marker (plus some T cells). A small CD56+ monocyte subset exists, but CD56 won't find myeloid cells for you." }
-  - text: "EPCAM"
-    aliases: ["CD326"]
-    note: { en: "An epithelial marker: great for finding tumour cells, not myeloid ones." }
+  - text: "pan-cytokeratin"
+    aliases: ["pan-CK", "panCK", "cytokeratin", "AE1/AE3"]
+    note: { en: "Cytokeratins mark epithelial and tumour cells: the usual tumour channel in spatial panels, not a myeloid marker." }
 reveal:
-  en: "Myeloid cells include monocytes, macrophages, dendritic cells, granulocytes and mast cells. Few markers are exclusive, so spatial panels combine several, such as CD68 with CD163, or CD14 with CD16."
+  en: "Myeloid cells include monocytes, macrophages, dendritic cells, granulocytes and mast cells. Tiers follow how readily a marker comes to mind, guided by how often it appears in tissue panels: CD68, CD163, CD14, CD11b, CD11c and CD206 are common in multiplex immunofluorescence and imaging mass cytometry panels, while the rarest answers mostly come from single-cell transcriptomics or subtype-specific work. Few markers are exclusive, so panels combine several, such as CD68 with CD163, or CD14 with CD16."
 sources:
   - kind: database
     label: "HGNC: approved symbols, alias and previous symbols (CC0), fetched 2026-12-04"
@@ -352,12 +350,42 @@ sources:
   - kind: literature
     label: "Veglia, Sanseviero & Gabrilovich (2021) Myeloid-derived suppressor cells in the era of increasing myeloid cell diversity. Nat Rev Immunol 21:485-498"
     url: "https://doi.org/10.1038/s41577-020-00490-y"
+  - kind: literature
+    label: "Tan WCC et al. (2020) Overview of multiplex immunohistochemistry/immunofluorescence techniques in the era of cancer immunotherapy. Cancer Commun 40:135-153"
+    url: "https://doi.org/10.1002/cac2.12023"
+  - kind: literature
+    label: "Hickey JW et al. (2022) Spatial mapping of protein composition and tissue organization: a primer for multiplexed antibody-based imaging. Nat Methods 19:284-295"
+    url: "https://doi.org/10.1038/s41592-021-01316-y"
+  - kind: literature
+    label: "Schürch CM et al. (2020) Coordinated cellular neighborhoods orchestrate antitumoral immunity at the colorectal cancer invasive front. Cell 182:1341-1359 (CODEX panel with CD68, CD163, CD11b, CD11c, CD206, CD15, HLA-DR)"
+    url: "https://doi.org/10.1016/j.cell.2020.07.005"
+  - kind: literature
+    label: "Komohara Y, Jinushi M & Takeya M (2014) Clinical significance of macrophage heterogeneity in human malignant tumors. Cancer Sci 105:1-8 (CD68, CD163, CD204 in tumour IHC)"
+    url: "https://doi.org/10.1111/cas.12314"
+  - kind: literature
+    label: "Collin M & Bigley V (2018) Human dendritic cell subsets: an update. Immunology 154:3-20"
+    url: "https://doi.org/10.1111/imm.12888"
+  - kind: literature
+    label: "Bennett ML et al. (2016) New tools for studying microglia in the mouse and human CNS. PNAS 113(12) (TMEM119 as a microglia-specific marker)"
+    url: "https://doi.org/10.1073/pnas.1525528113"
+  - kind: literature
+    label: "Gautier EL et al. (2012) Gene-expression profiles and transcriptional regulatory pathways that underlie the identity and diversity of mouse tissue macrophages. Nat Immunol 13:1118-1128 (MERTK and CD64 as core macrophage markers)"
+    url: "https://doi.org/10.1038/ni.2419"
+  - kind: literature
+    label: "Galli SJ, Gaudenzio N & Tsai M (2020) Mast cells in inflammation and disease: recent progress and ongoing concerns. Annu Rev Immunol 38:49-77"
+    url: "https://doi.org/10.1146/annurev-immunol-071719-094903"
+  - kind: literature
+    label: "Rosenberg HF, Dyer KD & Foster PS (2013) Eosinophils: changing perspectives in health and disease. Nat Rev Immunol 13:9-22"
+    url: "https://doi.org/10.1038/nri3341"
+  - kind: literature
+    label: "Cowland JB & Borregaard N (2016) Granulopoiesis and granules of human neutrophils. Immunol Rev 273:11-28"
+    url: "https://doi.org/10.1111/imr.12440"
 review:
   drafted_by: "Claude (draft)"
   reviewed_by: []
   notes: >-
     Not a truly closed list: valid markers missing here are simply "not recognised", so
-    add any your group uses (e.g. CD80, CD36, MAFB, VCAN, MS4A7, IRF8, NOS2). CD4 is left
+    add any your group uses (e.g. CD36, MAFB, VCAN, MS4A7, IRF8, NOS2). CD4 is left
     out entirely on purpose (human monocytes/macrophages express it). pDC markers (CLEC4C,
     LILRA4, IL3RA) left out because pDC lineage (myeloid vs lymphoid) is debated. Calls to
     confirm: "calprotectin" is accepted as an alias of S100A8 although it is the S100A8/A9
@@ -367,3 +395,29 @@ review:
     but CD56+ monocytes exist (note says so). Dropped ambiguous aliases: MBP (clashes with
     myelin basic protein), EPO (erythropoietin), NE, AIM, MER. Tiers: tier 1 = CD68, CD14,
     CD163, ITGAM, CD33; tier 2 vs 3 split is a judgement call.
+    Round 8 balance (2026-12-05): retiered by how commonly each marker is used in spatial, IHC and IF
+    panels (multiplex IF, imaging mass cytometry, CODEX-type cyclic imaging, in situ panels), as a proxy
+    for how readily an expert names it. Tier 1 (40 points) = the six staples of almost every myeloid
+    panel: CD68, CD163, CD14, CD11b (ITGAM), CD11c (ITGAX, up from 2) and CD206 (MRC1, up from 2). Tier 2
+    (70) = common in panels or the standard stain for one lineage: CD33 (down from 1: a flow-cytometry and
+    MDSC staple, less used in tissue), HLA-DR, CD16, CD64, CSF1R, Iba1, lysozyme, S100A8/A9, TREM2, CD209
+    (up from 3), CD169 (up from 3), CD86 (up from 3), MPO, CD66b, CD15, ARG1, CD117 and tryptase. Tier 3
+    (100) = rarely in protein panels: scRNA-seq signatures (FCN1, C1Q, APOE, SPP1, FOLR2...), CCR2 and
+    CX3CR1 (down from 2: mostly mouse or flow markers), PU.1 (down from 2), DC subset, microglia,
+    neutrophil-subset, mast-cell and eosinophil granule markers. Added CD80 (tier 2, alongside CD86; also
+    on activated B cells). Full score stays reachable for a strong expert (any tier-3 answer); a typical
+    expert who says CD68 gets 40. The exact tier 2/3 boundary remains a judgement call: reviewers who run
+    panels should move markers they use routinely (e.g. CD169, CD204, LAMP3 in TLS studies) up a tier.
+    Round 8 fact-check (2026-12-05): prompt now says "human" and "in tissue" (mouse-only markers such as
+    F4/80, Ly6G, Ly6C, Gr-1 are therefore not expected; human ADGRE1 is mainly on eosinophils). Removed
+    two contestable wrong answers: EpCAM (Langerhans cells express it, and the round accepts CD1A and
+    CD207) and CD56 (a CD56+ monocyte subset exists); added pan-cytokeratin as the epithelial wrong
+    answer. Tiers now follow human recall difficulty, with panel frequency as a guide: SPP1, C1QA/B/C,
+    CCR2, CX3CR1 and PU.1 moved 3 -> 2 because experts recall them easily from single-cell and TAM
+    literature. Added aliases MHC-II/MHCII/MHC class II (HLA-DRA), C1q (C1QA), S100A8/A9 (S100A8),
+    arginase (ARG1) and ASCII Fc spellings (FcgRIIIa, FcgRI, FceRIa, FcgRIIIb, FceRIb). Added sources
+    for DC subsets (Collin & Bigley 2018), microglia (Bennett 2016), macrophage core markers (Gautier
+    2012), mast cells (Galli 2020), eosinophils (Rosenberg 2013) and neutrophil granules (Cowland &
+    Borregaard 2016); DOIs checked on Crossref. The set is not fully closed: valid markers outside the
+    list score as "not recognised". The group should decide whether that is acceptable for a Name it
+    round or whether to extend the list.

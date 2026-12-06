@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { PALETTE, TEXT_SPRITES } from "../src/art/sprites";
 import { dailyPick, dateKey } from "../src/game/daily";
 import { matchAnswer, normalizeAnswer } from "../src/game/match";
-import { ladderIndex, resultTile, scoreName, scoreNameMulti, scorePick, scoreSpot, sessionFraction } from "../src/game/scoring";
+import { ladderIndex, multiPar, resultTile, scoreName, scoreNameMulti, scorePick, scoreSpot, sessionFraction } from "../src/game/scoring";
 import { hitTarget, pointInPolygon } from "../src/images/geometry";
 
 const nameRound = {
@@ -42,48 +42,55 @@ describe("scoring", () => {
       { id: "x", valid: false },
     ],
   };
-  it("pick: full marks for all valid answers", () => {
-    expect(scorePick(pick, ["a", "b"], false).fraction).toBe(1);
+  it("every round type is worth the same 100 points (open multi rounds 120)", () => {
+    expect(scorePick(pick, ["a", "b"], false)).toMatchObject({ fraction: 1, points: 100, maxPoints: 100 });
+    expect(scoreName({ id: "n", answers: nameRound.answers }, 2)).toMatchObject({ points: 100, maxPoints: 100 });
+    expect(scoreSpot("s", 1, 1, 1)).toMatchObject({ points: 100, maxPoints: 100 });
+    expect(scoreNameMulti({ id: "m", answers: nameRound.answers, time_limit_s: 15 }, [0, 1, 2])).toMatchObject({ points: 120, maxPoints: 120 });
   });
-  it("pick: a bust halves the round's points", () => {
+  it("pick: rarer finds are worth more, and a bust halves the round", () => {
+    expect(scorePick(pick, ["a"], false).points).toBe(17); // 10 of 60 rarity units
+    expect(scorePick(pick, ["b"], false).points).toBe(83);
     const r = scorePick(pick, ["a", "b", "x"], true);
-    expect(r.points).toBe(30);
+    expect(r.points).toBe(50);
     expect(r.busted).toBe(true);
   });
-  it("name: rare answers are worth more", () => {
-    expect(scoreName({ id: "n", answers: nameRound.answers }, 0).fraction).toBeCloseTo(0.2);
-    expect(scoreName({ id: "n", answers: nameRound.answers }, 2).fraction).toBe(1);
+  it("name: obvious answers still score, rare ones score full", () => {
+    expect(scoreName({ id: "n", answers: nameRound.answers }, 0).points).toBe(40);
+    expect(scoreName({ id: "n", answers: nameRound.answers }, 1).points).toBe(70);
     expect(scoreName({ id: "n", answers: nameRound.answers }, null).points).toBe(0);
   });
-  it("name (multi): distinct answers add up towards par", () => {
-    const round = { id: "m", answers: nameRound.answers, par_points: 100 };
-    expect(scoreNameMulti(round, [0, 1, 1]).points).toBe(35); // duplicates count once
-    expect(scoreNameMulti(round, [0, 1, 2]).fraction).toBe(0.85);
-    expect(scoreNameMulti({ ...round, par_points: 50 }, [0, 1, 2]).fraction).toBe(1); // capped
+  it("name (multi): full score = scoring non-stop at a reasonable pace, not finding every answer", () => {
+    const round = { id: "m", answers: nameRound.answers, time_limit_s: 45 }; // par: 9 tier-1 answers (one every 5 s)
+    expect(multiPar(round)).toBe(9);
+    expect(scoreNameMulti(round, [0, 1, 1]).fraction).toBeCloseTo(2.5 / 9); // duplicates count once; tier 2 counts 1.5×
+    expect(scoreNameMulti(round, [0, 1, 2]).fraction).toBeCloseTo(4.5 / 9); // tier 3 counts 2×
+    expect(scoreNameMulti({ ...round, seconds_per_answer: 9 }, [0, 1, 2]).fraction).toBeCloseTo(4.5 / 5); // slower pace for long answers
   });
   it("spot: score is capped by taps and targets", () => {
     expect(scoreSpot("s", 2, 3, 4).fraction).toBeCloseTo(2 / 3);
-    expect(scoreSpot("s", 1, 1, 1).fraction).toBe(1);
   });
   it("gives themed emojis per round", () => {
-    const r = (fraction: number, busted = false) => ({ roundId: "x", type: "pick" as const, points: 0, maxPoints: 1, fraction, busted });
+    const r = (fraction: number, busted = false) => ({ roundId: "x", type: "pick" as const, points: 0, maxPoints: 100, fraction, busted });
     expect([r(1), r(0.5), r(0.1), r(0), r(0.3, true)].map(resultTile).join("")).toBe("🧬🔬🫁🌍💥");
   });
-  it("maps session score onto the ladder", () => {
-    expect(ladderIndex(0, 15)).toBe(0);
-    expect(ladderIndex(1, 15)).toBe(14);
-    expect(ladderIndex(0.43, 15)).toBe(6);
+  it("session score is the share of all available points; the deepest zoom needs ~96%", () => {
+    const r = (fraction: number, maxPoints = 100) => ({ roundId: "x", type: "pick" as const, points: 0, maxPoints, fraction });
+    expect(sessionFraction([r(1), r(0, 120)])).toBeCloseTo(100 / 220);
     expect(sessionFraction([])).toBe(0);
+    expect(ladderIndex(0, 15)).toBe(0);
+    expect(ladderIndex(0.95, 15)).toBe(13);
+    expect(ladderIndex(0.97, 15)).toBe(14);
   });
 });
 
 describe("daily selection", () => {
-  const pool = ["a", "b", "c", "d", "e", "f", "g"].map((id) => ({ id }));
+  const pool = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"].map((id) => ({ id }));
   it("is deterministic and independent of pool order", () => {
     const one = dailyPick(pool, "2026-12-04", "expert").map((r) => r.id);
     const two = dailyPick(pool.slice().reverse(), "2026-12-04", "expert").map((r) => r.id);
     expect(one).toEqual(two);
-    expect(one).toHaveLength(5);
+    expect(one).toHaveLength(7);
   });
   it("changes with the date or the mode", () => {
     const base = dailyPick(pool, "2026-12-04", "expert").map((r) => r.id).join();

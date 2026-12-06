@@ -50,6 +50,12 @@ npm run android:apk    # debug APK (needs JDK 21 + Android SDK; CI does it: .git
 - `src/fonts/`: bundled OFL fonts (Pixelify Sans for display text, Nunito for body text).
 - `src/i18n/en.json`: every UI string. Content text uses `{ en: ... }` maps.
 
+## Versioning
+
+- `package.json` holds `0.X.Y`, and it's shown in the menu.
+- Bump **X** when game mechanics or the engine change (scoring, round types, sessions, UI flow).
+- Bump **Y** for minor changes or question-database updates.
+
 ## Hard constraints
 
 These are all in `docs/decisions.md`.

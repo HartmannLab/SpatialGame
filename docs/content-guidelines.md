@@ -50,6 +50,41 @@ Spatial omics matters because of what it shows about health and disease, so the 
 - **Decoys:** must be unambiguous to an expert in that subfield. Invented names are allowed only after checking that no real tool or product uses them.
 - **Reveals:** neutral notes, with no character narration.
 
+## Balance (round 8, 2026-12-05)
+
+No single round has to sit at the centre of every axis below. The **pool** must be balanced, per mode and across modes. `docs/round-plan.md` tracks it.
+
+### Specifics vs general knowledge
+
+- Prefer understanding over name-dropping. When a concept is what matters, ask about the concept or the family, not each variant.
+  - Example: knowing that FISH-based methods read RNA by imaging is enough. Don't list osmFISH, MERFISH and seqFISH+ as separate candidates.
+  - Group variants into one candidate ("FISH-based methods, e.g. MERFISH, seqFISH"), or ask about the principle.
+- Rounds that are naturally about names (markers, technologies, tools) are fine, but they should be a minority. Aim for about a third of each mode's rounds. Within them, favour names a practitioner actually uses or meets.
+
+### Expert means expert humans, not expert systems
+
+- Ask about well-established knowledge: mechanisms, principles and findings replicated across many studies, found in reviews, textbooks or consensus guidelines. Not results from a single paper, and not exhaustive literature recall across every disease.
+- **Decoys must be established as false**, repeatedly, in the literature: not merely "not reported", and not "absent from what I read". If an expert could say "actually, there is evidence for that", it's not a decoy. Drop it, or rephrase the prompt so it's unambiguous.
+- Source claims with reviews or consensus papers where possible. A single primary paper is a weak basis for a valid answer and never enough for a decoy.
+
+### Scoring within and between rounds
+
+- Every round is worth the same (100 points). "Name as many as you can" rounds are worth 120, because they take longer and are less bounded. The code enforces this in `src/game/scoring.ts`.
+- In "name as many" rounds, the full 120 means scoring non-stop at a reasonable typing pace (about one answer every 5 s; set `seconds_per_answer` higher for long answers). It does not require finding every answer. Rarer answers count 1.5× (tier 2) or 2× (tier 3).
+- **Images are real**, never synthetic: the synthetic placeholders looked too obvious. Use openly licensed images (see `docs/image-sources.md`).
+- Within a round, rarer answers earn a larger share. A tier-1 answer in a single "Name it" round still earns 40, a tier-2 answer 70.
+- A full score must be reachable in every round by the mode's top player: an expert in the field in Expert mode, player C (BSc) in Education mode. The deepest zoom level then needs nearly full points (about 96% of a 7-round session).
+- Aim for similar average difficulty across rounds, so that a typical 7-round session lands in the same score range whichever rounds are drawn. A round that most target players would ace, or almost no one could score in, needs adjusting.
+
+### Rarity reflects how hard an answer is for a human to come up with
+
+- Tiers measure human recall or recognition difficulty, not raw publication counts:
+  - **Mainstream beats age.** A new but widely discussed technology (e.g. Atera) is more common than an older niche one (e.g. MIBI).
+  - **Field crowding matters.** Spatial proteomics and metabolomics are less crowded than transcriptomics, so their methods are rarer to recall at equal paper counts.
+  - **Superseded methods are rarer.** People forget what was used years ago and then replaced.
+  - **For images, it's visual difficulty that counts.** How hard the pattern is to recognise sets the tier, not how famous the protein is.
+- Publication counts can inform tiers but never decide them alone. Note the reasoning in `review.notes` when it isn't obvious.
+
 ## Both modes
 
 - No company names in player-facing text. Technology and product names are fine.

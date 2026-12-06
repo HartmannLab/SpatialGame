@@ -1,0 +1,131 @@
+# Drafted by Claude (2026-12-05) for round 8 (round-plan Expert #8: well-known error sources in cell segmentation).
+# Needs review by a group member before it ships.
+id: segmentation-pitfalls
+mode: expert
+type: pick
+status: draft
+topics: [quality-control, segmentation, imaging]
+prompt:
+  en: "Which of these are well-known sources of error when assigning molecules to cells in imaging-based spatial data?"
+candidates:
+  - id: misassignment
+    label: { en: "Transcripts from neighbours assigned to the wrong cell" }
+    valid: true
+    tier: 1
+    note: { en: "Imperfect boundaries let transcripts spill into adjacent cells, creating mixed profiles such as 'T cells' expressing epithelial genes." }
+  - id: nuclear-only
+    label: { en: "Nuclear stain only: cytoplasm guessed by expansion" }
+    valid: true
+    tier: 1
+    note: { en: "With only DAPI, masks are nuclei grown by a fixed distance, which misses cytoplasm in big cells and crosses into neighbours in dense tissue." }
+  - id: under-segmentation
+    label: { en: "Touching cells merged into one (under-segmentation)" }
+    valid: true
+    tier: 1
+    note: { en: "Dense tissue such as lymphoid aggregates or tumour nests produces merged masks with doublet-like profiles." }
+  - id: over-segmentation
+    label: { en: "Large or odd-shaped cells split (over-segmentation)" }
+    valid: true
+    tier: 2
+    note: { en: "Big cells such as adipocytes, megakaryocytes or muscle fibres can be cut into several 'cells', each with part of the profile." }
+  - id: section-plane
+    label: { en: "Cells only partly inside the section" }
+    valid: true
+    tier: 2
+    note: { en: "A 5–10 µm section cuts through 3D cells, so many are fragments: fewer transcripts, sometimes no nucleus in the plane." }
+  - id: processes
+    label: { en: "Thin processes (e.g. neurons, glia) missed by masks" }
+    valid: true
+    tier: 3
+    note: { en: "Compact masks miss axons, dendrites and glial processes, so their transcripts end up unassigned or in other cells." }
+  - id: domain-shift
+    label: { en: "Models trained on other tissues or stains" }
+    valid: true
+    tier: 3
+    note: { en: "Deep-learning segmenters generalise only as far as their training data: a new tissue, stain or magnification often needs retraining or fine-tuning." }
+  - id: membrane-stain
+    label: { en: "Adding a membrane stain to DAPI worsens assignment" }
+    valid: false
+    note: { en: "The opposite: membrane or cytoplasm markers next to a nuclear stain improve whole-cell segmentation, which is why newer imaging workflows add cell-boundary stains (Greenwald et al. 2022)." }
+  - id: ambient-rna
+    label: { en: "Ambient RNA from lysed cells in droplets" }
+    valid: false
+    note: { en: "A droplet scRNA-seq artefact: free RNA in the cell suspension gets encapsulated with cells. No droplets in imaging-based data." }
+  - id: index-hopping
+    label: { en: "Index hopping between pooled sequencing libraries" }
+    valid: false
+    note: { en: "A sequencer artefact, where reads swap sample indices. Imaging-based data never go through library pooling." }
+  - id: dissociation-stress
+    label: { en: "Dissociation-induced stress genes" }
+    valid: false
+    note: { en: "Enzymatic dissociation induces immediate-early genes in scRNA-seq. Sections are fixed in place, which is one reason to use spatial methods." }
+  - id: spot-averaging
+    label: { en: "Several cells averaged in each 55 µm spot" }
+    valid: false
+    note: { en: "A resolution limit of standard spot arrays, solved by deconvolution. No segmentation is involved." }
+reveal:
+  en: "Segmentation turns transcripts or pixels into cells, and every boundary error moves molecules between cells: merged or split cells, nuclei-only masks, cells cut by the section plane, missed processes, and models that do not transfer to new tissues. Droplet, sequencer and dissociation artefacts belong to other technologies."
+sources:
+  - kind: literature
+    label: "Petukhov et al. (2022) Cell segmentation in imaging-based spatial transcriptomics (Baysor). Nat Biotechnol 40:345-354"
+    url: "https://doi.org/10.1038/s41587-021-01044-w"
+  - kind: literature
+    label: "Greenwald et al. (2022) Whole-cell segmentation of tissue images with human-level performance using large-scale data annotation and deep learning (Mesmer). Nat Biotechnol 40:555-565"
+    url: "https://doi.org/10.1038/s41587-021-01094-0"
+  - kind: literature
+    label: "Stringer et al. (2021) Cellpose: a generalist algorithm for cellular segmentation. Nat Methods 18:100-106"
+    url: "https://doi.org/10.1038/s41592-020-01018-x"
+  - kind: literature
+    label: "Pachitariu & Stringer (2022) Cellpose 2.0: how to train your own model. Nat Methods 19:1634-1641"
+    url: "https://doi.org/10.1038/s41592-022-01663-4"
+  - kind: literature
+    label: "Marco Salas et al. (2025) Optimizing Xenium In Situ data utility by quality assessment and best-practice analysis workflows. Nat Methods 22:813-823"
+    url: "https://doi.org/10.1038/s41592-025-02617-2"
+  - kind: website
+    label: "OSTA, imaging-based quality control chapter: cells are slices through a 3D system, so counts track segmented area"
+    url: "https://bioconductor.org/books/release/OSTA/pages/img-quality-control.html"
+  - kind: literature
+    label: "Atta et al. (2024) Gene count normalization in single-cell imaging-based spatially resolved transcriptomics (cell volume normalisation for partially imaged cells). Genome Biol 25:153"
+    url: "https://doi.org/10.1186/s13059-024-03303-w"
+  - kind: literature
+    label: "Bressan, Battistoni & Hannon (2023) The dawn of spatial omics. Science 381:eabq4964"
+    url: "https://doi.org/10.1126/science.abq4964"
+  - kind: literature
+    label: "Young & Behjati (2020) SoupX removes ambient RNA contamination from droplet-based single-cell RNA sequencing data. GigaScience 9:giaa151"
+    url: "https://doi.org/10.1093/gigascience/giaa151"
+  - kind: literature
+    label: "Costello et al. (2018) Characterization and remediation of sample index swaps by non-redundant dual indexing on massively parallel sequencing platforms. BMC Genomics 19:332"
+    url: "https://doi.org/10.1186/s12864-018-4703-0"
+  - kind: literature
+    label: "van den Brink et al. (2017) Single-cell sequencing reveals dissociation-induced gene expression in tissue subpopulations. Nat Methods 14:935-936"
+    url: "https://doi.org/10.1038/nmeth.4437"
+  - kind: literature
+    label: "Ståhl et al. (2016) Visualization and analysis of gene expression in tissue sections by spatial transcriptomics. Science 353:78-82"
+    url: "https://doi.org/10.1126/science.aaf2403"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New expert round (round-plan Expert #8). Valid answers are the error sources discussed in
+    segmentation method papers (Baysor, Mesmer, Cellpose) and in the Xenium best-practice
+    benchmark; decoys are real, well-documented artefacts of other technologies (droplets,
+    sequencers, dissociation, spot arrays), so each is firmly not a segmentation error. Tiers:
+    misassignment, nuclei-only masks and merged cells are what most of the field would say (1);
+    split large cells and partial cells in the section plane need solid working knowledge (2);
+    missed processes and domain shift of trained models are specialist (3). Points to check:
+    (1) the section-plane point (2D sections of 3D cells) is widely discussed but I did not pin
+    it to one consensus sentence: a reviewer should confirm a citation (e.g. the Baysor paper
+    discussion or a review); (2) "index hopping" is a decoy because imaging-based data are not
+    pooled for sequencing; true for in situ readouts, and the prompt says imaging-based.
+    11 candidates: 7 valid (weights 10+10+10+25+25+50+50), 4 decoys. DOIs checked on Crossref
+    (2026-12-05) except Pachitariu & Stringer 2022 (Cellpose 2.0), checked separately.
+    Round 8 fact-check (2026-12-05): prompt now asks about errors "when assigning molecules to
+    cells", which covers boundary errors, partial cells and missed processes alike. The round
+    was judged too easy by elimination (all decoys were other technologies' artefacts), so an
+    on-topic, firmly false decoy was added: "Adding a membrane stain to DAPI worsens
+    assignment" (contradicted by Greenwald et al. 2022, where membrane or cytoplasm channels
+    enable accurate whole-cell segmentation, and by the move of imaging workflows to
+    boundary stains). The section-plane item now has sources: the OSTA imaging QC
+    chapter ("cells represent a slice through a 3D system") and Atta et al. 2024 (cell volume
+    normalisation used to account for partially imaged cells). Now 12 candidates: 7 valid,
+    5 decoys. New DOI checked on Crossref.

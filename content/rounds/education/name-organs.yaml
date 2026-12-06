@@ -1,0 +1,306 @@
+# Drafted by Claude (2026-12-05) for the round 8 starting set (Education plan #10).
+# Needs review by a group member before it ships.
+# Closed, curated list: organs named in OpenStax Anatomy and Physiology 2e (organ-system figures and
+# chapters). Parts of an organ are aliases of that organ (colon -> large intestine, cervix -> uterus).
+id: name-organs
+mode: education
+type: name
+status: draft
+topics: [anatomy, scale]
+prompt:
+  en: "Name as many organs of the human body as you can."
+prompt_note:
+  en: "(source: OpenStax Anatomy and Physiology)"
+time_limit_s: 45
+multi: true
+seconds_per_answer: 4
+answers:
+  # --- Tier 1: the organs player A lists first ---
+  - canonical: "Heart"
+    aliases: []
+    tier: 1
+  - canonical: "Brain"
+    aliases: ["cerebrum", "cerebellum", "brainstem", "brain stem", "hypothalamus", "hippocampus"]
+    tier: 1
+  - canonical: "Lungs"
+    aliases: ["lung", "bronchi", "bronchus", "bronchioles", "alveoli", "alveolus"]
+    tier: 1
+  - canonical: "Liver"
+    aliases: []
+    tier: 1
+  - canonical: "Kidneys"
+    aliases: ["kidney"]
+    tier: 1
+  - canonical: "Stomach"
+    aliases: []
+    tier: 1
+  - canonical: "Small intestine"
+    aliases: ["small intestines", "small bowel", "duodenum", "jejunum", "ileum"]
+    tier: 1
+  - canonical: "Large intestine"
+    aliases: ["large intestines", "large bowel", "colon", "caecum", "cecum", "rectum", "anus", "anal canal"]
+    tier: 1
+  - canonical: "Bladder"
+    aliases: ["urinary bladder"]
+    tier: 1
+  - canonical: "Eyes"
+    aliases: ["eye", "eyeball", "eyeballs", "retina", "cornea", "iris", "lens"]
+    tier: 1
+  # --- Tier 2: player B, or slower to come to mind ---
+  - canonical: "Skin"
+    aliases: ["epidermis", "dermis"]
+    tier: 2
+    note: { en: "Your largest organ." }
+  - canonical: "Mouth"
+    aliases: ["oral cavity"]
+    tier: 2
+  - canonical: "Pancreas"
+    aliases: []
+    tier: 2
+  - canonical: "Spleen"
+    aliases: []
+    tier: 2
+  - canonical: "Gallbladder"
+    aliases: ["gall bladder"]
+    tier: 2
+  - canonical: "Oesophagus"
+    aliases: ["esophagus", "gullet", "food pipe"]
+    tier: 2
+  - canonical: "Appendix"
+    aliases: ["vermiform appendix"]
+    tier: 2
+  - canonical: "Thyroid"
+    aliases: ["thyroid gland"]
+    tier: 2
+  - canonical: "Spinal cord"
+    aliases: []
+    tier: 2
+  - canonical: "Tongue"
+    aliases: []
+    tier: 2
+  - canonical: "Ears"
+    aliases: ["ear", "inner ear", "cochlea", "eardrum"]
+    tier: 2
+  - canonical: "Nose"
+    aliases: ["nasal cavity", "nasal passages", "nostrils", "nostril", "sinuses"]
+    tier: 2
+  - canonical: "Teeth"
+    aliases: ["tooth"]
+    tier: 2
+  - canonical: "Trachea"
+    aliases: ["windpipe", "wind pipe"]
+    tier: 2
+  - canonical: "Larynx"
+    aliases: ["voice box", "vocal cords", "adam's apple"]
+    tier: 2
+  - canonical: "Pharynx"
+    aliases: ["throat"]
+    tier: 2
+  - canonical: "Lymph nodes"
+    aliases: ["lymph node", "lymph gland", "lymph glands"]
+    tier: 2
+  - canonical: "Tonsils"
+    aliases: ["tonsil", "adenoids"]
+    tier: 2
+  - canonical: "Pituitary gland"
+    aliases: ["pituitary", "hypophysis"]
+    tier: 2
+  - canonical: "Adrenal glands"
+    aliases: ["adrenal gland", "adrenal", "adrenals", "suprarenal gland", "suprarenal glands"]
+    tier: 2
+  - canonical: "Salivary glands"
+    aliases: ["salivary gland", "parotid gland", "parotid glands", "submandibular gland", "submandibular glands"]
+    tier: 2
+  - canonical: "Ureters"
+    aliases: ["ureter"]
+    tier: 2
+  - canonical: "Urethra"
+    aliases: []
+    tier: 2
+  - canonical: "Uterus"
+    aliases: ["womb", "cervix"]
+    tier: 2
+  - canonical: "Ovaries"
+    aliases: ["ovary"]
+    tier: 2
+  - canonical: "Fallopian tubes"
+    aliases: ["fallopian tube", "uterine tube", "uterine tubes", "oviduct", "oviducts"]
+    tier: 2
+  - canonical: "Testes"
+    aliases: ["testis", "testicle", "testicles", "testicals"]
+    tier: 2
+  - canonical: "Prostate"
+    aliases: ["prostate gland"]
+    tier: 2
+  - canonical: "Breasts"
+    aliases: ["breast", "mammary gland", "mammary glands"]
+    tier: 2
+  - canonical: "Vagina"
+    aliases: []
+    tier: 2
+  - canonical: "Penis"
+    aliases: []
+    tier: 2
+  - canonical: "Clitoris"
+    aliases: []
+    tier: 2
+  # --- Tier 3: player C ---
+  - canonical: "Thymus"
+    aliases: ["thymus gland"]
+    tier: 3
+  - canonical: "Pineal gland"
+    aliases: ["pineal", "pineal body"]
+    tier: 3
+  - canonical: "Parathyroid glands"
+    aliases: ["parathyroid", "parathyroids", "parathyroid gland"]
+    tier: 3
+  - canonical: "Bone marrow"
+    aliases: ["marrow"]
+    tier: 3
+  - canonical: "Placenta"
+    aliases: []
+    tier: 3
+  - canonical: "Epididymis"
+    aliases: ["epididymides"]
+    tier: 3
+  - canonical: "Seminal vesicles"
+    aliases: ["seminal vesicle"]
+    tier: 3
+  - canonical: "Vas deferens"
+    aliases: ["ductus deferens", "sperm duct", "sperm ducts", "vasa deferentia"]
+    tier: 3
+  - canonical: "Bulbourethral glands"
+    aliases: ["bulbourethral gland", "cowper's glands", "cowper's gland"]
+    tier: 3
+wrong:
+  - text: "intestines"
+    aliases: ["intestine", "gut", "guts", "bowel", "bowels"]
+    note: { en: "Two organs! The small intestine or the large intestine? Each one counts." }
+  - text: "bones"
+    aliases: ["bone", "skeleton", "skull"]
+    note: { en: "Bones make up a whole system, the skeleton (206 bones in an adult), so they're not on this list. Try an organ like the spleen!" }
+  - text: "spine"
+    aliases: ["backbone", "vertebrae"]
+    note: { en: "Your spine is a stack of bones, but the spinal cord inside it counts!" }
+  - text: "muscles"
+    aliases: ["muscle"]
+    note: { en: "Muscles make up a whole system, with hundreds of them all over your body, so they're not on this list." }
+  - text: "diaphragm"
+    aliases: []
+    note: { en: "Your main breathing muscle, the dome under your lungs. Muscles are a whole system, so they're not on this list, but the lungs are!" }
+  - text: "blood vessels"
+    aliases: ["blood vessel", "veins", "vein", "arteries", "artery", "capillaries", "aorta"]
+    note: { en: "A huge network that reaches every organ. Together with the heart, it forms the cardiovascular system." }
+  - text: "nerves"
+    aliases: ["nerve", "nervous system"]
+    note: { en: "Nerves form a network all over your body. Its control centres, the brain and the spinal cord, do count!" }
+  - text: "blood"
+    aliases: []
+    note: { en: "Blood is a liquid tissue that flows through every organ, not an organ itself." }
+  - text: "hair"
+    aliases: ["nails", "nail", "fingernails", "toenails"]
+    note: { en: "Hair and nails grow out of the skin and count as parts of it. The skin itself is an organ, though!" }
+  - text: "glands"
+    aliases: ["gland"]
+    note: { en: "Which one? Several glands count here." }
+  - text: "gonads"
+    aliases: ["gonad"]
+    note: { en: "Which ones? The ovaries and the testes both count." }
+  - text: "belly"
+    aliases: ["tummy", "abdomen"]
+    note: { en: "That's a whole region, packed with organs. Which ones are inside?" }
+  - text: "fat"
+    aliases: ["body fat", "adipose tissue"]
+    note: { en: "Fat is a tissue spread all over the body (it even sends out hormones), not a single organ." }
+reveal:
+  - speaker: lumma
+    text: { en: "We counted the organs named in an anatomy textbook, from the heart to the tiny pineal gland. Bones, muscles, nerves and blood vessels are whole systems spread through the body, so they weren't on our list." }
+  - speaker: noly
+    text: { en: "Each organ is a team of tissues with its own job. Earthling researchers are mapping them cell by cell, to see what changes when one gets sick!" }
+sources:
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e, section 1.2: Structural organization of the human body (an organ is an anatomically distinct structure composed of two or more tissue types; organ-system figures 1.4 and 1.5)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-2-structural-organization-of-the-human-body"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e, section 23.1: Overview of the digestive system (pharynx, oesophagus, stomach, small and large intestines; accessory structures: teeth, tongue, salivary glands, liver, gallbladder, pancreas)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-1-overview-of-the-digestive-system"
+  - kind: website
+    label: "NIDDK (NIH): Your digestive system and how it works (the hollow organs of the GI tract are the mouth, esophagus, stomach, small intestine, large intestine and anus)"
+    url: "https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e, section 23.5: The small and large intestines (duodenum, jejunum, ileum; cecum, colon, rectum, anus; the appendix attaches to the cecum)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e, section 22.1: Organs and structures of the respiratory system (nose, pharynx, larynx, trachea, bronchi, lungs)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e, section 21.1: Anatomy of the lymphatic and immune systems (primary lymphoid organs: bone marrow and thymus; secondary lymphoid organs: lymph nodes, spleen and lymphoid nodules; tonsils are lymphoid nodules)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e, section 17.1: An overview of the endocrine system (pituitary, thyroid, parathyroid, adrenal and pineal glands; pancreas; the hypothalamus, thymus, gonads and other organs with endocrine cells; adipose tissue produces hormones)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-1-an-overview-of-the-endocrine-system"
+  - kind: website
+    label: "NCI SEER Training Modules: Components of the urinary system (kidneys, ureters, urinary bladder, urethra)"
+    url: "https://www.training.seer.cancer.gov/anatomy/urinary/components/"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e, section 27.1: Anatomy and physiology of the testicular reproductive system (testes, epididymis, ductus deferens, seminal vesicles, prostate, bulbourethral glands, penis)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-1-anatomy-and-physiology-of-the-testicular-reproductive-system"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e, section 27.2: Anatomy and physiology of the ovarian reproductive system (ovaries, uterine tubes, uterus with the cervix as its narrow inferior portion, vagina, clitoris; breasts as accessory organs)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/27-2-anatomy-and-physiology-of-the-ovarian-reproductive-system"
+  - kind: website
+    label: "Cleveland Clinic: Placenta (a temporary organ that forms in the uterus during pregnancy)"
+    url: "https://my.clevelandclinic.org/health/body/22337-placenta"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e, section 5.2: Accessory structures of the skin (hair, nails, sweat glands, sebaceous glands)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-2-accessory-structures-of-the-skin"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e, section 18.1: An overview of blood (blood is a connective tissue, unique in being fluid)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-1-an-overview-of-blood"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e, section 6.1: The functions of the skeletal system (the adult skeleton has 206 bones)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/6-1-the-functions-of-the-skeletal-system"
+  - kind: literature
+    label: "HuBMAP Consortium (2019) The human body at cellular resolution: the NIH Human Biomolecular Atlas Program. Nature 574:187-192 (mapping organs cell by cell)"
+    url: "https://doi.org/10.1038/s41586-019-1629-x"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New "name as many" round for the round 8 starting set (Education plan #10), the only Education
+    multi round. Selection rule (explained in the reveal): organs named in OpenStax Anatomy and
+    Physiology 2e (definition in 1.2; organ systems in the figures and system chapters), plus the
+    placenta (Cleveland Clinic: "a temporary organ") and the mouth (NIDDK lists it as a hollow GI
+    organ). 51 answers: 10 tier 1, 32 tier 2, 9 tier 3.
+    Parts of an organ are aliases of it, so they never add a second answer: colon, caecum and rectum
+    for the large intestine (OpenStax 23.5 lists them as its regions), duodenum, jejunum and ileum for
+    the small intestine, cervix for the uterus (OpenStax 27.2), bronchi and alveoli for the lungs,
+    brain regions for the brain, retina, cornea, iris and lens for the eyes. Left out as contested or
+    too open (friendly hints in `wrong`, no points): bones, muscles (including the diaphragm), blood
+    vessels and nerves, because each bone or muscle can count as an organ under the textbook
+    definition, which would make the set open-ended; blood (a tissue); hair and nails (skin
+    accessory structures, OpenStax 5.2); fat (adipose tissue, sometimes called an
+    endocrine organ); also not accepted: mesentery, interstitium, fascia, scrotum, vulva. Judgement
+    calls to check: (1) tonsils are accepted (OpenStax counts lymphoid nodules among secondary lymphoid
+    organs, and tonsils are lymphoid nodules); (2) bronchi are aliases of the lungs rather than
+    their own answer; (3) teeth and tongue are accepted (OpenStax 23.1 groups them with the salivary
+    glands as accessory digestive structures; Tortora calls them accessory digestive organs);
+    (4) "throat" is accepted as the pharynx; (5) external genitalia: penis, vagina and clitoris are
+    accepted as tier 2 and listed last in their tier, so the reveal (10 names shown per tier, the
+    player's own first) rarely shows them; reviewers may prefer to drop them (typing them would then
+    simply not score); scrotum and vulva are not accepted. Tiers: tier 1 = the big organs player A
+    lists first (heart, brain, lungs, liver, kidneys, stomach, the two intestines, bladder, eyes);
+    tier 2 = organs a high-school science student knows, or that come to mind more slowly (skin
+    follows body-hierarchy, where it is tier 2; pituitary and adrenal glands are school endocrinology);
+    tier 3 = thymus, pineal, parathyroids, bone marrow (as an organ), placenta and the smaller male
+    reproductive glands and ducts. The "206 bones" hint is for adults (OpenStax 6.1).
+    Round 8 fact-check (2026-12-05): "Mouth" is now accepted (tier 2, alias "oral cavity"), since
+    NIDDK lists it as a hollow organ of the GI tract; the old "doorway rather than an organ" hint is
+    gone. "Anus" and "anal canal" are aliases of the large intestine (OpenStax 23.5 lists the anus
+    as its last region), so they score once with it. "Spine" has its own hint (the spinal cord
+    inside it counts) instead of sharing the bones hint, and the diaphragm has a tailored hint.
+    New aliases: alveolus, nostril, sinuses, vocal cords, adam's apple, submandibular gland(s), the
+    misspelling "testicals", vasa deferentia; new hint for "gonads". Reveal now says "whole
+    systems" rather than "networks". Scoring: `seconds_per_answer: 4` (par 11.25 tier-1
+    equivalents in 45 s), because organ names are short and familiar and the default 5 s let player
+    A reach about 80-90% with 7-8 big organs; now about 60-70%. Tune after playtesting.

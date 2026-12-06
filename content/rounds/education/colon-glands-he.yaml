@@ -1,0 +1,142 @@
+# Drafted by Claude (2026-12-05). Real H&E of normal colon lining with a lymphoid aggregate (Mikael Häggström, CC0,
+# Wikimedia Commons). Original in data/raw/edu-real-images/commons/ (gitignored); game copy is a square crop
+# downscaled to 640 px. Needs review by a group member before it ships.
+id: colon-glands-he
+mode: education
+type: spot
+status: draft
+topics: [histology]
+prompt:
+  en: "A real slice of the lining of the large intestine (colon), stained pink and purple (H&E). The lining is packed with glands, tiny tubes that make slippery mucus. Here they are cut across, so each one looks like a ring. Tap the glands: you have 3 taps."
+prompt_note:
+  en: "Tip: a gland is a neat ring of purple dots (the nuclei of its cells) around a paler, bubbly middle."
+image:
+  src: colon-glands-he/colon-crypts-haggstrom.jpg
+  alt: { en: "H&E micrograph of colon lining: many round rings of purple dots with pale centres scattered over the right and top, a dense purple crowd of small cells at the bottom left, a band of pink fibres, and a pale, nearly empty gap in the middle." }
+  credit: "Mikael Häggström, M.D., \"Histology of subepithelial lymphoid aggregate of the colon\", CC0, via Wikimedia Commons (cropped and resized)"
+  license: CC0-1.0
+  source_url: "https://commons.wikimedia.org/wiki/File:Histology_of_subepithelial_lymphoid_aggregate_of_the_colon.jpg"
+  modified: true
+taps: 3
+targets:
+  - shape: circle
+    cx: 0.148
+    cy: 0.106
+    r: 0.053
+  - shape: circle
+    cx: 0.281
+    cy: 0.086
+    r: 0.05
+  - shape: circle
+    cx: 0.43
+    cy: 0.148
+    r: 0.055
+  - shape: circle
+    cx: 0.613
+    cy: 0.141
+    r: 0.053
+  - shape: circle
+    cx: 0.792
+    cy: 0.055
+    r: 0.058
+  - shape: circle
+    cx: 0.938
+    cy: 0.07
+    r: 0.058
+  - shape: circle
+    cx: 0.727
+    cy: 0.247
+    r: 0.055
+  - shape: circle
+    cx: 0.898
+    cy: 0.269
+    r: 0.061
+  - shape: circle
+    cx: 0.566
+    cy: 0.294
+    r: 0.05
+  - shape: circle
+    cx: 0.375
+    cy: 0.32
+    r: 0.039
+  - shape: circle
+    cx: 0.692
+    cy: 0.414
+    r: 0.053
+  - shape: circle
+    cx: 0.516
+    cy: 0.422
+    r: 0.031
+  - shape: circle
+    cx: 0.797
+    cy: 0.508
+    r: 0.055
+  - shape: circle
+    cx: 0.972
+    cy: 0.469
+    r: 0.044
+  - shape: circle
+    cx: 0.633
+    cy: 0.586
+    r: 0.034
+  - shape: circle
+    cx: 0.503
+    cy: 0.617
+    r: 0.034
+  - shape: circle
+    cx: 0.922
+    cy: 0.633
+    r: 0.058
+  - shape: circle
+    cx: 0.731
+    cy: 0.692
+    r: 0.05
+  - shape: circle
+    cx: 0.919
+    cy: 0.789
+    r: 0.055
+  - shape: circle
+    cx: 0.753
+    cy: 0.891
+    r: 0.034
+  - shape: circle
+    cx: 0.969
+    cy: 0.93
+    r: 0.047
+reveal:
+  - speaker: lumma
+    text: { en: "Each ring is a crypt, a tiny tube in the gut lining. Its pale, bubbly cells make mucus, and stem cells at the bottom of each crypt renew the whole lining every few days." }
+  - speaker: noly
+    text: { en: "And the dense purple crowd at the bottom left? Immune cells standing guard just under the lining, right next to all the microbes that live in your gut!" }
+sources:
+  - kind: website
+    label: "Mikael Häggström, \"Histology of subepithelial lymphoid aggregate of the colon\" (H&E), CC0, Wikimedia Commons file page"
+    url: "https://commons.wikimedia.org/wiki/File:Histology_of_subepithelial_lymphoid_aggregate_of_the_colon.jpg"
+    note: "Original 2730x2042 px. Game copy: crop x 1400-2730, y 0-1330 (1330 px square), downscaled to 640 px JPEG (sips, quality 45, 74 KB)."
+  - kind: literature
+    label: "Barker N (2014) Adult intestinal stem cells: critical drivers of epithelial homeostasis and regeneration. Nat Rev Mol Cell Biol 15:19-33 (crypt-base stem cells; the intestinal lining renews every few days)"
+    url: "https://doi.org/10.1038/nrm3721"
+  - kind: literature
+    label: "Mowat AM, Agace WW (2014) Regional specialization within the intestinal immune system. Nat Rev Immunol 14:667-685 (lymphoid follicles and aggregates in the colon wall, next to the gut microbiota)"
+    url: "https://doi.org/10.1038/nri3738"
+  - kind: textbook
+    label: "Standard histology: colonic mucosa with straight tubular crypts rich in mucus-secreting goblet cells"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New round (round plan #22). Licence verified on the Commons file page (wikitext and API) on 2026-12-05: CC0, own
+    work by Mikael Häggström; credited anyway. The file title says the purple crowd is a subepithelial lymphoid
+    aggregate. I cropped the right part of the original, where crypts are cut across (round rings, about 45 to 75 px
+    on the 640 px copy), keeping part of the lymphoid aggregate, a band of pink fibres (probably muscularis mucosae,
+    not named in the game) and a pale empty gap (oedema or a tissue gap, not named) as areas that are not glands.
+    Annotations are approximate: 21 circles, one per crypt cross-section I could see, drawn by eye on the 640 px
+    copy and checked with an overlay; radii are slightly generous (crypt ring plus a few pixels). Five small rings
+    (r about 0.03 to 0.04, e.g. at x 0.52 y 0.42 and x 0.50 y 0.62) look like crypts cut near their base or at an
+    angle; I included them, please check. Partial crypts cut by the top edge of the crop (around x 0.05 and x 0.3,
+    y < 0.03) are not targets. Different image and author from tumour-tiles (CoRus13) and spot-tumour (Nephron).
+    3 taps among 21 targets, so player A only needs to recognise rings; the dense purple aggregate and the pink band
+    are the traps. Reveal: crypt-base stem cells and renewal every few days (Barker 2014, which gives 4 to 5 days for
+    the intestinal epithelium); immune aggregates in the colon wall next to the microbiota (Mowat and Agace 2014).
+    DOIs checked in Crossref on 2026-12-05. Game copy at 640 px rather than 800 to stay under 80 KB (the spot canvas
+    is 600 px).

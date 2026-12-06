@@ -1,0 +1,89 @@
+# Drafted by Claude (2026-12-05). Real H&E of a reactive lymph node with two secondary follicles (Mikael Häggström,
+# CC0, Wikimedia Commons). Original in data/raw/edu-real-images/commons/ (gitignored); game copy is a square crop
+# downscaled to 640 px. Needs review by a group member before it ships.
+id: lymph-node-zones
+mode: education
+type: spot
+status: draft
+topics: [histology, immunology]
+prompt:
+  en: "A real slice of a lymph node, one of the small bean-shaped immune stations of the body, stained pink and purple (H&E). Each purple dot is a cell, mostly immune cells. Tap the meeting points where immune cells team up to learn how to fight a germ: you have 2 taps."
+prompt_note:
+  en: "Tip: a meeting point is a round ball of tightly packed dark dots, often with a paler centre."
+image:
+  src: lymph-node-zones/reactive-lymph-node-haggstrom.jpg
+  alt: { en: "H&E micrograph of a lymph node: purple tissue made of countless small dark dots; on the right, two large round balls of densely packed dark dots, each with a paler centre, sit against the thin pink outer capsule." }
+  credit: "Mikael Häggström, M.D., \"Histopathology of a reactive lymph node in cholecystitis\", CC0, via Wikimedia Commons (cropped and resized)"
+  license: CC0-1.0
+  source_url: "https://commons.wikimedia.org/wiki/File:Histopathology_of_a_reactive_lymph_node_in_cholecystitis.jpg"
+  modified: true
+taps: 2
+targets:
+  - shape: polygon
+    points:
+      - [0.602, 0.0]
+      - [0.828, 0.0]
+      - [0.867, 0.047]
+      - [0.894, 0.141]
+      - [0.887, 0.234]
+      - [0.856, 0.312]
+      - [0.797, 0.367]
+      - [0.734, 0.388]
+      - [0.672, 0.367]
+      - [0.625, 0.32]
+      - [0.602, 0.25]
+      - [0.594, 0.156]
+      - [0.597, 0.062]
+    label: { en: "Follicle with a germinal centre" }
+  - shape: polygon
+    points:
+      - [0.688, 0.609]
+      - [0.781, 0.602]
+      - [0.852, 0.641]
+      - [0.891, 0.703]
+      - [0.903, 0.797]
+      - [0.894, 0.891]
+      - [0.875, 1.0]
+      - [0.531, 1.0]
+      - [0.539, 0.922]
+      - [0.57, 0.828]
+      - [0.594, 0.734]
+      - [0.625, 0.664]
+    label: { en: "Follicle with a germinal centre" }
+reveal:
+  - speaker: lumma
+    text: { en: "These balls are follicles. In their pale centres, called germinal centres, B cells multiply and practise making better and better antibodies against a germ." }
+  - speaker: noly
+    text: { en: "This node sat next to an inflamed gallbladder, so its meeting points were busy. That's why lymph nodes swell when you're ill: immune cells crowd in!" }
+sources:
+  - kind: website
+    label: "Mikael Häggström, \"Histopathology of a reactive lymph node in cholecystitis\" (H&E; lymph node by the cystic duct in a case of cholecystitis), CC0, Wikimedia Commons file page"
+    url: "https://commons.wikimedia.org/wiki/File:Histopathology_of_a_reactive_lymph_node_in_cholecystitis.jpg"
+    note: "Original 2080x1536 px. Game copy: crop x 544-2080, y 0-1536 (1536 px square), downscaled to 640 px JPEG (sips, quality 38, 76 KB)."
+  - kind: literature
+    label: "Victora GD, Nussenzweig MC (2022) Germinal centers. Annu Rev Immunol 40:413-442 (B cells proliferate and improve their antibodies in germinal centres)"
+    url: "https://doi.org/10.1146/annurev-immunol-120419-022408"
+  - kind: website
+    label: "Cleveland Clinic: Swollen lymph nodes (nodes enlarge when immune cells gather there while the body fights an infection)"
+    url: "https://my.clevelandclinic.org/health/symptoms/15219-swollen-lymph-nodes"
+  - kind: textbook
+    label: "Standard histology: lymph node cortex with primary and secondary follicles (mantle zone and germinal centre), paracortex and capsule"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New round (round plan #25). Licence verified on the Commons file page (wikitext and API) on 2026-12-05: CC0, own
+    work by Mikael Häggström; credited anyway. The author describes it as a reactive lymph node by the cystic duct in
+    cholecystitis (8 mm). I chose an H&E so this round differs from the expert lymph-node-architecture round, which
+    uses HPA immunohistochemistry. I also considered "Histopathology of reactive follicular hyperplasia" (Smith and
+    Carroll 2012, CC BY 3.0, many germinal centres) but it is blurry and carries an arrow from the original figure.
+    The crop keeps the two secondary follicles against the capsule (right) and diffuse paracortex (left).
+    Annotations are approximate: two polygons around the whole follicles (dark mantle plus pale germinal centre),
+    both cut by the image edge (top and bottom), drawn by eye on the 640 px copy and checked with an overlay. Not a
+    target, please check: a darker band at the left middle (about x 0.25-0.5, y 0.5-0.65) without a pale centre,
+    which I read as paracortex or a tangentially cut area, not a clear follicle. Prompt: "meeting points" is the
+    plain-language word for follicles; the tip tells player A what they look like. 2 taps for 2 targets; an easy
+    round, which suits player A. Reveal: germinal centres from the Victora and Nussenzweig 2022 review (DOI checked
+    in Crossref); swelling from immune cells gathering in nodes from the Cleveland Clinic page (checked 2026-12-05).
+    Noly's "inflamed gallbladder" follows the author's description (cholecystitis). Game copy at 640 px rather than
+    800 to stay under 80 KB (the spot canvas is 600 px).

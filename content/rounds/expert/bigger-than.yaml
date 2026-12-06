@@ -1,5 +1,5 @@
 # Drafted by Claude (2026-12-04) from the user's seed (BioNumbers-based size comparisons).
-# Every size is from BioNumbers (bionumbers.hms.harvard.edu); BNIDs checked on 2026-12-04.
+# Round 8 (2026-12-05): only items with direct, well-established sizes (BioNumbers, textbook or direct measurement).
 # Needs review by a group member before it ships.
 id: bigger-than
 mode: expert
@@ -10,38 +10,34 @@ prompt:
   en: "Which of these are larger than a 55 µm Visium spot? Compare each one's longest dimension (diameter, or length for long cells)."
 candidates:
   - id: human-oocyte
-    label: { en: "A human oocyte" }
+    label: { en: "A mature human egg (oocyte at ovulation)" }
     valid: true
     tier: 1
-    note: { en: "About 120 µm across at the Graafian stage: the largest human cell by volume (BNID 102187)." }
+    note: { en: "About 120 µm across by the time it is ovulated: the largest human cell by volume (BNID 102187). Resting primordial oocytes are much smaller, around 30-40 µm." }
   - id: spine-to-toe-neuron
     label: { en: "A motor neuron reaching the big toe (axon included)" }
     valid: true
     tier: 1
     note: { en: "Up to about 1 m from the base of the spine to the foot: the longest human cells (BNID 104901)." }
-  - id: islet
-    label: { en: "A pancreatic islet of Langerhans" }
+  - id: muscle-fibre
+    label: { en: "A skeletal muscle fibre (one multinucleated cell)" }
+    valid: true
+    tier: 1
+    note: { en: "Up to 100 µm wide and centimetres long (up to about 30 cm): one fibre crosses hundreds of spots." }
+  - id: glomerulus
+    label: { en: "A kidney glomerulus (adult human)" }
     valid: true
     tier: 2
-    note: { en: "Mean diameter about 130 µm, more than twice the width of a spot (BNID 109970)." }
-  - id: alveolus
-    label: { en: "A lung alveolus" }
-    valid: true
-    tier: 2
-    note: { en: "Mean volume about 4.2 million µm³, i.e. roughly 200 µm across if it were a sphere (BNID 101477)." }
-  - id: adipocyte
-    label: { en: "A human white fat cell (adipocyte)" }
+    note: { en: "About 200 µm across on average (110-276 µm in one stereology study of adult kidneys): even the smallest is twice a spot." }
+  - id: pacinian
+    label: { en: "A Pacinian (lamellar) corpuscle" }
     valid: true
     tier: 3
-    note: { en: "Mean volumes of 470,000 (omental) to 660,000 µm³ (subcutaneous) mean about 95-110 µm across: a single fat cell can fill a whole spot (BNID 107668)." }
+    note: { en: "An onion-like pressure receptor in the deep dermis and other tissues, typically about 1 mm long and up to several millimetres: often visible to the naked eye." }
   - id: alveolar-macrophage
     label: { en: "A human alveolar macrophage" }
     valid: false
     note: { en: "Big for an immune cell, but only about 21 µm across (BNID 103565)." }
-  - id: neuron-soma
-    label: { en: "The cell body of a vasopressin neuron (hypothalamus)" }
-    valid: false
-    note: { en: "These are large neurons, yet the soma is only about 15 × 25 µm: the length is all in the axon (BNID 103017)." }
   - id: hela
     label: { en: "A HeLa cell (in suspension)" }
     valid: false
@@ -49,13 +45,13 @@ candidates:
   - id: neutrophil
     label: { en: "A neutrophil" }
     valid: false
-    note: { en: "About 8.4 µm across (BNID 100510)." }
+    note: { en: "About 8-12 µm across (BNID 100510: 8.4 µm in suspension; a little wider on a blood smear)." }
   - id: red-blood-cell
     label: { en: "A red blood cell" }
     valid: false
     note: { en: "About 7.8 µm across and 2 µm thick: dozens fit in one spot (BNID 100509)." }
 reveal:
-  en: "A 55 µm Visium spot is wider than most single cells (often 10-20 µm), so each spot usually mixes several cells and needs deconvolution. But oocytes, fat cells, islets and alveoli rival or dwarf it, and one neuron can be a metre long."
+  en: "A 55 µm Visium spot is wider than most single cells (often 10-20 µm), so each spot usually mixes several cells and needs deconvolution. But mature eggs and glomeruli are wider than a spot, Pacinian corpuscles reach millimetres, and muscle fibres and motor neurons are centimetres to a metre long."
 sources:
   - kind: website
     label: "Space Ranger glossary: Visium v1/v2 capture areas with ~5,000 barcoded spots, 55 µm in diameter, 100 µm apart"
@@ -66,21 +62,18 @@ sources:
   - kind: database
     label: "BioNumbers BNID 104901: length of a neuron from the base of the spine to the big toe, up to 1 m (Fletcher & Theriot 2004)"
     url: "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=104901"
-  - kind: database
-    label: "BioNumbers BNID 109970: mean diameter of a human islet of Langerhans, 130 µm (Rorsman & Braun 2013)"
-    url: "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=109970"
-  - kind: database
-    label: "BioNumbers BNID 101477: volume of a human alveolus, 4.2 × 10^6 µm³ (Ochs et al. 2004)"
-    url: "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=101477"
-  - kind: database
-    label: "BioNumbers BNID 107668: volume of human fat cells, 469,000 µm³ omental and 660,000 µm³ subcutaneous (Livingston et al. 1984)"
-    url: "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=107668"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e, 10.2 Skeletal Muscle: fibres with diameters up to 100 µm and lengths up to 30 cm (CC BY 4.0)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-2-skeletal-muscle"
+  - kind: literature
+    label: "Samuel T et al. (2007) Applicability of the glomerular size distribution coefficient in assessing human glomerular volume: the Weibel and Gomez method revisited. J Anat 210:578-582 (mean glomerular diameter 201 ± 28 µm, range 110-276 µm)"
+    url: "https://doi.org/10.1111/j.1469-7580.2007.00715.x"
+  - kind: literature
+    label: "Cobo R et al. (2021) The human cutaneous sensory corpuscles: an update. J Clin Med 10:227 (Pacinian corpuscles: large ovoid formations up to 5 × 3 mm)"
+    url: "https://doi.org/10.3390/jcm10020227"
   - kind: database
     label: "BioNumbers BNID 103565: diameter of a human alveolar macrophage, 21.2 µm (Krombach et al. 1997)"
     url: "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=103565"
-  - kind: database
-    label: "BioNumbers BNID 103017: diameter of a vasopressin neuron soma in the human supraoptic nucleus, 19.7 µm mean (14.8 × 24.6 µm) (Ishunina & Swaab 1999)"
-    url: "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=103017"
   - kind: database
     label: "BioNumbers BNID 108873: diameter of HeLa cells 4 days after seeding, ~15 µm (Luciani et al. 2001)"
     url: "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=108873"
@@ -101,21 +94,31 @@ review:
   reviewed_by: []
   notes: >-
     Reference: a standard Visium (v1/v2) spot, 55 µm in diameter (Visium HD and the 11 mm
-    CytAssist slides are not meant). Every candidate size has a BNID; items without one
-    were skipped (hepatocyte: BNIDs conflict, 18 µm HepG2 vs "large liver cells 50-100 µm";
-    megakaryocyte: BNIDs conflict, 19 µm vs ~100 µm before platelet release; human sperm:
-    BNID 106851 models it as a 40 µm cylinder, but total length with tail is often quoted
-    at 50-60 µm, too close to call; hair: 15-120 µm, too variable; cardiomyocyte: rat data
-    only). Derived numbers to check: the alveolus "~200 µm across" is a sphere-equivalent
-    diameter from BNID 101477's volume (4.2 × 10^6 µm³; BNID 115524's surface area gives a
-    similar order), and the adipocyte 95-110 µm is a sphere-equivalent diameter from BNID
-    107668, which comes from a study of insulin receptors in obesity (Livingston 1984), so
-    the volumes may reflect obese subjects; lean human adipocytes are smaller but usually
-    still wider than 55 µm, which is why the adipocyte is valid at tier 3 (valid answers
-    may be subtle; only decoys must be unarguable). HeLa: BNID 108873 is a Coulter-type
-    diameter of rounded cells; spread adherent HeLa cells can reach ~30-40 µm in length,
-    still below 55 µm, hence "(in suspension)" in the label. The vasopressin neuron soma
-    pairs with the spine-to-toe neuron on purpose (soma vs whole cell). The oocyte note's
-    "largest human cell by volume" is standard textbook knowledge (BNID 102187 gives only
-    the diameter). The reveal's "often 10-20 µm" cites BNID 100432 (cultured cells); tissue
-    cells vary.
+    CytAssist slides are not meant). Round 8 balance (2026-12-05): kept only items whose size is
+    measured directly and well established, with every valid answer at least about twice the spot
+    (or tiny next to it, for decoys), so nothing hinges on a borderline value. Dropped: the alveolus
+    (its "~200 µm" was a sphere-equivalent diameter derived from a volume, BNID 101477), the white
+    adipocyte (sphere-equivalent from volumes in a study of obese subjects; human adipocytes range from
+    about 20 to 200 µm, so not a clean answer either way) and the vasopressin neuron soma (a single
+    study, and a deliberately tricky pair with the long neuron). Added: the skeletal muscle fibre
+    (tier 1, textbook: up to 100 µm wide and up to 30 cm long), the adult human glomerulus (tier 2,
+    ~200 µm; direct profile measurements in other cohorts give about 100-185 µm for the largest
+    cross-section, still well above 55 µm) and the Pacinian corpuscle (tier 3, ~1 mm, often quoted
+    as visible to the naked eye; the review cited gives up to 5 × 3 mm). Rejected again: the
+    cardiomyocyte (human ventricular myocytes are ~140 µm long in isolated-cell studies, e.g. Gerdes
+    et al. 1992 Circulation 86:426, but textbook ranges start near 50 µm and atrial cells are
+    shorter), the megakaryocyte and the hepatocyte (conflicting values), human sperm (50-60 µm with
+    tail, too close), hair (too variable). HeLa: BNID 108873 is a Coulter-type diameter of rounded
+    cells; spread adherent HeLa cells reach ~30-40 µm, still below 55 µm, hence "(in suspension)".
+    Neutrophil: 8.4 µm in suspension (BNID 100510), 10-12 µm on smears; either way far below a spot.
+    The oocyte note's "largest human cell by volume" is standard textbook knowledge. The reveal's
+    "often 10-20 µm" cites BNID 100432 (cultured cells); tissue cells vary. Tier weights 10+10+10+25+
+    25+50: a typical expert who takes the three tier-1 answers and the islet banks about 40%; a strong
+    expert who knows glomerular and Pacinian sizes gets the full score.
+    Round 8 fact-check (2026-12-05): the oocyte label now says "a mature human egg (oocyte at
+    ovulation)", since most oocytes in the ovary are primordial (about 30-40 µm, smaller than a spot);
+    the note says so. Dropped the pancreatic islet: the 130 µm mean (BNID 109970) is volume-weighted,
+    and by number many human islets are under 60 µm, so it was not clean either way. Removed "in the
+    sartorius" from the muscle-fibre note. Tier weights now 10+10+10+25+50 (105): a typical expert
+    with the three tier-1 answers and the glomerulus banks about half; the full score needs the
+    Pacinian corpuscle too.

@@ -195,3 +195,22 @@ Append-only. Each entry gives a date, the decision, and why. If a decision chang
   - a 512 px store icon in `design/icons/`
 
   Other candidates stay available in the designer page `/icons.html`.
+
+## 2026-12-05: Round 8: balancing the pool
+
+- **The APK works on Android** (icon, notch fix, v0.4 content).
+- **Fair scoring:**
+  - Every round is worth 100 points; "name as many" rounds 120 (longer, less bounded).
+  - Rarity weights decide the share within a round. A single "Name it" answer earns 40, 70 or 100 by tier.
+  - A session's score is the share of all available points, so the deepest zoom needs about 96%: nearly full points in Expert, or BSc-level play in Education.
+- **Sessions:** 7 rounds, for both Daily and Quick play.
+- **Balance rules,** now in `content-guidelines.md`:
+  - Prefer general knowledge to name-dropping: group variants, e.g. "FISH-based methods". Name rounds stay a minority.
+  - Expert mode is for expert humans: well-established mechanisms, not single-paper findings or exhaustive literature recall.
+  - Decoys must be repeatedly established as false, not merely "not reported".
+  - Rarity tracks human difficulty: mainstream beats age (Atera vs MIBI), less crowded fields (proteomics, metabolomics) are rarer, superseded methods are rarer, and images are tiered by visual difficulty rather than protein fame.
+- **Starting set:** 25 rounds per mode, planned in `docs/round-plan.md`, then reviewed one by one.
+- **"Name as many" scoring:** the full 120 means scoring non-stop at a reasonable typing pace, about one answer every 5 s, not finding every answer. Rarer answers count 1.5× or 2×.
+- **No synthetic images:** the synthetic placeholders looked too obvious. All image rounds move to real, openly licensed images.
+- **`mito-proteins-many` is parked** in `content/parked/` (not loaded) until its source is settled.
+- **Versioning:** `0.X.Y`. Bump X for mechanics or engine changes, Y for minor changes or question-database updates. This batch is 0.5.0, because scoring and session length changed.

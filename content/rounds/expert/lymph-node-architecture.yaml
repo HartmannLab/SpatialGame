@@ -1,0 +1,83 @@
+# Drafted by Claude (2026-12-05). Real image: Human Protein Atlas tissue immunohistochemistry (CC BY 4.0).
+# Original in data/raw/expert-lymph-node/ (gitignored); game copy is a square crop downscaled to 640 px.
+# Needs review by a group member before it ships.
+id: lymph-node-architecture
+mode: expert
+type: spot
+status: draft
+topics: [tissue-architecture, immunology, histology]
+prompt:
+  en: "Immunohistochemistry of a human lymph node. Brown (DAB) marks the cells that express one lymphocyte lineage marker, either a B-cell or a T-cell marker; blue is a haematoxylin counterstain of all nuclei. Tap the T-cell zone (paracortex)."
+prompt_note:
+  en: "The capsule and the fat around the node are at the lower right. (source: Human Protein Atlas)"
+image:
+  src: lymph-node-architecture/ms4a1-lymph-node.jpg
+  alt: { en: "Round tissue core of a lymph node stained brown and blue: large solid brown areas at the left, bottom and right edges, a wide blue area with scattered brown cells in the upper middle, and a thin pale capsule with fat at the lower right." }
+  credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+  license: CC-BY-4.0
+  source_url: "https://v26.proteinatlas.org/ENSG00000156738-MS4A1/tissue/lymph+node"
+  modified: true
+taps: 1
+targets:
+  - shape: polygon
+    points:
+      - [0.40, 0.05]
+      - [0.55, 0.045]
+      - [0.66, 0.10]
+      - [0.71, 0.19]
+      - [0.70, 0.30]
+      - [0.66, 0.40]
+      - [0.62, 0.47]
+      - [0.57, 0.55]
+      - [0.51, 0.62]
+      - [0.45, 0.66]
+      - [0.38, 0.645]
+      - [0.31, 0.59]
+      - [0.26, 0.54]
+      - [0.19, 0.51]
+      - [0.14, 0.47]
+      - [0.14, 0.36]
+      - [0.18, 0.24]
+      - [0.25, 0.14]
+      - [0.32, 0.08]
+    label: { en: "T-cell zone (paracortex)" }
+reveal:
+  en: "The brown marker is CD20 (MS4A1), so brown means B cells. B cells pack into dense, sharply bounded follicles in the outer cortex, just under the capsule (left, bottom and right here). The T-cell zone is the paracortex: the wide, loosely bounded CD20-negative area deeper in the node, with only scattered B cells passing through and high endothelial venules where lymphocytes enter from the blood. The pale band at the lower right is the capsule with perinodal fat. Image: Human Protein Atlas v26, CC BY 4.0, cropped and downscaled."
+sources:
+  - kind: website
+    label: "Human Protein Atlas, licence and citation guidelines (CC BY 4.0; image credit: Human Protein Atlas)"
+    url: "https://www.proteinatlas.org/about/licence"
+  - kind: literature
+    label: "Uhlén M et al. (2015) Tissue-based map of the human proteome. Science 347:1260419"
+    url: "https://doi.org/10.1126/science.1260419"
+  - kind: database
+    label: "Human Protein Atlas v26: MS4A1 (CD20, ENSG00000156738), tissue, lymph node, antibody CAB000015"
+    url: "https://v26.proteinatlas.org/ENSG00000156738-MS4A1/tissue/lymph+node"
+    note: "Antibody validation enhanced; lymph node annotation: germinal centre cells high, non-germinal centre cells high. Original image https://images.proteinatlas.org/15/164006_A_8_8.jpg (3000 x 3000 px); crop x 150-2850, y 120-2820 (2700 px square), downscaled to 640 px JPEG (quality 40, to stay under 80 KB)."
+  - kind: textbook
+    label: "Willard-Mack CL (2006) Normal structure, function, and histology of lymph nodes. Toxicol Pathol 34:409-424 (cortex with B-cell follicles under the capsule, paracortex as the T-cell zone with high endothelial venules)"
+    url: "https://doi.org/10.1080/01926230600867727"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    Real HPA tissue IHC replacing nothing (new round #18 in docs/round-plan.md). Licence: HPA's own IHC images
+    are CC BY 4.0 (licence page checked 2026-12-05); credit is shown with the image and deliberately omits the
+    marker name, because the prompt does not name it; the versioned source_url contains the gene symbol, so show
+    it only in the reveal or on the credits screen (same convention as hpa-mito-images). Design choice to check:
+    the prompt explains the stain (DAB on haematoxylin, one lineage marker, B or T) but does not say which marker,
+    so the expert has to read the architecture: dense, sharply bounded nodules under the capsule are follicles,
+    so brown = B cells and the paracortex is the wide blue area. Naming CD20 in the prompt would make the round a
+    simple "tap the unstained area", which most experts would ace; if the group prefers that, change the prompt
+    to "Brown = CD20 (MS4A1), B cells" (one-line change). The prompt_note gives the capsule position as an
+    orientation cue (a TMA core has no fixed orientation). Annotation is approximate, drawn by eye on the
+    640 px game copy: one polygon over the clearly CD20-poor area with scattered B cells; HEV-like vessels with
+    plump endothelium are visible there at full resolution. The interfollicular margins with denser B cells
+    (around x 0.1-0.15, y 0.2-0.45 and along the brown edges) are left out of the target; check whether part of
+    the upper-left mixed zone should count. Alternatives in data/raw/expert-lymph-node/: CD3E (CAB000010,
+    1628_A_7_8) with a clean secondary follicle and germinal centre, and CR2/CD21 (HPA052942, 139626_A_8_8)
+    with FDC networks; the germinal centre is used by Education #25, so I kept the Expert round on T zone vs
+    follicle. The game copy is 640 px rather than ~800 px because IHC at cellular detail does not compress:
+    800 px at JPEG 70 was 268 KB; 640 px at quality 40 is 78 KB and still sharp at the 600 px canvas size.
+    Willard-Mack 2006: title, journal, volume and pages checked via Crossref; the anatomy summary in its label is
+    standard textbook content, not re-read from the paper.

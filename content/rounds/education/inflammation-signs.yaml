@@ -1,0 +1,131 @@
+# Drafted by Claude (2026-12-05) for the round 8 starting set (Education plan #13).
+# Needs review by a group member before it ships.
+id: inflammation-signs
+mode: education
+type: pick
+status: draft
+topics: [immunology, inflammation, disease]
+prompt:
+  en: "Inflammation is the body's alarm: it rushes help to a spot that is hurt or infected. Which of these are signs of inflammation, or part of how it works?"
+candidates:
+  - id: redness
+    label: { en: "Redness" }
+    valid: true
+    tier: 1
+    note: { en: "Nearby blood vessels widen and bring extra blood to the spot. On brown or black skin, the redness can be harder to see." }
+  - id: warmth
+    label: { en: "Warmth" }
+    valid: true
+    tier: 1
+    note: { en: "All that extra blood warms the area up." }
+  - id: swelling
+    label: { en: "Swelling" }
+    valid: true
+    tier: 1
+    note: { en: "Leaky blood vessels let fluid seep into the tissue, so it puffs up." }
+  - id: pain
+    label: { en: "Pain or tenderness" }
+    valid: true
+    tier: 1
+    note: { en: "Alarm chemicals and swelling set off pain nerves: a reminder to rest and protect the area." }
+  - id: immune-cells
+    label: { en: "Lots of white blood cells crowding into the tissue" }
+    valid: true
+    tier: 2
+    note: { en: "Under the microscope, an inflamed tissue is full of newly arrived immune cells: neutrophils first, then macrophages that clean up." }
+  - id: leaky-vessels
+    label: { en: "Blood vessels getting wider and leakier" }
+    valid: true
+    tier: 2
+    note: { en: "That's what's behind the redness, warmth and swelling, and it lets defenders and helpful proteins reach the tissue." }
+  - id: loss-of-function
+    label: { en: "Trouble using the sore part" }
+    valid: true
+    tier: 2
+    note: { en: "A swollen, painful joint is hard to move. Doctors call this 'loss of function', sometimes counted as a fifth sign." }
+  - id: histamine
+    label: { en: "Some cells releasing histamine" }
+    valid: true
+    tier: 3
+    note: { en: "Mast cells, the tissue's alarm cells, release histamine, which makes nearby blood vessels widen and leak." }
+  - id: glow
+    label: { en: "The spot glowing in the dark" }
+    valid: false
+    note: { en: "Fireflies glow, but Earthlings don't, even when they're inflamed!" }
+  - id: cold-pale
+    label: { en: "The spot turning cold and pale" }
+    valid: false
+    note: { en: "That's the opposite: cold, pale skin means less blood is arriving. Inflammation brings more." }
+  - id: cells-stay-away
+    label: { en: "White blood cells staying away from the spot" }
+    valid: false
+    note: { en: "The opposite! White blood cells squeeze out of nearby blood vessels and rush in." }
+  - id: red-cells-divide
+    label: { en: "Red blood cells multiplying on the spot" }
+    valid: false
+    note: { en: "Red blood cells have no nucleus and can't divide. New ones are made in the bone marrow." }
+reveal:
+  - speaker: lumma
+    text: { en: "Redness, warmth, swelling and pain: Earthling doctors have listed these signs of inflammation since Roman times, about 2,000 years ago!" }
+  - speaker: noly
+    text: { en: "Inflammation usually calms down once healing is done. When it lingers, as in inflammatory bowel disease, spatial maps show which immune cells gather where, to help find better treatments." }
+sources:
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e, section 21.2: Barrier defenses and the innate immune response (heat, redness, pain and swelling; loss of function sometimes a fifth sign; mast cells release histamine, which causes vasodilation and leaky capillaries; neutrophils attracted, then macrophages clean up)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-2-barrier-defenses-and-the-innate-immune-response"
+  - kind: website
+    label: "Cleveland Clinic: Inflammation (discoloured or flushed skin, swelling, heat, pain, reduced use of the area; acute vs chronic inflammation; Crohn's disease and IBD among chronic inflammatory diseases; inflammation helps the body heal). Updated 2024-03-22"
+    url: "https://my.clevelandclinic.org/health/symptoms/21660-inflammation"
+  - kind: website
+    label: "NHS: Cellulitis (on brown and black skin, redness may be less obvious)"
+    url: "https://www.nhs.uk/conditions/cellulitis/"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e, section 18.3: Erythrocytes (mature red blood cells lack a nucleus)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e, section 18.2: Production of the formed elements (blood cells are made in the red bone marrow)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-2-production-of-the-formed-elements"
+  - kind: literature
+    label: "Cavaillon J-M (2021) Once upon a time, inflammation. J Venom Anim Toxins Incl Trop Dis 27:e20200147 (Celsus, 1st century, listed the four classic signs)"
+    url: "https://doi.org/10.1590/1678-9199-jvatitd-2020-0147"
+  - kind: website
+    label: "Yale Medicine Magazine: The intricate history of a long-familiar companion of illness (rubor, calor, dolor, tumor from Celsus; loss of function added later)"
+    url: "https://medicine.yale.edu/news/yale-medicine-magazine/article/the-intricate-history-of-a-longfamiliar-companion-of/"
+  - kind: website
+    label: "NIDDK (NIH): Crohn's disease (a chronic disease that causes inflammation in the digestive tract)"
+    url: "https://www.niddk.nih.gov/health-information/digestive-diseases/crohns-disease"
+  - kind: literature
+    label: "Garrido-Trigo A et al. (2023) Macrophage and neutrophil heterogeneity at single-cell spatial resolution in human inflammatory bowel disease. Nat Commun 14:4506"
+    url: "https://doi.org/10.1038/s41467-023-40156-6"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New round for the round 8 starting set (Education plan #13): the signs of inflammation, from what
+    you see on the skin to what a tissue slice shows. It overlaps with immune-splinter (which also
+    has "redness, warmth and swelling" as one candidate), but that round asks how the body fights
+    germs, and this one asks how to recognise inflammation; the four classic signs are separate
+    candidates here. Tiers: A knows the visible signs (tier 1: redness, warmth, swelling, pain); B
+    knows white blood cells rush in, vessels widen and leak, and that an inflamed joint is hard to use
+    (tier 2); C knows histamine and mast cells (tier 3). Decoys: one fun decoy for player A (glowing),
+    one that A or B rules out (cold and pale: the opposite of warmth and redness), one for B (white
+    blood cells staying away), and one that may need C (red blood cells multiplying: no nucleus, made in the
+    bone marrow). Points to check: (1) the redness note mentions darker skin, sourced to the NHS
+    cellulitis page; reviewers may prefer a general source; (2) acute inflammation can start with a
+    brief narrowing of vessels before they widen, so I avoided any "vessels narrow" decoy; "cold and
+    pale" describes the result (less blood), which is clearly not a sign of inflammation;
+    (3) numbness can occur when swelling presses on a nerve, so numbness is not used as a decoy;
+    (4) fever is left out: it is a body-wide sign, and OpenStax 21.2 does not list it among the
+    local signs; (5) the reveal's "since Roman times" refers to Celsus (1st century; Cavaillon 2021,
+    Yale Medicine Magazine); (6) the IBD spatial claim (which immune cells gather where) is
+    Garrido-Trigo et al. 2023, also cited in disease-maps. No graphic detail (pus left out).
+    Round 8 fact-check (2026-12-05): the decoy "Immune cells leaving the spot" was contestable
+    (some immune cells, such as dendritic cells, do leave an inflamed tissue for the lymph nodes,
+    and cells leave as inflammation resolves); it is now "White blood cells staying away from the
+    spot", which is clearly false. Since several valid items describe how inflammation works rather
+    than what you can see (leaky vessels, histamine), the prompt now asks for "signs of
+    inflammation, or part of how it works". Histamine label: "Some cells releasing histamine" (the
+    note names mast cells). I considered adding a fifth, B-level decoy, but the candidates I tried
+    (nerve cells rushing in, fat cells arriving, less blood flow) are each arguable for a specialist
+    (nerve sprouting, dermal adipocytes in wound healing, early transient vasoconstriction), so the
+    round keeps 4 decoys.

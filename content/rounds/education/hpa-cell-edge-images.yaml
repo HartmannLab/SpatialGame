@@ -1,0 +1,186 @@
+# Drafted by Claude (2026-12-05). Human Protein Atlas subcellular IF (CC BY 4.0), shown as blue + green only
+# (HPA's "blue_green" composites, as in hpa-nucleus-images: no red microtubule channel to explain).
+# Originals in data/raw/edu-real-images/hpa/ (gitignored); game copies are square crops of about half the field,
+# downscaled to 340 px. Needs review by a group member before it ships.
+id: hpa-cell-edge-images
+mode: education
+type: pick
+status: draft
+topics: [cells, proteins, imaging]
+prompt:
+  en: "Real microscope photos of human cells grown in a dish. Green shows where one protein sits; blue is the nucleus, the cell's control room. Every cell is wrapped in a thin outer skin, the membrane. In which pictures does the green protein sit at the cell's edge, in that outer skin?"
+prompt_note:
+  en: "Tip: a protein at the edge draws thin green outlines around the cells, like a honeycomb, and the inside of each cell stays darker."
+candidates:
+  # --- valid: at the cell's edge (plasma membrane) ---
+  - id: lsr
+    image:
+      src: hpa-cell-edge-images/lsr-caco2.jpg
+      alt: { en: "Fluorescence micrograph: a tightly packed sheet of cells, each outlined by a thin bright green line like a honeycomb, with a dark inside and a blue nucleus." }
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000105699-LSR/subcellular"
+      modified: true
+    valid: true
+    tier: 1
+    note: { en: "LSR sits in the membrane where neighbouring cells touch, and helps seal the corners where three gut-lining cells meet (HPA: plasma membrane and cell junctions, CACO-2 cells)." }
+  - id: ctnnb1
+    image:
+      src: hpa-cell-edge-images/ctnnb1-a431.jpg
+      alt: { en: "Fluorescence micrograph: large flat cells with a faint green inside, separated by thick, bright green borders; blue nuclei in the middle." }
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000168036-CTNNB1/subcellular"
+      modified: true
+    valid: true
+    tier: 1
+    note: { en: "Beta-catenin helps neighbouring cells hold on to each other at their edges, so the borders between cells light up (HPA: plasma membrane and cell junctions, A-431 skin cancer cells)." }
+  - id: slc2a1
+    image:
+      src: hpa-cell-edge-images/slc2a1-hepg2.jpg
+      alt: { en: "Fluorescence micrograph: a small clump of cells on a black background; some cells have a bright green rim, others a fainter rim with a few green dots, around blue nuclei." }
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000117394-SLC2A1/subcellular"
+      modified: true
+    valid: true
+    tier: 2
+    note: { en: "GLUT1 is a door in the cell's outer skin that lets sugar in. Some cells here have more of it than others (HPA: plasma membrane, Hep-G2 liver cancer cells)." }
+  - id: erbb2
+    image:
+      src: hpa-cell-edge-images/erbb2-rt4.jpg
+      alt: { en: "Fluorescence micrograph: a dim sheet of cells with large blue nuclei, separated by very thin, faint green lines." }
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000141736-ERBB2/subcellular"
+      modified: true
+    valid: true
+    tier: 3
+    note: { en: "HER2 is an antenna in the membrane that picks up growth signals. The faint outlines are easy to miss (HPA: plasma membrane, RT-4 bladder cancer cells)." }
+  # --- decoys: inside the cell ---
+  - id: hdac1
+    image:
+      src: hpa-cell-edge-images/hdac1-a431.jpg
+      alt: { en: "Fluorescence micrograph: a few scattered oval nuclei glowing bright green and turquoise on a black background; nothing green around them." }
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000116478-HDAC1/subcellular"
+      modified: true
+    valid: false
+    note: { en: "HDAC1 helps pack DNA and switch genes off, so it works inside the nucleus, which turns green (HPA: nucleoplasm, A-431 cells)." }
+  - id: phb2
+    image:
+      src: hpa-cell-edge-images/phb2-a431.jpg
+      alt: { en: "Fluorescence micrograph: one blue nucleus surrounded by a tangle of short green threads, with more threads scattered around." }
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000215021-PHB2/subcellular"
+      modified: true
+    valid: false
+    note: { en: "Prohibitin 2 works inside mitochondria, the cell's power plants: green threads around the nucleus, not an outline (HPA: mitochondria, A-431 cells)." }
+  - id: b4galt1
+    image:
+      src: hpa-cell-edge-images/b4galt1-u2os.jpg
+      alt: { en: "Fluorescence micrograph: blue nuclei, each with a small bright green crescent or blob pressed against one side." }
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000086062-B4GALT1/subcellular"
+      modified: true
+    valid: false
+    note: { en: "B4GALT1 adds sugar tags to proteins in the Golgi apparatus, the cell's packing centre, which sits right next to the nucleus (HPA: Golgi apparatus, U2OS cells)." }
+  - id: stau1
+    image:
+      src: hpa-cell-edge-images/stau1-a431.jpg
+      alt: { en: "Fluorescence micrograph: round cells whose whole body is filled with grainy green, around a blue nucleus that stays blue." }
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000124214-STAU1/subcellular"
+      modified: true
+    valid: false
+    note: { en: "Staufen 1 carries RNA messages around the cytoplasm, the jelly that fills the cell. The green fills the whole cell instead of drawing its outline (HPA: cytosol, A-431 cells)." }
+reveal:
+  - speaker: lumma
+    text: { en: "Proteins in the outer skin glue cells together, let sugar in or catch signals from outside. The others work inside: in the nucleus, the power plants, the packing centre or the jelly." }
+  - speaker: noly
+    text: { en: "And proteins on the surface are easy for medicines to reach! Some breast cancers carry extra HER2 on their cells, and antibody medicines can latch onto it from outside." }
+sources:
+  - kind: website
+    label: "Human Protein Atlas, licence and citation guidelines (CC BY 4.0; image credit: Human Protein Atlas)"
+    url: "https://www.proteinatlas.org/about/licence"
+  - kind: literature
+    label: "Thul PJ et al. (2017) A subcellular map of the human proteome. Science 356:eaal3321"
+    url: "https://doi.org/10.1126/science.aal3321"
+  - kind: literature
+    label: "Masuda S et al. (2011) LSR defines cell corners for tricellular tight junction formation in epithelial cells. J Cell Sci 124:548-555"
+    url: "https://doi.org/10.1242/jcs.072058"
+  - kind: literature
+    label: "Valenta T, Hausmann G, Basler K (2012) The many faces and functions of beta-catenin. EMBO J 31:2714-2736 (beta-catenin in cadherin-based cell-cell adhesion)"
+    url: "https://doi.org/10.1038/emboj.2012.150"
+  - kind: literature
+    label: "Mueckler M, Thorens B (2013) The SLC2 (GLUT) family of membrane transporters. Mol Aspects Med 34:121-138 (GLUT1 carries glucose across the plasma membrane)"
+    url: "https://doi.org/10.1016/j.mam.2012.07.001"
+  - kind: literature
+    label: "Swain SM, Shastry M, Hamilton E (2023) Targeting HER2-positive breast cancer: advances and future directions. Nat Rev Drug Discov 22:101-126 (HER2 overexpression in breast cancer; anti-HER2 antibodies such as trastuzumab)"
+    url: "https://doi.org/10.1038/s41573-022-00579-0"
+  - kind: database
+    label: "Human Protein Atlas v26: LSR (ENSG00000105699), subcellular, CACO-2"
+    url: "https://v26.proteinatlas.org/ENSG00000105699-LSR/subcellular"
+    note: "Gene reliability Enhanced, locations Plasma membrane and Cell Junctions. Antibody HPA007270; annotation for this CACO-2 image: plasma membrane, cell junctions. Original image https://images.proteinatlas.org/7270/2180_B3_1_blue_green.jpg (2048 px; blue + green composite); crop x 512-1536, y 512-1536, downscaled to 340 px (JPEG quality 70)."
+  - kind: database
+    label: "Human Protein Atlas v26: CTNNB1 (ENSG00000168036), subcellular, A-431"
+    url: "https://v26.proteinatlas.org/ENSG00000168036-CTNNB1/subcellular"
+    note: "Gene reliability Enhanced, main location Plasma membrane (additional: cell junctions, basal body, primary cilium). Antibody CAB000108; annotation for this A-431 image: plasma membrane, cell junctions. Original image https://images.proteinatlas.org/108/618_G12_1_blue_green.jpg (2048 px); crop x 128-1280, y 640-1792, downscaled to 340 px (JPEG quality 62, to stay under 40 KB)."
+  - kind: database
+    label: "Human Protein Atlas v26: SLC2A1 (ENSG00000117394), subcellular, Hep-G2"
+    url: "https://v26.proteinatlas.org/ENSG00000117394-SLC2A1/subcellular"
+    note: "Gene reliability Enhanced, main location Plasma membrane (additional: centriolar satellite). Antibody HPA058494; annotation for this Hep-G2 image: plasma membrane, with single-cell variation in intensity. Original image https://images.proteinatlas.org/58494/1136_E1_1_blue_green.jpg (2048 px); crop x 896-2048, y 64-1216, downscaled to 340 px (JPEG quality 70)."
+  - kind: database
+    label: "Human Protein Atlas v26: ERBB2 (ENSG00000141736), subcellular, RT-4"
+    url: "https://v26.proteinatlas.org/ENSG00000141736-ERBB2/subcellular"
+    note: "Gene reliability Enhanced, main location Plasma membrane (additional: cytosol, nucleoplasm). Antibody HPA007983; annotation for this RT-4 image: plasma membrane. Original image https://images.proteinatlas.org/7983/2227_B9_1_blue_green.jpg (2048 px); crop x 512-1536, y 512-1536, downscaled to 340 px (JPEG quality 70)."
+  - kind: database
+    label: "Human Protein Atlas v26: HDAC1 (ENSG00000116478), subcellular, A-431"
+    url: "https://v26.proteinatlas.org/ENSG00000116478-HDAC1/subcellular"
+    note: "Gene reliability Enhanced, location Nucleoplasm. Antibody HPA029693; annotation for this A-431 image: nucleoplasm. Original image https://images.proteinatlas.org/29693/274_G6_1_blue_green.jpg (2048 px); crop x 512-1536, y 512-1536, downscaled to 340 px (JPEG quality 70)."
+  - kind: database
+    label: "Human Protein Atlas v26: PHB2 (ENSG00000215021), subcellular, A-431"
+    url: "https://v26.proteinatlas.org/ENSG00000215021-PHB2/subcellular"
+    note: "Gene reliability Enhanced, location Mitochondria. Antibody HPA039874; annotation for this A-431 image: mitochondria. Original image https://images.proteinatlas.org/39874/799_D5_1_blue_green.jpg (2048 px); crop x 512-1536, y 512-1536, downscaled to 340 px (JPEG quality 70)."
+  - kind: database
+    label: "Human Protein Atlas v26: B4GALT1 (ENSG00000086062), subcellular, U2OS"
+    url: "https://v26.proteinatlas.org/ENSG00000086062-B4GALT1/subcellular"
+    note: "Gene reliability Enhanced, location Golgi apparatus. Antibody HPA010807; annotation for this U2OS image: Golgi apparatus, with single-cell variation in intensity. Original image https://images.proteinatlas.org/10807/47_E12_1_blue_green.jpg (1728 px); crop x 0-1024, y 256-1280, downscaled to 340 px (JPEG quality 70)."
+  - kind: database
+    label: "Human Protein Atlas v26: STAU1 (ENSG00000124214), subcellular, A-431"
+    url: "https://v26.proteinatlas.org/ENSG00000124214-STAU1/subcellular"
+    note: "Gene reliability Enhanced, location Cytosol. Antibody HPA049892; annotation for this A-431 image: cytosol. Original image https://images.proteinatlas.org/49892/855_B4_1_blue_green.jpg (2048 px); crop x 256-1408, y 128-1280, downscaled to 340 px (JPEG quality 70)."
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    Images: HPA v26 subcellular IF, HPA's own "blue_green" composite files (blue = DAPI nucleus, green = target
+    protein), as in hpa-nucleus-images. Gene reliability and locations from the HPA v26 subcellular_location.tsv
+    (data/raw/hpa_v26_subcellular_location.tsv.zip); per-image cell line, antibody and annotation read from each
+    gene's v26 subcellular page on 2026-12-05. None of these eight genes or images is used in another round.
+    Square crops of about half the field, downscaled with sips to 340 px JPEG (15 to 35 KB). Check:
+    (1) Player A: the prompt explains blue (nucleus) and the membrane as the cell's "outer skin", and the tip
+    says edge proteins draw thin outlines with a darker inside. Tiers by visual difficulty: LSR (crisp
+    honeycomb in packed CACO-2 cells) and beta-catenin (bright borders between flat A-431 cells, with a fainter
+    green haze inside) are tier 1; GLUT1 is tier 2 (bright rims on only some cells of a clump, plus a few dots;
+    HPA flags intensity variation between cells); HER2 is tier 3 (very thin, faint lines in a dim sheet; check
+    it is visible on a phone at all, or swap for a brighter field). (2) Decoys are all clearly inside: nucleus
+    (HDAC1), mitochondria (PHB2), Golgi next to the nucleus (B4GALT1) and cytosol (STAU1). STAU1 is the
+    trickiest: the green reaches the cell edge, but it fills the whole cell instead of outlining it, and the
+    tip ("the inside stays darker") rules it out. I avoided actin, focal adhesions and the ER, which can look
+    like edges. (3) Locations: LSR and CTNNB1 are annotated plasma membrane plus cell junctions in these images;
+    cell junctions are part of the plasma membrane where cells touch, so "at the cell's edge" holds. CTNNB1 is
+    also famous in the nucleus (Wnt signalling) but is not nuclear in this image or in HPA's annotation.
+    ERBB2's gene-level annotation lists cytosol and nucleoplasm as additional locations; the RT-4 image is
+    annotated plasma membrane only. (4) Notes: LSR at tricellular corners from Masuda et al. 2011; beta-catenin
+    adhesion from Valenta et al. 2012; GLUT1 as a glucose transporter from Mueckler and Thorens 2013 (DOIs checked
+    in Crossref on 2026-12-05). Functions of HDAC1, PHB2, B4GALT1 and STAU1 are textbook-level summaries of the
+    UniProt function text shown on the HPA gene pages; please confirm the plain wording. A-431 cells come from a
+    skin (epidermoid) carcinoma, RT-4 from a bladder carcinoma, Hep-G2 from a liver cancer, CACO-2 from a colon
+    cancer (Cellosaurus); I only named the cell type where it helps. (5) Reveal: HER2 overexpression in some
+    breast cancers and antibody medicines that bind it from outside (trastuzumab) are textbook oncology, sourced
+    to the Swain et al. 2023 review.

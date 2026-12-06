@@ -1,0 +1,226 @@
+# Drafted by Claude (2026-12-05) for round 8 (Expert plan row #14).
+# Canonical = HGNC symbol; aliases are common CD, protein and old names. Closed list from consensus reviews.
+# Needs review by a group member before it ships.
+id: t-cell-states
+mode: expert
+type: name
+status: draft
+topics: [immunology, markers, t-cells, cancer]
+prompt:
+  en: "Name a marker of regulatory T cells (Tregs) or of exhausted T cells."
+time_limit_s: 25
+answers:
+  # --- tier 1: what most people say ---
+  - canonical: "FOXP3"
+    aliases: ["Foxp3", "scurfin"]
+    tier: 1
+    note: { en: "The lineage-defining transcription factor of Tregs. Human conventional T cells can express it transiently when activated, so panels pair it with CD4 and CD25." }
+  - canonical: "IL2RA"
+    aliases: ["CD25", "IL-2Rα", "IL2R alpha", "IL-2 receptor alpha"]
+    tier: 1
+    note: { en: "CD25, high on Tregs, which depend on IL-2. Activated conventional T cells also upregulate it." }
+  - canonical: "PDCD1"
+    aliases: ["PD-1", "CD279"]
+    tier: 1
+    note: { en: "PD-1, the founding inhibitory receptor of exhaustion. Sustained high PD-1 marks exhausted cells; transient PD-1 just means recent activation." }
+  # --- tier 2: solid working knowledge ---
+  - canonical: "HAVCR2"
+    aliases: ["TIM-3", "CD366"]
+    tier: 2
+    note: { en: "TIM-3: with PD-1, marks the most terminally exhausted cells." }
+  - canonical: "LAG3"
+    aliases: ["LAG-3", "CD223"]
+    tier: 2
+    note: { en: "LAG-3, an inhibitory receptor co-expressed with PD-1 on exhausted cells (also on some Tregs)." }
+  - canonical: "CTLA4"
+    aliases: ["CTLA-4", "CD152"]
+    tier: 2
+    note: { en: "Constitutive on Tregs and a key part of their suppressive toolkit; also induced on activated and exhausted T cells." }
+  - canonical: "TIGIT"
+    aliases: ["VSIG9", "VSTM3"]
+    tier: 2
+    note: { en: "Inhibitory receptor on exhausted CD8 T cells, and on many Tregs." }
+  - canonical: "TOX"
+    aliases: []
+    tier: 2
+    note: { en: "The transcription factor that programs the exhausted state, shown independently by several groups in 2019." }
+  - canonical: "ENTPD1"
+    aliases: ["CD39"]
+    tier: 2
+    note: { en: "CD39 turns ATP into AMP: on Tregs, and on tumour-reactive exhausted CD8 T cells." }
+  - canonical: "TCF7"
+    aliases: ["TCF1", "TCF-1"]
+    tier: 2
+    note: { en: "TCF1 marks the stem-like 'progenitor exhausted' PD-1+ cells that respond to checkpoint blockade. On its own it also marks naive and memory T cells." }
+  - canonical: "IL7R"
+    aliases: ["CD127", "CD127lo", "CD127low", "IL-7R", "IL-7Rα"]
+    tier: 2
+    note: { en: "A negative marker: human Tregs are CD25-high, CD127-low, and exhausted cells lose IL-7R too (naive and memory T cells keep it high)." }
+  # --- tier 3: specialist knowledge ---
+  - canonical: "IKZF2"
+    aliases: ["Helios"]
+    tier: 3
+    note: { en: "Helios, an Ikaros-family transcription factor in most FOXP3+ Tregs." }
+  - canonical: "IKZF4"
+    aliases: ["Eos"]
+    tier: 3
+    note: { en: "Eos, an Ikaros-family partner of FOXP3 that helps silence Treg target genes." }
+  - canonical: "TNFRSF18"
+    aliases: ["GITR", "CD357", "AITR"]
+    tier: 3
+    note: { en: "GITR: high on Tregs; also induced on activated T cells." }
+  - canonical: "LRRC32"
+    aliases: ["GARP"]
+    tier: 3
+    note: { en: "GARP holds latent TGF-β on the surface of activated Tregs (and platelets)." }
+  - canonical: "CCR8"
+    aliases: ["CD198", "CDw198"]
+    tier: 3
+    note: { en: "Chemokine receptor enriched on tumour-infiltrating Tregs in several cancers." }
+  - canonical: "CD244"
+    aliases: ["2B4", "SLAMF4"]
+    tier: 3
+    note: { en: "2B4, one of the inhibitory receptors co-expressed by exhausted CD8 T cells (also on NK cells)." }
+  - canonical: "CD160"
+    aliases: []
+    tier: 3
+    note: { en: "Another inhibitory receptor co-expressed on exhausted CD8 T cells (also on NK cells)." }
+  - canonical: "CXCL13"
+    aliases: ["BCA-1", "BLC"]
+    tier: 3
+    note: { en: "In human tumours, a hallmark transcript of tumour-reactive, exhausted CD8 T cells (and of follicular or peripheral helper CD4 T cells)." }
+  - canonical: "TNFRSF4"
+    aliases: ["OX40", "CD134"]
+    tier: 3
+    note: { en: "OX40: high on tumour-infiltrating Tregs; also induced on activated conventional T cells." }
+  - canonical: "TNFRSF9"
+    aliases: ["4-1BB", "CD137"]
+    tier: 3
+    note: { en: "4-1BB: on activated tumour Tregs, and a marker of tumour-reactive, exhaustion-prone CD8 T cells; also a plain activation marker." }
+  - canonical: "CCR4"
+    aliases: ["CD194"]
+    tier: 3
+    note: { en: "Chemokine receptor on effector Tregs (the target of anti-CCR4 Treg depletion); also on Th2 and skin-homing T cells." }
+  - canonical: "EOMES"
+    aliases: ["Eomes", "eomesodermin", "TBR2"]
+    tier: 3
+    note: { en: "Eomes-high cells are the terminally exhausted subset in chronic infection; Eomes is also expressed by effector and memory CD8 T cells and NK cells." }
+  - canonical: "BTLA"
+    aliases: ["CD272"]
+    tier: 3
+    note: { en: "An inhibitory receptor on exhausted, tumour-specific CD8 T cells (also on B cells and naive T cells)." }
+wrong:
+  - text: "CD4"
+    aliases: []
+    note: { en: "Most Tregs are CD4+, but so is every helper T cell: CD4 is the gate, not the marker." }
+  - text: "CD8A"
+    aliases: ["CD8"]
+    note: { en: "Exhausted CD8 T cells are CD8+, but so are all cytotoxic T cells: CD8 is the gate, not the state." }
+  - text: "CD3E"
+    aliases: ["CD3"]
+    note: { en: "CD3 marks every T cell, whatever its state." }
+  - text: "CD274"
+    aliases: ["PD-L1", "B7-H1"]
+    note: { en: "PD-L1 is the ligand, mostly on tumour and myeloid cells. Activated T cells and Tregs can express some, but it does not mark them: exhausted T cells carry its receptor, PD-1." }
+reveal:
+  en: "Tregs are defined by FOXP3 with high CD25 (and, in humans, low CD127). Exhausted T cells keep high levels of several inhibitory receptors (PD-1, TIM-3, LAG-3, TIGIT, CTLA-4, 2B4, CD160) under the transcription factor TOX, with a TCF1+ progenitor pool. Several markers are shared or also mark activation (CTLA-4, CD39, TIGIT, CD25), so tissue panels combine them, e.g. CD4 with FOXP3, or CD8 with PD-1 and TIM-3."
+sources:
+  - kind: database
+    label: "HGNC: approved symbols, alias and previous symbols (CC0)"
+    url: "https://www.genenames.org/"
+  - kind: literature
+    label: "Blank CU et al. (2019) Defining 'T cell exhaustion'. Nat Rev Immunol 19:665-674"
+    url: "https://doi.org/10.1038/s41577-019-0221-9"
+  - kind: literature
+    label: "McLane LM, Abdel-Hakeem MS & Wherry EJ (2019) CD8 T cell exhaustion during chronic viral infection and cancer. Annu Rev Immunol 37:457-495"
+    url: "https://doi.org/10.1146/annurev-immunol-041015-055318"
+  - kind: literature
+    label: "Wherry EJ & Kurachi M (2015) Molecular and cellular insights into T cell exhaustion. Nat Rev Immunol 15:486-499"
+    url: "https://doi.org/10.1038/nri3862"
+  - kind: literature
+    label: "van der Leun AM, Thommen DS & Schumacher TN (2020) CD8+ T cell states in human cancer: insights from single-cell analysis. Nat Rev Cancer 20:218-232"
+    url: "https://doi.org/10.1038/s41568-019-0235-4"
+  - kind: literature
+    label: "Sakaguchi S et al. (2020) Regulatory T cells and human disease. Annu Rev Immunol 38:541-566"
+    url: "https://doi.org/10.1146/annurev-immunol-042718-041717"
+  - kind: literature
+    label: "Plitas G & Rudensky AY (2020) Regulatory T cells in cancer. Annu Rev Cancer Biol 4:459-477"
+    url: "https://doi.org/10.1146/annurev-cancerbio-030419-033428"
+  - kind: literature
+    label: "Fontenot JD, Gavin MA & Rudensky AY (2003) Foxp3 programs the development and function of CD4+CD25+ regulatory T cells. Nat Immunol 4:330-336"
+    url: "https://doi.org/10.1038/ni904"
+  - kind: literature
+    label: "Liu W et al. (2006) CD127 expression inversely correlates with FoxP3 and suppressive function of human CD4+ T reg cells. J Exp Med 203:1701-1711"
+    url: "https://doi.org/10.1084/jem.20060772"
+  - kind: literature
+    label: "Blackburn SD et al. (2009) Coregulation of CD8+ T cell exhaustion by multiple inhibitory receptors during chronic viral infection. Nat Immunol 10:29-37"
+    url: "https://doi.org/10.1038/ni.1679"
+  - kind: literature
+    label: "Khan O et al. (2019) TOX transcriptionally and epigenetically programs CD8+ T cell exhaustion. Nature 571:211-218"
+    url: "https://doi.org/10.1038/s41586-019-1325-x"
+  - kind: literature
+    label: "Scott AC et al. (2019) TOX is a critical regulator of tumour-specific T cell differentiation. Nature 571:270-274"
+    url: "https://doi.org/10.1038/s41586-019-1324-y"
+  - kind: literature
+    label: "Paley MA et al. (2012) Progenitor and terminal subsets of CD8+ T cells cooperate to contain chronic viral infection. Science 338:1220-1225 (Eomes-high terminal subset)"
+    url: "https://doi.org/10.1126/science.1229620"
+  - kind: literature
+    label: "Derré L et al. (2010) BTLA mediates inhibition of human tumor-specific CD8+ T cells that can be partially reversed by vaccination. J Clin Invest 120:157-167"
+    url: "https://doi.org/10.1172/JCI40070"
+  - kind: literature
+    label: "Im SJ et al. (2016) Defining CD8+ T cells that provide the proliferative burst after PD-1 therapy. Nature 537:417-421"
+    url: "https://doi.org/10.1038/nature19330"
+  - kind: literature
+    label: "Thommen DS et al. (2018) A transcriptionally and functionally distinct PD-1+ CD8+ T cell pool with predictive potential in non-small-cell lung cancer treated with PD-1 blockade. Nat Med 24:994-1004"
+    url: "https://doi.org/10.1038/s41591-018-0057-z"
+  - kind: literature
+    label: "Thornton AM et al. (2010) Expression of Helios, an Ikaros transcription factor family member, differentiates thymic-derived from peripherally induced Foxp3+ T regulatory cells. J Immunol 184:3433-3441"
+    url: "https://doi.org/10.4049/jimmunol.0904028"
+  - kind: literature
+    label: "Pan F et al. (2009) Eos mediates Foxp3-dependent gene silencing in CD4+ regulatory T cells. Science 325:1142-1146"
+    url: "https://doi.org/10.1126/science.1176077"
+  - kind: literature
+    label: "Shimizu J et al. (2002) Stimulation of CD25+CD4+ regulatory T cells through GITR breaks immunological self-tolerance. Nat Immunol 3:135-142"
+    url: "https://doi.org/10.1038/ni759"
+  - kind: literature
+    label: "Tran DQ et al. (2009) GARP (LRRC32) is essential for the surface expression of latent TGF-β on platelets and activated FOXP3+ regulatory T cells. PNAS 106:13445-13450"
+    url: "https://doi.org/10.1073/pnas.0901944106"
+  - kind: literature
+    label: "Plitas G et al. (2016) Regulatory T cells exhibit distinct features in human breast cancer. Immunity 45:1122-1134"
+    url: "https://doi.org/10.1016/j.immuni.2016.10.032"
+  - kind: literature
+    label: "De Simone M et al. (2016) Transcriptional landscape of human tissue lymphocytes unveils uniqueness of tumor-infiltrating T regulatory cells. Immunity 45:1135-1147"
+    url: "https://doi.org/10.1016/j.immuni.2016.10.021"
+  - kind: literature
+    label: "Sugiyama D et al. (2013) Anti-CCR4 mAb selectively depletes effector-type FoxP3+CD4+ regulatory T cells, evoking antitumor immune responses in humans. PNAS 110:17945-17950"
+    url: "https://doi.org/10.1073/pnas.1316796110"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New expert round (round 8, plan row #14): single-answer Name it, so a tier-1 answer earns 40,
+    tier 2 70, tier 3 100. The answer set is closed by construction: the inhibitory receptors and
+    transcription factors of the exhaustion consensus (Blank et al. 2019; Blackburn 2009 for 2B4 and
+    CD160; TOX from the 2019 papers; TCF1 progenitors), plus the canonical human Treg markers from
+    Treg reviews, plus two widely replicated human-tumour markers (CCR8 on tumour Tregs, CXCL13 on
+    tumour-reactive exhausted CD8 cells). DOIs checked on Crossref (2026-12-05). Tiers by how readily
+    an expert names them: FOXP3, CD25 and PD-1 (1); TIM-3, LAG-3, CTLA-4, TIGIT, TOX and CD39 (2);
+    Helios, Eos, GITR, GARP, CCR8, 2B4, CD160 and CXCL13 (3; see the fact-check note for later changes). A strong expert reaches 100 with
+    any tier-3 answer; a typical one gets 40-70. Several answers are shared between the two states or
+    with activation (CTLA-4, CD39, TIGIT, CD25, GITR); notes say so, and the prompt accepts either
+    state. Left out on purpose (would show as "not recognised", not as wrong): EOMES, T-bet, NR4A
+    family, CD38, CD101, LAYN, BTLA, OX40 (TNFRSF4), 4-1BB (TNFRSF9), CCR4, CD73 (NT5E), IL-10 and
+    TGF-β (functions rather than markers), KLRG1 and CD57 (senescence or terminal effector markers;
+    not listed as wrong because some overlap with exhaustion is reported). Wrong answers are only
+    firmly wrong ones: lineage gates (CD3, CD4, CD8) and PD-L1 (the ligand).
+    Alias calls to confirm: "TCF1" maps to TCF7 (it is also the old symbol of HNF1A, irrelevant here);
+    "Eos" maps to IKZF4; "CD8" maps to the wrong-answer entry CD8A.
+    Round 8 fact-check (2026-12-05): CD127 (IL7R) moved from wrong to valid tier 2 as a negative
+    marker (CD127-low is part of the human Treg definition, and exhausted cells lose IL-7R), with
+    aliases CD127lo/CD127low. For consistency with GITR, added the other markers with the same
+    profile in tumour-Treg studies (OX40/TNFRSF4, 4-1BB/TNFRSF9, CCR4; Plitas 2016, De Simone 2016,
+    Sugiyama 2013) and the review-level exhaustion markers EOMES (Paley 2012) and BTLA (Derré 2010),
+    all tier 3. TCF7 moved 3 -> 2 (TCF1+ progenitor exhausted cells are now widely known). TOX now
+    cites a second group (Scott 2019); PD-L1 wrong-answer note now says activated T cells and Tregs
+    can express some. The "left out" list above is superseded for these five; still left out: T-bet,
+    NR4A family, CD38, CD101, LAYN, CD73, IL-10, TGF-β, KLRG1, CD57. New DOIs checked on Crossref.

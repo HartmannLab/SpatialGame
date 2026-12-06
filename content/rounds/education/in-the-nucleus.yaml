@@ -1,0 +1,121 @@
+# Drafted by Claude (2026-12-05) for the round 8 starting set (Education plan #6).
+# Needs review by a group member before it ships.
+id: in-the-nucleus
+mode: education
+type: pick
+status: draft
+topics: [cell-biology, organelles, dna]
+prompt:
+  en: "The nucleus is the cell's control room. Which of these jobs happen inside the nucleus?"
+candidates:
+  - id: store-dna
+    label: { en: "Keeping the DNA safe" }
+    valid: true
+    tier: 1
+    note: { en: "Almost all of a cell's DNA sits in the nucleus. Only the mitochondria keep a tiny genome of their own." }
+  - id: copy-dna
+    label: { en: "Copying the DNA before the cell divides" }
+    valid: true
+    tier: 1
+    note: { en: "Each new cell needs a full set of instructions, so the DNA is copied first, right there in the nucleus." }
+  - id: rna-copies
+    label: { en: "Making RNA copies of genes" }
+    valid: true
+    tier: 2
+    note: { en: "Genes are copied into messenger RNA, which then travels out of the nucleus to be read." }
+  - id: switch-genes
+    label: { en: "Switching genes on and off" }
+    valid: true
+    tier: 2
+    note: { en: "Proteins land on the DNA and decide which genes get copied. That's how a skin cell and a nerve cell, with the same DNA, end up so different." }
+  - id: repair-dna
+    label: { en: "Fixing damaged DNA" }
+    valid: true
+    tier: 2
+    note: { en: "Repair crews patch up DNA damage, for example from the sun's UV light, every day." }
+  - id: ribosome-parts
+    label: { en: "Putting together the two halves of ribosomes, the protein-making machines" }
+    valid: true
+    tier: 3
+    note: { en: "A dense spot in the nucleus, the nucleolus, makes ribosome RNA and assembles the two halves, then ships them out through pores." }
+  - id: dna-spools
+    label: { en: "Winding DNA around protein spools" }
+    valid: true
+    tier: 3
+    note: { en: "DNA wraps around proteins called histones, like thread on spools, so a huge length of it fits in a tiny nucleus." }
+  - id: holiday-photos
+    label: { en: "Storing the cell's holiday photos" }
+    valid: false
+    note: { en: "Cells don't go on holiday! The only album in the nucleus is the DNA." }
+  - id: digest-lunch
+    label: { en: "Digesting your lunch" }
+    valid: false
+    note: { en: "That's a job for your stomach and gut, a team of billions of cells." }
+  - id: energy
+    label: { en: "Making most of the cell's energy" }
+    valid: false
+    note: { en: "That's the mitochondria's job: they are the cell's power stations." }
+  - id: ship-out
+    label: { en: "Packing proteins into bubbles to send out of the cell" }
+    valid: false
+    note: { en: "That's the Golgi apparatus, the cell's post office, out in the cytoplasm." }
+  - id: most-proteins
+    label: { en: "Building most of the cell's proteins" }
+    valid: false
+    note: { en: "Ribosomes build proteins outside the nucleus, in the cytoplasm. That's why RNA copies have to leave the nucleus first, and proteins needed inside are carried back in." }
+reveal:
+  - speaker: lumma
+    text: { en: "The nucleus keeps the DNA, copies it, fixes it and decides which genes to use. But the proteins are built outside, so many of them have to be shipped back in. I love knowing who works where!" }
+  - speaker: noly
+    text: { en: "And pathologists check the size and shape of nuclei to spot sick cells, such as cancer cells. A good look at the control room tells you a lot!" }
+sources:
+  - kind: textbook
+    label: "OpenStax Biology 2e, section 4.3: Eukaryotic cells (the nucleus houses the cell's DNA and directs the synthesis of ribosomes and proteins; the nucleolus assembles ribosomal subunits, exported through nuclear pores; chromatin, DNA coiled around histones; ribosomes in the cytoplasm make proteins; mitochondria make ATP)"
+    url: "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
+  - kind: textbook
+    label: "OpenStax Biology 2e, section 4.4: The endomembrane system and proteins (the Golgi apparatus sorts, tags and packages proteins into vesicles; secretion from the cell)"
+    url: "https://openstax.org/books/biology-2e/pages/4-4-the-endomembrane-system-and-proteins"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e, section 3.3: The nucleus and DNA replication"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-3-the-nucleus-and-dna-replication"
+  - kind: textbook
+    label: "OpenStax Biology 2e, section 14.6: DNA repair (e.g. UV light causes thymine dimers, which repair enzymes fix)"
+    url: "https://openstax.org/books/biology-2e/pages/14-6-dna-repair"
+  - kind: website
+    label: "MedlinePlus Genetics (NIH): How are genes turned on and off? (transcription factors; cells with the same DNA use different genes)"
+    url: "https://medlineplus.gov/genetics/understanding/howgeneswork/geneonoff/"
+  - kind: website
+    label: "MedlinePlus Genetics (NIH): How do genes direct the production of proteins? (mRNA carries the message out of the nucleus; translation in the cytoplasm)"
+    url: "https://medlineplus.gov/genetics/understanding/howgeneswork/makingprotein/"
+  - kind: website
+    label: "American Cancer Society: Testing biopsy and cytology specimens for cancer, what doctors look for (size and shape of nuclei)"
+    url: "https://www.cancer.org/cancer/diagnosis-staging/tests/testing-biopsy-and-cytology-specimens-for-cancer/what-doctors-look-for.html"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New round for the round 8 starting set (Education plan #6): which jobs happen inside the nucleus,
+    and which elsewhere in the cell. The prompt deliberately does not say "where the DNA is kept",
+    which would give away the first answer. Tiers: A knows the DNA lives in the nucleus and can reason
+    that it is copied there (tier 1); B knows transcription, gene regulation and DNA repair in broad
+    strokes (tier 2); C knows the nucleolus makes ribosome subunits and that DNA wraps around histones
+    (tier 3). Decoys: two fun ones for player A (holiday photos; digesting your lunch), two for player
+    B (most of the energy: mitochondria; packing proteins to send out: Golgi), and one that may need
+    player C ("building most of the cell's proteins": translation is cytoplasmic). Points to check:
+    (1) "most" is there on purpose in two decoys. Mitochondria also hold DNA and make RNA and a few
+    proteins of their own; a small amount of ATP-related chemistry happens in the nucleus; and
+    "nuclear translation" has been proposed in the literature but remains contested, so "building
+    most of the cell's proteins" stays clearly false while "building proteins" alone would not;
+    (2) "Switching genes on and off" also has steps outside the nucleus (e.g. RNA regulation in the
+    cytoplasm), but the question is whether the job happens inside the nucleus, and transcription
+    factors act there; (3) the nucleolus makes rRNA and assembles the ribosomal subunits (from
+    ribosomal proteins made in the cytoplasm and imported), and final maturation happens in the
+    cytoplasm; (4) the DNA repair note keeps to UV
+    damage (OpenStax 14.6) and leaves the cancer link to the reveal, which uses the pathologist
+    angle (ACS) instead of a scarier "repairs fail" message. Fun decoy "digesting your lunch":
+    lysosomes digest material inside cells, but not your lunch, and not in the nucleus.
+    Round 8 fact-check (2026-12-05): the ribosome item said "building the parts of ribosomes", but
+    ribosomal proteins are made in the cytoplasm. It now reads "Putting together the two halves of
+    ribosomes", and the note says the nucleolus makes ribosome RNA and assembles the two halves
+    (subunits) before shipping them out (OpenStax Biology 2e 4.3: the nucleolus "aggregates the
+    ribosomal RNA with associated proteins to assemble the ribosomal subunits").

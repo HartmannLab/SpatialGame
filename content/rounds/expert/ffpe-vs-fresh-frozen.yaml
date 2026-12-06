@@ -1,0 +1,130 @@
+# Drafted by Claude (2026-12-05) for round 8 (round-plan Expert #5: well-established FFPE vs fresh-frozen statements).
+# Needs review by a group member before it ships.
+id: ffpe-vs-fresh-frozen
+mode: expert
+type: pick
+status: draft
+topics: [technologies, sample-preparation, histology]
+prompt:
+  en: "Which of these statements about FFPE and fresh-frozen tissue are well established?"
+candidates:
+  - id: crosslinks
+    label: { en: "FFPE processing crosslinks and fragments RNA" }
+    valid: true
+    tier: 1
+    note: { en: "Formaldehyde forms methylene bridges and adducts, and FFPE RNA comes out short and chemically modified (Srinivasan et al. 2002)." }
+  - id: archives
+    label: { en: "Most clinical tissue archives are FFPE blocks" }
+    valid: true
+    tier: 1
+    note: { en: "FFPE is the standard of diagnostic pathology, so hospital archives hold vast numbers of blocks, often with clinical follow-up." }
+  - id: morphology
+    label: { en: "FFPE usually preserves morphology better" }
+    valid: true
+    tier: 1
+    note: { en: "Paraffin sections are thin and free of freezing artefacts, which is why diagnosis relies on them and frozen sections are reserved for speed." }
+  - id: probes
+    label: { en: "Most FFPE spatial kits use targeted probes" }
+    valid: true
+    tier: 2
+    note: { en: "Short probes (often ligated pairs) work on fragmented RNA, so FFPE assays (Visium FFPE, Visium HD FFPE, GeoMx, and all imaging panels) are probe-based rather than poly(A) capture." }
+  - id: antigen-retrieval
+    label: { en: "Fixation can mask epitopes; antigen retrieval helps" }
+    valid: true
+    tier: 2
+    note: { en: "Crosslinks hide some epitopes; heat-induced antigen retrieval unmasks many of them (Shi et al. 1991). A routine step for FFPE immunostaining." }
+  - id: lipids
+    label: { en: "Paraffin processing washes out most lipids" }
+    valid: true
+    tier: 2
+    note: { en: "Alcohols and xylene dissolve lipids (adipocytes look empty on H&E), so lipid stains and lipid imaging by mass spectrometry use frozen tissue." }
+  - id: dv200
+    label: { en: "DV200, not RIN, is the usual FFPE RNA quality metric" }
+    valid: true
+    tier: 3
+    note: { en: "FFPE RNA almost always has a low RIN, so the share of fragments over 200 nucleotides (DV200) is used instead, e.g. in FFPE spatial and RNA-seq guidelines." }
+  - id: ice-crystals
+    label: { en: "Ice-crystal artefacts are typical of FFPE sections" }
+    valid: false
+    note: { en: "The other way round: ice crystals form when tissue freezes slowly, a classic artefact of frozen sections." }
+  - id: thinner-cryo
+    label: { en: "Cryosections are usually cut thinner than FFPE ones" }
+    valid: false
+    note: { en: "Paraffin supports thin sections (about 3–5 µm); frozen sections are typically 10 µm or so, as in most spatial protocols." }
+  - id: imaging-incompatible
+    label: { en: "FFPE is incompatible with imaging-based ST" }
+    valid: false
+    note: { en: "Imaging platforms such as Xenium, CosMx and MERSCOPE all run on FFPE sections; the Xenium and CosMx launch papers used FFPE tumours." }
+  - id: oct-crosslinks
+    label: { en: "Embedding in OCT crosslinks RNA like formalin" }
+    valid: false
+    note: { en: "OCT is a water-soluble mix of polyvinyl alcohol and polyethylene glycol that supports the tissue for cryosectioning. It does not fix or crosslink anything." }
+  - id: dna-unusable
+    label: { en: "DNA from FFPE blocks is unusable for sequencing" }
+    valid: false
+    note: { en: "FFPE DNA is fragmented and carries formalin artefacts (e.g. C>T changes from cytosine deamination), but targeted panels and exomes on FFPE DNA are routine in clinical oncology." }
+reveal:
+  en: "FFPE trades molecular quality for morphology and availability: formalin crosslinks and fragments RNA and masks epitopes, and processing washes out lipids, but archives are huge and morphology is excellent. Fresh-frozen keeps longer RNA, lipids and metabolites, at the cost of freezing artefacts and thicker sections."
+sources:
+  - kind: literature
+    label: "Srinivasan, Sedmak & Jewell (2002) Effect of fixatives and tissue processing on the content and integrity of nucleic acids. Am J Pathol 161:1961-1971"
+    url: "https://doi.org/10.1016/S0002-9440(10)64472-0"
+  - kind: literature
+    label: "von Ahlfen et al. (2007) Determinants of RNA quality from FFPE samples. PLoS One 2:e1261"
+    url: "https://doi.org/10.1371/journal.pone.0001261"
+  - kind: literature
+    label: "Shi, Key & Kalra (1991) Antigen retrieval in formalin-fixed, paraffin-embedded tissues: an enhancement method for immunohistochemical staining based on microwave oven heating of tissue sections. J Histochem Cytochem 39:741-748"
+    url: "https://doi.org/10.1177/39.6.1709656"
+  - kind: literature
+    label: "Matsubara et al. (2020) DV200 index for assessing RNA integrity in next-generation sequencing. Biomed Res Int 2020:9349132"
+    url: "https://doi.org/10.1155/2020/9349132"
+  - kind: literature
+    label: "Gracia Villacampa et al. (2021) Genome-wide spatial expression profiling in formalin-fixed tissues. Cell Genomics 1:100065"
+    url: "https://doi.org/10.1016/j.xgen.2021.100065"
+  - kind: literature
+    label: "Janesick et al. (2023) High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis (Xenium, FFPE breast cancer). Nat Commun 14:8353"
+    url: "https://doi.org/10.1038/s41467-023-43458-x"
+  - kind: literature
+    label: "He et al. (2022) High-plex imaging of RNA and proteins at subcellular resolution in fixed tissue by spatial molecular imaging (CosMx SMI). Nat Biotechnol 40:1794-1806"
+    url: "https://doi.org/10.1038/s41587-022-01483-z"
+  - kind: literature
+    label: "Norris & Caprioli (2013) Analysis of tissue specimens by MALDI imaging mass spectrometry in biological and clinical research. Chem Rev 113:2309-2342"
+    url: "https://doi.org/10.1021/cr3004295"
+  - kind: literature
+    label: "Do & Dobrovic (2015) Sequence artifacts in DNA from formalin-fixed tissues: causes and strategies for minimization. Clin Chem 61:64-71"
+    url: "https://doi.org/10.1373/clinchem.2014.223040"
+  - kind: textbook
+    label: "Suvarna, Layton & Bancroft (eds) Bancroft's Theory and Practice of Histological Techniques, 8th ed. (2019), chapters on fixation, tissue processing, frozen sections and artefacts"
+  - kind: website
+    label: "Visium Spatial Protocols, FFPE tissue preparation guide CG000408 Rev E (5 µm sections; RNA quality assessed by DV200)"
+    url: "https://cdn.10xgenomics.com/image/upload/v1695417742/support-documents/CG000408_Demonstrated_Protocol_VisiumSpatialProtocolsFFPE_TissuePreparationGuide_RevE.pdf"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New expert round (round-plan Expert #5). Statement-style candidates; I avoided mirror pairs
+    (a true statement and its exact opposite) so that each button needs its own knowledge.
+    Tiers: crosslinking, FFPE archives and FFPE morphology are what most of the field would say
+    (1); probe-based FFPE chemistry, antigen retrieval and lipid loss in paraffin processing
+    need solid working knowledge (2); DV200 is specialist (3). Points to check: (1) "most FFPE
+    spatial kits use targeted probes": true of the main sequencing-based FFPE kits and of all
+    imaging panels, but poly(A)-based FFPE workflows exist (Gracia Villacampa et al. 2021, and
+    in situ polyadenylation methods), hence "most"; (2) the Bancroft textbook citation and the
+    vendor page are general references, not checked page by page; (3) I dropped a planned decoy
+    ("longer formalin fixation improves RNA quality") because Chung et al. 2008 report an
+    optimum around 12–24 h, so very short fixation can also be worse: not firmly false in all
+    ranges. Section thicknesses: routine paraffin sections are 3–5 µm and most spatial
+    fresh-frozen protocols use about 10 µm (Visium and Xenium guides); expert cryostat users can
+    cut thinner, but "usually" keeps the decoy firm. 11 candidates: 7 valid (weights
+    10+10+10+25+25+25+50), 4 decoys. Journal DOIs checked on Crossref (2026-12-05); the vendor
+    protocol URL was found by web search (2026-12-05; the newer Visium HD FFPE handbook allows
+    3–10 µm, mostly validated at 5 µm; core facilities cite a DV200 threshold of about 30%).
+    Round 8 fact-check (2026-12-05): the round was judged too easy by elimination, so a
+    tempting but firmly false decoy was added: "DNA from FFPE blocks is unusable for
+    sequencing" (FFPE DNA has artefacts, but clinical sequencing of FFPE DNA is routine; Do &
+    Dobrovic 2015). "FFPE loses all metabolites" avoided as suggested (some metabolites survive
+    and are imaged in FFPE). Fixed the imaging-incompatible note (MERFISH's launch paper used
+    cultured cells; only the Xenium and CosMx launch papers used FFPE tumours). Nits: label
+    "FFPE processing crosslinks and fragments RNA"; probes note says "short probes (often
+    ligated pairs)" and "Visium HD FFPE"; OCT described as polyvinyl alcohol and polyethylene
+    glycol. Now 12 candidates: 7 valid, 5 decoys. New DOI checked on Crossref.

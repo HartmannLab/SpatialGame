@@ -1,5 +1,6 @@
 # Drafted by Claude (2026-12-04). Product names checked by web search on 2026-12-04.
 # Company-free since 2026-12-04 (round 6 decision): no company or vendor names in player-facing text.
+# Retiered 2026-12-05 (round 8): tiers follow mainstream use and recall difficulty, not age.
 # Needs review by a group member before it ships.
 id: spatial-platforms
 mode: expert
@@ -10,36 +11,40 @@ prompt:
   en: "Name a commercial spatial omics technology (instrument or assay)."
 time_limit_s: 30
 answers:
-  # --- tier 1 ---
+  # --- tier 1: mainstream platforms most of the field would name first ---
   - canonical: "Visium"
     aliases: ["Visium Spatial Gene Expression", "10x Visium", "Visium CytAssist", "CytAssist", "Visium v2"]
     tier: 1
     note: { en: "Spot array with 55 µm barcoded spots, descended from the 2016 Spatial Transcriptomics method. CytAssist is its slide-transfer instrument." }
+  - canonical: "Visium HD"
+    aliases: ["Visium HD 3'", "Visium HD 3 prime"]
+    tier: 1
+    note: { en: "Same 6.5 mm capture area as Visium, but a continuous lawn of 2 µm barcoded squares." }
   - canonical: "Xenium"
-    aliases: ["Xenium Analyzer", "Xenium In Situ", "10x Xenium", "Xenium Prime", "Xenium Prime 5K", "Xenium Protein"]
+    aliases: ["Xenium Analyzer", "Xenium In Situ", "10x Xenium", "Xenium Prime", "Xenium Prime 5K", "Xenium 5K", "Xenium Protein"]
     tier: 1
     note: { en: "In situ imaging platform (padlock probes, rolling-circle amplification), now with 5K-gene panels and same-section protein." }
   - canonical: "Atera"
     aliases: ["Atera In Situ", "10x Atera"]
-    tier: 3
-    note: { en: "Whole-transcriptome in situ platform, announced in April 2026 and shipping from the second half of 2026." }
+    tier: 1
+    note: { en: "Whole-transcriptome in situ platform, announced in April 2026. New, but already widely discussed." }
   - canonical: "CosMx"
-    aliases: ["CosMx SMI", "CosMx Spatial Molecular Imager", "Spatial Molecular Imager", "SMI", "CosMx WTX"]
+    aliases: ["CosMx SMI", "CosMx Spatial Molecular Imager", "Spatial Molecular Imager", "SMI", "CosMx WTX", "CosMx 6K"]
     tier: 1
     note: { en: "Spatial Molecular Imager: subcellular RNA and protein imaging, up to a whole-transcriptome panel." }
   - canonical: "GeoMx"
-    aliases: ["GeoMx DSP", "GeoMx Digital Spatial Profiler", "Digital Spatial Profiler", "DSP"]
+    aliases: ["GeoMx DSP", "GeoMx Digital Spatial Profiler", "Digital Spatial Profiler", "DSP", "GeoMx WTA"]
     tier: 1
     note: { en: "Region-of-interest profiling: UV light releases barcodes from the regions you pick." }
   - canonical: "MERSCOPE"
     aliases: ["MERSCOPE Ultra", "Vizgen MERSCOPE", "MERFISH", "MERFISH 2.0"]
     tier: 1
     note: { en: "The commercial MERFISH instrument. MERFISH itself came from the Zhuang lab." }
-  # --- tier 2 ---
-  - canonical: "Visium HD"
-    aliases: ["Visium HD 3'", "Visium HD 3 prime"]
+  # --- tier 2: solid working knowledge (less crowded fields such as spatial proteomics, or newer entrants) ---
+  - canonical: "Stereo-seq"
+    aliases: ["STOmics", "STOmics Stereo-seq", "Stereo-seq OMNI"]
     tier: 2
-    note: { en: "Same 6.5 mm capture area as Visium, but a continuous lawn of 2 µm barcoded squares." }
+    note: { en: "DNA nanoball arrays with sub-micron spots on centimetre-scale chips." }
   - canonical: "PhenoCycler"
     aliases: ["PhenoCycler-Fusion", "CODEX", "Akoya CODEX"]
     tier: 2
@@ -48,23 +53,27 @@ answers:
     aliases: ["Hyperion XTi", "Hyperion+", "Hyperion Imaging System", "IMC", "imaging mass cytometry"]
     tier: 2
     note: { en: "Imaging mass cytometry: metal-tagged antibodies, laser ablation and time-of-flight mass spec." }
-  - canonical: "MIBIscope"
-    aliases: ["MIBI", "MIBI-TOF", "multiplexed ion beam imaging"]
-    tier: 2
-    note: { en: "Multiplexed ion beam imaging: metal-tagged antibodies read by secondary ion mass spectrometry." }
-  - canonical: "Stereo-seq"
-    aliases: ["STOmics", "STOmics Stereo-seq", "Stereo-seq OMNI"]
-    tier: 2
-    note: { en: "DNA nanoball arrays with sub-micron spots on centimetre-scale chips." }
-  - canonical: "COMET"
-    aliases: ["Lunaphore COMET"]
-    tier: 2
-    note: { en: "Automated sequential immunofluorescence on a microfluidic chip, now with same-section RNAscope." }
-  # --- tier 3 ---
   - canonical: "PhenoImager"
     aliases: ["PhenoImager HT", "Vectra Polaris", "Vectra"]
+    tier: 2
+    note: { en: "Multispectral whole-slide imager for multiplex immunofluorescence, formerly Vectra Polaris." }
+  - canonical: "StrataMap"
+    aliases: ["StrataMap Spatial Solution", "StrataMap Spatial", "StrataMap Spatial Transcriptome", "Illumina StrataMap", "Illumina Spatial Solution"]
+    tier: 2
+    note: { en: "Sequencing-based, whole-transcriptome spatial solution with a large capture area, launched in June 2026." }
+  - canonical: "RNAscope"
+    aliases: ["RNAscope HiPlex", "BaseScope"]
+    tier: 2
+    note: { en: "Branched-DNA-amplified in situ hybridisation: low-plex (up to about a dozen RNAs per run), like the multiplex immunofluorescence imagers accepted here, and a staple of spatial validation." }
+  # --- tier 3: specialist, niche or superseded ---
+  - canonical: "MIBIscope"
+    aliases: ["MIBI", "MIBI-TOF", "MIBIscope 3.0", "multiplexed ion beam imaging"]
     tier: 3
-    note: { en: "Multispectral whole-slide imager, formerly Vectra Polaris." }
+    note: { en: "Multiplexed ion beam imaging: metal-tagged antibodies read by secondary ion mass spectrometry. Older and more niche than the mainstream platforms." }
+  - canonical: "COMET"
+    aliases: ["Lunaphore COMET"]
+    tier: 3
+    note: { en: "Automated sequential immunofluorescence on a microfluidic chip, now with same-section RNAscope." }
   - canonical: "Orion"
     aliases: ["RareCyte Orion"]
     tier: 3
@@ -78,15 +87,15 @@ answers:
     tier: 3
     note: { en: "Open cyclic multiplexed immunofluorescence imaging system." }
   - canonical: "CellScape"
-    aliases: ["ChipCytometry"]
+    aliases: ["ChipCytometry", "CellScape XR"]
     tier: 3
     note: { en: "Cyclic immunofluorescence built on ChipCytometry." }
   - canonical: "Seeker"
-    aliases: ["Curio Seeker", "Seeker Spatial Transcriptomics Kit", "Slide-seq", "Slide-seqV2"]
+    aliases: ["Curio Seeker", "Seeker Spatial Transcriptomics Kit"]
     tier: 3
     note: { en: "Commercial Slide-seqV2: a tile of 10 µm barcoded beads, read out by sequencing." }
   - canonical: "Trekker"
-    aliases: ["Curio Trekker", "Trekker FX", "Slide-tags"]
+    aliases: ["Curio Trekker", "Trekker FX"]
     tier: 3
     note: { en: "Commercial Slide-tags: spatially barcodes nuclei before single-cell sequencing." }
   - canonical: "G4X"
@@ -94,17 +103,13 @@ answers:
     tier: 3
     note: { en: "Spatial sequencer: in situ RNA and protein, plus a fluorescent H&E." }
   - canonical: "GenePS"
-    aliases: ["Gene Positioning System", "seqFISH"]
+    aliases: ["Gene Positioning System"]
     tier: 3
     note: { en: "The commercial seqFISH instrument. seqFISH itself came from the Cai lab." }
   - canonical: "Molecular Cartography"
     aliases: ["Resolve Molecular Cartography"]
     tier: 3
     note: { en: "Combinatorial single-molecule FISH platform." }
-  - canonical: "StrataMap"
-    aliases: ["StrataMap Spatial Solution", "Illumina StrataMap"]
-    tier: 3
-    note: { en: "Sequencing-based, whole-transcriptome spatial solution, launched in June 2026." }
   - canonical: "InSituPlex"
     aliases: ["Ultivue InSituPlex"]
     tier: 3
@@ -113,6 +118,30 @@ answers:
     aliases: ["timsTOF fleX MALDI-2"]
     tier: 3
     note: { en: "MALDI imaging mass spectrometer: spatial metabolomics, lipidomics and more." }
+  - canonical: "rapifleX"
+    aliases: ["rapifleX MALDI Tissuetyper", "rapiflex Tissuetyper"]
+    tier: 3
+    note: { en: "MALDI-TOF/TOF built for fast imaging mass spectrometry and tissue typing." }
+  - canonical: "neofleX"
+    aliases: ["neofleX Imaging Profiler"]
+    tier: 3
+    note: { en: "Benchtop MALDI-TOF/TOF imaging profiler, also used for mass-tag immunohistochemistry." }
+  - canonical: "iMScope"
+    aliases: ["iMScope QT", "iMScope TRIO", "imaging mass microscope"]
+    tier: 3
+    note: { en: "Imaging mass microscope: an optical microscope combined with atmospheric-pressure MALDI and a Q-TOF." }
+  - canonical: "DESI XS"
+    aliases: ["DESI-XS"]
+    tier: 3
+    note: { en: "Desorption electrospray ionisation source for mass spectrometry imaging: no matrix needed." }
+  - canonical: "Miralys"
+    aliases: ["Miralys probes", "MALDI HiPLEX-IHC"]
+    tier: 3
+    note: { en: "Antibodies carrying photocleavable mass tags, read by MALDI imaging: targeted spatial proteomics on a mass spectrometer." }
+  - canonical: "Pyxa"
+    aliases: []
+    tier: 3
+    note: { en: "3D spatial transcriptomics in intact tissue up to about 100 µm thick, launched in February 2026." }
   - canonical: "PaintScape"
     aliases: []
     tier: 3
@@ -120,6 +149,18 @@ answers:
 wrong:
   # Company names are deliberately not listed (round 6 decision): typing one simply gives "not found".
   # --- not spatial, not omics, or not a product ---
+  - text: "Spatial transcriptomics"
+    aliases: ["ST", "spatial omics", "spatial biology"]
+    note: { en: "That's the name of the field. Which instrument or assay?" }
+  - text: "Slide-seq"
+    aliases: ["Slide-seqV2", "Slide-seq V2"]
+    note: { en: "That's the academic method; its commercial version has its own name." }
+  - text: "seqFISH"
+    aliases: ["seqFISH+"]
+    note: { en: "That's the academic method; its commercial version has its own name." }
+  - text: "Slide-tags"
+    aliases: []
+    note: { en: "That's the academic method; its commercial version has its own name." }
   - text: "Chromium"
     aliases: ["10x Chromium"]
     note: { en: "A single-cell platform: cells are dissociated, so the 'where' is lost." }
@@ -128,10 +169,7 @@ wrong:
     note: { en: "A digital counting platform. Not spatial by itself, although GeoMx can read out on it." }
   - text: "CyTOF"
     aliases: ["Helios", "mass cytometry"]
-    note: { en: "Mass cytometry of cells in suspension, so not spatial. Its tissue-imaging sibling has a mythological name." }
-  - text: "RNAscope"
-    aliases: ["RNAscope HiPlex", "BaseScope"]
-    note: { en: "A much-loved spatial assay, but it reads only a handful of targets at a time. Not quite 'omics'!" }
+    note: { en: "Mass cytometry of cells in suspension, so not spatial. Its tissue-imaging sibling is named after Helios's father." }
   - text: "AtoMx"
     aliases: []
     note: { en: "That's cloud analysis software, not an instrument or assay." }
@@ -140,9 +178,9 @@ wrong:
     note: { en: "That's analysis software. Which instrument or assay makes the data?" }
   - text: "MALDI imaging"
     aliases: ["MALDI", "MALDI-MSI", "MSI", "mass spectrometry imaging"]
-    note: { en: "That's a technique, not a product. Which instrument?" }
+    note: { en: "Several instruments do MALDI imaging: name one." }
 reveal:
-  en: "Commercial spatial technologies multiply fast, and their names change with new versions (CODEX became PhenoCycler, Vectra Polaris became PhenoImager). Check the current name before citing one."
+  en: "Commercial spatial technologies multiply fast, and their names change with new versions (CODEX became PhenoCycler, Vectra Polaris became PhenoImager). Low-plex assays count here too, as long as they are sold as spatial products. The rarest answers are niche imagers and kits, mass spectrometry imaging instruments and the newest 3D platforms."
 sources:
   - kind: website
     label: "Atera launch announcement (press release, 2026-04-18)"
@@ -214,30 +252,69 @@ sources:
     label: "PaintScape launch announcement at AGBT 2026 (press release, 2026-02-23)"
     url: "https://www.businesswire.com/news/home/20260223770073/en/"
   - kind: literature
+    label: "Wang et al. (2012) RNAscope: a novel in situ RNA analysis platform for formalin-fixed, paraffin-embedded tissues. J Mol Diagn 14:22-29"
+    url: "https://doi.org/10.1016/j.jmoldx.2011.08.002"
+  - kind: website
+    label: "rapifleX MALDI Tissuetyper (core facility instrument page)"
+    url: "https://cores.research.asu.edu/mass-spectrometry-facility/equipment/bruker-rapiflex-maldi-tissuetyper"
+  - kind: website
+    label: "neofleX Imaging Profiler product page"
+    url: "https://bruker.com/en/products-and-solutions/mass-spectrometry/maldi-tof/neoflex.html"
+  - kind: website
+    label: "iMScope QT imaging mass microscope product page"
+    url: "https://www.shimadzu.com/an/products/life-science-lab-instruments/imaging/imscope-qt/index.html"
+  - kind: website
+    label: "DESI XS ion source product page"
+    url: "https://www.waters.com/nextgen/us/en/products/mass-spectrometry/mass-spectrometry-ion-sources/desi-xs.html"
+  - kind: website
+    label: "Miralys photocleavable mass-tag probes product page"
+    url: "https://ambergen.com/products/miralys-probes/"
+  - kind: website
+    label: "Pyxa launch at AGBT 2026 (news article)"
+    url: "https://www.the-scientist.com/stellaromics-launches-pyxa-at-agbt-the-first-commercial-platform-for-3d-spatial-multi-omics-in-intact-tissue-74112"
+  - kind: literature
     label: "Moses & Pachter (2022) Museum of spatial transcriptomics. Nat Methods 19:534-546"
     url: "https://doi.org/10.1038/s41592-022-01409-2"
 review:
   drafted_by: "Claude (draft)"
   reviewed_by: []
   notes: >-
-    Company-free policy (2026-12-04, round 6 decision): company names may change, and
-    companies may not like being cited or left out, so no company or vendor name appears in
-    the prompt, notes, wrong-answer notes or reveal; technology, instrument and assay names
-    are fine. Consequences: all company-name entries were deleted from `wrong` (typing a
-    company now just gives "not found"); notes describe the technology only, with no
-    ownership history; source labels are neutral but keep their URLs. Company-prefixed
-    spellings (e.g. "10x Visium", "Curio Seeker", "Lunaphore COMET") are kept as hidden
+    Round 8 retier (round-plan Expert #2). Tiers follow human recall difficulty, per
+    content-guidelines "Rarity": mainstream beats age, less crowded fields are rarer, superseded
+    products are rarer. Tier 1 = the platforms most of the field would name first: Visium,
+    Visium HD, Xenium, CosMx, GeoMx, MERSCOPE and Atera (Atera moved from 3 to 1: new, but the
+    most discussed launch of 2026; Visium HD moved from 2 to 1: now mainstream). Tier 2 = solid
+    working knowledge: Stereo-seq, the main spatial proteomics instruments (PhenoCycler,
+    Hyperion, PhenoImager; proteomics is less crowded than transcriptomics, so rarer to recall),
+    RNAscope and StrataMap (launched June 2026 by a major sequencing vendor; widely covered, but
+    the product name is still new: could be 1 or 3, reviewers decide). Tier 3 = specialist,
+    niche or older niche: MIBIscope (the guidelines' own example), COMET, the other niche
+    imagers and kits, mass spectrometry imaging instruments and probes, and the 2026 3D
+    platforms. The bare field name "Spatial transcriptomics" (and "ST", "spatial omics",
+    "spatial biology") is listed as wrong. Company-free policy (2026-12-04, round 6 decision):
+    no company or vendor name appears in the prompt, notes, wrong-answer notes or reveal;
+    technology, instrument and assay names are fine. Company-prefixed spellings (e.g. "10x
+    Visium", "Curio Seeker", "Lunaphore COMET", "Illumina StrataMap") are kept as hidden
     aliases so players who type them still get credit; aliases are never shown to players
-    (only on the #review page). "Curio Seeker" / "Curio Trekker" became "Seeker" / "Trekker"
-    as canonical names (the kits' current product names). Removed sources that only backed
-    ownership claims (two acquisition press releases). Product status caveats: the MIBIscope
-    maker's status was unclear in 2025 (kept, since the instrument exists in labs); the
-    Hyperion line was being sold in 2026, so its branding may change. Judgement calls:
-    academic method names with one commercial version are accepted as aliases (MERFISH ->
-    MERSCOPE, seqFISH -> GenePS, Slide-seq -> Seeker, Slide-tags -> Trekker, CODEX ->
-    PhenoCycler, IMC -> Hyperion). RNAscope is listed as "wrong" (low-plex, not omics);
-    flip it if the group disagrees. Only one MALDI instrument (timsTOF fleX) is accepted:
-    decide whether to add others (e.g. DESI XS, iMScope, Miralys) or drop mass spec imaging
-    entirely. PaintScape (3D genome imaging, mostly cell lines) is borderline "spatial
-    omics". The reveal's rename examples (CODEX -> PhenoCycler, Vectra Polaris ->
-    PhenoImager) are product renames, not ownership changes; check them.
+    (only on the #review page). Academic method names are accepted only for MERFISH ->
+    MERSCOPE, CODEX -> PhenoCycler and IMC -> Hyperion (names people use for the instrument
+    itself); Slide-seq, seqFISH and Slide-tags are "wrong" with a hint that the commercial
+    version has its own name. Product status caveats: the MIBIscope maker's status was unclear
+    in 2025 (kept, since the instrument exists in labs); the Hyperion line was being sold in
+    2026, so its branding may change; check whether Molecular Cartography is still sold.
+    PaintScape (3D genome imaging, mostly cell lines) is borderline "spatial omics". The
+    reveal's rename examples (CODEX -> PhenoCycler, Vectra Polaris -> PhenoImager) are product
+    renames, not ownership changes; check them.
+    Round 8 fact-check (2026-12-05): RNAscope moved from "wrong" to a tier-2 answer, for
+    consistency with the low-plex imagers already accepted (PhenoImager, InSituPlex) and with
+    the Fraunhofer overview; the reveal now says low-plex spatial products count. Academic
+    aliases that earned tier 3 for famous method names (Slide-seq/Slide-seqV2 -> Seeker,
+    seqFISH -> GenePS, Slide-tags -> Trekker) moved to "wrong". The unverified "Spatial
+    Transcriptomics slides" answer was dropped. MIBIscope moved from 2 to 3. To close the set,
+    added tier-3 answers verified by web search on 2026-12-05: rapifleX, neofleX, iMScope,
+    DESI XS (mass spectrometry imaging), Miralys (MALDI-IHC mass-tag probes) and Pyxa (3D
+    spatial transcriptomics, launched February 2026). The suggested "3Di" was not added: I
+    found no product of that name (Pyxa may be what was meant). New aliases: Xenium 5K, CosMx
+    6K, GeoMx WTA, MIBIscope 3.0, CellScape XR, StrataMap Spatial Transcriptome, Illumina
+    Spatial Solution. Notes: Atera now just "announced in April 2026"; CyTOF hint "named after
+    Helios's father"; MALDI imaging hint "name one".

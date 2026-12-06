@@ -1,4 +1,4 @@
-# Drafted by Claude (2026-12-04) for the round 7 disease-relevance push.
+# Drafted by Claude (2026-12-04) for the round 7 disease-relevance push. Retiered in round 8 (2026-12-05).
 # Needs review by a group member before it ships.
 id: disease-maps
 mode: education
@@ -6,28 +6,28 @@ type: pick
 status: draft
 topics: [disease, anatomy, spatial-omics]
 prompt:
-  en: "To study a disease, researchers map a slice of the organ where it does its damage. Which disease and organ pairs are right?"
+  en: "To study a disease, researchers map a slice of the organ it mainly attacks. Which disease and organ pairs are right?"
 candidates:
   - id: alzheimers-brain
     label: { en: "Alzheimer's disease: brain" }
     valid: true
     tier: 1
-    note: { en: "Sticky protein clumps (plaques) build up between brain cells. Spatial maps show which genes switch on in the cells around them." }
+    note: { en: "Sticky protein clumps (plaques) build up between brain cells. Researchers map brain slices to see how the cells near the plaques react." }
   - id: covid-lungs
     label: { en: "COVID-19: lungs" }
     valid: true
     tier: 1
-    note: { en: "The virus can reach the tiny air sacs deep in the lungs. Spatial maps showed where it was found and how nearby cells reacted." }
+    note: { en: "The virus infects the airways and can reach the tiny air sacs deep in the lungs." }
   - id: heart-attack-heart
     label: { en: "Heart attack: heart" }
     valid: true
     tier: 1
-    note: { en: "A blocked vessel cuts off oxygen to part of the heart muscle. A spatial map traced how the heart repairs and remodels itself afterwards." }
+    note: { en: "A blocked blood vessel cuts off oxygen to part of the heart muscle. Quick treatment limits the damage." }
   - id: t1d-pancreas
     label: { en: "Type 1 diabetes: pancreas" }
     valid: true
     tier: 2
-    note: { en: "The immune system destroys the insulin-making cells in the pancreas. Spatial maps followed how this unfolds, one tiny cluster of cells (islet) at a time." }
+    note: { en: "The immune system destroys the insulin-making cells, which sit in tiny clusters (islets) in the pancreas." }
   - id: tb-lungs
     label: { en: "Tuberculosis: lungs" }
     valid: true
@@ -37,12 +37,12 @@ candidates:
     label: { en: "Crohn's disease: gut" }
     valid: true
     tier: 2
-    note: { en: "It inflames the digestive tract. Spatial maps show which immune cells gather where in the inflamed gut." }
+    note: { en: "It inflames the digestive tract, most often the small intestine and the beginning of the large intestine." }
   - id: ms-brain-spine
     label: { en: "Multiple sclerosis: brain and spinal cord" }
     valid: true
     tier: 3
-    note: { en: "The immune system damages the protective coat around nerve fibres. Spatial maps reveal a busy, inflamed rim around some of the damaged spots." }
+    note: { en: "The immune system damages the protective coat (myelin) around nerve cells in the brain and spinal cord, so their messages slow down or get blocked." }
   - id: tooth-decay-toe
     label: { en: "Tooth decay: big toe" }
     valid: false
@@ -55,13 +55,17 @@ candidates:
     label: { en: "Pneumonia: kidneys" }
     valid: false
     note: { en: "Pneumonia is an infection of the lungs. The kidneys filter your blood instead." }
+  - id: meningitis-stomach
+    label: { en: "Meningitis: stomach" }
+    valid: false
+    note: { en: "Meningitis inflames the thin layers that wrap the brain and spinal cord. The stomach isn't involved." }
   - id: osteoporosis-blood
     label: { en: "Osteoporosis: blood" }
     valid: false
     note: { en: "Osteoporosis makes bones thin and fragile. 'Osteo' means bone!" }
 reveal:
   - speaker: lumma
-    text: { en: "Each of these organs has been mapped cell by cell with spatial omics, to see which cells change in the disease, and where." }
+    text: { en: "The organ in each right pair has been mapped cell by cell with spatial omics, to see which cells change in the disease, and where." }
   - speaker: noly
     text: { en: "Earthlings are so robust, yet so many things can go wrong! Knowing where a disease does its damage helps researchers look for new ways to treat it." }
 sources:
@@ -81,7 +85,7 @@ sources:
     label: "Delorey TM et al. (2021) COVID-19 tissue atlases reveal SARS-CoV-2 pathology and cellular targets. Nature 595:107-113"
     url: "https://doi.org/10.1038/s41586-021-03570-8"
   - kind: website
-    label: "NHLBI (NIH): Heart attack (blood flow that brings oxygen to part of the heart muscle suddenly becomes blocked)"
+    label: "NHLBI (NIH): Heart attack (blood flow that brings oxygen to part of the heart muscle suddenly becomes blocked; quick treatment reduces the damage)"
     url: "https://www.nhlbi.nih.gov/health/heart-attack"
   - kind: literature
     label: "Kuppe C et al. (2022) Spatial multi-omic map of human myocardial infarction. Nature 608:766-777"
@@ -99,13 +103,13 @@ sources:
     label: "McCaffrey EF et al. (2022) The immunoregulatory landscape of human tuberculosis granulomas. Nat Immunol 23:318-329"
     url: "https://doi.org/10.1038/s41590-021-01121-x"
   - kind: website
-    label: "NIDDK (NIH): Crohn's disease (a chronic disease that causes inflammation in the digestive tract)"
-    url: "https://www.niddk.nih.gov/health-information/digestive-diseases/crohns-disease"
+    label: "NIDDK (NIH): Crohn's disease, definition and facts (chronic inflammation in the digestive tract, most commonly the small intestine and the beginning of the large intestine)"
+    url: "https://www.niddk.nih.gov/health-information/digestive-diseases/crohns-disease/definition-facts"
   - kind: literature
     label: "Garrido-Trigo A et al. (2023) Macrophage and neutrophil heterogeneity at single-cell spatial resolution in human inflammatory bowel disease. Nat Commun 14:4506"
     url: "https://doi.org/10.1038/s41467-023-40156-6"
   - kind: website
-    label: "MedlinePlus (NIH): Multiple sclerosis (a disease that affects the brain and spinal cord)"
+    label: "MedlinePlus (NIH): Multiple sclerosis (affects the brain and spinal cord; damages myelin, so messages slow down or get blocked)"
     url: "https://medlineplus.gov/multiplesclerosis.html"
   - kind: literature
     label: "Lerma-Martin C et al. (2024) Cell type mapping reveals tissue niches and interactions in subcortical multiple sclerosis lesions. Nat Neurosci 27:2354-2365 (inflamed rim of chronic active lesions)"
@@ -120,6 +124,9 @@ sources:
     label: "MedlinePlus (NIH): Pneumonia"
     url: "https://medlineplus.gov/pneumonia.html"
   - kind: website
+    label: "MedlinePlus (NIH): Meningitis (inflammation of the meninges, the thin tissue that surrounds the brain and spinal cord)"
+    url: "https://medlineplus.gov/meningitis.html"
+  - kind: website
     label: "MedlinePlus (NIH): Osteoporosis"
     url: "https://medlineplus.gov/osteoporosis.html"
 review:
@@ -128,22 +135,39 @@ review:
   notes: >-
     New disease-relevance round (round 7). Selection rule for valid pairs: a common disease, the
     organ where it mainly does its damage (per an NIH or WHO page), and at least one peer-reviewed
-    spatial omics study of that organ in that disease (cited). Tiers: A knows Alzheimer's (brain),
-    COVID-19 (lungs) and heart attack (heart); B knows type 1 diabetes (pancreas), TB (lungs) and
-    Crohn's (gut); C knows multiple sclerosis affects the brain and spinal cord (A and B often think
-    of muscles or "nerves" in general). Decoys: two fun ones for player A (tooth decay in the big
-    toe, asthma in the kneecaps) and two plausible ones for player B (pneumonia in the kidneys,
-    osteoporosis in the blood). No C-level decoy. Decoys were chosen so that no "secondary"
-    involvement makes them arguable (e.g. I avoided "Crohn's: eyes", "COVID-19: hair",
-    "TB: bones", which all have real links). Each disease appears only once, so no pair gives
-    another away. Points to check: (1) the Alzheimer's note says spatial maps show which genes
-    switch on around plaques: Chen et al. 2020 is in a mouse model, Miyoshi et al. 2024 adds human
-    tissue with amyloid-associated programs; (2) the COVID-19 note is worded loosely ("where it was
-    found") because Rendeiro et al. 2021 (imaging mass cytometry) report mainly alveolar epithelial
-    infection, while Delorey et al. 2021 found viral RNA mostly in phagocytes and endothelial cells;
-    (3) "TB is preventable and curable" is quoted from the WHO fact sheet, the only cure-related
-    statement, and it is about TB itself, not about spatial omics; (4) MS: "a busy, inflamed rim
-    around some of the damaged spots" refers to chronic active lesions (Lerma-Martin et al. 2024).
-    All DOIs and the Garrido-Trigo article number (4506) were checked against Crossref. Heart attack
-    and tuberculosis are serious diseases but are named plainly and without graphic detail; the
-    reveal stays hopeful (new ways to treat), with no cure claim.
+    spatial omics study of that organ in that disease (cited; this backs the reveal line "each of
+    these organs has been mapped cell by cell"). Tiers: A knows Alzheimer's (brain), COVID-19 (lungs)
+    and heart attack (heart); B knows type 1 diabetes (pancreas), TB (lungs) and Crohn's (gut); C
+    knows multiple sclerosis affects the brain and spinal cord (A and B often think of muscles or
+    "nerves" in general). Decoys: two fun ones for player A (tooth decay in the big toe, asthma in
+    the kneecaps) and two plausible ones for player B (pneumonia in the kidneys, osteoporosis in the
+    blood). No C-level decoy. Decoys were chosen so that no "secondary" involvement makes them
+    arguable (e.g. I avoided "Crohn's: eyes", "COVID-19: hair", "TB: bones", which all have real
+    links). Each disease appears only once, so no pair gives another away. All DOIs and the
+    Garrido-Trigo article number (4506) were checked against Crossref.
+    Round 8 retier (2026-12-05), plan row #15 ("keep only textbook-level disease-organ pairs;
+    decoys clearly false"): (1) every valid pair was re-checked against an NIH or WHO patient page
+    (MedlinePlus Alzheimer's and MS, NHLBI heart attack, NIDDK type 1 diabetes and Crohn's, WHO TB);
+    all seven are textbook-level and stay, with the same tiers; (2) the prompt now says "where it does
+    MOST of its damage", so diseases that can touch several organs (COVID-19, Crohn's, TB) are judged
+    by their main organ, and decoys like "pneumonia: kidneys" stay clearly false even though severe
+    infections can strain other organs; (3) the candidate notes now state textbook facts only (what the
+    disease does to that organ, from the NIH/WHO pages); the single-study spatial findings that were
+    in the notes (heart repair after infarction, islet-by-islet T1D progression, the inflamed rim of
+    MS lesions, immune cells in the IBD gut) moved out of the notes and remain only as citations for
+    the general reveal line; the Alzheimer's note keeps a general "researchers map brain slices" line
+    (Chen et al. 2020 in mice, Miyoshi et al. 2024 in human brain); (4) the heart attack note avoids
+    scarring and cell death and says "quick treatment limits the damage" (NHLBI); the Crohn's note
+    follows NIDDK ("most commonly the small intestine and the beginning of the large intestine");
+    the MS note follows MedlinePlus (myelin damage slows or blocks messages). Decoys unchanged: all
+    four are clearly false to the target player. "TB is preventable and curable" is still quoted
+    from the WHO fact sheet. Heart attack and tuberculosis are named plainly, without graphic detail;
+    the reveal stays hopeful (new ways to treat), with no cure claim.
+    Round 8 fact-check (2026-12-05): the round was too easy for player A (all four decoys could be
+    ruled out by A), so a fifth decoy that player B rules out but A may not was added: "Meningitis:
+    stomach" (MedlinePlus: inflammation of the meninges around the brain and spinal cord; vomiting
+    can be a symptom, but the stomach is not what it attacks). I chose it over "Leukaemia: lungs",
+    since leukaemia can occasionally involve the lungs. The prompt now says "the organ it mainly
+    attacks" (plainer than "where it does most of its damage", same meaning), and the reveal says
+    "the organ in each right pair has been mapped", so it no longer seems to cover the decoy
+    organs. Now 7 valid, 5 decoys (2 fun for A, 3 for B), 12 candidates.

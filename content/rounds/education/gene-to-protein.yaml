@@ -1,0 +1,114 @@
+# Drafted by Claude (2026-12-05) for the round 8 starting set (Education plan #5).
+# Needs review by a group member before it ships.
+id: gene-to-protein
+mode: education
+type: pick
+status: draft
+topics: [genes, dna, cell-biology]
+prompt:
+  en: "A gene is a recipe written in DNA. Which of these steps help your cells turn that recipe into a working protein?"
+candidates:
+  - id: working-copy
+    label: { en: "Making a working copy of the gene" }
+    valid: true
+    tier: 1
+    note: { en: "The copy is made of RNA, DNA's close cousin. The original gene stays safe in the nucleus, like a precious cookbook that never leaves the library." }
+  - id: building-blocks
+    label: { en: "Joining building blocks into a long chain" }
+    valid: true
+    tier: 1
+    note: { en: "A protein is a chain of building blocks called amino acids. The gene's recipe says which one comes next." }
+  - id: leave-nucleus
+    label: { en: "Sending the copy out of the nucleus" }
+    valid: true
+    tier: 2
+    note: { en: "The RNA copy (messenger RNA) leaves the nucleus through tiny pores and travels to where proteins are built." }
+  - id: ribosomes
+    label: { en: "Tiny machines called ribosomes reading the copy" }
+    valid: true
+    tier: 2
+    note: { en: "Ribosomes read the RNA copy three letters at a time. Most three-letter 'words' stand for one building block, and a few mean 'stop'." }
+  - id: folding
+    label: { en: "Folding the chain into its working shape" }
+    valid: true
+    tier: 2
+    note: { en: "A protein's job depends on its 3D shape. Some proteins get help from 'chaperone' proteins to fold just right." }
+  - id: splicing
+    label: { en: "Snipping out bits of the copy that aren't needed" }
+    valid: true
+    tier: 3
+    note: { en: "Most of your genes contain stretches (introns) that are cut out of the RNA copy while it is still in the nucleus. This is called splicing." }
+  - id: adapters
+    label: { en: "Adapter molecules bringing each building block" }
+    valid: true
+    tier: 3
+    note: { en: "Transfer RNAs match each three-letter word of the copy to the right amino acid and carry it to the ribosome." }
+  - id: french
+    label: { en: "Translating it into French" }
+    valid: false
+    note: { en: "Ha! The real step is called 'translation', but it turns RNA language into protein language, not English into French." }
+  - id: full-moon
+    label: { en: "Waiting for a full moon" }
+    valid: false
+    note: { en: "Your cells make proteins day and night, whatever the Moon is doing." }
+  - id: dna-itself
+    label: { en: "Turning the gene's DNA itself into protein" }
+    valid: false
+    note: { en: "The DNA is never used up. The cell works from copies, so one gene can be used again and again." }
+  - id: food-proteins
+    label: { en: "Using proteins from food as they are" }
+    valid: false
+    note: { en: "Your gut breaks the proteins in food down into single building blocks first. Your cells then build their own proteins from them." }
+  - id: sunlight
+    label: { en: "Catching sunlight to power the copying" }
+    valid: false
+    note: { en: "That's how plants make their sugar. Your cells power protein-making with energy from food." }
+reveal:
+  - speaker: noly
+    text: { en: "DNA to RNA to protein: Earthling cells never cook straight from the cookbook, they work from copies! Spatial omics reads those RNA copies right where they sit, to see which recipes each cell is cooking." }
+  - speaker: lumma
+    text: { en: "mRNA vaccines borrow this very kitchen: they hand cells a copy of the recipe for a harmless piece of a virus, so the immune system can practise on it." }
+sources:
+  - kind: website
+    label: "MedlinePlus Genetics (NIH): How do genes direct the production of proteins? (transcription into RNA in the nucleus; mRNA carries the message out of the nucleus; ribosomes read it in the cytoplasm; codons of three nucleotides; tRNA assembles the protein one amino acid at a time; stop codons). Updated 2021-03-26"
+    url: "https://medlineplus.gov/genetics/understanding/howgeneswork/makingprotein/"
+  - kind: textbook
+    label: "OpenStax Biology 2e, section 15.4: RNA processing in eukaryotes (introns are removed while the pre-mRNA is still in the nucleus; splicing; processed mRNA is exported to the cytoplasm)"
+    url: "https://openstax.org/books/biology-2e/pages/15-4-rna-processing-in-eukaryotes"
+  - kind: textbook
+    label: "OpenStax Biology 2e, section 15.5: Ribosomes and protein synthesis (ribosomes in the cytoplasm and on the rough ER; tRNAs are adaptor molecules; the new chain folds into its 3D shape, some proteins need chaperones)"
+    url: "https://openstax.org/books/biology-2e/pages/15-5-ribosomes-and-protein-synthesis"
+  - kind: textbook
+    label: "OpenStax Biology 2e, section 4.3: Eukaryotic cells (nuclear pores let substances in and out of the nucleus; ribosomes make proteins)"
+    url: "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e, section 23.7: Chemical digestion and absorption (digestion reduces food proteins to amino acids; small peptides absorbed intact are broken into amino acids inside the gut cells)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-7-chemical-digestion-and-absorption-a-closer-look"
+  - kind: website
+    label: "CDC: COVID-19 vaccine basics (mRNA vaccines use the cells' machinery to make a harmless piece of the spike protein; they do not enter the nucleus or change genes; the body learns to protect against the virus). Dated 2024-09-03"
+    url: "https://www.cdc.gov/covid/vaccines/how-they-work.html"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New round for the round 8 starting set (Education plan #5): the gene-to-protein path (DNA to RNA
+    to protein) in plain words. The prompt says "your cells" so that eukaryote-only steps (export
+    from the nucleus, splicing) are fair; bacteria have no nucleus. Tiers: A can reason that a recipe
+    is copied and that a protein is built from pieces (tier 1: working copy, building blocks); B knows
+    mRNA leaves the nucleus, ribosomes make proteins and shape matters for proteins (tier 2); C knows
+    splicing and tRNA (tier 3). Codons are folded into the ribosome note rather than made a candidate
+    (B-level in most curricula, and it kept the round from becoming a vocabulary list). Decoys: two
+    fun ones for player A (translating into French, a pun on "translation"; waiting for a full moon),
+    two plausible ones for player B (turning the DNA itself into protein; using ready-made food
+    proteins), and one A/B decoy (sunlight powering the copying: plants). No C-level decoy. Points to
+    check: (1) small di- and tripeptides from food are absorbed intact but split into amino acids
+    inside the gut cells (OpenStax 23.7), so "ready-made proteins from food" stays clearly false;
+    (2) mitochondria have their own few genes and ribosomes, which no candidate depends on;
+    (3) "Most three-letter words stand for one building block, and a few mean stop" follows
+    MedlinePlus ("usually codes for one particular amino acid"; stop codons); (4) the vaccine line
+    paraphrases the CDC page ("a harmless piece of the spike protein"; "harmless piece of a virus" is
+    the plain-word version). It is general information, not advice. Overlaps lightly with
+    in-the-nucleus (RNA copies leave the nucleus); the two rounds ask different questions.
+    Round 8 fact-check (2026-12-05): nits only. The splicing note now says "Most of your genes
+    contain stretches (introns)" (nearly all human protein-coding genes have introns), and the
+    food decoy label is now "Using proteins from food as they are" (clearer than "ready-made").

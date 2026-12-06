@@ -1,0 +1,136 @@
+# Drafted by Claude (2026-12-05) for the round 8 starting set (Education plan #24).
+# Needs review by a group member before it ships.
+id: why-location-matters
+mode: education
+type: pick
+status: draft
+topics: [spatial-omics, cancer, tissue-architecture]
+prompt:
+  en: "Some questions can be answered just by counting the cells in a sample. Others need to know where each cell sits. Which of these questions need a map?"
+candidates:
+  - id: inside-or-edge
+    label: { en: "Are the immune cells inside the tumour, or stuck at its edge?" }
+    valid: true
+    tier: 1
+    note: { en: "Only a map can tell 'inside' from 'at the edge'. In colon cancer, many T cells (a kind of immune cell) in both places are linked to a lower chance of the cancer coming back." }
+  - id: neighbours
+    label: { en: "Which cells sit next to each other?" }
+    valid: true
+    tier: 1
+    note: { en: "Neighbours are all about position. A count can't tell you who lives next door." }
+  - id: invading
+    label: { en: "Has a tumour started pushing into the tissue around it?" }
+    valid: true
+    tier: 2
+    note: { en: "Invasion means cancer cells are found beyond the tumour's border, where they don't belong. That's a question about place." }
+  - id: low-oxygen
+    label: { en: "Which cells are likely to be short of oxygen?" }
+    valid: true
+    tier: 2
+    note: { en: "Oxygen only travels a short way out of a blood vessel (about a tenth to a fifth of a millimetre), so the answer depends on how far each cell sits from the nearest vessel." }
+  - id: layers
+    label: { en: "Are the cells arranged in neat layers, like in the skin?" }
+    valid: true
+    tier: 2
+    note: { en: "Skin is built in layers, from young dividing cells at the bottom to tough dead cells on top. Layers only show up on a map." }
+  - id: short-signals
+    label: { en: "Which cells could a short-lived signal molecule reach?" }
+    valid: true
+    tier: 3
+    note: { en: "Many signal molecules fade within a short distance, and some only work by direct touch. Who they can reach depends on who sits close by." }
+  - id: gradients
+    label: { en: "Do cells change gradually across a tissue, from one spot to the next?" }
+    valid: true
+    tier: 3
+    note: { en: "In each of the liver's tiny repeating units, cells near where blood flows in do different jobs from cells near where it flows out. This 'zonation' only shows up when you know where each cell sits." }
+  - id: race
+    label: { en: "Which cell would win a running race?" }
+    valid: false
+    note: { en: "Cells don't hold races, and neither a map nor a count could name the winner!" }
+  - id: dream
+    label: { en: "What does the tumour dream about?" }
+    valid: false
+    note: { en: "Tumours don't sleep or dream. A map shows where cells are, not what they imagine." }
+  - id: blood-count
+    label: { en: "How many white blood cells are in a blood sample?" }
+    valid: false
+    note: { en: "A blood test simply counts them: no map needed. A high count can mean the body is fighting an infection." }
+  - id: skin-cell-kinds
+    label: { en: "How many kinds of cells live in the skin?" }
+    valid: false
+    note: { en: "That's a list to count up: you could tally the kinds without knowing where each one sits." }
+  - id: immune-share
+    label: { en: "What share of a tumour's cells are immune cells?" }
+    valid: false
+    note: { en: "A share is still a count: researchers can split a tissue into single cells and count them, even though the cells lose their places." }
+reveal:
+  - speaker: noly
+    text: { en: "Counting cells is like listing the guests at a party. A map shows who's chatting with whom, and who's stuck by the door!" }
+  - speaker: lumma
+    text: { en: "That's why spatial omics matters for health: in colon cancer, for example, where the T cells sit is linked to how likely the cancer is to come back." }
+sources:
+  - kind: literature
+    label: "Bressan D, Battistoni G & Hannon GJ (2023) The dawn of spatial omics. Science 381:eabq4964 (review)"
+    url: "https://doi.org/10.1126/science.abq4964"
+  - kind: literature
+    label: "Longo SK et al. (2021) Integrating single-cell and spatial transcriptomics to elucidate intercellular tissue dynamics. Nat Rev Genet 22:627-644 (dissociated single-cell methods measure cell composition but lose spatial context)"
+    url: "https://doi.org/10.1038/s41576-021-00370-8"
+  - kind: literature
+    label: "Galon J et al. (2006) Type, density, and location of immune cells within human colorectal tumors predict clinical outcome. Science 313:1960-1964"
+    url: "https://doi.org/10.1126/science.1129139"
+  - kind: literature
+    label: "Pagès F et al. (2018) International validation of the consensus Immunoscore for the classification of colon cancer. Lancet 391:2128-2139 (T cells in the tumour core and at the invasive margin; lower recurrence risk)"
+    url: "https://doi.org/10.1016/S0140-6736(18)30789-X"
+  - kind: literature
+    label: "Chen DS & Mellman I (2017) Elements of cancer immunity and the cancer-immune set point. Nature 541:321-330 (immune-inflamed, immune-excluded and immune-desert tumours)"
+    url: "https://doi.org/10.1038/nature21349"
+  - kind: website
+    label: "National Cancer Institute: What is cancer? (cancer cells invade nearby tissue)"
+    url: "https://www.cancer.gov/about-cancer/understanding/what-is-cancer"
+  - kind: literature
+    label: "Carmeliet P & Jain RK (2000) Angiogenesis in cancer and other diseases. Nature 407:249-257 (cells lie within the 100-200 µm diffusion limit of oxygen from a blood vessel)"
+    url: "https://doi.org/10.1038/35025220"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e, section 5.1: Layers of the skin (dividing basal cells at the bottom; dead keratinocytes in the stratum corneum on top)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin"
+  - kind: literature
+    label: "Armingol E et al. (2021) Deciphering cell-cell interactions and communication from gene expression. Nat Rev Genet 22:71-88 (contact-dependent and short-range signalling; spatial information constrains which cells can interact)"
+    url: "https://doi.org/10.1038/s41576-020-00292-x"
+  - kind: literature
+    label: "Ben-Moshe S & Itzkovitz S (2019) Spatial heterogeneity in the mammalian liver. Nat Rev Gastroenterol Hepatol 16:395-410 (liver zonation from the portal to the central vein)"
+    url: "https://doi.org/10.1038/s41575-019-0134-x"
+  - kind: website
+    label: "MedlinePlus (NIH): Complete blood count (CBC) (counts white blood cells; a high count may signal an infection)"
+    url: "https://medlineplus.gov/lab-tests/complete-blood-count-cbc/"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New round for the round 8 starting set (Education plan #24): which questions need to know where
+    cells are, not just which cells are there. This is the core idea of spatial omics, asked as a
+    principle rather than through technology names. Tiers: A can reason about "inside or at the edge"
+    and "who sits next to whom" (tier 1); B can see that invasion, oxygen supply and skin
+    layers are about position (tier 2); C knows short-range cell signalling and tissue gradients such as
+    liver zonation (tier 3). Decoys: two fun ones for player A (running race; tumour dreams), two for
+    player B (a white blood cell count; how many kinds of cells live in the skin: both plain counts), and one
+    that may need player C (the share of immune cells: proportions feel spatial, but dissociated
+    single-cell methods or flow cytometry give them without positions, Longo et al. 2021). Points to
+    check: (1) the colon cancer claim is the consensus Immunoscore (T-cell densities in the tumour core
+    and at the invasive margin predict lower recurrence risk; Galon 2006, Pagès 2018), worded as
+    "linked to", a population-level association; (2) the oxygen distance (100-200 µm) is the classic
+    diffusion limit quoted by Carmeliet & Jain 2000; (3) cell-cell communication can be guessed from
+    dissociated data, but which cells a short-lived signal can reach depends on distance, which is
+    a question about position; (4) count decoys: a map can of course answer them too, but the prompt asks which
+    questions need one. Overlaps in theme with tumour-immune-map (hot, cold and excluded
+    tumours), which asks what is true rather than what needs a map.
+    Round 8 fact-check (2026-12-05): (1) the immune-share note no longer claims that dissociated
+    counts are exact (tissue dissociation biases cell proportions); it now says only that a share is
+    a count that can be made after splitting the tissue into single cells; (2) the colon cancer note
+    and reveal now say "T cells" (the Immunoscore counts T cells), not "immune cells"; (3) the
+    gradients item now says "across a tissue", since liver zonation runs within each lobule, not
+    across the whole organ; (4) to remove a keyword tell (every valid label had a spatial word), two
+    valid items now get their spatial need from biology ("Which cells are likely to be short of
+    oxygen?", "Which cells could a short-lived signal molecule reach?"), and the "any T cells at
+    all" decoy was replaced by a count with spatial-sounding words ("How many kinds of cells live in
+    the skin?", player B). Decoys: race and dreams (A), white cell count and skin cell kinds (B),
+    immune share (C).

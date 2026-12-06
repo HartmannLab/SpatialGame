@@ -30,8 +30,8 @@ candidates:
       source_url: "https://v26.proteinatlas.org/ENSG00000173905-GOLIM4/subcellular"
       modified: true
     valid: true
-    tier: 1
-    note: { en: "GOLIM4 (GPP130), a membrane protein of the early (cis) Golgi. Golgi apparatus (U2OS cells): a crescent of stacks hugging one side of the nucleus." }
+    tier: 2
+    note: { en: "GOLIM4 (GPP130), a membrane protein of the early (cis) Golgi. Golgi apparatus (U2OS cells): a crescent of small dots hugging one side of the nucleus, partly yellow where they overlap the dense microtubules." }
   - id: golga2
     image:
       src: hpa-golgi-images/golga2-u2os.jpg
@@ -41,7 +41,7 @@ candidates:
       source_url: "https://v26.proteinatlas.org/ENSG00000167110-GOLGA2/subcellular"
       modified: true
     valid: true
-    tier: 2
+    tier: 3
     note: { en: "GOLGA2 (GM130), a golgin of the cis-Golgi matrix. Golgi apparatus (U2OS cells): in these flat cells the stacks spread out as separate short elements beside and over the nucleus." }
   - id: tmem165
     image:
@@ -52,7 +52,7 @@ candidates:
       source_url: "https://v26.proteinatlas.org/ENSG00000134851-TMEM165/subcellular"
       modified: true
     valid: true
-    tier: 3
+    tier: 2
     note: { en: "TMEM165, a Golgi manganese transporter needed for glycosylation. Golgi apparatus (A-431 cells): in these compact, crowded cells the ribbon curls around part of the nucleus and can be mistaken for a perinuclear rim." }
   # --- decoys: other compartments ---
   - id: calu
@@ -157,3 +157,10 @@ review:
     the single dot was invisible at phone size. Vesicle and endosome proteins were avoided because fragmented
     Golgi can look vesicular. (3) Attribution: as in hpa-mito-images, the credit omits the gene name so it can be
     shown during play; the versioned source_url contains the gene symbol.
+    Round 8 balance (2026-12-05): tiers re-checked by visual difficulty at phone size (each tile viewed
+    downscaled to ~160 px), not by protein fame (GM130 is the best-known Golgi marker but has the hardest tile
+    here). GORASP2 stays tier 1 (bright compact caps on a dark background). GOLIM4 moves 1 -> 2: its crescent is
+    made of small, partly yellow dots that fade into the dense microtubules at phone size. TMEM165 moves 3 -> 2:
+    at phone size its bright juxtanuclear ribbons read as Golgi more easily than expected. GOLGA2 moves 2 -> 3:
+    sparse, dim, separate elements, some over the nucleus, that can pass for scattered dots. Images unchanged.
+    Tier weights 10 + 25 + 25 + 50: a typical expert taking GORASP2, GOLIM4 and TMEM165 banks about 55%.

@@ -1,128 +1,147 @@
 # Drafted by Claude (2026-12-04) from the user's seed (famous proteins and where they live, per the Human Protein Atlas).
-# Locations and reliability scores from HPA version 26.0, subcellular section, checked on 2026-12-04.
+# Round 8 (2026-12-05): merged with protein-locations-nucleoli into one protein -> location pairing round.
+# Locations and reliability scores from the HPA API (v26), re-checked on 2026-12-05.
 # Needs review by a group member before it ships.
 id: protein-locations
 mode: expert
 type: pick
 status: draft
-topics: [subcellular-location, mitochondria, proteins]
+topics: [subcellular-location, mitochondria, nucleus, proteins]
 prompt:
-  en: "According to the Human Protein Atlas, which of these proteins live mainly in the mitochondria?"
+  en: "Which of these famous proteins are paired with their main location in the Human Protein Atlas?"
+prompt_note:
+  en: "(source: Human Protein Atlas; fibrillar centres and the nucleolar rim count as nucleoli)"
 candidates:
   - id: tomm20
-    label: { en: "TOMM20" }
+    label: { en: "TOMM20 → mitochondria" }
     valid: true
     tier: 1
     note: { en: "Outer-membrane import receptor and the go-to mitochondrial stain (HPA: mitochondria, Enhanced)." }
-  - id: hspd1
-    label: { en: "HSPD1 (HSP60)" }
+  - id: fbl
+    label: { en: "Fibrillarin (FBL) → nucleoli" }
     valid: true
     tier: 1
-    note: { en: "Matrix chaperonin that folds newly imported proteins (HPA: mitochondria, Enhanced)." }
-  - id: cs
-    label: { en: "CS (citrate synthase)" }
+    note: { en: "The methyltransferase of box C/D snoRNPs, a textbook nucleolar marker (HPA: nucleoli fibrillar center (HPA class), Supported)." }
+  - id: calr
+    label: { en: "Calreticulin (CALR) → endoplasmic reticulum" }
     valid: true
-    tier: 2
-    note: { en: "First step of the TCA cycle, in the matrix; also a classic marker of mitochondrial content (HPA: mitochondria, Enhanced)." }
-  - id: sod2
-    label: { en: "SOD2" }
-    valid: true
-    tier: 2
-    note: { en: "Manganese superoxide dismutase, mopping up superoxide in the matrix (HPA: mitochondria, Supported)." }
+    tier: 1
+    note: { en: "A calcium-binding lectin chaperone of the ER lumen, partner of calnexin (HPA: endoplasmic reticulum, Supported)." }
   - id: tfam
-    label: { en: "TFAM" }
+    label: { en: "TFAM → mitochondria" }
     valid: true
     tier: 2
     note: { en: "A transcription factor, but for mtDNA: it packages the mitochondrial genome into nucleoids and switches on its transcription (HPA: mitochondria, Enhanced)." }
-  - id: pc
-    label: { en: "PC (pyruvate carboxylase)" }
+  - id: mki67
+    label: { en: "Ki-67 (MKI67) → nucleoli" }
     valid: true
-    tier: 3
-    note: { en: "Turns pyruvate into oxaloacetate in the matrix, the first step of gluconeogenesis (HPA: mitochondria, Enhanced)." }
+    tier: 2
+    note: { en: "The proliferation marker coats the nucleolar rim in interphase, and the chromosomes in mitosis (HPA: nucleoli rim, Supported)." }
   - id: idh2
-    label: { en: "IDH2" }
+    label: { en: "IDH2 → mitochondria" }
+    valid: true
+    tier: 2
+    note: { en: "The NADP-dependent isocitrate dehydrogenase of the matrix, mutated in some leukaemias and gliomas (HPA: mitochondria, Supported)." }
+  - id: srrm2
+    label: { en: "SRRM2 → nuclear speckles" }
     valid: true
     tier: 3
-    note: { en: "The NADP-dependent isocitrate dehydrogenase of the matrix (HPA: mitochondria, Supported)." }
-  - id: sod1
-    label: { en: "SOD1" }
-    valid: false
-    note: { en: "Copper-zinc SOD: HPA puts it mainly in the nucleoplasm, plus the cytosol. Only SOD2 is the mitochondrial one." }
+    note: { en: "A speckle scaffold protein; the classic 'SC35' speckle antibody mainly recognises SRRM2 (HPA: nuclear speckles, Enhanced)." }
   - id: idh1
-    label: { en: "IDH1" }
+    label: { en: "IDH1 → mitochondria" }
     valid: false
-    note: { en: "The cytosolic sister of IDH2 (HPA: cytosol, plus nuclear bodies), famous for its R132 mutations in glioma." }
-  - id: ldha
-    label: { en: "LDHA" }
+    note: { en: "IDH1 is the cytosolic (and peroxisomal) isozyme, famous for its R132 mutations in glioma (HPA: cytosol, Supported). Its sister IDH2 is the mitochondrial one." }
+  - id: sod2
+    label: { en: "SOD2 → cytosol" }
     valid: false
-    note: { en: "Lactate dehydrogenase works at the end of glycolysis, in the cytosol (HPA: cytosol, plus nucleoplasm)." }
-  - id: calr
-    label: { en: "CALR (calreticulin)" }
+    note: { en: "SOD2 is manganese superoxide dismutase of the mitochondrial matrix (HPA: mitochondria, Supported)." }
+  - id: canx
+    label: { en: "Calnexin (CANX) → Golgi apparatus" }
     valid: false
-    note: { en: "A calcium-binding chaperone in the ER lumen (HPA: endoplasmic reticulum, Supported)." }
+    note: { en: "Calnexin is an ER membrane chaperone that, with calreticulin, checks glycoprotein folding before export (HPA: endoplasmic reticulum, Enhanced)." }
   - id: npm1
-    label: { en: "NPM1 (nucleophosmin)" }
+    label: { en: "Nucleophosmin (NPM1) → nuclear speckles" }
     valid: false
-    note: { en: "A nucleolar protein (HPA: nucleoli rim, plus nucleoplasm and nucleoli), mutated in many acute myeloid leukaemias." }
+    note: { en: "NPM1 is a nucleolar chaperone of ribosome assembly, mutated in many acute myeloid leukaemias (HPA: nucleoli rim, plus nucleoplasm and nucleoli)." }
+  - id: hspd1
+    label: { en: "HSP60 (HSPD1) → endoplasmic reticulum" }
+    valid: false
+    note: { en: "HSP60 is the chaperonin of the mitochondrial matrix (HPA: mitochondria, Enhanced). The ER's own chaperones include BiP, calnexin and calreticulin." }
 reveal:
-  en: "The Human Protein Atlas maps protein locations by antibody immunofluorescence in human cell lines. Isozyme pairs are a classic trap: SOD2 and IDH2 work in mitochondria, while SOD1 and IDH1 mostly stay outside. And TFAM, a transcription factor, works on mtDNA inside mitochondria."
+  en: "The Human Protein Atlas maps protein locations by antibody immunofluorescence in human cell lines. Classic traps: isozymes (IDH2 and SOD2 work in mitochondria, IDH1 in the cytosol and peroxisomes), chaperones in different compartments (HSP60 in mitochondria; calnexin and calreticulin in the ER), and nuclear compartments (fibrillarin, nucleophosmin and Ki-67 at nucleoli; SRRM2, the main target of the classic SC35 antibody, in speckles). TFAM, a transcription factor, works on mtDNA inside mitochondria."
 sources:
   - kind: database
-    label: "Human Protein Atlas v26.0, subcellular: TOMM20 (mitochondria, Enhanced)"
+    label: "Human Protein Atlas v26, subcellular: TOMM20 (mitochondria, Enhanced)"
     url: "https://www.proteinatlas.org/ENSG00000173726-TOMM20/subcellular"
   - kind: database
-    label: "Human Protein Atlas v26.0, subcellular: HSPD1 (mitochondria, Enhanced)"
-    url: "https://www.proteinatlas.org/ENSG00000144381-HSPD1/subcellular"
+    label: "Human Protein Atlas v26, subcellular: FBL (nucleoli fibrillar center; additional: nucleoplasm; Supported)"
+    url: "https://www.proteinatlas.org/ENSG00000105202-FBL/subcellular"
   - kind: database
-    label: "Human Protein Atlas v26.0, subcellular: CS (mitochondria, Enhanced)"
-    url: "https://www.proteinatlas.org/ENSG00000062485-CS/subcellular"
-  - kind: database
-    label: "Human Protein Atlas v26.0, subcellular: SOD2 (mitochondria, Supported)"
-    url: "https://www.proteinatlas.org/ENSG00000291237-SOD2/subcellular"
-  - kind: database
-    label: "Human Protein Atlas v26.0, subcellular: TFAM (mitochondria, Enhanced)"
-    url: "https://www.proteinatlas.org/ENSG00000108064-TFAM/subcellular"
-  - kind: database
-    label: "Human Protein Atlas v26.0, subcellular: PC (mitochondria, Enhanced)"
-    url: "https://www.proteinatlas.org/ENSG00000173599-PC/subcellular"
-  - kind: database
-    label: "Human Protein Atlas v26.0, subcellular: IDH2 (mitochondria, Supported)"
-    url: "https://www.proteinatlas.org/ENSG00000182054-IDH2/subcellular"
-  - kind: database
-    label: "Human Protein Atlas v26.0, subcellular: SOD1 (nucleoplasm; additional: cytosol; Enhanced)"
-    url: "https://www.proteinatlas.org/ENSG00000142168-SOD1/subcellular"
-  - kind: database
-    label: "Human Protein Atlas v26.0, subcellular: IDH1 (cytosol; additional: nuclear bodies; Supported)"
-    url: "https://www.proteinatlas.org/ENSG00000138413-IDH1/subcellular"
-  - kind: database
-    label: "Human Protein Atlas v26.0, subcellular: LDHA (cytosol; additional: nucleoplasm; Supported)"
-    url: "https://www.proteinatlas.org/ENSG00000134333-LDHA/subcellular"
-  - kind: database
-    label: "Human Protein Atlas v26.0, subcellular: CALR (endoplasmic reticulum, Supported)"
+    label: "Human Protein Atlas v26, subcellular: CALR (endoplasmic reticulum, Supported)"
     url: "https://www.proteinatlas.org/ENSG00000179218-CALR/subcellular"
   - kind: database
-    label: "Human Protein Atlas v26.0, subcellular: NPM1 (nucleoli rim; additional: nucleoplasm, nucleoli; Supported)"
+    label: "Human Protein Atlas v26, subcellular: TFAM (mitochondria, Enhanced)"
+    url: "https://www.proteinatlas.org/ENSG00000108064-TFAM/subcellular"
+  - kind: database
+    label: "Human Protein Atlas v26, subcellular: MKI67 (nucleoli rim; additional: nucleoplasm, mitotic chromosome; Supported)"
+    url: "https://www.proteinatlas.org/ENSG00000148773-MKI67/subcellular"
+  - kind: database
+    label: "Human Protein Atlas v26, subcellular: IDH2 (mitochondria, Supported)"
+    url: "https://www.proteinatlas.org/ENSG00000182054-IDH2/subcellular"
+  - kind: database
+    label: "Human Protein Atlas v26, subcellular: SRRM2 (nuclear speckles, Enhanced)"
+    url: "https://www.proteinatlas.org/ENSG00000167978-SRRM2/subcellular"
+  - kind: database
+    label: "Human Protein Atlas v26, subcellular: IDH1 (cytosol; additional: nuclear bodies; Supported)"
+    url: "https://www.proteinatlas.org/ENSG00000138413-IDH1/subcellular"
+  - kind: database
+    label: "Human Protein Atlas v26, subcellular: SOD2 (mitochondria, Supported)"
+    url: "https://www.proteinatlas.org/ENSG00000291237-SOD2/subcellular"
+  - kind: database
+    label: "Human Protein Atlas v26, subcellular: CANX (endoplasmic reticulum, Enhanced)"
+    url: "https://www.proteinatlas.org/ENSG00000127022-CANX/subcellular"
+  - kind: database
+    label: "Human Protein Atlas v26, subcellular: NPM1 (nucleoli rim; additional: nucleoplasm, nucleoli; Supported)"
     url: "https://www.proteinatlas.org/ENSG00000181163-NPM1/subcellular"
+  - kind: database
+    label: "Human Protein Atlas v26, subcellular: HSPD1 (mitochondria, Enhanced)"
+    url: "https://www.proteinatlas.org/ENSG00000144381-HSPD1/subcellular"
+  - kind: database
+    label: "Human Protein Atlas v26: the nucleoli (substructures: nucleoli, fibrillar center, nucleoli rim)"
+    url: "https://www.proteinatlas.org/humanproteome/subcellular/nucleoli"
   - kind: literature
-    label: "Thul et al. (2017) A subcellular map of the human proteome. Science 356:eaal3321"
+    label: "Thul PJ et al. (2017) A subcellular map of the human proteome. Science 356:eaal3321"
     url: "https://doi.org/10.1126/science.aal3321"
+  - kind: literature
+    label: "Ilık İA et al. (2020) SON and SRRM2 are essential for nuclear speckle formation (the SC35 mAb mainly recognises SRRM2). eLife 9:e60579"
+    url: "https://doi.org/10.7554/eLife.60579"
+  - kind: literature
+    label: "Cuylen S et al. (2016) Ki-67 acts as a biological surfactant to disperse mitotic chromosomes. Nature 535:308-312"
+    url: "https://doi.org/10.1038/nature18610"
 review:
   drafted_by: "Claude (draft)"
   reviewed_by: []
   notes: >-
-    All main locations and reliability scores were read from the HPA v26.0 API
-    (search_download, columns scml/scal/relce) on 2026-12-04; re-check on each HPA release.
-    Only Enhanced or Supported proteins are used. Labels add the protein name where the
-    gene symbol alone is ambiguous (CS, PC) or less famous. Subtle decoys on purpose:
-    SOD1 and IDH1 (isozymes of valid SOD2 and IDH2) and LDHA. Expert objections to
-    pre-empt: a small SOD1 pool sits in the mitochondrial intermembrane space; mitochondrial
-    LDH has been reported but is debated; IDH1 is also peroxisomal; HSPD1 has minor
-    extramitochondrial pools. The prompt says "according to the Human Protein Atlas" and
-    "mainly", so HPA's main location is the arbiter. Rejected candidates: ACO1 (HPA main
-    location is mitochondria AND cytosol, so not a clean decoy), CPS1 (HPA main location
-    nucleoli, likely an antibody issue), MDH1 (HPA main: centrosome and cytosol, odd),
-    OPA1 (Approved only, with nucleoplasm), BCL2 (HPA: mitochondria, Enhanced, but
-    textbook ER/nuclear envelope localisation would start arguments), VDAC1, ACTB, LAMP1,
-    PINK1 (no HPA subcellular call returned). Possible overlap with the parallel
-    mito-proteins-many / hpa-mito-images rounds: make sure a session does not serve them
-    back to back.
+    Round 8 balance (2026-12-05): merged protein-locations (mitochondria) and
+    protein-locations-nucleoli into one round that pairs famous proteins with their main HPA
+    location, so the pool keeps one HPA-location pick round instead of two near-duplicates; the
+    nucleoli file is deleted. Format change: each candidate is a "protein → location" pair, valid
+    when the pair matches HPA's main location and the textbook. Decoys are pairs whose protein is
+    firmly established elsewhere, both in HPA and in the literature. Dropped as debatable: SOD1 (a
+    small SOD1 pool sits in the mitochondrial intermembrane space), LDHA (mitochondrial LDH has been
+    reported), COIL (Cajal bodies touch nucleoli and HPA lists fibrillar-centre signal), PML (PML
+    bodies can form nucleolar caps under stress), HNRNPA1 (fine, but no longer needed), lamin B1 in
+    nucleoli (lamin B1 has been reported inside nucleoli). Kept isozyme traps only where the split is
+    textbook: IDH1 (cytosol and peroxisomes) vs IDH2 (mitochondria), and SOD2 is used as "→ cytosol"
+    so the round no longer depends on SOD1. Main locations and reliability re-checked with the HPA
+    API (search_download, columns scml/scal/relce) on 2026-12-05; all are Enhanced or Supported.
+    Ki-67's HPA main location is the nucleolar rim; the label says "→ nucleoli" and the prompt note
+    says the rim counts. Tiers: TOMM20, fibrillarin and calreticulin are what most of the field
+    would say (1); TFAM (a transcription factor in mitochondria), Ki-67 at nucleoli and IDH2 need
+    solid working knowledge (2); SRRM2 in speckles is nuclear-biology knowledge (3). Weights
+    10+10+10+25+25+25+50: a typical expert banks about half. Labels use "→", which renders on
+    phones; long labels (calreticulin, HSP60) switch the grid to one chip per row. Possible overlap
+    with hpa-mito-images and hpa-nucleoli-images (TOMM20, TFAM, SRRM2 appear there as images): make
+    sure a session does not serve them back to back.
+    Round 8 fact-check (2026-12-05): fibrillarin note now flags "nucleoli fibrillar center" as an HPA
+    class name. No other change.

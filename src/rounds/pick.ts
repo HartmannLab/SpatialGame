@@ -1,7 +1,7 @@
 // Pick until you bust: tap valid candidates one by one; Stop banks; a wrong pick ends the round at half points.
 import type { PickRoundT } from "../content/schema";
 import { shuffled } from "../game/rng";
-import { scorePick, TIER_POINTS } from "../game/scoring";
+import { pickCandidatePoints, pickPointsSoFar, scorePick } from "../game/scoring";
 import { lt, t } from "../i18n";
 import { cloneCanvas, renderImage } from "../images";
 import { MULTIPLEX_CHANNELS } from "../images/multiplex";
@@ -74,10 +74,10 @@ export function playPick(round: PickRoundT, mount: HTMLElement): Promise<RoundOu
         if (ended || picked.includes(c.id)) return;
         picked.push(c.id);
         if (c.valid) {
-          points += TIER_POINTS[c.tier!];
+          points = pickPointsSoFar(round, picked);
           b.classList.add("good", `tier-${c.tier}`);
           b.disabled = true;
-          b.append(h("span", { class: "cand-tier" }, `${t(`tier.${c.tier!}`)} +${TIER_POINTS[c.tier!]}`));
+          b.append(h("span", { class: "cand-tier" }, `${t(`tier.${c.tier!}`)} +${pickCandidatePoints(round, c.tier!)}`));
           replay(b, "pop");
           stopBtn.textContent = t("pick.stop", { points });
           const allFound = order.every((x) => !x.valid || picked.includes(x.id));

@@ -41,8 +41,8 @@ candidates:
       source_url: "https://v26.proteinatlas.org/ENSG00000144381-HSPD1/subcellular"
       modified: true
     valid: true
-    tier: 2
-    note: { en: "HSPD1 (HSP60), chaperonin of the mitochondrial matrix. Mitochondria (A-431 cells): in these compact, crowded cells the network shows as thin threads ringing the nucleus." }
+    tier: 3
+    note: { en: "HSPD1 (HSP60), chaperonin of the mitochondrial matrix. Mitochondria (A-431 cells): in these compact, crowded cells the network shows only as thin threads ringing the nucleus, easy to misread as a perinuclear rim." }
   - id: tfam
     image:
       src: hpa-mito-images/tfam-u2os.jpg
@@ -52,8 +52,8 @@ candidates:
       source_url: "https://v26.proteinatlas.org/ENSG00000108064-TFAM/subcellular"
       modified: true
     valid: true
-    tier: 3
-    note: { en: "TFAM, which packages mitochondrial DNA into nucleoids. Mitochondria (U2OS cells): beaded dots along the network rather than continuous threads." }
+    tier: 2
+    note: { en: "TFAM, which packages mitochondrial DNA into nucleoids. Mitochondria (U2OS cells): beaded dots along the network rather than continuous threads, but still spread through the cytoplasm like mitochondria." }
   # --- decoys: other compartments ---
   - id: nop56
     image:
@@ -158,3 +158,9 @@ review:
     so the eight images collapse to one HPA line without their URLs: the app should also list source_url there.
     (4) v26.proteinatlas.org currently redirects to www.proteinatlas.org (v26 is the current release); the
     versioned URL is what HPA asks for and should keep working after v27.
+    Round 8 balance (2026-12-05): tiers re-checked by visual difficulty at phone size (each tile viewed
+    downscaled to ~160 px, about half a phone screen), not by protein fame. TOMM20 and CS stay tier 1 (bright,
+    branching threads through the cytoplasm). HSPD1 moves 2 -> 3: in crowded A-431 cells the green is thin and
+    faint against strong microtubules and reads as a perinuclear ring, the hardest tile. TFAM moves 3 -> 2: at
+    phone size its beaded nucleoids still trace an obviously mitochondrial distribution. Images unchanged. Tier
+    weights now 10 + 10 + 25 + 50: a typical expert who takes TOMM20, CS and TFAM banks about half the round.

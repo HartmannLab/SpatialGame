@@ -1,37 +1,89 @@
-# Seeded by the user's example (2026-12-04). Synthetic placeholder image until the group provides a real H&E.
+# Seeded by the user's example (2026-12-04). Reworked by Claude (2026-12-05): the synthetic generator image is replaced
+# by a real H&E of normal lung (Yale Rosen, CC BY-SA 2.0, Wikimedia Commons). Original in data/raw/edu-real-images/commons/
+# (gitignored); game copy is a square crop downscaled to 640 px. Needs review by a group member before it ships.
 id: blood-vessels
 mode: education
 type: spot
 status: draft
 topics: [histology]
 prompt:
-  en: "A thin slice of tissue under the microscope, stained pink and purple the way hospital labs do (H&E). Tap the blood vessels: you have 3 taps."
+  en: "A real slice of lung, stained pink and purple the way hospital labs do (H&E). Most of it is thin-walled air sacs, where the air you breathe arrives. Tap the blood vessels: you have 3 taps."
 prompt_note:
-  en: "Tip: vessels are tubes cut across, so they look like rings, often with bright red blood cells inside."
-image: { generator: he-vessels, seed: 11, params: { vessels: 4, fat: 2 } }
+  en: "Tip: vessels are tubes with a wall of their own, cut across or along, and packed with bright red blood cells."
+image:
+  src: blood-vessels/normal-lung-yale-rosen.jpg
+  alt: { en: "H&E micrograph of normal lung: a lace of thin pink walls around empty air sacs, a large empty airway with a wavy purple lining in the middle, a round thick-walled vessel packed with red blood cells at the bottom left, and three smaller red-filled vessels around the airway." }
+  credit: "Yale Rosen, \"Normal lung\", CC BY-SA 2.0, via Wikimedia Commons (cropped and resized; this version is also CC BY-SA 2.0)"
+  license: CC-BY-SA-2.0
+  source_url: "https://commons.wikimedia.org/wiki/File:Normal_lung_(3661529848).jpg"
+  modified: true
 taps: 3
+targets:
+  - shape: circle
+    cx: 0.195
+    cy: 0.79
+    r: 0.15
+    label: { en: "Small artery (pulmonary arteriole)" }
+  - shape: circle
+    cx: 0.171
+    cy: 0.29
+    r: 0.085
+    label: { en: "Blood vessel next to the airway" }
+  - shape: polygon
+    points:
+      - [0.759, 0.283]
+      - [0.833, 0.246]
+      - [0.915, 0.193]
+      - [0.96, 0.161]
+      - [0.994, 0.186]
+      - [0.975, 0.238]
+      - [0.908, 0.283]
+      - [0.818, 0.32]
+      - [0.766, 0.315]
+    label: { en: "Blood vessel cut along its length" }
+  - shape: circle
+    cx: 0.759
+    cy: 0.677
+    r: 0.075
+    label: { en: "Blood vessel" }
 reveal:
   - speaker: lumma
-    text: { en: "Blood vessels are tubes lined by flat cells. Tumours even send out signals to grow new ones to feed themselves, and some cancer medicines block this." }
+    text: { en: "Blood vessels are tubes with a wall. The big round one is a small artery bringing blood to the air sacs, whose thin walls are a web of tiny vessels where red blood cells pick up oxygen." }
   - speaker: noly
-    text: { en: "And those big empty bubbles without red cells? Fat cells! The stain makes nuclei purple and most other things pink." }
+    text: { en: "And that loose red clump in an air sac? No wall around it, so not a vessel: just a few spilled blood cells. Tumours, by the way, send signals to grow new vessels, and some cancer medicines block that!" }
 sources:
-  - kind: synthetic
-    label: "Synthetic image drawn in code; placeholder until the lab provides a real H&E image"
-  - kind: textbook
-    label: "Standard histology: H&E staining; morphology of blood vessels and adipose tissue"
+  - kind: website
+    label: "Yale Rosen, \"Normal lung\" (terminal bronchiole with adjacent pulmonary arteriole and normal alveoli, H&E), CC BY-SA 2.0, Wikimedia Commons file page (Flickr review passed)"
+    url: "https://commons.wikimedia.org/wiki/File:Normal_lung_(3661529848).jpg"
+    note: "Original 1006x672 px. Game copy: crop x 180-852, y 0-672 (672 px square), downscaled to 640 px JPEG (sips, quality 60, 74 KB)."
+  - kind: website
+    label: "Original upload on Flickr by Yale Rosen (Atlas of Pulmonary Pathology, photo 3661529848)"
+    url: "https://www.flickr.com/photos/pulmonary_pathology/3661529848/"
+  - kind: website
+    label: "NHLBI: How the Lungs Work, The Respiratory System (alveoli are made of tiny blood vessels; oxygen passes from the air sacs into the blood)"
+    url: "https://www.nhlbi.nih.gov/health/lungs/respiratory-system"
   - kind: website
     label: "National Cancer Institute: Angiogenesis inhibitors fact sheet (tumours give off signals that stimulate blood vessel growth; these drugs aim to starve tumours of blood supply)"
     url: "https://www.cancer.gov/about-cancer/treatment/types/immunotherapy/angiogenesis-inhibitors-fact-sheet"
+  - kind: textbook
+    label: "Standard histology: H&E staining; lung (alveoli, bronchioles, pulmonary arteries) and blood vessel structure"
 review:
   drafted_by: "Claude (draft)"
   reviewed_by: []
   notes: >-
-    Replace with a real, shareable H&E (e.g. skin, lymph node or tumour stroma) and annotate vessels as polygons.
-    Round 7 audience audit (2026-12-04): the prompt now tells player A what to look for, in a
-    prompt_note tip (rings, often with red blood cells inside), and "the way pathologists do" became
-    "the way hospital labs do" (no unexplained jargon). The tip does not mention fat cells, so the
-    empty bubbles stay a fair trap. Because the tip now describes vessels, Lumma's reveal line
-    switched to a disease link: tumours signal new vessels to grow (angiogenesis), and angiogenesis
-    inhibitors are an established class of cancer medicines (NCI fact sheet). Noly's line about fat
-    cells is unchanged.
+    Rework 2026-12-05: the synthetic he-vessels image is replaced by a real H&E of normal lung, a different tissue from
+    the umbilical cord in blood-vessels-he. Licence verified on the Commons file page (wikitext and API) on
+    2026-12-05: CC BY-SA 2.0, author Yale Rosen, FlickreviewR passed; the adapted crop stays CC BY-SA 2.0 (see
+    docs/image-sources.md). The author's description: "Terminal bronchiole with adjacent pulmonary arteriole and
+    normal alveoli". The original is small (1006x672), so the game copy is 640 px, not 800 (the spot canvas is 600 px).
+    Annotations are approximate, drawn by eye on the 640 px copy and checked with an overlay: (1) the round
+    thick-walled arteriole at the bottom left (generous circle including its wall), (2) a red-filled vessel beside
+    the airway at the top left, (3) an elongated red vessel cut lengthwise at the top right (polygon), (4) a red-filled
+    vessel at the lower right end of the airway. The large empty space in the middle is the bronchiole (airway), not
+    a target. Not targets, please check: a loose clump of red blood cells floating in an alveolus (about x 0.62,
+    y 0.85) with no wall, which I read as blood spilled during sampling (Noly's line says "spilled blood cells":
+    confirm or soften); the thin alveolar walls also contain capillaries with single red cells, too small to tap.
+    The prompt now tells player A what the picture is (lung, air sacs) and the tip describes vessels as tubes with
+    their own wall, packed with red cells, which rules out the loose clump and the empty air sacs. Lumma's line is
+    standard lung anatomy (NHLBI page checked 2026-12-05); Noly keeps the angiogenesis link from the earlier version
+    (NCI fact sheet).

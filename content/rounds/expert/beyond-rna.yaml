@@ -1,0 +1,120 @@
+# Drafted by Claude (2026-12-05) for round 8 (round-plan Expert #4: what MALDI imaging maps; balances transcriptomics).
+# Needs review by a group member before it ships.
+id: beyond-rna
+mode: expert
+type: pick
+status: draft
+topics: [technologies, mass-spectrometry-imaging, metabolomics]
+prompt:
+  en: "Which of these can MALDI mass spectrometry imaging routinely map in a tissue section, without antibody or probe staining of the section?"
+candidates:
+  - id: lipids
+    label: { en: "Lipids (e.g. phospholipids)" }
+    valid: true
+    tier: 1
+    note: { en: "Abundant and easy to ionise: lipid imaging is the bread and butter of MALDI imaging, usually on fresh-frozen sections." }
+  - id: metabolites
+    label: { en: "Small-molecule metabolites" }
+    valid: true
+    tier: 1
+    note: { en: "The core of spatial metabolomics, from amino acids and nucleotides to neurotransmitters (some after on-tissue derivatisation)." }
+  - id: drugs
+    label: { en: "Drugs and their metabolites" }
+    valid: true
+    tier: 2
+    note: { en: "Drug distribution studies without any labelling are a classic pharmaceutical use: parent drug and metabolites are told apart by mass." }
+  - id: peptides
+    label: { en: "Peptides and small intact proteins" }
+    valid: true
+    tier: 2
+    note: { en: "Where MALDI imaging started (Caprioli et al. 1997). Intact proteins up to roughly 20–25 kDa, or larger ones as peptides after on-tissue trypsin digestion." }
+  - id: n-glycans
+    label: { en: "N-glycans (after on-tissue PNGase F)" }
+    valid: true
+    tier: 3
+    note: { en: "PNGase F sprayed on the section releases N-glycans from proteins in place, then MALDI maps them, even in FFPE tissue (Powers et al. 2014)." }
+  - id: isotope-tracers
+    label: { en: "Stable-isotope-labelled metabolites from tracers" }
+    valid: true
+    tier: 3
+    note: { en: "Give a stable-isotope-labelled nutrient (13C, or deuterium), then image the labelled metabolites: regional metabolic activity, not just levels (Louie et al. 2013; Wang et al. 2022; Schwaiger-Haber et al. 2023)." }
+  - id: mrna
+    label: { en: "mRNA transcripts, identified by sequence" }
+    valid: false
+    note: { en: "MALDI imaging does not read nucleic-acid sequences, and intact mRNAs are far too large to ionise and identify in tissue. Spatial RNA needs probes or barcodes." }
+  - id: chromatin
+    label: { en: "Chromatin accessibility" }
+    valid: false
+    note: { en: "A property of DNA in nuclei, measured with transposase-based assays (e.g. spatial ATAC-seq), not by mass." }
+  - id: large-proteins
+    label: { en: "Intact proteins above ~100 kDa (e.g. IgG)" }
+    valid: false
+    note: { en: "Intact-protein MALDI imaging works best below about 20–25 kDa: large proteins are imaged as tryptic peptides, or through mass-tagged antibodies, which this question excludes." }
+  - id: elements
+    label: { en: "Total elemental content (e.g. Fe, Zn, Cu)" }
+    valid: false
+    note: { en: "MALDI is a soft ionisation method: it ionises molecules and does not atomise tissue. Total element maps are the job of LA-ICP-MS (or SIMS)." }
+reveal:
+  en: "MALDI imaging needs no stains and is untargeted: a laser desorbs molecules from a matrix-coated section, and each pixel gets a mass spectrum. It shines for lipids, metabolites, drugs, glycans and small proteins, and with isotope tracers it maps metabolic activity. It does not read nucleic-acid sequences, and total element maps need LA-ICP-MS."
+sources:
+  - kind: literature
+    label: "Caprioli, Farmer & Gile (1997) Molecular imaging of biological samples: localization of peptides and proteins using MALDI-TOF MS. Anal Chem 69:4751-4760"
+    url: "https://doi.org/10.1021/ac970888i"
+  - kind: literature
+    label: "Norris & Caprioli (2013) Analysis of tissue specimens by MALDI imaging mass spectrometry in biological and clinical research. Chem Rev 113:2309-2342"
+    url: "https://doi.org/10.1021/cr3004295"
+  - kind: literature
+    label: "Buchberger et al. (2018) Mass spectrometry imaging: a review of emerging advancements and future insights. Anal Chem 90:240-265"
+    url: "https://doi.org/10.1021/acs.analchem.7b04733"
+  - kind: literature
+    label: "Alexandrov (2020) Spatial metabolomics and imaging mass spectrometry in the age of artificial intelligence. Annu Rev Biomed Data Sci 3:61-87"
+    url: "https://doi.org/10.1146/annurev-biodatasci-011420-031537"
+  - kind: literature
+    label: "Prideaux & Stoeckli (2012) Mass spectrometry imaging for drug distribution studies. J Proteomics 75:4999-5013"
+    url: "https://doi.org/10.1016/j.jprot.2012.07.028"
+  - kind: literature
+    label: "Powers et al. (2014) MALDI imaging mass spectrometry profiling of N-glycans in formalin-fixed paraffin embedded clinical tissue blocks and tissue microarrays. PLoS One 9:e106255"
+    url: "https://doi.org/10.1371/journal.pone.0106255"
+  - kind: literature
+    label: "Wang et al. (2022) Spatially resolved isotope tracing reveals tissue metabolic activity. Nat Methods 19:223-230"
+    url: "https://doi.org/10.1038/s41592-021-01378-y"
+  - kind: literature
+    label: "Louie et al. (2013) Mass spectrometry imaging for in situ kinetic histochemistry. Sci Rep 3:1656"
+    url: "https://doi.org/10.1038/srep01656"
+  - kind: literature
+    label: "Schwaiger-Haber et al. (2023) Using mass spectrometry imaging to map fluxes quantitatively in the tumor ecosystem. Nat Commun 14:2876"
+    url: "https://doi.org/10.1038/s41467-023-38403-x"
+  - kind: literature
+    label: "Becker et al. (2010) Bioimaging of metals by laser ablation inductively coupled plasma mass spectrometry (LA-ICP-MS). Mass Spectrom Rev 29:156-175"
+    url: "https://doi.org/10.1002/mas.20239"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New expert round (round-plan Expert #4), to balance the transcriptomics-heavy technology
+    rounds with spatial metabolomics. "Without antibodies or probes" excludes targeted
+    MALDI-IHC with photocleavable mass tags (which does map large proteins); "routinely" keeps
+    the large-protein decoy firm. Tiers: lipids and metabolites are what anyone in the field
+    associates with MALDI (1); drugs and peptides/small proteins need solid working knowledge
+    (2); on-tissue N-glycan release and isotope tracing are subfield knowledge (3), and the
+    field is less crowded than transcriptomics, so rarer to recall overall. Points to check:
+    (1) intact-protein ceiling: I found no single review sentence stating "about 20–25 kDa";
+    the figure comes from the detection limits of MALDI-TOF for singly charged high-m/z ions
+    and demonstrated protein imaging ranges (FTICR imaging up to about 20 kDa); non-imaging
+    MALDI has reached 60–80 kDa, so the decoy uses a 150 kDa antibody to stay unambiguous;
+    (2) elements: MALDI does show alkali adducts (Na+, K+) and metal-containing molecules
+    (e.g. haem), so the decoy says "total elemental content" of transition metals, which is
+    the domain of LA-ICP-MS (Becker et al.); reword or drop if an MSI expert disagrees;
+    (3) isotope tracing rests on a handful of groups (Wang et al. 2022 and follow-ups); keep it
+    tier 3 or replace with neurotransmitters or steroids. 10 candidates: 6 valid (weights
+    10+10+25+25+50+50), 4 decoys. All DOIs checked on Crossref (2026-12-05); Becker et al. is
+    listed online in 2009, printed in 2010.
+    Round 8 fact-check (2026-12-05): prompt now says "without antibody or probe staining of the
+    section" (so isotope tracers given to the animal are clearly allowed); reveal says "needs
+    no stains" instead of "label-free"; isotope tracing now rests on three groups (Louie et al.
+    2013, deuterium kinetic MSI; Wang et al. 2022; Schwaiger-Haber et al. 2023), with the note
+    widened to 13C or deuterium; the large-protein decoy is now "Intact proteins above ~100 kDa
+    (e.g. IgG)"; the mRNA note and reveal say "nucleic-acid sequences" (tandem MS can sequence
+    peptides); the elements note says MALDI is soft ionisation and does not atomise tissue,
+    and names LA-ICP-MS. The label is now "Stable-isotope-labelled metabolites from tracers"
+    (Louie et al. used deuterium, the others 13C). New DOIs checked on Crossref.

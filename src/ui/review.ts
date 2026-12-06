@@ -2,7 +2,7 @@
 // so group members can validate content in the browser without touching git or YAML.
 import { allRounds, ladder } from "../content";
 import type { RoundT, TargetT } from "../content/schema";
-import { DEFAULT_PAR_POINTS, TIER_POINTS } from "../game/scoring";
+import { multiPar, nameAnswerPoints, pickCandidatePoints } from "../game/scoring";
 import { lt } from "../i18n";
 import { cloneCanvas, renderImage } from "../images";
 import { makeCanvas, pathPolygon } from "../images/geometry";
@@ -43,7 +43,7 @@ function body(r: RoundT): HTMLElement {
           "li",
           { class: c.valid ? "ok" : "no" },
           h("strong", {}, `${c.valid ? "✓" : "✗"} ${c.label ? lt(c.label) : c.id}`),
-          c.valid ? ` · tier ${c.tier} (${TIER_POINTS[c.tier!]} pts)` : " · decoy",
+          c.valid ? ` · tier ${c.tier} (+${pickCandidatePoints(r, c.tier!)} of 100)` : " · decoy",
           c.note ? h("div", { class: "muted" }, lt(c.note)) : null,
         );
         if (c.image) {
@@ -71,7 +71,7 @@ function body(r: RoundT): HTMLElement {
     return h(
       "div",
       {},
-      h("p", { class: "muted" }, `${r.multi ? "Name as many as you can" : "One answer"} · timer ${r.time_limit_s} s${r.multi ? ` · par ${r.par_points ?? DEFAULT_PAR_POINTS} pts` : ""}`),
+      h("p", { class: "muted" }, `${r.multi ? "Name as many as you can (worth 120)" : `One answer (tier 1/2/3 = ${nameAnswerPoints(1)}/${nameAnswerPoints(2)}/${nameAnswerPoints(3)} of 100)`} · timer ${r.time_limit_s} s${r.multi ? ` · full score at about ${Math.round(multiPar(r))} answers (one every ${r.seconds_per_answer ?? 5} s); tier 2/3 answers count 1.5×/2×` : ""}`),
       collapsible(`${r.answers.length} accepted answers (${tiers})`, answers),
       wrong.length ? collapsible(`${wrong.length} known wrong answers`, wrong) : null,
     );

@@ -121,8 +121,11 @@ export const NameRound = z.object({
   time_limit_s: z.number().int().min(5).max(120).default(25),
   /** false: one answer counts (Krillion-style). true: name as many as you can before time runs out. */
   multi: z.boolean().default(false),
-  /** Multi mode only: points needed for a full score (default 150). */
-  par_points: z.number().int().positive().optional(),
+  /**
+   * Multi mode only: a full score means scoring non-stop at a reasonable pace, i.e. one answer every
+   * `seconds_per_answer` seconds (default 5; raise it for long answers). Not finding every answer.
+   */
+  seconds_per_answer: z.number().positive().max(30).optional(),
   answers: z.array(NameAnswer).min(1),
   wrong: z.array(WrongAnswer).default([]),
 });

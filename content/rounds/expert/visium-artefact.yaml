@@ -1,20 +1,87 @@
+# Reworked by Claude (2026-12-05): the synthetic spot map is replaced by a real one, a figure panel from an
+# open-access CC BY 4.0 article (Ni et al. 2022, Nat Commun, Fig. 1b). Original figure in
+# data/raw/expert-visium-artefact/ (gitignored). Needs review by a group member before it ships.
 id: visium-artefact
 mode: expert
 type: spot
 status: draft
 topics: [quality-control, sequencing-based]
 prompt:
-  en: "Total UMIs per spot on a spot-based capture array. Tap the most likely technical artefact."
-image: { generator: visium-artefact, seed: 21 }
+  en: "Total UMIs per spot over a whole capture area of a spot-based array (Visium), human dorsolateral prefrontal cortex. The white line traces the edge of the tissue as seen in the H&E image. Tap the clearest technical artefact."
+prompt_note:
+  en: "Colour scale (log): dark red ≈ 9,000 UMIs per spot, orange ≈ 2,600, pale yellow ≈ 750, green ≈ 220, blue ≈ 60."
+image:
+  src: visium-artefact/spotclean-dlpfc-umis.jpg
+  alt: { en: "Hexagonal grid of coloured spots: a large red and orange block in the middle, a pale yellow band across the top right and along the lower left inside a white outline, and yellow-green to blue spots outside the outline in the lower left corner and along the right edge." }
+  credit: "Ni Z et al. (2022) Nat Commun 13:2971, Fig. 1b, CC BY 4.0 (cropped and padded)"
+  license: CC-BY-4.0
+  source_url: "https://doi.org/10.1038/s41467-022-30587-y"
+  modified: true
 taps: 1
+targets:
+  - shape: polygon
+    points:
+      - [0.0, 0.60]
+      - [0.04, 0.64]
+      - [0.07, 0.68]
+      - [0.06, 0.73]
+      - [0.03, 0.78]
+      - [0.04, 0.84]
+      - [0.12, 0.86]
+      - [0.18, 0.87]
+      - [0.24, 0.90]
+      - [0.32, 0.92]
+      - [0.32, 0.98]
+      - [0.0, 0.98]
+    label: { en: "Spots without tissue that still carry counts (lower left)" }
+  - shape: polygon
+    points:
+      - [0.955, 0.34]
+      - [1.0, 0.31]
+      - [1.0, 0.97]
+      - [0.955, 0.97]
+    label: { en: "Spots without tissue that still carry counts (right edge)" }
+  - shape: polygon
+    points:
+      - [0.0, 0.02]
+      - [0.08, 0.02]
+      - [0.0, 0.10]
+    label: { en: "Spots without tissue that still carry counts (top left)" }
 reveal:
-  en: "A sharp-edged, round hole with near-zero counts usually means something blocked capture, such as an air bubble trapped over the tissue during a reaction step. The softer low-count zone fades gradually and follows tissue structure: that is biology."
+  en: "Spots outside the tissue should be nearly empty, yet here they hold hundreds of UMIs, fading with distance from the tissue edge. That is spot swapping: transcripts released from the tissue diffuse sideways and are captured by neighbouring spots, including spots with no tissue on them, so tissue spots also pick up some of their neighbours' signal. The pale bands inside the outline are biology, not artefact: Layer 1 (top right) and white matter (lower left) are cell-sparse and yield fewer UMIs than the grey-matter layers. Image: Ni et al. 2022, Fig. 1b, CC BY 4.0."
 sources:
-  - kind: synthetic
-    label: "Synthetic spot map drawn in code"
-  - kind: website
-    label: "Visium Spatial Gene Expression user guides: troubleshooting (bubbles during permeabilization and reaction steps)"
+  - kind: literature
+    label: "Ni Z, Prasad A, Chen S et al. (2022) SpotClean adjusts for spot swapping in spatial transcriptomics data. Nat Commun 13:2971 (CC BY 4.0); Fig. 1b, sample LIBD 151507"
+    url: "https://doi.org/10.1038/s41467-022-30587-y"
+    note: "Figure file https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41467-022-30587-y/MediaObjects/41467_2022_30587_Fig1_HTML.png (1342 x 1474 px). Game copy: panel b interior, crop x 724-1200, y 7-462 (476 x 455 px), padded with white to a 476 px square (10 px top, 11 px bottom), JPEG quality 45 with sips, not resampled; colour bar left out and described in prompt_note. Legend: background UMI counts decrease with distance from the tissue; white line = tissue perimeter; white spots = tissue spots that the original annotation called background."
+  - kind: literature
+    label: "Maynard KR et al. (2021) Transcriptome-scale spatial gene expression in the human dorsolateral prefrontal cortex. Nat Neurosci 24:425-436 (source dataset, sample 151507; layer annotation)"
+    url: "https://doi.org/10.1038/s41593-020-00787-0"
+  - kind: literature
+    label: "Ståhl PL et al. (2016) Visualization and analysis of gene expression in tissue sections by spatial transcriptomics. Science 353:78-82 (spot-array method; lateral diffusion of released transcripts)"
+    url: "https://doi.org/10.1126/science.aaf2403"
 review:
   drafted_by: "Claude (draft)"
   reviewed_by: []
-  notes: "Check the artefact explanation wording; consider adding variants (tissue fold, edge effect, lateral diffusion) and a real example from lab data. Source label made company-free on 2026-12-04 (round 6 decision)."
+  notes: >-
+    Real example replacing the synthetic map. Licence: the article is CC BY 4.0 (checked on the Europe PMC
+    full-text record, PMC9142522, 2026-12-05); Fig. 1 carries no third-party credit line, and only panel b
+    (the authors' own plot of public data) is used. The underlying dataset (Maynard et al. 2021, DLPFC) is
+    also CC BY 4.0 on the HCA Data Portal (docs/image-sources.md, 4c). Why this artefact: I looked for CC BY
+    figures of bubbles, folds or edge effects. SpotSweeper (bioRxiv, CC BY-NC-ND) and BLADE (Brief Bioinform
+    2025, CC BY-NC) are excluded by licence; SpatialArtifacts (bioRxiv 2026, CC BY, dry patches and tissue
+    lifting) could not be opened (bioRxiv bot check), so its figures are unchecked and it may be a better
+    later source. Difficulty: the artefact is spot swapping (off-tissue spots with counts, decaying with
+    distance from the edge). The distractors are real biology inside the outline: Layer 1 (top right) and
+    white matter (lower left) have lower UMIs (layer positions from SpotClean Fig. 3a). The prompt names the
+    white line as the tissue edge, otherwise the round is not answerable; it does not say that off-tissue
+    spots should be empty. Targets are approximate, drawn from a colour map of the image: three background
+    areas outside the white line (lower-left corner, right-edge strip, top-left corner) with a margin of about
+    0.02 from the line. Left out on purpose: the left image edge between y 0.15 and 0.5 (the line hugs or
+    leaves the image there, so it is unclear whether those yellow-green spots are background), the thin strip
+    under the bottom line, and the white "bay" at about x 0.08-0.12, y 0.76-0.82 (white spots = tissue
+    fragments removed from the summary). A few single blue or green spots inside the tissue are isolated
+    low-count spots; a player could call them technical too, which is why the prompt asks for the clearest
+    artefact; check whether that is fair. The image is 476 px (native panel size): upscaling would only add
+    file size (640 px at JPEG 70 was 204 KB). Ståhl 2016 is cited as the method paper that discussed lateral
+    diffusion; checked title and DOI via Crossref, not the text of that section.

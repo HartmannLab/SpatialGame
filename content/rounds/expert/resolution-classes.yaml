@@ -1,0 +1,135 @@
+# Drafted by Claude (2026-12-05) for round 8 (round-plan Expert #3: resolution classes, families not products).
+# Needs review by a group member before it ships.
+id: resolution-classes
+mode: expert
+type: pick
+status: draft
+topics: [technologies, resolution, spatial-omics]
+prompt:
+  en: "Which of these approaches routinely resolve individual cells (or finer) in a tissue section?"
+candidates:
+  - id: imaging-st
+    label: { en: "Imaging-based transcriptomics (e.g. Xenium, MERFISH)" }
+    valid: true
+    tier: 1
+    note: { en: "Each transcript is a diffraction-limited spot, so positions are subcellular; cells are then delineated by segmentation." }
+  - id: cyclic-if
+    label: { en: "Cyclic immunofluorescence (e.g. CyCIF, CODEX)" }
+    valid: true
+    tier: 1
+    note: { en: "Optical microscopy at sub-micron pixels, read over rounds of antibody staining: subcellular, then segmented into cells." }
+  - id: metal-tag-imaging
+    label: { en: "Metal-tagged antibody imaging (e.g. IMC, MIBI)" }
+    valid: true
+    tier: 2
+    note: { en: "Imaging mass cytometry ablates the tissue at about 1 µm, and ion beam imaging reaches sub-micron pixels: both resolve single cells." }
+  - id: subcellular-arrays
+    label: { en: "Subcellular arrays + cell segmentation (e.g. Visium HD)" }
+    valid: true
+    tier: 2
+    note: { en: "Barcoded features of 2 µm or less (Visium HD, Stereo-seq) are smaller than a cell; segmenting nuclei or cells on the matched image turns them into single-cell profiles. Plain 8 µm bins are not single cells, and RNA diffuses laterally a little." }
+  - id: slide-tags
+    label: { en: "Barcoding nuclei in place, then snRNA-seq (Slide-tags)" }
+    valid: true
+    tier: 3
+    note: { en: "Nuclei pick up spatial barcodes from a bead array in the section, then go through single-nucleus sequencing: each profile is one nucleus with a position." }
+  - id: visium
+    label: { en: "Barcoded spot arrays (e.g. standard Visium)" }
+    valid: false
+    note: { en: "55 µm spots, 100 µm apart: each spot averages several cells, which is why deconvolution exists." }
+  - id: desi
+    label: { en: "DESI mass spectrometry imaging" }
+    valid: false
+    note: { en: "Desorption electrospray ionisation typically images at about 20–200 µm per pixel (around 20 µm on recent sources): larger than most cells, so regions rather than single cells." }
+  - id: tomo-seq
+    label: { en: "Serial sections + bulk RNA-seq (e.g. Tomo-seq)" }
+    valid: false
+    note: { en: "Each slice of the tissue is sequenced in bulk: one-dimensional positions, thousands of cells per measurement." }
+  - id: scrnaseq
+    label: { en: "Dissociated single-cell RNA-seq" }
+    valid: false
+    note: { en: "Single-cell, but not in a tissue section: dissociation throws the positions away." }
+reveal:
+  en: "Resolution splits spatial omics into classes. Imaging methods (FISH, in situ sequencing, cyclic immunofluorescence, metal-tagged antibodies) see subcellular detail and segment cells; the newest barcoded arrays have features smaller than a cell; Slide-tags tags nuclei in place. Standard spot arrays, DESI and section-by-section sequencing average many cells per measurement."
+sources:
+  - kind: literature
+    label: "Moses & Pachter (2022) Museum of spatial transcriptomics. Nat Methods 19:534-546"
+    url: "https://doi.org/10.1038/s41592-022-01409-2"
+  - kind: literature
+    label: "Bressan, Battistoni & Hannon (2023) The dawn of spatial omics. Science 381:eabq4964"
+    url: "https://doi.org/10.1126/science.abq4964"
+  - kind: literature
+    label: "Rao et al. (2021) Exploring tissue architecture using spatial transcriptomics. Nature 596:211-220"
+    url: "https://doi.org/10.1038/s41586-021-03634-9"
+  - kind: literature
+    label: "Lin et al. (2018) Highly multiplexed immunofluorescence imaging of human tissues and tumors using t-CyCIF. eLife 7:e31657"
+    url: "https://doi.org/10.7554/eLife.31657"
+  - kind: literature
+    label: "Goltsev et al. (2018) Deep profiling of mouse splenic architecture with CODEX multiplexed imaging. Cell 174:968-981"
+    url: "https://doi.org/10.1016/j.cell.2018.07.010"
+  - kind: literature
+    label: "Giesen et al. (2014) Highly multiplexed imaging of tumor tissues with subcellular resolution by mass cytometry. Nat Methods 11:417-422"
+    url: "https://doi.org/10.1038/nmeth.2869"
+  - kind: literature
+    label: "Angelo et al. (2014) Multiplexed ion beam imaging of human breast tumors. Nat Med 20:436-442"
+    url: "https://doi.org/10.1038/nm.3488"
+  - kind: literature
+    label: "Chen et al. (2022) Spatiotemporal transcriptomic atlas of mouse organogenesis using DNA nanoball-patterned arrays (Stereo-seq). Cell 185:1777-1792"
+    url: "https://doi.org/10.1016/j.cell.2022.04.003"
+  - kind: literature
+    label: "Oliveira et al. (2025) High-definition spatial transcriptomic profiling of immune cell populations in colorectal cancer (Visium HD). Nat Genet 57:1512-1523"
+    url: "https://doi.org/10.1038/s41588-025-02193-3"
+  - kind: literature
+    label: "Polański et al. (2024) Bin2cell reconstructs cells from high resolution Visium HD data. Bioinformatics 40:btae546"
+    url: "https://doi.org/10.1093/bioinformatics/btae546"
+  - kind: literature
+    label: "Russell et al. (2024) Slide-tags enables single-nucleus barcoding for multimodal spatial genomics. Nature 625:101-109"
+    url: "https://doi.org/10.1038/s41586-023-06837-4"
+  - kind: literature
+    label: "Ståhl et al. (2016) Visualization and analysis of gene expression in tissue sections by spatial transcriptomics. Science 353:78-82"
+    url: "https://doi.org/10.1126/science.aaf2403"
+  - kind: literature
+    label: "Takáts et al. (2004) Mass spectrometry sampling under ambient conditions with desorption electrospray ionization. Science 306:471-473"
+    url: "https://doi.org/10.1126/science.1104404"
+  - kind: literature
+    label: "Buchberger et al. (2018) Mass spectrometry imaging: a review of emerging advancements and future insights. Anal Chem 90:240-265"
+    url: "https://doi.org/10.1021/acs.analchem.7b04733"
+  - kind: website
+    label: "DESI XS ion source product page (routine pixel size about 20 µm; below 10 µm with expert optimisation)"
+    url: "https://www.waters.com/nextgen/us/en/products/mass-spectrometry/mass-spectrometry-ion-sources/desi-xs.html"
+  - kind: literature
+    label: "Junker et al. (2014) Genome-wide RNA tomography in the zebrafish embryo (Tomo-seq). Cell 159:662-675"
+    url: "https://doi.org/10.1016/j.cell.2014.09.038"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New expert round (round-plan Expert #3). Asks about resolution classes by family, mixing
+    transcriptomics, proteomics and mass spectrometry. "Routinely" and "in a tissue section"
+    are load-bearing words in the prompt: they keep dissociated scRNA-seq a decoy (single-cell
+    but not in a section) and keep DESI a decoy (nano-DESI and optimised setups have reached
+    about 10-20 µm, but typical DESI imaging is tens to hundreds of µm per pixel; Buchberger et
+    al. 2018). Tiers: imaging-based transcriptomics and cyclic IF are what most of the field
+    would say (1); metal-tagged antibody imaging (less crowded proteomics field) and subcellular
+    arrays (many people still think of sequencing-based = multicellular) need solid working
+    knowledge (2); Slide-tags is newer and its positions are inferred from bead barcodes, so
+    recognising it as single-nucleus spatial data is specialist knowledge (3). Points to check:
+    (1) subcellular arrays: reviews describe Stereo-seq, Seq-Scope and Visium HD as subcellular
+    or single-cell-scale, but RNA diffuses laterally by a few µm and cells are recovered by
+    binning or segmentation; I judged this defensible as "routinely resolve individual cells",
+    but a reviewer may prefer to reword or drop it; (2) Slide-tags assigns positions to only a
+    fraction of the nuclei profiled. Left out on purpose because they are arguable: Slide-seq
+    (10 µm beads, "near-cellular"), GeoMx (single-cell regions are possible, if not routine),
+    MALDI imaging (5 µm and below is possible on recent instruments), LCM (can capture single
+    cells). 9 candidates: 5 valid (weights 10+10+25+25+50), 4 decoys. All DOIs checked on
+    Crossref (2026-12-05).
+    Round 8 fact-check (2026-12-05): the subcellular-array candidate was contestable as
+    "routinely resolve individual cells" (8 µm bins are the common default), so it is now
+    "Subcellular arrays + cell segmentation (e.g. Visium HD)", backed by a segmentation-based
+    method (Bin2cell, Polański et al. 2024) and the Visium HD paper; the note says plain bins
+    are not single cells. DESI note updated after checking a current DESI source page (routine
+    pixels about 20 µm, below 10 µm only with expert optimisation): still larger than most
+    cells, so the decoy holds with "routinely", but an MSI expert should confirm. Nit not
+    applied: Slide-tags stays tier 3, as the round's only tier-3 answer (positions are inferred
+    from bead barcodes, which many experts do not count as imaging-style single-cell spatial
+    data); move it to 2 if the group disagrees.

@@ -1,4 +1,4 @@
-# Drafted by Claude (2026-12-04) for the round 7 disease-relevance push.
+# Drafted by Claude (2026-12-04) for the round 7 disease-relevance push. Retiered in round 8 (2026-12-05).
 # Needs review by a group member before it ships.
 id: tumour-immune-map
 mode: education
@@ -33,27 +33,31 @@ candidates:
     valid: true
     tier: 2
     note: { en: "That's immunotherapy. It helps some people a lot, and maps like these help researchers learn why it works for some and not others." }
-  - id: meeting-points
-    label: { en: "Little immune 'meeting points' next to tumours" }
+  - id: helping-grow
+    label: { en: "Some immune cells in a tumour end up helping it grow" }
     valid: true
     tier: 3
-    note: { en: "Tertiary lymphoid structures: clusters of B and T cells organised like mini lymph nodes. They're linked to better responses to immunotherapy." }
+    note: { en: "Tumours can trick some immune cells, such as certain macrophages, into protecting them and helping them grow instead of attacking." }
   - id: alphabetical
     label: { en: "Immune cells queue in alphabetical order" }
     valid: false
     note: { en: "Cells can't read, so no queues! But they do gather in patterns that maps can reveal." }
+  - id: weekends-off
+    label: { en: "Immune cells take the weekends off" }
+    valid: false
+    note: { en: "Cells don't know what day it is! Your immune system works around the clock, every day of the week." }
   - id: cancer-only
     label: { en: "Tumours are made of cancer cells only" }
     valid: false
     note: { en: "Tumours also hold immune cells, support cells (fibroblasts) and blood vessels: together, the tumour microenvironment." }
-  - id: all-identical
-    label: { en: "The immune cells in a tumour are all one kind" }
+  - id: spread-evenly
+    label: { en: "Immune cells spread out evenly in tumours" }
     valid: false
-    note: { en: "There are many kinds: T cells, B cells, macrophages and more, each with its own job." }
+    note: { en: "Far from it: they can crowd in, gather at the edge or be almost absent, and there are many kinds (T cells, B cells, macrophages...). That's why maps matter!" }
   - id: never-hide
     label: { en: "Cancer cells can never hide from the immune system" }
     valid: false
-    note: { en: "They can: some cancer cells hide, or even trick immune cells into protecting them. Immunotherapy helps the immune system see through some of these tricks." }
+    note: { en: "They can: some cancer cells hide from immune cells. Immunotherapy helps the immune system see through some of these tricks." }
 reveal:
   - speaker: noly
     text: { en: "Hot, cold or stuck at the edge: a tumour's immune map tells a story that a simple cell count would miss!" }
@@ -61,7 +65,7 @@ reveal:
     text: { en: "Researchers use these maps to understand why immunotherapy helps some people more than others, and how to help more of them." }
 sources:
   - kind: website
-    label: "National Cancer Institute: What is cancer? (tumour microenvironment: immune cells, fibroblasts, molecules and blood vessels; cancer cells hide from or trick the immune system). Updated 2026-08-28"
+    label: "National Cancer Institute: What is cancer? (tumour microenvironment: immune cells, fibroblasts, molecules and blood vessels; cancer cells hide from the immune system, and some convince immune cells to protect the tumour instead of attacking it). Updated 2026-08-28"
     url: "https://www.cancer.gov/about-cancer/understanding/what-is-cancer"
   - kind: website
     label: "National Cancer Institute: Immunotherapy to treat cancer (helps the immune system fight cancer; only some people respond; people whose tumours contain TILs often do better)"
@@ -76,11 +80,11 @@ sources:
     label: "Pagès F et al. (2018) International validation of the consensus Immunoscore for the classification of colon cancer. Lancet 391:2128-2139"
     url: "https://doi.org/10.1016/S0140-6736(18)30789-X"
   - kind: literature
-    label: "Schumacher TN & Thommen DS (2022) Tertiary lymphoid structures in cancer. Science 375:eabf9419"
-    url: "https://doi.org/10.1126/science.abf9419"
+    label: "Galon J et al. (2006) Type, density, and location of immune cells within human colorectal tumors predict clinical outcome. Science 313:1960-1964"
+    url: "https://doi.org/10.1126/science.1129139"
   - kind: literature
-    label: "Vanhersecke L et al. (2021) Mature tertiary lymphoid structures predict immune checkpoint inhibitor efficacy in solid tumors independently of PD-L1 expression. Nat Cancer 2:794-802"
-    url: "https://doi.org/10.1038/s43018-021-00232-6"
+    label: "Hanahan D (2022) Hallmarks of cancer: new dimensions. Cancer Discov 12:31-46 (avoiding immune destruction is a hallmark of cancer)"
+    url: "https://doi.org/10.1158/2159-8290.CD-21-1059"
 review:
   drafted_by: "Claude (draft)"
   reviewed_by: []
@@ -102,3 +106,33 @@ review:
     release brakes so immune cells respond more strongly); (4) "hot/cold" is jargon used only in the
     notes, never as a label. No cure claims; tone hopeful. Overlaps in theme with the expert round
     tls-panels, which is fine across modes.
+    Round 8 retier (2026-12-05), plan row #16 ("keep only well-established statements"): every
+    statement was re-checked against reviews or consensus sources. Valid: inflamed vs immune-desert
+    vs immune-excluded tumours (Chen & Mellman 2017; Galon & Bruni 2019, both reviews, and widely
+    used since); T cells in colon cancer as a good sign (Galon 2006, replicated, then the
+    internationally validated consensus Immunoscore, Pagès 2018); immunotherapy helping immune cells
+    attack cancer, for some people (NCI); tertiary lymphoid structures linked to better outcomes
+    (reviews by Sautès-Fridman 2019 and Schumacher & Thommen 2022, with several independent studies on
+    immunotherapy response, e.g. Helmink 2020, Vanhersecke 2021). The TLS note was softened from
+    "linked to better responses to immunotherapy" to "in many cancers, people whose tumours have them
+    tend to do better, including with immunotherapy", which is what the reviews support; the label
+    now says "in and around tumours" (TLS sit both inside tumours and at their margins). Tiers
+    unchanged. TLS stays tier 3 although it is arguably beyond a BSc: the label explains it in plain
+    words, and a BSc player can reason from lymph nodes; reviewers may prefer to swap it for a more
+    BSc-level statement (e.g. "tumours can switch off nearby immune cells", the checkpoint idea).
+    Decoys: all four original decoys are firmly false (tumours always contain non-cancer cells;
+    tumour immune cells are many kinds; immune evasion is a cancer hallmark, Hanahan 2022). Added a
+    second fun decoy for player A ("Immune cells take the weekends off"), as the round had only one;
+    the note avoids claiming immune cells never change over the day (they follow daily body-clock
+    rhythms), and says only that they don't know weekdays and work every day. 11 candidates.
+    Round 8 fact-check (2026-12-05): (1) the tier-3 TLS item ("little immune meeting points") was
+    beyond a BSc and was a phrase rather than a statement; it is replaced by a BSc-level statement,
+    "Some immune cells in a tumour end up helping it grow" (NCI: some cancer cells convince immune
+    cells to protect the tumour instead of attacking it; tumour-promoting inflammation, Hanahan
+    2022), and the TLS-only sources (Schumacher & Thommen 2022, Vanhersecke 2021, Sautès-Fridman
+    2019, Helmink 2020) were removed; TLS remain covered by the Expert round tls-panels and the
+    lymph node rounds; (2) the never-hide note no longer mentions immune cells protecting tumours,
+    which is now a valid answer; (3) one decoy now has no absolute word: "The immune cells in a
+    tumour are all one kind" became "Immune cells spread out evenly in tumours" (false: inflamed,
+    excluded and desert patterns, Chen & Mellman 2017; the note also keeps the "many kinds" point).
+    The "only" and "never" decoys stay. 11 candidates: 6 valid (T1 2, T2 3, T3 1), 5 decoys.

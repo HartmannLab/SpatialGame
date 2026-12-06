@@ -1,9 +1,21 @@
-// Scoring rules. Every round yields a fraction in [0, 1]; a session's score is the mean fraction,
-// which maps onto the scale ladder (from planet Earth down to molecules).
+// Scoring rules. Every round is worth the same budget (100 points; open "name as many" rounds 120, as they take
+// longer and are less bounded), so no round dominates a session. A session's score is the share of all available
+// points, which maps onto the scale ladder (from planet Earth down to molecules): the deepest level needs ~96%.
 import type { NameRoundT, PickRoundT, ScaleLevelT, TierT } from "../content/schema";
 
-export const TIER_POINTS: Record<TierT, number> = { 1: 10, 2: 25, 3: 50 };
-export const SESSION_ROUNDS = 5;
+/** Relative rarity weights inside a round (pick and multi rounds): rarer valid answers are worth more. */
+export const TIER_WEIGHT: Record<TierT, number> = { 1: 10, 2: 25, 3: 50 };
+/** Single-answer Name it: share of the round's points earned by an answer of each tier. */
+export const NAME_TIER_SHARE: Record<TierT, number> = { 1: 0.4, 2: 0.7, 3: 1 };
+export const ROUND_POINTS = 100;
+export const MULTI_ROUND_POINTS = 120;
+export const SESSION_ROUNDS = 7;
+/**
+ * Multi rounds: the full 120 means scoring non-stop at a reasonable typing pace (one answer every few seconds),
+ * not finding every answer. Rarer answers count for more, so fewer of them are needed.
+ */
+export const SECONDS_PER_ANSWER = 5;
+export const MULTI_TIER_VALUE: Record<TierT, number> = { 1: 1, 2: 1.5, 3: 2 };
 
 export interface RoundResult {
   roundId: string;
@@ -14,46 +26,84 @@ export interface RoundResult {
   busted?: boolean;
 }
 
-/** Pick until you bust: valid picks earn tier points; a wrong pick ends the round and halves them. */
-export function scorePick(round: Pick<PickRoundT, "id" | "candidates">, pickedIds: string[], busted: boolean): RoundResult {
-  const byId = new Map(round.candidates.map((c) => [c.id, c]));
-  const maxPoints = round.candidates.filter((c) => c.valid).reduce((s, c) => s + TIER_POINTS[c.tier!], 0);
-  let points = 0;
-  for (const id of pickedIds) {
-    const c = byId.get(id);
-    if (c?.valid) points += TIER_POINTS[c.tier!];
-  }
-  if (busted) points = Math.floor(points / 2);
-  return { roundId: round.id, type: "pick", points, maxPoints, fraction: maxPoints ? points / maxPoints : 0, busted };
+const result = (roundId: string, type: RoundResult["type"], fraction: number, maxPoints: number, busted?: boolean): RoundResult => ({
+  roundId,
+  type,
+  fraction,
+  maxPoints,
+  points: Math.round(fraction * maxPoints),
+  ...(busted === undefined ? {} : { busted }),
+});
+
+type PickLike = Pick<PickRoundT, "id" | "candidates">;
+const pickMaxWeight = (round: PickLike) => round.candidates.filter((c) => c.valid).reduce((s, c) => s + TIER_WEIGHT[c.tier!], 0);
+const pickWeight = (round: PickLike, ids: string[]) =>
+  ids.reduce((s, id) => {
+    const c = round.candidates.find((x) => x.id === id);
+    return c?.valid ? s + TIER_WEIGHT[c.tier!] : s;
+  }, 0);
+
+/** Points one valid candidate adds (for the on-screen "+N"). */
+export function pickCandidatePoints(round: PickLike, tier: TierT): number {
+  return Math.round((ROUND_POINTS * TIER_WEIGHT[tier]) / pickMaxWeight(round));
 }
 
-/** Name it: one accepted answer, worth its tier. Obvious answers float, rare ones sink in. */
+/** Points banked so far in a pick round, before any bust. */
+export function pickPointsSoFar(round: PickLike, pickedIds: string[]): number {
+  return Math.round((ROUND_POINTS * pickWeight(round, pickedIds)) / pickMaxWeight(round));
+}
+
+/** Pick until you bust: share of the valid answers' rarity weight found; a wrong pick ends the round and halves it. */
+export function scorePick(round: PickLike, pickedIds: string[], busted: boolean): RoundResult {
+  const max = pickMaxWeight(round);
+  const fraction = max ? (pickWeight(round, pickedIds) / max) * (busted ? 0.5 : 1) : 0;
+  return result(round.id, "pick", fraction, ROUND_POINTS, busted);
+}
+
+/** Points for a single-answer Name it, by tier. */
+export function nameAnswerPoints(tier: TierT): number {
+  return Math.round(ROUND_POINTS * NAME_TIER_SHARE[tier]);
+}
+
+/** Name it: one accepted answer. Obvious answers still score, rare ones score full. */
 export function scoreName(round: Pick<NameRoundT, "id" | "answers">, answerIndex: number | null): RoundResult {
-  const maxPoints = TIER_POINTS[3];
-  const points = answerIndex === null ? 0 : TIER_POINTS[round.answers[answerIndex].tier];
-  return { roundId: round.id, type: "name", points, maxPoints, fraction: points / maxPoints };
+  const fraction = answerIndex === null ? 0 : NAME_TIER_SHARE[round.answers[answerIndex].tier];
+  return result(round.id, "name", fraction, ROUND_POINTS);
 }
 
-export const DEFAULT_PAR_POINTS = 150;
+type MultiLike = Pick<NameRoundT, "id" | "answers" | "time_limit_s" | "seconds_per_answer">;
+const multiValue = (round: MultiLike, indices: number[]) => [...new Set(indices)].reduce((sum, i) => sum + MULTI_TIER_VALUE[round.answers[i].tier], 0);
 
-/** Name as many as you can: distinct accepted answers add up; reaching par gives a full score. */
-export function scoreNameMulti(round: Pick<NameRoundT, "id" | "answers" | "par_points">, answerIndices: number[]): RoundResult {
-  const par = round.par_points ?? DEFAULT_PAR_POINTS;
-  const points = [...new Set(answerIndices)].reduce((sum, i) => sum + TIER_POINTS[round.answers[i].tier], 0);
-  return { roundId: round.id, type: "name", points, maxPoints: par, fraction: Math.min(1, points / par) };
+/** How many tier-1 answers earn the full score: the number a player scoring non-stop at a reasonable pace would type. */
+export function multiPar(round: Pick<NameRoundT, "time_limit_s" | "seconds_per_answer">): number {
+  return round.time_limit_s / (round.seconds_per_answer ?? SECONDS_PER_ANSWER);
+}
+
+/** Points one accepted answer adds in a multi round (for the on-screen "+N"). */
+export function multiAnswerPoints(round: MultiLike, tier: TierT): number {
+  return Math.round((MULTI_ROUND_POINTS * MULTI_TIER_VALUE[tier]) / multiPar(round));
+}
+
+/** Points shown so far in a multi round (capped at the round's budget). */
+export function multiPointsSoFar(round: MultiLike, indices: number[]): number {
+  return Math.round(MULTI_ROUND_POINTS * Math.min(1, multiValue(round, indices) / multiPar(round)));
+}
+
+/** Name as many as you can: distinct accepted answers add up towards the pace-based par (full budget: 120). */
+export function scoreNameMulti(round: MultiLike, answerIndices: number[]): RoundResult {
+  return result(round.id, "name", Math.min(1, multiValue(round, answerIndices) / multiPar(round)), MULTI_ROUND_POINTS);
 }
 
 /** Spot the region: each distinct target hit counts, up to the number of taps. */
 export function scoreSpot(roundId: string, hits: number, taps: number, targetCount: number): RoundResult {
   const reachable = Math.max(1, Math.min(taps, targetCount));
-  const fraction = Math.min(1, hits / reachable);
-  const maxPoints = 50;
-  return { roundId, type: "spot", points: Math.round(fraction * maxPoints), maxPoints, fraction };
+  return result(roundId, "spot", Math.min(1, hits / reachable), ROUND_POINTS);
 }
 
+/** Share of all available points in the session (rounds weighted by their budget). */
 export function sessionFraction(results: RoundResult[]): number {
-  if (!results.length) return 0;
-  return results.reduce((s, r) => s + r.fraction, 0) / results.length;
+  const max = results.reduce((s, r) => s + r.maxPoints, 0);
+  return max ? results.reduce((s, r) => s + r.fraction * r.maxPoints, 0) / max : 0;
 }
 
 /** Map a session fraction onto the ladder: 0 = the first (largest) level, 1 = the smallest. */

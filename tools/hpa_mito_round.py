@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["pyyaml>=6.0,<7"]
 # ///
-"""Build the expert round content/rounds/expert/mito-proteins-many.yaml.
+"""Build the (parked) expert round content/parked/expert/mito-proteins-many.yaml.
 
 Ground truth: Human Protein Atlas (HPA) subcellular location data (CC BY 4.0). A gene is accepted
 when its HPA *main* location includes Mitochondria AND the Mitochondria annotation itself has
@@ -39,7 +39,8 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
-OUT = ROOT / "content" / "rounds" / "expert" / "mito-proteins-many.yaml"
+# Parked (2026-12-05): HPA-only coverage misses famous proteins; not in the game pool until the source is settled.
+OUT = ROOT / "content" / "parked" / "expert" / "mito-proteins-many.yaml"
 
 # --- sources -------------------------------------------------------------------------------------
 
@@ -71,7 +72,6 @@ HGNC_FILE = RAW / "hgnc_symbols_aliases.tsv"
 # --- round settings ------------------------------------------------------------------------------
 
 TIME_LIMIT_S = 45
-PAR_POINTS = 200
 
 # Genes a reviewer decides to drop despite matching the rule: {symbol: reason}. Empty by default.
 EXCLUDE: dict[str, str] = {}
@@ -513,9 +513,8 @@ def render(answers, hpa_meta, hgnc_meta, tiers, n_alias, renamed, famous, droppe
         f"(TCA cycle, PDH, beta-oxidation, Fe-S and heme, import, proteases, dynamics, MCU complex, mtDNA "
         f"replication and expression, apoptosis, redox), plus any gene whose symbol stem (text before the first "
         f"digit) is shared by {STEM_CAP_MIN}+ accepted genes (CHCHD*, ALDH*, FASTKD*, TMEM*, other SLC*...), so "
-        f"mechanical enumeration never earns 50 points; tier 3 = everything else. PAR: {PAR_POINTS} points in "
-        f"{TIME_LIMIT_S} s, about ten answers mixing tier 1 and tier 2; enumerating a family by number hits "
-        f"roughly every other guess and lands near 100. FLAGS: famous mitochondrial proteins with no HPA "
+        f"mechanical enumeration never earns the top value; tier 3 = everything else. SCORING: the full score "
+        f"means scoring non-stop at about one answer every 5 s for {TIME_LIMIT_S} s (game-wide rule, round 8). FLAGS: famous mitochondrial proteins with no HPA "
         f"immunofluorescence data, so not accepted: {', '.join(absent)}. Famous ones that fail the rule: "
         + "; ".join(f"{s} ({why})" for s, why in famous if s in weak)
         + ". Some accepted genes are surprising for a mitochondrial list (HPA antibody calls in cell lines, "
@@ -545,7 +544,6 @@ def render(answers, hpa_meta, hgnc_meta, tiers, n_alias, renamed, famous, droppe
         f"  en: {q('(source: Human Protein Atlas)')}",
         f"time_limit_s: {TIME_LIMIT_S}",
         "multi: true",
-        f"par_points: {PAR_POINTS}",
         "answers:",
     ]
     for a in answers:
