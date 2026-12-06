@@ -68,11 +68,23 @@ export async function playSpot(round: SpotRoundT, mount: HTMLElement): Promise<R
     }
   };
   draw(false);
-  const credit = "src" in round.image ? h("p", { class: "img-credit" }, `${t("images.credit")}: ${round.image.credit} (${round.image.license})`) : "";
-  mount.append(h("div", { class: "spot-wrap" }, canvas), credit, counter);
+  const credit = "src" in round.image ? h("p", { class: "img-credit" }, `${t("images.credit")}${t("punct.colon")}${round.image.credit} (${round.image.license})`) : "";
+  // Give up (or bank what was found so far) instead of spending every tap.
+  const stopBtn = h("button", { class: "btn secondary", type: "button" }, t("pick.stopEmpty"));
+  mount.append(h("div", { class: "spot-wrap" }, canvas), credit, counter, h("div", { class: "actions" }, stopBtn));
 
   return new Promise((resolve) => {
     let done = false;
+    const finish = () => {
+      done = true;
+      stopBtn.remove();
+      draw(true);
+      counter.textContent = t("spot.found", { hits: found.size, total: targets.length });
+      counter.classList.add(found.size ? "good-text" : "bad-text");
+      const result = scoreSpot(round.id, found.size, round.taps, targets.length);
+      resolve({ result, details: null, mood: moodFor(result) });
+    };
+    stopBtn.addEventListener("click", () => !done && finish());
     canvas.addEventListener("pointerdown", (ev) => {
       if (done) return;
       const rect = canvas.getBoundingClientRect();
@@ -84,15 +96,10 @@ export async function playSpot(round: SpotRoundT, mount: HTMLElement): Promise<R
       taps.push({ x, y, hit: idx >= 0 });
       const left = round.taps - taps.length;
       counter.textContent = t("spot.taps", { n: left });
-      if (left <= 0 || found.size >= Math.min(round.taps, targets.length)) {
-        done = true;
-        draw(true);
-        counter.textContent = t("spot.found", { hits: found.size, total: targets.length });
-        counter.classList.add(found.size ? "good-text" : "bad-text");
-        const result = scoreSpot(round.id, found.size, round.taps, targets.length);
-        resolve({ result, details: null, mood: moodFor(result) });
-      } else {
+      if (left <= 0 || found.size >= Math.min(round.taps, targets.length)) finish();
+      else {
         draw(false);
+        if (found.size) stopBtn.textContent = t("pick.stop", { points: scoreSpot(round.id, found.size, round.taps, targets.length).points });
       }
     });
   });

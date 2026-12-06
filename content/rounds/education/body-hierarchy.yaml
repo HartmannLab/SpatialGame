@@ -6,67 +6,105 @@ status: draft
 topics: [anatomy, scale]
 prompt:
   en: "Which of these are organs of the human body?"
+  fr: "Parmi ces propositions, lesquelles sont des organes du corps humain ?"
+  de: "Welche davon sind Organe des menschlichen Körpers?"
 candidates:
   - id: heart
-    label: { en: "Heart" }
+    label: { en: "Heart", fr: "Cœur", de: "Herz" }
     valid: true
     tier: 1
-    note: { en: "A muscular pump that beats about 100,000 times a day." }
+    note: { en: "A muscular pump that beats about 100,000 times a day.", fr: "Une pompe musclée qui bat environ 100 000 fois par jour.", de: "Eine Muskelpumpe, die etwa 100.000-mal am Tag schlägt." }
   - id: brain
-    label: { en: "Brain" }
+    label: { en: "Brain", fr: "Cerveau", de: "Gehirn" }
     valid: true
     tier: 1
-    note: { en: "About 86 billion neurons, plus as many support cells, all in one organ." }
+    note:
+      en: "About 86 billion neurons, plus as many support cells, all in one organ."
+      fr: "Environ 86 milliards de neurones, plus autant de cellules de soutien, le tout dans un seul organe."
+      de: "Rund 86 Milliarden Neuronen und noch einmal so viele Stützzellen, alles in einem Organ."
   - id: liver
-    label: { en: "Liver" }
+    label: { en: "Liver", fr: "Foie", de: "Leber" }
     valid: true
     tier: 1
-    note: { en: "The body's chemical factory, built from tiny repeating units called lobules." }
+    note:
+      en: "The body's chemical factory, built from tiny repeating units called lobules."
+      fr: "L'usine chimique du corps, faite de minuscules unités répétées, les lobules."
+      de: "Die Chemiefabrik des Körpers, aufgebaut aus winzigen, sich wiederholenden Einheiten, den Leberläppchen."
   - id: spleen
-    label: { en: "Spleen" }
+    label: { en: "Spleen", fr: "Rate", de: "Milz" }
     valid: true
     tier: 2
-    note: { en: "Filters the blood and recycles old red blood cells." }
+    note: { en: "Filters the blood and recycles old red blood cells.", fr: "Elle filtre le sang et recycle les vieux globules rouges.", de: "Filtert das Blut und recycelt alte rote Blutkörperchen." }
   - id: pancreas
-    label: { en: "Pancreas" }
+    label: { en: "Pancreas", fr: "Pancréas", de: "Bauchspeicheldrüse" }
     valid: true
     tier: 2
-    note: { en: "Makes digestive juices and the hormone insulin. In type 1 diabetes, the immune system destroys its insulin-making cells." }
+    note:
+      en: "Makes digestive juices and the hormone insulin. In type 1 diabetes, the immune system destroys its insulin-making cells."
+      fr: "Il fabrique des sucs digestifs et une hormone, l'insuline. Dans le diabète de type 1, le système immunitaire détruit ses cellules qui fabriquent l'insuline."
+      de: "Stellt Verdauungssäfte und das Hormon Insulin her. Bei Typ-1-Diabetes zerstört das Immunsystem ihre insulinbildenden Zellen."
   - id: thymus
-    label: { en: "Thymus" }
+    label: { en: "Thymus", fr: "Thymus", de: "Thymus" }
     valid: true
     tier: 3
-    note: { en: "A small organ behind the breastbone where T cells go to school. It shrinks after puberty." }
+    note:
+      en: "A small organ behind the breastbone where T cells go to school. It shrinks after puberty."
+      fr: "Un petit organe derrière le sternum, où les lymphocytes T vont à l'école. Il rétrécit après la puberté."
+      de: "Ein kleines Organ hinter dem Brustbein, in dem T-Zellen zur Schule gehen. Nach der Pubertät schrumpft es."
   - id: skin
-    label: { en: "Skin" }
+    label: { en: "Skin", fr: "Peau", de: "Haut" }
     valid: true
     tier: 2
-    note: { en: "Your largest organ: about 2 square metres in an adult, made of several layers of tissue." }
+    note:
+      en: "Your largest organ: about 2 square metres in an adult, made of several layers of tissue."
+      fr: "Ton plus grand organe : environ 2 mètres carrés chez un adulte, fait de plusieurs couches de tissu."
+      de: "Dein größtes Organ: etwa 2 Quadratmeter bei Erwachsenen, aus mehreren Gewebeschichten aufgebaut."
   - id: red-blood-cell
-    label: { en: "A red blood cell" }
+    label: { en: "A red blood cell", fr: "Un globule rouge", de: "Ein rotes Blutkörperchen" }
     valid: false
-    note: { en: "One single cell, carrying oxygen. Organs are built from billions of cells working together." }
+    note:
+      en: "One single cell, carrying oxygen. Organs are built from billions of cells working together."
+      fr: "Une seule cellule, qui transporte l'oxygène. Les organes sont faits de milliards de cellules qui travaillent ensemble."
+      de: "Eine einzige Zelle, die Sauerstoff transportiert. Organe bestehen aus Milliarden Zellen, die zusammenarbeiten."
   - id: neuron
-    label: { en: "A nerve cell" }
+    label: { en: "A nerve cell", fr: "Une cellule nerveuse", de: "Eine Nervenzelle" }
     valid: false
-    note: { en: "One single cell (a neuron). Billions of them, plus other cells, build the brain." }
+    note:
+      en: "One single cell (a neuron). Billions of them, plus other cells, build the brain."
+      fr: "Une seule cellule (un neurone). Des milliards d'entre elles, avec d'autres cellules, forment le cerveau."
+      de: "Eine einzige Zelle (ein Neuron). Milliarden davon bilden zusammen mit anderen Zellen das Gehirn."
   - id: mitochondrion
-    label: { en: "A mitochondrion" }
+    label: { en: "A mitochondrion", fr: "Une mitochondrie", de: "Ein Mitochondrium" }
     valid: false
-    note: { en: "An organelle: a tiny 'organ' inside a cell, about a micrometre long, that makes energy." }
+    note:
+      en: "An organelle: a tiny 'organ' inside a cell, about a micrometre long, that makes energy."
+      fr: "Un organite : un minuscule « organe » à l'intérieur d'une cellule, long d'environ un micromètre, qui produit de l'énergie."
+      de: "Ein Organell: ein winziges „Organ“ in einer Zelle, etwa einen Mikrometer lang, das Energie liefert."
   - id: butterflies
-    label: { en: "Butterflies in your stomach" }
+    label: { en: "Butterflies in your stomach", fr: "Des papillons dans le ventre", de: "Schmetterlinge im Bauch" }
     valid: false
-    note: { en: "Just a fluttery feeling when you're nervous. Your stomach itself is a real organ, though!" }
+    note:
+      en: "Just a fluttery feeling when you're nervous. Your stomach itself is a real organ, though!"
+      fr: "Juste une sensation de chatouillis quand tu as le trac. Ton estomac, lui, est un vrai organe !"
+      de: "Nur ein flatterndes Gefühl, wenn du aufgeregt bist. Dein Magen selbst ist aber ein echtes Organ!"
   - id: gene
-    label: { en: "A gene" }
+    label: { en: "A gene", fr: "Un gène", de: "Ein Gen" }
     valid: false
-    note: { en: "A stretch of a DNA molecule holding the recipe for one product. That's the molecular level, the smallest of all here." }
+    note:
+      en: "A stretch of a DNA molecule holding the recipe for one product. That's the molecular level, the smallest of all here."
+      fr: "Un morceau de molécule d'ADN qui contient la recette d'un produit. C'est le niveau des molécules, le plus petit de tous ici."
+      de: "Ein Abschnitt eines DNA-Moleküls mit dem Rezept für ein Produkt. Das ist die Ebene der Moleküle, die kleinste von allen hier."
 reveal:
   - speaker: noly
-    text: { en: "Earthlings are built like nesting dolls: organs, then tissues, then cells, organelles and molecules." }
+    text:
+      en: "Earthlings are built like nesting dolls: organs, then tissues, then cells, organelles and molecules."
+      fr: "Les Terriens sont construits comme des poupées russes : des organes, puis des tissus, puis des cellules, des organites et des molécules."
+      de: "Erdlinge sind gebaut wie Matrjoschka-Puppen: Organe, darin Gewebe, dann Zellen, Organellen und Moleküle."
   - speaker: lumma
-    text: { en: "Spatial omics reads the molecules while keeping track of which cell and which organ they sit in. That's how researchers see which cells change when an organ gets sick." }
+    text:
+      en: "Spatial omics reads the molecules while keeping track of which cell and which organ they sit in. That's how researchers see which cells change when an organ gets sick."
+      fr: "L'omique spatiale lit les molécules tout en notant dans quelle cellule et quel organe elles se trouvent. C'est comme ça que les scientifiques voient quelles cellules changent quand un organe tombe malade."
+      de: "Die räumliche Omik liest die Moleküle und merkt sich dabei, in welcher Zelle und in welchem Organ sie sitzen. So sehen Forschende, welche Zellen sich verändern, wenn ein Organ krank wird."
 sources:
   - kind: textbook
     label: "OpenStax Anatomy and Physiology 2e, section 1.2: Structural organization of the human body"
@@ -99,3 +137,6 @@ review:
     gene (player A) and mitochondrion (player B). Disease links: the pancreas note mentions type 1
     diabetes (NIDDK), and Lumma's reveal line adds that spatial omics shows which cells change when
     an organ gets sick. 12 candidates, 3 tier-1 valid answers.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

@@ -7,67 +7,114 @@ status: draft
 topics: [cancer, cell-biology, histology]
 prompt:
   en: "Doctors and researchers look closely at cells in a tissue. Which of these are signs that cells might be cancerous?"
+  fr: "Les médecins et les scientifiques observent de près les cellules d'un tissu. Parmi ces propositions, lesquelles sont des signes que des cellules pourraient être cancéreuses ?"
+  de: "In Medizin und Forschung schaut man sich die Zellen eines Gewebes genau an. Welche davon sind Anzeichen dafür, dass Zellen Krebszellen sein könnten?"
 candidates:
   - id: divide-nonstop
-    label: { en: "They keep dividing without stopping" }
+    label: { en: "They keep dividing without stopping", fr: "Elles se divisent sans jamais s'arrêter", de: "Sie hören nie auf, sich zu teilen" }
     valid: true
     tier: 1
-    note: { en: "Healthy cells divide only when they get the signal to, and stop when told. Cancer cells ignore those signals." }
+    note:
+      en: "Healthy cells divide only when they get the signal to, and stop when told. Cancer cells ignore those signals."
+      fr: "Les cellules saines ne se divisent que lorsqu'elles en reçoivent le signal, et s'arrêtent quand on le leur dit. Les cellules cancéreuses ignorent ces signaux."
+      de: "Gesunde Zellen teilen sich nur, wenn sie das Signal dazu bekommen, und hören auf, wenn man es ihnen sagt. Krebszellen ignorieren diese Signale."
   - id: invade
-    label: { en: "They push into places they don't belong" }
+    label: { en: "They push into places they don't belong", fr: "Elles s'incrustent là où elles n'ont rien à faire", de: "Sie dringen ein, wo sie nicht hingehören" }
     valid: true
     tier: 1
-    note: { en: "Cancer cells can invade nearby tissue and spread, while most healthy cells stay put." }
+    note:
+      en: "Cancer cells can invade nearby tissue and spread, while most healthy cells stay put."
+      fr: "Les cellules cancéreuses peuvent envahir les tissus voisins et se propager, alors que la plupart des cellules saines restent à leur place."
+      de: "Krebszellen können in benachbartes Gewebe eindringen und sich ausbreiten, während die meisten gesunden Zellen an ihrem Platz bleiben."
   - id: messy-nuclei
-    label: { en: "Big, dark, oddly shaped nuclei" }
+    label: { en: "Big, dark, oddly shaped nuclei", fr: "Des noyaux gros, foncés et de forme bizarre", de: "Große, dunkle, seltsam geformte Zellkerne" }
     valid: true
     tier: 2
-    note: { en: "Under the microscope, cancer nuclei often look larger and darker, partly because they hold extra DNA: a classic clue for pathologists." }
+    note:
+      en: "Under the microscope, cancer nuclei often look larger and darker, partly because they hold extra DNA: a classic clue for pathologists."
+      fr: "Au microscope, les noyaux des cellules cancéreuses paraissent souvent plus gros et plus foncés, en partie parce qu'ils contiennent de l'ADN en trop : un indice classique pour les pathologistes."
+      de: "Unter dem Mikroskop wirken die Zellkerne von Krebszellen oft größer und dunkler, unter anderem weil sie zusätzliche DNA enthalten: ein klassischer Hinweis für die Pathologie."
   - id: mixed-sizes
-    label: { en: "Cells of very different sizes and shapes" }
+    label: { en: "Cells of very different sizes and shapes", fr: "Des cellules de tailles et de formes très variées", de: "Zellen in ganz verschiedenen Größen und Formen" }
     valid: true
     tier: 2
-    note: { en: "Healthy cells of one kind look alike. In many cancers they come in all sizes and shapes, in a disorganised pattern." }
+    note:
+      en: "Healthy cells of one kind look alike. In many cancers they come in all sizes and shapes, in a disorganised pattern."
+      fr: "Les cellules saines d'un même type se ressemblent. Dans beaucoup de cancers, elles ont toutes les tailles et toutes les formes, et sont rangées en désordre."
+      de: "Gesunde Zellen einer Sorte sehen gleich aus. Bei vielen Krebsarten gibt es sie in allen Größen und Formen, ungeordnet durcheinander."
   - id: new-vessels
-    label: { en: "They make new blood vessels grow towards them" }
+    label: { en: "They make new blood vessels grow towards them", fr: "Elles font pousser de nouveaux vaisseaux sanguins vers elles", de: "Sie lassen neue Blutgefäße zu sich wachsen" }
     valid: true
     tier: 2
-    note: { en: "Tumours send out chemical signals that make new blood vessels grow and feed them. Some cancer medicines block this." }
+    note:
+      en: "Tumours send out chemical signals that make new blood vessels grow and feed them. Some cancer medicines block this."
+      fr: "Les tumeurs envoient des signaux chimiques qui font pousser de nouveaux vaisseaux sanguins pour les nourrir. Certains médicaments contre le cancer bloquent cela."
+      de: "Tumoren senden chemische Signale aus, die neue Blutgefäße wachsen lassen, und diese versorgen sie dann. Manche Krebsmedikamente blockieren das."
   - id: hide-immune
-    label: { en: "They hide from the immune system" }
+    label: { en: "They hide from the immune system", fr: "Elles se cachent du système immunitaire", de: "Sie verstecken sich vor dem Immunsystem" }
     valid: true
     tier: 3
-    note: { en: "The immune system normally removes faulty cells. Cancer cells find tricks to hide, and some newer medicines help the immune system spot them again." }
+    note:
+      en: "The immune system normally removes faulty cells. Cancer cells find tricks to hide, and some newer medicines help the immune system spot them again."
+      fr: "Normalement, le système immunitaire élimine les cellules défectueuses. Les cellules cancéreuses trouvent des astuces pour se cacher, et certains médicaments récents aident le système immunitaire à les repérer de nouveau."
+      de: "Normalerweise beseitigt das Immunsystem fehlerhafte Zellen. Krebszellen finden Tricks, um sich zu verstecken, und einige neuere Medikamente helfen dem Immunsystem, sie wieder zu erkennen."
   - id: chromosomes
-    label: { en: "The wrong number of chromosomes" }
+    label: { en: "The wrong number of chromosomes", fr: "Un nombre anormal de chromosomes", de: "Die falsche Anzahl an Chromosomen" }
     valid: true
     tier: 3
-    note: { en: "Cancer cells pile up chromosome changes: extra copies, missing pieces, sometimes double the usual number." }
+    note:
+      en: "Cancer cells pile up chromosome changes: extra copies, missing pieces, sometimes double the usual number."
+      fr: "Les cellules cancéreuses accumulent les changements de chromosomes : des copies en trop, des morceaux manquants, parfois le double du nombre habituel."
+      de: "Krebszellen sammeln Chromosomenveränderungen an: zusätzliche Kopien, fehlende Stücke, manchmal die doppelte Anzahl."
   - id: crab-shape
-    label: { en: "Cells lined up in the shape of a crab" }
+    label: { en: "Cells lined up in the shape of a crab", fr: "Des cellules alignées en forme de crabe", de: "Zellen, die sich als Krebs mit Scheren aufreihen" }
     valid: false
-    note: { en: "The word cancer comes from the Greek for crab: a tumour with its spreading arms reminded Hippocrates of one. But cells never line up as a crab!" }
+    note:
+      en: "The word cancer means crab: a tumour with its spreading arms reminded Hippocrates of one, a 'karkinos' in Greek. But cells never line up as a crab!"
+      fr: "Le mot « cancer » veut dire « crabe » : une tumeur, avec ses bras qui s'étalent, faisait penser Hippocrate à un crabe, « karkinos » en grec. Mais les cellules ne s'alignent jamais en crabe !"
+      de: "Die Krankheit heißt wie das Tier: Ein Tumor mit seinen ausgreifenden Armen erinnerte Hippokrates an einen Krebs. Aber Zellen reihen sich nie zu einem Krebs auf!"
   - id: sunglasses
-    label: { en: "Cells wearing tiny sunglasses" }
+    label: { en: "Cells wearing tiny sunglasses", fr: "Des cellules avec de minuscules lunettes de soleil", de: "Zellen mit winzigen Sonnenbrillen" }
     valid: false
-    note: { en: "Only Noly wears dark glasses around here. Cells have no eyes to protect!" }
+    note:
+      en: "Only Noly wears dark glasses around here. Cells have no eyes to protect!"
+      fr: "Ici, seul Noly porte des lunettes noires. Les cellules n'ont pas d'yeux à protéger !"
+      de: "Hier trägt nur Noly eine dunkle Brille. Zellen haben keine Augen, die sie schützen müssten!"
   - id: neat-row
-    label: { en: "One neat row of look-alike cells" }
+    label: { en: "One neat row of look-alike cells", fr: "Une rangée bien nette de cellules toutes pareilles", de: "Eine ordentliche Reihe gleich aussehender Zellen" }
     valid: false
-    note: { en: "That's what healthy lining tissue looks like: tidy rows of matching cells." }
+    note:
+      en: "That's what healthy lining tissue looks like: tidy rows of matching cells."
+      fr: "C'est à ça que ressemble un tissu de revêtement en bonne santé : des rangées bien ordonnées de cellules assorties."
+      de: "So sieht gesundes Deckgewebe aus: ordentliche Reihen gleicher Zellen."
   - id: small-pale-nuclei
-    label: { en: "Small, pale nuclei that all look the same" }
+    label: { en: "Small, pale nuclei that all look the same", fr: "De petits noyaux pâles, tous pareils", de: "Kleine, blasse Zellkerne, die alle gleich aussehen" }
     valid: false
-    note: { en: "That's the calm look of healthy cells. Cancer nuclei tend to be bigger, darker and more varied." }
+    note:
+      en: "That's the calm look of healthy cells. Cancer nuclei tend to be bigger, darker and more varied."
+      fr: "C'est l'allure tranquille des cellules saines. Les noyaux des cellules cancéreuses sont plutôt plus gros, plus foncés et plus variés."
+      de: "So ruhig sehen gesunde Zellen aus. Die Kerne von Krebszellen sind meist größer, dunkler und unterschiedlicher."
   - id: stop-when-touching
-    label: { en: "They stop growing when they touch their neighbours" }
+    label:
+      en: "They stop growing when they touch their neighbours"
+      fr: "Elles arrêtent de pousser quand elles touchent leurs voisines"
+      de: "Sie hören auf zu wachsen, wenn sie ihre Nachbarn berühren"
     valid: false
-    note: { en: "That's what healthy cells do. Cancer cells lose this good manner and keep piling up." }
+    note:
+      en: "That's what healthy cells do. Cancer cells lose this good manner and keep piling up."
+      fr: "C'est ce que font les cellules saines. Les cellules cancéreuses perdent ces bonnes manières et continuent de s'entasser."
+      de: "Das machen gesunde Zellen. Krebszellen verlieren diese guten Manieren und türmen sich immer weiter auf."
 reveal:
   - speaker: lumma
-    text: { en: "Pathologists spot many of these clues in tissue slices. Spatial omics adds a map of which genes are switched on in each cell, right where it sits." }
+    text:
+      en: "Pathologists spot many of these clues in tissue slices. Spatial omics adds a map of which genes are switched on in each cell, right where it sits."
+      fr: "Les pathologistes repèrent beaucoup de ces indices dans des coupes de tissu. L'omique spatiale y ajoute une carte des gènes allumés dans chaque cellule, là où elle se trouve."
+      de: "In der Pathologie erkennt man viele dieser Hinweise in Gewebeschnitten. Die räumliche Omik fügt eine Karte hinzu, welche Gene in jeder Zelle eingeschaltet sind, genau dort, wo sie sitzt."
   - speaker: noly
-    text: { en: "And cancer found early is often easier to treat, so these clues really matter. Go, Earthling detectives!" }
+    text:
+      en: "And cancer found early is often easier to treat, so these clues really matter. Go, Earthling detectives!"
+      fr: "Et un cancer détecté tôt est souvent plus facile à soigner, alors ces indices comptent vraiment. Allez, les détectives terriens !"
+      de: "Und früh entdeckter Krebs lässt sich oft leichter behandeln, deshalb sind diese Hinweise so wichtig. Auf geht's, ihr Erdlings-Detektive!"
 sources:
   - kind: website
     label: "National Cancer Institute: What is cancer? (differences between cancer cells and normal cells: ignore stop signals, invade, make blood vessels grow toward tumours, hide from the immune system, accumulate chromosome changes; normal cells stop growing when they touch other cells). Updated 2026-08-28"
@@ -110,3 +157,6 @@ review:
     not advice to any player, but reviewers may prefer to drop it; (3) "some newer medicines help
     the immune system spot them again" paraphrases NCI ("some treatments help the immune system
     better detect and kill cancer cells"). Tone kept curious and hopeful; nothing graphic.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

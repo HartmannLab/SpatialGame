@@ -8,11 +8,18 @@ status: draft
 topics: [histology]
 prompt:
   en: "A real slice of umbilical cord, which links an unborn baby to its mother, stained pink and purple (H&E). Tap the blood vessels: you have 3 taps."
+  fr: "Une vraie coupe de cordon ombilical, le cordon qui relie le bébé à naître à sa mère, colorée en rose et violet (coloration HE). Touche les vaisseaux sanguins : tu as 3 essais."
+  de: "Ein echter Schnitt durch eine Nabelschnur, die ein ungeborenes Baby mit seiner Mutter verbindet, rosa und violett gefärbt (HE-Färbung). Tippe die Blutgefäße an: Du hast 3 Versuche."
 prompt_note:
   en: "Tip: blood vessels are tubes, so here they look like round openings packed with red blood cells."
+  fr: "Astuce : les vaisseaux sanguins sont des tubes, alors ici ils ressemblent à des ouvertures rondes remplies de globules rouges."
+  de: "Tipp: Blutgefäße sind Röhren, deshalb sehen sie hier wie runde Öffnungen voller roter Blutkörperchen aus."
 image:
   src: blood-vessels-he/umbilical-cord-uthman.jpg
-  alt: { en: "H&E-stained cross-section of an umbilical cord: a pale pink disc with two small red-filled vessels above one large red-filled vessel, arranged like a smiling face." }
+  alt:
+    en: "H&E-stained cross-section of an umbilical cord: a pale pink disc with two small red-filled vessels above one large red-filled vessel, arranged like a smiling face."
+    fr: "Coupe transversale d'un cordon ombilical colorée en HE : un disque rose pâle avec deux petits vaisseaux remplis de rouge au-dessus d'un grand vaisseau rempli de rouge, disposés comme un visage souriant."
+    de: "HE-gefärbter Querschnitt einer Nabelschnur: eine blassrosa Scheibe mit zwei kleinen, rot gefüllten Gefäßen über einem großen, rot gefüllten Gefäß, angeordnet wie ein lächelndes Gesicht."
   credit: "Ed Uthman, \"Happy Hallowe'en!\", CC BY 2.0, via Wikimedia Commons (cropped and resized)"
   license: CC-BY-2.0
   source_url: "https://commons.wikimedia.org/wiki/File:Happy_Halloween!_(284183160).jpg"
@@ -23,12 +30,12 @@ targets:
     cx: 0.245
     cy: 0.26
     r: 0.14
-    label: { en: "Umbilical artery" }
+    label: { en: "Umbilical artery", fr: "Artère ombilicale", de: "Nabelschnurarterie" }
   - shape: circle
     cx: 0.61
     cy: 0.355
     r: 0.125
-    label: { en: "Umbilical artery" }
+    label: { en: "Umbilical artery", fr: "Artère ombilicale", de: "Nabelschnurarterie" }
   - shape: polygon
     points:
       - [0.15, 0.64]
@@ -46,12 +53,18 @@ targets:
       - [0.22, 0.88]
       - [0.17, 0.80]
       - [0.15, 0.72]
-    label: { en: "Umbilical vein" }
+    label: { en: "Umbilical vein", fr: "Veine ombilicale", de: "Nabelschnurvene" }
 reveal:
   - speaker: lumma
-    text: { en: "An umbilical cord has three blood vessels: one wide vein brings oxygen and food to the baby, and two muscular arteries carry used blood and waste back to the placenta." }
+    text:
+      en: "An umbilical cord has three blood vessels: one wide vein brings oxygen and food to the baby, and two muscular arteries carry used blood and waste back to the placenta."
+      fr: "Un cordon ombilical a trois vaisseaux sanguins : une large veine apporte l'oxygène et la nourriture au bébé, et deux artères musclées ramènent le sang usé et les déchets vers le placenta."
+      de: "Eine Nabelschnur hat drei Blutgefäße: Eine weite Vene bringt dem Baby Sauerstoff und Nahrung, und zwei muskulöse Arterien bringen verbrauchtes Blut und Abfallstoffe zurück zur Plazenta."
   - speaker: noly
-    text: { en: "And here they make a smiley face! The pale stuff around them is Wharton's jelly, a soft cushion that keeps the vessels from being squeezed." }
+    text:
+      en: "And here they make a smiley face! The pale stuff around them is Wharton's jelly, a soft cushion that keeps the vessels from being squeezed."
+      fr: "Et ici, ils dessinent un smiley ! La matière pâle autour, c'est la gelée de Wharton, un coussin moelleux qui empêche les vaisseaux d'être écrasés."
+      de: "Und hier formen sie einen Smiley! Das blasse Zeug drumherum ist die Wharton-Sulze, ein weiches Polster, das die Gefäße davor schützt, zusammengedrückt zu werden."
 sources:
   - kind: website
     label: "Ed Uthman, \"Happy Hallowe'en!\" (umbilical cord, H&E), CC BY 2.0, Wikimedia Commons file page (Flickr review passed)"
@@ -92,3 +105,6 @@ review:
     (checked 2026-12-04; the search summary also matched NCBI's anatomy overview). The "thick
     muscular walls" detail is shortened to "muscular arteries". Noly's line is unchanged apart from
     "together" becoming "here". Still an easy round, which suits player A.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

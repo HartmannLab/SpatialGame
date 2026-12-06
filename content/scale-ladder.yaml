@@ -1,38 +1,49 @@
 # Scale ladder: score maps to how small a thing the player "observed", from space down to molecules.
 # Drafted by Claude (2026-12-04). Sizes are typical values; needs review by a group member.
 # name.en must read naturally after "Today I observed ...".
+# name.fr must read naturally after "Aujourd'hui, j'ai observé ..."; name.de is nominative, shown after "Heute beobachtet: ...".
+# fr/de drafted by Claude (2026-12-06); their review status is in content/translations.yaml.
 # Reviewer flags: "a city" (10 km) is an order-of-magnitude example, not a measured value;
 # the hepatocyte size uses a histology atlas (20-30 µm) plus a rat volume from BioNumbers;
 # the ribosome is set to ~25 nm although BioNumbers' generic value is ~30 nm.
 levels:
   - id: earth
-    name: { en: "planet Earth" }
+    name: { en: "planet Earth", fr: "la planète Terre", de: "der Planet Erde" }
     size_m: 1.2742e7
     size_label: "12,742 km"
     sprite: earth
-    fact: { en: "A blue marble, 12,742 km across, crawling with curious life forms." }
+    fact:
+      en: "A blue marble, 12,742 km across, crawling with curious life forms."
+      fr: "Une bille bleue de 12 742 km de large, qui grouille de formes de vie curieuses."
+      de: "Eine blaue Murmel mit 12.742 km Durchmesser, auf der es von kuriosen Lebensformen wimmelt."
     sources:
       - kind: database
         label: "NASA NSSDCA Earth Fact Sheet (volumetric mean radius 6,371 km)"
         url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
 
   - id: city
-    name: { en: "a whole city" }
+    name: { en: "a whole city", fr: "une ville entière", de: "eine ganze Stadt" }
     size_m: 1.0e4
     size_label: "~10 km"
     sprite: city
-    fact: { en: "Earthlings pile up in glowing hives. At night you can trace their streets from orbit." }
+    fact:
+      en: "Earthlings pile up in glowing hives. At night you can trace their streets from orbit."
+      fr: "Les Terriens s'entassent dans des ruches lumineuses. La nuit, on peut suivre le tracé de leurs rues depuis l'orbite."
+      de: "Erdlinge drängen sich in leuchtenden Bienenstöcken. Nachts kann man ihre Straßen vom Orbit aus nachzeichnen."
     sources:
       - kind: website
         label: "Order-of-magnitude example: Paris (city proper) covers ~105 km², roughly 10 km across"
         url: "https://en.wikipedia.org/wiki/Paris"
 
   - id: human
-    name: { en: "a human" }
+    name: { en: "a human", fr: "un humain", de: "ein Mensch" }
     size_m: 1.7
     size_label: "1.7 m"
     sprite: human
-    fact: { en: "A two-legged Earthling built from about 30 trillion cells. Most of them are red blood cells!" }
+    fact:
+      en: "A two-legged Earthling built from about 30 trillion cells. Most of them are red blood cells!"
+      fr: "Un Terrien à deux pattes, fait d'environ 30 000 milliards de cellules. La plupart sont des globules rouges !"
+      de: "Ein zweibeiniger Erdling aus rund 30 Billionen Zellen. Die meisten davon sind rote Blutkörperchen!"
     sources:
       - kind: literature
         label: "NCD Risk Factor Collaboration (2016) A century of trends in adult human height. eLife 5:e13410"
@@ -42,44 +53,56 @@ levels:
         url: "https://doi.org/10.1371/journal.pbio.1002533"
 
   - id: kidney
-    name: { en: "a kidney" }
+    name: { en: "a kidney", fr: "un rein", de: "eine Niere" }
     size_m: 0.11
     size_label: "11 cm"
     sprite: kidney
-    fact: { en: "A bean-shaped filter. Together, the two kidneys filter about 180 litres of plasma a day." }
+    fact:
+      en: "A bean-shaped filter. Together, the two kidneys filter about 180 litres of plasma a day."
+      fr: "Un filtre en forme de haricot. À eux deux, les reins filtrent environ 180 litres de plasma par jour."
+      de: "Ein bohnenförmiger Filter. Zusammen filtern die beiden Nieren rund 180 Liter Plasma am Tag."
     sources:
       - kind: literature
         label: "Emamian et al. (1993) Kidney dimensions at sonography: correlation with age, sex, and habitus in 665 adult volunteers. AJR 160:83-86 (median length 11.2 cm left, 10.9 cm right)"
         url: "https://doi.org/10.2214/ajr.160.1.8416654"
 
   - id: visium-capture-area
-    name: { en: "a Visium capture area" }
+    name: { en: "a Visium capture area", fr: "une zone de capture Visium", de: "ein Visium-Messfeld" }
     size_m: 0.0065
     size_label: "6.5 mm"
     sprite: slide
-    fact: { en: "A tiny square on a glass slide, 6.5 mm wide, holding about 5,000 barcoded spots." }
+    fact:
+      en: "A tiny square on a glass slide, 6.5 mm wide, holding about 5,000 barcoded spots."
+      fr: "Un petit carré de 6,5 mm de côté sur une lame de verre, avec environ 5 000 spots à code-barres."
+      de: "Ein winziges Quadrat auf einem Objektträger, 6,5 mm breit, mit rund 5.000 Barcode-Spots."
     sources:
       - kind: website
         label: "10x Genomics, Visium Spatial Gene Expression slides: 6.5 x 6.5 mm capture areas, ~5,000 spots"
         url: "https://www.10xgenomics.com/products/spatial-gene-expression"
 
   - id: liver-lobule
-    name: { en: "a liver lobule" }
+    name: { en: "a liver lobule", fr: "un lobule hépatique", de: "ein Leberläppchen" }
     size_m: 0.001
     size_label: "1 mm"
     sprite: lobule
-    fact: { en: "The liver's repeating tile: blood seeps from the edges towards a central vein." }
+    fact:
+      en: "The liver's repeating tile: blood seeps from the edges towards a central vein."
+      fr: "Le motif répété du foie : le sang s'écoule doucement des bords vers une veine centrale."
+      de: "Das Kachelmuster der Leber: Blut sickert von den Rändern zu einer Zentralvene in der Mitte."
     sources:
       - kind: literature
         label: "Lau et al. (2021) The Voronoi theory of the normal liver lobular architecture and its applicability in hepatic zonation. Sci Rep 11:9343 (mean lobule area 0.89 mm²; median circumcircle diameter 1.3 mm)"
         url: "https://doi.org/10.1038/s41598-021-88699-2"
 
   - id: glomerulus
-    name: { en: "glomeruli" }
+    name: { en: "glomeruli", fr: "des glomérules", de: "Glomeruli" }
     size_m: 2.0e-4
     size_label: "200 µm"
     sprite: glomerulus
-    fact: { en: "Tiny balls of capillaries. Each kidney packs roughly a million of these blood filters." }
+    fact:
+      en: "Tiny balls of capillaries. Each kidney packs roughly a million of these blood filters."
+      fr: "De minuscules pelotes de capillaires. Chaque rein abrite environ un million de ces filtres à sang."
+      de: "Winzige Knäuel aus Kapillaren. Jede Niere hat rund eine Million dieser Blutfilter."
     sources:
       - kind: literature
         label: "Samuel et al. (2007) Applicability of the glomerular size distribution coefficient in assessing human glomerular volume. J Anat 210:578-582 (mean diameter 201 ± 28 µm)"
@@ -89,22 +112,28 @@ levels:
         url: "https://doi.org/10.1007/s00467-011-1843-8"
 
   - id: visium-spot
-    name: { en: "a Visium spot" }
+    name: { en: "a Visium spot", fr: "un spot Visium", de: "ein Visium-Spot" }
     size_m: 5.5e-5
     size_label: "55 µm"
     sprite: spot
-    fact: { en: "One barcoded dot, 55 µm across: big enough to catch RNA from a handful of cells at once." }
+    fact:
+      en: "One barcoded dot, 55 µm across: big enough to catch RNA from a handful of cells at once."
+      fr: "Un point à code-barres de 55 µm de large : assez grand pour capter l'ARN de quelques cellules à la fois."
+      de: "Ein Punkt mit Barcode, 55 µm breit: groß genug, um RNA aus einer Handvoll Zellen auf einmal einzufangen."
     sources:
       - kind: website
         label: "10x Genomics, Visium Spatial Gene Expression: 55 µm spots, 100 µm centre to centre"
         url: "https://www.10xgenomics.com/products/spatial-gene-expression"
 
   - id: hepatocyte
-    name: { en: "a liver cell" }
+    name: { en: "a liver cell", fr: "une cellule du foie", de: "eine Leberzelle" }
     size_m: 2.0e-5
     size_label: "20 µm"
     sprite: cell
-    fact: { en: "A hard-working hepatocyte, sometimes with two nuclei, processing whatever Earthlings eat." }
+    fact:
+      en: "A hard-working hepatocyte, sometimes with two nuclei, processing whatever Earthlings eat."
+      fr: "Un hépatocyte travailleur, parfois doté de deux noyaux, qui traite tout ce que mangent les Terriens."
+      de: "Ein fleißiger Hepatozyt, manchmal mit zwei Zellkernen, der alles verarbeitet, was Erdlinge essen."
     sources:
       - kind: website
         label: "Megías, Molist & Pombal, Atlas of Plant and Animal Histology, Hepatocyte (20-30 µm diameter)"
@@ -114,11 +143,14 @@ levels:
         url: "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=104616"
 
   - id: red-blood-cell
-    name: { en: "a red blood cell" }
+    name: { en: "a red blood cell", fr: "un globule rouge", de: "ein rotes Blutkörperchen" }
     size_m: 7.5e-6
     size_label: "7.5 µm"
     sprite: rbc
-    fact: { en: "A squishy red disc with no nucleus. It folds itself to squeeze through capillaries narrower than itself." }
+    fact:
+      en: "A squishy red disc with no nucleus. It folds itself to squeeze through capillaries narrower than itself."
+      fr: "Un disque rouge tout souple, sans noyau. Il se plie pour se faufiler dans des capillaires plus étroits que lui."
+      de: "Eine knautschige rote Scheibe ohne Zellkern. Sie faltet sich, um sich durch Kapillaren zu zwängen, die enger sind als sie selbst."
     sources:
       - kind: database
         label: "BioNumbers BNID 108239: human red blood cell diameter 7.7 µm"
@@ -128,22 +160,28 @@ levels:
         url: "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=112779"
 
   - id: mitochondrion
-    name: { en: "a mitochondrion" }
+    name: { en: "a mitochondrion", fr: "une mitochondrie", de: "ein Mitochondrium" }
     size_m: 1.0e-6
     size_label: "1 µm"
     sprite: mitochondrion
-    fact: { en: "The cell's power station. It even carries its own mini genome of 37 genes." }
+    fact:
+      en: "The cell's power station. It even carries its own mini genome of 37 genes."
+      fr: "La centrale énergétique de la cellule. Elle possède même son propre mini-génome de 37 gènes."
+      de: "Das Kraftwerk der Zelle. Es hat sogar ein eigenes Mini-Genom mit 37 Genen."
     sources:
       - kind: database
         label: "BioNumbers BNID 100436: mitochondria length ~1 µm (mammalian tissue culture cell)"
         url: "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=100436"
 
   - id: lysosome
-    name: { en: "a lysosome" }
+    name: { en: "a lysosome", fr: "un lysosome", de: "ein Lysosom" }
     size_m: 5.0e-7
     size_label: "0.5 µm"
     sprite: lysosome
-    fact: { en: "The cell's recycling bin: a tiny acid bath (pH about 4.5-5) that digests old parts." }
+    fact:
+      en: "The cell's recycling bin: a tiny acid bath (pH about 4.5-5) that digests old parts."
+      fr: "Le bac de recyclage de la cellule : un minuscule bain d'acide (pH d'environ 4,5 à 5) qui digère les vieilles pièces."
+      de: "Die Recyclingtonne der Zelle: ein winziges Säurebad (pH etwa 4,5 bis 5), das alte Teile verdaut."
     sources:
       - kind: database
         label: "BioNumbers BNID 106072: lysosome diameter 0.5 (0.1-1.2) µm"
@@ -153,11 +191,14 @@ levels:
         url: "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=106074"
 
   - id: ribosome
-    name: { en: "a ribosome" }
+    name: { en: "a ribosome", fr: "un ribosome", de: "ein Ribosom" }
     size_m: 2.5e-8
     size_label: "~25 nm"
     sprite: ribosome
-    fact: { en: "A protein-building machine that reads mRNA three letters at a time." }
+    fact:
+      en: "A protein-building machine that reads mRNA three letters at a time."
+      fr: "Une machine à fabriquer des protéines, qui lit l'ARNm trois lettres à la fois."
+      de: "Eine winzige Proteinfabrik, die mRNA immer drei Buchstaben auf einmal liest."
     sources:
       - kind: database
         label: "BioNumbers BNID 100483: ribosome diameter ~30 nm (generic)"
@@ -165,11 +206,14 @@ levels:
         note: "Bacterial 70S ribosomes are ~21-26 nm (BNIDs 100121, 102320); eukaryotic 80S are a bit larger, ~25-30 nm."
 
   - id: antibody
-    name: { en: "an antibody" }
+    name: { en: "an antibody", fr: "un anticorps", de: "ein Antikörper" }
     size_m: 1.0e-8
     size_label: "10 nm"
     sprite: antibody
-    fact: { en: "A Y-shaped molecule that grabs one specific target. Spatial proteomics uses them as tiny flags." }
+    fact:
+      en: "A Y-shaped molecule that grabs one specific target. Spatial proteomics uses them as tiny flags."
+      fr: "Une molécule en forme de Y qui attrape une cible bien précise. La protéomique spatiale s'en sert comme de petits drapeaux."
+      de: "Ein Y-förmiges Molekül, das ein ganz bestimmtes Ziel packt. Die räumliche Proteomik nutzt Antikörper als winzige Fähnchen."
     sources:
       - kind: literature
         label: "Nicholson (2016) The immune system. Essays Biochem 60:275-301 (IgG crystal structure ~10 nm from bottom to top)"
@@ -179,11 +223,14 @@ levels:
         url: "https://www.rcsb.org/structure/1IGY"
 
   - id: dna
-    name: { en: "the DNA double helix" }
+    name: { en: "the DNA double helix", fr: "la double hélice d'ADN", de: "die DNA-Doppelhelix" }
     size_m: 2.0e-9
     size_label: "2 nm"
     sprite: dna
-    fact: { en: "Only 2 nm wide, yet about 2 metres of it is packed into the nucleus of each cell." }
+    fact:
+      en: "Only 2 nm wide, yet about 2 metres of it is packed into each cell nucleus."
+      fr: "Seulement 2 nm de large, et pourtant chaque noyau de cellule en renferme environ 2 mètres."
+      de: "Nur 2 nm breit, und doch stecken rund 2 Meter davon in jedem Zellkern."
     sources:
       - kind: database
         label: "BioNumbers BNID 105243: diameter of DNA double helix 20.4 Å"

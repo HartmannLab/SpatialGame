@@ -9,178 +9,243 @@ status: draft
 topics: [technologies, platforms]
 prompt:
   en: "Name a commercial spatial omics technology (instrument or assay)."
+  fr: "Cite une technologie commerciale d'omique spatiale (instrument ou test)."
+  de: "Nenne eine kommerzielle Spatial-Omics-Technologie (Gerät oder Assay)."
 time_limit_s: 30
 answers:
   # --- tier 1: mainstream platforms most of the field would name first ---
   - canonical: "Visium"
     aliases: ["Visium Spatial Gene Expression", "10x Visium", "Visium CytAssist", "CytAssist", "Visium v2"]
     tier: 1
-    note: { en: "Spot array with 55 µm barcoded spots, descended from the 2016 Spatial Transcriptomics method. CytAssist is its slide-transfer instrument." }
+    note:
+      en: "Spot array with 55 µm barcoded spots, descended from the 2016 Spatial Transcriptomics method. CytAssist is its slide-transfer instrument."
+      fr: "Array à spots barcodés de 55 µm, issu de la méthode Spatial Transcriptomics de 2016. CytAssist est son instrument de transfert de lame."
+      de: "Spot-Array mit barcodierten 55-µm-Spots, hervorgegangen aus der Spatial-Transcriptomics-Methode von 2016. CytAssist ist das zugehörige Gerät für den Transfer vom Objektträger."
   - canonical: "Visium HD"
     aliases: ["Visium HD 3'", "Visium HD 3 prime"]
     tier: 1
-    note: { en: "Same 6.5 mm capture area as Visium, but a continuous lawn of 2 µm barcoded squares." }
+    note:
+      en: "Same 6.5 mm capture area as Visium, but a continuous lawn of 2 µm barcoded squares."
+      fr: "Même zone de capture de 6,5 mm que Visium, mais un tapis continu de carrés barcodés de 2 µm."
+      de: "Dieselbe 6,5-mm-Capture-Area wie Visium, aber ein lückenloses Raster barcodierter 2-µm-Quadrate."
   - canonical: "Xenium"
     aliases: ["Xenium Analyzer", "Xenium In Situ", "10x Xenium", "Xenium Prime", "Xenium Prime 5K", "Xenium 5K", "Xenium Protein"]
     tier: 1
-    note: { en: "In situ imaging platform (padlock probes, rolling-circle amplification), now with 5K-gene panels and same-section protein." }
+    note:
+      en: "In situ imaging platform (padlock probes, rolling-circle amplification), now with 5K-gene panels and same-section protein."
+      fr: "Plateforme d'imagerie in situ (sondes padlock, amplification en cercle roulant), désormais avec des panels de 5K gènes et les protéines sur la même coupe."
+      de: "In-situ-Imaging-Plattform (Padlock-Sonden, Rolling-Circle-Amplifikation), inzwischen mit 5K-Gen-Panels und Protein auf demselben Schnitt."
   - canonical: "Atera"
     aliases: ["Atera In Situ", "10x Atera"]
     tier: 1
-    note: { en: "Whole-transcriptome in situ platform, announced in April 2026. New, but already widely discussed." }
+    note:
+      en: "Whole-transcriptome in situ platform, announced in April 2026. New, but already widely discussed."
+      fr: "Plateforme in situ couvrant tout le transcriptome, annoncée en avril 2026. Récente, mais déjà très discutée."
+      de: "In-situ-Plattform für das gesamte Transkriptom, angekündigt im April 2026. Neu, aber schon viel diskutiert."
   - canonical: "CosMx"
     aliases: ["CosMx SMI", "CosMx Spatial Molecular Imager", "Spatial Molecular Imager", "SMI", "CosMx WTX", "CosMx 6K"]
     tier: 1
-    note: { en: "Spatial Molecular Imager: subcellular RNA and protein imaging, up to a whole-transcriptome panel." }
+    note:
+      en: "Spatial Molecular Imager: subcellular RNA and protein imaging, up to a whole-transcriptome panel."
+      fr: "Spatial Molecular Imager : imagerie subcellulaire d'ARN et de protéines, jusqu'à un panel couvrant tout le transcriptome."
+      de: "Spatial Molecular Imager: subzelluläres RNA- und Protein-Imaging, bis hin zu einem Panel für das gesamte Transkriptom."
   - canonical: "GeoMx"
     aliases: ["GeoMx DSP", "GeoMx Digital Spatial Profiler", "Digital Spatial Profiler", "DSP", "GeoMx WTA"]
     tier: 1
-    note: { en: "Region-of-interest profiling: UV light releases barcodes from the regions you pick." }
+    note:
+      en: "Region-of-interest profiling: UV light releases barcodes from the regions you pick."
+      fr: "Profilage de régions d'intérêt : la lumière UV libère les codes-barres des régions que tu choisis."
+      de: "Profiling von Regions of Interest: UV-Licht setzt die Barcodes aus den Regionen frei, die du auswählst."
   - canonical: "MERSCOPE"
     aliases: ["MERSCOPE Ultra", "Vizgen MERSCOPE", "MERFISH", "MERFISH 2.0"]
     tier: 1
-    note: { en: "The commercial MERFISH instrument. MERFISH itself came from the Zhuang lab." }
+    note: { en: "The commercial MERFISH instrument. MERFISH itself came from the Zhuang lab.", fr: "L'instrument commercial de MERFISH. MERFISH lui-même vient du laboratoire Zhuang.", de: "Das kommerzielle MERFISH-Gerät. MERFISH selbst stammt aus dem Zhuang-Labor." }
   # --- tier 2: solid working knowledge (less crowded fields such as spatial proteomics, or newer entrants) ---
   - canonical: "Stereo-seq"
     aliases: ["STOmics", "STOmics Stereo-seq", "Stereo-seq OMNI"]
     tier: 2
-    note: { en: "DNA nanoball arrays with sub-micron spots on centimetre-scale chips." }
+    note: { en: "DNA nanoball arrays with sub-micron spots on centimetre-scale chips.", fr: "Arrays de nanobilles d'ADN (DNA nanoballs) avec des spots submicrométriques sur des puces de l'ordre du centimètre.", de: "DNA-Nanoball-Arrays mit Spots unter einem Mikrometer auf zentimetergroßen Chips." }
   - canonical: "PhenoCycler"
     aliases: ["PhenoCycler-Fusion", "CODEX", "Akoya CODEX"]
     tier: 2
-    note: { en: "Cyclic imaging of DNA-barcoded antibodies, formerly called CODEX." }
+    note: { en: "Cyclic imaging of DNA-barcoded antibodies, formerly called CODEX.", fr: "Imagerie cyclique d'anticorps barcodés par ADN, anciennement appelée CODEX.", de: "Zyklisches Imaging DNA-barcodierter Antikörper, früher CODEX genannt." }
   - canonical: "Hyperion"
     aliases: ["Hyperion XTi", "Hyperion+", "Hyperion Imaging System", "IMC", "imaging mass cytometry"]
     tier: 2
-    note: { en: "Imaging mass cytometry: metal-tagged antibodies, laser ablation and time-of-flight mass spec." }
+    names: { fr: ["Hyperion", "cytométrie de masse par imagerie"], de: ["Hyperion", "bildgebende Massenzytometrie"] }
+    note:
+      en: "Imaging mass cytometry: metal-tagged antibodies, laser ablation and time-of-flight mass spec."
+      fr: "Cytométrie de masse par imagerie : anticorps marqués aux métaux, ablation laser et spectrométrie de masse à temps de vol."
+      de: "Bildgebende Massenzytometrie: metallmarkierte Antikörper, Laserablation und Flugzeit-Massenspektrometrie."
   - canonical: "PhenoImager"
     aliases: ["PhenoImager HT", "Vectra Polaris", "Vectra"]
     tier: 2
-    note: { en: "Multispectral whole-slide imager for multiplex immunofluorescence, formerly Vectra Polaris." }
+    note:
+      en: "Multispectral whole-slide imager for multiplex immunofluorescence, formerly Vectra Polaris."
+      fr: "Scanner multispectral de lames entières pour l'immunofluorescence multiplexe, anciennement Vectra Polaris."
+      de: "Multispektraler Whole-Slide-Scanner für Multiplex-Immunfluoreszenz, früher Vectra Polaris."
   - canonical: "StrataMap"
     aliases: ["StrataMap Spatial Solution", "StrataMap Spatial", "StrataMap Spatial Transcriptome", "Illumina StrataMap", "Illumina Spatial Solution"]
     tier: 2
-    note: { en: "Sequencing-based, whole-transcriptome spatial solution with a large capture area, launched in June 2026." }
+    note:
+      en: "Sequencing-based, whole-transcriptome spatial solution with a large capture area, launched in June 2026."
+      fr: "Solution spatiale fondée sur le séquençage, couvrant tout le transcriptome, avec une grande zone de capture, lancée en juin 2026."
+      de: "Sequenzierbasierte räumliche Lösung für das gesamte Transkriptom mit großer Capture Area, eingeführt im Juni 2026."
   - canonical: "RNAscope"
     aliases: ["RNAscope HiPlex", "BaseScope"]
     tier: 2
-    note: { en: "Branched-DNA-amplified in situ hybridisation: low-plex (up to about a dozen RNAs per run), like the multiplex immunofluorescence imagers accepted here, and a staple of spatial validation." }
+    note:
+      en: "Branched-DNA-amplified in situ hybridisation: low-plex (up to about a dozen RNAs per run), like the multiplex immunofluorescence imagers accepted here, and a staple of spatial validation."
+      fr: "Hybridation in situ amplifiée par ADN branché : faiblement multiplexée (jusqu'à une douzaine d'ARN par run), comme les imageurs d'immunofluorescence multiplexe acceptés ici, et un classique de la validation spatiale."
+      de: "In-situ-Hybridisierung mit Branched-DNA-Amplifikation: Low-Plex (bis zu etwa einem Dutzend RNAs pro Lauf), wie die hier akzeptierten Multiplex-Immunfluoreszenz-Imager, und ein Standard der räumlichen Validierung."
   # --- tier 3: specialist, niche or superseded ---
   - canonical: "MIBIscope"
     aliases: ["MIBI", "MIBI-TOF", "MIBIscope 3.0", "multiplexed ion beam imaging"]
     tier: 3
-    note: { en: "Multiplexed ion beam imaging: metal-tagged antibodies read by secondary ion mass spectrometry. Older and more niche than the mainstream platforms." }
+    note:
+      en: "Multiplexed ion beam imaging: metal-tagged antibodies read by secondary ion mass spectrometry. Older and more niche than the mainstream platforms."
+      fr: "Imagerie multiplexe par faisceau d'ions : anticorps marqués aux métaux lus par spectrométrie de masse d'ions secondaires. Plus ancienne et plus confidentielle que les plateformes les plus répandues."
+      de: "Multiplexed Ion Beam Imaging: metallmarkierte Antikörper, ausgelesen per Sekundärionen-Massenspektrometrie. Älter und nischiger als die Mainstream-Plattformen."
   - canonical: "COMET"
     aliases: ["Lunaphore COMET"]
     tier: 3
-    note: { en: "Automated sequential immunofluorescence on a microfluidic chip, now with same-section RNAscope." }
+    note:
+      en: "Automated sequential immunofluorescence on a microfluidic chip, now with same-section RNAscope."
+      fr: "Immunofluorescence séquentielle automatisée sur puce microfluidique, désormais avec RNAscope sur la même coupe."
+      de: "Automatisierte sequenzielle Immunfluoreszenz auf einem Mikrofluidik-Chip, inzwischen mit RNAscope auf demselben Schnitt."
   - canonical: "Orion"
     aliases: ["RareCyte Orion"]
     tier: 3
-    note: { en: "Single-round, high-plex immunofluorescence: no cycling needed." }
+    note: { en: "Single-round, high-plex immunofluorescence: no cycling needed.", fr: "Immunofluorescence hautement multiplexée en un seul tour : pas besoin de cycles.", de: "High-Plex-Immunfluoreszenz in einer einzigen Runde: kein Cycling nötig." }
   - canonical: "MACSima"
     aliases: ["MACSima Imaging System", "MICS"]
     tier: 3
-    note: { en: "Cyclic immunofluorescence imaging: stain, image, bleach, repeat." }
+    note: { en: "Cyclic immunofluorescence imaging: stain, image, bleach, repeat.", fr: "Imagerie par immunofluorescence cyclique : marquer, imager, blanchir, recommencer.", de: "Zyklisches Immunfluoreszenz-Imaging: färben, aufnehmen, bleichen, wiederholen." }
   - canonical: "Cell DIVE"
     aliases: ["Leica Cell DIVE"]
     tier: 3
-    note: { en: "Open cyclic multiplexed immunofluorescence imaging system." }
+    note: { en: "Open cyclic multiplexed immunofluorescence imaging system.", fr: "Système ouvert d'imagerie par immunofluorescence multiplexe cyclique.", de: "Offenes System für zyklisches Multiplex-Immunfluoreszenz-Imaging." }
   - canonical: "CellScape"
     aliases: ["ChipCytometry", "CellScape XR"]
     tier: 3
-    note: { en: "Cyclic immunofluorescence built on ChipCytometry." }
+    note: { en: "Cyclic immunofluorescence built on ChipCytometry.", fr: "Immunofluorescence cyclique fondée sur la ChipCytometry.", de: "Zyklische Immunfluoreszenz auf Basis von ChipCytometry." }
   - canonical: "Seeker"
     aliases: ["Curio Seeker", "Seeker Spatial Transcriptomics Kit"]
     tier: 3
-    note: { en: "Commercial Slide-seqV2: a tile of 10 µm barcoded beads, read out by sequencing." }
+    note: { en: "Commercial Slide-seqV2: a tile of 10 µm barcoded beads, read out by sequencing.", fr: "Slide-seqV2 commercial : une tuile de billes barcodées de 10 µm, lue par séquençage.", de: "Kommerzielles Slide-seqV2: eine Kachel aus barcodierten 10-µm-Beads, ausgelesen per Sequenzierung." }
   - canonical: "Trekker"
     aliases: ["Curio Trekker", "Trekker FX"]
     tier: 3
-    note: { en: "Commercial Slide-tags: spatially barcodes nuclei before single-cell sequencing." }
+    note: { en: "Commercial Slide-tags: spatially barcodes nuclei before single-cell sequencing.", fr: "Slide-tags commercial : barcode spatialement les noyaux avant le séquençage single-cell.", de: "Kommerzielles Slide-tags: barcodiert Zellkerne räumlich vor der Single-Cell-Sequenzierung." }
   - canonical: "G4X"
     aliases: ["Singular G4X", "G4X Spatial Sequencer"]
     tier: 3
-    note: { en: "Spatial sequencer: in situ RNA and protein, plus a fluorescent H&E." }
+    note: { en: "Spatial sequencer: in situ RNA and protein, plus a fluorescent H&E.", fr: "Séquenceur spatial : ARN et protéines in situ, plus une HE fluorescente.", de: "Räumlicher Sequenzierer: RNA und Protein in situ, dazu eine fluoreszente HE-Färbung." }
   - canonical: "GenePS"
     aliases: ["Gene Positioning System"]
     tier: 3
-    note: { en: "The commercial seqFISH instrument. seqFISH itself came from the Cai lab." }
+    note: { en: "The commercial seqFISH instrument. seqFISH itself came from the Cai lab.", fr: "L'instrument commercial de seqFISH. seqFISH lui-même vient du laboratoire Cai.", de: "Das kommerzielle seqFISH-Gerät. seqFISH selbst stammt aus dem Cai-Labor." }
   - canonical: "Molecular Cartography"
     aliases: ["Resolve Molecular Cartography"]
     tier: 3
-    note: { en: "Combinatorial single-molecule FISH platform." }
+    note: { en: "Combinatorial single-molecule FISH platform.", fr: "Plateforme de FISH combinatoire en molécule unique.", de: "Plattform für kombinatorische Einzelmolekül-FISH." }
   - canonical: "InSituPlex"
     aliases: ["Ultivue InSituPlex"]
     tier: 3
-    note: { en: "DNA-barcoded multiplex immunofluorescence assays." }
+    note: { en: "DNA-barcoded multiplex immunofluorescence assays.", fr: "Tests d'immunofluorescence multiplexe à codes-barres ADN.", de: "DNA-barcodierte Multiplex-Immunfluoreszenz-Assays." }
   - canonical: "timsTOF fleX"
     aliases: ["timsTOF fleX MALDI-2"]
     tier: 3
-    note: { en: "MALDI imaging mass spectrometer: spatial metabolomics, lipidomics and more." }
+    note: { en: "MALDI imaging mass spectrometer: spatial metabolomics, lipidomics and more.", fr: "Spectromètre de masse pour l'imagerie MALDI : métabolomique spatiale, lipidomique et plus encore.", de: "MALDI-Imaging-Massenspektrometer: räumliche Metabolomik, Lipidomik und mehr." }
   - canonical: "rapifleX"
     aliases: ["rapifleX MALDI Tissuetyper", "rapiflex Tissuetyper"]
     tier: 3
-    note: { en: "MALDI-TOF/TOF built for fast imaging mass spectrometry and tissue typing." }
+    note: { en: "MALDI-TOF/TOF built for fast imaging mass spectrometry and tissue typing.", fr: "MALDI-TOF/TOF conçu pour l'imagerie par spectrométrie de masse rapide et le typage tissulaire.", de: "MALDI-TOF/TOF für schnelle bildgebende Massenspektrometrie und Gewebetypisierung." }
   - canonical: "neofleX"
     aliases: ["neofleX Imaging Profiler"]
     tier: 3
-    note: { en: "Benchtop MALDI-TOF/TOF imaging profiler, also used for mass-tag immunohistochemistry." }
+    note:
+      en: "Benchtop MALDI-TOF/TOF imaging profiler, also used for mass-tag immunohistochemistry."
+      fr: "Profileur d'imagerie MALDI-TOF/TOF de paillasse, aussi utilisé pour l'immunohistochimie à étiquettes de masse."
+      de: "Benchtop-MALDI-TOF/TOF-Imaging-Profiler, auch für Massentag-Immunhistochemie genutzt."
   - canonical: "iMScope"
     aliases: ["iMScope QT", "iMScope TRIO", "imaging mass microscope"]
     tier: 3
-    note: { en: "Imaging mass microscope: an optical microscope combined with atmospheric-pressure MALDI and a Q-TOF." }
+    note:
+      en: "Imaging mass microscope: an optical microscope combined with atmospheric-pressure MALDI and a Q-TOF."
+      fr: "Microscope d'imagerie de masse : un microscope optique couplé à un MALDI à pression atmosphérique et à un Q-TOF."
+      de: "Bildgebendes Massenmikroskop: ein Lichtmikroskop kombiniert mit Atmosphärendruck-MALDI und einem Q-TOF."
   - canonical: "DESI XS"
     aliases: ["DESI-XS"]
     tier: 3
-    note: { en: "Desorption electrospray ionisation source for mass spectrometry imaging: no matrix needed." }
+    note:
+      en: "Desorption electrospray ionisation source for mass spectrometry imaging: no matrix needed."
+      fr: "Source d'ionisation par désorption électrospray pour l'imagerie par spectrométrie de masse : aucune matrice nécessaire."
+      de: "Desorptions-Elektrospray-Ionisationsquelle für bildgebende Massenspektrometrie: keine Matrix nötig."
   - canonical: "Miralys"
     aliases: ["Miralys probes", "MALDI HiPLEX-IHC"]
     tier: 3
-    note: { en: "Antibodies carrying photocleavable mass tags, read by MALDI imaging: targeted spatial proteomics on a mass spectrometer." }
+    note:
+      en: "Antibodies carrying photocleavable mass tags, read by MALDI imaging: targeted spatial proteomics on a mass spectrometer."
+      fr: "Anticorps portant des étiquettes de masse photoclivables, lus par imagerie MALDI : protéomique spatiale ciblée sur un spectromètre de masse."
+      de: "Antikörper mit photospaltbaren Massentags, ausgelesen per MALDI-Imaging: gezielte räumliche Proteomik auf einem Massenspektrometer."
   - canonical: "Pyxa"
     aliases: []
     tier: 3
-    note: { en: "3D spatial transcriptomics in intact tissue up to about 100 µm thick, launched in February 2026." }
+    note:
+      en: "3D spatial transcriptomics in intact tissue up to about 100 µm thick, launched in February 2026."
+      fr: "Transcriptomique spatiale en 3D dans un tissu intact jusqu'à environ 100 µm d'épaisseur, lancée en février 2026."
+      de: "3D-Spatial-Transcriptomics in intaktem Gewebe bis etwa 100 µm Dicke, eingeführt im Februar 2026."
   - canonical: "PaintScape"
     aliases: []
     tier: 3
-    note: { en: "3D genome imaging platform (multiplexed chromosome painting), launched in 2026." }
+    note: { en: "3D genome imaging platform (multiplexed chromosome painting), launched in 2026.", fr: "Plateforme d'imagerie du génome en 3D (peinture chromosomique multiplexe), lancée en 2026.", de: "Plattform für 3D-Genom-Imaging (multiplexes Chromosome Painting), eingeführt 2026." }
 wrong:
   # Company names are deliberately not listed (round 6 decision): typing one simply gives "not found".
   # --- not spatial, not omics, or not a product ---
   - text: "Spatial transcriptomics"
     aliases: ["ST", "spatial omics", "spatial biology"]
-    note: { en: "That's the name of the field. Which instrument or assay?" }
+    names: { fr: ["transcriptomique spatiale", "omique spatiale", "biologie spatiale"], de: ["räumliche Transkriptomik", "räumliche Omik", "räumliche Biologie"] }
+    note: { en: "That's the name of the field. Which instrument or assay?", fr: "Ça, c'est le nom du domaine. Quel instrument ou quel test ?", de: "Das ist der Name des Fachgebiets. Welches Gerät oder welcher Assay?" }
   - text: "Slide-seq"
     aliases: ["Slide-seqV2", "Slide-seq V2"]
-    note: { en: "That's the academic method; its commercial version has its own name." }
+    note: { en: "That's the academic method; its commercial version has its own name.", fr: "Ça, c'est la méthode académique ; sa version commerciale a son propre nom.", de: "Das ist die akademische Methode; ihre kommerzielle Version hat einen eigenen Namen." }
   - text: "seqFISH"
     aliases: ["seqFISH+"]
-    note: { en: "That's the academic method; its commercial version has its own name." }
+    note: { en: "That's the academic method; its commercial version has its own name.", fr: "Ça, c'est la méthode académique ; sa version commerciale a son propre nom.", de: "Das ist die akademische Methode; ihre kommerzielle Version hat einen eigenen Namen." }
   - text: "Slide-tags"
     aliases: []
-    note: { en: "That's the academic method; its commercial version has its own name." }
+    note: { en: "That's the academic method; its commercial version has its own name.", fr: "Ça, c'est la méthode académique ; sa version commerciale a son propre nom.", de: "Das ist die akademische Methode; ihre kommerzielle Version hat einen eigenen Namen." }
   - text: "Chromium"
     aliases: ["10x Chromium"]
-    note: { en: "A single-cell platform: cells are dissociated, so the 'where' is lost." }
+    note: { en: "A single-cell platform: cells are dissociated, so the 'where' is lost.", fr: "Une plateforme single-cell : les cellules sont dissociées, donc le « où » est perdu.", de: "Eine Single-Cell-Plattform: Die Zellen werden dissoziiert, das „Wo“ geht also verloren." }
   - text: "nCounter"
     aliases: []
-    note: { en: "A digital counting platform. Not spatial by itself, although GeoMx can read out on it." }
+    note:
+      en: "A digital counting platform. Not spatial by itself, although GeoMx can read out on it."
+      fr: "Une plateforme de comptage numérique. Pas spatiale en soi, même si GeoMx peut s'en servir pour la lecture."
+      de: "Eine digitale Zählplattform. Für sich nicht räumlich, auch wenn GeoMx darauf auslesen kann."
   - text: "CyTOF"
     aliases: ["Helios", "mass cytometry"]
-    note: { en: "Mass cytometry of cells in suspension, so not spatial. Its tissue-imaging sibling is named after Helios's father." }
+    names: { fr: ["cytométrie de masse"], de: ["Massenzytometrie"] }
+    note:
+      en: "Mass cytometry of cells in suspension, so not spatial. Its tissue-imaging sibling is named after Helios's father."
+      fr: "Cytométrie de masse de cellules en suspension, donc pas spatiale. Son équivalent pour l'imagerie tissulaire porte le nom du père d'Helios."
+      de: "Massenzytometrie von Zellen in Suspension, also nicht räumlich. Das Pendant für die Gewebebildgebung ist nach dem Vater von Helios benannt."
   - text: "AtoMx"
     aliases: []
-    note: { en: "That's cloud analysis software, not an instrument or assay." }
+    note: { en: "That's cloud analysis software, not an instrument or assay.", fr: "Ça, c'est un logiciel d'analyse dans le cloud, pas un instrument ni un test.", de: "Das ist eine Cloud-Analysesoftware, kein Gerät oder Assay." }
   - text: "Space Ranger"
     aliases: ["Loupe Browser"]
-    note: { en: "That's analysis software. Which instrument or assay makes the data?" }
+    note: { en: "That's analysis software. Which instrument or assay makes the data?", fr: "Ça, c'est un logiciel d'analyse. Quel instrument ou quel test produit les données ?", de: "Das ist Analysesoftware. Welches Gerät oder welcher Assay erzeugt die Daten?" }
   - text: "MALDI imaging"
     aliases: ["MALDI", "MALDI-MSI", "MSI", "mass spectrometry imaging"]
-    note: { en: "Several instruments do MALDI imaging: name one." }
+    names: { fr: ["imagerie MALDI", "imagerie par spectrométrie de masse"], de: ["bildgebende Massenspektrometrie", "Massenspektrometrie-Imaging"] }
+    note: { en: "Several instruments do MALDI imaging: name one.", fr: "Plusieurs instruments font de l'imagerie MALDI : cites-en un.", de: "Mehrere Geräte können MALDI-Imaging: Nenne eines." }
 reveal:
   en: "Commercial spatial technologies multiply fast, and their names change with new versions (CODEX became PhenoCycler, Vectra Polaris became PhenoImager). Low-plex assays count here too, as long as they are sold as spatial products. The rarest answers are niche imagers and kits, mass spectrometry imaging instruments and the newest 3D platforms."
+  fr: "Les technologies spatiales commerciales se multiplient vite, et leurs noms changent avec les nouvelles versions (CODEX est devenu PhenoCycler, Vectra Polaris est devenu PhenoImager). Les tests faiblement multiplexés comptent aussi, du moment qu'ils sont vendus comme produits spatiaux. Les réponses les plus rares sont les imageurs et kits de niche, les instruments d'imagerie par spectrométrie de masse et les toutes dernières plateformes 3D."
+  de: "Kommerzielle räumliche Technologien vermehren sich schnell, und ihre Namen ändern sich mit neuen Versionen (aus CODEX wurde PhenoCycler, aus Vectra Polaris wurde PhenoImager). Low-Plex-Assays zählen hier auch, solange sie als räumliche Produkte verkauft werden. Die seltensten Antworten sind Nischen-Imager und -Kits, Geräte für bildgebende Massenspektrometrie und die neuesten 3D-Plattformen."
 sources:
   - kind: website
     label: "Atera launch announcement (press release, 2026-04-18)"
@@ -318,3 +383,6 @@ review:
     6K, GeoMx WTA, MIBIscope 3.0, CellScape XR, StrataMap Spatial Transcriptome, Illumina
     Spatial Solution. Notes: Atera now just "announced in April 2026"; CyTOF hint "named after
     Helios's father"; MALDI imaging hint "name one".
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

@@ -8,59 +8,96 @@ status: draft
 topics: [cancer, immunology, spatial-biomarkers, digital-pathology]
 prompt:
   en: "Which of these spatial features are linked to a better outcome in cancer (longer survival or response to checkpoint blockade)?"
+  fr: "Lesquelles de ces caractéristiques spatiales sont associées à une évolution plus favorable du cancer (survie plus longue ou réponse aux inhibiteurs de checkpoint immunitaire) ?"
+  de: "Welche dieser räumlichen Merkmale sind bei Krebs mit einem besseren Outcome verbunden (längeres Überleben oder Ansprechen auf Checkpoint-Blockade)?"
 candidates:
   - id: immunoscore
-    label: { en: "Colon cancer: high Immunoscore (CD3+/CD8+, core and margin)" }
+    label: { en: "Colon cancer: high Immunoscore (CD3+/CD8+, core and margin)", fr: "Cancer du côlon : Immunoscore élevé (CD3+/CD8+, centre et marge)", de: "Kolonkarzinom: hoher Immunoscore (CD3+/CD8+, Zentrum und Rand)" }
     valid: true
     tier: 1
-    note: { en: "Dense CD3+ and CD8+ T cells in the tumour core and invasive margin predict lower recurrence; the consensus Immunoscore was validated internationally in stage I-III colon cancer and is cited in ESMO guidelines as a prognostic refinement." }
+    note:
+      en: "Dense CD3+ and CD8+ T cells in the tumour core and invasive margin predict lower recurrence; the consensus Immunoscore was validated internationally in stage I-III colon cancer and is cited in ESMO guidelines as a prognostic refinement."
+      fr: "Une forte densité de lymphocytes T CD3+ et CD8+ au centre de la tumeur et à la marge invasive prédit moins de récidives ; l'Immunoscore consensuel a été validé à l'échelle internationale dans le cancer du côlon de stade I-III et figure dans les recommandations de l'ESMO comme affinement du pronostic."
+      de: "Dichte CD3+- und CD8+-T-Zellen im Tumorzentrum und am invasiven Rand sagen weniger Rezidive voraus; der Konsens-Immunoscore wurde im Kolonkarzinom der Stadien I-III international validiert und wird in den ESMO-Leitlinien als prognostische Verfeinerung genannt."
   - id: mature-tls
-    label: { en: "Mature tertiary lymphoid structures (with germinal centres)" }
+    label: { en: "Mature tertiary lymphoid structures (with germinal centres)", fr: "Structures lymphoïdes tertiaires matures (avec centres germinatifs)", de: "Reife tertiäre lymphoide Strukturen (mit Keimzentren)" }
     valid: true
     tier: 1
-    note: { en: "Intratumoural mature TLS are linked to longer survival in most solid tumours studied, and to response to PD-1/PD-L1 blockade in melanoma, renal cell carcinoma, sarcoma and pan-cancer cohorts." }
+    note:
+      en: "Intratumoural mature TLS are linked to longer survival in most solid tumours studied, and to response to PD-1/PD-L1 blockade in melanoma, renal cell carcinoma, sarcoma and pan-cancer cohorts."
+      fr: "Les TLS matures intratumorales sont associées à une survie plus longue dans la plupart des tumeurs solides étudiées, et à la réponse au blocage de PD-1/PD-L1 dans le mélanome, le carcinome rénal, le sarcome et des cohortes pan-cancer."
+      de: "Intratumorale reife TLS sind in den meisten untersuchten soliden Tumoren mit längerem Überleben verbunden und mit Ansprechen auf PD-1/PD-L1-Blockade beim Melanom, Nierenzellkarzinom, Sarkom und in Pan-Cancer-Kohorten."
   - id: inflamed
-    label: { en: "Before checkpoint blockade: CD8+ T cells among tumour cells" }
+    label: { en: "Before checkpoint blockade: CD8+ T cells among tumour cells", fr: "Avant inhibiteurs de checkpoint : lymphocytes T CD8+ parmi les cellules tumorales", de: "Vor Checkpoint-Blockade: CD8+ T-Zellen zwischen Tumorzellen" }
     valid: true
     tier: 1
-    note: { en: "The 'inflamed' phenotype: pre-existing CD8+ T cells in the tumour bed are the most consistent tissue correlate of response to PD-1/PD-L1 blockade, confirmed by meta-analysis." }
+    note:
+      en: "The 'inflamed' phenotype: pre-existing CD8+ T cells in the tumour bed are the most consistent tissue correlate of response to PD-1/PD-L1 blockade, confirmed by meta-analysis."
+      fr: "Le phénotype « inflammé » : des lymphocytes T CD8+ préexistants dans le lit tumoral sont le corrélat tissulaire le plus constant de la réponse au blocage de PD-1/PD-L1, ce que confirme une méta-analyse."
+      de: "Der „inflamed“ Phänotyp: Bereits vorhandene CD8+-T-Zellen im Tumorbett sind das konsistenteste gewebliche Korrelat des Ansprechens auf PD-1/PD-L1-Blockade, bestätigt durch eine Metaanalyse."
   - id: stils-tnbc
-    label: { en: "Early triple-negative breast cancer: high stromal TILs" }
+    label: { en: "Early triple-negative breast cancer: high stromal TILs", fr: "Cancer du sein triple négatif précoce : TIL stromaux élevés", de: "Frühes triple-negatives Mammakarzinom: viele stromale TILs" }
     valid: true
     tier: 2
-    note: { en: "Scored with the International TILs Working Group method; in a pooled analysis of over 2,000 patients, stromal TILs added independent prognostic information for disease-free and overall survival." }
+    note:
+      en: "Scored with the International TILs Working Group method; in a pooled analysis of over 2,000 patients, stromal TILs added independent prognostic information for disease-free and overall survival."
+      fr: "Évalués selon la méthode de l'International TILs Working Group ; dans une analyse poolée de plus de 2 000 patientes, les TIL stromaux apportaient une information pronostique indépendante pour la survie sans maladie et la survie globale."
+      de: "Bewertet nach der Methode der International TILs Working Group; in einer gepoolten Analyse von über 2.000 Patientinnen lieferten stromale TILs unabhängige prognostische Information für das krankheitsfreie und das Gesamtüberleben."
   - id: ovarian-intraepithelial
-    label: { en: "Ovarian cancer: T cells inside tumour-cell islets" }
+    label: { en: "Ovarian cancer: T cells inside tumour-cell islets", fr: "Cancer de l'ovaire : lymphocytes T dans les îlots tumoraux", de: "Ovarialkarzinom: T-Zellen in Tumorzellinseln" }
     valid: true
     tier: 2
-    note: { en: "Intraepithelial T cells, especially CD8+, track with longer survival: first shown in 2003, confirmed by meta-analysis and by a dose-response study in thousands of high-grade serous cancers." }
+    note:
+      en: "Intraepithelial T cells, especially CD8+, track with longer survival: first shown in 2003, confirmed by meta-analysis and by a dose-response study in thousands of high-grade serous cancers."
+      fr: "Les lymphocytes T intraépithéliaux, surtout CD8+, vont de pair avec une survie plus longue : montré dès 2003, confirmé par méta-analyse et par une étude dose-réponse sur des milliers de cancers séreux de haut grade."
+      de: "Intraepitheliale T-Zellen, besonders CD8+, gehen mit längerem Überleben einher: erstmals 2003 gezeigt, bestätigt durch eine Metaanalyse und eine Dosis-Wirkungs-Studie an Tausenden hochgradig seröser Karzinome."
   - id: crohns-like
-    label: { en: "Colorectal cancer: Crohn's-like lymphoid reaction" }
+    label: { en: "Colorectal cancer: Crohn's-like lymphoid reaction", fr: "Cancer colorectal : réaction lymphoïde de type Crohn", de: "Kolorektales Karzinom: Crohn-ähnliche lymphoide Reaktion" }
     valid: true
     tier: 3
-    note: { en: "Lymphoid aggregates (TLS-like) beyond the invasive edge, more frequent in MSI-high tumours; associated with better survival in large cohorts, independently of MSI status." }
+    note:
+      en: "Lymphoid aggregates (TLS-like) beyond the invasive edge, more frequent in MSI-high tumours; associated with better survival in large cohorts, independently of MSI status."
+      fr: "Des agrégats lymphoïdes (de type TLS) au-delà du front d'invasion, plus fréquents dans les tumeurs MSI-high ; associés à une meilleure survie dans de grandes cohortes, indépendamment du statut MSI."
+      de: "Lymphoide Aggregate (TLS-artig) jenseits der Invasionsfront, häufiger in MSI-high-Tumoren; in großen Kohorten mit besserem Überleben verbunden, unabhängig vom MSI-Status."
   - id: desert
-    label: { en: "Before checkpoint blockade: few T cells anywhere (desert)" }
+    label: { en: "Before checkpoint blockade: few T cells anywhere (desert)", fr: "Avant inhibiteurs de checkpoint : peu de lymphocytes T, où que ce soit (désert)", de: "Vor Checkpoint-Blockade: überall kaum T-Zellen (Immunwüste)" }
     valid: false
-    note: { en: "Immune deserts are the phenotype least likely to respond to checkpoint blockade, and carry a poor prognosis in immunoscore-type analyses." }
+    note:
+      en: "Immune deserts are the phenotype least likely to respond to checkpoint blockade, and carry a poor prognosis in immunoscore-type analyses."
+      fr: "Les déserts immuns sont le phénotype qui a le moins de chances de répondre aux inhibiteurs de checkpoint, et sont de mauvais pronostic dans les analyses de type immunoscore."
+      de: "Immunwüsten sind der Phänotyp, der am seltensten auf Checkpoint-Blockade anspricht, und haben in Immunoscore-artigen Analysen eine schlechte Prognose."
   - id: emvi
-    label: { en: "Colorectal cancer: extramural venous invasion" }
+    label: { en: "Colorectal cancer: extramural venous invasion", fr: "Cancer colorectal : invasion veineuse extramurale", de: "Kolorektales Karzinom: extramurale Veneninvasion" }
     valid: false
-    note: { en: "Tumour inside veins beyond the bowel wall: a strong, independent predictor of metastasis and death, and a guideline high-risk feature (vascular invasion)." }
+    note:
+      en: "Tumour inside veins beyond the bowel wall: a strong, independent predictor of metastasis and death, and a guideline high-risk feature (vascular invasion)."
+      fr: "Tumeur dans les veines au-delà de la paroi intestinale : un facteur prédictif fort et indépendant de métastases et de décès, et un critère de haut risque des recommandations (invasion vasculaire)."
+      de: "Tumor in Venen jenseits der Darmwand: ein starker, unabhängiger Prädiktor für Metastasierung und Tod und ein Hochrisikomerkmal der Leitlinien (Gefäßinvasion)."
   - id: budding
-    label: { en: "Colorectal cancer: high-grade tumour budding at the front" }
+    label: { en: "Colorectal cancer: high-grade tumour budding at the front", fr: "Cancer colorectal : bourgeonnement tumoral de haut grade au front d'invasion", de: "Kolorektales Karzinom: hochgradiges Tumor-Budding an der Invasionsfront" }
     valid: false
-    note: { en: "Single tumour cells or clusters of up to four at the invasive front: an independent adverse factor (ITBCC 2016 consensus), listed as a high-risk feature in ESMO guidelines." }
+    note:
+      en: "Single tumour cells or clusters of up to four at the invasive front: an independent adverse factor (ITBCC 2016 consensus), listed as a high-risk feature in ESMO guidelines."
+      fr: "Cellules tumorales isolées ou amas de quatre cellules au plus au front d'invasion : un facteur défavorable indépendant (consensus ITBCC 2016), listé comme critère de haut risque dans les recommandations de l'ESMO."
+      de: "Einzelne Tumorzellen oder Cluster von bis zu vier Zellen an der Invasionsfront: ein unabhängiger ungünstiger Faktor (ITBCC-Konsensus 2016), in den ESMO-Leitlinien als Hochrisikomerkmal geführt."
   - id: stroma-high
-    label: { en: "Colon cancer: stroma-rich tumour (over 50% stroma)" }
+    label: { en: "Colon cancer: stroma-rich tumour (over 50% stroma)", fr: "Cancer du côlon : tumeur riche en stroma (plus de 50 % de stroma)", de: "Kolonkarzinom: stromareicher Tumor (über 50 % Stroma)" }
     valid: false
-    note: { en: "A high tumour-stroma ratio predicts shorter survival in colon cancer and, by meta-analysis, across solid tumours." }
+    note:
+      en: "A high stroma proportion (stroma-high tumours, by tumour-stroma ratio) predicts shorter survival in colon cancer and, by meta-analysis, across solid tumours."
+      fr: "Une forte proportion de stroma prédit une survie plus courte dans le cancer du côlon et, d'après une méta-analyse, dans l'ensemble des tumeurs solides."
+      de: "Ein hoher Stromaanteil sagt beim Kolonkarzinom und laut Metaanalyse über solide Tumoren hinweg ein kürzeres Überleben voraus."
   - id: perineural
-    label: { en: "Colorectal cancer: perineural invasion" }
+    label: { en: "Colorectal cancer: perineural invasion", fr: "Cancer colorectal : invasion périnerveuse", de: "Kolorektales Karzinom: perineurale Invasion" }
     valid: false
-    note: { en: "Tumour cells tracking along nerves: a guideline high-risk feature in stage II colon cancer, linked to recurrence." }
+    note:
+      en: "Tumour cells tracking along nerves: a guideline high-risk feature in stage II colon cancer, linked to recurrence."
+      fr: "Des cellules tumorales qui cheminent le long des nerfs : un critère de haut risque des recommandations dans le cancer du côlon de stade II, associé à la récidive."
+      de: "Tumorzellen, die entlang von Nerven wachsen: ein Hochrisikomerkmal der Leitlinien beim Kolonkarzinom im Stadium II, verbunden mit Rezidiven."
 reveal:
   en: "Where immune and tumour cells sit can carry more information than how many there are. T cells in the tumour core and invasive margin, mature TLS, stromal TILs in breast cancer and intraepithelial T cells in ovarian cancer track with better outcomes, and inflamed tumours respond best to checkpoint blockade. Immune deserts, tumour budding, venous and perineural invasion and stroma-rich tumours track with worse ones. Immunoscore, stromal TILs and tumour budding are the most standardised, with consensus scoring methods."
+  fr: "L'emplacement des cellules immunitaires et tumorales peut en dire plus que leur nombre. Les lymphocytes T au centre de la tumeur et à la marge invasive, les TLS matures, les TIL stromaux dans le cancer du sein et les lymphocytes T intraépithéliaux dans le cancer de l'ovaire vont de pair avec une évolution plus favorable, et les tumeurs inflammées répondent le mieux aux inhibiteurs de checkpoint. Les déserts immuns, le bourgeonnement tumoral, l'invasion veineuse et périnerveuse et les tumeurs riches en stroma vont de pair avec une évolution défavorable. L'Immunoscore, les TIL stromaux et le bourgeonnement tumoral sont les plus standardisés, avec des méthodes d'évaluation consensuelles."
+  de: "Wo Immun- und Tumorzellen sitzen, kann mehr verraten als ihre Anzahl. T-Zellen im Tumorzentrum und am invasiven Rand, reife TLS, stromale TILs beim Mammakarzinom und intraepitheliale T-Zellen beim Ovarialkarzinom gehen mit einem besseren Outcome einher, und „inflamed“ Tumoren sprechen am besten auf Checkpoint-Blockade an. Immunwüsten, Tumor-Budding, Venen- und perineurale Invasion sowie stromareiche Tumoren gehen mit einem schlechteren einher. Immunoscore, stromale TILs und Tumor-Budding sind am stärksten standardisiert, mit Konsens-Bewertungsmethoden."
 sources:
   - kind: literature
     label: "Galon J et al. (2006) Type, density, and location of immune cells within human colorectal tumors predict clinical outcome. Science 313:1960-1964"
@@ -176,3 +213,6 @@ review:
     "more frequent in MSI-high tumours". New DOIs checked on Crossref. The earlier remark about
     framing the excluded decoy "before checkpoint blockade" no longer applies; the desert decoy keeps
     that framing.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

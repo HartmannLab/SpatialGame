@@ -9,66 +9,108 @@ status: draft
 topics: [subcellular-location, mitochondria, nucleus, proteins]
 prompt:
   en: "Which of these famous proteins are paired with their main location in the Human Protein Atlas?"
+  fr: "Parmi ces protéines célèbres, lesquelles sont associées à leur localisation principale dans le Human Protein Atlas ?"
+  de: "Welche dieser bekannten Proteine sind ihrer Hauptlokalisation im Human Protein Atlas zugeordnet?"
 prompt_note:
   en: "(source: Human Protein Atlas; fibrillar centres and the nucleolar rim count as nucleoli)"
+  fr: "(source : Human Protein Atlas ; les centres fibrillaires et le pourtour nucléolaire comptent comme nucléoles)"
+  de: "(Quelle: Human Protein Atlas; fibrilläre Zentren und der Nukleolusrand zählen als Nukleoli)"
 candidates:
   - id: tomm20
-    label: { en: "TOMM20 → mitochondria" }
+    label: { en: "TOMM20 → mitochondria", fr: "TOMM20 → mitochondries", de: "TOMM20 → Mitochondrien" }
     valid: true
     tier: 1
-    note: { en: "Outer-membrane import receptor and the go-to mitochondrial stain (HPA: mitochondria, Enhanced)." }
+    note:
+      en: "Outer-membrane import receptor and the go-to mitochondrial stain (HPA: mitochondria, Enhanced)."
+      fr: "Récepteur d'import de la membrane externe et marquage de référence des mitochondries (HPA : mitochondries, Enhanced)."
+      de: "Importrezeptor der äußeren Membran und die Standardfärbung für Mitochondrien (HPA: Mitochondrien, Enhanced)."
   - id: fbl
-    label: { en: "Fibrillarin (FBL) → nucleoli" }
+    label: { en: "Fibrillarin (FBL) → nucleoli", fr: "Fibrillarine (FBL) → nucléoles", de: "Fibrillarin (FBL) → Nukleoli" }
     valid: true
     tier: 1
-    note: { en: "The methyltransferase of box C/D snoRNPs, a textbook nucleolar marker (HPA: nucleoli fibrillar center (HPA class), Supported)." }
+    note:
+      en: "The methyltransferase of box C/D snoRNPs, a textbook nucleolar marker (HPA: nucleoli fibrillar center (HPA class), Supported)."
+      fr: "La méthyltransférase des snoRNP à boîte C/D, un marqueur nucléolaire classique (HPA : nucleoli fibrillar center (classe HPA), Supported)."
+      de: "Die Methyltransferase der Box-C/D-snoRNPs, ein Lehrbuchmarker des Nukleolus (HPA: nucleoli fibrillar center (HPA-Klasse), Supported)."
   - id: calr
-    label: { en: "Calreticulin (CALR) → endoplasmic reticulum" }
+    label: { en: "Calreticulin (CALR) → endoplasmic reticulum", fr: "Calréticuline (CALR) → réticulum endoplasmique", de: "Calreticulin (CALR) → endoplasmatisches Retikulum" }
     valid: true
     tier: 1
-    note: { en: "A calcium-binding lectin chaperone of the ER lumen, partner of calnexin (HPA: endoplasmic reticulum, Supported)." }
+    note:
+      en: "A calcium-binding lectin chaperone of the ER lumen, partner of calnexin (HPA: endoplasmic reticulum, Supported)."
+      fr: "Un chaperon de type lectine qui lie le calcium, dans la lumière du RE, partenaire de la calnexine (HPA : réticulum endoplasmique, Supported)."
+      de: "Ein calciumbindendes Lektin-Chaperon im ER-Lumen, Partner von Calnexin (HPA: endoplasmatisches Retikulum, Supported)."
   - id: tfam
-    label: { en: "TFAM → mitochondria" }
+    label: { en: "TFAM → mitochondria", fr: "TFAM → mitochondries", de: "TFAM → Mitochondrien" }
     valid: true
     tier: 2
-    note: { en: "A transcription factor, but for mtDNA: it packages the mitochondrial genome into nucleoids and switches on its transcription (HPA: mitochondria, Enhanced)." }
+    note:
+      en: "A transcription factor, but for mtDNA: it packages the mitochondrial genome into nucleoids and switches on its transcription (HPA: mitochondria, Enhanced)."
+      fr: "Un facteur de transcription, mais pour l'ADNmt : il compacte le génome mitochondrial en nucléoïdes et active sa transcription (HPA : mitochondries, Enhanced)."
+      de: "Ein Transkriptionsfaktor, aber für die mtDNA: Er verpackt das mitochondriale Genom in Nukleoide und schaltet seine Transkription an (HPA: Mitochondrien, Enhanced)."
   - id: mki67
-    label: { en: "Ki-67 (MKI67) → nucleoli" }
+    label: { en: "Ki-67 (MKI67) → nucleoli", fr: "Ki-67 (MKI67) → nucléoles", de: "Ki-67 (MKI67) → Nukleoli" }
     valid: true
     tier: 2
-    note: { en: "The proliferation marker coats the nucleolar rim in interphase, and the chromosomes in mitosis (HPA: nucleoli rim, Supported)." }
+    note:
+      en: "The proliferation marker coats the nucleolar rim in interphase, and the chromosomes in mitosis (HPA: nucleoli rim, Supported)."
+      fr: "Ce marqueur de prolifération tapisse le pourtour nucléolaire en interphase, et les chromosomes en mitose (HPA : pourtour nucléolaire, Supported)."
+      de: "Der Proliferationsmarker überzieht in der Interphase den Nukleolusrand und in der Mitose die Chromosomen (HPA: Nukleolusrand, Supported)."
   - id: idh2
-    label: { en: "IDH2 → mitochondria" }
+    label: { en: "IDH2 → mitochondria", fr: "IDH2 → mitochondries", de: "IDH2 → Mitochondrien" }
     valid: true
     tier: 2
-    note: { en: "The NADP-dependent isocitrate dehydrogenase of the matrix, mutated in some leukaemias and gliomas (HPA: mitochondria, Supported)." }
+    note:
+      en: "The NADP-dependent isocitrate dehydrogenase of the matrix, mutated in some leukaemias and gliomas (HPA: mitochondria, Supported)."
+      fr: "L'isocitrate déshydrogénase NADP-dépendante de la matrice, mutée dans certaines leucémies et certains gliomes (HPA : mitochondries, Supported)."
+      de: "Die NADP-abhängige Isocitrat-Dehydrogenase der Matrix, mutiert in manchen Leukämien und Gliomen (HPA: Mitochondrien, Supported)."
   - id: srrm2
-    label: { en: "SRRM2 → nuclear speckles" }
+    label: { en: "SRRM2 → nuclear speckles", fr: "SRRM2 → speckles nucléaires", de: "SRRM2 → Nuclear Speckles" }
     valid: true
     tier: 3
-    note: { en: "A speckle scaffold protein; the classic 'SC35' speckle antibody mainly recognises SRRM2 (HPA: nuclear speckles, Enhanced)." }
+    note:
+      en: "A speckle scaffold protein; the classic 'SC35' speckle antibody mainly recognises SRRM2 (HPA: nuclear speckles, Enhanced)."
+      fr: "Une protéine d'échafaudage des speckles ; l'anticorps classique des speckles « SC35 » reconnaît surtout SRRM2 (HPA : speckles nucléaires, Enhanced)."
+      de: "Ein Gerüstprotein der Speckles; der klassische Speckle-Antikörper „SC35“ erkennt vor allem SRRM2 (HPA: Nuclear Speckles, Enhanced)."
   - id: idh1
-    label: { en: "IDH1 → mitochondria" }
+    label: { en: "IDH1 → mitochondria", fr: "IDH1 → mitochondries", de: "IDH1 → Mitochondrien" }
     valid: false
-    note: { en: "IDH1 is the cytosolic (and peroxisomal) isozyme, famous for its R132 mutations in glioma (HPA: cytosol, Supported). Its sister IDH2 is the mitochondrial one." }
+    note:
+      en: "IDH1 is the cytosolic (and peroxisomal) isozyme, famous for its R132 mutations in glioma (HPA: cytosol, Supported). Its sister IDH2 is the mitochondrial one."
+      fr: "IDH1 est l'isoenzyme cytosolique (et peroxysomale), célèbre pour ses mutations R132 dans les gliomes (HPA : cytosol, Supported). C'est sa sœur IDH2 qui est mitochondriale."
+      de: "IDH1 ist das zytosolische (und peroxisomale) Isoenzym, bekannt für seine R132-Mutationen im Gliom (HPA: Zytosol, Supported). Mitochondrial ist sein Schwesterenzym IDH2."
   - id: sod2
-    label: { en: "SOD2 → cytosol" }
+    label: { en: "SOD2 → cytosol", fr: "SOD2 → cytosol", de: "SOD2 → Zytosol" }
     valid: false
-    note: { en: "SOD2 is manganese superoxide dismutase of the mitochondrial matrix (HPA: mitochondria, Supported)." }
+    note:
+      en: "SOD2 is manganese superoxide dismutase of the mitochondrial matrix (HPA: mitochondria, Supported)."
+      fr: "SOD2 est la superoxyde dismutase à manganèse de la matrice mitochondriale (HPA : mitochondries, Supported)."
+      de: "SOD2 ist die Mangan-Superoxiddismutase der mitochondrialen Matrix (HPA: Mitochondrien, Supported)."
   - id: canx
-    label: { en: "Calnexin (CANX) → Golgi apparatus" }
+    label: { en: "Calnexin (CANX) → Golgi apparatus", fr: "Calnexine (CANX) → appareil de Golgi", de: "Calnexin (CANX) → Golgi-Apparat" }
     valid: false
-    note: { en: "Calnexin is an ER membrane chaperone that, with calreticulin, checks glycoprotein folding before export (HPA: endoplasmic reticulum, Enhanced)." }
+    note:
+      en: "Calnexin is an ER membrane chaperone that, with calreticulin, checks glycoprotein folding before export (HPA: endoplasmic reticulum, Enhanced)."
+      fr: "La calnexine est un chaperon membranaire du RE qui, avec la calréticuline, contrôle le repliement des glycoprotéines avant leur export (HPA : réticulum endoplasmique, Enhanced)."
+      de: "Calnexin ist ein membranständiges Chaperon des ER, das zusammen mit Calreticulin die Faltung von Glykoproteinen vor dem Export kontrolliert (HPA: endoplasmatisches Retikulum, Enhanced)."
   - id: npm1
-    label: { en: "Nucleophosmin (NPM1) → nuclear speckles" }
+    label: { en: "Nucleophosmin (NPM1) → nuclear speckles", fr: "Nucléophosmine (NPM1) → speckles nucléaires", de: "Nucleophosmin (NPM1) → Nuclear Speckles" }
     valid: false
-    note: { en: "NPM1 is a nucleolar chaperone of ribosome assembly, mutated in many acute myeloid leukaemias (HPA: nucleoli rim, plus nucleoplasm and nucleoli)." }
+    note:
+      en: "NPM1 is a nucleolar chaperone of ribosome assembly, mutated in many acute myeloid leukaemias (HPA: nucleoli rim, plus nucleoplasm and nucleoli)."
+      fr: "NPM1 est un chaperon nucléolaire de l'assemblage des ribosomes, muté dans de nombreuses leucémies aiguës myéloïdes (HPA : pourtour nucléolaire, plus nucléoplasme et nucléoles)."
+      de: "NPM1 ist ein nukleoläres Chaperon der Ribosomenassemblierung, mutiert in vielen akuten myeloischen Leukämien (HPA: Nukleolusrand, dazu Nukleoplasma und Nukleoli)."
   - id: hspd1
-    label: { en: "HSP60 (HSPD1) → endoplasmic reticulum" }
+    label: { en: "HSP60 (HSPD1) → endoplasmic reticulum", fr: "HSP60 (HSPD1) → réticulum endoplasmique", de: "HSP60 (HSPD1) → endoplasmatisches Retikulum" }
     valid: false
-    note: { en: "HSP60 is the chaperonin of the mitochondrial matrix (HPA: mitochondria, Enhanced). The ER's own chaperones include BiP, calnexin and calreticulin." }
+    note:
+      en: "HSP60 is the chaperonin of the mitochondrial matrix (HPA: mitochondria, Enhanced). The ER's own chaperones include BiP, calnexin and calreticulin."
+      fr: "HSP60 est la chaperonine de la matrice mitochondriale (HPA : mitochondries, Enhanced). Les chaperons propres au RE comprennent BiP, la calnexine et la calréticuline."
+      de: "HSP60 ist das Chaperonin der mitochondrialen Matrix (HPA: Mitochondrien, Enhanced). Zu den eigenen Chaperonen des ER gehören BiP, Calnexin und Calreticulin."
 reveal:
   en: "The Human Protein Atlas maps protein locations by antibody immunofluorescence in human cell lines. Classic traps: isozymes (IDH2 and SOD2 work in mitochondria, IDH1 in the cytosol and peroxisomes), chaperones in different compartments (HSP60 in mitochondria; calnexin and calreticulin in the ER), and nuclear compartments (fibrillarin, nucleophosmin and Ki-67 at nucleoli; SRRM2, the main target of the classic SC35 antibody, in speckles). TFAM, a transcription factor, works on mtDNA inside mitochondria."
+  fr: "Le Human Protein Atlas cartographie la localisation des protéines par immunofluorescence dans des lignées cellulaires humaines. Pièges classiques : les isoenzymes (IDH2 et SOD2 agissent dans les mitochondries, IDH1 dans le cytosol et les peroxysomes), les chaperons de compartiments différents (HSP60 dans les mitochondries ; calnexine et calréticuline dans le RE) et les compartiments nucléaires (fibrillarine, nucléophosmine et Ki-67 aux nucléoles ; SRRM2, principale cible de l'anticorps classique SC35, dans les speckles). TFAM, un facteur de transcription, agit sur l'ADNmt à l'intérieur des mitochondries."
+  de: "Der Human Protein Atlas kartiert Proteinlokalisationen per Antikörper-Immunfluoreszenz in menschlichen Zelllinien. Klassische Fallen: Isoenzyme (IDH2 und SOD2 arbeiten in Mitochondrien, IDH1 im Zytosol und in Peroxisomen), Chaperone in verschiedenen Kompartimenten (HSP60 in Mitochondrien; Calnexin und Calreticulin im ER) und Kernkompartimente (Fibrillarin, Nucleophosmin und Ki-67 an den Nukleoli; SRRM2, das Hauptziel des klassischen SC35-Antikörpers, in den Speckles). TFAM, ein Transkriptionsfaktor, wirkt auf die mtDNA in den Mitochondrien."
 sources:
   - kind: database
     label: "Human Protein Atlas v26, subcellular: TOMM20 (mitochondria, Enhanced)"
@@ -145,3 +187,6 @@ review:
     sure a session does not serve them back to back.
     Round 8 fact-check (2026-12-05): fibrillarin note now flags "nucleoli fibrillar center" as an HPA
     class name. No other change.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

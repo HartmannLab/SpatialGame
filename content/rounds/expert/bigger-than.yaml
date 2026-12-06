@@ -8,50 +8,81 @@ status: draft
 topics: [scale, cell-biology, sequencing-based]
 prompt:
   en: "Which of these are larger than a 55 µm Visium spot? Compare each one's longest dimension (diameter, or length for long cells)."
+  fr: "Lesquels de ces éléments sont plus grands qu'un spot Visium de 55 µm ? Compare la plus grande dimension de chacun (le diamètre, ou la longueur pour les cellules allongées)."
+  de: "Was davon ist größer als ein 55-µm-Visium-Spot? Vergleiche jeweils die größte Ausdehnung (den Durchmesser, bei langen Zellen die Länge)."
 candidates:
   - id: human-oocyte
-    label: { en: "A mature human egg (oocyte at ovulation)" }
+    label: { en: "A mature human egg (oocyte at ovulation)", fr: "Un ovocyte humain mature (à l'ovulation)", de: "Eine reife menschliche Eizelle (Oozyte beim Eisprung)" }
     valid: true
     tier: 1
-    note: { en: "About 120 µm across by the time it is ovulated: the largest human cell by volume (BNID 102187). Resting primordial oocytes are much smaller, around 30-40 µm." }
+    note:
+      en: "About 120 µm across by the time it is ovulated: the largest human cell by volume (BNID 102187). Resting primordial oocytes are much smaller, around 30-40 µm."
+      fr: "Environ 120 µm de diamètre au moment de l'ovulation : la plus grande cellule humaine en volume (BNID 102187). Les ovocytes primordiaux au repos sont bien plus petits, autour de 30–40 µm."
+      de: "Etwa 120 µm im Durchmesser zum Zeitpunkt des Eisprungs: die volumenmäßig größte menschliche Zelle (BNID 102187). Ruhende Primordialoozyten sind viel kleiner, etwa 30–40 µm."
   - id: spine-to-toe-neuron
-    label: { en: "A motor neuron reaching the big toe (axon included)" }
+    label: { en: "A motor neuron reaching the big toe (axon included)", fr: "Un motoneurone allant jusqu'au gros orteil (axone compris)", de: "Ein Motoneuron, das bis zum großen Zeh reicht (mit Axon)" }
     valid: true
     tier: 1
-    note: { en: "Up to about 1 m from the base of the spine to the foot: the longest human cells (BNID 104901)." }
+    note:
+      en: "Up to about 1 m from the base of the spine to the foot: the longest human cells (BNID 104901)."
+      fr: "Jusqu'à environ 1 m, de la base de la colonne vertébrale jusqu'au pied : les plus longues cellules humaines (BNID 104901)."
+      de: "Bis zu etwa 1 m vom unteren Ende der Wirbelsäule bis zum Fuß: die längsten Zellen des Menschen (BNID 104901)."
   - id: muscle-fibre
-    label: { en: "A skeletal muscle fibre (one multinucleated cell)" }
+    label: { en: "A skeletal muscle fibre (one multinucleated cell)", fr: "Une fibre musculaire squelettique (une cellule multinucléée)", de: "Eine Skelettmuskelfaser (eine mehrkernige Zelle)" }
     valid: true
     tier: 1
-    note: { en: "Up to 100 µm wide and centimetres long (up to about 30 cm): one fibre crosses hundreds of spots." }
+    note:
+      en: "Up to 100 µm wide and centimetres long (up to about 30 cm): one fibre crosses hundreds of spots."
+      fr: "Jusqu'à 100 µm de large et plusieurs centimètres de long (jusqu'à environ 30 cm) : une seule fibre traverse des centaines de spots."
+      de: "Bis zu 100 µm breit und mehrere Zentimeter lang (bis etwa 30 cm): Eine einzige Faser durchquert Hunderte von Spots."
   - id: glomerulus
-    label: { en: "A kidney glomerulus (adult human)" }
+    label: { en: "A kidney glomerulus (adult human)", fr: "Un glomérule rénal (humain adulte)", de: "Ein Nierenglomerulus (erwachsener Mensch)" }
     valid: true
     tier: 2
-    note: { en: "About 200 µm across on average (110-276 µm in one stereology study of adult kidneys): even the smallest is twice a spot." }
+    note:
+      en: "About 200 µm across on average (110-276 µm in one stereology study of adult kidneys): even the smallest is twice a spot."
+      fr: "Environ 200 µm de diamètre en moyenne (110–276 µm dans une étude stéréologique de reins adultes) : même le plus petit fait deux fois un spot."
+      de: "Im Mittel etwa 200 µm im Durchmesser (110–276 µm in einer stereologischen Studie an Nieren Erwachsener): Selbst der kleinste ist doppelt so groß wie ein Spot."
   - id: pacinian
-    label: { en: "A Pacinian (lamellar) corpuscle" }
+    label: { en: "A Pacinian (lamellar) corpuscle", fr: "Un corpuscule de Pacini (lamellaire)", de: "Ein Vater-Pacini-Lamellenkörperchen" }
     valid: true
     tier: 3
-    note: { en: "An onion-like pressure receptor in the deep dermis and other tissues, typically about 1 mm long and up to several millimetres: often visible to the naked eye." }
+    note:
+      en: "An onion-like pressure receptor in the deep dermis and other tissues, typically about 1 mm long and up to several millimetres: often visible to the naked eye."
+      fr: "Un récepteur de pression en pelure d'oignon, situé dans le derme profond et d'autres tissus, mesurant en général environ 1 mm de long et jusqu'à plusieurs millimètres : souvent visible à l'œil nu."
+      de: "Ein zwiebelschalenartiger Druckrezeptor in der tiefen Dermis und anderen Geweben, meist etwa 1 mm lang und bis zu mehreren Millimetern: oft mit bloßem Auge sichtbar."
   - id: alveolar-macrophage
-    label: { en: "A human alveolar macrophage" }
+    label: { en: "A human alveolar macrophage", fr: "Un macrophage alvéolaire humain", de: "Ein menschlicher Alveolarmakrophage" }
     valid: false
-    note: { en: "Big for an immune cell, but only about 21 µm across (BNID 103565)." }
+    note:
+      en: "Big for an immune cell, but only about 21 µm across (BNID 103565)."
+      fr: "Grand pour une cellule immunitaire, mais seulement environ 21 µm de diamètre (BNID 103565)."
+      de: "Groß für eine Immunzelle, aber nur etwa 21 µm im Durchmesser (BNID 103565)."
   - id: hela
-    label: { en: "A HeLa cell (in suspension)" }
+    label: { en: "A HeLa cell (in suspension)", fr: "Une cellule HeLa (en suspension)", de: "Eine HeLa-Zelle (in Suspension)" }
     valid: false
-    note: { en: "About 15 µm across, a typical size for cultured human cells (BNID 108873)." }
+    note:
+      en: "About 15 µm across, a typical size for cultured human cells (BNID 108873)."
+      fr: "Environ 15 µm de diamètre, une taille typique pour des cellules humaines en culture (BNID 108873)."
+      de: "Etwa 15 µm im Durchmesser, eine typische Größe für kultivierte menschliche Zellen (BNID 108873)."
   - id: neutrophil
-    label: { en: "A neutrophil" }
+    label: { en: "A neutrophil", fr: "Un polynucléaire neutrophile", de: "Ein neutrophiler Granulozyt" }
     valid: false
-    note: { en: "About 8-12 µm across (BNID 100510: 8.4 µm in suspension; a little wider on a blood smear)." }
+    note:
+      en: "About 8-12 µm across (BNID 100510: 8.4 µm in suspension; a little wider on a blood smear)."
+      fr: "Environ 8–12 µm de diamètre (BNID 100510 : 8,4 µm en suspension ; un peu plus large sur un frottis sanguin)."
+      de: "Etwa 8–12 µm im Durchmesser (BNID 100510: 8,4 µm in Suspension; im Blutausstrich etwas breiter)."
   - id: red-blood-cell
-    label: { en: "A red blood cell" }
+    label: { en: "A red blood cell", fr: "Un globule rouge", de: "Ein Erythrozyt" }
     valid: false
-    note: { en: "About 7.8 µm across and 2 µm thick: dozens fit in one spot (BNID 100509)." }
+    note:
+      en: "About 7.8 µm across and 2 µm thick: dozens fit in one spot (BNID 100509)."
+      fr: "Environ 7,8 µm de diamètre et 2 µm d'épaisseur : des dizaines tiennent dans un seul spot (BNID 100509)."
+      de: "Etwa 7,8 µm im Durchmesser und 2 µm dick: Dutzende passen in einen Spot (BNID 100509)."
 reveal:
   en: "A 55 µm Visium spot is wider than most single cells (often 10-20 µm), so each spot usually mixes several cells and needs deconvolution. But mature eggs and glomeruli are wider than a spot, Pacinian corpuscles reach millimetres, and muscle fibres and motor neurons are centimetres to a metre long."
+  fr: "Un spot Visium de 55 µm est plus large que la plupart des cellules (souvent 10–20 µm), si bien que chaque spot mélange en général plusieurs cellules et nécessite une déconvolution. Mais les ovocytes matures et les glomérules sont plus larges qu'un spot, les corpuscules de Pacini atteignent plusieurs millimètres, et les fibres musculaires et les motoneurones mesurent de quelques centimètres à un mètre de long."
+  de: "Ein 55-µm-Visium-Spot ist breiter als die meisten einzelnen Zellen (oft 10–20 µm), daher mischt jeder Spot meist mehrere Zellen und braucht eine Dekonvolution. Reife Eizellen und Glomeruli sind aber breiter als ein Spot, Vater-Pacini-Körperchen erreichen Millimeter, und Muskelfasern und Motoneurone sind Zentimeter bis einen Meter lang."
 sources:
   - kind: website
     label: "Space Ranger glossary: Visium v1/v2 capture areas with ~5,000 barcoded spots, 55 µm in diameter, 100 µm apart"
@@ -122,3 +153,6 @@ review:
     sartorius" from the muscle-fibre note. Tier weights now 10+10+10+25+50 (105): a typical expert
     with the three tier-1 answers and the glomerulus banks about half; the full score needs the
     Pacinian corpuscle too.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

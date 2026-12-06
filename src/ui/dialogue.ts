@@ -28,6 +28,11 @@ export function revealView(reveal: RevealT, mode: Mode, mood: Mood): HTMLElement
   return h("div", { class: "dialogue" }, ...reveal.map((l, i) => say(l.speaker, lt(l.text), i === 0 ? mood : "happy")));
 }
 
+/** A reveal's take-home message without speaker names, for the end-of-game recap. */
+export function revealSummary(reveal: RevealT): string {
+  return Array.isArray(reveal) ? reveal.map((l) => lt(l.text)).join(" ") : lt(reveal);
+}
+
 /** Plain text of a reveal, for the review page. */
 export function revealText(reveal: RevealT): string {
   if (!Array.isArray(reveal)) return lt(reveal);

@@ -9,98 +9,154 @@ status: draft
 topics: [cells, proteins, imaging]
 prompt:
   en: "Real microscope photos of human cells grown in a dish. Green shows where a protein sits inside cells; blue is the nucleus, the cell's control room that keeps its DNA. Where green and blue overlap, the nucleus looks turquoise or green. In which pictures is the green protein inside the nucleus?"
+  fr: "De vraies photos au microscope de cellules humaines cultivées dans une boîte. Le vert montre où une protéine se trouve dans les cellules ; le bleu, c'est le noyau, le poste de commande de la cellule, qui garde son ADN. Là où le vert et le bleu se superposent, le noyau paraît turquoise ou vert. Sur quelles images la protéine verte est-elle dans le noyau ?"
+  de: "Echte Mikroskopfotos von menschlichen Zellen, die in einer Schale gewachsen sind. Grün zeigt, wo ein Protein in den Zellen sitzt; Blau ist der Zellkern, die Kommandozentrale der Zelle, die ihre DNA aufbewahrt. Wo sich Grün und Blau überlagern, sieht der Zellkern türkis oder grün aus. Auf welchen Bildern ist das grüne Protein im Zellkern?"
 candidates:
   # --- valid: inside the nucleus ---
   - id: sfpq
     image:
       src: hpa-nucleus-images/sfpq-u2os.jpg
-      alt: { en: "Fluorescence micrograph on a black background: five oval nuclei glowing bright green, each with a few small dark spots." }
+      alt:
+        en: "Fluorescence micrograph on a black background: five oval nuclei glowing bright green, each with a few small dark spots."
+        fr: "Image de microscopie à fluorescence sur fond noir : cinq noyaux ovales qui brillent en vert vif, chacun avec quelques petites taches sombres."
+        de: "Fluoreszenzmikroskopisches Bild auf schwarzem Grund: fünf ovale Zellkerne, die leuchtend grün strahlen, jeder mit ein paar kleinen dunklen Flecken."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000116560-SFPQ/subcellular"
       modified: true
     valid: true
     tier: 1
-    note: { en: "SFPQ helps the cell process the messages copied from its DNA. It fills the whole nucleus, so the blue turns green (HPA: nucleoplasm, U2OS cells)." }
+    note:
+      en: "SFPQ helps the cell process the messages copied from its DNA. It fills the whole nucleus, so the blue turns green (HPA: nucleoplasm, U2OS cells)."
+      fr: "SFPQ aide la cellule à traiter les messages copiés à partir de son ADN. Elle remplit tout le noyau, alors le bleu devient vert (HPA : nucléoplasme, cellules U2OS)."
+      de: "SFPQ hilft der Zelle, die Botschaften zu verarbeiten, die von ihrer DNA kopiert werden. Es füllt den ganzen Zellkern, deshalb wird das Blau grün (HPA: Nukleoplasma, U2OS-Zellen)."
   - id: hnrnpa1
     image:
       src: hpa-nucleus-images/hnrnpa1-pc3.jpg
-      alt: { en: "Fluorescence micrograph: round nuclei glowing turquoise, speckled with green and dotted with dark holes, on a very faint green background." }
+      alt:
+        en: "Fluorescence micrograph: round nuclei glowing turquoise, speckled with green and dotted with dark holes, on a very faint green background."
+        fr: "Image de microscopie à fluorescence : des noyaux ronds qui brillent en turquoise, mouchetés de vert et parsemés de trous sombres, sur un fond vert très pâle."
+        de: "Fluoreszenzmikroskopisches Bild: runde Zellkerne, die türkis leuchten, grün gesprenkelt und mit dunklen Löchern übersät, auf sehr schwach grünem Hintergrund."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000135486-HNRNPA1/subcellular"
       modified: true
     valid: true
     tier: 1
-    note: { en: "hnRNP A1 grabs fresh RNA messages in the nucleus and helps prepare them. It fills the nucleus and turns it turquoise, leaving the nucleoli as dark holes (HPA: nucleoplasm, PC-3 cells)." }
+    note:
+      en: "hnRNP A1 grabs fresh RNA messages in the nucleus and helps prepare them. It fills the nucleus and turns it turquoise, leaving the nucleoli as dark holes (HPA: nucleoplasm, PC-3 cells)."
+      fr: "hnRNP A1 attrape les messages d'ARN tout frais dans le noyau et aide à les préparer. Elle remplit le noyau et le rend turquoise, en laissant les nucléoles comme des trous sombres (HPA : nucléoplasme, cellules PC-3)."
+      de: "hnRNP A1 schnappt sich frische RNA-Botschaften im Zellkern und hilft, sie vorzubereiten. Es füllt den Zellkern und färbt ihn türkis, nur die Nukleolen bleiben als dunkle Löcher (HPA: Nukleoplasma, PC-3-Zellen)."
   - id: ddx50
     image:
       src: hpa-nucleus-images/ddx50-pc3.jpg
-      alt: { en: "Fluorescence micrograph: dark blue oval nuclei, each with one to three bright green round spots inside it." }
+      alt:
+        en: "Fluorescence micrograph: dark blue oval nuclei, each with one to three bright green round spots inside it."
+        fr: "Image de microscopie à fluorescence : des noyaux ovales bleu foncé, chacun avec une à trois taches rondes vert vif à l'intérieur."
+        de: "Fluoreszenzmikroskopisches Bild: dunkelblaue ovale Zellkerne, jeder mit ein bis drei leuchtend grünen runden Flecken darin."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000107625-DDX50/subcellular"
       modified: true
     valid: true
     tier: 2
-    note: { en: "DDX50 sits in the nucleolus, a dense spot inside the nucleus where the cell starts building ribosomes, its protein-making machines (HPA: nucleoli, PC-3 cells)." }
+    note:
+      en: "DDX50 sits in the nucleolus, a dense spot inside the nucleus where the cell starts building ribosomes, its protein-making machines (HPA: nucleoli, PC-3 cells)."
+      fr: "DDX50 se trouve dans le nucléole, une zone dense à l'intérieur du noyau où la cellule commence à construire les ribosomes, ses machines à fabriquer des protéines (HPA : nucléoles, cellules PC-3)."
+      de: "DDX50 sitzt im Nukleolus (Kernkörperchen), einem dichten Fleck im Zellkern, wo die Zelle beginnt, Ribosomen zu bauen, ihre Maschinen für die Proteinherstellung (HPA: Nukleolen, PC-3-Zellen)."
   - id: srrm2
     image:
       src: hpa-nucleus-images/srrm2-u2os.jpg
-      alt: { en: "Fluorescence micrograph: blue nuclei sprinkled with many small green specks, and a few tiny green dots around them." }
+      alt:
+        en: "Fluorescence micrograph: blue nuclei sprinkled with many small green specks, and a few tiny green dots around them."
+        fr: "Image de microscopie à fluorescence : des noyaux bleus parsemés de nombreuses petites mouchetures vertes, et quelques minuscules points verts autour."
+        de: "Fluoreszenzmikroskopisches Bild: blaue Zellkerne, übersät mit vielen kleinen grünen Sprenkeln, und ein paar winzige grüne Punkte drumherum."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000167978-SRRM2/subcellular"
       modified: true
     valid: true
     tier: 3
-    note: { en: "SRRM2 gathers in nuclear speckles, small spots scattered through the nucleus that store and assemble the cell's RNA-editing (splicing) kit (HPA: nuclear speckles, U2OS cells)." }
+    note:
+      en: "SRRM2 gathers in nuclear speckles, small spots scattered through the nucleus that store and assemble the cell's RNA-editing (splicing) kit (HPA: nuclear speckles, U2OS cells)."
+      fr: "SRRM2 se rassemble dans les mouchetures nucléaires (speckles), de petites taches éparpillées dans le noyau qui stockent et assemblent le kit de retouche de l'ARN (l'épissage) de la cellule (HPA : speckles nucléaires, cellules U2OS)."
+      de: "SRRM2 sammelt sich in Kernsprenkeln (Nuclear Speckles), kleinen Flecken überall im Zellkern, die das RNA-Bearbeitungsset (Spleißen) der Zelle lagern und zusammenbauen (HPA: Nuclear Speckles, U2OS-Zellen)."
   # --- decoys: outside the nucleus ---
   - id: g3bp1
     image:
       src: hpa-nucleus-images/g3bp1-u2os.jpg
-      alt: { en: "Fluorescence micrograph: tightly packed cells whose bodies glow green all over, with dark blue nuclei left unstained in the middle." }
+      alt:
+        en: "Fluorescence micrograph: tightly packed cells whose bodies glow green all over, with dark blue nuclei left unstained in the middle."
+        fr: "Image de microscopie à fluorescence : des cellules serrées dont le corps brille en vert partout, avec au milieu des noyaux bleu foncé que le vert épargne."
+        de: "Fluoreszenzmikroskopisches Bild: dicht gepackte Zellen, deren Körper überall grün leuchten, mit dunkelblauen Zellkernen in der Mitte, die nicht grün gefärbt sind."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000145907-G3BP1/subcellular"
       modified: true
     valid: false
-    note: { en: "G3BP1 floats in the cytoplasm, the jelly around the nucleus; when a cell is stressed, it helps pack RNA messages into 'stress granules'. The nuclei stay blue (HPA: cytosol, U2OS cells)." }
+    note:
+      en: "G3BP1 floats in the cytoplasm, the jelly around the nucleus; when a cell is stressed, it helps pack RNA messages into 'stress granules'. The nuclei stay blue (HPA: cytosol, U2OS cells)."
+      fr: "G3BP1 flotte dans le cytoplasme, la gelée autour du noyau ; quand une cellule est stressée, elle aide à emballer des messages d'ARN dans des « granules de stress ». Les noyaux restent bleus (HPA : cytosol, cellules U2OS)."
+      de: "G3BP1 schwimmt im Zytoplasma, dem Gelee rund um den Zellkern; wenn eine Zelle gestresst ist, hilft es, RNA-Botschaften in „Stressgranula“ zu verpacken. Die Zellkerne bleiben blau (HPA: Zytosol, U2OS-Zellen)."
   - id: msn
     image:
       src: hpa-nucleus-images/msn-u251mg.jpg
-      alt: { en: "Fluorescence micrograph: irregular cells with bright green frilly edges and spiky green fingers, a fainter green inside, and blue nuclei." }
+      alt:
+        en: "Fluorescence micrograph: irregular cells with bright green frilly edges and spiky green fingers, a fainter green inside, and blue nuclei."
+        fr: "Image de microscopie à fluorescence : des cellules irrégulières aux bords en volants vert vif et aux doigts verts pointus, un intérieur d'un vert plus pâle, et des noyaux bleus."
+        de: "Fluoreszenzmikroskopisches Bild: unregelmäßige Zellen mit leuchtend grünen, gerüschten Rändern und spitzen grünen Fingern, innen schwächer grün, und blaue Zellkerne."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000147065-MSN/subcellular"
       modified: true
     valid: false
-    note: { en: "Moesin links the cell's outer skin (the membrane) to its inner scaffold, so it lights up the frilly cell edges and spikes (HPA: plasma membrane, U-251MG cells)." }
+    note:
+      en: "Moesin links the cell's outer skin (the membrane) to its inner scaffold, so it lights up the frilly cell edges and spikes (HPA: plasma membrane, U-251MG cells)."
+      fr: "La moésine relie la peau extérieure de la cellule (la membrane) à son échafaudage intérieur : elle illumine donc les bords en volants et les pointes des cellules (HPA : membrane plasmique, cellules U-251MG)."
+      de: "Moesin verbindet die äußere Haut der Zelle (die Membran) mit ihrem inneren Gerüst, deshalb leuchten die gerüschten Zellränder und Spitzen (HPA: Plasmamembran, U-251MG-Zellen)."
   - id: grsf1
     image:
       src: hpa-nucleus-images/grsf1-u2os.jpg
-      alt: { en: "Fluorescence micrograph: blue nuclei surrounded by many fine green threads and dots in the space around them." }
+      alt:
+        en: "Fluorescence micrograph: blue nuclei surrounded by many fine green threads and dots in the space around them."
+        fr: "Image de microscopie à fluorescence : des noyaux bleus entourés de nombreux fins filaments et points verts dans l'espace autour d'eux."
+        de: "Fluoreszenzmikroskopisches Bild: blaue Zellkerne, umgeben von vielen feinen grünen Fäden und Punkten im Raum um sie herum."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000132463-GRSF1/subcellular"
       modified: true
     valid: false
-    note: { en: "GRSF1 works inside mitochondria, the cell's power plants: green threads and dots around the nucleus, not in it (HPA: mitochondria, U2OS cells)." }
+    note:
+      en: "GRSF1 works inside mitochondria, the cell's power plants: green threads and dots around the nucleus, not in it (HPA: mitochondria, U2OS cells)."
+      fr: "GRSF1 travaille dans les mitochondries, les centrales électriques de la cellule : des filaments et des points verts autour du noyau, pas dedans (HPA : mitochondries, cellules U2OS)."
+      de: "GRSF1 arbeitet in den Mitochondrien, den Kraftwerken der Zelle: grüne Fäden und Punkte um den Zellkern herum, nicht darin (HPA: Mitochondrien, U2OS-Zellen)."
   - id: krt17
     image:
       src: hpa-nucleus-images/krt17-htcepi.jpg
-      alt: { en: "Fluorescence micrograph: three round cells filled with a web of green fibres, each with a small blue nucleus in the middle that stays blue." }
+      alt:
+        en: "Fluorescence micrograph: three round cells filled with a web of green fibres, each with a small blue nucleus in the middle that stays blue."
+        fr: "Image de microscopie à fluorescence : trois cellules rondes remplies d'un réseau de fibres vertes, chacune avec au milieu un petit noyau bleu qui reste bleu."
+        de: "Fluoreszenzmikroskopisches Bild: drei runde Zellen, gefüllt mit einem Netz aus grünen Fasern, jede mit einem kleinen blauen Zellkern in der Mitte, der blau bleibt."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000128422-KRT17/subcellular"
       modified: true
     valid: false
-    note: { en: "Keratin 17 forms tough ropes through the cytoplasm of skin-type cells (here from the clear front of the eye); it is a cousin of the keratins in hair and nails (HPA: intermediate filaments, hTCEpi cells)." }
+    note:
+      en: "Keratin 17 forms tough ropes through the cytoplasm of skin-type cells (here from the clear front of the eye); it is a cousin of the keratins in hair and nails (HPA: intermediate filaments, hTCEpi cells)."
+      fr: "La kératine 17 forme des cordes solides à travers le cytoplasme des cellules de type peau (ici, de la partie transparente à l'avant de l'œil) ; c'est une cousine des kératines des cheveux et des ongles (HPA : filaments intermédiaires, cellules hTCEpi)."
+      de: "Keratin 17 bildet zähe Seile durch das Zytoplasma hautartiger Zellen (hier von der klaren Vorderseite des Auges); es ist mit den Keratinen in Haaren und Nägeln verwandt (HPA: Intermediärfilamente, hTCEpi-Zellen)."
 reveal:
   - speaker: lumma
-    text: { en: "Inside the nucleus, proteins look after the DNA and the messages copied from it: some fill the whole nucleus, others gather in dots, like the nucleolus, where ribosomes start to be built." }
+    text:
+      en: "Inside the nucleus, proteins look after the DNA and the messages copied from it: some fill the whole nucleus, others gather in dots, like the nucleolus, where ribosomes start to be built."
+      fr: "Dans le noyau, les protéines s'occupent de l'ADN et des messages copiés à partir de lui : certaines remplissent tout le noyau, d'autres se rassemblent en points, comme le nucléole, où commence la construction des ribosomes."
+      de: "Im Zellkern kümmern sich Proteine um die DNA und die Botschaften, die von ihr kopiert werden: Manche füllen den ganzen Zellkern, andere sammeln sich in Punkten, wie im Nukleolus, wo der Bau der Ribosomen beginnt."
   - speaker: noly
-    text: { en: "Outside: mitochondria threads, a frilly cell edge and keratin ropes, cousins of your hair keratins! A protein stuck in the wrong place can make a cell sick, so maps like these help study diseases." }
+    text:
+      en: "Outside: mitochondria threads, a frilly cell edge and keratin ropes, cousins of your hair keratins! A protein stuck in the wrong place can make a cell sick, so maps like these help study diseases."
+      fr: "À l'extérieur : des filaments de mitochondries, un bord de cellule en volants et des cordes de kératine, cousines de celles de tes cheveux ! Une protéine coincée au mauvais endroit peut rendre une cellule malade, alors des cartes comme celles-ci aident à étudier les maladies."
+      de: "Draußen: Mitochondrien-Fäden, ein gerüschter Zellrand und Keratin-Seile, Verwandte deiner Haar-Keratine! Ein Protein am falschen Ort kann eine Zelle krank machen, deshalb helfen solche Karten, Krankheiten zu erforschen."
 sources:
   - kind: website
     label: "Human Protein Atlas, licence and citation guidelines (CC BY 4.0; image credit: Human Protein Atlas)"
@@ -169,3 +225,6 @@ review:
     keratin family, epithelial and hair keratins); both DOIs checked in Crossref on 2026-12-04. (4) hTCEpi are corneal epithelial
     cells, hence "the clear front of the eye" in the KRT17 note. (5) The HNRNPA1 and DDX50 proteins also appear in
     the expert rounds hpa-nucleoli-images, but from other fields or cell lines (different files).
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

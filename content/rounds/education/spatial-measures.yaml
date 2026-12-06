@@ -6,67 +6,111 @@ status: draft
 topics: [spatial-omics, technologies]
 prompt:
   en: "Which of these can spatial omics measure in a slice of tissue?"
+  fr: "Parmi ces propositions, que peut mesurer l’omique spatiale dans une tranche de tissu ?"
+  de: "Was davon kann die räumliche Omik in einer Gewebescheibe messen?"
 candidates:
   - id: rna
-    label: { en: "RNA (active genes)" }
+    label: { en: "RNA (active genes)", fr: "ARN (gènes actifs)", de: "RNA (aktive Gene)" }
     valid: true
     tier: 1
-    note: { en: "The classic readout: which genes are switched on, and exactly where in the tissue." }
+    note:
+      en: "The classic readout: which genes are switched on, and exactly where in the tissue."
+      fr: "La mesure classique : quels gènes sont allumés, et où exactement dans le tissu."
+      de: "Der Klassiker: welche Gene angeschaltet sind, und wo genau im Gewebe."
   - id: proteins
-    label: { en: "Proteins" }
+    label: { en: "Proteins", fr: "Protéines", de: "Proteine" }
     valid: true
     tier: 1
-    note: { en: "Antibodies tagged with dyes, metals or DNA barcodes can light up dozens of proteins on one slice." }
+    note:
+      en: "Antibodies tagged with dyes, metals or DNA barcodes can light up dozens of proteins on one slice."
+      fr: "Des anticorps marqués avec des colorants, des métaux ou des codes-barres d’ADN peuvent faire ressortir des dizaines de protéines sur une seule tranche."
+      de: "Antikörper, die mit Farbstoffen, Metallen oder DNA-Barcodes markiert sind, können Dutzende Proteine auf einer einzigen Scheibe sichtbar machen."
   - id: cell-types
-    label: { en: "Which cell sits where" }
+    label: { en: "Which cell sits where", fr: "Quelle cellule se trouve où", de: "Welche Zelle wo sitzt" }
     valid: true
     tier: 1
-    note: { en: "Read enough genes or proteins and you can name every cell, then draw a map of who lives next to whom." }
+    note:
+      en: "Read enough genes or proteins and you can name every cell, then draw a map of who lives next to whom."
+      fr: "Lis assez de gènes ou de protéines, et tu peux nommer chaque cellule, puis dessiner la carte de qui vit à côté de qui."
+      de: "Lies genug Gene oder Proteine, dann kannst du jede Zelle benennen und eine Karte zeichnen, wer neben wem wohnt."
   - id: germs
-    label: { en: "Germs hiding in the tissue" }
+    label: { en: "Germs hiding in the tissue", fr: "Des microbes cachés dans le tissu", de: "Keime, die sich im Gewebe verstecken" }
     valid: true
     tier: 2
-    note: { en: "Viruses and bacteria carry their own RNA, so spatial maps can show where they hide: the COVID-19 virus in lungs, or bacteria inside some tumours." }
+    note:
+      en: "Viruses and bacteria carry their own RNA, so spatial maps can show where they hide: the COVID-19 virus in lungs, or bacteria inside some tumours."
+      fr: "Les virus et les bactéries ont leur propre ARN : les cartes spatiales peuvent donc montrer où ils se cachent, comme le virus de la COVID-19 dans les poumons, ou des bactéries dans certaines tumeurs."
+      de: "Viren und Bakterien haben ihre eigene RNA, also können räumliche Karten zeigen, wo sie sich verstecken: das COVID-19-Virus in der Lunge oder Bakterien in manchen Tumoren."
   - id: metabolites
-    label: { en: "Sugars and fats" }
+    label: { en: "Sugars and fats", fr: "Sucres et graisses", de: "Zucker und Fette" }
     valid: true
     tier: 2
-    note: { en: "Mass spectrometry imaging (for example MALDI) maps hundreds of small molecules, such as sugars and fats, across a slice. The brain has a very distinctive fat map!" }
+    note:
+      en: "Mass spectrometry imaging (for example MALDI) maps hundreds of small molecules, such as sugars and fats, across a slice. The brain has a very distinctive fat map!"
+      fr: "L’imagerie par spectrométrie de masse (par exemple MALDI) cartographie des centaines de petites molécules, comme des sucres et des graisses, sur toute une tranche. Le cerveau a une carte des graisses très particulière !"
+      de: "Bildgebende Massenspektrometrie (zum Beispiel MALDI) kartiert Hunderte kleiner Moleküle wie Zucker und Fette über eine ganze Scheibe. Das Gehirn hat eine ganz besondere Fettkarte!"
   - id: open-chromatin
-    label: { en: "Which DNA is unpacked, ready to be read" }
+    label: { en: "Which DNA is unpacked, ready to be read", fr: "Quel ADN est déplié, prêt à être lu", de: "Welche DNA ausgepackt und lesebereit ist" }
     valid: true
     tier: 3
-    note: { en: "DNA is tightly packed. Spatial ATAC-seq maps which stretches are unpacked ('open chromatin') and ready to be read." }
+    note:
+      en: "DNA is tightly packed. Spatial ATAC-seq maps which stretches are unpacked ('open chromatin') and ready to be read."
+      fr: "L’ADN est très compacté. La méthode Spatial ATAC-seq cartographie les portions dépliées (la « chromatine ouverte »), prêtes à être lues."
+      de: "DNA ist dicht verpackt. Die Methode Spatial ATAC-seq kartiert, welche Abschnitte ausgepackt sind („offenes Chromatin“) und gelesen werden können."
   - id: dna-mutations
-    label: { en: "DNA mutations" }
+    label: { en: "DNA mutations", fr: "Mutations de l’ADN", de: "DNA-Mutationen" }
     valid: true
     tier: 3
-    note: { en: "Spatial DNA methods show where tumour cells carrying different mutations or extra DNA copies grow." }
+    note:
+      en: "Spatial DNA methods show where tumour cells carrying different mutations or extra DNA copies grow."
+      fr: "Des méthodes spatiales qui lisent l’ADN montrent où poussent les cellules tumorales porteuses de différentes mutations ou de copies d’ADN en trop."
+      de: "Räumliche DNA-Methoden zeigen, wo Tumorzellen mit unterschiedlichen Mutationen oder zusätzlichen DNA-Kopien wachsen."
   - id: star-sign
-    label: { en: "Its star sign" }
+    label: { en: "Its star sign", fr: "Son signe astrologique", de: "Sein Sternzeichen" }
     valid: false
-    note: { en: "Cells don't know their owner's birthday, and the stars have no say in biology." }
+    note:
+      en: "Cells don't know their owner's birthday, and the stars have no say in biology."
+      fr: "Les cellules ne connaissent pas l’anniversaire de leur propriétaire, et les étoiles n’ont pas leur mot à dire en biologie."
+      de: "Zellen kennen den Geburtstag ihres Besitzers nicht, und die Sterne haben in der Biologie nichts zu melden."
   - id: owner-name
-    label: { en: "The owner's name" }
+    label: { en: "The owner's name", fr: "Le nom de son propriétaire", de: "Der Name des Besitzers" }
     valid: false
-    note: { en: "DNA says a lot about a person, which is why tissue data is handled with care. But no name is written in it!" }
+    note:
+      en: "DNA says a lot about a person, which is why tissue data is handled with care. But no name is written in it!"
+      fr: "L’ADN en dit long sur une personne, c’est pourquoi les données de tissus sont traitées avec soin. Mais aucun nom n’y est écrit !"
+      de: "DNA verrät viel über einen Menschen, deshalb werden Gewebedaten sorgfältig behandelt. Aber ein Name steht nicht darin!"
   - id: live-video
-    label: { en: "A live video of the cells moving" }
+    label: { en: "A live video of the cells moving", fr: "Une vidéo en direct des cellules qui bougent", de: "Ein Live-Video der Zellen in Bewegung" }
     valid: false
-    note: { en: "A slice is a snapshot: the tissue is preserved, so nothing moves any more. Other microscopes film living cells." }
+    note:
+      en: "A slice is a snapshot: the tissue is preserved, so nothing moves any more. Other microscopes film living cells."
+      fr: "Une tranche est un instantané : le tissu est conservé, donc plus rien ne bouge. D’autres microscopes filment des cellules vivantes."
+      de: "Eine Scheibe ist eine Momentaufnahme: Das Gewebe ist konserviert, also bewegt sich nichts mehr. Andere Mikroskope filmen lebende Zellen."
   - id: blood-flow
-    label: { en: "How fast the blood was flowing" }
+    label: { en: "How fast the blood was flowing", fr: "La vitesse à laquelle le sang circulait", de: "Wie schnell das Blut floss" }
     valid: false
-    note: { en: "Blood flow can only be measured in a living body, for example with ultrasound. A slice has no flowing blood left." }
+    note:
+      en: "Blood flow can only be measured in a living body, for example with ultrasound. A slice has no flowing blood left."
+      fr: "Le débit sanguin ne se mesure que dans un corps vivant, par exemple par échographie. Dans une tranche, plus aucun sang ne circule."
+      de: "Den Blutfluss kann man nur im lebenden Körper messen, zum Beispiel mit Ultraschall. In einer Scheibe fließt kein Blut mehr."
   - id: favourite-song
-    label: { en: "Its favourite song" }
+    label: { en: "Its favourite song", fr: "Sa chanson préférée", de: "Sein Lieblingslied" }
     valid: false
-    note: { en: "No gene for musical taste has ever been found in a liver slice. Noly checked." }
+    note:
+      en: "No gene for musical taste has ever been found in a liver slice. Noly checked."
+      fr: "Aucun gène du goût musical n’a jamais été trouvé dans une tranche de foie. Noly a vérifié."
+      de: "In einer Leberscheibe wurde noch nie ein Gen für Musikgeschmack gefunden. Noly hat nachgesehen."
 reveal:
   - speaker: noly
-    text: { en: "A tissue slice is a treasure map! Researchers used maps like these to see where the COVID-19 virus was hiding in lungs." }
+    text:
+      en: "A tissue slice is a treasure map! Researchers used maps like these to see where the COVID-19 virus was hiding in lungs."
+      fr: "Une tranche de tissu, c’est une carte au trésor ! Des scientifiques ont utilisé des cartes comme celles-ci pour voir où se cachait le virus de la COVID-19 dans les poumons."
+      de: "Eine Gewebescheibe ist eine Schatzkarte! Forschende haben solche Karten benutzt, um zu sehen, wo sich das COVID-19-Virus in der Lunge versteckte."
   - speaker: lumma
-    text: { en: "Spatial omics reads RNA, proteins, fats, sugars and even DNA changes, without losing track of where each one sits." }
+    text:
+      en: "Spatial omics reads RNA, proteins, fats, sugars and even DNA changes, without losing track of where each one sits."
+      fr: "L’omique spatiale lit l’ARN, les protéines, les graisses, les sucres et même les changements de l’ADN, sans perdre de vue où se trouve chacun."
+      de: "Räumliche Omik liest RNA, Proteine, Fette, Zucker und sogar DNA-Veränderungen, ohne aus den Augen zu verlieren, wo alles sitzt."
 sources:
   - kind: literature
     label: "Bressan, Battistoni & Hannon (2023) The dawn of spatial omics. Science 381:eabq4964"
@@ -116,3 +160,6 @@ review:
     became "Which DNA is unpacked, ready to be read" (clearer; does not reveal validity). Reveal now
     mentions the COVID-19 lung maps. Check: "blood flow" could be argued by a specialist via
     shear-stress genes in endothelium (e.g. KLF2), but those give no flow speed, so the decoy holds.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

@@ -23,6 +23,9 @@ export const PALETTE: Record<string, string> = {
   r: "#e8475f", // red (suit accents, microtubule stain)
   F: "#ffd2b8", // skin (scientist)
   z: "#8a5a36", // brown hair (scientist)
+  B: "#27408b", // flag blue
+  K: "#16121d", // flag black
+  Y: "#f7c325", // flag gold
 };
 
 export type Mood = "happy" | "wow" | "sad";
@@ -110,8 +113,27 @@ for (const [id, draw] of [["lumma", lumma], ["noly", noly]] as const) {
   }
 }
 
+/** Language flags for the title screen: 15×9 inside a 1-pixel outline. */
+const flagRows = (rows: string[]) => ["k".repeat(17), ...rows.map((r) => `k${r}k`), "k".repeat(17)];
+const FLAGS: Record<string, string[]> = {
+  "flag-en": flagRows([
+    "rrwBBBwrwBBBwrr",
+    "BwrwBBwrwBBwrwB",
+    "BBwrrwwrwwrrwBB",
+    "wwwwwwwrwwwwwww",
+    "rrrrrrrrrrrrrrr",
+    "wwwwwwwrwwwwwww",
+    "BBwrrwwrwwrrwBB",
+    "BwrwBBwrwBBwrwB",
+    "rrwBBBwrwBBBwrr",
+  ]),
+  "flag-fr": flagRows(Array(9).fill("BBBBBwwwwwrrrrr")),
+  "flag-de": flagRows([...Array(3).fill("K".repeat(15)), ...Array(3).fill("r".repeat(15)), ...Array(3).fill("Y".repeat(15))]),
+};
+
 export const TEXT_SPRITES: Record<string, string[]> = {
   ...hosts,
+  ...FLAGS,
   ufo: [
     "......kkkk......",
     ".....kbbbbk.....",

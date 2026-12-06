@@ -1,6 +1,6 @@
 # Starting set: 25 rounds per mode
 
-Status: **written and fact-checked (2026-12-06), v0.5.0.** All 50 rounds exist as drafts. Each batch went through the `content-reviewer` agent, and must-fix and should-fix items were applied (see each file's `review.notes`). Next: the user reviews them in the APK, one by one. This plan balances the pool along the axes in `content-guidelines.md`:
+Status: **written and fact-checked (2026-12-06), v0.5.0; translated to French and German (drafts) in v0.6.0.** All 50 rounds exist as drafts. Each batch went through the `content-reviewer` agent, and must-fix and should-fix items were applied (see each file's `review.notes`). Next: the user reviews them in the APK, one by one. This plan balances the pool along the axes in `content-guidelines.md`:
 - specifics vs general knowledge
 - well-established knowledge, with decoys that are firmly false
 - equal scoring

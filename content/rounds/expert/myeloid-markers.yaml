@@ -9,325 +9,425 @@ status: draft
 topics: [immunology, markers, myeloid]
 prompt:
   en: "Name a marker you would use to identify human myeloid cells, or a myeloid subpopulation, in tissue."
+  fr: "Cite un marqueur que tu utiliserais pour identifier des cellules myéloïdes humaines, ou une sous-population myéloïde, dans un tissu."
+  de: "Nenne einen Marker, mit dem du menschliche myeloische Zellen oder eine myeloische Subpopulation im Gewebe identifizieren würdest."
 time_limit_s: 25
 answers:
   # --- tier 1: the first markers most people name; common in myeloid IHC, multiplex IF and IMC panels ---
   - canonical: "CD68"
     aliases: ["macrosialin"]
     tier: 1
-    note: { en: "Lysosomal pan-macrophage marker; also in monocytes and DCs, and at low levels in some non-immune cells." }
+    note:
+      en: "Lysosomal pan-macrophage marker; also in monocytes and DCs, and at low levels in some non-immune cells."
+      fr: "Marqueur lysosomal pan-macrophagique ; aussi dans les monocytes et les DC, et à bas niveau dans certaines cellules non immunitaires."
+      de: "Lysosomaler Pan-Makrophagenmarker; auch in Monozyten und DCs sowie schwach in manchen Nicht-Immunzellen."
   - canonical: "CD163"
     aliases: []
     tier: 1
-    note: { en: "Haemoglobin-haptoglobin scavenger receptor on monocytes and macrophages, often read as 'M2-like' or resident." }
+    note:
+      en: "Haemoglobin-haptoglobin scavenger receptor on monocytes and macrophages, often read as 'M2-like' or resident."
+      fr: "Récepteur scavenger du complexe hémoglobine-haptoglobine sur les monocytes et les macrophages, souvent interprété comme « M2-like » ou résident."
+      de: "Hämoglobin-Haptoglobin-Scavenger-Rezeptor auf Monozyten und Makrophagen, oft als „M2-like“ oder gewebsresident gedeutet."
   - canonical: "CD14"
     aliases: []
     tier: 1
-    note: { en: "Classical (CD14++) monocytes and many macrophages." }
+    note: { en: "Classical (CD14++) monocytes and many macrophages.", fr: "Monocytes classiques (CD14++) et de nombreux macrophages.", de: "Klassische (CD14++) Monozyten und viele Makrophagen." }
   - canonical: "ITGAM"
     aliases: ["CD11b", "Mac-1", "CR3", "integrin alpha M"]
     tier: 1
-    note: { en: "CD11b: monocytes, macrophages and granulocytes, but also NK cells and some lymphocytes." }
+    note:
+      en: "CD11b: monocytes, macrophages and granulocytes, but also NK cells and some lymphocytes."
+      fr: "CD11b : monocytes, macrophages et granulocytes, mais aussi cellules NK et certains lymphocytes."
+      de: "CD11b: Monozyten, Makrophagen und Granulozyten, aber auch NK-Zellen und manche Lymphozyten."
   - canonical: "ITGAX"
     aliases: ["CD11c"]
     tier: 1
-    note: { en: "CD11c: dendritic cells and many macrophages (alveolar ones are bright); also some B and NK cells." }
+    note:
+      en: "CD11c: dendritic cells and many macrophages (alveolar ones are bright); also some B and NK cells."
+      fr: "CD11c : cellules dendritiques et nombreux macrophages (très marqués pour les alvéolaires) ; aussi certains lymphocytes B et cellules NK."
+      de: "CD11c: dendritische Zellen und viele Makrophagen (alveoläre stark positiv); auch manche B- und NK-Zellen."
   - canonical: "MRC1"
     aliases: ["CD206", "mannose receptor"]
     tier: 1
-    note: { en: "CD206: 'M2-like' and resident macrophages, some DCs, and also liver sinusoidal and lymphatic endothelium." }
+    names: { fr: ["MRC1", "récepteur du mannose", "récepteur au mannose"] }
+    note:
+      en: "CD206: 'M2-like' and resident macrophages, some DCs, and also liver sinusoidal and lymphatic endothelium."
+      fr: "CD206 : macrophages « M2-like » et résidents, certaines DC, et aussi l'endothélium sinusoïdal hépatique et lymphatique."
+      de: "CD206: „M2-like“ und gewebsresidente Makrophagen, manche DCs sowie Lebersinusoid- und Lymphendothel."
   # --- tier 2: well known, common in panels, or the standard stain for one myeloid lineage ---
   - canonical: "HLA-DRA"
     aliases: ["HLA-DR", "MHC-II", "MHCII", "MHC class II"]
     tier: 2
-    note: { en: "MHC-II on monocytes, macrophages and DCs (low on MDSCs), but also on B cells and activated T cells." }
+    names: { fr: ["HLA-DRA", "CMH-II", "CMH de classe II"], de: ["HLA-DRA", "MHC-Klasse-II"] }
+    note:
+      en: "MHC-II on monocytes, macrophages and DCs (low on MDSCs), but also on B cells and activated T cells."
+      fr: "CMH-II sur les monocytes, les macrophages et les DC (faible sur les MDSC), mais aussi sur les lymphocytes B et les lymphocytes T activés."
+      de: "MHC-II auf Monozyten, Makrophagen und DCs (niedrig auf MDSCs), aber auch auf B-Zellen und aktivierten T-Zellen."
   - canonical: "CD33"
     aliases: ["Siglec-3"]
     tier: 2
-    note: { en: "Pan-myeloid, including progenitors; a staple of MDSC panels (with low HLA-DR)." }
+    note: { en: "Pan-myeloid, including progenitors; a staple of MDSC panels (with low HLA-DR).", fr: "Pan-myéloïde, progéniteurs compris ; un classique des panels MDSC (avec HLA-DR faible).", de: "Pan-myeloisch, einschließlich Vorläuferzellen; ein Standard in MDSC-Panels (mit niedrigem HLA-DR)." }
   - canonical: "FCGR3A"
     aliases: ["CD16", "CD16a", "FcγRIIIa", "FcgRIIIa"]
     tier: 2
-    note: { en: "CD16a marks non-classical and intermediate monocytes and some macrophages, but also NK cells. Neutrophils carry the sister CD16b (FCGR3B)." }
+    note:
+      en: "CD16a marks non-classical and intermediate monocytes and some macrophages, but also NK cells. Neutrophils carry the sister CD16b (FCGR3B)."
+      fr: "CD16a marque les monocytes non classiques et intermédiaires et certains macrophages, mais aussi les cellules NK. Les neutrophiles portent l'isoforme sœur CD16b (FCGR3B)."
+      de: "CD16a kennzeichnet nicht-klassische und intermediäre Monozyten und manche Makrophagen, aber auch NK-Zellen. Neutrophile tragen die Schwesterform CD16b (FCGR3B)."
   - canonical: "FCGR1A"
     aliases: ["CD64", "FcγRI", "FcgRI"]
     tier: 2
-    note: { en: "CD64: monocytes and macrophages; induced on neutrophils in sepsis." }
+    note: { en: "CD64: monocytes and macrophages; induced on neutrophils in sepsis.", fr: "CD64 : monocytes et macrophages ; induit sur les neutrophiles en cas de sepsis.", de: "CD64: Monozyten und Makrophagen; bei Sepsis auf Neutrophilen induziert." }
   - canonical: "CSF1R"
     aliases: ["CD115", "M-CSFR", "M-CSF-R", "c-fms"]
     tier: 2
-    note: { en: "Receptor for M-CSF and IL-34: monocytes, macrophages and microglia." }
+    note: { en: "Receptor for M-CSF and IL-34: monocytes, macrophages and microglia.", fr: "Récepteur du M-CSF et de l'IL-34 : monocytes, macrophages et microglie.", de: "Rezeptor für M-CSF und IL-34: Monozyten, Makrophagen und Mikroglia." }
   - canonical: "AIF1"
     aliases: ["Iba1"]
     tier: 2
-    note: { en: "Iba1: the go-to microglia stain, also on other macrophages." }
+    note: { en: "Iba1: the go-to microglia stain, also on other macrophages.", fr: "Iba1 : le marquage de référence de la microglie, aussi sur d'autres macrophages.", de: "Iba1: die Standardfärbung für Mikroglia, auch auf anderen Makrophagen." }
   - canonical: "LYZ"
     aliases: ["lysozyme"]
     tier: 2
-    note: { en: "A top monocyte and macrophage transcript in scRNA-seq; also made by Paneth cells." }
+    names: { de: ["LYZ", "Lysozym"] }
+    note:
+      en: "A top monocyte and macrophage transcript in scRNA-seq; also made by Paneth cells."
+      fr: "Un transcrit majeur des monocytes et macrophages en scRNA-seq ; aussi produit par les cellules de Paneth."
+      de: "Ein Top-Transkript von Monozyten und Makrophagen in scRNA-seq; auch von Paneth-Zellen gebildet."
   - canonical: "S100A8"
     aliases: ["MRP8", "calgranulin A", "calprotectin", "S100A8/A9"]
     tier: 2
-    note: { en: "Neutrophils and monocytes. Pairs with S100A9 to form calprotectin." }
+    note: { en: "Neutrophils and monocytes. Pairs with S100A9 to form calprotectin.", fr: "Neutrophiles et monocytes. S'associe à S100A9 pour former la calprotectine.", de: "Neutrophile und Monozyten. Bildet mit S100A9 Calprotectin." }
   - canonical: "S100A9"
     aliases: ["MRP14", "calgranulin B", "MAC387"]
     tier: 2
-    note: { en: "Neutrophils and monocytes; MAC387 is a classic antibody against it." }
+    note: { en: "Neutrophils and monocytes; MAC387 is a classic antibody against it.", fr: "Neutrophiles et monocytes ; MAC387 est un anticorps classique dirigé contre elle.", de: "Neutrophile und Monozyten; MAC387 ist ein klassischer Antikörper dagegen." }
   - canonical: "TREM2"
     aliases: []
     tier: 2
-    note: { en: "Lipid-associated macrophages, many TAMs and microglia." }
+    note: { en: "Lipid-associated macrophages, many TAMs and microglia.", fr: "Macrophages associés aux lipides, de nombreux TAM et la microglie.", de: "Lipid-assoziierte Makrophagen, viele TAMs und Mikroglia." }
   - canonical: "CD209"
     aliases: ["DC-SIGN"]
     tier: 2
-    note: { en: "DC-SIGN: monocyte-derived DCs and some macrophages." }
+    note: { en: "DC-SIGN: monocyte-derived DCs and some macrophages.", fr: "DC-SIGN : DC dérivées des monocytes et certains macrophages.", de: "DC-SIGN: aus Monozyten abgeleitete DCs und manche Makrophagen." }
   - canonical: "SIGLEC1"
     aliases: ["CD169", "sialoadhesin"]
     tier: 2
-    note: { en: "CD169: sinus macrophages in lymphoid organs; interferon-inducible on monocytes." }
+    note:
+      en: "CD169: sinus macrophages in lymphoid organs; interferon-inducible on monocytes."
+      fr: "CD169 : macrophages des sinus des organes lymphoïdes ; inductible par l'interféron sur les monocytes."
+      de: "CD169: Sinusmakrophagen in lymphatischen Organen; auf Monozyten durch Interferon induzierbar."
   - canonical: "CD86"
     aliases: ["B7-2"]
     tier: 2
-    note: { en: "Co-stimulatory on DCs, monocytes and macrophages, but also on activated B cells." }
+    note:
+      en: "Co-stimulatory on DCs, monocytes and macrophages, but also on activated B cells."
+      fr: "Costimulateur sur les DC, les monocytes et les macrophages, mais aussi sur les lymphocytes B activés."
+      de: "Kostimulatorisch auf DCs, Monozyten und Makrophagen, aber auch auf aktivierten B-Zellen."
   - canonical: "CD80"
     aliases: ["B7-1", "B7.1"]
     tier: 2
-    note: { en: "Co-stimulatory B7-1 on activated DCs and macrophages (a common 'M1-like' panel marker, with CD86), but also on activated B cells." }
+    note:
+      en: "Co-stimulatory B7-1 on activated DCs and macrophages (a common 'M1-like' panel marker, with CD86), but also on activated B cells."
+      fr: "B7-1 costimulateur sur les DC et macrophages activés (marqueur « M1-like » courant des panels, avec CD86), mais aussi sur les lymphocytes B activés."
+      de: "Kostimulatorisches B7-1 auf aktivierten DCs und Makrophagen (ein gängiger „M1-like“-Panelmarker, zusammen mit CD86), aber auch auf aktivierten B-Zellen."
   - canonical: "MPO"
     aliases: ["myeloperoxidase"]
     tier: 2
-    note: { en: "Azurophilic granule enzyme of neutrophils; weaker in monocytes." }
+    note: { en: "Azurophilic granule enzyme of neutrophils; weaker in monocytes.", fr: "Enzyme des granules azurophiles des neutrophiles ; plus faible dans les monocytes.", de: "Enzym der azurophilen Granula von Neutrophilen; schwächer in Monozyten." }
   - canonical: "CEACAM8"
     aliases: ["CD66b"]
     tier: 2
-    note: { en: "CD66b: granulocyte-specific (neutrophils and eosinophils)." }
+    note: { en: "CD66b: granulocyte-specific (neutrophils and eosinophils).", fr: "CD66b : spécifique des granulocytes (neutrophiles et éosinophiles).", de: "CD66b: granulozytenspezifisch (Neutrophile und Eosinophile)." }
   - canonical: "FUT4"
     aliases: ["CD15"]
     tier: 2
-    note: { en: "CD15 is the Lewis X glycan made by FUT4: neutrophils and eosinophils (and Reed-Sternberg cells)." }
+    note:
+      en: "CD15 is the Lewis X glycan made by FUT4: neutrophils and eosinophils (and Reed-Sternberg cells)."
+      fr: "CD15 est le glycane Lewis X synthétisé par FUT4 : neutrophiles et éosinophiles (et cellules de Reed-Sternberg)."
+      de: "CD15 ist das von FUT4 gebildete Lewis-X-Glykan: Neutrophile und Eosinophile (und Reed-Sternberg-Zellen)."
   - canonical: "ARG1"
     aliases: ["arginase 1", "arginase"]
     tier: 2
-    note: { en: "In humans mainly neutrophils and PMN-MDSCs (in mice, a classic M2 macrophage marker); also hepatocytes." }
+    note:
+      en: "In humans mainly neutrophils and PMN-MDSCs (in mice, a classic M2 macrophage marker); also hepatocytes."
+      fr: "Chez l'humain, surtout les neutrophiles et les PMN-MDSC (chez la souris, un marqueur classique des macrophages M2) ; aussi les hépatocytes."
+      de: "Beim Menschen vor allem Neutrophile und PMN-MDSCs (bei der Maus ein klassischer M2-Makrophagenmarker); auch Hepatozyten."
   - canonical: "KIT"
     aliases: ["CD117", "c-Kit"]
     tier: 2
-    note: { en: "CD117 on mast cells, but also stem/progenitor cells, melanocytes and interstitial cells of Cajal." }
+    note:
+      en: "CD117 on mast cells, but also stem/progenitor cells, melanocytes and interstitial cells of Cajal."
+      fr: "CD117 sur les mastocytes, mais aussi les cellules souches/progénitrices, les mélanocytes et les cellules interstitielles de Cajal."
+      de: "CD117 auf Mastzellen, aber auch auf Stamm-/Vorläuferzellen, Melanozyten und interstitiellen Cajal-Zellen."
   - canonical: "TPSAB1"
     aliases: ["tryptase", "mast cell tryptase"]
     tier: 2
-    note: { en: "Mast cell tryptase: the go-to mast cell marker." }
+    names: { fr: ["TPSAB1", "tryptase mastocytaire"], de: ["TPSAB1", "Mastzelltryptase"] }
+    note: { en: "Mast cell tryptase: the go-to mast cell marker.", fr: "Tryptase mastocytaire : le marqueur de référence des mastocytes.", de: "Mastzelltryptase: der Standardmarker für Mastzellen." }
   - canonical: "CCR2"
     aliases: ["CD192"]
     tier: 2
-    note: { en: "Classical monocytes heading into inflamed tissue; also some T cells." }
+    note: { en: "Classical monocytes heading into inflamed tissue; also some T cells.", fr: "Monocytes classiques en route vers un tissu enflammé ; aussi certains lymphocytes T.", de: "Klassische Monozyten auf dem Weg ins entzündete Gewebe; auch manche T-Zellen." }
   - canonical: "CX3CR1"
     aliases: ["fractalkine receptor"]
     tier: 2
-    note: { en: "Non-classical monocytes, microglia and some macrophages; also NK and some T cells." }
+    names: { fr: ["CX3CR1", "récepteur de la fractalkine"], de: ["CX3CR1", "Fraktalkinrezeptor"] }
+    note:
+      en: "Non-classical monocytes, microglia and some macrophages; also NK and some T cells."
+      fr: "Monocytes non classiques, microglie et certains macrophages ; aussi cellules NK et certains lymphocytes T."
+      de: "Nicht-klassische Monozyten, Mikroglia und manche Makrophagen; auch NK- und manche T-Zellen."
   - canonical: "SPI1"
     aliases: ["PU.1"]
     tier: 2
-    note: { en: "PU.1: master transcription factor of the myeloid lineage, but B cells express it too." }
+    note:
+      en: "PU.1: master transcription factor of the myeloid lineage, but B cells express it too."
+      fr: "PU.1 : facteur de transcription maître de la lignée myéloïde, mais les lymphocytes B l'expriment aussi."
+      de: "PU.1: Master-Transkriptionsfaktor der myeloischen Linie, aber auch B-Zellen exprimieren ihn."
   - canonical: "SPP1"
     aliases: ["osteopontin", "OPN"]
     tier: 2
-    note: { en: "SPP1+ TAMs and fibrosis-associated macrophages; also epithelia and bone cells." }
+    note: { en: "SPP1+ TAMs and fibrosis-associated macrophages; also epithelia and bone cells.", fr: "TAM SPP1+ et macrophages associés à la fibrose ; aussi les épithéliums et les cellules osseuses.", de: "SPP1+-TAMs und fibroseassoziierte Makrophagen; auch Epithelien und Knochenzellen." }
   - canonical: "C1QA"
     aliases: ["C1q"]
     tier: 2
-    note: { en: "Complement C1q: hallmark of tissue-resident and C1Q+ tumour-associated macrophages." }
+    note:
+      en: "Complement C1q: hallmark of tissue-resident and C1Q+ tumour-associated macrophages."
+      fr: "C1q du complément : signature des macrophages résidents et des macrophages associés aux tumeurs C1Q+."
+      de: "Komplement C1q: Kennzeichen gewebsresidenter und C1Q+ tumorassoziierter Makrophagen."
   - canonical: "C1QB"
     aliases: []
     tier: 2
-    note: { en: "Complement C1q: hallmark of tissue-resident and C1Q+ tumour-associated macrophages." }
+    note:
+      en: "Complement C1q: hallmark of tissue-resident and C1Q+ tumour-associated macrophages."
+      fr: "C1q du complément : signature des macrophages résidents et des macrophages associés aux tumeurs C1Q+."
+      de: "Komplement C1q: Kennzeichen gewebsresidenter und C1Q+ tumorassoziierter Makrophagen."
   - canonical: "C1QC"
     aliases: []
     tier: 2
-    note: { en: "Complement C1q: hallmark of tissue-resident and C1Q+ tumour-associated macrophages." }
+    note:
+      en: "Complement C1q: hallmark of tissue-resident and C1Q+ tumour-associated macrophages."
+      fr: "C1q du complément : signature des macrophages résidents et des macrophages associés aux tumeurs C1Q+."
+      de: "Komplement C1q: Kennzeichen gewebsresidenter und C1Q+ tumorassoziierter Makrophagen."
   # --- tier 3: harder to recall; mostly single-cell transcriptomics or subtype-specific markers ---
   - canonical: "FCN1"
     aliases: ["ficolin-1"]
     tier: 3
-    note: { en: "Classical monocyte marker in scRNA-seq; fades as monocytes become macrophages." }
+    note:
+      en: "Classical monocyte marker in scRNA-seq; fades as monocytes become macrophages."
+      fr: "Marqueur des monocytes classiques en scRNA-seq ; s'estompe quand les monocytes deviennent des macrophages."
+      de: "Marker klassischer Monozyten in scRNA-seq; schwindet, wenn Monozyten zu Makrophagen werden."
   - canonical: "MSR1"
     aliases: ["CD204", "SR-A"]
     tier: 3
-    note: { en: "CD204, scavenger receptor A, on macrophages." }
+    note: { en: "CD204, scavenger receptor A, on macrophages.", fr: "CD204, récepteur scavenger A, sur les macrophages.", de: "CD204, Scavenger-Rezeptor A, auf Makrophagen." }
   - canonical: "MARCO"
     aliases: ["SCARA2"]
     tier: 3
-    note: { en: "Scavenger receptor of alveolar, marginal-zone and some tumour-associated macrophages." }
+    note:
+      en: "Scavenger receptor of alveolar, marginal-zone and some tumour-associated macrophages."
+      fr: "Récepteur scavenger des macrophages alvéolaires, de la zone marginale et de certains macrophages associés aux tumeurs."
+      de: "Scavenger-Rezeptor alveolärer, Marginalzonen- und mancher tumorassoziierter Makrophagen."
   - canonical: "APOE"
     aliases: ["apolipoprotein E"]
     tier: 3
-    note: { en: "Lipid-handling TAM and microglia marker in scRNA-seq, but astrocytes and hepatocytes make lots of it too." }
+    note:
+      en: "Lipid-handling TAM and microglia marker in scRNA-seq, but astrocytes and hepatocytes make lots of it too."
+      fr: "Marqueur des TAM et de la microglie qui gèrent les lipides en scRNA-seq, mais les astrocytes et les hépatocytes en produisent aussi beaucoup."
+      de: "Marker lipidverarbeitender TAMs und Mikroglia in scRNA-seq, aber auch Astrozyten und Hepatozyten bilden viel davon."
   - canonical: "FOLR2"
     aliases: ["folate receptor beta"]
     tier: 3
-    note: { en: "Tissue-resident, often perivascular, macrophages (FOLR2+ TAMs)." }
+    note: { en: "Tissue-resident, often perivascular, macrophages (FOLR2+ TAMs).", fr: "Macrophages résidents, souvent périvasculaires (TAM FOLR2+).", de: "Gewebsresidente, oft perivaskuläre Makrophagen (FOLR2+-TAMs)." }
   - canonical: "LYVE1"
     aliases: []
     tier: 3
-    note: { en: "Perivascular resident macrophages, but also lymphatic and liver sinusoidal endothelium." }
+    note:
+      en: "Perivascular resident macrophages, but also lymphatic and liver sinusoidal endothelium."
+      fr: "Macrophages résidents périvasculaires, mais aussi l'endothélium lymphatique et sinusoïdal hépatique."
+      de: "Perivaskuläre gewebsresidente Makrophagen, aber auch Lymph- und Lebersinusoidendothel."
   - canonical: "CD5L"
     aliases: []
     tier: 3
-    note: { en: "Kupffer cells and splenic red pulp macrophages." }
+    note: { en: "Kupffer cells and splenic red pulp macrophages.", fr: "Cellules de Kupffer et macrophages de la pulpe rouge splénique.", de: "Kupffer-Zellen und Makrophagen der roten Milzpulpa." }
   - canonical: "VSIG4"
     aliases: ["CRIg"]
     tier: 3
-    note: { en: "CRIg: Kupffer cells and other tissue-resident macrophages." }
+    note: { en: "CRIg: Kupffer cells and other tissue-resident macrophages.", fr: "CRIg : cellules de Kupffer et autres macrophages résidents.", de: "CRIg: Kupffer-Zellen und andere gewebsresidente Makrophagen." }
   - canonical: "TIMD4"
     aliases: ["TIM-4"]
     tier: 3
-    note: { en: "Long-lived, self-renewing resident macrophages." }
+    note: { en: "Long-lived, self-renewing resident macrophages.", fr: "Macrophages résidents à longue durée de vie, capables d'auto-renouvellement.", de: "Langlebige, sich selbst erneuernde gewebsresidente Makrophagen." }
   - canonical: "MERTK"
     aliases: []
     tier: 3
-    note: { en: "Efferocytosis receptor; with CD64, a classic way to tell macrophages from DCs." }
+    note:
+      en: "Efferocytosis receptor; with CD64, a classic way to tell macrophages from DCs."
+      fr: "Récepteur de l'efférocytose ; avec CD64, un moyen classique de distinguer les macrophages des DC."
+      de: "Efferozytose-Rezeptor; zusammen mit CD64 ein klassischer Weg, Makrophagen von DCs zu unterscheiden."
   - canonical: "P2RY12"
     aliases: ["P2Y12"]
     tier: 3
-    note: { en: "Homeostatic microglia (lost when they activate). Also the platelet ADP receptor." }
+    note:
+      en: "Homeostatic microglia (lost when they activate). Also the platelet ADP receptor."
+      fr: "Microglie homéostatique (perdu lors de son activation). C'est aussi le récepteur plaquettaire de l'ADP."
+      de: "Homöostatische Mikroglia (geht bei ihrer Aktivierung verloren). Auch der ADP-Rezeptor der Thrombozyten."
   - canonical: "TMEM119"
     aliases: []
     tier: 3
-    note: { en: "Tells microglia apart from infiltrating macrophages." }
+    note: { en: "Tells microglia apart from infiltrating macrophages.", fr: "Distingue la microglie des macrophages infiltrants.", de: "Unterscheidet Mikroglia von einwandernden Makrophagen." }
   - canonical: "ANPEP"
     aliases: ["CD13", "aminopeptidase N"]
     tier: 3
-    note: { en: "CD13: pan-myeloid in flow cytometry, but also kidney and gut epithelium and fibroblasts." }
+    note:
+      en: "CD13: pan-myeloid in flow cytometry, but also kidney and gut epithelium and fibroblasts."
+      fr: "CD13 : pan-myéloïde en cytométrie en flux, mais aussi sur l'épithélium rénal et intestinal et les fibroblastes."
+      de: "CD13: pan-myeloisch in der Durchflusszytometrie, aber auch auf Nieren- und Darmepithel und Fibroblasten."
   - canonical: "CD1C"
     aliases: ["BDCA-1"]
     tier: 3
-    note: { en: "BDCA-1: type 2 conventional DCs (cDC2); also some B cells." }
+    note: { en: "BDCA-1: type 2 conventional DCs (cDC2); also some B cells.", fr: "BDCA-1 : DC conventionnelles de type 2 (cDC2) ; aussi certains lymphocytes B.", de: "BDCA-1: konventionelle DCs vom Typ 2 (cDC2); auch manche B-Zellen." }
   - canonical: "CLEC9A"
     aliases: ["DNGR-1", "CD370"]
     tier: 3
-    note: { en: "DNGR-1: cross-presenting cDC1." }
+    note: { en: "DNGR-1: cross-presenting cDC1.", fr: "DNGR-1 : cDC1 à présentation croisée.", de: "DNGR-1: kreuzpräsentierende cDC1." }
   - canonical: "XCR1"
     aliases: []
     tier: 3
-    note: { en: "Marks cDC1 across species." }
+    note: { en: "Marks cDC1 across species.", fr: "Marque les cDC1, de façon conservée entre espèces.", de: "Kennzeichnet cDC1 speziesübergreifend." }
   - canonical: "THBD"
     aliases: ["CD141", "BDCA-3", "thrombomodulin"]
     tier: 3
-    note: { en: "BDCA-3 marks cDC1, but thrombomodulin is also all over the endothelium." }
+    note: { en: "BDCA-3 marks cDC1, but thrombomodulin is also all over the endothelium.", fr: "BDCA-3 marque les cDC1, mais la thrombomoduline est aussi présente sur tout l'endothélium.", de: "BDCA-3 kennzeichnet cDC1, aber Thrombomodulin sitzt auch überall auf dem Endothel." }
   - canonical: "CLEC10A"
     aliases: ["CD301"]
     tier: 3
-    note: { en: "A cDC2 marker." }
+    note: { en: "A cDC2 marker.", fr: "Un marqueur des cDC2.", de: "Ein cDC2-Marker." }
   - canonical: "CD1A"
     aliases: []
     tier: 3
-    note: { en: "Langerhans cells (with langerin); also cortical thymocytes." }
+    note: { en: "Langerhans cells (with langerin); also cortical thymocytes.", fr: "Cellules de Langerhans (avec la langérine) ; aussi les thymocytes corticaux.", de: "Langerhans-Zellen (mit Langerin); auch kortikale Thymozyten." }
   - canonical: "CD207"
     aliases: ["langerin"]
     tier: 3
-    note: { en: "Langerhans cells of the epidermis." }
+    note: { en: "Langerhans cells of the epidermis.", fr: "Cellules de Langerhans de l'épiderme.", de: "Langerhans-Zellen der Epidermis." }
   - canonical: "LAMP3"
     aliases: ["DC-LAMP", "CD208"]
     tier: 3
-    note: { en: "Mature, migratory 'mregDCs', e.g. in tumours and lymph nodes." }
+    note: { en: "Mature, migratory 'mregDCs', e.g. in tumours and lymph nodes.", fr: "« mregDC » matures et migratoires, p. ex. dans les tumeurs et les ganglions lymphatiques.", de: "Reife, migratorische „mregDCs“, z. B. in Tumoren und Lymphknoten." }
   - canonical: "FCER1A"
     aliases: ["FcεRIα", "FceRIa"]
     tier: 3
-    note: { en: "High-affinity IgE receptor alpha: mast cells, basophils and cDC2." }
+    note: { en: "High-affinity IgE receptor alpha: mast cells, basophils and cDC2.", fr: "Chaîne alpha du récepteur de haute affinité des IgE : mastocytes, basophiles et cDC2.", de: "Alpha-Kette des hochaffinen IgE-Rezeptors: Mastzellen, Basophile und cDC2." }
   - canonical: "FCGR3B"
     aliases: ["CD16b", "FcγRIIIb", "FcgRIIIb"]
     tier: 3
-    note: { en: "The neutrophil CD16 isoform (GPI-anchored)." }
+    note: { en: "The neutrophil CD16 isoform (GPI-anchored).", fr: "L'isoforme de CD16 des neutrophiles (ancrée par GPI).", de: "Die CD16-Isoform der Neutrophilen (GPI-verankert)." }
   - canonical: "ELANE"
     aliases: ["neutrophil elastase", "ELA2"]
     tier: 3
-    note: { en: "Neutrophil elastase; its transcripts peak in immature neutrophils (promyelocytes)." }
+    names: { fr: ["ELANE", "élastase neutrophile", "élastase des neutrophiles"], de: ["ELANE", "Neutrophilen-Elastase", "neutrophile Elastase"] }
+    note:
+      en: "Neutrophil elastase; its transcripts peak in immature neutrophils (promyelocytes)."
+      fr: "Élastase neutrophile ; ses transcrits culminent dans les neutrophiles immatures (promyélocytes)."
+      de: "Neutrophilen-Elastase; ihre Transkripte erreichen in unreifen Neutrophilen (Promyelozyten) ihr Maximum."
   - canonical: "CXCR2"
     aliases: ["CD182", "IL8RB"]
     tier: 3
-    note: { en: "IL-8 receptor that drives neutrophil recruitment." }
+    note: { en: "IL-8 receptor that drives neutrophil recruitment.", fr: "Récepteur de l'IL-8 qui pilote le recrutement des neutrophiles.", de: "IL-8-Rezeptor, der die Rekrutierung von Neutrophilen steuert." }
   - canonical: "CSF3R"
     aliases: ["CD114", "G-CSFR"]
     tier: 3
-    note: { en: "G-CSF receptor on neutrophils." }
+    note: { en: "G-CSF receptor on neutrophils.", fr: "Récepteur du G-CSF sur les neutrophiles.", de: "G-CSF-Rezeptor auf Neutrophilen." }
   - canonical: "LTF"
     aliases: ["lactoferrin"]
     tier: 3
-    note: { en: "Secondary-granule protein; transcripts peak in immature neutrophils. Also secreted by glandular epithelia." }
+    note:
+      en: "Secondary-granule protein; transcripts peak in immature neutrophils. Also secreted by glandular epithelia."
+      fr: "Protéine des granules secondaires ; ses transcrits culminent dans les neutrophiles immatures. Aussi sécrétée par les épithéliums glandulaires."
+      de: "Protein der sekundären Granula; die Transkripte erreichen in unreifen Neutrophilen ihr Maximum. Wird auch von Drüsenepithelien sezerniert."
   - canonical: "CD177"
     aliases: ["NB1"]
     tier: 3
-    note: { en: "Marks a neutrophil subset." }
+    note: { en: "Marks a neutrophil subset.", fr: "Marque une sous-population de neutrophiles.", de: "Kennzeichnet eine Subpopulation der Neutrophilen." }
   - canonical: "OLR1"
     aliases: ["LOX-1"]
     tier: 3
-    note: { en: "LOX-1: proposed marker of PMN-MDSCs in human cancer; also on endothelium." }
+    note: { en: "LOX-1: proposed marker of PMN-MDSCs in human cancer; also on endothelium.", fr: "LOX-1 : marqueur proposé des PMN-MDSC dans les cancers humains ; aussi sur l'endothélium.", de: "LOX-1: vorgeschlagener Marker für PMN-MDSCs bei Krebs des Menschen; auch auf Endothel." }
   - canonical: "TPSB2"
     aliases: []
     tier: 3
-    note: { en: "Second tryptase gene, co-expressed with TPSAB1 in mast cells." }
+    note: { en: "Second tryptase gene, co-expressed with TPSAB1 in mast cells.", fr: "Second gène de tryptase, coexprimé avec TPSAB1 dans les mastocytes.", de: "Zweites Tryptase-Gen, in Mastzellen mit TPSAB1 koexprimiert." }
   - canonical: "CPA3"
     aliases: ["carboxypeptidase A3"]
     tier: 3
-    note: { en: "Mast cell carboxypeptidase; basophils have a little too." }
+    note: { en: "Mast cell carboxypeptidase; basophils have a little too.", fr: "Carboxypeptidase mastocytaire ; les basophiles en ont aussi un peu.", de: "Mastzell-Carboxypeptidase; Basophile haben auch etwas davon." }
   - canonical: "CMA1"
     aliases: ["chymase"]
     tier: 3
-    note: { en: "Chymase marks connective-tissue-type (MC-TC) mast cells." }
+    note: { en: "Chymase marks connective-tissue-type (MC-TC) mast cells.", fr: "La chymase marque les mastocytes de type conjonctif (MC-TC).", de: "Chymase kennzeichnet Mastzellen vom Bindegewebstyp (MC-TC)." }
   - canonical: "MS4A2"
     aliases: ["FcεRIβ", "FCER1B", "FceRIb"]
     tier: 3
-    note: { en: "FcεRI beta chain: mast cells and basophils." }
+    note: { en: "FcεRI beta chain: mast cells and basophils.", fr: "Chaîne bêta du FcεRI : mastocytes et basophiles.", de: "Beta-Kette von FcεRI: Mastzellen und Basophile." }
   - canonical: "HDC"
     aliases: ["histidine decarboxylase"]
     tier: 3
-    note: { en: "Makes histamine: mast cells and basophils." }
+    note: { en: "Makes histamine: mast cells and basophils.", fr: "Produit l'histamine : mastocytes et basophiles.", de: "Bildet Histamin: Mastzellen und Basophile." }
   - canonical: "ENPP3"
     aliases: ["CD203c"]
     tier: 3
-    note: { en: "CD203c: basophils and mast cells, up on activation." }
+    note: { en: "CD203c: basophils and mast cells, up on activation.", fr: "CD203c : basophiles et mastocytes, augmenté lors de l'activation.", de: "CD203c: Basophile und Mastzellen, bei Aktivierung hochreguliert." }
   - canonical: "SIGLEC8"
     aliases: []
     tier: 3
-    note: { en: "Eosinophils, plus mast cells and basophils." }
+    note: { en: "Eosinophils, plus mast cells and basophils.", fr: "Éosinophiles, ainsi que mastocytes et basophiles.", de: "Eosinophile sowie Mastzellen und Basophile." }
   - canonical: "CLC"
     aliases: ["galectin-10", "Charcot-Leyden crystal protein"]
     tier: 3
-    note: { en: "Galectin-10: eosinophils and basophils (and some Tregs)." }
+    note: { en: "Galectin-10: eosinophils and basophils (and some Tregs).", fr: "Galectine-10 : éosinophiles et basophiles (et certains Treg).", de: "Galectin-10: Eosinophile und Basophile (und manche Tregs)." }
   - canonical: "EPX"
     aliases: ["eosinophil peroxidase"]
     tier: 3
-    note: { en: "Eosinophil granule enzyme." }
+    names: { fr: ["EPX", "peroxydase des éosinophiles"], de: ["EPX", "eosinophile Peroxidase"] }
+    note: { en: "Eosinophil granule enzyme.", fr: "Enzyme des granules des éosinophiles.", de: "Enzym der Eosinophilen-Granula." }
   - canonical: "PRG2"
     aliases: ["major basic protein"]
     tier: 3
-    note: { en: "Major basic protein, an eosinophil granule protein." }
+    names: { fr: ["PRG2", "protéine basique majeure"] }
+    note: { en: "Major basic protein, an eosinophil granule protein.", fr: "Protéine basique majeure, une protéine des granules des éosinophiles.", de: "Major Basic Protein, ein Granulaprotein der Eosinophilen." }
   - canonical: "IL5RA"
     aliases: ["CD125"]
     tier: 3
-    note: { en: "IL-5 receptor alpha: eosinophils and basophils." }
+    note: { en: "IL-5 receptor alpha: eosinophils and basophils.", fr: "Chaîne alpha du récepteur de l'IL-5 : éosinophiles et basophiles.", de: "Alpha-Kette des IL-5-Rezeptors: Eosinophile und Basophile." }
   - canonical: "CCR3"
     aliases: ["CD193"]
     tier: 3
-    note: { en: "Eotaxin receptor: eosinophils, basophils and some Th2 cells." }
+    note: { en: "Eotaxin receptor: eosinophils, basophils and some Th2 cells.", fr: "Récepteur de l'éotaxine : éosinophiles, basophiles et certains lymphocytes Th2.", de: "Eotaxin-Rezeptor: Eosinophile, Basophile und manche Th2-Zellen." }
 wrong:
   - text: "PTPRC"
     aliases: ["CD45", "LCA"]
-    note: { en: "CD45 is on all leukocytes, so it is not specific to myeloid cells." }
+    note: { en: "CD45 is on all leukocytes, so it is not specific to myeloid cells.", fr: "CD45 est présent sur tous les leucocytes, il n'est donc pas spécifique des cellules myéloïdes.", de: "CD45 sitzt auf allen Leukozyten und ist daher nicht spezifisch für myeloische Zellen." }
   - text: "CD3E"
     aliases: ["CD3", "CD3e"]
-    note: { en: "That's the T-cell marker! Myeloid cells don't carry the CD3 complex." }
+    note: { en: "That's the T-cell marker! Myeloid cells don't carry the CD3 complex.", fr: "Ça, c'est le marqueur des lymphocytes T ! Les cellules myéloïdes ne portent pas le complexe CD3.", de: "Das ist der T-Zell-Marker! Myeloische Zellen tragen keinen CD3-Komplex." }
   - text: "CD19"
     aliases: []
-    note: { en: "A B-cell marker." }
+    note: { en: "A B-cell marker.", fr: "Un marqueur des lymphocytes B.", de: "Ein B-Zell-Marker." }
   - text: "MS4A1"
     aliases: ["CD20"]
-    note: { en: "CD20 is a B-cell marker." }
+    note: { en: "CD20 is a B-cell marker.", fr: "CD20 est un marqueur des lymphocytes B.", de: "CD20 ist ein B-Zell-Marker." }
   - text: "pan-cytokeratin"
     aliases: ["pan-CK", "panCK", "cytokeratin", "AE1/AE3"]
-    note: { en: "Cytokeratins mark epithelial and tumour cells: the usual tumour channel in spatial panels, not a myeloid marker." }
+    names: { fr: ["pan-cytokératine", "cytokératine"], de: ["Pan-Zytokeratin", "Zytokeratin"] }
+    note:
+      en: "Cytokeratins mark epithelial and tumour cells: the usual tumour channel in spatial panels, not a myeloid marker."
+      fr: "Les cytokératines marquent les cellules épithéliales et tumorales : c'est le canal tumeur habituel des panels spatiaux, pas un marqueur myéloïde."
+      de: "Zytokeratine markieren Epithel- und Tumorzellen: der übliche Tumorkanal in räumlichen Panels, kein myeloischer Marker."
 reveal:
   en: "Myeloid cells include monocytes, macrophages, dendritic cells, granulocytes and mast cells. Tiers follow how readily a marker comes to mind, guided by how often it appears in tissue panels: CD68, CD163, CD14, CD11b, CD11c and CD206 are common in multiplex immunofluorescence and imaging mass cytometry panels, while the rarest answers mostly come from single-cell transcriptomics or subtype-specific work. Few markers are exclusive, so panels combine several, such as CD68 with CD163, or CD14 with CD16."
+  fr: "Les cellules myéloïdes comprennent les monocytes, les macrophages, les cellules dendritiques, les granulocytes et les mastocytes. Les niveaux de rareté suivent la facilité avec laquelle un marqueur vient à l'esprit, guidés par sa fréquence dans les panels tissulaires : CD68, CD163, CD14, CD11b, CD11c et CD206 sont courants dans les panels d'immunofluorescence multiplexe et de cytométrie de masse par imagerie, tandis que les réponses les plus rares viennent surtout de la transcriptomique single-cell ou de travaux centrés sur un sous-type. Peu de marqueurs sont exclusifs, donc les panels en combinent plusieurs, comme CD68 avec CD163, ou CD14 avec CD16."
+  de: "Zu den myeloischen Zellen gehören Monozyten, Makrophagen, dendritische Zellen, Granulozyten und Mastzellen. Die Seltenheitsstufen richten sich danach, wie leicht einem ein Marker einfällt, orientiert daran, wie oft er in Gewebepanels vorkommt: CD68, CD163, CD14, CD11b, CD11c und CD206 sind in Panels für Multiplex-Immunfluoreszenz und bildgebende Massenzytometrie üblich, während die seltensten Antworten meist aus der Single-Cell-Transkriptomik oder subtypspezifischen Arbeiten stammen. Nur wenige Marker sind exklusiv, daher kombinieren Panels mehrere, etwa CD68 mit CD163 oder CD14 mit CD16."
 sources:
   - kind: database
     label: "HGNC: approved symbols, alias and previous symbols (CC0), fetched 2026-12-04"
@@ -421,3 +521,6 @@ review:
     Borregaard 2016); DOIs checked on Crossref. The set is not fully closed: valid markers outside the
     list score as "not recognised". The group should decide whether that is acceptable for a Name it
     round or whether to extend the list.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

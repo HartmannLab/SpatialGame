@@ -7,69 +7,113 @@ status: draft
 topics: [computational-methods, spatial-statistics]
 prompt:
   en: "Which of these analyses use the spatial coordinates in their computation?"
+  fr: "Lesquelles de ces analyses utilisent les coordonnées spatiales dans leur calcul ?"
+  de: "Welche dieser Analysen verwenden die räumlichen Koordinaten in ihrer Berechnung?"
 candidates:
   - id: svg
-    label: { en: "Spatially variable genes (e.g. SpatialDE, SPARK)" }
+    label: { en: "Spatially variable genes (e.g. SpatialDE, SPARK)", fr: "Gènes spatialement variables (p. ex. SpatialDE, SPARK)", de: "Räumlich variable Gene (z. B. SpatialDE, SPARK)" }
     valid: true
     tier: 1
-    note: { en: "Tests whether a gene's expression depends on location, through spatial covariance kernels or similar models." }
+    note:
+      en: "Tests whether a gene's expression depends on location, through spatial covariance kernels or similar models."
+      fr: "Teste si l'expression d'un gène dépend de la position, au moyen de noyaux de covariance spatiale ou de modèles similaires."
+      de: "Testet, ob die Expression eines Gens vom Ort abhängt, über räumliche Kovarianzkerne oder ähnliche Modelle."
   - id: nhood-enrichment
-    label: { en: "Neighbourhood enrichment between cell types" }
+    label:
+      en: "Neighbourhood enrichment: permutation test on a spatial neighbour graph (e.g. histoCAT, Squidpy)"
+      fr: "Enrichissement de voisinage : test de permutation sur un graphe de voisinage spatial (p. ex. histoCAT, Squidpy)"
+      de: "Nachbarschaftsanreicherung: Permutationstest auf einem räumlichen Nachbarschaftsgraphen (z. B. histoCAT, Squidpy)"
     valid: true
     tier: 1
-    note: { en: "Counts how often cell types touch on a spatial neighbour graph, against label permutations." }
+    note:
+      en: "The graph links cells that touch, are among each other's nearest neighbours or lie within a set radius in the tissue, all from the coordinates or cell outlines; the test counts how often two cell types are linked, against label permutations."
+      fr: "Le graphe relie les cellules qui se touchent, qui comptent parmi les plus proches voisines l'une de l'autre ou qui se trouvent dans un rayon donné dans le tissu, le tout à partir des coordonnées ou des contours cellulaires ; le test compte combien de fois deux types cellulaires sont reliés, par rapport à des permutations des étiquettes."
+      de: "Der Graph verbindet Zellen, die sich berühren, gegenseitig zu den nächsten Nachbarn gehören oder im Gewebe innerhalb eines festen Radius liegen, alles anhand der Koordinaten oder Zellumrisse; der Test zählt, wie oft zwei Zelltypen verbunden sind, im Vergleich zu Label-Permutationen."
   - id: co-occurrence
-    label: { en: "Cell-type co-occurrence across distances" }
+    label: { en: "Cell-type co-occurrence as a function of distance", fr: "Co-occurrence de types cellulaires en fonction de la distance", de: "Kookkurrenz von Zelltypen in Abhängigkeit vom Abstand" }
     valid: true
     tier: 1
-    note: { en: "How likely two cell types are to be found together as the distance between them grows." }
+    note:
+      en: "How likely two cell types are to be found together as the distance between them grows."
+      fr: "La probabilité de trouver deux types cellulaires ensemble à mesure que la distance entre eux augmente."
+      de: "Wie wahrscheinlich zwei Zelltypen zusammen vorkommen, wenn der Abstand zwischen ihnen wächst."
   - id: morans-i
-    label: { en: "Moran's I" }
+    label: { en: "Moran's I of gene expression across the tissue", fr: "I de Moran de l'expression génique à travers le tissu", de: "Morans I der Genexpression über das Gewebe" }
     valid: true
     tier: 1
-    note: { en: "Global spatial autocorrelation: needs a spatial weights matrix built from the coordinates. Often used to rank spatially variable genes." }
+    note:
+      en: "Global spatial autocorrelation: needs a spatial weights matrix built from the coordinates. Often used to rank spatially variable genes. The same statistic on an expression kNN graph (as in Monocle 3's graph_test) would not use them."
+      fr: "Autocorrélation spatiale globale : nécessite une matrice de poids spatiaux construite à partir des coordonnées. Souvent utilisé pour classer les gènes spatialement variables. La même statistique sur un graphe kNN d'expression (comme dans graph_test de Monocle 3) ne les utiliserait pas."
+      de: "Globale räumliche Autokorrelation: braucht eine räumliche Gewichtsmatrix aus den Koordinaten. Oft genutzt, um räumlich variable Gene zu ranken. Dieselbe Statistik auf einem Expressions-kNN-Graphen (wie in graph_test von Monocle 3) würde sie nicht nutzen."
   - id: ripleys-k
-    label: { en: "Ripley's K (or L) function" }
+    label: { en: "Ripley's K (or L) function", fr: "Fonction K (ou L) de Ripley", de: "Ripleys K- (oder L-)Funktion" }
     valid: true
     tier: 2
-    note: { en: "Point-pattern statistic: are cells of a type clustered, random or dispersed at each radius?" }
+    note:
+      en: "Point-pattern statistic: are cells of a type clustered, random or dispersed at each radius?"
+      fr: "Statistique de processus ponctuel : les cellules d'un type sont-elles agrégées, aléatoires ou dispersées à chaque rayon ?"
+      de: "Punktmuster-Statistik: Sind Zellen eines Typs bei jedem Radius geclustert, zufällig oder dispers verteilt?"
   - id: spatial-domains
-    label: { en: "Spatial domains with neighbour smoothing (e.g. BANKSY)" }
+    label: { en: "Spatial domains with neighbour smoothing (e.g. BANKSY)", fr: "Domaines spatiaux avec lissage par les voisins (p. ex. BANKSY)", de: "Räumliche Domänen mit Nachbarglättung (z. B. BANKSY)" }
     valid: true
     tier: 2
-    note: { en: "BayesSpace, BANKSY and similar tools borrow information from neighbouring spots or cells, so domains are spatially coherent." }
+    note:
+      en: "BayesSpace, BANKSY and similar tools borrow information from neighbouring spots or cells, so domains are spatially coherent."
+      fr: "BayesSpace, BANKSY et des outils similaires empruntent de l'information aux spots ou cellules voisins, si bien que les domaines sont spatialement cohérents."
+      de: "BayesSpace, BANKSY und ähnliche Tools leihen sich Information von benachbarten Spots oder Zellen, sodass die Domänen räumlich zusammenhängend sind."
   - id: spatial-ccc
-    label: { en: "Optimal-transport cell–cell communication (e.g. COMMOT)" }
+    label: { en: "Optimal-transport cell–cell communication (e.g. COMMOT)", fr: "Communication cellule–cellule par transport optimal (p. ex. COMMOT)", de: "Zell-Zell-Kommunikation per Optimal Transport (z. B. COMMOT)" }
     valid: true
     tier: 3
-    note: { en: "Ligand–receptor signalling is only allowed, or weighted, within a distance limit, using optimal transport over the coordinates." }
+    note:
+      en: "Ligand–receptor signalling is only allowed, or weighted, within a distance limit, using optimal transport over the coordinates."
+      fr: "La signalisation ligand–récepteur n'est autorisée, ou pondérée, qu'en deçà d'une distance limite, par transport optimal sur les coordonnées."
+      de: "Ligand-Rezeptor-Signale sind nur innerhalb einer Distanzgrenze erlaubt oder gewichtet, per Optimal Transport über die Koordinaten."
   - id: getis-ord
-    label: { en: "Getis–Ord Gi* hotspots" }
+    label: { en: "Getis–Ord Gi* hotspots", fr: "Hotspots Gi* de Getis–Ord", de: "Getis-Ord-Gi*-Hotspots" }
     valid: true
     tier: 3
-    note: { en: "A local statistic from geography: is a value higher around this location than expected? Needs spatial weights." }
+    note:
+      en: "A local statistic from geography: is a value higher around this location than expected? Needs spatial weights."
+      fr: "Une statistique locale issue de la géographie : une valeur est-elle plus élevée qu'attendu autour de cette position ? Nécessite des poids spatiaux."
+      de: "Eine lokale Statistik aus der Geografie: Ist ein Wert um diesen Ort höher als erwartet? Braucht räumliche Gewichte."
   - id: hvg
-    label: { en: "Highly variable gene selection" }
+    label: { en: "Highly variable gene selection", fr: "Sélection des gènes hautement variables", de: "Auswahl hochvariabler Gene" }
     valid: false
-    note: { en: "Variance across spots or cells, ignoring where they are. A gene can be highly variable with no spatial pattern at all." }
+    note:
+      en: "Variance across spots or cells, ignoring where they are. A gene can be highly variable with no spatial pattern at all."
+      fr: "La variance entre spots ou cellules, sans tenir compte de leur position. Un gène peut être hautement variable sans aucun motif spatial."
+      de: "Varianz über Spots oder Zellen, ohne Rücksicht darauf, wo sie liegen. Ein Gen kann hochvariabel sein, ganz ohne räumliches Muster."
   - id: leiden-expression
-    label: { en: "Leiden clustering on an expression kNN graph" }
+    label: { en: "Leiden clustering on an expression kNN graph", fr: "Clustering de Leiden sur un graphe kNN d'expression", de: "Leiden-Clustering auf einem Expressions-kNN-Graphen" }
     valid: false
-    note: { en: "The neighbours are in expression (PCA) space, not in the tissue. Clusters can be plotted on the tissue afterwards, but space plays no part in the computation." }
+    note:
+      en: "The neighbours are in expression (PCA) space, not in the tissue. Clusters can be plotted on the tissue afterwards, but space plays no part in the computation."
+      fr: "Les voisins sont dans l'espace d'expression (ACP), pas dans le tissu. On peut ensuite projeter les clusters sur le tissu, mais l'espace ne joue aucun rôle dans le calcul."
+      de: "Die Nachbarn liegen im Expressionsraum (PCA), nicht im Gewebe. Cluster lassen sich danach auf dem Gewebe darstellen, aber der Raum spielt bei der Berechnung keine Rolle."
   - id: wilcoxon-de
-    label: { en: "Differential expression between clusters (Wilcoxon)" }
+    label: { en: "Differential expression between clusters (Wilcoxon)", fr: "Expression différentielle entre clusters (Wilcoxon)", de: "Differenzielle Expression zwischen Clustern (Wilcoxon)" }
     valid: false
-    note: { en: "Compares groups of spots or cells, wherever they sit." }
+    note: { en: "Compares groups of spots or cells, wherever they sit.", fr: "Compare des groupes de spots ou de cellules, où qu'ils se trouvent.", de: "Vergleicht Gruppen von Spots oder Zellen, egal wo sie liegen." }
   - id: nonspatial-deconv
-    label: { en: "Spot deconvolution with RCTD or SPOTlight" }
+    label: { en: "Spot deconvolution with RCTD or SPOTlight", fr: "Déconvolution des spots avec RCTD ou SPOTlight", de: "Spot-Dekonvolution mit RCTD oder SPOTlight" }
     valid: false
-    note: { en: "Both estimate each spot's mixture on its own (RCTD stores the coordinates but does not use them to deconvolve); spatially aware deconvolution (e.g. CARD) was developed precisely to add neighbourhood information." }
+    note:
+      en: "Both estimate each spot's mixture on its own (RCTD stores the coordinates but does not use them to deconvolve); spatially aware deconvolution (e.g. CARD) was developed precisely to add neighbourhood information."
+      fr: "Les deux estiment le mélange de chaque spot isolément (RCTD stocke les coordonnées mais ne s'en sert pas pour la déconvolution) ; la déconvolution spatialement informée (p. ex. CARD) a justement été développée pour ajouter l'information de voisinage."
+      de: "Beide schätzen die Mischung jedes Spots für sich (RCTD speichert die Koordinaten, nutzt sie aber nicht zur Dekonvolution); räumlich informierte Dekonvolution (z. B. CARD) wurde gerade entwickelt, um Nachbarschaftsinformation einzubeziehen."
 reveal:
-  en: "Many spatial analyses are single-cell analyses run on spatial data, and never look at the coordinates. Spatially variable genes, autocorrelation (Moran's I, Gi*), point patterns (Ripley's K), neighbourhood statistics, smoothed domains and distance-limited communication are the ones that do."
+  en: "Many spatial analyses are single-cell analyses run on spatial data, and never look at the coordinates. The question is where the neighbours come from: the tissue, or expression space. Spatially variable genes, autocorrelation across the tissue (Moran's I, Gi*), point patterns (Ripley's K), enrichment and co-occurrence on spatial neighbours, smoothed domains and distance-limited communication are the ones that use the coordinates."
+  fr: "Beaucoup d'analyses spatiales sont des analyses single-cell appliquées à des données spatiales, qui ne regardent jamais les coordonnées. La question est de savoir d'où viennent les voisins : du tissu ou de l'espace d'expression. Les gènes spatialement variables, l'autocorrélation à travers le tissu (I de Moran, Gi*), les processus ponctuels (K de Ripley), l'enrichissement et la co-occurrence sur des voisins spatiaux, les domaines lissés et la communication limitée par la distance sont celles qui utilisent les coordonnées."
+  de: "Viele räumliche Analysen sind Single-Cell-Analysen, die auf räumliche Daten angewandt werden und nie auf die Koordinaten schauen. Die Frage ist, woher die Nachbarn kommen: aus dem Gewebe oder aus dem Expressionsraum. Räumlich variable Gene, Autokorrelation über das Gewebe (Morans I, Gi*), Punktmuster (Ripleys K), Anreicherung und Kookkurrenz auf räumlichen Nachbarn, geglättete Domänen und distanzbegrenzte Kommunikation sind diejenigen, die die Koordinaten nutzen."
 sources:
   - kind: literature
     label: "Palla et al. (2022) Squidpy: a scalable framework for spatial omics analysis. Nat Methods 19:171-178"
     url: "https://doi.org/10.1038/s41592-021-01358-2"
+  - kind: literature
+    label: "Schapiro et al. (2017) histoCAT: analysis of cell phenotypes and interactions in multiplex image cytometry data. Nat Methods 14:873-876"
+    url: "https://doi.org/10.1038/nmeth.4391"
+    note: "Neighbourhood analysis: permutation test of cell-type interactions between neighbouring cells in the tissue"
   - kind: literature
     label: "Svensson, Teichmann & Stegle (2018) SpatialDE: identification of spatially variable genes. Nat Methods 15:343-346"
     url: "https://doi.org/10.1038/nmeth.4636"
@@ -79,6 +123,12 @@ sources:
   - kind: literature
     label: "Moran (1950) Notes on continuous stochastic phenomena. Biometrika 37:17-23"
     url: "https://doi.org/10.1093/biomet/37.1-2.17"
+  - kind: website
+    label: "Monocle 3 documentation: differential expression, graph_test() (Moran's I on a cell kNN graph, not spatial coordinates)"
+    url: "https://cole-trapnell-lab.github.io/monocle3/docs/differential/"
+  - kind: literature
+    label: "Cao et al. (2019) The single-cell transcriptional landscape of mammalian organogenesis (Monocle 3). Nature 566:496-502"
+    url: "https://doi.org/10.1038/s41586-019-0969-x"
   - kind: literature
     label: "Ripley (1977) Modelling spatial patterns. J R Stat Soc B 39:172-192"
     url: "https://doi.org/10.1111/j.2517-6161.1977.tb01615.x"
@@ -134,3 +184,22 @@ review:
     says so. The communication candidate is now "Optimal-transport cell–cell communication
     (e.g. COMMOT)", so the label no longer gives away the distance constraint; it stays tier 3.
     Moran's I moved to tier 1 (nit). Tiers now 4×1, 2×2, 2×3 (weights 40+50+100).
+    Expert feedback (2026-12-06): "Neighbourhood enrichment between cell types" was too generic: it
+    could mean local cell-type composition (e.g. of a small sample or field of view) computed
+    without the coordinates. The label is now "Neighbourhood enrichment: permutation test on a
+    spatial neighbour graph (e.g. histoCAT, Squidpy)", mirroring the Leiden decoy's "expression kNN
+    graph"; histoCAT (Schapiro et al. 2017) added as a source. Same check on the other candidates:
+    Moran's I alone was ambiguous in the same way, because Monocle 3's graph_test computes it on a
+    kNN graph of cells, not on the tissue (documentation and Cao et al. 2019 added), so the label
+    is now "Moran's I of gene expression across the tissue" and the note mentions the non-spatial
+    use. Co-occurrence now reads "as a function of distance" instead of "across distances", so it
+    cannot be read as co-occurrence within the same sample. Left as they were: SVGs (spatial by
+    definition), Ripley's K (a point-pattern statistic on coordinates), spatial domains (the
+    BANKSY example fixes the meaning of "neighbour"), COMMOT (transport cost is spatial distance)
+    and Gi* (defined on distance; adding "in the tissue" would give away a tier-3 answer). Decoys
+    unchanged and still firmly coordinate-free. Trade-off: the tier-1 labels now say outright that
+    they are spatial, so the round leans on the tier-2/3 answers and the deconvolution decoy.
+    Reveal now states the test (neighbours in the tissue or in expression space). Tiers unchanged.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

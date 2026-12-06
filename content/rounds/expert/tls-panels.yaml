@@ -9,97 +9,151 @@ status: draft
 topics: [immunology, histology, cancer]
 prompt:
   en: "Human tissue sections stained with H&E: haematoxylin colours nuclei purple-blue, eosin colours cytoplasm and stroma pink. Which panels show a tertiary lymphoid structure (TLS)?"
+  fr: "Coupes de tissu humain colorées en HE : l'hématoxyline colore les noyaux en violet-bleu, l'éosine colore le cytoplasme et le stroma en rose. Quelles images montrent une structure lymphoïde tertiaire (TLS) ?"
+  de: "Menschliche Gewebeschnitte in HE-Färbung: Hämatoxylin färbt Zellkerne violett-blau, Eosin färbt Zytoplasma und Stroma rosa. Welche Bilder zeigen eine tertiäre lymphoide Struktur (TLS)?"
 prompt_note:
   en: "Lymphocytes are small round cells with a dark nucleus and almost no cytoplasm; packed together they form dark purple sheets."
+  fr: "Les lymphocytes sont de petites cellules rondes au noyau sombre, presque sans cytoplasme ; serrés les uns contre les autres, ils forment des nappes violet foncé."
+  de: "Lymphozyten sind kleine runde Zellen mit dunklem Kern und kaum Zytoplasma; dicht gepackt bilden sie dunkelviolette Flächen."
 candidates:
   # --- valid: TLS at different maturation stages ---
   - id: tls-secondary-follicle
     image:
       src: tls-panels/tls-secondary-follicle.jpg
-      alt: { en: "H&E micrograph: an oval, sharply bounded cluster of densely packed small dark cells with a paler centre of larger cells, lying in pink fibrous tissue." }
+      alt:
+        en: "H&E micrograph: an oval, sharply bounded cluster of densely packed small dark cells with a paler centre of larger cells, lying in pink fibrous tissue."
+        fr: "Micrographie HE : un amas ovale, nettement délimité, de petites cellules sombres très serrées, avec un centre plus pâle fait de cellules plus grandes, dans un tissu fibreux rose."
+        de: "HE-Mikroskopiebild: ein ovaler, scharf begrenzter Haufen dicht gepackter kleiner dunkler Zellen mit einem helleren Zentrum aus größeren Zellen, in rosa faserigem Gewebe."
       credit: "Hayashi Y et al. (2023) Br J Cancer 128:2175, Fig. 1b, CC BY 4.0 (cropped and resized)"
       license: CC-BY-4.0
       source_url: "https://doi.org/10.1038/s41416-023-02235-9"
       modified: true
     valid: true
     tier: 1
-    note: { en: "Secondary follicle-like TLS next to an oesophageal squamous cell carcinoma: a round follicle with a pale germinal centre of larger cells, ringed by small lymphocytes (the authors confirmed CD21+ and CD23+ follicular dendritic cell networks)." }
+    note:
+      en: "Secondary follicle-like TLS next to an oesophageal squamous cell carcinoma: a round follicle with a pale germinal centre of larger cells, ringed by small lymphocytes (the authors confirmed CD21+ and CD23+ follicular dendritic cell networks)."
+      fr: "TLS de type follicule secondaire à côté d'un carcinome épidermoïde de l'œsophage : un follicule rond avec un centre germinatif pâle fait de cellules plus grandes, entouré de petits lymphocytes (les auteurs ont confirmé des réseaux de cellules dendritiques folliculaires CD21+ et CD23+)."
+      de: "Sekundärfollikel-artige TLS neben einem Plattenepithelkarzinom des Ösophagus: ein runder Follikel mit hellem Keimzentrum aus größeren Zellen, umringt von kleinen Lymphozyten (die Autoren bestätigten CD21+ und CD23+ Netzwerke follikulärer dendritischer Zellen)."
   - id: tls-crohn-like
     image:
       src: tls-panels/tls-crohn-like.jpg
-      alt: { en: "H&E micrograph at lower magnification: an elongated oval aggregate of dark purple small cells with a paler centre, set in bands of pink fibrous tissue, with a second smaller aggregate at the top right." }
+      alt:
+        en: "H&E micrograph at lower magnification: an elongated oval aggregate of dark purple small cells with a paler centre, set in bands of pink fibrous tissue, with a second smaller aggregate at the top right."
+        fr: "Micrographie HE à plus faible grossissement : un agrégat ovale allongé de petites cellules violet foncé avec un centre plus pâle, au sein de bandes de tissu fibreux rose, avec un second agrégat plus petit en haut à droite."
+        de: "HE-Mikroskopiebild bei geringerer Vergrößerung: ein länglich-ovales Aggregat kleiner dunkelvioletter Zellen mit hellerem Zentrum, eingebettet in Bänder aus rosa faserigem Gewebe, mit einem zweiten, kleineren Aggregat oben rechts."
       credit: "Nephron, \"Peritumour lymphocytic response - low mag\", CC BY-SA 3.0, via Wikimedia Commons (cropped and resized; this adaptation is CC BY-SA 3.0)"
       license: CC-BY-SA-3.0
       source_url: "https://commons.wikimedia.org/wiki/File:Peritumour_lymphocytic_response_-_low_mag.jpg"
       modified: true
     valid: true
     tier: 2
-    note: { en: "Crohn's-like lymphoid reaction beyond the invasive edge of a colorectal carcinoma: discrete lymphoid aggregates, here one with a pale germinal-centre-like core. These aggregates are TLS." }
+    note:
+      en: "Crohn's-like lymphoid reaction beyond the invasive edge of a colorectal carcinoma: discrete lymphoid aggregates, here one with a pale germinal-centre-like core. These aggregates are TLS."
+      fr: "Réaction lymphoïde de type Crohn au-delà du front d'invasion d'un carcinome colorectal : des agrégats lymphoïdes distincts, ici l'un avec un cœur pâle évoquant un centre germinatif. Ces agrégats sont des TLS."
+      de: "Crohn-ähnliche lymphoide Reaktion jenseits der Invasionsfront eines kolorektalen Karzinoms: abgegrenzte lymphoide Aggregate, hier eines mit hellem, keimzentrumsartigem Kern. Diese Aggregate sind TLS."
   - id: tls-primary-follicle
     image:
       src: tls-panels/tls-primary-follicle.jpg
-      alt: { en: "H&E micrograph: a dense, roughly round cluster of small dark purple cells in the middle of pink stroma, without a paler centre." }
+      alt:
+        en: "H&E micrograph: a dense, roughly round cluster of small dark purple cells in the middle of pink stroma, without a paler centre."
+        fr: "Micrographie HE : un amas dense, à peu près rond, de petites cellules violet foncé au milieu d'un stroma rose, sans centre plus pâle."
+        de: "HE-Mikroskopiebild: ein dichter, annähernd runder Haufen kleiner dunkelvioletter Zellen inmitten von rosa Stroma, ohne helleres Zentrum."
       credit: "Hayashi Y et al. (2023) Br J Cancer 128:2175, Fig. 1b, CC BY 4.0 (cropped and resized)"
       license: CC-BY-4.0
       source_url: "https://doi.org/10.1038/s41416-023-02235-9"
       modified: true
     valid: true
     tier: 2
-    note: { en: "Primary follicle-like TLS (oesophageal cancer): a round, dense cluster of small lymphocytes without a germinal centre (CD21+ follicular dendritic cells, CD23-negative)." }
+    note:
+      en: "Primary follicle-like TLS (oesophageal cancer): a round, dense cluster of small lymphocytes without a germinal centre (CD21+ follicular dendritic cells, CD23-negative)."
+      fr: "TLS de type follicule primaire (cancer de l'œsophage) : un amas rond et dense de petits lymphocytes sans centre germinatif (cellules dendritiques folliculaires CD21+, CD23 négatives)."
+      de: "Primärfollikel-artige TLS (Ösophaguskarzinom): ein runder, dichter Haufen kleiner Lymphozyten ohne Keimzentrum (CD21+ follikuläre dendritische Zellen, CD23-negativ)."
   - id: tls-early
     image:
       src: tls-panels/tls-early.jpg
-      alt: { en: "H&E micrograph: an irregular patch of densely packed small dark cells in pale pink fibrous tissue, next to a small blood vessel." }
+      alt:
+        en: "H&E micrograph: an irregular patch of densely packed small dark cells in pale pink fibrous tissue, next to a small blood vessel."
+        fr: "Micrographie HE : une plage irrégulière de petites cellules sombres très serrées dans un tissu fibreux rose pâle, à côté d'un petit vaisseau sanguin."
+        de: "HE-Mikroskopiebild: ein unregelmäßiger Fleck dicht gepackter kleiner dunkler Zellen in blassrosa faserigem Gewebe, neben einem kleinen Blutgefäß."
       credit: "Hayashi Y et al. (2023) Br J Cancer 128:2175, Fig. 1b, CC BY 4.0 (cropped and resized)"
       license: CC-BY-4.0
       source_url: "https://doi.org/10.1038/s41416-023-02235-9"
       modified: true
     valid: true
     tier: 3
-    note: { en: "Early TLS (oesophageal cancer): a dense but loosely bounded lymphocyte aggregate without a follicular dendritic cell network (CD21- and CD23-negative), the first maturation stage." }
+    note:
+      en: "Early TLS (oesophageal cancer): a dense but loosely bounded lymphocyte aggregate without a follicular dendritic cell network (CD21- and CD23-negative), the first maturation stage."
+      fr: "TLS précoce (cancer de l'œsophage) : un agrégat lymphocytaire dense mais mal délimité, sans réseau de cellules dendritiques folliculaires (CD21 et CD23 négatif), le premier stade de maturation."
+      de: "Frühe TLS (Ösophaguskarzinom): ein dichtes, aber locker begrenztes Lymphozytenaggregat ohne Netzwerk follikulärer dendritischer Zellen (CD21- und CD23-negativ), das erste Reifestadium."
   # --- decoys: immune cells or nodules that are not TLS ---
   - id: tils-stromal
     image:
       src: tls-panels/tils-stromal.jpg
-      alt: { en: "H&E micrograph: purple tumour glands with stroma between them containing many small dark round cells scattered singly." }
+      alt:
+        en: "H&E micrograph: purple tumour glands with stroma between them containing many small dark round cells scattered singly."
+        fr: "Micrographie HE : des glandes tumorales violettes séparées par un stroma contenant de nombreuses petites cellules rondes et sombres, dispersées une à une."
+        de: "HE-Mikroskopiebild: violette Tumordrüsen mit Stroma dazwischen, das viele kleine dunkle runde Zellen enthält, einzeln verstreut."
       credit: "Iseki Y et al. (2018) PLOS ONE 13:e0192744, Fig. 1, CC BY 4.0, via Wikimedia Commons (cropped and resized)"
       license: CC-BY-4.0
       source_url: "https://commons.wikimedia.org/wiki/File:Examples_of_the_evaluation_of_tumor_infiltrating_lymphocytes.png"
       modified: true
     valid: false
-    note: { en: "Stromal tumour-infiltrating lymphocytes between colorectal cancer glands (the authors' 50% TIL example): many lymphocytes, but scattered, with no aggregate or follicle." }
+    note:
+      en: "Stromal tumour-infiltrating lymphocytes between colorectal cancer glands (the authors' 50% TIL example): many lymphocytes, but scattered, with no aggregate or follicle."
+      fr: "Lymphocytes infiltrant la tumeur dans le stroma entre des glandes de cancer colorectal (l'exemple à 50 % de TIL des auteurs) : de nombreux lymphocytes, mais dispersés, sans agrégat ni follicule."
+      de: "Stromale tumorinfiltrierende Lymphozyten zwischen Drüsen eines kolorektalen Karzinoms (das 50-%-TIL-Beispiel der Autoren): viele Lymphozyten, aber verstreut, ohne Aggregat oder Follikel."
   - id: tils-intraepithelial
     image:
       src: tls-panels/tils-intraepithelial.jpg
-      alt: { en: "H&E micrograph: elongated purple tumour glands in streams, with occasional small dark round nuclei between the tumour cells." }
+      alt:
+        en: "H&E micrograph: elongated purple tumour glands in streams, with occasional small dark round nuclei between the tumour cells."
+        fr: "Micrographie HE : des glandes tumorales violettes allongées, disposées en traînées, avec quelques petits noyaux ronds et sombres entre les cellules tumorales."
+        de: "HE-Mikroskopiebild: längliche violette Tumordrüsen in Zügen, mit vereinzelten kleinen dunklen runden Kernen zwischen den Tumorzellen."
       credit: "Nephron, \"Tumour infiltrating lymphocytes in colorectal carcinoma - high mag\", CC BY-SA 3.0, via Wikimedia Commons (cropped and resized; this adaptation is CC BY-SA 3.0)"
       license: CC-BY-SA-3.0
       source_url: "https://commons.wikimedia.org/wiki/File:Tumour_infiltrating_lymphocytes_in_colorectal_carcinoma_-_high_mag.jpg"
       modified: true
     valid: false
-    note: { en: "Intraepithelial tumour-infiltrating lymphocytes in a colorectal carcinoma: single lymphocytes between tumour cells, not an organised structure." }
+    note:
+      en: "Intraepithelial tumour-infiltrating lymphocytes in a colorectal carcinoma: single lymphocytes between tumour cells, not an organised structure."
+      fr: "Lymphocytes intraépithéliaux infiltrant la tumeur dans un carcinome colorectal : des lymphocytes isolés entre les cellules tumorales, pas une structure organisée."
+      de: "Intraepitheliale tumorinfiltrierende Lymphozyten in einem kolorektalen Karzinom: einzelne Lymphozyten zwischen Tumorzellen, keine organisierte Struktur."
   - id: stroma-sparse
     image:
       src: tls-panels/stroma-sparse.jpg
-      alt: { en: "H&E micrograph: pink tumour glands on the left and streaming pink fibrous stroma with scattered cells on the right, with two small empty vessels." }
+      alt:
+        en: "H&E micrograph: pink tumour glands on the left and streaming pink fibrous stroma with scattered cells on the right, with two small empty vessels."
+        fr: "Micrographie HE : des glandes tumorales roses à gauche et, à droite, un stroma fibreux rose en traînées avec des cellules dispersées, ainsi que deux petits vaisseaux vides."
+        de: "HE-Mikroskopiebild: rosa Tumordrüsen links und rechts in Zügen verlaufendes rosa faseriges Stroma mit verstreuten Zellen, dazu zwei kleine leere Gefäße."
       credit: "Nephron, \"Peritumour lymphocytic response - intermed mag\", CC BY-SA 3.0, via Wikimedia Commons (cropped and resized; this adaptation is CC BY-SA 3.0)"
       license: CC-BY-SA-3.0
       source_url: "https://commons.wikimedia.org/wiki/File:Peritumour_lymphocytic_response_-_intermed_mag.jpg"
       modified: true
     valid: false
-    note: { en: "Colorectal carcinoma glands and fibrous (desmoplastic) stroma with only scattered immune cells: no lymphoid aggregate in this field." }
+    note:
+      en: "Colorectal carcinoma glands and fibrous (desmoplastic) stroma with only scattered immune cells: no lymphoid aggregate in this field."
+      fr: "Glandes de carcinome colorectal et stroma fibreux (desmoplastique) avec seulement quelques cellules immunitaires dispersées : aucun agrégat lymphoïde dans ce champ."
+      de: "Drüsen eines kolorektalen Karzinoms und faseriges (desmoplastisches) Stroma mit nur vereinzelten Immunzellen: kein lymphoides Aggregat in diesem Feld."
   - id: granuloma
     image:
       src: tls-panels/granuloma.jpg
-      alt: { en: "H&E micrograph: a round pale pink nodule of large cells with abundant cytoplasm in the middle, surrounded by small dark cells and round gut crypts." }
+      alt:
+        en: "H&E micrograph: a round pale pink nodule of large cells with abundant cytoplasm in the middle, surrounded by small dark cells and round gut crypts."
+        fr: "Micrographie HE : au centre, un nodule rond rose pâle de grandes cellules au cytoplasme abondant, entouré de petites cellules sombres et de cryptes intestinales rondes."
+        de: "HE-Mikroskopiebild: in der Mitte ein runder blassrosa Knoten aus großen Zellen mit reichlich Zytoplasma, umgeben von kleinen dunklen Zellen und runden Darmkrypten."
       credit: "Mikael Häggström, \"Histopathology of granuloma of colonic mucosa\", CC0, via Wikimedia Commons (cropped and resized)"
       license: CC0-1.0
       source_url: "https://commons.wikimedia.org/wiki/File:Histopathology_of_granuloma_of_colonic_mucosa.jpg"
       modified: true
     valid: false
-    note: { en: "A non-necrotising granuloma in Crohn's colitis: a compact nodule of pale epithelioid macrophages (histiocytes) with lymphocytes around it, not a lymphoid follicle." }
+    note:
+      en: "A non-necrotising granuloma in Crohn's colitis: a compact nodule of pale epithelioid macrophages (histiocytes) with lymphocytes around it, not a lymphoid follicle."
+      fr: "Un granulome non nécrosant dans une colite de Crohn : un nodule compact de macrophages épithélioïdes pâles (histiocytes) entouré de lymphocytes, pas un follicule lymphoïde."
+      de: "Ein nicht nekrotisierendes Granulom bei Crohn-Kolitis: ein kompakter Knoten aus blassen epitheloiden Makrophagen (Histiozyten) mit Lymphozyten ringsum, kein lymphoider Follikel."
 reveal:
   en: "A TLS is an organised lymphoid aggregate that forms in non-lymphoid tissue: a B-cell follicle, often with a follicular dendritic cell network and, when mature, a germinal centre, next to a T-cell zone with high endothelial venules. On H&E, maturation runs from dense lymphocyte aggregates (early TLS) to round primary and secondary follicle-like TLS, the latter with a pale germinal centre; the Crohn's-like reaction of colorectal cancer is made of such aggregates. Not TLS: lymphocytes scattered in tumour epithelium or stroma (TILs), stroma with few immune cells, and a granuloma, a compact cluster of epithelioid macrophages. In several cancers, TLS, especially mature ones, are associated with better outcomes and response to immune checkpoint blockade. Images: Hayashi et al. 2023 and Iseki et al. 2018 (CC BY 4.0), Wikimedia Commons (Nephron, CC BY-SA 3.0; M. Häggström, CC0); cropped and resized."
+  fr: "Une TLS est un agrégat lymphoïde organisé qui se forme dans un tissu non lymphoïde : un follicule B, souvent avec un réseau de cellules dendritiques folliculaires et, une fois mature, un centre germinatif, à côté d'une zone T avec des veinules à endothélium épais (HEV). En HE, la maturation va des agrégats lymphocytaires denses (TLS précoces) aux TLS rondes de type follicule primaire puis secondaire, ces dernières avec un centre germinatif pâle ; la réaction de type Crohn du cancer colorectal est faite de tels agrégats. Ne sont pas des TLS : les lymphocytes dispersés dans l'épithélium tumoral ou le stroma (TIL), un stroma pauvre en cellules immunitaires, et un granulome, amas compact de macrophages épithélioïdes. Dans plusieurs cancers, les TLS, surtout matures, sont associées à une évolution plus favorable et à la réponse aux inhibiteurs de checkpoint immunitaire. Images : Hayashi et al. 2023 et Iseki et al. 2018 (CC BY 4.0), Wikimedia Commons (Nephron, CC BY-SA 3.0 ; M. Häggström, CC0) ; recadrées et redimensionnées."
+  de: "Eine TLS ist ein organisiertes lymphoides Aggregat, das sich in nicht-lymphoidem Gewebe bildet: ein B-Zell-Follikel, oft mit einem Netzwerk follikulärer dendritischer Zellen und, wenn reif, einem Keimzentrum, neben einer T-Zell-Zone mit hochendothelialen Venolen. In der HE-Färbung reicht die Reifung von dichten Lymphozytenaggregaten (frühe TLS) bis zu runden primär- und sekundärfollikelartigen TLS, letztere mit hellem Keimzentrum; die Crohn-ähnliche Reaktion des kolorektalen Karzinoms besteht aus solchen Aggregaten. Keine TLS: in Tumorepithel oder Stroma verstreute Lymphozyten (TILs), Stroma mit wenigen Immunzellen und ein Granulom, ein kompakter Haufen epitheloider Makrophagen. Bei mehreren Krebsarten sind TLS, besonders reife, mit einem besseren Outcome und dem Ansprechen auf Immun-Checkpoint-Blockade verbunden. Bilder: Hayashi et al. 2023 und Iseki et al. 2018 (CC BY 4.0), Wikimedia Commons (Nephron, CC BY-SA 3.0; M. Häggström, CC0); zugeschnitten und verkleinert."
 sources:
   - kind: literature
     label: "Hayashi Y, Makino T, Sato E et al. (2023) Density and maturity of peritumoral tertiary lymphoid structures in oesophageal squamous cell carcinoma predicts patient survival and response to immune checkpoint inhibitors. Br J Cancer 128:2175-2185 (CC BY 4.0)"
@@ -167,3 +221,6 @@ review:
     (melanoma 7-colour mIHC, CC BY) shows TLS only, and idr0073 (CD3/CD20 duplex IHC, CC BY 4.0) has pale whole
     slides that IDR could not render. A secondary lymphoid organ decoy was left out, as the brief allows it only
     with an explicit prompt.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

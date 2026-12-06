@@ -8,11 +8,18 @@ status: draft
 topics: [quality-control, sequencing-based]
 prompt:
   en: "Total UMIs per spot over a whole capture area of a spot-based array (Visium), human dorsolateral prefrontal cortex. The white line traces the edge of the tissue as seen in the H&E image. Tap the clearest technical artefact."
+  fr: "Nombre total d'UMI par spot sur toute la zone de capture d'un array à spots (Visium), cortex préfrontal dorsolatéral humain. La ligne blanche suit le bord du tissu tel qu'il apparaît sur l'image HE. Touche l'artefact technique le plus net."
+  de: "Gesamtzahl der UMIs pro Spot über eine ganze Capture Area eines Spot-Arrays (Visium), menschlicher dorsolateraler präfrontaler Cortex. Die weiße Linie folgt dem Gewebsrand, wie er im HE-Bild zu sehen ist. Tippe auf das deutlichste technische Artefakt."
 prompt_note:
   en: "Colour scale (log): dark red ≈ 9,000 UMIs per spot, orange ≈ 2,600, pale yellow ≈ 750, green ≈ 220, blue ≈ 60."
+  fr: "Échelle de couleurs (log) : rouge foncé ≈ 9 000 UMI par spot, orange ≈ 2 600, jaune pâle ≈ 750, vert ≈ 220, bleu ≈ 60."
+  de: "Farbskala (log): Dunkelrot ≈ 9.000 UMIs pro Spot, Orange ≈ 2.600, Hellgelb ≈ 750, Grün ≈ 220, Blau ≈ 60."
 image:
   src: visium-artefact/spotclean-dlpfc-umis.jpg
-  alt: { en: "Hexagonal grid of coloured spots: a large red and orange block in the middle, a pale yellow band across the top right and along the lower left inside a white outline, and yellow-green to blue spots outside the outline in the lower left corner and along the right edge." }
+  alt:
+    en: "Hexagonal grid of coloured spots: a large red and orange block in the middle, pale yellow areas across the top right and along the lower left inside a white outline, and yellow-green to blue spots outside the outline in the lower left corner and along the right edge."
+    fr: "Grille hexagonale de spots colorés : un grand bloc rouge et orange au milieu, une bande jaune pâle en haut à droite et le long du bas à gauche, à l'intérieur d'un contour blanc, et des spots jaune-vert à bleus hors du contour, dans le coin inférieur gauche et le long du bord droit."
+    de: "Sechseckiges Raster farbiger Spots: ein großer roter und orangefarbener Block in der Mitte, ein hellgelbes Band oben rechts und entlang des unteren linken Bereichs innerhalb einer weißen Umrisslinie sowie gelbgrüne bis blaue Spots außerhalb der Umrisslinie in der unteren linken Ecke und entlang des rechten Rands."
   credit: "Ni Z et al. (2022) Nat Commun 13:2971, Fig. 1b, CC BY 4.0 (cropped and padded)"
   license: CC-BY-4.0
   source_url: "https://doi.org/10.1038/s41467-022-30587-y"
@@ -33,22 +40,24 @@ targets:
       - [0.32, 0.92]
       - [0.32, 0.98]
       - [0.0, 0.98]
-    label: { en: "Spots without tissue that still carry counts (lower left)" }
+    label: { en: "Spots without tissue that still carry counts (lower left)", fr: "Spots sans tissu, mais avec des comptages (en bas à gauche)", de: "Spots ohne Gewebe, aber mit Counts (unten links)" }
   - shape: polygon
     points:
       - [0.955, 0.34]
       - [1.0, 0.31]
       - [1.0, 0.97]
       - [0.955, 0.97]
-    label: { en: "Spots without tissue that still carry counts (right edge)" }
+    label: { en: "Spots without tissue that still carry counts (right edge)", fr: "Spots sans tissu, mais avec des comptages (bord droit)", de: "Spots ohne Gewebe, aber mit Counts (rechter Rand)" }
   - shape: polygon
     points:
       - [0.0, 0.02]
       - [0.08, 0.02]
       - [0.0, 0.10]
-    label: { en: "Spots without tissue that still carry counts (top left)" }
+    label: { en: "Spots without tissue that still carry counts (top left)", fr: "Spots sans tissu, mais avec des comptages (en haut à gauche)", de: "Spots ohne Gewebe, aber mit Counts (oben links)" }
 reveal:
   en: "Spots outside the tissue should be nearly empty, yet here they hold hundreds of UMIs, fading with distance from the tissue edge. That is spot swapping: transcripts released from the tissue diffuse sideways and are captured by neighbouring spots, including spots with no tissue on them, so tissue spots also pick up some of their neighbours' signal. The pale bands inside the outline are biology, not artefact: Layer 1 (top right) and white matter (lower left) are cell-sparse and yield fewer UMIs than the grey-matter layers. Image: Ni et al. 2022, Fig. 1b, CC BY 4.0."
+  fr: "Les spots hors du tissu devraient être presque vides, or ils contiennent ici des centaines d'UMI, de moins en moins à mesure qu'on s'éloigne du bord du tissu. C'est le « spot swapping » : les transcrits libérés par le tissu diffusent latéralement et sont capturés par les spots voisins, y compris ceux qui ne portent pas de tissu ; les spots du tissu captent donc aussi une partie du signal de leurs voisins. Les bandes pâles à l'intérieur du contour relèvent de la biologie, pas d'un artefact : la couche 1 (en haut à droite) et la substance blanche (en bas à gauche) sont pauvres en cellules et donnent moins d'UMI que les couches de substance grise. Image : Ni et al. 2022, fig. 1b, CC BY 4.0."
+  de: "Spots außerhalb des Gewebes sollten fast leer sein, enthalten hier aber Hunderte UMIs, die mit dem Abstand zum Gewebsrand abnehmen. Das ist Spot Swapping: Aus dem Gewebe freigesetzte Transkripte diffundieren seitlich und werden von benachbarten Spots eingefangen, auch von Spots ohne Gewebe; Gewebespots nehmen daher auch einen Teil des Signals ihrer Nachbarn auf. Die hellen Bänder innerhalb der Umrisslinie sind Biologie, kein Artefakt: Schicht 1 (oben rechts) und die weiße Substanz (unten links) sind zellarm und liefern weniger UMIs als die Schichten der grauen Substanz. Bild: Ni et al. 2022, Abb. 1b, CC BY 4.0."
 sources:
   - kind: literature
     label: "Ni Z, Prasad A, Chen S et al. (2022) SpotClean adjusts for spot swapping in spatial transcriptomics data. Nat Commun 13:2971 (CC BY 4.0); Fig. 1b, sample LIBD 151507"
@@ -85,3 +94,6 @@ review:
     artefact; check whether that is fair. The image is 476 px (native panel size): upscaling would only add
     file size (640 px at JPEG 70 was 204 KB). Ståhl 2016 is cited as the method paper that discussed lateral
     diffusion; checked title and DOI via Crossref, not the text of that section.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

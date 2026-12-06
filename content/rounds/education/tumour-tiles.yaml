@@ -9,100 +9,158 @@ status: draft
 topics: [histology, cancer]
 prompt:
   en: "Real slices of the large intestine (colon), stained pink and purple (H&E). Which tiles show cancer?"
+  fr: "De vraies tranches de gros intestin (côlon), colorées en rose et violet (coloration HE). Quelles images montrent un cancer ?"
+  de: "Echte Scheiben vom Dickdarm (Kolon), rosa und lila gefärbt (HE-Färbung). Welche Bilder zeigen Krebs?"
 prompt_note:
   en: "Tip: healthy colon lining has tidy, evenly spaced tube-shaped glands (round rings when cut across), dotted with pale, bubbly mucus cells."
+  fr: "Astuce : la paroi saine du côlon a des glandes en forme de tube, bien rangées et régulièrement espacées (des anneaux ronds quand elles sont coupées en travers), parsemées de cellules à mucus pâles pleines de bulles."
+  de: "Tipp: Gesunde Dickdarmschleimhaut hat ordentliche, gleichmäßig verteilte röhrenförmige Drüsen (runde Ringe, wenn sie quer geschnitten sind), durchsetzt mit blassen, blasigen Schleimzellen."
 candidates:
   # --- valid: colorectal adenocarcinoma ---
   - id: tumour-fat
     image:
       src: tumour-tiles/tumour-pt3.jpg
-      alt: { en: "H&E micrograph: round purple glands filled with debris, squeezed between large empty fat cells." }
+      alt:
+        en: "H&E micrograph: round purple glands filled with debris, squeezed between large empty fat cells."
+        fr: "Image au microscope en coloration HE : des glandes violettes rondes remplies de débris, coincées entre de grosses cellules graisseuses vides."
+        de: "HE-gefärbte Mikroskopaufnahme: runde lila Drüsen voller Trümmer, eingezwängt zwischen großen leeren Fettzellen."
       credit: "CoRus13, \"Colorectal adenocarcinoma - pT3, high mag.1\", CC BY-SA 4.0, via Wikimedia Commons (cropped and resized; this version is also CC BY-SA 4.0)"
       license: CC-BY-SA-4.0
       source_url: "https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_-_pT3,_high_mag.1.jpg"
       modified: true
     valid: true
     tier: 1
-    note: { en: "Cancer glands that have broken out into the fat around the colon, with dead-cell debris inside them." }
+    note:
+      en: "Cancer glands that have broken out into the fat around the colon, with dead-cell debris inside them."
+      fr: "Des glandes cancéreuses qui ont percé jusque dans la graisse autour du côlon, avec des débris de cellules mortes à l’intérieur."
+      de: "Krebsdrüsen, die bis in das Fett rund um den Dickdarm ausgebrochen sind, mit Trümmern abgestorbener Zellen darin."
   - id: tumour-muscle
     image:
       src: tumour-tiles/tumour-pt2.jpg
-      alt: { en: "H&E micrograph: small, irregular purple glands with debris, scattered through streaming pink tissue." }
+      alt:
+        en: "H&E micrograph: small, irregular purple glands with debris, scattered through streaming pink tissue."
+        fr: "Image au microscope en coloration HE : de petites glandes violettes irrégulières avec des débris, éparpillées dans un tissu rose aux fibres ondulantes."
+        de: "HE-gefärbte Mikroskopaufnahme: kleine, unregelmäßige lila Drüsen mit Trümmern, verstreut in rosa Gewebe mit fließenden Fasersträngen."
       credit: "CoRus13, \"Colorectal adenocarcinoma - pT2, intermed. mag.\", CC BY-SA 4.0, via Wikimedia Commons (cropped and resized; this version is also CC BY-SA 4.0)"
       license: CC-BY-SA-4.0
       source_url: "https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_-_pT2,_intermed._mag.jpg"
       modified: true
     valid: true
     tier: 1
-    note: { en: "Cancer glands scattered through the pink muscle wall of the colon, where glands don't belong." }
+    note:
+      en: "Cancer glands scattered through the pink muscle wall of the colon, where glands don't belong."
+      fr: "Des glandes cancéreuses éparpillées dans la paroi musculaire rose du côlon, où les glandes n’ont rien à faire."
+      de: "Krebsdrüsen, verstreut in der rosa Muskelwand des Dickdarms, wo Drüsen nicht hingehören."
   - id: tumour-cribriform
     image:
       src: tumour-tiles/tumour-cribriform.jpg
-      alt: { en: "H&E micrograph: a crowded purple sheet of cells punched with many round holes." }
+      alt:
+        en: "H&E micrograph: a crowded purple sheet of cells punched with many round holes."
+        fr: "Image au microscope en coloration HE : une nappe violette de cellules entassées, percée de nombreux trous ronds."
+        de: "HE-gefärbte Mikroskopaufnahme: eine dichte lila Zellschicht mit vielen runden Löchern."
       credit: "CoRus13, \"Colorectal adenocarcinoma - cribriform pattern, intermed. mag.\", CC BY-SA 4.0, via Wikimedia Commons (cropped and resized; this version is also CC BY-SA 4.0)"
       license: CC-BY-SA-4.0
       source_url: "https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_-_cribriform_pattern,_intermed._mag.jpg"
       modified: true
     valid: true
     tier: 2
-    note: { en: "Cancer cells growing as a crowded sheet full of holes (a 'cribriform', sieve-like pattern), with no tidy glands left." }
+    note:
+      en: "Cancer cells growing as a crowded sheet full of holes (a 'cribriform', sieve-like pattern), with no tidy glands left."
+      fr: "Des cellules cancéreuses qui poussent en nappe serrée pleine de trous (un motif « cribriforme », en passoire), sans plus aucune glande bien rangée."
+      de: "Krebszellen, die als dichte Schicht voller Löcher wachsen (ein „kribriformes“, siebartiges Muster), ohne ordentliche Drüsen."
   - id: tumour-lowgrade
     image:
       src: tumour-tiles/tumour-lowgrade.jpg
-      alt: { en: "H&E micrograph: long, branching purple glands with dark, crowded nuclei and few pale cells." }
+      alt:
+        en: "H&E micrograph: long, branching purple glands with dark, crowded nuclei and few pale cells."
+        fr: "Image au microscope en coloration HE : de longues glandes violettes ramifiées, aux noyaux sombres et entassés, avec peu de cellules pâles."
+        de: "HE-gefärbte Mikroskopaufnahme: lange, verzweigte lila Drüsen mit dunklen, gedrängten Zellkernen und wenigen blassen Zellen."
       credit: "CoRus13, \"Low-grade colorectal adenocarcinoma, intermed. mag.\", CC BY-SA 4.0, via Wikimedia Commons (cropped and resized; this version is also CC BY-SA 4.0)"
       license: CC-BY-SA-4.0
       source_url: "https://commons.wikimedia.org/wiki/File:Low-grade_colorectal_adenocarcinoma,_intermed._mag.jpg"
       modified: true
     valid: true
     tier: 3
-    note: { en: "A low-grade cancer: the glands are still tube-like, but crowded and branching, with dark, stacked nuclei and hardly any mucus cells." }
+    note:
+      en: "A low-grade cancer: the glands are still tube-like, but crowded and branching, with dark, stacked nuclei and hardly any mucus cells."
+      fr: "Un cancer de bas grade : les glandes ont encore une forme de tube, mais elles sont entassées et ramifiées, avec des noyaux sombres empilés et presque plus de cellules à mucus."
+      de: "Ein niedriggradiger Krebs: Die Drüsen sind noch röhrenförmig, aber gedrängt und verzweigt, mit dunklen, gestapelten Zellkernen und kaum Schleimzellen."
   # --- decoys: normal colon mucosa ---
   - id: normal-a
     image:
       src: tumour-tiles/normal-intermed-a.jpg
-      alt: { en: "H&E micrograph: straight, evenly spaced glands running down from the surface, full of pale round cells." }
+      alt:
+        en: "H&E micrograph: straight, evenly spaced glands running down from the surface, full of pale round cells."
+        fr: "Image au microscope en coloration HE : des glandes droites, régulièrement espacées, qui descendent depuis la surface, pleines de cellules rondes et pâles."
+        de: "HE-gefärbte Mikroskopaufnahme: gerade, gleichmäßig verteilte Drüsen, die von der Oberfläche nach unten verlaufen, voller blasser runder Zellen."
       credit: "CoRus13, \"Colon, intermed. mag.\", CC BY-SA 4.0, via Wikimedia Commons (cropped and resized; this version is also CC BY-SA 4.0)"
       license: CC-BY-SA-4.0
       source_url: "https://commons.wikimedia.org/wiki/File:Colon,_intermed._mag.jpg"
       modified: true
     valid: false
-    note: { en: "Healthy colon lining: straight, evenly spaced glands (crypts) packed with pale goblet cells that make mucus." }
+    note:
+      en: "Healthy colon lining: straight, evenly spaced glands (crypts) packed with pale goblet cells that make mucus."
+      fr: "Paroi saine du côlon : des glandes droites et régulièrement espacées (des cryptes), remplies de cellules caliciformes pâles, en forme de coupe, qui fabriquent du mucus."
+      de: "Gesunde Dickdarmschleimhaut: gerade, gleichmäßig verteilte Drüsen (Krypten) voller blasser Becherzellen, die Schleim bilden."
   - id: normal-b
     image:
       src: tumour-tiles/normal-intermed-b.jpg
-      alt: { en: "H&E micrograph: rows of parallel test-tube-shaped glands full of pale round cells, resting on a thin pink band." }
+      alt:
+        en: "H&E micrograph: rows of parallel test-tube-shaped glands full of pale round cells, resting on a thin pink band."
+        fr: "Image au microscope en coloration HE : des rangées de glandes parallèles en forme d’éprouvette, pleines de cellules rondes et pâles, posées sur une fine bande rose."
+        de: "HE-gefärbte Mikroskopaufnahme: Reihen paralleler, reagenzglasförmiger Drüsen voller blasser runder Zellen, die auf einem dünnen rosa Band ruhen."
       credit: "CoRus13, \"Colon, intermed. mag.\", CC BY-SA 4.0, via Wikimedia Commons (cropped and resized; this version is also CC BY-SA 4.0)"
       license: CC-BY-SA-4.0
       source_url: "https://commons.wikimedia.org/wiki/File:Colon,_intermed._mag.jpg"
       modified: true
     valid: false
-    note: { en: "Healthy colon: the crypts end neatly at the bottom of the lining, like test tubes in a rack." }
+    note:
+      en: "Healthy colon: the crypts end neatly at the bottom of the lining, like test tubes in a rack."
+      fr: "Côlon sain : les cryptes s’arrêtent proprement au fond de la paroi, comme des éprouvettes sur leur support."
+      de: "Gesunder Dickdarm: Die Krypten enden ordentlich am Boden der Schleimhaut, wie Reagenzgläser in einem Ständer."
   - id: normal-c
     image:
       src: tumour-tiles/normal-high-a.jpg
-      alt: { en: "H&E micrograph, close up: parallel glands lined by one row of cells, with many pale mucus cells." }
+      alt:
+        en: "H&E micrograph, close up: parallel glands lined by one row of cells, with many pale mucus cells."
+        fr: "Image au microscope en coloration HE, en gros plan : des glandes parallèles bordées d’une seule rangée de cellules, avec beaucoup de cellules à mucus pâles."
+        de: "HE-gefärbte Nahaufnahme unter dem Mikroskop: parallele Drüsen, ausgekleidet von einer einzigen Zellreihe, mit vielen blassen Schleimzellen."
       credit: "CoRus13, \"Colon, high mag.\", CC BY-SA 4.0, via Wikimedia Commons (cropped and resized; this version is also CC BY-SA 4.0)"
       license: CC-BY-SA-4.0
       source_url: "https://commons.wikimedia.org/wiki/File:Colon,_high_mag.jpg"
       modified: true
     valid: false
-    note: { en: "Healthy colon, close up: one neat row of cells per gland, with small nuclei at the bottom and pale mucus above." }
+    note:
+      en: "Healthy colon, close up: one neat row of cells per gland, with small nuclei at the bottom and pale mucus above."
+      fr: "Côlon sain, en gros plan : une seule rangée de cellules bien alignées par glande, avec de petits noyaux en bas et du mucus pâle au-dessus."
+      de: "Gesunder Dickdarm, aus der Nähe: eine ordentliche Zellreihe pro Drüse, mit kleinen Zellkernen unten und blassem Schleim darüber."
   - id: normal-d
     image:
       src: tumour-tiles/normal-high-b.jpg
-      alt: { en: "H&E micrograph, close up: round glands cut across, each a ring of pale mucus cells, between purple connective tissue." }
+      alt:
+        en: "H&E micrograph, close up: round glands cut across, each a ring of pale mucus cells, between purple connective tissue."
+        fr: "Image au microscope en coloration HE, en gros plan : des glandes rondes coupées en travers, chacune formant un anneau de cellules à mucus pâles, au milieu d’un tissu de soutien violet."
+        de: "HE-gefärbte Nahaufnahme unter dem Mikroskop: quer geschnittene runde Drüsen, jede ein Ring aus blassen Schleimzellen, zwischen lila Bindegewebe."
       credit: "CoRus13, \"Colon, high mag.\", CC BY-SA 4.0, via Wikimedia Commons (cropped and resized; this version is also CC BY-SA 4.0)"
       license: CC-BY-SA-4.0
       source_url: "https://commons.wikimedia.org/wiki/File:Colon,_high_mag.jpg"
       modified: true
     valid: false
-    note: { en: "Healthy colon: glands cut across look like little flowers of pale goblet cells." }
+    note:
+      en: "Healthy colon: glands cut across look like little flowers of pale goblet cells."
+      fr: "Côlon sain : coupées en travers, les glandes ressemblent à de petites fleurs de cellules caliciformes pâles."
+      de: "Gesunder Dickdarm: Quer geschnittene Drüsen sehen aus wie kleine Blüten aus blassen Becherzellen."
 reveal:
   - speaker: lumma
-    text: { en: "Healthy colon glands line up like test tubes, packed with pale goblet cells that make mucus." }
+    text:
+      en: "Healthy colon glands line up like test tubes, packed with pale goblet cells that make mucus."
+      fr: "Les glandes d’un côlon sain s’alignent comme des éprouvettes, remplies de cellules caliciformes pâles qui fabriquent du mucus."
+      de: "Gesunde Dickdarmdrüsen stehen in Reih und Glied wie Reagenzgläser, voller blasser Becherzellen, die Schleim bilden."
   - speaker: noly
-    text: { en: "Cancer glands lose that order: crowded, oddly shaped, with dark nuclei, and they push into places they don't belong, like muscle and fat!" }
+    text:
+      en: "Cancer glands lose that order: crowded, oddly shaped, with dark nuclei, and they push into places they don't belong, like muscle and fat!"
+      fr: "Les glandes cancéreuses perdent cet ordre : entassées, de forme bizarre, avec des noyaux sombres, et elles s’enfoncent là où elles n’ont rien à faire, comme dans le muscle et la graisse !"
+      de: "Krebsdrüsen verlieren diese Ordnung: gedrängt, seltsam geformt, mit dunklen Zellkernen, und sie dringen dorthin vor, wo sie nicht hingehören, etwa in Muskel und Fett!"
 sources:
   - kind: website
     label: "CoRus13, \"Colorectal adenocarcinoma - pT3, high mag.1\" (own work, CC BY-SA 4.0), Wikimedia Commons"
@@ -156,3 +214,6 @@ review:
     the tip (no pale mucus cells, crowded dark nuclei), so it stays within a BSc-level player C.
     No fun decoy is possible in an all-image round without new images (content/images was out of
     scope for this audit). Reveal unchanged (already disease-focused).
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

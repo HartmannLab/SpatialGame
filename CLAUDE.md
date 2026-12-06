@@ -16,6 +16,7 @@ The user develops with Claude. Group members suggest and validate rounds.
 - `docs/content-guidelines.md` defines who each mode is for (Education: players A/B/C; Expert: researchers), how tiers and decoys map to them, and the rules on disease relevance. Every round must follow it.
 - `docs/characters.md` covers the two hosts and the guardrails for these easter eggs. Read it before touching characters, dialogue or sprites.
 - `docs/image-sources.md` lists which image sources may be bundled, and under what terms.
+- `docs/translation-guide.md` covers the French and German translations: how they are stored and reviewed, style rules and the glossary.
 
 ## Commands
 
@@ -42,13 +43,13 @@ npm run android:apk    # debug APK (needs JDK 21 + Android SDK; CI does it: .git
 - `src/rounds/`: one UI module per round type (`pick`, `name`, `spot`).
 - `src/images/`: synthetic image generators (H&E, multiplex, spot maps). They return the exact targets.
 - `src/art/sprites.ts`: pixel sprites. Characters are text maps; ladder icons are drawn in code, snapped to pixels and outlined.
-- `src/ui/`: the screens (intro, title, session, summary), dialogue bubbles, the zoom strip and the `#review` content-review page.
+- `src/ui/`: the screens (intro, title, session, summary with recap), dialogue bubbles, the zoom strip, reviewer mode (`reviewer.ts`: triple-tap the title UFO) and the `#review` content-review page.
 - `src/story/characters.ts`: the two hosts (names, sides, sprite moods); `src/ui/host.ts` handles their idle motion and blinks.
 - `content/credits.yaml`: the credits screen (reviewers from round files are added automatically).
 - `android/`: the Capacitor Android project (generated; web assets are copied in by `cap sync`).
 - `scripts/icons.ts` and `src/dev/icons.ts` (`/icons.html`): the app icon generator and the icon designer page.
 - `src/fonts/`: bundled OFL fonts (Pixelify Sans for display text, Nunito for body text).
-- `src/i18n/en.json`: every UI string. Content text uses `{ en: ... }` maps.
+- `src/i18n/{en,fr,de}.json`: every UI string. Content text uses `{ en, fr, de }` maps, and round files carry a `translations:` review status per language. `content/translations.yaml` holds the status of the interface, ladder and credits translations.
 
 ## Versioning
 
@@ -62,7 +63,7 @@ These are all in `docs/decisions.md`.
 - Static, with no backend and no third-party services or CDNs at runtime. Zero running cost. The build must keep working as a single HTML file opened from disk.
 - No collection of player answers or personal data. Rarity comes from offline priors (tiers).
 - Mobile-first.
-- All player-facing text goes in i18n files or `{ en: ... }` content maps, never hard-coded.
+- All player-facing text goes in i18n files or `{ en, fr, de }` content maps, never hard-coded.
 
 ## Content rules
 

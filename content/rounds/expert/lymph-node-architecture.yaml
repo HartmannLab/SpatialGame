@@ -8,11 +8,18 @@ status: draft
 topics: [tissue-architecture, immunology, histology]
 prompt:
   en: "Immunohistochemistry of a human lymph node. Brown (DAB) marks the cells that express one lymphocyte lineage marker, either a B-cell or a T-cell marker; blue is a haematoxylin counterstain of all nuclei. Tap the T-cell zone (paracortex)."
+  fr: "Immunohistochimie d'un ganglion lymphatique humain. Le brun (DAB) marque les cellules qui expriment un marqueur de lignée lymphocytaire, soit un marqueur des lymphocytes B, soit un marqueur des lymphocytes T ; le bleu est une contre-coloration de tous les noyaux à l'hématoxyline. Touche la zone T (paracortex)."
+  de: "Immunhistochemie eines menschlichen Lymphknotens. Braun (DAB) markiert die Zellen, die einen Linienmarker der Lymphozyten exprimieren, entweder einen B-Zell- oder einen T-Zell-Marker; Blau ist eine Hämatoxylin-Gegenfärbung aller Zellkerne. Tippe auf die T-Zell-Zone (Parakortex)."
 prompt_note:
   en: "The capsule and the fat around the node are at the lower right. (source: Human Protein Atlas)"
+  fr: "La capsule et la graisse autour du ganglion sont en bas à droite. (source : Human Protein Atlas)"
+  de: "Kapsel und Fettgewebe um den Knoten liegen unten rechts. (Quelle: Human Protein Atlas)"
 image:
   src: lymph-node-architecture/ms4a1-lymph-node.jpg
-  alt: { en: "Round tissue core of a lymph node stained brown and blue: large solid brown areas at the left, bottom and right edges, a wide blue area with scattered brown cells in the upper middle, and a thin pale capsule with fat at the lower right." }
+  alt:
+    en: "Round tissue core of a lymph node stained brown and blue: large solid brown areas at the left, bottom and right edges, a wide blue area with scattered brown cells in the upper middle, and a thin pale capsule with fat at the lower right."
+    fr: "Carotte de tissu ronde d'un ganglion lymphatique, colorée en brun et en bleu : grandes zones brunes compactes sur les bords gauche, inférieur et droit, une large zone bleue parsemée de cellules brunes en haut au centre, et une fine capsule pâle avec de la graisse en bas à droite."
+    de: "Runde Gewebestanze eines Lymphknotens, braun und blau gefärbt: große, kompakte braune Bereiche am linken, unteren und rechten Rand, ein breiter blauer Bereich mit verstreuten braunen Zellen oben in der Mitte und eine dünne, blasse Kapsel mit Fettgewebe unten rechts."
   credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
   license: CC-BY-4.0
   source_url: "https://v26.proteinatlas.org/ENSG00000156738-MS4A1/tissue/lymph+node"
@@ -40,9 +47,11 @@ targets:
       - [0.18, 0.24]
       - [0.25, 0.14]
       - [0.32, 0.08]
-    label: { en: "T-cell zone (paracortex)" }
+    label: { en: "T-cell zone (paracortex)", fr: "Zone T (paracortex)", de: "T-Zell-Zone (Parakortex)" }
 reveal:
   en: "The brown marker is CD20 (MS4A1), so brown means B cells. B cells pack into dense, sharply bounded follicles in the outer cortex, just under the capsule (left, bottom and right here). The T-cell zone is the paracortex: the wide, loosely bounded CD20-negative area deeper in the node, with only scattered B cells passing through and high endothelial venules where lymphocytes enter from the blood. The pale band at the lower right is the capsule with perinodal fat. Image: Human Protein Atlas v26, CC BY 4.0, cropped and downscaled."
+  fr: "Le marqueur brun est CD20 (MS4A1) : brun signifie donc lymphocytes B. Les lymphocytes B se regroupent en follicules denses et nettement délimités dans le cortex externe, juste sous la capsule (ici à gauche, en bas et à droite). La zone T, c'est le paracortex : la vaste zone CD20-négative aux limites floues, plus profonde dans le ganglion, que seuls quelques lymphocytes B traversent, et où les veinules à endothélium épais laissent entrer les lymphocytes venus du sang. La bande pâle en bas à droite est la capsule avec la graisse périganglionnaire. Image : Human Protein Atlas v26, CC BY 4.0, recadrée et réduite."
+  de: "Der braune Marker ist CD20 (MS4A1), Braun bedeutet also B-Zellen. B-Zellen sammeln sich in dichten, scharf begrenzten Follikeln in der äußeren Rinde direkt unter der Kapsel (hier links, unten und rechts). Die T-Zell-Zone ist der Parakortex: der breite, unscharf begrenzte CD20-negative Bereich tiefer im Knoten, durch den nur vereinzelt B-Zellen wandern und in dem hochendotheliale Venolen Lymphozyten aus dem Blut eintreten lassen. Das blasse Band unten rechts ist die Kapsel mit perinodalem Fettgewebe. Bild: Human Protein Atlas v26, CC BY 4.0, zugeschnitten und verkleinert."
 sources:
   - kind: website
     label: "Human Protein Atlas, licence and citation guidelines (CC BY 4.0; image credit: Human Protein Atlas)"
@@ -81,3 +90,6 @@ review:
     800 px at JPEG 70 was 268 KB; 640 px at quality 40 is 78 KB and still sharp at the 600 px canvas size.
     Willard-Mack 2006: title, journal, volume and pages checked via Crossref; the anatomy summary in its label is
     standard textbook content, not re-read from the paper.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

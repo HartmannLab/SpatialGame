@@ -7,66 +7,110 @@ status: draft
 topics: [cell-biology, organelles]
 prompt:
   en: "Organelles are the little compartments inside a cell, each with its own job. Which of these are organelles found in human cells?"
+  fr: "Les organites sont les petits compartiments à l’intérieur d’une cellule, chacun avec son propre travail. Lesquels de ces éléments sont des organites présents dans les cellules humaines ?"
+  de: "Organellen sind die kleinen Kammern in einer Zelle, jede mit ihrer eigenen Aufgabe. Was davon sind Organellen, die in menschlichen Zellen vorkommen?"
 candidates:
   - id: nucleus
-    label: { en: "Nucleus" }
+    label: { en: "Nucleus", fr: "Noyau", de: "Zellkern" }
     valid: true
     tier: 1
-    note: { en: "The cell's control room, wrapped in a double membrane, where the DNA is kept." }
+    note:
+      en: "The cell's control room, wrapped in a double membrane, where the DNA is kept."
+      fr: "La salle de contrôle de la cellule, entourée d’une double membrane, où l’ADN est rangé."
+      de: "Die Schaltzentrale der Zelle, umhüllt von einer doppelten Membran, in der die DNA aufbewahrt wird."
   - id: mitochondrion
-    label: { en: "Mitochondrion" }
+    label: { en: "Mitochondrion", fr: "Mitochondrie", de: "Mitochondrium" }
     valid: true
     tier: 1
-    note: { en: "A power station with two membranes that turns food into usable energy. It even has its own tiny genome." }
+    note:
+      en: "A power station with two membranes that turns food into usable energy. It even has its own tiny genome."
+      fr: "Une centrale électrique à deux membranes qui transforme la nourriture en énergie utilisable. Elle a même son propre petit génome."
+      de: "Ein Kraftwerk mit zwei Membranen, das Nahrung in nutzbare Energie umwandelt. Es hat sogar ein eigenes winziges Genom."
   - id: endoplasmic-reticulum
-    label: { en: "Endoplasmic reticulum" }
+    label: { en: "Endoplasmic reticulum", fr: "Réticulum endoplasmique", de: "Endoplasmatisches Retikulum" }
     valid: true
     tier: 2
-    note: { en: "A maze of membrane sheets and tubes where many proteins and fats are made." }
+    note:
+      en: "A maze of membrane sheets and tubes where many proteins and fats are made."
+      fr: "Un labyrinthe de feuillets et de tubes de membrane, où sont fabriquées beaucoup de protéines et de graisses."
+      de: "Ein Labyrinth aus Membranblättern und -röhren, in dem viele Proteine und Fette hergestellt werden."
   - id: golgi
-    label: { en: "Golgi apparatus" }
+    label: { en: "Golgi apparatus", fr: "Appareil de Golgi", de: "Golgi-Apparat" }
     valid: true
     tier: 2
-    note: { en: "A stack of flat membrane pouches that finishes, sorts and labels proteins for delivery, like a post office." }
+    note:
+      en: "A stack of flat membrane pouches that finishes, sorts and labels proteins for delivery, like a post office."
+      fr: "Une pile de poches plates de membrane qui termine, trie et étiquette les protéines avant leur livraison, comme un bureau de poste."
+      de: "Ein Stapel flacher Membrantaschen, der Proteine fertigstellt, sortiert und für die Zustellung beschriftet, wie eine Post."
   - id: lysosome
-    label: { en: "Lysosome" }
+    label: { en: "Lysosome", fr: "Lysosome", de: "Lysosom" }
     valid: true
     tier: 2
-    note: { en: "A small bag of digestive enzymes: the cell's recycling centre. When one of its enzymes is missing, waste piles up and causes rare 'storage' diseases." }
+    note:
+      en: "A small bag of digestive enzymes: the cell's recycling centre. When one of its enzymes is missing, waste piles up and causes rare 'storage' diseases."
+      fr: "Un petit sac d’enzymes digestives : le centre de recyclage de la cellule. Quand une de ses enzymes manque, les déchets s’accumulent et causent de rares maladies « de surcharge »."
+      de: "Ein kleiner Beutel voller Verdauungsenzyme: das Recyclingzentrum der Zelle. Fehlt eines seiner Enzyme, häuft sich Abfall an und verursacht seltene „Speicherkrankheiten“."
   - id: peroxisome
-    label: { en: "Peroxisome" }
+    label: { en: "Peroxisome", fr: "Peroxysome", de: "Peroxisom" }
     valid: true
     tier: 3
-    note: { en: "A tiny bag that breaks down fatty acids and destroys hydrogen peroxide, a harsh by-product." }
+    note:
+      en: "A tiny bag that breaks down fatty acids and destroys hydrogen peroxide, a harsh by-product."
+      fr: "Un minuscule sac qui dégrade les acides gras et détruit le peroxyde d’hydrogène (l’eau oxygénée), un sous-produit agressif."
+      de: "Ein winziger Beutel, der Fettsäuren abbaut und Wasserstoffperoxid zerstört, ein aggressives Nebenprodukt."
   - id: chloroplast
-    label: { en: "Chloroplast" }
+    label: { en: "Chloroplast", fr: "Chloroplaste", de: "Chloroplast" }
     valid: false
-    note: { en: "A real organelle, but only in plants and algae, where it captures sunlight. Human cells have none." }
+    note:
+      en: "A real organelle, but only in plants and algae, where it captures sunlight. Human cells have none."
+      fr: "Un vrai organite, mais seulement chez les plantes et les algues, où il capte la lumière du soleil. Les cellules humaines n’en ont pas."
+      de: "Eine echte Organelle, aber nur in Pflanzen und Algen, wo sie Sonnenlicht einfängt. Menschliche Zellen haben keine."
   - id: cell-wall
-    label: { en: "Cell wall" }
+    label: { en: "Cell wall", fr: "Paroi cellulaire", de: "Zellwand" }
     valid: false
-    note: { en: "Plants, fungi and bacteria build a stiff wall around their cells. Human cells only have a soft, flexible membrane." }
+    note:
+      en: "Plants, fungi and bacteria build a stiff wall around their cells. Human cells only have a soft, flexible membrane."
+      fr: "Les plantes, les champignons et les bactéries construisent une paroi rigide autour de leurs cellules. Les cellules humaines n’ont qu’une membrane douce et souple."
+      de: "Pflanzen, Pilze und Bakterien bauen eine steife Wand um ihre Zellen. Menschliche Zellen haben nur eine weiche, biegsame Membran."
   - id: heart
-    label: { en: "Heart" }
+    label: { en: "Heart", fr: "Cœur", de: "Herz" }
     valid: false
-    note: { en: "That's an organ, built from billions of cells. Organelles are the tiny 'organs' inside a single cell." }
+    note:
+      en: "That's an organ, built from billions of cells. Organelles are the tiny 'organs' inside a single cell."
+      fr: "Ça, c’est un organe, fait de milliards de cellules. Les organites sont les minuscules « organes » à l’intérieur d’une seule cellule."
+      de: "Das ist ein Organ, gebaut aus Milliarden von Zellen. Organellen sind die winzigen „Organe“ in einer einzelnen Zelle."
   - id: red-blood-cell
-    label: { en: "A red blood cell" }
+    label: { en: "A red blood cell", fr: "Un globule rouge", de: "Ein rotes Blutkörperchen" }
     valid: false
-    note: { en: "A whole cell, not a part of one. Funnily enough, it throws out its nucleus and mitochondria as it matures!" }
+    note:
+      en: "A whole cell, not a part of one. Funnily enough, it throws out its nucleus and mitochondria as it matures!"
+      fr: "Une cellule entière, pas une partie de cellule. Drôle de détail : en mûrissant, il jette dehors son noyau et ses mitochondries !"
+      de: "Eine ganze Zelle, kein Teil davon. Witzigerweise wirft es beim Reifen seinen Zellkern und seine Mitochondrien hinaus!"
   - id: belly-button
-    label: { en: "Belly button" }
+    label: { en: "Belly button", fr: "Nombril", de: "Bauchnabel" }
     valid: false
-    note: { en: "That's the little scar left by your umbilical cord, on the outside of your whole body. It's made of millions of cells!" }
+    note:
+      en: "That's the little scar left by your umbilical cord, on the outside of your whole body. It's made of millions of cells!"
+      fr: "C’est la petite cicatrice laissée par ton cordon ombilical, à l’extérieur de ton corps. Il est fait de millions de cellules !"
+      de: "Das ist die kleine Narbe, die deine Nabelschnur hinterlassen hat, außen an deinem Körper. Der Nabel besteht aus Millionen von Zellen!"
   - id: haemoglobin
-    label: { en: "Haemoglobin" }
+    label: { en: "Haemoglobin", fr: "Hémoglobine", de: "Hämoglobin" }
     valid: false
-    note: { en: "A protein molecule that carries oxygen inside red blood cells. Far, far smaller than an organelle." }
+    note:
+      en: "A protein molecule that carries oxygen inside red blood cells. Far, far smaller than an organelle."
+      fr: "Une molécule de protéine qui transporte l’oxygène dans les globules rouges. Bien, bien plus petite qu’un organite."
+      de: "Ein Proteinmolekül, das in roten Blutkörperchen Sauerstoff transportiert. Viel, viel kleiner als eine Organelle."
 reveal:
   - speaker: lumma
-    text: { en: "Organelles are little rooms inside a cell, each with its own job. I love knowing which proteins live in which room!" }
+    text:
+      en: "Organelles are little rooms inside a cell, each with its own job. I love knowing which proteins live in which room!"
+      fr: "Les organites sont de petites pièces à l’intérieur d’une cellule, chacune avec son propre travail. J’adore savoir quelles protéines vivent dans quelle pièce !"
+      de: "Organellen sind kleine Räume in einer Zelle, jeder mit seiner eigenen Aufgabe. Ich liebe es zu wissen, welche Proteine in welchem Raum wohnen!"
   - speaker: noly
-    text: { en: "And the mitochondria were once free-living bacteria that moved in for good, more than a billion years ago!" }
+    text:
+      en: "And the mitochondria were once free-living bacteria that moved in for good, more than a billion years ago!"
+      fr: "Et les mitochondries étaient autrefois des bactéries libres, qui ont emménagé pour de bon il y a plus d’un milliard d’années !"
+      de: "Und die Mitochondrien waren einst frei lebende Bakterien, die für immer eingezogen sind, vor mehr als einer Milliarde Jahren!"
 sources:
   - kind: textbook
     label: "OpenStax Anatomy and Physiology 2e, section 3.2: The cytoplasm and cellular organelles"
@@ -111,3 +155,6 @@ review:
     button, heart, red blood cell (player A); chloroplast, cell wall, haemoglobin (player B).
     Disease link added to the lysosome note (lysosomal storage diseases, Platt et al. 2018 review),
     worded gently with "rare". Reveal unchanged. 12 candidates.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

@@ -7,64 +7,104 @@ status: draft
 topics: [computational-methods, deconvolution]
 prompt:
   en: "Which of these are cell-type deconvolution methods for spot-based spatial transcriptomics?"
+  fr: "Lesquels de ces outils sont des méthodes de déconvolution des types cellulaires pour la transcriptomique spatiale à spots ?"
+  de: "Welche davon sind Methoden zur Zelltyp-Dekonvolution für spotbasierte Spatial Transcriptomics?"
 candidates:
   - id: cell2location
-    label: { en: "cell2location" }
+    label: { en: "cell2location", fr: "cell2location", de: "cell2location" }
     valid: true
     tier: 1
-    note: { en: "Bayesian model that maps reference cell-type signatures onto spots and estimates absolute cell abundances (Kleshchevnikov et al. 2022)." }
+    note:
+      en: "Bayesian model that maps reference cell-type signatures onto spots and estimates absolute cell abundances (Kleshchevnikov et al. 2022)."
+      fr: "Modèle bayésien qui projette sur les spots les signatures de types cellulaires d'une référence et estime des abondances cellulaires absolues (Kleshchevnikov et al. 2022)."
+      de: "Bayes'sches Modell, das Zelltyp-Signaturen einer Referenz auf die Spots abbildet und absolute Zellhäufigkeiten schätzt (Kleshchevnikov et al. 2022)."
   - id: rctd
-    label: { en: "RCTD" }
+    label: { en: "RCTD", fr: "RCTD", de: "RCTD" }
     valid: true
     tier: 1
-    note: { en: "Robust Cell Type Decomposition: Poisson-based, with explicit correction for platform effects between reference and spatial data (Cable et al. 2022)." }
+    note:
+      en: "Robust Cell Type Decomposition: Poisson-based, with explicit correction for platform effects between reference and spatial data (Cable et al. 2022)."
+      fr: "Robust Cell Type Decomposition : modèle de Poisson, avec une correction explicite des effets de plateforme entre la référence et les données spatiales (Cable et al. 2022)."
+      de: "Robust Cell Type Decomposition: Poisson-basiert, mit expliziter Korrektur von Plattformeffekten zwischen Referenz und räumlichen Daten (Cable et al. 2022)."
   - id: spotlight
-    label: { en: "SPOTlight" }
+    label: { en: "SPOTlight", fr: "SPOTlight", de: "SPOTlight" }
     valid: true
     tier: 2
-    note: { en: "Seeded NMF regression: learns cell-type topic profiles from scRNA-seq, then deconvolutes each spot (Elosua-Bayes et al. 2021)." }
+    note:
+      en: "Seeded NMF regression: learns cell-type topic profiles from scRNA-seq, then deconvolutes each spot (Elosua-Bayes et al. 2021)."
+      fr: "Régression NMF initialisée (seeded) : apprend des profils de topics par type cellulaire à partir de scRNA-seq, puis déconvolue chaque spot (Elosua-Bayes et al. 2021)."
+      de: "Seeded-NMF-Regression: lernt Topic-Profile der Zelltypen aus scRNA-seq und dekonvolviert dann jeden Spot (Elosua-Bayes et al. 2021)."
   - id: card
-    label: { en: "CARD" }
+    label: { en: "CARD", fr: "CARD", de: "CARD" }
     valid: true
     tier: 2
-    note: { en: "Conditional autoregressive deconvolution: borrows information from neighbouring spots, and can impute a refined map (Ma & Zhou 2022)." }
+    note:
+      en: "Conditional autoregressive deconvolution: borrows information from neighbouring spots, and can impute a refined map (Ma & Zhou 2022)."
+      fr: "Déconvolution autorégressive conditionnelle : emprunte de l'information aux spots voisins et peut imputer une carte plus fine (Ma & Zhou 2022)."
+      de: "Bedingt autoregressive Dekonvolution: nutzt Information benachbarter Spots und kann eine verfeinerte Karte imputieren (Ma & Zhou 2022)."
   - id: tangram
-    label: { en: "Tangram" }
+    label: { en: "Tangram", fr: "Tangram", de: "Tangram" }
     valid: true
     tier: 2
-    note: { en: "Maps single cells onto space; on spot data it also returns cell-type proportions, and benchmarks treat it as deconvolution (Biancalani et al. 2021)." }
+    note:
+      en: "Maps single cells onto space; on spot data it also returns cell-type proportions, and benchmarks treat it as deconvolution (Biancalani et al. 2021)."
+      fr: "Projette des cellules uniques dans l'espace ; sur des données à spots, il renvoie aussi des proportions de types cellulaires, et les benchmarks le traitent comme une méthode de déconvolution (Biancalani et al. 2021)."
+      de: "Bildet einzelne Zellen auf den Raum ab; bei Spot-Daten liefert es auch Zelltyp-Anteile, und Benchmarks behandeln es als Dekonvolution (Biancalani et al. 2021)."
   - id: stereoscope
-    label: { en: "stereoscope" }
+    label: { en: "stereoscope", fr: "stereoscope", de: "stereoscope" }
     valid: true
     tier: 3
-    note: { en: "Probabilistic negative-binomial model fitted on single-cell data, one of the first spot deconvolution tools (Andersson et al. 2020)." }
+    note:
+      en: "Probabilistic negative-binomial model fitted on single-cell data, one of the first spot deconvolution tools (Andersson et al. 2020)."
+      fr: "Modèle probabiliste binomial négatif ajusté sur des données single-cell, l'un des premiers outils de déconvolution de spots (Andersson et al. 2020)."
+      de: "Probabilistisches negativ-binomiales Modell, an Single-Cell-Daten angepasst, eines der ersten Tools zur Spot-Dekonvolution (Andersson et al. 2020)."
   - id: destvi
-    label: { en: "DestVI" }
+    label: { en: "DestVI", fr: "DestVI", de: "DestVI" }
     valid: true
     tier: 3
-    note: { en: "Deconvolution with latent variables in scvi-tools: estimates proportions plus continuous within-cell-type variation per spot (Lopez et al. 2022)." }
+    note:
+      en: "Deconvolution with latent variables in scvi-tools: estimates proportions plus continuous within-cell-type variation per spot (Lopez et al. 2022)."
+      fr: "Déconvolution à variables latentes dans scvi-tools : estime les proportions ainsi qu'une variation continue au sein de chaque type cellulaire, par spot (Lopez et al. 2022)."
+      de: "Dekonvolution mit latenten Variablen in scvi-tools: schätzt Anteile plus kontinuierliche Variation innerhalb der Zelltypen pro Spot (Lopez et al. 2022)."
   - id: spagcn
-    label: { en: "SpaGCN" }
+    label: { en: "SpaGCN", fr: "SpaGCN", de: "SpaGCN" }
     valid: false
-    note: { en: "A graph convolutional network for spatial domains and spatially variable genes, using histology too. No cell-type proportions." }
+    note:
+      en: "A graph convolutional network for spatial domains and spatially variable genes, using histology too. No cell-type proportions."
+      fr: "Un réseau convolutif sur graphe pour les domaines spatiaux et les gènes spatialement variables, qui exploite aussi l'histologie. Pas de proportions de types cellulaires."
+      de: "Ein Graph Convolutional Network für räumliche Domänen und räumlich variable Gene, das auch die Histologie nutzt. Keine Zelltyp-Anteile."
   - id: spark-x
-    label: { en: "SPARK-X" }
+    label: { en: "SPARK-X", fr: "SPARK-X", de: "SPARK-X" }
     valid: false
-    note: { en: "A non-parametric test for spatially variable genes. It finds patterned genes, not cell-type mixtures." }
+    note:
+      en: "A non-parametric test for spatially variable genes. It finds patterned genes, not cell-type mixtures."
+      fr: "Un test non paramétrique de gènes spatialement variables. Il trouve des gènes à motif spatial, pas des mélanges de types cellulaires."
+      de: "Ein nichtparametrischer Test auf räumlich variable Gene. Er findet räumlich gemusterte Gene, keine Zelltyp-Mischungen."
   - id: cellphonedb
-    label: { en: "CellPhoneDB" }
+    label: { en: "CellPhoneDB", fr: "CellPhoneDB", de: "CellPhoneDB" }
     valid: false
-    note: { en: "A curated ligand–receptor database and method for cell–cell communication." }
+    note:
+      en: "A curated ligand–receptor database and method for cell–cell communication."
+      fr: "Une base de données curée de paires ligand–récepteur et une méthode d'analyse de la communication cellule–cellule."
+      de: "Eine kuratierte Ligand-Rezeptor-Datenbank und Methode für Zell-Zell-Kommunikation."
   - id: stagate
-    label: { en: "STAGATE" }
+    label: { en: "STAGATE", fr: "STAGATE", de: "STAGATE" }
     valid: false
-    note: { en: "A graph attention auto-encoder that finds spatial domains from expression and spot neighbourhoods. Domains, not cell-type proportions." }
+    note:
+      en: "A graph attention auto-encoder that finds spatial domains from expression and spot neighbourhoods. Domains, not cell-type proportions."
+      fr: "Un auto-encodeur à attention sur graphe qui identifie des domaines spatiaux à partir de l'expression et du voisinage des spots. Des domaines, pas des proportions de types cellulaires."
+      de: "Ein Graph-Attention-Autoencoder, der räumliche Domänen aus Expression und Spot-Nachbarschaften findet. Domänen, keine Zelltyp-Anteile."
   - id: baysor
-    label: { en: "Baysor" }
+    label: { en: "Baysor", fr: "Baysor", de: "Baysor" }
     valid: false
-    note: { en: "Bayesian cell segmentation for imaging-based spatial transcriptomics: it assigns molecules to cells, it does not unmix spots." }
+    note:
+      en: "Bayesian cell segmentation for imaging-based spatial transcriptomics: it assigns molecules to cells, it does not unmix spots."
+      fr: "Segmentation cellulaire bayésienne pour la transcriptomique spatiale par imagerie : elle attribue les molécules aux cellules, elle ne démélange pas des spots."
+      de: "Bayes'sche Zellsegmentierung für bildbasierte Spatial Transcriptomics: Sie ordnet Moleküle Zellen zu, entmischt aber keine Spots."
 reveal:
   en: "A 55 µm Visium spot captures RNA from several cells at once. Deconvolution estimates the cell-type mixture of each spot, usually from a single-cell reference. The other tools are staples of spatial analysis too, but for spatial domains, spatially variable genes, cell–cell communication or segmentation."
+  fr: "Un spot Visium de 55 µm capte l'ARN de plusieurs cellules à la fois. La déconvolution estime la composition en types cellulaires de chaque spot, en général à partir d'une référence single-cell. Les autres outils sont aussi des classiques de l'analyse spatiale, mais pour les domaines spatiaux, les gènes spatialement variables, la communication cellule–cellule ou la segmentation."
+  de: "Ein 55-µm-Visium-Spot erfasst RNA aus mehreren Zellen zugleich. Die Dekonvolution schätzt die Zelltyp-Zusammensetzung jedes Spots, meist anhand einer Single-Cell-Referenz. Die übrigen Tools sind ebenfalls Standards der räumlichen Analyse, aber für räumliche Domänen, räumlich variable Gene, Zell-Zell-Kommunikation oder Segmentierung."
 sources:
   - kind: literature
     label: "Kleshchevnikov et al. (2022) Cell2location maps fine-grained cell types in spatial transcriptomics. Nat Biotechnol 40:661-671"
@@ -138,3 +178,6 @@ review:
     and MuSiC avoided as suggested (GraphST has a deconvolution mode; MuSiC is bulk
     deconvolution sometimes applied to spots). Tangram note shortened. New DOIs checked on
     Crossref.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

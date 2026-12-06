@@ -8,95 +8,147 @@ status: draft
 topics: [subcellular, protein-localisation, imaging]
 prompt:
   en: "Human Protein Atlas immunofluorescence of cultured human cells. Green = the protein of interest, blue = nucleus (DAPI), red = microtubules; green on red looks yellow, green on blue looks cyan. Which images show a mitochondrial protein?"
+  fr: "Immunofluorescence du Human Protein Atlas sur des cellules humaines en culture. Vert = la protéine d'intérêt, bleu = noyau (DAPI), rouge = microtubules ; le vert sur du rouge paraît jaune, le vert sur du bleu paraît cyan. Quelles images montrent une protéine mitochondriale ?"
+  de: "Immunfluoreszenz des Human Protein Atlas an kultivierten menschlichen Zellen. Grün = das untersuchte Protein, Blau = Zellkern (DAPI), Rot = Mikrotubuli; Grün auf Rot erscheint gelb, Grün auf Blau cyan. Welche Bilder zeigen ein mitochondriales Protein?"
 candidates:
   # --- valid: mitochondria ---
   - id: tomm20
     image:
       src: hpa-mito-images/tomm20-u251mg.jpg
-      alt: { en: "Fluorescence micrograph of cultured cells: blue nuclei, faint red microtubules, bright green branching threads spread through the cytoplasm." }
+      alt:
+        en: "Fluorescence micrograph of cultured cells: blue nuclei, faint red microtubules, bright green branching threads spread through the cytoplasm."
+        fr: "Micrographie en fluorescence de cellules en culture : noyaux bleus, microtubules rouge pâle, filaments vert vif ramifiés répartis dans le cytoplasme."
+        de: "Fluoreszenzaufnahme kultivierter Zellen: blaue Zellkerne, schwach rote Mikrotubuli, leuchtend grüne, verzweigte Fäden im ganzen Zytoplasma."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000173726-TOMM20/subcellular"
       modified: true
     valid: true
     tier: 1
-    note: { en: "TOMM20, import receptor of the outer mitochondrial membrane. Mitochondria (U-251MG cells): a branching network of threads through the cytoplasm." }
+    note:
+      en: "TOMM20, import receptor of the outer mitochondrial membrane. Mitochondria (U-251MG cells): a branching network of threads through the cytoplasm."
+      fr: "TOMM20, récepteur d'import de la membrane mitochondriale externe. Mitochondries (cellules U-251MG) : un réseau ramifié de filaments dans le cytoplasme."
+      de: "TOMM20, Importrezeptor der äußeren Mitochondrienmembran. Mitochondrien (U-251MG-Zellen): ein verzweigtes Netz aus Fäden im Zytoplasma."
   - id: cs
     image:
       src: hpa-mito-images/cs-u2os.jpg
-      alt: { en: "Fluorescence micrograph of cultured cells: blue nuclei, red microtubules, green threads packed around each nucleus and reaching into the cytoplasm." }
+      alt:
+        en: "Fluorescence micrograph of cultured cells: blue nuclei, red microtubules, green threads packed around each nucleus and reaching into the cytoplasm."
+        fr: "Micrographie en fluorescence de cellules en culture : noyaux bleus, microtubules rouges, filaments verts tassés autour de chaque noyau et s'étendant dans le cytoplasme."
+        de: "Fluoreszenzaufnahme kultivierter Zellen: blaue Zellkerne, rote Mikrotubuli, grüne Fäden, dicht um jeden Kern gepackt und bis ins Zytoplasma reichend."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000062485-CS/subcellular"
       modified: true
     valid: true
     tier: 1
-    note: { en: "Citrate synthase (CS), first enzyme of the TCA cycle, in the mitochondrial matrix. Mitochondria (U2OS cells): a dense tubular network around the nucleus." }
+    note:
+      en: "Citrate synthase (CS), first enzyme of the TCA cycle, in the mitochondrial matrix. Mitochondria (U2OS cells): a dense tubular network around the nucleus."
+      fr: "La citrate synthase (CS), première enzyme du cycle de Krebs, dans la matrice mitochondriale. Mitochondries (cellules U2OS) : un réseau tubulaire dense autour du noyau."
+      de: "Citratsynthase (CS), erstes Enzym des Citratzyklus, in der mitochondrialen Matrix. Mitochondrien (U2OS-Zellen): ein dichtes tubuläres Netz um den Zellkern."
   - id: hspd1
     image:
       src: hpa-mito-images/hspd1-a431.jpg
-      alt: { en: "Fluorescence micrograph of tightly packed cells: large blue nuclei, strong red microtubules, thin green threads forming rings around the nuclei." }
+      alt:
+        en: "Fluorescence micrograph of tightly packed cells: large blue nuclei, strong red microtubules, thin green threads forming rings around the nuclei."
+        fr: "Micrographie en fluorescence de cellules très serrées : grands noyaux bleus, microtubules rouges intenses, fins filaments verts formant des anneaux autour des noyaux."
+        de: "Fluoreszenzaufnahme dicht gepackter Zellen: große blaue Zellkerne, kräftig rote Mikrotubuli, dünne grüne Fäden, die Ringe um die Kerne bilden."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000144381-HSPD1/subcellular"
       modified: true
     valid: true
     tier: 3
-    note: { en: "HSPD1 (HSP60), chaperonin of the mitochondrial matrix. Mitochondria (A-431 cells): in these compact, crowded cells the network shows only as thin threads ringing the nucleus, easy to misread as a perinuclear rim." }
+    note:
+      en: "HSPD1 (HSP60), chaperonin of the mitochondrial matrix. Mitochondria (A-431 cells): in these compact, crowded cells the network shows only as thin threads ringing the nucleus, easy to misread as a perinuclear rim."
+      fr: "HSPD1 (HSP60), chaperonine de la matrice mitochondriale. Mitochondries (cellules A-431) : dans ces cellules compactes et serrées, le réseau n'apparaît que sous forme de fins filaments qui cerclent le noyau, faciles à confondre avec un liseré périnucléaire."
+      de: "HSPD1 (HSP60), Chaperonin der mitochondrialen Matrix. Mitochondrien (A-431-Zellen): In diesen kompakten, dicht gedrängten Zellen zeigt sich das Netz nur als dünne Fäden rund um den Kern, leicht als perinukleärer Saum fehlzudeuten."
   - id: tfam
     image:
       src: hpa-mito-images/tfam-u2os.jpg
-      alt: { en: "Fluorescence micrograph of cultured cells: blue nuclei, red microtubules, many small green dots lined up in the cytoplasm around the nuclei." }
+      alt:
+        en: "Fluorescence micrograph of cultured cells: blue nuclei, red microtubules, many small green dots lined up in the cytoplasm around the nuclei."
+        fr: "Micrographie en fluorescence de cellules en culture : noyaux bleus, microtubules rouges, nombreux petits points verts alignés dans le cytoplasme autour des noyaux."
+        de: "Fluoreszenzaufnahme kultivierter Zellen: blaue Zellkerne, rote Mikrotubuli, viele kleine grüne Punkte, aufgereiht im Zytoplasma um die Kerne."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000108064-TFAM/subcellular"
       modified: true
     valid: true
     tier: 2
-    note: { en: "TFAM, which packages mitochondrial DNA into nucleoids. Mitochondria (U2OS cells): beaded dots along the network rather than continuous threads, but still spread through the cytoplasm like mitochondria." }
+    note:
+      en: "TFAM, which packages mitochondrial DNA into nucleoids. Mitochondria (U2OS cells): beaded dots along the network rather than continuous threads, but still spread through the cytoplasm like mitochondria."
+      fr: "TFAM, qui compacte l'ADN mitochondrial en nucléoïdes. Mitochondries (cellules U2OS) : des points en chapelet le long du réseau plutôt que des filaments continus, mais toujours répartis dans le cytoplasme comme les mitochondries."
+      de: "TFAM, das mitochondriale DNA zu Nukleoiden verpackt. Mitochondrien (U2OS-Zellen): perlschnurartige Punkte entlang des Netzes statt durchgehender Fäden, aber wie Mitochondrien über das Zytoplasma verteilt."
   # --- decoys: other compartments ---
   - id: nop56
     image:
       src: hpa-mito-images/nop56-u2os.jpg
-      alt: { en: "Fluorescence micrograph of cultured cells: blue nuclei with a few small green dots inside them, red microtubules filling the cytoplasm." }
+      alt:
+        en: "Fluorescence micrograph of cultured cells: blue nuclei with a few small green dots inside them, red microtubules filling the cytoplasm."
+        fr: "Micrographie en fluorescence de cellules en culture : noyaux bleus contenant quelques petits points verts, microtubules rouges remplissant le cytoplasme."
+        de: "Fluoreszenzaufnahme kultivierter Zellen: blaue Zellkerne mit einigen kleinen grünen Punkten darin, rote Mikrotubuli füllen das Zytoplasma."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000101361-NOP56/subcellular"
       modified: true
     valid: false
-    note: { en: "NOP56, a box C/D snoRNP protein. Nucleoli (HPA: nucleoli fibrillar center), U2OS cells: green dots inside the nucleus, none in the cytoplasm." }
+    note:
+      en: "NOP56, a box C/D snoRNP protein. Nucleoli (HPA: nucleoli fibrillar center), U2OS cells: green dots inside the nucleus, none in the cytoplasm."
+      fr: "NOP56, une protéine des snoRNP à boîte C/D. Nucléoles (HPA : centre fibrillaire des nucléoles), cellules U2OS : points verts dans le noyau, aucun dans le cytoplasme."
+      de: "NOP56, ein Protein der Box-C/D-snoRNPs. Nukleoli (HPA: fibrilläres Zentrum der Nukleoli), U2OS-Zellen: grüne Punkte im Zellkern, keine im Zytoplasma."
   - id: golgb1
     image:
       src: hpa-mito-images/golgb1-u251mg.jpg
-      alt: { en: "Fluorescence micrograph of cultured cells: blue nuclei, dense red microtubules, a compact cluster of green dots and rings next to each nucleus." }
+      alt:
+        en: "Fluorescence micrograph of cultured cells: blue nuclei, dense red microtubules, a compact cluster of green dots and rings next to each nucleus."
+        fr: "Micrographie en fluorescence de cellules en culture : noyaux bleus, microtubules rouges denses, un amas compact de points et d'anneaux verts à côté de chaque noyau."
+        de: "Fluoreszenzaufnahme kultivierter Zellen: blaue Zellkerne, dichte rote Mikrotubuli, ein kompakter Cluster aus grünen Punkten und Ringen neben jedem Kern."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000173230-GOLGB1/subcellular"
       modified: true
     valid: false
-    note: { en: "GOLGB1 (giantin). Golgi apparatus (U-251MG cells): a compact cap on one side of the nucleus, not a network spread through the cytoplasm." }
+    note:
+      en: "GOLGB1 (giantin). Golgi apparatus (U-251MG cells): a compact cap on one side of the nucleus, not a network spread through the cytoplasm."
+      fr: "GOLGB1 (giantine). Appareil de Golgi (cellules U-251MG) : une coiffe compacte d'un côté du noyau, pas un réseau étendu dans le cytoplasme."
+      de: "GOLGB1 (Giantin). Golgi-Apparat (U-251MG-Zellen): eine kompakte Kappe an einer Seite des Zellkerns, kein über das Zytoplasma verteiltes Netz."
   - id: canx
     image:
       src: hpa-mito-images/canx-u2os.jpg
-      alt: { en: "Fluorescence micrograph of cultured cells: blue nuclei outlined by a thin green rim, a fine green and yellow lace filling the cytoplasm, red microtubules." }
+      alt:
+        en: "Fluorescence micrograph of cultured cells: blue nuclei outlined by a thin green rim, a fine green and yellow lace filling the cytoplasm, red microtubules."
+        fr: "Micrographie en fluorescence de cellules en culture : noyaux bleus soulignés d'un fin liseré vert, une fine dentelle verte et jaune qui remplit le cytoplasme, microtubules rouges."
+        de: "Fluoreszenzaufnahme kultivierter Zellen: blaue Zellkerne mit dünnem grünem Saum, ein feines, spitzenartiges grün-gelbes Netz füllt das Zytoplasma, rote Mikrotubuli."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000127022-CANX/subcellular"
       modified: true
     valid: false
-    note: { en: "Calnexin (CANX). Endoplasmic reticulum (U2OS cells): a fine lace through the cytoplasm that also rims the nucleus, because the nuclear envelope is continuous with the ER." }
+    note:
+      en: "Calnexin (CANX). Endoplasmic reticulum (U2OS cells): a fine lace through the cytoplasm that also rims the nucleus, because the nuclear envelope is continuous with the ER."
+      fr: "La calnexine (CANX). Réticulum endoplasmique (cellules U2OS) : une fine dentelle dans le cytoplasme qui borde aussi le noyau, car l'enveloppe nucléaire est en continuité avec le RE."
+      de: "Calnexin (CANX). Endoplasmatisches Retikulum (U2OS-Zellen): ein feines, spitzenartiges Netz im Zytoplasma, das auch den Kern umsäumt, weil die Kernhülle mit dem ER zusammenhängt."
   - id: nup153
     image:
       src: hpa-mito-images/nup153-u251mg.jpg
-      alt: { en: "Fluorescence micrograph of cultured cells: blue-green nuclei with a bright cyan outline and fine dots on their surface, red microtubules in the cytoplasm." }
+      alt:
+        en: "Fluorescence micrograph of cultured cells: blue-green nuclei with a bright cyan outline and fine dots on their surface, red microtubules in the cytoplasm."
+        fr: "Micrographie en fluorescence de cellules en culture : noyaux bleu-vert au contour cyan vif, avec de fins points à leur surface, microtubules rouges dans le cytoplasme."
+        de: "Fluoreszenzaufnahme kultivierter Zellen: blaugrüne Zellkerne mit leuchtend cyanfarbenem Umriss und feinen Punkten auf der Oberfläche, rote Mikrotubuli im Zytoplasma."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000124789-NUP153/subcellular"
       modified: true
     valid: false
-    note: { en: "NUP153, a protein of the nuclear pore basket. Nuclear membrane (U-251MG cells): a rim and pore dots on the nucleus (green on blue shows as cyan)." }
+    note:
+      en: "NUP153, a protein of the nuclear pore basket. Nuclear membrane (U-251MG cells): a rim and pore dots on the nucleus (green on blue shows as cyan)."
+      fr: "NUP153, une protéine du panier du pore nucléaire. Membrane nucléaire (cellules U-251MG) : un liseré et des points de pores sur le noyau (le vert sur du bleu apparaît cyan)."
+      de: "NUP153, ein Protein des Kernporenkorbs. Kernmembran (U-251MG-Zellen): ein Saum und Porenpunkte auf dem Kern (Grün auf Blau erscheint cyan)."
 reveal:
   en: "In immunofluorescence, mitochondria look like threads or a branching network spread through the cytoplasm, often densest around the nucleus. Matrix and membrane proteins (TOMM20, citrate synthase, HSP60) outline the whole network; TFAM, which binds mitochondrial DNA, shows beaded nucleoids along it. The decoys: nucleoli (dots inside the nucleus), Golgi (a compact cap beside the nucleus), ER (a fine lace continuous with the nuclear envelope) and nuclear membrane (a rim around the nucleus). Images: Human Protein Atlas v26, CC BY 4.0, cropped and downscaled."
+  fr: "En immunofluorescence, les mitochondries apparaissent comme des filaments ou un réseau ramifié réparti dans le cytoplasme, souvent plus dense autour du noyau. Les protéines de la matrice et des membranes (TOMM20, citrate synthase, HSP60) dessinent tout le réseau ; TFAM, qui se lie à l'ADN mitochondrial, montre des nucléoïdes en chapelet le long de celui-ci. Les leurres : nucléoles (points dans le noyau), Golgi (coiffe compacte à côté du noyau), RE (fine dentelle en continuité avec l'enveloppe nucléaire) et membrane nucléaire (liseré autour du noyau). Images : Human Protein Atlas v26, CC BY 4.0, recadrées et réduites."
+  de: "In der Immunfluoreszenz erscheinen Mitochondrien als Fäden oder verzweigtes Netz im Zytoplasma, oft um den Zellkern am dichtesten. Matrix- und Membranproteine (TOMM20, Citratsynthase, HSP60) zeichnen das ganze Netz nach; TFAM, das an mitochondriale DNA bindet, zeigt perlschnurartige Nukleoide entlang des Netzes. Die Distraktoren: Nukleoli (Punkte im Zellkern), Golgi (kompakte Kappe neben dem Kern), ER (feines, spitzenartiges Netz, mit der Kernhülle verbunden) und Kernmembran (Saum um den Kern). Bilder: Human Protein Atlas v26, CC BY 4.0, zugeschnitten und verkleinert."
 sources:
   - kind: website
     label: "Human Protein Atlas, licence and citation guidelines (CC BY 4.0; image credit: Human Protein Atlas)"
@@ -164,3 +216,6 @@ review:
     faint against strong microtubules and reads as a perinuclear ring, the hardest tile. TFAM moves 3 -> 2: at
     phone size its beaded nucleoids still trace an obviously mitochondrial distribution. Images unchanged. Tier
     weights now 10 + 10 + 25 + 50: a typical expert who takes TOMM20, CS and TFAM banks about half the round.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

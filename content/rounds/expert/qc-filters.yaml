@@ -7,65 +7,102 @@ status: draft
 topics: [quality-control, computational-methods]
 prompt:
   en: "Which of these are standard quality-control filters in spatial transcriptomics workflows (spot arrays or imaging)?"
+  fr: "Lesquels de ces filtres sont des filtres de contrôle qualité standard dans les workflows de transcriptomique spatiale (arrays à spots ou imagerie) ?"
+  de: "Welche davon sind Standardfilter der Qualitätskontrolle in Spatial-Transcriptomics-Workflows (Spot-Arrays oder Imaging)?"
 candidates:
   - id: low-counts
-    label: { en: "Drop spots or cells with very low total counts" }
+    label: { en: "Drop spots or cells with very low total counts", fr: "Exclure les spots ou cellules avec très peu de comptages", de: "Spots oder Zellen mit sehr wenigen Gesamt-Counts entfernen" }
     valid: true
     tier: 1
-    note: { en: "Low library size flags damaged cells, poor capture or empty areas. Thresholds should respect the tissue: some regions are naturally sparse." }
+    note:
+      en: "Low library size flags damaged cells, poor capture or empty areas. Thresholds should respect the tissue: some regions are naturally sparse."
+      fr: "Une faible taille de librairie signale des cellules abîmées, une mauvaise capture ou des zones vides. Les seuils doivent tenir compte du tissu : certaines régions sont naturellement peu denses."
+      de: "Eine geringe Library Size weist auf beschädigte Zellen, schlechte Erfassung oder leere Bereiche hin. Schwellenwerte sollten das Gewebe berücksichtigen: Manche Regionen sind von Natur aus spärlich besetzt."
   - id: low-genes
-    label: { en: "Drop spots or cells with very few detected genes" }
+    label: { en: "Drop spots or cells with very few detected genes", fr: "Exclure les spots ou cellules avec très peu de gènes détectés", de: "Spots oder Zellen mit sehr wenigen detektierten Genen entfernen" }
     valid: true
     tier: 1
-    note: { en: "The companion of the count filter, inherited from single-cell best practice." }
+    note: { en: "The companion of the count filter, inherited from single-cell best practice.", fr: "Le pendant du filtre sur les comptages, hérité des bonnes pratiques du single-cell.", de: "Das Gegenstück zum Count-Filter, übernommen aus der Single-Cell-Best-Practice." }
   - id: high-mito
-    label: { en: "Flag a high mitochondrial read fraction" }
+    label: { en: "Flag a high mitochondrial read fraction", fr: "Signaler une forte fraction de reads mitochondriaux", de: "Hohen Anteil mitochondrialer Reads markieren" }
     valid: true
     tier: 1
-    note: { en: "A classic sign of damaged or dying cells, with tissue-aware thresholds: heart, kidney or muscle are naturally mitochondria-rich." }
+    note:
+      en: "A classic sign of damaged or dying cells, with tissue-aware thresholds: heart, kidney or muscle are naturally mitochondria-rich."
+      fr: "Un signe classique de cellules abîmées ou mourantes, avec des seuils adaptés au tissu : le cœur, le rein ou le muscle sont naturellement riches en mitochondries."
+      de: "Ein klassisches Zeichen beschädigter oder sterbender Zellen, mit gewebeabhängigen Schwellenwerten: Herz, Niere oder Muskel sind von Natur aus reich an Mitochondrien."
   - id: off-tissue
-    label: { en: "Drop barcoded spots outside the tissue" }
+    label: { en: "Drop barcoded spots outside the tissue", fr: "Exclure les spots barcodés hors du tissu", de: "Barcodierte Spots außerhalb des Gewebes entfernen" }
     valid: true
     tier: 1
-    note: { en: "Spot arrays cover more than the section; spots off the tissue only pick up background and diffused RNA." }
+    note:
+      en: "Spot arrays cover more than the section; spots off the tissue only pick up background and diffused RNA."
+      fr: "Les arrays à spots couvrent plus que la coupe ; les spots hors tissu ne captent que du bruit de fond et de l'ARN diffusé."
+      de: "Spot-Arrays decken mehr als den Schnitt ab; Spots außerhalb des Gewebes erfassen nur Hintergrund und diffundierte RNA."
   - id: rare-genes
-    label: { en: "Drop genes detected in very few spots or cells" }
+    label: { en: "Drop genes detected in very few spots or cells", fr: "Exclure les gènes détectés dans très peu de spots ou cellules", de: "In sehr wenigen Spots oder Zellen detektierte Gene entfernen" }
     valid: true
     tier: 2
-    note: { en: "A standard gene-level filter: genes seen almost nowhere mostly add noise." }
+    note:
+      en: "A standard gene-level filter: genes seen almost nowhere mostly add noise."
+      fr: "Un filtre standard au niveau des gènes : les gènes presque jamais détectés ajoutent surtout du bruit."
+      de: "Ein Standardfilter auf Genebene: Gene, die fast nirgends vorkommen, fügen meist nur Rauschen hinzu."
   - id: negative-controls
-    label: { en: "Flag genes or cells near negative-control levels" }
+    label: { en: "Flag genes or cells near negative-control levels", fr: "Signaler les gènes ou cellules proches du niveau des contrôles négatifs", de: "Gene oder Zellen nahe dem Niveau der Negativkontrollen markieren" }
     valid: true
     tier: 2
-    note: { en: "Imaging panels include negative-control probes and unused (blank) codewords, which estimate false detections; genes near that level are unreliable." }
+    note:
+      en: "Imaging panels include negative-control probes and unused (blank) codewords, which estimate false detections; genes near that level are unreliable."
+      fr: "Les panels d'imagerie comprennent des sondes de contrôle négatif et des mots de code inutilisés (« blank »), qui estiment les fausses détections ; les gènes proches de ce niveau ne sont pas fiables."
+      de: "Imaging-Panels enthalten Negativkontrollsonden und ungenutzte Codewörter („Blanks“), mit denen sich Falschdetektionen abschätzen lassen; Gene nahe diesem Niveau sind unzuverlässig."
   - id: q-score
-    label: { en: "Drop decoded transcripts with low quality scores" }
+    label: { en: "Drop decoded transcripts with low quality scores", fr: "Exclure les transcrits décodés à faible score de qualité", de: "Decodierte Transkripte mit niedrigem Qualitätsscore entfernen" }
     valid: true
     tier: 3
-    note: { en: "Imaging-based platforms give each decoded transcript a quality score (e.g. Xenium's Q-score, with a default cut-off of 20) and drop low-confidence calls before counting." }
+    note:
+      en: "Imaging-based platforms give each decoded transcript a quality score (e.g. Xenium's Q-score, with a default cut-off of 20) and drop low-confidence calls before counting."
+      fr: "Les plateformes d'imagerie attribuent à chaque transcrit décodé un score de qualité (p. ex. le Q-score de Xenium, avec un seuil par défaut de 20) et écartent les détections peu fiables avant le comptage."
+      de: "Imaging-basierte Plattformen vergeben für jedes decodierte Transkript einen Qualitätsscore (z. B. den Q-Score von Xenium, mit einem Standard-Cut-off von 20) und verwerfen unsichere Calls vor dem Zählen."
   - id: cell-area
-    label: { en: "Drop cells with too few counts for their area" }
+    label: { en: "Drop cells with too few counts for their area", fr: "Exclure les cellules avec trop peu de comptages pour leur surface", de: "Zellen mit zu wenigen Counts für ihre Fläche entfernen" }
     valid: true
     tier: 3
-    note: { en: "Each cell is a slice through a 3D tissue, so counts should scale with segmented area; cells far below that trend (e.g. 3 MADs) are flagged, along with implausibly tiny or huge masks." }
+    note:
+      en: "Each cell is a slice through a 3D tissue, so counts should scale with segmented area; cells far below that trend (e.g. 3 MADs) are flagged, along with implausibly tiny or huge masks."
+      fr: "Chaque cellule est une tranche d'un tissu en 3D, donc les comptages devraient suivre la surface segmentée ; les cellules très en dessous de cette tendance (p. ex. à 3 MAD) sont signalées, de même que les masques invraisemblablement minuscules ou énormes."
+      de: "Jede Zelle ist ein Anschnitt eines 3D-Gewebes, daher sollten die Counts mit der segmentierten Fläche skalieren; Zellen weit unter diesem Trend (z. B. 3 MADs) werden markiert, ebenso unplausibel winzige oder riesige Masken."
   - id: mixed-spots
-    label: { en: "Remove spots that contain more than one cell type" }
+    label: { en: "Drop spots that contain more than one cell type", fr: "Exclure les spots qui contiennent plus d'un type cellulaire", de: "Spots mit mehr als einem Zelltyp entfernen" }
     valid: false
-    note: { en: "Spots mix cells by design: that is what deconvolution is for. Removing them like scRNA-seq doublets would throw away most of the data." }
+    note:
+      en: "Spots mix cells by design: that is what deconvolution is for. Removing them like scRNA-seq doublets would throw away most of the data."
+      fr: "Les spots mélangent des cellules par construction : c'est à cela que sert la déconvolution. Les supprimer comme des doublets de scRNA-seq reviendrait à jeter la plupart des données."
+      de: "Spots mischen Zellen konstruktionsbedingt: Genau dafür gibt es Dekonvolution. Sie wie scRNA-seq-Dubletten zu entfernen, würde den Großteil der Daten verwerfen."
   - id: svg
-    label: { en: "Discard spatially variable genes before clustering" }
+    label: { en: "Drop spatially variable genes before clustering", fr: "Exclure les gènes spatialement variables avant le clustering", de: "Räumlich variable Gene vor dem Clustering entfernen" }
     valid: false
-    note: { en: "Spatially variable genes are the signal, not noise: they drive spatial domains." }
+    note:
+      en: "Spatially variable genes are the signal, not noise: they drive spatial domains."
+      fr: "Les gènes spatialement variables sont le signal, pas du bruit : ce sont eux qui définissent les domaines spatiaux."
+      de: "Räumlich variable Gene sind das Signal, kein Rauschen: Sie bestimmen die räumlichen Domänen."
   - id: any-mito
-    label: { en: "Remove every spot with any mitochondrial reads" }
+    label: { en: "Flag every spot with any mitochondrial reads", fr: "Signaler tout spot contenant des reads mitochondriaux", de: "Jeden Spot mit mitochondrialen Reads markieren" }
     valid: false
-    note: { en: "Almost every spot or cell has some mitochondrial reads. The filter is on an unusually high fraction, not on presence." }
+    note:
+      en: "Almost every spot or cell has some mitochondrial reads. The filter is on an unusually high fraction, not on presence."
+      fr: "Presque chaque spot ou cellule a quelques reads mitochondriaux. Le filtre porte sur une fraction anormalement élevée, pas sur leur présence."
+      de: "Fast jeder Spot und jede Zelle hat einige mitochondriale Reads. Gefiltert wird nach einem ungewöhnlich hohen Anteil, nicht nach dem bloßen Vorhandensein."
   - id: fixed-cutoff
-    label: { en: "Use one fixed count cut-off for every tissue and platform" }
+    label: { en: "Drop cells below one fixed count cut-off for every tissue and platform", fr: "Exclure les cellules sous un seuil fixe de comptages, le même pour tous les tissus et plateformes", de: "Zellen unter einem festen Count-Schwellenwert für alle Gewebe und Plattformen entfernen" }
     valid: false
-    note: { en: "Best practice is the opposite: thresholds are set per dataset (often in median absolute deviations), and spatially aware QC exists because regions differ in counts." }
+    note:
+      en: "Best practice is the opposite: thresholds are set per dataset (often in median absolute deviations), and spatially aware QC exists because regions differ in counts."
+      fr: "Les bonnes pratiques disent l'inverse : les seuils sont fixés pour chaque jeu de données (souvent en écarts absolus médians), et le contrôle qualité spatialement informé existe parce que les régions diffèrent en comptages."
+      de: "Best Practice ist das Gegenteil: Schwellenwerte werden pro Datensatz festgelegt (oft in medianen absoluten Abweichungen), und räumlich informierte QC gibt es gerade, weil sich Regionen in ihren Counts unterscheiden."
 reveal:
   en: "Spatial QC borrows the single-cell basics (counts, detected genes, mitochondrial fraction, rare genes), adds off-tissue spots for arrays, and adds decoding quality, negative controls and segmentation sanity checks for imaging. Thresholds should be tissue-aware, since low counts or high mitochondrial fractions can be real biology in some regions."
+  fr: "Le contrôle qualité spatial reprend les bases du single-cell (comptages, gènes détectés, fraction mitochondriale, gènes rares), y ajoute les spots hors tissu pour les arrays, et la qualité de décodage, les contrôles négatifs et des vérifications de cohérence de la segmentation pour l'imagerie. Les seuils doivent tenir compte du tissu, car peu de comptages ou une forte fraction mitochondriale peuvent refléter une vraie biologie dans certaines régions."
+  de: "Räumliche QC übernimmt die Single-Cell-Grundlagen (Counts, detektierte Gene, mitochondrialer Anteil, seltene Gene), ergänzt für Arrays die Spots außerhalb des Gewebes und für Imaging Decodierqualität, Negativkontrollen und Plausibilitätsprüfungen der Segmentierung. Schwellenwerte sollten gewebeabhängig sein, da wenige Counts oder hohe mitochondriale Anteile in manchen Regionen echte Biologie sein können."
 sources:
   - kind: literature
     label: "Luecken & Theis (2019) Current best practices in single-cell RNA-seq analysis: a tutorial. Mol Syst Biol 15:e8746"
@@ -128,3 +165,8 @@ review:
     that cells are slices through a 3D system, so counts should track area, and thresholds on
     counts per area at 3 MADs); this resolves my earlier doubt about area filters. Rare-genes
     note softened to "mostly add noise". Now 12 candidates: 8 valid, 4 decoys.
+    2026-12-06: labels reworded so every candidate starts with "Drop" or "Flag"; the decoys used other verbs ("Remove", "Discard", "Use"), which gave them away (spotted while translating).
+
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

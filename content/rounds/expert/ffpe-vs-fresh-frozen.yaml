@@ -7,64 +7,104 @@ status: draft
 topics: [technologies, sample-preparation, histology]
 prompt:
   en: "Which of these statements about FFPE and fresh-frozen tissue are well established?"
+  fr: "Lesquelles de ces affirmations sur les tissus FFPE et congelés (fresh-frozen) sont bien établies ?"
+  de: "Welche dieser Aussagen über FFPE- und frisch gefrorenes Gewebe (Fresh Frozen) sind gut belegt?"
 candidates:
   - id: crosslinks
-    label: { en: "FFPE processing crosslinks and fragments RNA" }
+    label: { en: "FFPE processing crosslinks and fragments RNA", fr: "Le traitement FFPE ponte et fragmente l'ARN", de: "Die FFPE-Verarbeitung vernetzt und fragmentiert RNA" }
     valid: true
     tier: 1
-    note: { en: "Formaldehyde forms methylene bridges and adducts, and FFPE RNA comes out short and chemically modified (Srinivasan et al. 2002)." }
+    note:
+      en: "Formaldehyde forms methylene bridges and adducts, and FFPE RNA comes out short and chemically modified (Srinivasan et al. 2002)."
+      fr: "Le formaldéhyde forme des ponts méthylène et des adduits, et l'ARN extrait de tissus FFPE est court et chimiquement modifié (Srinivasan et al. 2002)."
+      de: "Formaldehyd bildet Methylenbrücken und Addukte; RNA aus FFPE-Material ist kurz und chemisch verändert (Srinivasan et al. 2002)."
   - id: archives
-    label: { en: "Most clinical tissue archives are FFPE blocks" }
+    label: { en: "Most clinical tissue archives are FFPE blocks", fr: "La plupart des archives tissulaires cliniques sont des blocs FFPE", de: "Die meisten klinischen Gewebearchive sind FFPE-Blöcke" }
     valid: true
     tier: 1
-    note: { en: "FFPE is the standard of diagnostic pathology, so hospital archives hold vast numbers of blocks, often with clinical follow-up." }
+    note:
+      en: "FFPE is the standard of diagnostic pathology, so hospital archives hold vast numbers of blocks, often with clinical follow-up."
+      fr: "Le FFPE est la norme en anatomopathologie diagnostique : les archives hospitalières conservent donc d'innombrables blocs, souvent avec un suivi clinique."
+      de: "FFPE ist der Standard der diagnostischen Pathologie, daher lagern in Klinikarchiven riesige Mengen an Blöcken, oft mit klinischem Follow-up."
   - id: morphology
-    label: { en: "FFPE usually preserves morphology better" }
+    label: { en: "FFPE usually preserves morphology better", fr: "Le FFPE préserve en général mieux la morphologie", de: "FFPE erhält die Morphologie meist besser" }
     valid: true
     tier: 1
-    note: { en: "Paraffin sections are thin and free of freezing artefacts, which is why diagnosis relies on them and frozen sections are reserved for speed." }
+    note:
+      en: "Paraffin sections are thin and free of freezing artefacts, which is why diagnosis relies on them and frozen sections are reserved for speed."
+      fr: "Les coupes en paraffine sont fines et exemptes d'artefacts de congélation : c'est pourquoi le diagnostic repose sur elles, les coupes congelées étant réservées à l'examen extemporané, quand il faut aller vite."
+      de: "Paraffinschnitte sind dünn und frei von Gefrierartefakten; deshalb stützt sich die Diagnostik auf sie, und Gefrierschnitte bleiben dem eiligen Schnellschnitt vorbehalten."
   - id: probes
-    label: { en: "Most FFPE spatial kits use targeted probes" }
+    label: { en: "Most FFPE spatial kits use targeted probes", fr: "La plupart des kits spatiaux FFPE utilisent des sondes ciblées", de: "Die meisten FFPE-Spatial-Kits nutzen gezielte Sonden" }
     valid: true
     tier: 2
-    note: { en: "Short probes (often ligated pairs) work on fragmented RNA, so FFPE assays (Visium FFPE, Visium HD FFPE, GeoMx, and all imaging panels) are probe-based rather than poly(A) capture." }
+    note:
+      en: "Short probes (often ligated pairs) work on fragmented RNA, so FFPE assays (Visium FFPE, Visium HD FFPE, GeoMx, and all imaging panels) are probe-based rather than poly(A) capture."
+      fr: "De courtes sondes (souvent des paires ligaturées) fonctionnent sur de l'ARN fragmenté : les tests FFPE (Visium FFPE, Visium HD FFPE, GeoMx et tous les panels d'imagerie) reposent donc sur des sondes plutôt que sur la capture poly(A)."
+      de: "Kurze Sonden (oft ligierte Paare) funktionieren auch an fragmentierter RNA, daher sind FFPE-Assays (Visium FFPE, Visium HD FFPE, GeoMx und alle Imaging-Panels) sondenbasiert statt auf Poly(A)-Capture gestützt."
   - id: antigen-retrieval
-    label: { en: "Fixation can mask epitopes; antigen retrieval helps" }
+    label: { en: "Fixation can mask epitopes; antigen retrieval helps", fr: "La fixation peut masquer des épitopes ; le démasquage antigénique aide", de: "Fixierung kann Epitope maskieren; Antigendemaskierung hilft" }
     valid: true
     tier: 2
-    note: { en: "Crosslinks hide some epitopes; heat-induced antigen retrieval unmasks many of them (Shi et al. 1991). A routine step for FFPE immunostaining." }
+    note:
+      en: "Crosslinks hide some epitopes; heat-induced antigen retrieval unmasks many of them (Shi et al. 1991). A routine step for FFPE immunostaining."
+      fr: "Les pontages cachent certains épitopes ; le démasquage antigénique par la chaleur en libère beaucoup (Shi et al. 1991). Une étape de routine pour l'immunomarquage sur FFPE."
+      de: "Quervernetzungen verdecken manche Epitope; hitzeinduzierte Antigendemaskierung legt viele davon wieder frei (Shi et al. 1991). Ein Routineschritt bei FFPE-Immunfärbungen."
   - id: lipids
-    label: { en: "Paraffin processing washes out most lipids" }
+    label: { en: "Paraffin processing washes out most lipids", fr: "L'inclusion en paraffine élimine la plupart des lipides", de: "Die Paraffineinbettung wäscht die meisten Lipide aus" }
     valid: true
     tier: 2
-    note: { en: "Alcohols and xylene dissolve lipids (adipocytes look empty on H&E), so lipid stains and lipid imaging by mass spectrometry use frozen tissue." }
+    note:
+      en: "Alcohols and xylene dissolve lipids (adipocytes look empty on H&E), so lipid stains and lipid imaging by mass spectrometry use frozen tissue."
+      fr: "Les alcools et le xylène dissolvent les lipides (les adipocytes paraissent vides en HE) : les colorations des lipides et l'imagerie des lipides par spectrométrie de masse se font donc sur tissu congelé."
+      de: "Alkohole und Xylol lösen Lipide (Adipozyten wirken in der HE-Färbung leer), daher nutzen Lipidfärbungen und Lipid-Imaging per Massenspektrometrie Gefriergewebe."
   - id: dv200
-    label: { en: "DV200, not RIN, is the usual FFPE RNA quality metric" }
+    label: { en: "DV200, not RIN, is the usual FFPE RNA quality metric", fr: "Le DV200, et non le RIN, est l'indicateur usuel de qualité de l'ARN FFPE", de: "DV200, nicht RIN, ist das übliche Qualitätsmaß für FFPE-RNA" }
     valid: true
     tier: 3
-    note: { en: "FFPE RNA almost always has a low RIN, so the share of fragments over 200 nucleotides (DV200) is used instead, e.g. in FFPE spatial and RNA-seq guidelines." }
+    note:
+      en: "FFPE RNA almost always has a low RIN, so the share of fragments over 200 nucleotides (DV200) is used instead, e.g. in FFPE spatial and RNA-seq guidelines."
+      fr: "L'ARN FFPE a presque toujours un RIN bas : on utilise plutôt la proportion de fragments de plus de 200 nucléotides (DV200), p. ex. dans les recommandations FFPE pour le spatial et le RNA-seq."
+      de: "FFPE-RNA hat fast immer einen niedrigen RIN, daher nutzt man stattdessen den Anteil der Fragmente über 200 Nukleotide (DV200), z. B. in FFPE-Richtlinien für Spatial-Methoden und RNA-seq."
   - id: ice-crystals
-    label: { en: "Ice-crystal artefacts are typical of FFPE sections" }
+    label: { en: "Ice-crystal artefacts are typical of FFPE sections", fr: "Les artefacts de cristaux de glace sont typiques des coupes FFPE", de: "Eiskristallartefakte sind typisch für FFPE-Schnitte" }
     valid: false
-    note: { en: "The other way round: ice crystals form when tissue freezes slowly, a classic artefact of frozen sections." }
+    note:
+      en: "The other way round: ice crystals form when tissue freezes slowly, a classic artefact of frozen sections."
+      fr: "C'est l'inverse : les cristaux de glace se forment quand le tissu congèle lentement, un artefact classique des coupes congelées."
+      de: "Umgekehrt: Eiskristalle entstehen, wenn Gewebe langsam gefriert, ein klassisches Artefakt von Gefrierschnitten."
   - id: thinner-cryo
-    label: { en: "Cryosections are usually cut thinner than FFPE ones" }
+    label: { en: "Cryosections are usually cut thinner than FFPE ones", fr: "Les cryocoupes sont en général plus fines que les coupes FFPE", de: "Kryoschnitte werden meist dünner geschnitten als FFPE-Schnitte" }
     valid: false
-    note: { en: "Paraffin supports thin sections (about 3–5 µm); frozen sections are typically 10 µm or so, as in most spatial protocols." }
+    note:
+      en: "Paraffin supports thin sections (about 3–5 µm); frozen sections are typically 10 µm or so, as in most spatial protocols."
+      fr: "La paraffine permet des coupes fines (environ 3–5 µm) ; les coupes congelées font en général une dizaine de µm, comme dans la plupart des protocoles spatiaux."
+      de: "Paraffin erlaubt dünne Schnitte (etwa 3–5 µm); Gefrierschnitte sind typischerweise um die 10 µm dick, wie in den meisten Spatial-Protokollen."
   - id: imaging-incompatible
-    label: { en: "FFPE is incompatible with imaging-based ST" }
+    label: { en: "FFPE is incompatible with imaging-based ST", fr: "Le FFPE est incompatible avec la transcriptomique spatiale par imagerie", de: "FFPE ist nicht mit bildbasierter Spatial Transcriptomics kompatibel" }
     valid: false
-    note: { en: "Imaging platforms such as Xenium, CosMx and MERSCOPE all run on FFPE sections; the Xenium and CosMx launch papers used FFPE tumours." }
+    note:
+      en: "Imaging platforms such as Xenium, CosMx and MERSCOPE all run on FFPE sections; the Xenium and CosMx launch papers used FFPE tumours."
+      fr: "Les plateformes d'imagerie comme Xenium, CosMx et MERSCOPE fonctionnent toutes sur coupes FFPE ; les articles de lancement de Xenium et de CosMx utilisaient des tumeurs FFPE."
+      de: "Imaging-Plattformen wie Xenium, CosMx und MERSCOPE laufen alle auf FFPE-Schnitten; die Erstpublikationen zu Xenium und CosMx nutzten FFPE-Tumoren."
   - id: oct-crosslinks
-    label: { en: "Embedding in OCT crosslinks RNA like formalin" }
+    label: { en: "Embedding in OCT crosslinks RNA like formalin", fr: "L'inclusion en OCT ponte l'ARN comme le formol", de: "Einbettung in OCT vernetzt RNA wie Formalin" }
     valid: false
-    note: { en: "OCT is a water-soluble mix of polyvinyl alcohol and polyethylene glycol that supports the tissue for cryosectioning. It does not fix or crosslink anything." }
+    note:
+      en: "OCT is a water-soluble mix of polyvinyl alcohol and polyethylene glycol that supports the tissue for cryosectioning. It does not fix or crosslink anything."
+      fr: "L'OCT est un mélange hydrosoluble d'alcool polyvinylique et de polyéthylène glycol qui soutient le tissu pour la cryocoupe. Il ne fixe ni ne ponte rien."
+      de: "OCT ist ein wasserlösliches Gemisch aus Polyvinylalkohol und Polyethylenglykol, das das Gewebe beim Kryoschneiden stützt. Es fixiert und vernetzt nichts."
   - id: dna-unusable
-    label: { en: "DNA from FFPE blocks is unusable for sequencing" }
+    label: { en: "DNA from FFPE blocks is unusable for sequencing", fr: "L'ADN de blocs FFPE est inutilisable pour le séquençage", de: "DNA aus FFPE-Blöcken ist für Sequenzierung unbrauchbar" }
     valid: false
-    note: { en: "FFPE DNA is fragmented and carries formalin artefacts (e.g. C>T changes from cytosine deamination), but targeted panels and exomes on FFPE DNA are routine in clinical oncology." }
+    note:
+      en: "FFPE DNA is fragmented and carries formalin artefacts (e.g. C>T changes from cytosine deamination), but targeted panels and exomes on FFPE DNA are routine in clinical oncology."
+      fr: "L'ADN FFPE est fragmenté et porte des artefacts dus au formol (p. ex. des changements C>T liés à la désamination des cytosines), mais panels ciblés et exomes sur ADN FFPE sont de routine en oncologie clinique."
+      de: "FFPE-DNA ist fragmentiert und trägt Formalinartefakte (z. B. C>T-Veränderungen durch Cytosin-Desaminierung), doch Genpanels und Exome aus FFPE-DNA sind in der klinischen Onkologie Routine."
 reveal:
   en: "FFPE trades molecular quality for morphology and availability: formalin crosslinks and fragments RNA and masks epitopes, and processing washes out lipids, but archives are huge and morphology is excellent. Fresh-frozen keeps longer RNA, lipids and metabolites, at the cost of freezing artefacts and thicker sections."
+  fr: "Le FFPE sacrifie la qualité moléculaire au profit de la morphologie et de la disponibilité : le formol ponte et fragmente l'ARN et masque des épitopes, et l'inclusion élimine les lipides, mais les archives sont immenses et la morphologie excellente. Le tissu congelé conserve un ARN plus long, les lipides et les métabolites, au prix d'artefacts de congélation et de coupes plus épaisses."
+  de: "FFPE tauscht molekulare Qualität gegen Morphologie und Verfügbarkeit: Formalin vernetzt und fragmentiert RNA und maskiert Epitope, die Verarbeitung wäscht Lipide aus, aber die Archive sind riesig und die Morphologie ist exzellent. Frisch gefrorenes Gewebe bewahrt längere RNA, Lipide und Metabolite, um den Preis von Gefrierartefakten und dickeren Schnitten."
 sources:
   - kind: literature
     label: "Srinivasan, Sedmak & Jewell (2002) Effect of fixatives and tissue processing on the content and integrity of nucleic acids. Am J Pathol 161:1961-1971"
@@ -128,3 +168,6 @@ review:
     "FFPE processing crosslinks and fragments RNA"; probes note says "short probes (often
     ligated pairs)" and "Visium HD FFPE"; OCT described as polyvinyl alcohol and polyethylene
     glycol. Now 12 candidates: 7 valid, 5 decoys. New DOI checked on Crossref.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

@@ -10,14 +10,39 @@ export function dateKey(d: Date = new Date()): string {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 
-/** Same date + mode + pool => same rounds, in the same order, on every device. */
-export function dailyPick<T extends { id: string }>(pool: readonly T[], key: string, mode: Mode, n = SESSION_ROUNDS): T[] {
-  const sorted = pool.slice().sort((a, b) => a.id.localeCompare(b.id));
-  return shuffled(sorted, mulberry32(hashString(`${key}:${mode}`))).slice(0, n);
+/** Every session has between this many "name as many as you can" rounds (when the pool allows). */
+export const MULTI_PER_SESSION = { min: 1, max: 2 };
+
+/**
+ * Take the first n rounds of a shuffled pool, then swap rounds in from the rest of the shuffle (in order, so the
+ * Daily stays deterministic) until the session holds between MULTI_PER_SESSION.min and .max multi rounds.
+ */
+export function composeSession<T>(order: readonly T[], n: number, isMulti: (r: T) => boolean): T[] {
+  const picked = order.slice(0, n);
+  const rest = order.slice(n);
+  const count = () => picked.filter(isMulti).length;
+  const swap = (out: (r: T) => boolean, inn: (r: T) => boolean): boolean => {
+    const j = rest.findIndex(inn);
+    const i = picked.map(out).lastIndexOf(true);
+    if (i < 0 || j < 0) return false;
+    picked[i] = rest.splice(j, 1)[0];
+    return true;
+  };
+  while (count() < MULTI_PER_SESSION.min && swap((r) => !isMulti(r), isMulti));
+  while (count() > MULTI_PER_SESSION.max && swap(isMulti, (r) => !isMulti(r)));
+  return picked;
 }
 
-export function quickPick<T>(pool: readonly T[], n = SESSION_ROUNDS): T[] {
-  return shuffled(pool).slice(0, n);
+const never = () => false;
+
+/** Same date + mode + pool => same rounds, in the same order, on every device. */
+export function dailyPick<T extends { id: string }>(pool: readonly T[], key: string, mode: Mode, isMulti: (r: T) => boolean = never, n = SESSION_ROUNDS): T[] {
+  const sorted = pool.slice().sort((a, b) => a.id.localeCompare(b.id));
+  return composeSession(shuffled(sorted, mulberry32(hashString(`${key}:${mode}`))), n, isMulti);
+}
+
+export function quickPick<T>(pool: readonly T[], isMulti: (r: T) => boolean = never, n = SESSION_ROUNDS): T[] {
+  return composeSession(shuffled(pool), n, isMulti);
 }
 
 export interface DailyRecord {

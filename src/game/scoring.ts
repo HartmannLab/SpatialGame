@@ -24,15 +24,25 @@ export interface RoundResult {
   maxPoints: number;
   fraction: number;
   busted?: boolean;
+  /** For the end-of-game recap: picked candidate ids (pick) or accepted answers' canonical names (name). */
+  picks?: string[];
+  /** For the end-of-game recap: distinct targets found (spot). */
+  hits?: number;
 }
 
-const result = (roundId: string, type: RoundResult["type"], fraction: number, maxPoints: number, busted?: boolean): RoundResult => ({
+const result = (
+  roundId: string,
+  type: RoundResult["type"],
+  fraction: number,
+  maxPoints: number,
+  extra: Pick<RoundResult, "busted" | "picks" | "hits"> = {},
+): RoundResult => ({
   roundId,
   type,
   fraction,
   maxPoints,
   points: Math.round(fraction * maxPoints),
-  ...(busted === undefined ? {} : { busted }),
+  ...extra,
 });
 
 type PickLike = Pick<PickRoundT, "id" | "candidates">;
@@ -57,7 +67,7 @@ export function pickPointsSoFar(round: PickLike, pickedIds: string[]): number {
 export function scorePick(round: PickLike, pickedIds: string[], busted: boolean): RoundResult {
   const max = pickMaxWeight(round);
   const fraction = max ? (pickWeight(round, pickedIds) / max) * (busted ? 0.5 : 1) : 0;
-  return result(round.id, "pick", fraction, ROUND_POINTS, busted);
+  return result(round.id, "pick", fraction, ROUND_POINTS, { busted, picks: [...pickedIds] });
 }
 
 /** Points for a single-answer Name it, by tier. */
@@ -68,7 +78,7 @@ export function nameAnswerPoints(tier: TierT): number {
 /** Name it: one accepted answer. Obvious answers still score, rare ones score full. */
 export function scoreName(round: Pick<NameRoundT, "id" | "answers">, answerIndex: number | null): RoundResult {
   const fraction = answerIndex === null ? 0 : NAME_TIER_SHARE[round.answers[answerIndex].tier];
-  return result(round.id, "name", fraction, ROUND_POINTS);
+  return result(round.id, "name", fraction, ROUND_POINTS, { picks: answerIndex === null ? [] : [round.answers[answerIndex].canonical] });
 }
 
 type MultiLike = Pick<NameRoundT, "id" | "answers" | "time_limit_s" | "seconds_per_answer">;
@@ -91,13 +101,14 @@ export function multiPointsSoFar(round: MultiLike, indices: number[]): number {
 
 /** Name as many as you can: distinct accepted answers add up towards the pace-based par (full budget: 120). */
 export function scoreNameMulti(round: MultiLike, answerIndices: number[]): RoundResult {
-  return result(round.id, "name", Math.min(1, multiValue(round, answerIndices) / multiPar(round)), MULTI_ROUND_POINTS);
+  const picks = [...new Set(answerIndices)].map((i) => round.answers[i].canonical);
+  return result(round.id, "name", Math.min(1, multiValue(round, answerIndices) / multiPar(round)), MULTI_ROUND_POINTS, { picks });
 }
 
 /** Spot the region: each distinct target hit counts, up to the number of taps. */
 export function scoreSpot(roundId: string, hits: number, taps: number, targetCount: number): RoundResult {
   const reachable = Math.max(1, Math.min(taps, targetCount));
-  return result(roundId, "spot", Math.min(1, hits / reachable), ROUND_POINTS);
+  return result(roundId, "spot", Math.min(1, hits / reachable), ROUND_POINTS, { hits });
 }
 
 /** Share of all available points in the session (rounds weighted by their budget). */

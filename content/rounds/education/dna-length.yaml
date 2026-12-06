@@ -7,57 +7,95 @@ status: draft
 topics: [dna, scale, cell-biology]
 prompt:
   en: "Unwind all the DNA packed inside just one of your cells and stretch it into a single thread. Which of these measure more than that thread? Compare the height or length given in brackets."
+  fr: "Déroule tout l'ADN rangé dans une seule de tes cellules et étire-le en un seul fil. Parmi ces propositions, lesquelles mesurent plus que ce fil ? Compare la hauteur, la taille ou la longueur indiquée entre parenthèses."
+  de: "Wickle die ganze DNA aus nur einer deiner Zellen ab und zieh sie zu einem einzigen Faden lang. Was davon misst mehr als dieser Faden? Vergleiche die Angabe in Klammern: Höhe, Größe oder Länge."
 candidates:
   - id: eiffel-tower
-    label: { en: "The Eiffel Tower (height)" }
+    label: { en: "The Eiffel Tower (height)", fr: "La tour Eiffel (hauteur)", de: "Der Eiffelturm (Höhe)" }
     valid: true
     tier: 1
-    note: { en: "330 m tall with its antennas: more than 150 times longer than the DNA thread from one cell." }
+    note:
+      en: "330 m tall with its antennas: more than 150 times longer than the DNA thread from one cell."
+      fr: "330 m de haut avec ses antennes : plus de 150 fois la longueur du fil d'ADN d'une cellule."
+      de: "330 m hoch mit seinen Antennen: mehr als 150-mal so lang wie der DNA-Faden aus einer Zelle."
   - id: t-rex
-    label: { en: "A T. rex skeleton (length)" }
+    label: { en: "A T. rex skeleton (length)", fr: "Un squelette de T. rex (longueur)", de: "Ein T.-rex-Skelett (Länge)" }
     valid: true
     tier: 1
-    note: { en: "The most complete T. rex skeleton ever found is about 12 m long, nose to tail." }
+    note:
+      en: "The most complete T. rex skeleton ever found is about 12 m long, nose to tail."
+      fr: "Le squelette de T. rex le plus complet jamais trouvé mesure environ 12 m, du museau au bout de la queue."
+      de: "Das vollständigste T.-rex-Skelett, das je gefunden wurde, ist etwa 12 m lang, von der Schnauze bis zur Schwanzspitze."
   - id: killer-whale
-    label: { en: "An adult killer whale (length)" }
+    label: { en: "An adult killer whale (length)", fr: "Un orque adulte (longueur)", de: "Ein erwachsener Orca (Länge)" }
     valid: true
     tier: 2
-    note: { en: "Adults are about 7 to 8 m long. Even a newborn killer whale is already 2 to 2.4 m!" }
+    note:
+      en: "Adults are about 7 to 8 m long. Even a newborn killer whale is already 2 to 2.4 m!"
+      fr: "Les adultes mesurent environ 7 à 8 m. Même un bébé orque fait déjà 2 à 2,4 m !"
+      de: "Erwachsene sind etwa 7 bis 8 m lang. Sogar ein neugeborener Orca misst schon 2 bis 2,4 m!"
   - id: adult-giraffe
-    label: { en: "An adult giraffe (height)" }
+    label: { en: "An adult giraffe (height)", fr: "Une girafe adulte (taille)", de: "Eine erwachsene Giraffe (Größe)" }
     valid: true
     tier: 2
-    note: { en: "Adult giraffes stand roughly 4 to 5.5 m tall: about twice the DNA thread, or more." }
+    note:
+      en: "Adult giraffes stand roughly 4 to 5.5 m tall: about twice the DNA thread, or more."
+      fr: "Les girafes adultes mesurent environ 4 à 5,5 m : à peu près deux fois le fil d'ADN, voire plus."
+      de: "Erwachsene Giraffen sind etwa 4 bis 5,5 m groß: ungefähr doppelt so lang wie der DNA-Faden oder mehr."
   - id: bond-car
-    label: { en: "James Bond's car (length)" }
+    label: { en: "James Bond's car (length)", fr: "L'auto de James Bond (longueur)", de: "James Bonds Auto (Länge)" }
     valid: true
     tier: 3
-    note: { en: "His famous silver 1960s sports car is about 4.6 m long: more than twice the DNA thread." }
+    note:
+      en: "His famous silver 1960s sports car is about 4.6 m long: more than twice the DNA thread."
+      fr: "Sa célèbre voiture de sport argentée des années 1960 mesure environ 4,6 m : plus de deux fois le fil d'ADN."
+      de: "Sein berühmter silberner Sportwagen aus den 1960er-Jahren ist etwa 4,6 m lang: mehr als doppelt so lang wie der DNA-Faden."
   - id: brad-pitt
-    label: { en: "Brad Pitt (height)" }
+    label: { en: "Brad Pitt (height)", fr: "Brad Pitt (taille)", de: "Brad Pitt (Größe)" }
     valid: false
-    note: { en: "About 1.80 m tall. A good height, but the DNA from a single one of his cells is longer!" }
+    note:
+      en: "About 1.80 m tall. A good height, but the DNA from a single one of his cells is longer!"
+      fr: "Environ 1,80 m. Une belle taille, mais l'ADN d'une seule de ses cellules est plus long !"
+      de: "Etwa 1,80 m groß. Eine stattliche Größe, aber die DNA aus einer einzigen seiner Zellen ist länger!"
   - id: newborn-giraffe
-    label: { en: "A newborn giraffe (height)" }
+    label: { en: "A newborn giraffe (height)", fr: "Une girafe nouveau-née (taille)", de: "Eine neugeborene Giraffe (Größe)" }
     valid: false
-    note: { en: "About 1.8 m tall on its first day: so close! The DNA thread wins by a whisker." }
+    note:
+      en: "About 1.8 m tall on its first day: so close! The DNA thread wins by a whisker."
+      fr: "Environ 1,8 m dès son premier jour : presque ! Le fil d'ADN gagne d'un cheveu."
+      de: "Etwa 1,8 m groß an ihrem ersten Tag: knapp! Der DNA-Faden gewinnt um Haaresbreite."
   - id: emperor-penguin
-    label: { en: "An emperor penguin (height)" }
+    label: { en: "An emperor penguin (height)", fr: "Un manchot empereur (taille)", de: "Ein Kaiserpinguin (Größe)" }
     valid: false
-    note: { en: "The tallest penguin alive, but only about 1.1 m when standing." }
+    note:
+      en: "The tallest penguin alive, but only about 1.1 m when standing."
+      fr: "Le plus grand des manchots actuels, mais il ne mesure qu'environ 1,1 m debout."
+      de: "Der größte lebende Pinguin, aber aufrecht stehend nur etwa 1,1 m groß."
   - id: baguette
-    label: { en: "A French baguette (length)" }
+    label: { en: "A French baguette (length)", fr: "Une baguette de pain (longueur)", de: "Ein Baguette (Länge)" }
     valid: false
-    note: { en: "Usually 55 to 65 cm long. You would need more than three baguettes end to end to match one cell's DNA." }
+    note:
+      en: "Usually 55 to 65 cm long. You would need more than three baguettes end to end to match one cell's DNA."
+      fr: "En général 55 à 65 cm de long. Il faudrait plus de trois baguettes bout à bout pour égaler l'ADN d'une seule cellule."
+      de: "Meist 55 bis 65 cm lang. Du bräuchtest mehr als drei Baguettes hintereinander, um mit der DNA einer Zelle mitzuhalten."
   - id: newborn-baby
-    label: { en: "A newborn human baby (length)" }
+    label: { en: "A newborn human baby (length)", fr: "Un bébé nouveau-né (longueur)", de: "Ein neugeborenes Baby (Länge)" }
     valid: false
-    note: { en: "About 50 cm long, yet a single one of its cells holds about 2 m of DNA: four times the whole baby!" }
+    note:
+      en: "About 50 cm long, yet a single one of its cells holds about 2 m of DNA: four times the whole baby!"
+      fr: "Environ 50 cm de long, et pourtant une seule de ses cellules contient environ 2 m d'ADN : quatre fois le bébé entier !"
+      de: "Etwa 50 cm lang, und doch enthält eine einzige seiner Zellen rund 2 m DNA: viermal so lang wie das ganze Baby!"
 reveal:
   - speaker: noly
-    text: { en: "Surprise! Each Earthling cell hides about 2 metres of DNA. That beats a newborn giraffe standing tall!" }
+    text:
+      en: "Surprise! Each Earthling cell hides about 2 metres of DNA. That beats a newborn giraffe standing tall!"
+      fr: "Surprise ! Chaque cellule terrienne cache environ 2 mètres d'ADN. C'est plus qu'une girafe nouveau-née bien droite sur ses pattes !"
+      de: "Überraschung! Jede Erdlingszelle versteckt etwa 2 Meter DNA. Das schlägt sogar eine neugeborene Giraffe, die sich ganz groß macht!"
   - speaker: lumma
-    text: { en: "And it's all neatly folded into a nucleus less than a hundredth of a millimetre wide. Now that's tidy packing!" }
+    text:
+      en: "And it's all neatly folded into a nucleus less than a hundredth of a millimetre wide. Now that's tidy packing!"
+      fr: "Et tout ça est soigneusement plié dans un noyau de moins d'un centième de millimètre de large. Ça, c'est du rangement !"
+      de: "Und alles ist ordentlich in einen Zellkern gefaltet, der nicht einmal einen hundertstel Millimeter breit ist. Das nenne ich sauber gepackt!"
 sources:
   - kind: database
     label: "BioNumbers BNID 108957: human genome length, 2 m per cell (3 × 10^9 bp × 0.34 nm per bp × 2 copies)"
@@ -135,3 +173,6 @@ review:
     allow; the fix would be to drop one of them. No fun decoy that player A can rule out without
     knowing the length exists for this question; the baguette and newborn baby play that role for
     anyone who guesses the thread is "long".
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

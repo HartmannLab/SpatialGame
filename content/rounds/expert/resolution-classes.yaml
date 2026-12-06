@@ -6,51 +6,82 @@ type: pick
 status: draft
 topics: [technologies, resolution, spatial-omics]
 prompt:
-  en: "Which of these approaches routinely resolve individual cells (or finer) in a tissue section?"
+  en: "Which of these routinely give single-cell (or subcellular) resolution and also record where the cells sit in the tissue?"
+  fr: "Lesquelles de ces méthodes offrent en routine une résolution unicellulaire (ou subcellulaire) et enregistrent aussi l'emplacement des cellules dans le tissu ?"
+  de: "Welche dieser Methoden liefern routinemäßig Einzelzellauflösung (oder subzelluläre Auflösung) und erfassen zugleich, wo die Zellen im Gewebe liegen?"
 candidates:
   - id: imaging-st
-    label: { en: "Imaging-based transcriptomics (e.g. Xenium, MERFISH)" }
+    label: { en: "Imaging-based transcriptomics (e.g. Xenium, MERFISH)", fr: "Transcriptomique par imagerie (p. ex. Xenium, MERFISH)", de: "Imaging-basierte Transkriptomik (z. B. Xenium, MERFISH)" }
     valid: true
     tier: 1
-    note: { en: "Each transcript is a diffraction-limited spot, so positions are subcellular; cells are then delineated by segmentation." }
+    note:
+      en: "Each transcript is a diffraction-limited spot, so positions are subcellular; cells are then delineated by segmentation."
+      fr: "Chaque transcrit est un point limité par la diffraction, donc les positions sont subcellulaires ; les cellules sont ensuite délimitées par segmentation."
+      de: "Jedes Transkript ist ein beugungsbegrenzter Punkt, die Positionen sind also subzellulär; die Zellen werden anschließend durch Segmentierung abgegrenzt."
   - id: cyclic-if
-    label: { en: "Cyclic immunofluorescence (e.g. CyCIF, CODEX)" }
+    label: { en: "Cyclic immunofluorescence (e.g. CyCIF, CODEX)", fr: "Immunofluorescence cyclique (p. ex. CyCIF, CODEX)", de: "Zyklische Immunfluoreszenz (z. B. CyCIF, CODEX)" }
     valid: true
     tier: 1
-    note: { en: "Optical microscopy at sub-micron pixels, read over rounds of antibody staining: subcellular, then segmented into cells." }
+    note:
+      en: "Optical microscopy at sub-micron pixels, read over rounds of antibody staining: subcellular, then segmented into cells."
+      fr: "Microscopie optique à pixels submicrométriques, lue sur plusieurs cycles de marquage par anticorps : subcellulaire, puis segmentée en cellules."
+      de: "Lichtmikroskopie mit Pixeln unter einem Mikrometer, ausgelesen über mehrere Runden Antikörperfärbung: subzellulär, dann in Zellen segmentiert."
   - id: metal-tag-imaging
-    label: { en: "Metal-tagged antibody imaging (e.g. IMC, MIBI)" }
+    label: { en: "Metal-tagged antibody imaging (e.g. IMC, MIBI)", fr: "Imagerie d'anticorps marqués aux métaux (p. ex. IMC, MIBI)", de: "Imaging mit metallmarkierten Antikörpern (z. B. IMC, MIBI)" }
     valid: true
     tier: 2
-    note: { en: "Imaging mass cytometry ablates the tissue at about 1 µm, and ion beam imaging reaches sub-micron pixels: both resolve single cells." }
+    note:
+      en: "Imaging mass cytometry ablates the tissue at about 1 µm, and ion beam imaging reaches sub-micron pixels: both resolve single cells."
+      fr: "La cytométrie de masse par imagerie ablate le tissu à environ 1 µm, et l'imagerie par faisceau d'ions atteint des pixels submicrométriques : toutes deux résolvent les cellules individuelles."
+      de: "Die bildgebende Massenzytometrie abladiert das Gewebe in etwa 1-µm-Schritten, und Ionenstrahl-Imaging erreicht Pixel unter einem Mikrometer: Beide lösen einzelne Zellen auf."
   - id: subcellular-arrays
-    label: { en: "Subcellular arrays + cell segmentation (e.g. Visium HD)" }
+    label: { en: "Subcellular arrays + cell segmentation (e.g. Visium HD)", fr: "Arrays subcellulaires + segmentation cellulaire (p. ex. Visium HD)", de: "Subzelluläre Arrays + Zellsegmentierung (z. B. Visium HD)" }
     valid: true
     tier: 2
-    note: { en: "Barcoded features of 2 µm or less (Visium HD, Stereo-seq) are smaller than a cell; segmenting nuclei or cells on the matched image turns them into single-cell profiles. Plain 8 µm bins are not single cells, and RNA diffuses laterally a little." }
+    note:
+      en: "Barcoded features of 2 µm or less (Visium HD, Stereo-seq) are smaller than a cell; segmenting nuclei or cells on the matched image turns them into single-cell profiles. Plain 8 µm bins are not single cells, and RNA diffuses laterally a little."
+      fr: "Des éléments barcodés de 2 µm ou moins (Visium HD, Stereo-seq) sont plus petits qu'une cellule ; segmenter les noyaux ou les cellules sur l'image associée les transforme en profils unicellulaires. De simples bins de 8 µm ne sont pas des cellules uniques, et l'ARN diffuse un peu latéralement."
+      de: "Barcodierte Features von 2 µm oder weniger (Visium HD, Stereo-seq) sind kleiner als eine Zelle; die Segmentierung von Kernen oder Zellen im zugehörigen Bild macht daraus Einzelzellprofile. Einfache 8-µm-Bins sind keine Einzelzellen, und RNA diffundiert etwas seitlich."
   - id: slide-tags
-    label: { en: "Barcoding nuclei in place, then snRNA-seq (Slide-tags)" }
+    label: { en: "Barcoding nuclei in place, then snRNA-seq (Slide-tags)", fr: "Barcodage des noyaux en place, puis snRNA-seq (Slide-tags)", de: "Barcoding der Zellkerne vor Ort, dann snRNA-seq (Slide-tags)" }
     valid: true
     tier: 3
-    note: { en: "Nuclei pick up spatial barcodes from a bead array in the section, then go through single-nucleus sequencing: each profile is one nucleus with a position." }
+    note:
+      en: "Nuclei pick up spatial barcodes from a bead array while still in the section, and only then are dissociated for single-nucleus sequencing: the position is recorded before the tissue is taken apart, so each spatially mapped profile is one nucleus with a location."
+      fr: "Les noyaux captent des codes-barres spatiaux d'un array de billes alors qu'ils sont encore dans la coupe, et ne sont dissociés qu'ensuite pour le séquençage single-nucleus : la position est enregistrée avant que le tissu soit défait, donc chaque profil cartographié spatialement est un noyau avec une position."
+      de: "Die Zellkerne nehmen räumliche Barcodes von einem Bead-Array auf, solange sie noch im Schnitt liegen, und werden erst dann für die Single-Nucleus-Sequenzierung dissoziiert: Die Position wird erfasst, bevor das Gewebe zerlegt wird, sodass jedes räumlich zugeordnete Profil ein Zellkern mit Position ist."
   - id: visium
-    label: { en: "Barcoded spot arrays (e.g. standard Visium)" }
+    label: { en: "Barcoded spot arrays (e.g. standard Visium)", fr: "Arrays à spots barcodés (p. ex. Visium standard)", de: "Barcodierte Spot-Arrays (z. B. Standard-Visium)" }
     valid: false
-    note: { en: "55 µm spots, 100 µm apart: each spot averages several cells, which is why deconvolution exists." }
+    note:
+      en: "A spatial readout, but not single-cell: 55 µm spots, 100 µm apart, each average several cells, which is why deconvolution exists."
+      fr: "Une lecture spatiale, mais pas unicellulaire : des spots de 55 µm, espacés de 100 µm, moyennent chacun plusieurs cellules, d'où l'existence de la déconvolution."
+      de: "Ein räumlicher Readout, aber keine Einzelzellauflösung: 55-µm-Spots im Abstand von 100 µm mitteln jeweils mehrere Zellen, deshalb gibt es Dekonvolution."
   - id: desi
-    label: { en: "DESI mass spectrometry imaging" }
+    label: { en: "DESI mass spectrometry imaging", fr: "Imagerie par spectrométrie de masse DESI", de: "Bildgebende DESI-Massenspektrometrie" }
     valid: false
-    note: { en: "Desorption electrospray ionisation typically images at about 20–200 µm per pixel (around 20 µm on recent sources): larger than most cells, so regions rather than single cells." }
+    note:
+      en: "A spatial readout, but desorption electrospray ionisation typically images at about 20–200 µm per pixel (around 20 µm on recent sources): larger than most cells, so regions rather than single cells."
+      fr: "Une lecture spatiale, mais l'ionisation par désorption électrospray image typiquement à environ 20–200 µm par pixel (autour de 20 µm sur les sources récentes) : plus grand que la plupart des cellules, donc des régions plutôt que des cellules uniques."
+      de: "Ein räumlicher Readout, aber Desorptions-Elektrospray-Ionisation bildet typischerweise mit etwa 20–200 µm pro Pixel ab (um 20 µm bei neueren Quellen): größer als die meisten Zellen, also Regionen statt Einzelzellen."
   - id: tomo-seq
-    label: { en: "Serial sections + bulk RNA-seq (e.g. Tomo-seq)" }
+    label: { en: "Serial sections + bulk RNA-seq (e.g. Tomo-seq)", fr: "Coupes sériées + RNA-seq en bulk (p. ex. Tomo-seq)", de: "Serienschnitte + Bulk-RNA-seq (z. B. Tomo-seq)" }
     valid: false
-    note: { en: "Each slice of the tissue is sequenced in bulk: one-dimensional positions, thousands of cells per measurement." }
+    note:
+      en: "Positions along one axis only, and each slice of the tissue is sequenced in bulk: thousands of cells per measurement."
+      fr: "Des positions le long d'un seul axe, et chaque tranche de tissu est séquencée en bulk : des milliers de cellules par mesure."
+      de: "Positionen nur entlang einer Achse, und jede Gewebescheibe wird als Bulk sequenziert: Tausende Zellen pro Messung."
   - id: scrnaseq
-    label: { en: "Dissociated single-cell RNA-seq" }
+    label: { en: "Dissociated single-cell RNA-seq", fr: "RNA-seq single-cell sur tissu dissocié", de: "Single-Cell-RNA-seq nach Dissoziation" }
     valid: false
-    note: { en: "Single-cell, but not in a tissue section: dissociation throws the positions away." }
+    note:
+      en: "Single-cell resolution, but no spatial readout: dissociating the tissue throws every cell's position away. Mapping cells back onto a tissue afterwards is inference, not measurement."
+      fr: "Résolution unicellulaire, mais aucune lecture spatiale : dissocier le tissu fait perdre la position de chaque cellule. Replacer ensuite les cellules sur un tissu relève de l'inférence, pas de la mesure."
+      de: "Einzelzellauflösung, aber kein räumlicher Readout: Die Dissoziation des Gewebes verwirft die Position jeder Zelle. Zellen nachträglich auf ein Gewebe zurückzuprojizieren ist Inferenz, keine Messung."
 reveal:
-  en: "Resolution splits spatial omics into classes. Imaging methods (FISH, in situ sequencing, cyclic immunofluorescence, metal-tagged antibodies) see subcellular detail and segment cells; the newest barcoded arrays have features smaller than a cell; Slide-tags tags nuclei in place. Standard spot arrays, DESI and section-by-section sequencing average many cells per measurement."
+  en: "Single-cell spatial data needs two things at once: cell-level resolution and a record of where each cell was. Imaging methods (FISH, in situ sequencing, cyclic immunofluorescence, metal-tagged antibodies) see subcellular detail and segment cells; the newest barcoded arrays have features smaller than a cell; Slide-tags tags nuclei in place before taking the tissue apart. Standard spot arrays, DESI and section-by-section sequencing keep positions but average many cells per measurement; dissociated scRNA-seq has the resolution but loses the positions."
+  fr: "Des données spatiales unicellulaires exigent deux choses à la fois : une résolution à l'échelle de la cellule et l'enregistrement de la position de chaque cellule. Les méthodes d'imagerie (FISH, séquençage in situ, immunofluorescence cyclique, anticorps marqués aux métaux) voient les détails subcellulaires et segmentent les cellules ; les arrays barcodés les plus récents ont des éléments plus petits qu'une cellule ; Slide-tags marque les noyaux en place avant de défaire le tissu. Les arrays à spots standard, la DESI et le séquençage coupe par coupe conservent les positions mais moyennent de nombreuses cellules par mesure ; le scRNA-seq sur tissu dissocié a la résolution mais perd les positions."
+  de: "Räumliche Einzelzelldaten brauchen zweierlei zugleich: Auflösung auf Zellebene und die Information, wo jede Zelle lag. Imaging-Methoden (FISH, In-situ-Sequenzierung, zyklische Immunfluoreszenz, metallmarkierte Antikörper) sehen subzelluläre Details und segmentieren Zellen; die neuesten barcodierten Arrays haben Features, die kleiner als eine Zelle sind; Slide-tags markiert Zellkerne vor Ort, bevor das Gewebe zerlegt wird. Standard-Spot-Arrays, DESI und die Sequenzierung Schnitt für Schnitt behalten die Positionen, mitteln aber viele Zellen pro Messung; dissoziierte scRNA-seq hat die Auflösung, verliert aber die Positionen."
 sources:
   - kind: literature
     label: "Moses & Pachter (2022) Museum of spatial transcriptomics. Nat Methods 19:534-546"
@@ -133,3 +164,18 @@ review:
     applied: Slide-tags stays tier 3, as the round's only tier-3 answer (positions are inferred
     from bead barcodes, which many experts do not count as imaging-style single-cell spatial
     data); move it to 2 if the group disagrees.
+    Expert feedback (2026-12-06): the old prompt ("routinely resolve individual cells (or finer)
+    in a tissue section") was unclear, because scRNA-seq does have single-cell resolution, it just
+    has no spatial readout. The prompt now asks for both conditions explicitly: "single-cell (or
+    subcellular) resolution and also record where the cells sit in the tissue". This supersedes the
+    "in a tissue section" wording discussed above; "routinely" stays (DESI, subcellular arrays).
+    scRNA-seq stays as a decoy, now for the right reason (cellular resolution, no spatial readout;
+    its note says that mapping cells back onto tissue computationally is inference, not
+    measurement). Decoy notes now say which condition fails (spot arrays, DESI, Tomo-seq: spatial
+    but not single-cell); the Slide-tags note stresses that positions are recorded in the section
+    before dissociation; the reveal names the two conditions. "Where the cells sit" rather than
+    "where each cell sits", because Slide-tags positions only a fraction of the nuclei it profiles.
+    Candidates, tiers and sources unchanged.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

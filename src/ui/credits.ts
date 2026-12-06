@@ -2,7 +2,8 @@
 // are collected automatically, so the list stays in sync with the content.
 import { allRounds } from "../content";
 import creditsData from "../../content/credits.yaml";
-import type { CreditsT, ImageRefT, RoundT } from "../content/schema";
+import translationStatus from "../../content/translations.yaml";
+import type { CreditsT, ImageRefT, RoundT, TranslationsT } from "../content/schema";
 import { t } from "../i18n";
 import { clear, h } from "./dom";
 
@@ -20,7 +21,7 @@ export function imageCredits(rounds: RoundT[] = allRounds): Map<string, string[]
   for (const r of rounds)
     for (const img of imagesOf(r)) {
       if (!("src" in img)) continue;
-      const key = `${img.credit} (${img.license}${img.modified ? ", adapted" : ""})`;
+      const key = `${img.credit} (${img.license}${img.modified ? `, ${t("credits.adapted")}` : ""})`;
       const urls = byCredit.get(key) ?? [];
       if (!urls.includes(img.source_url)) urls.push(img.source_url);
       byCredit.set(key, urls);
@@ -36,13 +37,20 @@ function imageSection(): HTMLElement | null {
     { class: "credit-block" },
     h("h3", {}, t("credits.images")),
     ...[...credits].map(([credit, urls]) =>
-      h("p", {}, credit, h("br", {}), h("span", { class: "muted" }, ...urls.flatMap((u, i) => [i ? " · " : "", h("a", { href: u, target: "_blank", rel: "noopener" }, `source ${i + 1}`)]))),
+      h("p", {}, credit, h("br", {}), h("span", { class: "muted" }, ...urls.flatMap((u, i) => [i ? " · " : "", h("a", { href: u, target: "_blank", rel: "noopener" }, t("credits.source", { n: i + 1 }))]))),
     ),
   );
 }
 
 export function reviewers(rounds: RoundT[] = allRounds): string[] {
   return [...new Set([...credits.reviewers, ...rounds.flatMap((r) => r.review.reviewed_by)])].sort((a, b) => a.localeCompare(b));
+}
+
+/** Translation reviewers, from content/translations.yaml and every round's translation status, plus credits.yaml. */
+export function translators(rounds: RoundT[] = allRounds): string[] {
+  const shared = Object.values(translationStatus as TranslationsT).flatMap((s) => s?.reviewed_by ?? []);
+  const perRound = rounds.flatMap((r) => Object.values(r.translations ?? {}).flatMap((s) => s?.reviewed_by ?? []));
+  return [...new Set([...credits.translation, ...shared, ...perRound])].sort((a, b) => a.localeCompare(b));
 }
 
 function section(title: string, items: string[], empty?: string): HTMLElement | null {
@@ -61,9 +69,9 @@ export function showCredits(back: () => void): void {
       { class: "card credits" },
       section(t("credits.design"), credits.design),
       section(t("credits.reviewers"), reviewers(), t("credits.none")),
-      section(t("credits.translation"), credits.translation),
+      section(t("credits.translation"), translators()),
       imageSection(),
-      section(t("credits.fonts"), ["Pixelify Sans and Nunito (SIL Open Font License 1.1)"]),
+      section(t("credits.fonts"), [t("credits.fontList")]),
       section(t("credits.inspired"), credits.inspired_by),
       section(t("credits.implemented"), [credits.implemented_with]),
       h("p", { class: "muted" }, t("credits.characters")),

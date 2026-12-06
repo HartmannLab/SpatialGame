@@ -7,67 +7,111 @@ status: draft
 topics: [disease, anatomy, spatial-omics]
 prompt:
   en: "To study a disease, researchers map a slice of the organ it mainly attacks. Which disease and organ pairs are right?"
+  fr: "Pour étudier une maladie, les scientifiques cartographient une coupe de l'organe qu'elle attaque surtout. Quelles paires maladie et organe sont justes ?"
+  de: "Um eine Krankheit zu erforschen, kartieren Forschende einen Schnitt des Organs, das sie hauptsächlich angreift. Welche Paare aus Krankheit und Organ stimmen?"
 candidates:
   - id: alzheimers-brain
-    label: { en: "Alzheimer's disease: brain" }
+    label: { en: "Alzheimer's disease: brain", fr: "Maladie d'Alzheimer : cerveau", de: "Alzheimer-Krankheit: Gehirn" }
     valid: true
     tier: 1
-    note: { en: "Sticky protein clumps (plaques) build up between brain cells. Researchers map brain slices to see how the cells near the plaques react." }
+    note:
+      en: "Sticky protein clumps (plaques) build up between brain cells. Researchers map brain slices to see how the cells near the plaques react."
+      fr: "Des amas collants de protéines (les plaques) s'accumulent entre les cellules du cerveau. Les scientifiques cartographient des coupes de cerveau pour voir comment réagissent les cellules proches des plaques."
+      de: "Klebrige Eiweißklumpen (Plaques) lagern sich zwischen den Gehirnzellen ab. Forschende kartieren Gehirnschnitte, um zu sehen, wie die Zellen in der Nähe der Plaques reagieren."
   - id: covid-lungs
-    label: { en: "COVID-19: lungs" }
+    label: { en: "COVID-19: lungs", fr: "COVID-19 : poumons", de: "COVID-19: Lunge" }
     valid: true
     tier: 1
-    note: { en: "The virus infects the airways and can reach the tiny air sacs deep in the lungs." }
+    note:
+      en: "The virus infects the airways and can reach the tiny air sacs deep in the lungs."
+      fr: "Le virus infecte les voies respiratoires et peut atteindre les minuscules sacs d'air tout au fond des poumons."
+      de: "Das Virus infiziert die Atemwege und kann die winzigen Lungenbläschen tief in der Lunge erreichen."
   - id: heart-attack-heart
-    label: { en: "Heart attack: heart" }
+    label: { en: "Heart attack: heart", fr: "Crise cardiaque : cœur", de: "Herzinfarkt: Herz" }
     valid: true
     tier: 1
-    note: { en: "A blocked blood vessel cuts off oxygen to part of the heart muscle. Quick treatment limits the damage." }
+    note:
+      en: "A blocked blood vessel cuts off oxygen to part of the heart muscle. Quick treatment limits the damage."
+      fr: "Un vaisseau sanguin bouché coupe l'arrivée d'oxygène à une partie du muscle du cœur. Un traitement rapide limite les dégâts."
+      de: "Ein verstopftes Blutgefäß schneidet einen Teil des Herzmuskels vom Sauerstoff ab. Schnelle Behandlung begrenzt den Schaden."
   - id: t1d-pancreas
-    label: { en: "Type 1 diabetes: pancreas" }
+    label: { en: "Type 1 diabetes: pancreas", fr: "Diabète de type 1 : pancréas", de: "Typ-1-Diabetes: Bauchspeicheldrüse" }
     valid: true
     tier: 2
-    note: { en: "The immune system destroys the insulin-making cells, which sit in tiny clusters (islets) in the pancreas." }
+    note:
+      en: "The immune system destroys the insulin-making cells, which sit in tiny clusters (islets) in the pancreas."
+      fr: "Le système immunitaire détruit les cellules qui fabriquent l'insuline, regroupées en minuscules amas (les îlots) dans le pancréas."
+      de: "Das Immunsystem zerstört die insulinbildenden Zellen, die in winzigen Grüppchen (Inseln) in der Bauchspeicheldrüse sitzen."
   - id: tb-lungs
-    label: { en: "Tuberculosis: lungs" }
+    label: { en: "Tuberculosis: lungs", fr: "Tuberculose : poumons", de: "Tuberkulose: Lunge" }
     valid: true
     tier: 2
-    note: { en: "TB bacteria most often attack the lungs, where immune cells wall them off in little balls called granulomas. TB is preventable and curable." }
+    note:
+      en: "TB bacteria most often attack the lungs, where immune cells wall them off in little balls called granulomas. TB is preventable and curable."
+      fr: "Les bactéries de la tuberculose attaquent le plus souvent les poumons, où des cellules immunitaires les enferment dans de petites boules appelées granulomes. La tuberculose peut être évitée et guérie."
+      de: "Tuberkulose-Bakterien befallen meist die Lunge, wo Immunzellen sie in kleinen Kügelchen einmauern, den Granulomen. Tuberkulose ist vermeidbar und heilbar."
   - id: crohns-gut
-    label: { en: "Crohn's disease: gut" }
+    label: { en: "Crohn's disease: gut", fr: "Maladie de Crohn : intestin", de: "Morbus Crohn: Darm" }
     valid: true
     tier: 2
-    note: { en: "It inflames the digestive tract, most often the small intestine and the beginning of the large intestine." }
+    note:
+      en: "It inflames the digestive tract, most often the small intestine and the beginning of the large intestine."
+      fr: "Elle enflamme le tube digestif, le plus souvent l'intestin grêle et le début du gros intestin."
+      de: "Er entzündet den Verdauungstrakt, meist den Dünndarm und den Anfang des Dickdarms."
   - id: ms-brain-spine
-    label: { en: "Multiple sclerosis: brain and spinal cord" }
+    label: { en: "Multiple sclerosis: brain and spinal cord", fr: "Sclérose en plaques : cerveau et moelle épinière", de: "Multiple Sklerose: Gehirn und Rückenmark" }
     valid: true
     tier: 3
-    note: { en: "The immune system damages the protective coat (myelin) around nerve cells in the brain and spinal cord, so their messages slow down or get blocked." }
+    note:
+      en: "The immune system damages the protective coat (myelin) around nerve cells in the brain and spinal cord, so their messages slow down or get blocked."
+      fr: "Le système immunitaire abîme la gaine protectrice (la myéline) autour des cellules nerveuses du cerveau et de la moelle épinière : leurs messages ralentissent ou se bloquent."
+      de: "Das Immunsystem schädigt die Schutzhülle (Myelin) um die Nervenzellen in Gehirn und Rückenmark, sodass ihre Signale langsamer werden oder stecken bleiben."
   - id: tooth-decay-toe
-    label: { en: "Tooth decay: big toe" }
+    label: { en: "Tooth decay: big toe", fr: "Carie dentaire : gros orteil", de: "Karies: großer Zeh" }
     valid: false
-    note: { en: "Tooth decay happens in teeth, when mouth bacteria make acids that eat into them. Your toes are safe!" }
+    note:
+      en: "Tooth decay happens in teeth, when mouth bacteria make acids that eat into them. Your toes are safe!"
+      fr: "Les caries touchent les dents, quand les bactéries de la bouche fabriquent des acides qui les rongent. Tes orteils ne risquent rien !"
+      de: "Karies entsteht in den Zähnen, wenn Bakterien im Mund Säuren bilden, die sich hineinfressen. Deine Zehen sind sicher!"
   - id: asthma-kneecaps
-    label: { en: "Asthma: kneecaps" }
+    label: { en: "Asthma: kneecaps", fr: "Asthme : rotules", de: "Asthma: Kniescheiben" }
     valid: false
-    note: { en: "Asthma narrows the airways in the lungs. Kneecaps have nothing to do with it." }
+    note:
+      en: "Asthma narrows the airways in the lungs. Kneecaps have nothing to do with it."
+      fr: "L'asthme rétrécit les voies respiratoires dans les poumons. Les rotules n'y sont pour rien."
+      de: "Asthma verengt die Atemwege in der Lunge. Die Kniescheiben haben damit nichts zu tun."
   - id: pneumonia-kidneys
-    label: { en: "Pneumonia: kidneys" }
+    label: { en: "Pneumonia: kidneys", fr: "Pneumonie : reins", de: "Pneumonie: Nieren" }
     valid: false
-    note: { en: "Pneumonia is an infection of the lungs. The kidneys filter your blood instead." }
+    note:
+      en: "Pneumonia is an infection of the lungs. The kidneys filter your blood instead."
+      fr: "La pneumonie est une infection des poumons. Les reins, eux, filtrent ton sang."
+      de: "Eine Pneumonie ist eine Lungenentzündung, also eine Infektion der Lunge. Die Nieren filtern dagegen dein Blut."
   - id: meningitis-stomach
-    label: { en: "Meningitis: stomach" }
+    label: { en: "Meningitis: stomach", fr: "Méningite : estomac", de: "Meningitis: Magen" }
     valid: false
-    note: { en: "Meningitis inflames the thin layers that wrap the brain and spinal cord. The stomach isn't involved." }
+    note:
+      en: "Meningitis inflames the thin layers that wrap the brain and spinal cord. The stomach isn't involved."
+      fr: "La méningite enflamme les fines couches qui enveloppent le cerveau et la moelle épinière. L'estomac n'a rien à voir là-dedans."
+      de: "Eine Meningitis entzündet die dünnen Häute, die Gehirn und Rückenmark umhüllen. Der Magen ist nicht beteiligt."
   - id: osteoporosis-blood
-    label: { en: "Osteoporosis: blood" }
+    label: { en: "Osteoporosis: blood", fr: "Ostéoporose : sang", de: "Osteoporose: Blut" }
     valid: false
-    note: { en: "Osteoporosis makes bones thin and fragile. 'Osteo' means bone!" }
+    note:
+      en: "Osteoporosis makes bones thin and fragile. 'Osteo' means bone!"
+      fr: "L'ostéoporose rend les os fins et fragiles. « Ostéo » veut dire os !"
+      de: "Osteoporose macht Knochen dünn und brüchig. „Osteo“ heißt Knochen!"
 reveal:
   - speaker: lumma
-    text: { en: "The organ in each right pair has been mapped cell by cell with spatial omics, to see which cells change in the disease, and where." }
+    text:
+      en: "The organ in each right pair has been mapped cell by cell with spatial omics, to see which cells change in the disease, and where."
+      fr: "L'organe de chaque bonne paire a été cartographié cellule par cellule grâce à l'omique spatiale, pour voir quelles cellules changent avec la maladie, et où."
+      de: "Das Organ jedes richtigen Paars wurde mit räumlicher Omik Zelle für Zelle kartiert, um zu sehen, welche Zellen sich bei der Krankheit verändern, und wo."
   - speaker: noly
-    text: { en: "Earthlings are so robust, yet so many things can go wrong! Knowing where a disease does its damage helps researchers look for new ways to treat it." }
+    text:
+      en: "Earthlings are so robust, yet so many things can go wrong! Knowing where a disease does its damage helps researchers look for new ways to treat it."
+      fr: "Les Terriens sont si robustes, et pourtant tant de choses peuvent se dérégler ! Savoir où une maladie fait ses dégâts aide les scientifiques à chercher de nouveaux moyens de la soigner."
+      de: "Erdlinge sind so robust, und doch kann so vieles schiefgehen! Zu wissen, wo eine Krankheit Schaden anrichtet, hilft Forschenden, nach neuen Behandlungen zu suchen."
 sources:
   - kind: website
     label: "MedlinePlus (NIH): Alzheimer's disease"
@@ -171,3 +215,6 @@ review:
     attacks" (plainer than "where it does most of its damage", same meaning), and the reveal says
     "the organ in each right pair has been mapped", so it no longer seems to cover the decoy
     organs. Now 7 valid, 5 decoys (2 fun for A, 3 for B), 12 candidates.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

@@ -7,68 +7,124 @@ status: draft
 topics: [immunology, inflammation, disease]
 prompt:
   en: "Inflammation is the body's alarm: it rushes help to a spot that is hurt or infected. Which of these are signs of inflammation, or part of how it works?"
+  fr: "L’inflammation, c’est l’alarme du corps : elle envoie vite des secours vers un endroit blessé ou infecté. Parmi ces propositions, lesquelles sont des signes de l’inflammation, ou font partie de son fonctionnement ?"
+  de: "Eine Entzündung ist der Alarm des Körpers: Sie schickt schnell Hilfe an eine verletzte oder infizierte Stelle. Was davon sind Anzeichen einer Entzündung oder gehört dazu, wie sie funktioniert?"
 candidates:
   - id: redness
-    label: { en: "Redness" }
+    label: { en: "Redness", fr: "Rougeur", de: "Rötung" }
     valid: true
     tier: 1
-    note: { en: "Nearby blood vessels widen and bring extra blood to the spot. On brown or black skin, the redness can be harder to see." }
+    note:
+      en: "Nearby blood vessels widen and bring extra blood to the spot. On brown or black skin, the redness can be harder to see."
+      fr: "Les vaisseaux sanguins voisins s’élargissent et apportent plus de sang à cet endroit. Sur une peau brune ou noire, la rougeur peut être plus difficile à voir."
+      de: "Blutgefäße in der Nähe weiten sich und bringen zusätzliches Blut an die Stelle. Auf brauner oder schwarzer Haut ist die Rötung manchmal schwerer zu sehen."
   - id: warmth
-    label: { en: "Warmth" }
+    label: { en: "Warmth", fr: "Chaleur", de: "Wärme" }
     valid: true
     tier: 1
-    note: { en: "All that extra blood warms the area up." }
+    note:
+      en: "All that extra blood warms the area up."
+      fr: "Tout ce sang en plus réchauffe la zone."
+      de: "Das viele zusätzliche Blut wärmt die Stelle auf."
   - id: swelling
-    label: { en: "Swelling" }
+    label: { en: "Swelling", fr: "Gonflement", de: "Schwellung" }
     valid: true
     tier: 1
-    note: { en: "Leaky blood vessels let fluid seep into the tissue, so it puffs up." }
+    note:
+      en: "Leaky blood vessels let fluid seep into the tissue, so it puffs up."
+      fr: "Les vaisseaux sanguins se mettent à fuir et laissent du liquide s’infiltrer dans le tissu, qui gonfle."
+      de: "Undichte Blutgefäße lassen Flüssigkeit ins Gewebe sickern, sodass es anschwillt."
   - id: pain
-    label: { en: "Pain or tenderness" }
+    label: { en: "Pain or tenderness", fr: "Douleur ou sensibilité au toucher", de: "Schmerz oder Druckempfindlichkeit" }
     valid: true
     tier: 1
-    note: { en: "Alarm chemicals and swelling set off pain nerves: a reminder to rest and protect the area." }
+    note:
+      en: "Alarm chemicals and swelling set off pain nerves: a reminder to rest and protect the area."
+      fr: "Des substances d’alarme et le gonflement activent les nerfs de la douleur : un rappel pour se reposer et protéger la zone."
+      de: "Alarmstoffe und die Schwellung reizen die Schmerznerven: eine Erinnerung, die Stelle zu schonen und zu schützen."
   - id: immune-cells
-    label: { en: "Lots of white blood cells crowding into the tissue" }
+    label:
+      en: "Lots of white blood cells crowding into the tissue"
+      fr: "Beaucoup de globules blancs qui affluent dans le tissu"
+      de: "Viele weiße Blutkörperchen, die ins Gewebe strömen"
     valid: true
     tier: 2
-    note: { en: "Under the microscope, an inflamed tissue is full of newly arrived immune cells: neutrophils first, then macrophages that clean up." }
+    note:
+      en: "Under the microscope, an inflamed tissue is full of newly arrived immune cells: neutrophils first, then macrophages that clean up."
+      fr: "Au microscope, un tissu enflammé est plein de cellules immunitaires tout juste arrivées : d’abord des neutrophiles, puis des macrophages qui font le ménage."
+      de: "Unter dem Mikroskop ist entzündetes Gewebe voller frisch eingetroffener Immunzellen: zuerst Neutrophile, dann Makrophagen, die aufräumen."
   - id: leaky-vessels
-    label: { en: "Blood vessels getting wider and leakier" }
+    label:
+      en: "Blood vessels getting wider and leakier"
+      fr: "Des vaisseaux sanguins qui s’élargissent et fuient"
+      de: "Blutgefäße, die weiter und undichter werden"
     valid: true
     tier: 2
-    note: { en: "That's what's behind the redness, warmth and swelling, and it lets defenders and helpful proteins reach the tissue." }
+    note:
+      en: "That's what's behind the redness, warmth and swelling, and it lets defenders and helpful proteins reach the tissue."
+      fr: "C’est ce qui cause la rougeur, la chaleur et le gonflement, et cela permet aux défenseurs et à des protéines utiles d’atteindre le tissu."
+      de: "Das steckt hinter Rötung, Wärme und Schwellung, und so gelangen Abwehrzellen und hilfreiche Proteine ins Gewebe."
   - id: loss-of-function
-    label: { en: "Trouble using the sore part" }
+    label: { en: "Trouble using the sore part", fr: "Du mal à utiliser la partie douloureuse", de: "Mühe, den schmerzenden Körperteil zu benutzen" }
     valid: true
     tier: 2
-    note: { en: "A swollen, painful joint is hard to move. Doctors call this 'loss of function', sometimes counted as a fifth sign." }
+    note:
+      en: "A swollen, painful joint is hard to move. Doctors call this 'loss of function', sometimes counted as a fifth sign."
+      fr: "Une articulation gonflée et douloureuse est difficile à bouger. Les médecins parlent d’« impotence fonctionnelle », parfois comptée comme un cinquième signe."
+      de: "Ein geschwollenes, schmerzendes Gelenk lässt sich schwer bewegen. Ärztinnen und Ärzte nennen das „Functio laesa“ (gestörte Funktion) und zählen es manchmal als fünftes Zeichen."
   - id: histamine
-    label: { en: "Some cells releasing histamine" }
+    label: { en: "Some cells releasing histamine", fr: "Des cellules qui libèrent de l’histamine", de: "Zellen, die Histamin freisetzen" }
     valid: true
     tier: 3
-    note: { en: "Mast cells, the tissue's alarm cells, release histamine, which makes nearby blood vessels widen and leak." }
+    note:
+      en: "Mast cells, the tissue's alarm cells, release histamine, which makes nearby blood vessels widen and leak."
+      fr: "Les mastocytes, les cellules d’alarme du tissu, libèrent de l’histamine, qui fait s’élargir et fuir les vaisseaux sanguins voisins."
+      de: "Mastzellen, die Alarmzellen des Gewebes, setzen Histamin frei. Es lässt Blutgefäße in der Nähe weiter und undicht werden."
   - id: glow
-    label: { en: "The spot glowing in the dark" }
+    label: { en: "The spot glowing in the dark", fr: "L’endroit qui brille dans le noir", de: "Die Stelle, die im Dunkeln leuchtet" }
     valid: false
-    note: { en: "Fireflies glow, but Earthlings don't, even when they're inflamed!" }
+    note:
+      en: "Fireflies glow, but Earthlings don't, even when they're inflamed!"
+      fr: "Les lucioles brillent, mais pas les Terriens, même enflammés !"
+      de: "Glühwürmchen leuchten, Erdlinge aber nicht, auch nicht mit Entzündung!"
   - id: cold-pale
-    label: { en: "The spot turning cold and pale" }
+    label: { en: "The spot turning cold and pale", fr: "L’endroit qui devient froid et pâle", de: "Die Stelle, die kalt und blass wird" }
     valid: false
-    note: { en: "That's the opposite: cold, pale skin means less blood is arriving. Inflammation brings more." }
+    note:
+      en: "That's the opposite: cold, pale skin means less blood is arriving. Inflammation brings more."
+      fr: "C’est l’inverse : une peau froide et pâle veut dire que moins de sang arrive. L’inflammation en apporte plus."
+      de: "Das ist das Gegenteil: Kalte, blasse Haut bedeutet, dass weniger Blut ankommt. Eine Entzündung bringt mehr."
   - id: cells-stay-away
-    label: { en: "White blood cells staying away from the spot" }
+    label:
+      en: "White blood cells staying away from the spot"
+      fr: "Des globules blancs qui restent loin de l’endroit"
+      de: "Weiße Blutkörperchen, die der Stelle fernbleiben"
     valid: false
-    note: { en: "The opposite! White blood cells squeeze out of nearby blood vessels and rush in." }
+    note:
+      en: "The opposite! White blood cells squeeze out of nearby blood vessels and rush in."
+      fr: "Au contraire ! Les globules blancs se faufilent hors des vaisseaux sanguins voisins et accourent."
+      de: "Im Gegenteil! Weiße Blutkörperchen zwängen sich aus Blutgefäßen in der Nähe und eilen herbei."
   - id: red-cells-divide
-    label: { en: "Red blood cells multiplying on the spot" }
+    label:
+      en: "Red blood cells multiplying on the spot"
+      fr: "Des globules rouges qui se multiplient sur place"
+      de: "Rote Blutkörperchen, die sich vor Ort vermehren"
     valid: false
-    note: { en: "Red blood cells have no nucleus and can't divide. New ones are made in the bone marrow." }
+    note:
+      en: "Red blood cells have no nucleus and can't divide. New ones are made in the bone marrow."
+      fr: "Les globules rouges n’ont pas de noyau et ne peuvent pas se diviser. Les nouveaux sont fabriqués dans la moelle osseuse."
+      de: "Rote Blutkörperchen haben keinen Zellkern und können sich nicht teilen. Neue entstehen im Knochenmark."
 reveal:
   - speaker: lumma
-    text: { en: "Redness, warmth, swelling and pain: Earthling doctors have listed these signs of inflammation since Roman times, about 2,000 years ago!" }
+    text:
+      en: "Redness, warmth, swelling and pain: Earthling doctors have listed these signs of inflammation since Roman times, about 2,000 years ago!"
+      fr: "Rougeur, chaleur, gonflement et douleur : les médecins terriens décrivent ces signes de l’inflammation depuis l’époque romaine, il y a environ 2 000 ans !"
+      de: "Rötung, Wärme, Schwellung und Schmerz: Diese Zeichen einer Entzündung beschreiben die Ärztinnen und Ärzte der Erdlinge schon seit der Römerzeit, seit rund 2000 Jahren!"
   - speaker: noly
-    text: { en: "Inflammation usually calms down once healing is done. When it lingers, as in inflammatory bowel disease, spatial maps show which immune cells gather where, to help find better treatments." }
+    text:
+      en: "Inflammation usually calms down once healing is done. When it lingers, as in inflammatory bowel disease, spatial maps show which immune cells gather where, to help find better treatments."
+      fr: "D’habitude, l’inflammation se calme une fois la guérison terminée. Quand elle s’installe, comme dans les maladies inflammatoires de l’intestin, les cartes spatiales montrent quelles cellules immunitaires se rassemblent où, pour aider à trouver de meilleurs traitements."
+      de: "Meist klingt eine Entzündung ab, sobald die Heilung geschafft ist. Wenn sie bleibt, wie bei chronisch-entzündlichen Darmerkrankungen, zeigen räumliche Karten, welche Immunzellen sich wo sammeln. Das hilft, bessere Behandlungen zu finden."
 sources:
   - kind: textbook
     label: "OpenStax Anatomy and Physiology 2e, section 21.2: Barrier defenses and the innate immune response (heat, redness, pain and swelling; loss of function sometimes a fifth sign; mast cells release histamine, which causes vasodilation and leaky capillaries; neutrophils attracted, then macrophages clean up)"
@@ -129,3 +185,6 @@ review:
     (nerve cells rushing in, fat cells arriving, less blood flow) are each arguable for a specialist
     (nerve sprouting, dermal adipocytes in wound healing, early transient vasoconstriction), so the
     round keeps 4 decoys.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

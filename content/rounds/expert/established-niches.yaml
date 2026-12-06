@@ -8,64 +8,107 @@ status: draft
 topics: [tissue-architecture, niches, stem-cells, immunology, histology]
 prompt:
   en: "Classic tissue architecture: which of these placements are correct?"
+  fr: "Architecture tissulaire classique : lesquelles de ces localisations sont correctes ?"
+  de: "Klassische Gewebearchitektur: Welche dieser Lokalisationen stimmen?"
 candidates:
   - id: crypt-base
-    label: { en: "Small intestine: Lgr5+ stem cells at the crypt base" }
+    label: { en: "Small intestine: Lgr5+ stem cells at the crypt base", fr: "Intestin grêle : cellules souches Lgr5+ au fond des cryptes", de: "Dünndarm: Lgr5+-Stammzellen am Kryptengrund" }
     valid: true
     tier: 1
-    note: { en: "Crypt-base columnar stem cells sit between Paneth cells, which with surrounding mesenchymal cells supply Wnt, EGF and Notch signals; their progeny move up onto the villi." }
+    note:
+      en: "Crypt-base columnar stem cells sit between Paneth cells, which with surrounding mesenchymal cells supply Wnt, EGF and Notch signals; their progeny move up onto the villi."
+      fr: "Les cellules souches cylindriques du fond des cryptes se logent entre les cellules de Paneth, qui fournissent avec les cellules mésenchymateuses voisines les signaux Wnt, EGF et Notch ; leur descendance migre vers les villosités."
+      de: "Die säulenförmigen Stammzellen der Kryptenbasis liegen zwischen Paneth-Zellen, die zusammen mit umgebenden Mesenchymzellen Wnt-, EGF- und Notch-Signale liefern; ihre Nachkommen wandern hinauf auf die Zotten."
   - id: gc-zones
-    label: { en: "Germinal centre: centroblasts dark zone, FDCs light zone" }
+    label: { en: "Germinal centre: centroblasts dark zone, FDCs light zone", fr: "Centre germinatif : centroblastes en zone sombre, FDC en zone claire", de: "Keimzentrum: Zentroblasten in dunkler, FDCs in heller Zone" }
     valid: true
     tier: 1
-    note: { en: "Dividing, hypermutating centroblasts fill the dark zone; centrocytes are selected on follicular dendritic cells with T follicular helper cells in the light zone." }
+    note:
+      en: "Dividing, hypermutating centroblasts fill the dark zone; centrocytes are selected on follicular dendritic cells with T follicular helper cells in the light zone."
+      fr: "Les centroblastes, qui prolifèrent et subissent l'hypermutation, remplissent la zone sombre ; les centrocytes sont sélectionnés dans la zone claire, sur les cellules dendritiques folliculaires, avec les lymphocytes T auxiliaires folliculaires."
+      de: "Sich teilende, hypermutierende Zentroblasten füllen die dunkle Zone; Zentrozyten werden in der hellen Zone an follikulären dendritischen Zellen mit follikulären T-Helferzellen selektiert."
   - id: granuloma
-    label: { en: "TB granuloma: macrophage core inside a lymphocyte cuff" }
+    label:
+      en: "TB granuloma: macrophage core inside a lymphocyte cuff"
+      fr: "Granulome tuberculeux : cœur de macrophages dans une couronne de lymphocytes"
+      de: "TB-Granulom: Makrophagen-Zentrum in einem Lymphozytensaum"
     valid: true
     tier: 1
-    note: { en: "Epithelioid and foamy macrophages and multinucleated giant cells surround the centre, often caseous necrosis, ringed by T and B lymphocytes and, in older lesions, a fibrous capsule." }
+    note:
+      en: "Epithelioid and foamy macrophages and multinucleated giant cells surround the centre, often caseous necrosis, ringed by T and B lymphocytes and, in older lesions, a fibrous capsule."
+      fr: "Macrophages épithélioïdes et spumeux et cellules géantes multinucléées entourent le centre, souvent une nécrose caséeuse, le tout cerné de lymphocytes T et B et, dans les lésions anciennes, d'une capsule fibreuse."
+      de: "Epitheloidzellige und schaumige Makrophagen sowie mehrkernige Riesenzellen umgeben das Zentrum, oft eine verkäsende Nekrose, umringt von T- und B-Lymphozyten und in älteren Läsionen von einer fibrösen Kapsel."
   - id: bulge
-    label: { en: "Hair follicle: epithelial stem cells in the bulge" }
+    label: { en: "Hair follicle: epithelial stem cells in the bulge", fr: "Follicule pileux : cellules souches épithéliales dans le bulge", de: "Haarfollikel: epitheliale Stammzellen in der Bulge-Region" }
     valid: true
     tier: 2
-    note: { en: "Slow-cycling bulge stem cells, below the sebaceous gland at the arrector pili insertion, regenerate the follicle each hair cycle and help repair the epidermis after wounding." }
+    note:
+      en: "Slow-cycling bulge stem cells, below the sebaceous gland at the arrector pili insertion, regenerate the follicle each hair cycle and help repair the epidermis after wounding."
+      fr: "Les cellules souches du bulge, à cycle lent, situées sous la glande sébacée au niveau de l'insertion du muscle arrecteur du poil, régénèrent le follicule à chaque cycle pilaire et aident à réparer l'épiderme après une blessure."
+      de: "Langsam zyklierende Bulge-Stammzellen unterhalb der Talgdrüse, am Ansatz des M. arrector pili, regenerieren den Follikel in jedem Haarzyklus und helfen nach Verletzungen bei der Reparatur der Epidermis."
   - id: thymus-medulla
-    label: { en: "Thymus: AIRE+ epithelial cells in the medulla" }
+    label: { en: "Thymus: AIRE+ epithelial cells in the medulla", fr: "Thymus : cellules épithéliales AIRE+ dans la médullaire", de: "Thymus: AIRE+-Epithelzellen im Mark" }
     valid: true
     tier: 2
-    note: { en: "Medullary thymic epithelial cells express AIRE and display tissue-restricted self-antigens for negative selection; positive selection happens mostly in the cortex." }
+    note:
+      en: "Medullary thymic epithelial cells express AIRE and display tissue-restricted self-antigens for negative selection; positive selection happens mostly in the cortex."
+      fr: "Les cellules épithéliales thymiques médullaires expriment AIRE et présentent des auto-antigènes restreints à certains tissus pour la sélection négative ; la sélection positive a lieu surtout dans le cortex."
+      de: "Medulläre Thymusepithelzellen exprimieren AIRE und präsentieren gewebespezifische Selbstantigene für die negative Selektion; die positive Selektion findet überwiegend in der Rinde statt."
   - id: satellite
-    label: { en: "Muscle: satellite cells under each fibre's basal lamina" }
+    label: { en: "Muscle: satellite cells under each fibre's basal lamina", fr: "Muscle : cellules satellites sous la lame basale de chaque fibre", de: "Muskel: Satellitenzellen unter der Basallamina jeder Faser" }
     valid: true
     tier: 2
-    note: { en: "Muscle stem cells sit between the fibre's plasma membrane and its basal lamina, which is how they were first seen by electron microscopy (Mauro 1961)." }
+    note:
+      en: "Muscle stem cells sit between the fibre's plasma membrane and its basal lamina, which is how they were first seen by electron microscopy (Mauro 1961)."
+      fr: "Ces cellules souches musculaires se logent entre la membrane plasmique de la fibre et sa lame basale : c'est ainsi qu'elles ont été vues pour la première fois, en microscopie électronique (Mauro 1961)."
+      de: "Die Muskelstammzellen liegen zwischen Plasmamembran und Basallamina der Faser; so wurden sie erstmals elektronenmikroskopisch gesehen (Mauro 1961)."
   - id: hsc-perivascular
-    label: { en: "Bone marrow: most HSCs right next to blood vessels" }
+    label: { en: "Bone marrow: most HSCs right next to blood vessels", fr: "Moelle osseuse : la plupart des CSH au contact des vaisseaux", de: "Knochenmark: die meisten HSZ direkt an Blutgefäßen" }
     valid: true
     tier: 3
-    note: { en: "Most haematopoietic stem cells sit next to sinusoids, supported by perivascular stromal cells (LepR+, CXCL12-abundant) and endothelium; this perivascular niche has largely replaced the older endosteal view." }
+    note:
+      en: "Most haematopoietic stem cells sit next to sinusoids, supported by perivascular stromal cells (LepR+, CXCL12-abundant) and endothelium; this perivascular niche has largely replaced the older endosteal view."
+      fr: "La plupart des cellules souches hématopoïétiques se trouvent près des sinusoïdes, soutenues par des cellules stromales périvasculaires (LepR+, riches en CXCL12) et par l'endothélium ; cette niche périvasculaire a largement remplacé l'ancienne vision endostéale."
+      de: "Die meisten hämatopoetischen Stammzellen liegen an Sinusoiden, gestützt von perivaskulären Stromazellen (LepR+, CXCL12-reich) und Endothel; diese perivaskuläre Nische hat die ältere endosteale Sicht weitgehend abgelöst."
   - id: paneth-villus
-    label: { en: "Small intestine: Paneth cells at the villus tips" }
+    label: { en: "Small intestine: Paneth cells at the villus tips", fr: "Intestin grêle : cellules de Paneth au sommet des villosités", de: "Dünndarm: Paneth-Zellen an den Zottenspitzen" }
     valid: false
-    note: { en: "Paneth cells sit at the bottom of the crypts, next to the stem cells. Villus tips are where old enterocytes are shed." }
+    note:
+      en: "Paneth cells sit at the bottom of the crypts, next to the stem cells. Villus tips are where old enterocytes are shed."
+      fr: "Les cellules de Paneth sont au fond des cryptes, à côté des cellules souches. C'est au sommet des villosités que les vieux entérocytes desquament."
+      de: "Paneth-Zellen sitzen am Grund der Krypten, neben den Stammzellen. An den Zottenspitzen werden alte Enterozyten abgeschilfert."
   - id: brunner-ileum
-    label: { en: "Small intestine: Brunner's glands in the ileum" }
+    label: { en: "Small intestine: Brunner's glands in the ileum", fr: "Intestin grêle : glandes de Brunner dans l'iléon", de: "Dünndarm: Brunner-Drüsen im Ileum" }
     valid: false
-    note: { en: "Brunner's (duodenal) glands sit in the submucosa of the duodenum, where their alkaline mucus meets acid from the stomach. The ileum has Peyer's patches instead." }
+    note:
+      en: "Brunner's (duodenal) glands sit in the submucosa of the duodenum, where their alkaline mucus meets acid from the stomach. The ileum has Peyer's patches instead."
+      fr: "Les glandes de Brunner (glandes duodénales) se trouvent dans la sous-muqueuse du duodénum, où leur mucus alcalin rencontre l'acide venu de l'estomac. L'iléon, lui, a des plaques de Peyer."
+      de: "Die Brunner-Drüsen (Glandulae duodenales) liegen in der Submukosa des Duodenums, wo ihr alkalischer Schleim auf die Magensäure trifft. Das Ileum hat stattdessen Peyer-Plaques."
   - id: gc-red-pulp
-    label: { en: "Spleen: germinal centres in the red pulp" }
+    label: { en: "Spleen: germinal centres in the red pulp", fr: "Rate : centres germinatifs dans la pulpe rouge", de: "Milz: Keimzentren in der roten Pulpa" }
     valid: false
-    note: { en: "Germinal centres form in B-cell follicles of the white pulp. The red pulp filters blood with its macrophages." }
+    note:
+      en: "Germinal centres form in B-cell follicles of the white pulp. The red pulp filters blood with its macrophages."
+      fr: "Les centres germinatifs se forment dans les follicules B de la pulpe blanche. La pulpe rouge filtre le sang grâce à ses macrophages."
+      de: "Keimzentren bilden sich in B-Zell-Follikeln der weißen Pulpa. Die rote Pulpa filtert mit ihren Makrophagen das Blut."
   - id: macula-densa-pt
-    label: { en: "Kidney: macula densa in the proximal tubule" }
+    label: { en: "Kidney: macula densa in the proximal tubule", fr: "Rein : macula densa dans le tubule proximal", de: "Niere: Macula densa im proximalen Tubulus" }
     valid: false
-    note: { en: "The macula densa is a patch of the distal tubule wall where it touches its own glomerulus's arterioles, part of the juxtaglomerular apparatus that senses salt." }
+    note:
+      en: "The macula densa is a patch of the distal tubule wall where it touches its own glomerulus's arterioles, part of the juxtaglomerular apparatus that senses salt."
+      fr: "La macula densa est une plage de la paroi du tubule distal, là où il touche les artérioles de son propre glomérule : elle fait partie de l'appareil juxtaglomérulaire, qui détecte le sel."
+      de: "Die Macula densa ist ein Abschnitt der Wand des distalen Tubulus, wo er die Arteriolen seines eigenen Glomerulus berührt, Teil des juxtaglomerulären Apparats, der den Salzgehalt misst."
   - id: hassall-cortex
-    label: { en: "Thymus: Hassall's corpuscles in the cortex" }
+    label: { en: "Thymus: Hassall's corpuscles in the cortex", fr: "Thymus : corpuscules de Hassall dans le cortex", de: "Thymus: Hassall-Körperchen in der Rinde" }
     valid: false
-    note: { en: "Hassall's corpuscles, whorls of keratinised epithelial cells, are a hallmark of the thymic medulla." }
+    note:
+      en: "Hassall's corpuscles, whorls of keratinised epithelial cells, are a hallmark of the thymic medulla."
+      fr: "Les corpuscules de Hassall, des tourbillons de cellules épithéliales kératinisées, sont une marque distinctive de la médullaire thymique."
+      de: "Hassall-Körperchen, Wirbel aus verhornten Epithelzellen, sind ein Kennzeichen des Thymusmarks."
 reveal:
   en: "Tissue architecture is the original spatial biology. Stem cells live in niches that hold and instruct them (crypt base, hair follicle bulge, under the muscle basal lamina, next to marrow vessels), and immune tissues split tasks by place (germinal centre dark and light zones, thymic cortex and medulla, granulomas walling off mycobacteria). These textbook structures make good positive controls for any new spatial method."
+  fr: "L'architecture tissulaire est la biologie spatiale originelle. Les cellules souches vivent dans des niches qui les retiennent et les instruisent (fond des cryptes, bulge du follicule pileux, sous la lame basale du muscle, près des vaisseaux de la moelle), et les tissus immunitaires se répartissent les tâches selon le lieu (zones sombre et claire du centre germinatif, cortex et médullaire du thymus, granulomes qui emmurent les mycobactéries). Ces structures de manuel font de bons contrôles positifs pour toute nouvelle méthode spatiale."
+  de: "Gewebearchitektur ist die Urform der räumlichen Biologie. Stammzellen leben in Nischen, die sie halten und steuern (Kryptengrund, Bulge des Haarfollikels, unter der Basallamina der Muskelfaser, an Gefäßen des Knochenmarks), und Immungewebe verteilen Aufgaben nach Ort (dunkle und helle Zone des Keimzentrums, Thymusrinde und -mark, Granulome, die Mykobakterien abschotten). Diese Lehrbuchstrukturen eignen sich gut als Positivkontrollen für jede neue räumliche Methode."
 sources:
   - kind: literature
     label: "Sato T et al. (2011) Paneth cells constitute the niche for Lgr5 stem cells in intestinal crypts. Nature 469:415-418"
@@ -143,3 +186,6 @@ review:
     2017 for perivascular HSCs and Watanabe 2005 for Hassall's corpuscles (DOIs checked on Crossref);
     OpenStax kidney and duodenum statements checked on 2026-12-05. Typical experts are now more likely
     to bust on a histology decoy, so expected scores drop to roughly 35-50%.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

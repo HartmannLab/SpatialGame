@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PALETTE, TEXT_SPRITES } from "../src/art/sprites";
-import { dailyPick, dateKey } from "../src/game/daily";
+import { composeSession, dailyPick, dateKey, quickPick } from "../src/game/daily";
 import { matchAnswer, normalizeAnswer } from "../src/game/match";
 import { ladderIndex, multiPar, resultTile, scoreName, scoreNameMulti, scorePick, scoreSpot, sessionFraction } from "../src/game/scoring";
 import { hitTarget, pointInPolygon } from "../src/images/geometry";
@@ -19,6 +19,17 @@ describe("answer matching", () => {
     expect(normalizeAnswer(" CD-68 ")).toBe("cd68");
     expect(normalizeAnswer("mt-Co1")).toBe(normalizeAnswer("MT-CO1"));
     expect(normalizeAnswer("TNF-α")).toBe("tnfalpha");
+  });
+  it("ignores a leading article and spells ß as ss", () => {
+    expect(normalizeAnswer("le foie")).toBe("foie");
+    expect(normalizeAnswer("L'œil")).toBe(normalizeAnswer("œil"));
+    expect(normalizeAnswer("Die Leber")).toBe("leber");
+    expect(normalizeAnswer("the liver")).toBe("liver");
+    expect(normalizeAnswer("Fußpilz")).toBe("fusspilz");
+    expect(normalizeAnswer("Cœur")).toBe(normalizeAnswer("coeur"));
+    expect(normalizeAnswer("Cajal–Retzius")).toBe(normalizeAnswer("Cajal-Retzius"));
+    expect(normalizeAnswer("Lassa fever")).toBe("lassafever"); // no space after "la": not an article
+    expect(normalizeAnswer("A")).toBe("a"); // a lone letter stays
   });
   it("accepts canonical names and aliases", () => {
     expect(matchAnswer(nameRound, "cd 206")).toEqual({ kind: "answer", index: 1, fuzzy: false });
@@ -43,10 +54,10 @@ describe("scoring", () => {
     ],
   };
   it("every round type is worth the same 100 points (open multi rounds 120)", () => {
-    expect(scorePick(pick, ["a", "b"], false)).toMatchObject({ fraction: 1, points: 100, maxPoints: 100 });
+    expect(scorePick(pick, ["a", "b"], false)).toMatchObject({ fraction: 1, points: 100, maxPoints: 100, picks: ["a", "b"] });
     expect(scoreName({ id: "n", answers: nameRound.answers }, 2)).toMatchObject({ points: 100, maxPoints: 100 });
     expect(scoreSpot("s", 1, 1, 1)).toMatchObject({ points: 100, maxPoints: 100 });
-    expect(scoreNameMulti({ id: "m", answers: nameRound.answers, time_limit_s: 15 }, [0, 1, 2])).toMatchObject({ points: 120, maxPoints: 120 });
+    expect(scoreNameMulti({ id: "m", answers: nameRound.answers, time_limit_s: 15 }, [0, 1, 2, 1])).toMatchObject({ points: 120, maxPoints: 120, picks: ["CD68", "MRC1", "CD4"] });
   });
   it("pick: rarer finds are worth more, and a bust halves the round", () => {
     expect(scorePick(pick, ["a"], false).points).toBe(17); // 10 of 60 rarity units
@@ -96,6 +107,20 @@ describe("daily selection", () => {
     const base = dailyPick(pool, "2026-12-04", "expert").map((r) => r.id).join();
     const days = ["2026-12-05", "2026-12-06", "2026-12-07"].map((d) => dailyPick(pool, d, "expert").map((r) => r.id).join());
     expect(days.some((d) => d !== base)).toBe(true);
+  });
+  it("always holds one or two 'name as many' rounds when the pool has them", () => {
+    const mixed = pool.map((r, i) => ({ ...r, multi: i === 9 }));
+    for (const d of ["2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08"]) {
+      const picked = dailyPick(mixed, d, "education", (r) => r.multi);
+      expect(picked.filter((r) => r.multi)).toHaveLength(1);
+      expect(new Set(picked.map((r) => r.id)).size).toBe(7);
+    }
+    const manyMulti = pool.map((r) => ({ ...r, multi: true }));
+    expect(quickPick(manyMulti, (r) => r.multi)).toHaveLength(7); // not enough other rounds: keep the session full
+    const order = pool.map((r, i) => ({ ...r, multi: i < 5 }));
+    const capped = composeSession(order, 7, (r) => r.multi);
+    expect(capped.filter((r) => r.multi)).toHaveLength(2);
+    expect(capped.slice(0, 2).map((r) => r.id)).toEqual(["a", "b"]); // the first ones stay, in place
   });
   it("formats local dates", () => {
     expect(dateKey(new Date(2026, 0, 5))).toBe("2026-01-05");

@@ -7,62 +7,136 @@ status: draft
 topics: [cancer, immunology, spatial-omics]
 prompt:
   en: "Where a cell sits matters! Researchers map immune cells in and around tumours. Which of these are true?"
+  fr: "L’endroit où se trouve une cellule compte ! Les scientifiques cartographient les cellules immunitaires dans les tumeurs et autour. Parmi ces affirmations, lesquelles sont vraies ?"
+  de: "Es kommt darauf an, wo eine Zelle sitzt! Forschende kartieren Immunzellen in und um Tumoren. Was davon stimmt?"
 candidates:
   - id: packed
-    label: { en: "Some tumours are packed with immune cells" }
+    label:
+      en: "Some tumours are packed with immune cells"
+      fr: "Certaines tumeurs sont bourrées de cellules immunitaires"
+      de: "Manche Tumoren sind voller Immunzellen"
     valid: true
     tier: 1
-    note: { en: "Researchers call these 'hot' tumours: immune cells have moved right in." }
+    note:
+      en: "Researchers call these 'hot' tumours: immune cells have moved right in."
+      fr: "Les scientifiques parlent de tumeurs « chaudes » : les cellules immunitaires s’y sont bien installées."
+      de: "Forschende nennen sie „heiße“ Tumoren: Immunzellen sind direkt bei ihnen eingezogen."
   - id: empty
-    label: { en: "Some tumours have hardly any immune cells" }
+    label:
+      en: "Some tumours have hardly any immune cells"
+      fr: "Certaines tumeurs n’ont presque pas de cellules immunitaires"
+      de: "Manche Tumoren haben kaum Immunzellen"
     valid: true
     tier: 1
-    note: { en: "These 'cold' tumours look like an immune desert. Researchers are testing ways to warm them up." }
+    note:
+      en: "These 'cold' tumours look like an immune desert. Researchers are testing ways to warm them up."
+      fr: "Ces tumeurs « froides » ressemblent à un désert immunitaire. Les scientifiques testent des moyens de les réchauffer."
+      de: "Diese „kalten“ Tumoren sehen aus wie eine Immunwüste. Forschende testen Wege, sie aufzuwärmen."
   - id: stuck-edge
-    label: { en: "Immune cells can get stuck at a tumour's edge" }
+    label:
+      en: "Immune cells can get stuck at a tumour's edge"
+      fr: "Les cellules immunitaires peuvent rester bloquées au bord d’une tumeur"
+      de: "Immunzellen können am Rand eines Tumors festhängen"
     valid: true
     tier: 2
-    note: { en: "In some tumours, immune cells gather around the border but can't get in. Maps show exactly where they stop." }
+    note:
+      en: "In some tumours, immune cells gather around the border but can't get in. Maps show exactly where they stop."
+      fr: "Dans certaines tumeurs, les cellules immunitaires se massent autour de la bordure sans pouvoir entrer. Les cartes montrent exactement où elles s’arrêtent."
+      de: "In manchen Tumoren sammeln sich Immunzellen am Rand, kommen aber nicht hinein. Karten zeigen genau, wo sie haltmachen."
   - id: tcells-colon
-    label: { en: "Lots of T cells in a colon tumour: often a good sign" }
+    label:
+      en: "Lots of T cells in a colon tumour: often a good sign"
+      fr: "Beaucoup de lymphocytes T dans une tumeur du côlon : souvent bon signe"
+      de: "Viele T-Zellen in einem Dickdarmtumor: oft ein gutes Zeichen"
     valid: true
     tier: 2
-    note: { en: "In colon cancer, many T cells in the tumour and at its edge are linked to a lower chance of the cancer coming back." }
+    note:
+      en: "In colon cancer, many T cells in the tumour and at its edge are linked to a lower chance of the cancer coming back."
+      fr: "Dans le cancer du côlon, beaucoup de lymphocytes T dans la tumeur et à sa bordure sont associés à un risque plus faible que le cancer revienne."
+      de: "Bei Dickdarmkrebs gehen viele T-Zellen im Tumor und an seinem Rand mit einer geringeren Wahrscheinlichkeit einher, dass der Krebs zurückkommt."
   - id: immunotherapy
-    label: { en: "Some medicines help immune cells attack cancer" }
+    label:
+      en: "Some medicines help immune cells attack cancer"
+      fr: "Certains médicaments aident les cellules immunitaires à attaquer le cancer"
+      de: "Manche Medikamente helfen Immunzellen, Krebs anzugreifen"
     valid: true
     tier: 2
-    note: { en: "That's immunotherapy. It helps some people a lot, and maps like these help researchers learn why it works for some and not others." }
+    note:
+      en: "That's immunotherapy. It helps some people a lot, and maps like these help researchers learn why it works for some and not others."
+      fr: "C’est l’immunothérapie. Elle aide beaucoup certaines personnes, et des cartes comme celles-ci aident les scientifiques à comprendre pourquoi elle marche chez certains et pas chez d’autres."
+      de: "Das ist die Immuntherapie. Sie hilft manchen Menschen sehr, und solche Karten helfen Forschenden zu verstehen, warum sie bei manchen wirkt und bei anderen nicht."
   - id: helping-grow
-    label: { en: "Some immune cells in a tumour end up helping it grow" }
+    label:
+      en: "Some immune cells in a tumour end up helping it grow"
+      fr: "Certaines cellules immunitaires d’une tumeur finissent par l’aider à grandir"
+      de: "Manche Immunzellen in einem Tumor helfen ihm am Ende beim Wachsen"
     valid: true
     tier: 3
-    note: { en: "Tumours can trick some immune cells, such as certain macrophages, into protecting them and helping them grow instead of attacking." }
+    note:
+      en: "Tumours can trick some immune cells, such as certain macrophages, into protecting them and helping them grow instead of attacking."
+      fr: "Les tumeurs peuvent duper certaines cellules immunitaires, comme certains macrophages, qui se mettent alors à les protéger et à les aider à grandir au lieu de les attaquer."
+      de: "Tumoren können manche Immunzellen, etwa bestimmte Makrophagen, so austricksen, dass sie den Tumor schützen und ihm beim Wachsen helfen, statt ihn anzugreifen."
   - id: alphabetical
-    label: { en: "Immune cells queue in alphabetical order" }
+    label:
+      en: "Immune cells queue in alphabetical order"
+      fr: "Les cellules immunitaires font la queue par ordre alphabétique"
+      de: "Immunzellen stellen sich in alphabetischer Reihenfolge an"
     valid: false
-    note: { en: "Cells can't read, so no queues! But they do gather in patterns that maps can reveal." }
+    note:
+      en: "Cells can't read, so no queues! But they do gather in patterns that maps can reveal."
+      fr: "Les cellules ne savent pas lire, donc pas de file d’attente ! Mais elles se rassemblent bel et bien selon des motifs que les cartes peuvent révéler."
+      de: "Zellen können nicht lesen, also keine Warteschlangen! Aber sie sammeln sich tatsächlich in Mustern, die Karten sichtbar machen können."
   - id: weekends-off
-    label: { en: "Immune cells take the weekends off" }
+    label:
+      en: "Immune cells take the weekends off"
+      fr: "Les cellules immunitaires ne travaillent pas le week-end"
+      de: "Immunzellen haben am Wochenende frei"
     valid: false
-    note: { en: "Cells don't know what day it is! Your immune system works around the clock, every day of the week." }
+    note:
+      en: "Cells don't know what day it is! Your immune system works around the clock, every day of the week."
+      fr: "Les cellules ne savent pas quel jour on est ! Ton système immunitaire travaille jour et nuit, tous les jours de la semaine."
+      de: "Zellen wissen nicht, welcher Tag ist! Dein Immunsystem arbeitet rund um die Uhr, an jedem Tag der Woche."
   - id: cancer-only
-    label: { en: "Tumours are made of cancer cells only" }
+    label:
+      en: "Tumours are made of cancer cells only"
+      fr: "Les tumeurs ne sont faites que de cellules cancéreuses"
+      de: "Tumoren bestehen nur aus Krebszellen"
     valid: false
-    note: { en: "Tumours also hold immune cells, support cells (fibroblasts) and blood vessels: together, the tumour microenvironment." }
+    note:
+      en: "Tumours also hold immune cells, support cells (fibroblasts) and blood vessels: together, the tumour microenvironment."
+      fr: "Les tumeurs contiennent aussi des cellules immunitaires, des cellules de soutien (fibroblastes) et des vaisseaux sanguins : ensemble, ils forment le microenvironnement tumoral."
+      de: "Tumoren enthalten auch Immunzellen, Stützzellen (Fibroblasten) und Blutgefäße: zusammen die Tumormikroumgebung."
   - id: spread-evenly
-    label: { en: "Immune cells spread out evenly in tumours" }
+    label:
+      en: "Immune cells spread out evenly in tumours"
+      fr: "Les cellules immunitaires se répartissent uniformément dans les tumeurs"
+      de: "Immunzellen verteilen sich gleichmäßig in Tumoren"
     valid: false
-    note: { en: "Far from it: they can crowd in, gather at the edge or be almost absent, and there are many kinds (T cells, B cells, macrophages...). That's why maps matter!" }
+    note:
+      en: "Far from it: they can crowd in, gather at the edge or be almost absent, and there are many kinds (T cells, B cells, macrophages...). That's why maps matter!"
+      fr: "Loin de là : elles peuvent s’entasser, se masser au bord ou être presque absentes, et il en existe de nombreux types (lymphocytes T, lymphocytes B, macrophages…). Voilà pourquoi les cartes comptent !"
+      de: "Ganz und gar nicht: Sie können sich drängen, am Rand sammeln oder fast fehlen, und es gibt viele Arten (T-Zellen, B-Zellen, Makrophagen und mehr). Darum sind Karten so wichtig!"
   - id: never-hide
-    label: { en: "Cancer cells can never hide from the immune system" }
+    label:
+      en: "Cancer cells can never hide from the immune system"
+      fr: "Les cellules cancéreuses ne peuvent jamais se cacher du système immunitaire"
+      de: "Krebszellen können sich nie vor dem Immunsystem verstecken"
     valid: false
-    note: { en: "They can: some cancer cells hide from immune cells. Immunotherapy helps the immune system see through some of these tricks." }
+    note:
+      en: "They can: some cancer cells hide from immune cells. Immunotherapy helps the immune system see through some of these tricks."
+      fr: "Si, elles le peuvent : certaines cellules cancéreuses se cachent des cellules immunitaires. L’immunothérapie aide le système immunitaire à déjouer certaines de ces ruses."
+      de: "Doch, das können sie: Manche Krebszellen verstecken sich vor Immunzellen. Die Immuntherapie hilft dem Immunsystem, einige dieser Tricks zu durchschauen."
 reveal:
   - speaker: noly
-    text: { en: "Hot, cold or stuck at the edge: a tumour's immune map tells a story that a simple cell count would miss!" }
+    text:
+      en: "Hot, cold or stuck at the edge: a tumour's immune map tells a story that a simple cell count would miss!"
+      fr: "Tumeur chaude, froide, ou défenseurs bloqués au bord : la carte immunitaire d’une tumeur raconte une histoire qu’un simple comptage de cellules raterait !"
+      de: "Heiß, kalt oder am Rand ausgebremst: Die Immunkarte eines Tumors erzählt eine Geschichte, die eine bloße Zellzählung übersehen würde!"
   - speaker: lumma
-    text: { en: "Researchers use these maps to understand why immunotherapy helps some people more than others, and how to help more of them." }
+    text:
+      en: "Researchers use these maps to understand why immunotherapy helps some people more than others, and how to help more of them."
+      fr: "Les scientifiques utilisent ces cartes pour comprendre pourquoi l’immunothérapie aide certaines personnes plus que d’autres, et comment en aider davantage."
+      de: "Forschende nutzen diese Karten, um zu verstehen, warum die Immuntherapie manchen Menschen mehr hilft als anderen, und wie sie noch mehr Menschen helfen kann."
 sources:
   - kind: website
     label: "National Cancer Institute: What is cancer? (tumour microenvironment: immune cells, fibroblasts, molecules and blood vessels; cancer cells hide from the immune system, and some convince immune cells to protect the tumour instead of attacking it). Updated 2026-08-28"
@@ -136,3 +210,6 @@ review:
     tumour are all one kind" became "Immune cells spread out evenly in tumours" (false: inflamed,
     excluded and desert patterns, Chen & Mellman 2017; the note also keeps the "many kinds" point).
     The "only" and "never" decoys stay. 11 candidates: 6 valid (T1 2, T2 3, T3 1), 5 decoys.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

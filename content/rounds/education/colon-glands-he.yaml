@@ -8,11 +8,18 @@ status: draft
 topics: [histology]
 prompt:
   en: "A real slice of the lining of the large intestine (colon), stained pink and purple (H&E). The lining is packed with glands, tiny tubes that make slippery mucus. Here they are cut across, so each one looks like a ring. Tap the glands: you have 3 taps."
+  fr: "Une vraie coupe de la paroi interne du gros intestin (le côlon), colorée en rose et violet (coloration HE). Cette paroi est remplie de glandes, de minuscules tubes qui fabriquent un mucus glissant. Ici, elles sont coupées en travers, alors chacune ressemble à un anneau. Touche les glandes : tu as 3 essais."
+  de: "Ein echter Schnitt durch die Schleimhaut des Dickdarms (Kolon), rosa und violett gefärbt (HE-Färbung). Die Schleimhaut ist voller Drüsen, winziger Röhren, die rutschigen Schleim herstellen. Hier sind sie quer angeschnitten, deshalb sieht jede wie ein Ring aus. Tippe die Drüsen an: Du hast 3 Versuche."
 prompt_note:
   en: "Tip: a gland is a neat ring of purple dots (the nuclei of its cells) around a paler, bubbly middle."
+  fr: "Astuce : une glande est un anneau bien net de points violets (les noyaux de ses cellules) autour d'un centre plus pâle, comme plein de bulles."
+  de: "Tipp: Eine Drüse ist ein ordentlicher Ring aus violetten Punkten (den Kernen ihrer Zellen) um eine blassere Mitte voller Bläschen."
 image:
   src: colon-glands-he/colon-crypts-haggstrom.jpg
-  alt: { en: "H&E micrograph of colon lining: many round rings of purple dots with pale centres scattered over the right and top, a dense purple crowd of small cells at the bottom left, a band of pink fibres, and a pale, nearly empty gap in the middle." }
+  alt:
+    en: "H&E micrograph of colon lining: many round rings of purple dots with pale centres scattered over the right and top, a dense purple crowd of small cells at the bottom left, a band of pink fibres, and a pale, nearly empty gap in the middle."
+    fr: "Micrographie HE de la paroi du côlon : de nombreux anneaux ronds de points violets à centre pâle, éparpillés à droite et en haut, une foule dense de petites cellules violettes en bas à gauche, une bande de fibres roses et, au milieu, un espace pâle presque vide."
+    de: "HE-Mikroskopbild der Dickdarmschleimhaut: viele runde Ringe aus violetten Punkten mit blasser Mitte, rechts und oben verteilt, unten links eine dichte violette Menge kleiner Zellen, ein Band aus rosa Fasern und in der Mitte eine blasse, fast leere Lücke."
   credit: "Mikael Häggström, M.D., \"Histology of subepithelial lymphoid aggregate of the colon\", CC0, via Wikimedia Commons (cropped and resized)"
   license: CC0-1.0
   source_url: "https://commons.wikimedia.org/wiki/File:Histology_of_subepithelial_lymphoid_aggregate_of_the_colon.jpg"
@@ -105,9 +112,15 @@ targets:
     r: 0.047
 reveal:
   - speaker: lumma
-    text: { en: "Each ring is a crypt, a tiny tube in the gut lining. Its pale, bubbly cells make mucus, and stem cells at the bottom of each crypt renew the whole lining every few days." }
+    text:
+      en: "Each ring is a crypt, a tiny tube in the gut lining. Its pale, bubbly cells make mucus, and stem cells at the bottom of each crypt renew the whole lining every few days."
+      fr: "Chaque anneau est une crypte, un minuscule tube dans la paroi de l'intestin. Ses cellules pâles, pleines de bulles, fabriquent le mucus, et des cellules souches au fond de chaque crypte renouvellent toute la paroi en quelques jours à peine."
+      de: "Jeder Ring ist eine Krypte, eine winzige Röhre in der Darmschleimhaut. Ihre blassen Zellen voller Bläschen machen Schleim, und Stammzellen am Boden jeder Krypte erneuern die ganze Schleimhaut alle paar Tage."
   - speaker: noly
-    text: { en: "And the dense purple crowd at the bottom left? Immune cells standing guard just under the lining, right next to all the microbes that live in your gut!" }
+    text:
+      en: "And the dense purple crowd at the bottom left? Immune cells standing guard just under the lining, right next to all the microbes that live in your gut!"
+      fr: "Et la foule violette bien serrée en bas à gauche ? Des cellules immunitaires qui montent la garde juste sous la paroi, tout près de tous les microbes qui vivent dans ton intestin !"
+      de: "Und die dichte violette Menge unten links? Immunzellen, die direkt unter der Schleimhaut Wache halten, gleich neben all den Mikroben, die in deinem Darm leben!"
 sources:
   - kind: website
     label: "Mikael Häggström, \"Histology of subepithelial lymphoid aggregate of the colon\" (H&E), CC0, Wikimedia Commons file page"
@@ -140,3 +153,6 @@ review:
     the intestinal epithelium); immune aggregates in the colon wall next to the microbiota (Mowat and Agace 2014).
     DOIs checked in Crossref on 2026-12-05. Game copy at 640 px rather than 800 to stay under 80 KB (the spot canvas
     is 600 px).
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

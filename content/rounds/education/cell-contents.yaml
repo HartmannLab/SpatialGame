@@ -6,68 +6,119 @@ status: draft
 topics: [cell-biology]
 prompt:
   en: "What do you find in most types of human cells?"
+  fr: "Qu'est-ce qu'on trouve dans la plupart des types de cellules humaines ?"
+  de: "Was findet man in den meisten Arten menschlicher Zellen?"
 candidates:
   - id: membrane
-    label: { en: "An oily outer membrane" }
+    label: { en: "An oily outer membrane", fr: "Une membrane externe huileuse", de: "Eine ölige äußere Membran" }
     valid: true
     tier: 1
-    note: { en: "Every cell is wrapped in a thin, oily skin, only two molecules thick." }
+    note:
+      en: "Every cell is wrapped in a thin, oily skin, only two molecules thick."
+      fr: "Chaque cellule est emballée dans une fine peau huileuse, épaisse de seulement deux molécules."
+      de: "Jede Zelle ist in eine dünne, ölige Haut gehüllt, nur zwei Moleküle dick."
   - id: nucleus
-    label: { en: "A nucleus" }
+    label: { en: "A nucleus", fr: "Un noyau", de: "Ein Zellkern" }
     valid: true
     tier: 1
-    note: { en: "The nucleus stores the DNA instructions. Red blood cells throw theirs out as they mature." }
+    note:
+      en: "The nucleus stores the DNA instructions. Red blood cells throw theirs out as they mature."
+      fr: "Le noyau garde les instructions écrites dans l'ADN. Les globules rouges jettent le leur en mûrissant."
+      de: "Der Zellkern bewahrt die Anleitungen der DNA auf. Rote Blutkörperchen werfen ihren beim Reifen hinaus."
   - id: proteins
-    label: { en: "Proteins" }
+    label: { en: "Proteins", fr: "Des protéines", de: "Proteine" }
     valid: true
     tier: 1
-    note: { en: "The cell's workers: they build, carry, sense and signal." }
+    note:
+      en: "The cell's workers: they build, carry, sense and signal."
+      fr: "Les ouvrières de la cellule : elles construisent, transportent, détectent et transmettent des signaux."
+      de: "Die Arbeiter der Zelle: Sie bauen, tragen, spüren und senden Signale."
   - id: mitochondria
-    label: { en: "Mitochondria" }
+    label: { en: "Mitochondria", fr: "Des mitochondries", de: "Mitochondrien" }
     valid: true
     tier: 2
-    note: { en: "Power stations that turn food into usable energy. They even carry their own small genome." }
+    note:
+      en: "Power stations that turn food into usable energy. They even carry their own small genome."
+      fr: "Des centrales électriques qui transforment la nourriture en énergie utilisable. Elles ont même leur propre petit génome."
+      de: "Kraftwerke, die Nahrung in nutzbare Energie umwandeln. Sie haben sogar ihr eigenes kleines Genom."
   - id: mrna
-    label: { en: "mRNAs" }
+    label: { en: "mRNAs", fr: "Des ARN messagers", de: "mRNAs" }
     valid: true
     tier: 2
-    note: { en: "Working copies of genes. Spatial transcriptomics maps where each one sits in a tissue." }
+    note:
+      en: "Working copies of genes. Spatial transcriptomics maps where each one sits in a tissue."
+      fr: "Des copies de travail des gènes. La transcriptomique spatiale cartographie l'endroit où chacune se trouve dans un tissu."
+      de: "Arbeitskopien von Genen. Die räumliche Transkriptomik kartiert, wo jede davon in einem Gewebe sitzt."
   - id: metabolites
-    label: { en: "Metabolites" }
+    label: { en: "Metabolites", fr: "Des métabolites", de: "Metaboliten" }
     valid: true
     tier: 3
-    note: { en: "Small molecules such as sugars, amino acids and lipids: the cell's fuel and building blocks." }
+    note:
+      en: "Small molecules such as sugars, amino acids and lipids: the cell's fuel and building blocks."
+      fr: "De petites molécules comme les sucres, les acides aminés et les lipides : le carburant et les briques de la cellule."
+      de: "Kleine Moleküle wie Zucker, Aminosäuren und Lipide: Treibstoff und Bausteine der Zelle."
   - id: docking-station
-    label: { en: "A docking station" }
+    label: { en: "A docking station", fr: "Une station d'accueil", de: "Eine Dockingstation" }
     valid: false
-    note: { en: "Cells have plenty of 'docking' proteins (receptors), but nothing you could plug a phone into." }
+    note:
+      en: "Cells have plenty of 'docking' proteins (receptors), but nothing you could plug a phone into."
+      fr: "Les cellules ont plein de protéines « d'accueil » (les récepteurs), mais rien où brancher un téléphone."
+      de: "Zellen haben jede Menge „Andock“-Proteine (Rezeptoren), aber nichts, woran man ein Handy anschließen könnte."
   - id: sulfuric-acid
-    label: { en: "Sulfuric acid" }
+    label: { en: "Sulfuric acid", fr: "De l'acide sulfurique", de: "Schwefelsäure" }
     valid: false
-    note: { en: "Far too corrosive. Cells keep their insides close to neutral pH." }
+    note:
+      en: "Far too corrosive. Cells keep their insides close to neutral pH."
+      fr: "Bien trop corrosif. Les cellules gardent leur intérieur à un pH proche de la neutralité."
+      de: "Viel zu ätzend. Zellen halten ihr Inneres nahe am neutralen pH-Wert."
   - id: tiny-brain
-    label: { en: "A tiny brain" }
+    label: { en: "A tiny brain", fr: "Un minuscule cerveau", de: "Ein winziges Gehirn" }
     valid: false
-    note: { en: "Cells have no brain! Yet they make clever decisions with networks of signalling proteins." }
+    note:
+      en: "Cells have no brain! Yet they make clever decisions with networks of signalling proteins."
+      fr: "Les cellules n'ont pas de cerveau ! Pourtant, elles prennent des décisions astucieuses grâce à des réseaux de protéines messagères."
+      de: "Zellen haben kein Gehirn! Trotzdem treffen sie kluge Entscheidungen, mit Netzwerken aus Signalproteinen."
   - id: starch
-    label: { en: "Starch" }
+    label: { en: "Starch", fr: "De l'amidon", de: "Stärke" }
     valid: false
-    note: { en: "That's how plants store sugar, in potatoes or rice. Your cells store theirs as glycogen instead." }
+    note:
+      en: "That's how plants store sugar, in potatoes or rice. Your cells store theirs as glycogen instead."
+      fr: "C'est ainsi que les plantes stockent le sucre, dans les pommes de terre ou le riz. Tes cellules, elles, stockent le leur sous forme de glycogène."
+      de: "So speichern Pflanzen Zucker, etwa in Kartoffeln oder Reis. Deine Zellen speichern ihren stattdessen als Glykogen."
   - id: chlorophyll
-    label: { en: "Chlorophyll" }
+    label: { en: "Chlorophyll", fr: "De la chlorophylle", de: "Chlorophyll" }
     valid: false
-    note: { en: "That's how plants capture sunlight. Humans can't photosynthesise, sadly." }
+    note:
+      en: "That's how plants capture sunlight. Humans can't photosynthesise, sadly."
+      fr: "C'est ce qui permet aux plantes de capter la lumière du soleil. Les humains ne savent pas faire la photosynthèse, hélas."
+      de: "Damit fangen Pflanzen Sonnenlicht ein. Menschen können leider keine Fotosynthese betreiben."
+  - id: cell-wall
+    label: { en: "A cell wall", fr: "Une paroi cellulaire", de: "Eine Zellwand" }
+    valid: false
+    note:
+      en: "That's the stiff box around plant, fungus and bacterial cells. Human cells only have their soft membrane, so many can change shape, and some even crawl."
+      fr: "C'est la boîte rigide autour des cellules des plantes, des champignons et des bactéries. Les cellules humaines n'ont que leur membrane souple : beaucoup peuvent donc changer de forme, et certaines rampent même."
+      de: "Das ist die steife Hülle um die Zellen von Pflanzen, Pilzen und Bakterien. Menschliche Zellen haben nur ihre weiche Membran, deshalb können viele ihre Form ändern, und manche krabbeln sogar."
 reveal:
   - speaker: lumma
-    text: { en: "Human cells are tiny bags of membrane, packed with proteins, RNA and small molecules." }
+    text:
+      en: "Human cells are tiny bags of membrane, packed with proteins, RNA and small molecules."
+      fr: "Les cellules humaines sont de minuscules sacs de membrane, remplis de protéines, d'ARN et de petites molécules."
+      de: "Menschliche Zellen sind winzige Säckchen aus Membran, vollgepackt mit Proteinen, RNA und kleinen Molekülen."
   - speaker: noly
-    text: { en: "Odd detail: counted one by one, most of their cells are red blood cells, with no nucleus and no mitochondria at all!" }
+    text:
+      en: "Odd detail: counted one by one, most of their cells are red blood cells, with no nucleus and no mitochondria at all!"
+      fr: "Détail curieux : si on les compte une par une, la plupart de leurs cellules sont des globules rouges, sans noyau ni mitochondries !"
+      de: "Kurioses Detail: Einzeln gezählt sind die meisten ihrer Zellen rote Blutkörperchen, ganz ohne Zellkern und Mitochondrien!"
 sources:
   - kind: textbook
     label: "Alberts et al., Molecular Biology of the Cell (general cell biology)"
   - kind: literature
     label: "Sender, Fuchs & Milo (2016) Revised estimates for the number of human and bacteria cells in the body. PLoS Biol 14:e1002533"
     url: "https://doi.org/10.1371/journal.pbio.1002533"
+  - kind: textbook
+    label: "OpenStax Biology 2e, section 4.3: Eukaryotic cells (plant cells have a cell wall, animal cells do not; fungal cells also have walls)"
+    url: "https://openstax.org/books/biology-2e/pages/4-3-eukaryotic-cells"
 review:
   drafted_by: "user example, formatted by Claude"
   reviewed_by: []
@@ -83,3 +134,13 @@ review:
     decoys for player B (chlorophyll, starch). Label "A lipid membrane" became "An oily outer
     membrane" ("lipid" is a B-level word; the note already says "oily skin"). Tiers unchanged:
     membrane, nucleus, proteins (A); mitochondria, mRNAs (B); metabolites (C). Reveal unchanged.
+    Grid balance (2026-12-06): the round had 11 candidates, which leaves a gap in the 2-column
+    grid. Added a sixth decoy, "A cell wall" (player B: the classic plant-versus-animal cell
+    difference, OpenStax Biology 2e 4.3, now cited; player A may confuse it with the membrane).
+    Adding rather than removing keeps the bust risk (6 valid, 6 decoys) and keeps both of the
+    user's fun decoys. Decoy mix now: 2 fun (docking station, tiny brain), 1 for player A
+    (sulfuric acid), 3 for player B (starch, chlorophyll, cell wall). Check: three of the six
+    decoys are now plant-related; swap one if that pattern feels too guessable.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

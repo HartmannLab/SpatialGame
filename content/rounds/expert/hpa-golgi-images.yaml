@@ -8,95 +8,147 @@ status: draft
 topics: [subcellular, protein-localisation, imaging]
 prompt:
   en: "Human Protein Atlas immunofluorescence of cultured human cells. Green = the protein of interest, blue = nucleus (DAPI), red = microtubules; green on red looks yellow, green on blue looks cyan. Which images show a Golgi apparatus protein?"
+  fr: "Immunofluorescence du Human Protein Atlas sur des cellules humaines en culture. Vert = la protéine d'intérêt, bleu = noyau (DAPI), rouge = microtubules ; le vert sur du rouge paraît jaune, le vert sur du bleu paraît cyan. Quelles images montrent une protéine de l'appareil de Golgi ?"
+  de: "Immunfluoreszenz des Human Protein Atlas an kultivierten menschlichen Zellen. Grün = das untersuchte Protein, Blau = Zellkern (DAPI), Rot = Mikrotubuli; Grün auf Rot erscheint gelb, Grün auf Blau cyan. Welche Bilder zeigen ein Protein des Golgi-Apparats?"
 candidates:
   # --- valid: Golgi apparatus ---
   - id: gorasp2
     image:
       src: hpa-golgi-images/gorasp2-u251mg.jpg
-      alt: { en: "Fluorescence micrograph of small cultured cells: blue nuclei, each with a compact bright green cluster pressed against one side, faint red microtubules." }
+      alt:
+        en: "Fluorescence micrograph of small cultured cells: blue nuclei, each with a compact bright green cluster pressed against one side, faint red microtubules."
+        fr: "Micrographie en fluorescence de petites cellules en culture : noyaux bleus, chacun avec un amas vert vif et compact plaqué contre un côté, microtubules rouge pâle."
+        de: "Fluoreszenzaufnahme kleiner kultivierter Zellen: blaue Zellkerne, jeweils mit einem kompakten, leuchtend grünen Cluster an einer Seite, schwach rote Mikrotubuli."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000115806-GORASP2/subcellular"
       modified: true
     valid: true
     tier: 1
-    note: { en: "GORASP2 (GRASP55), which links Golgi cisternae into stacks. Golgi apparatus (U-251MG cells): a compact cap of ribbon beside each nucleus." }
+    note:
+      en: "GORASP2 (GRASP55), which links Golgi cisternae into stacks. Golgi apparatus (U-251MG cells): a compact cap of ribbon beside each nucleus."
+      fr: "GORASP2 (GRASP55), qui relie les citernes du Golgi en empilements. Appareil de Golgi (cellules U-251MG) : une coiffe compacte de ruban à côté de chaque noyau."
+      de: "GORASP2 (GRASP55), das Golgi-Zisternen zu Stapeln verbindet. Golgi-Apparat (U-251MG-Zellen): eine kompakte Kappe aus Golgi-Band neben jedem Zellkern."
   - id: golim4
     image:
       src: hpa-golgi-images/golim4-u2os.jpg
-      alt: { en: "Fluorescence micrograph of two large cells with strong red microtubules: a crescent of green and yellow dots and short strands hugging one side of each blue nucleus." }
+      alt:
+        en: "Fluorescence micrograph of two large cells with strong red microtubules: a crescent of green and yellow dots and short strands hugging one side of each blue nucleus."
+        fr: "Micrographie en fluorescence de deux grandes cellules aux microtubules rouges intenses : un croissant de points et de courts filaments verts et jaunes qui épouse un côté de chaque noyau bleu."
+        de: "Fluoreszenzaufnahme zweier großer Zellen mit kräftig roten Mikrotubuli: eine Sichel aus grünen und gelben Punkten und kurzen Strängen, die sich an eine Seite jedes blauen Zellkerns schmiegt."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000173905-GOLIM4/subcellular"
       modified: true
     valid: true
     tier: 2
-    note: { en: "GOLIM4 (GPP130), a membrane protein of the early (cis) Golgi. Golgi apparatus (U2OS cells): a crescent of small dots hugging one side of the nucleus, partly yellow where they overlap the dense microtubules." }
+    note:
+      en: "GOLIM4 (GPP130), a membrane protein of the early (cis) Golgi. Golgi apparatus (U2OS cells): a crescent of small dots hugging one side of the nucleus, partly yellow where they overlap the dense microtubules."
+      fr: "GOLIM4 (GPP130), une protéine membranaire du Golgi précoce (cis). Appareil de Golgi (cellules U2OS) : un croissant de petits points qui épouse un côté du noyau, en partie jaunes là où ils chevauchent les microtubules denses."
+      de: "GOLIM4 (GPP130), ein Membranprotein des frühen (cis-)Golgi. Golgi-Apparat (U2OS-Zellen): eine Sichel kleiner Punkte an einer Seite des Zellkerns, teils gelb, wo sie die dichten Mikrotubuli überlagern."
   - id: golga2
     image:
       src: hpa-golgi-images/golga2-u2os.jpg
-      alt: { en: "Fluorescence micrograph of flat cells with a fine red microtubule mesh: short green strands and dots grouped beside and over the blue nuclei." }
+      alt:
+        en: "Fluorescence micrograph of flat cells with a fine red microtubule mesh: short green strands and dots grouped beside and over the blue nuclei."
+        fr: "Micrographie en fluorescence de cellules plates au fin maillage de microtubules rouges : courts filaments et points verts regroupés à côté et au-dessus des noyaux bleus."
+        de: "Fluoreszenzaufnahme flacher Zellen mit feinem rotem Mikrotubuli-Netz: kurze grüne Stränge und Punkte, gruppiert neben und über den blauen Zellkernen."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000167110-GOLGA2/subcellular"
       modified: true
     valid: true
     tier: 3
-    note: { en: "GOLGA2 (GM130), a golgin of the cis-Golgi matrix. Golgi apparatus (U2OS cells): in these flat cells the stacks spread out as separate short elements beside and over the nucleus." }
+    note:
+      en: "GOLGA2 (GM130), a golgin of the cis-Golgi matrix. Golgi apparatus (U2OS cells): in these flat cells the stacks spread out as separate short elements beside and over the nucleus."
+      fr: "GOLGA2 (GM130), une golgine de la matrice du cis-Golgi. Appareil de Golgi (cellules U2OS) : dans ces cellules plates, les empilements s'étalent en courts éléments séparés, à côté et au-dessus du noyau."
+      de: "GOLGA2 (GM130), ein Golgin der cis-Golgi-Matrix. Golgi-Apparat (U2OS-Zellen): In diesen flachen Zellen verteilen sich die Stapel als getrennte kurze Elemente neben und über dem Zellkern."
   - id: tmem165
     image:
       src: hpa-golgi-images/tmem165-a431.jpg
-      alt: { en: "Fluorescence micrograph of crowded cells with dense red microtubules: bright green and yellow bands curling partly around the blue nuclei." }
+      alt:
+        en: "Fluorescence micrograph of crowded cells with dense red microtubules: bright green and yellow bands curling partly around the blue nuclei."
+        fr: "Micrographie en fluorescence de cellules serrées aux microtubules rouges denses : bandes vert vif et jaunes qui s'enroulent en partie autour des noyaux bleus."
+        de: "Fluoreszenzaufnahme dicht gedrängter Zellen mit dichten roten Mikrotubuli: leuchtend grüne und gelbe Bänder, die sich teilweise um die blauen Zellkerne legen."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000134851-TMEM165/subcellular"
       modified: true
     valid: true
     tier: 2
-    note: { en: "TMEM165, a Golgi manganese transporter needed for glycosylation. Golgi apparatus (A-431 cells): in these compact, crowded cells the ribbon curls around part of the nucleus and can be mistaken for a perinuclear rim." }
+    note:
+      en: "TMEM165, a Golgi manganese transporter needed for glycosylation. Golgi apparatus (A-431 cells): in these compact, crowded cells the ribbon curls around part of the nucleus and can be mistaken for a perinuclear rim."
+      fr: "TMEM165, un transporteur de manganèse du Golgi nécessaire à la glycosylation. Appareil de Golgi (cellules A-431) : dans ces cellules compactes et serrées, le ruban s'enroule autour d'une partie du noyau et peut être pris pour un liseré périnucléaire."
+      de: "TMEM165, ein Mangantransporter des Golgi, der für die Glykosylierung nötig ist. Golgi-Apparat (A-431-Zellen): In diesen kompakten, dicht gedrängten Zellen legt sich das Golgi-Band um einen Teil des Kerns und kann mit einem perinukleären Saum verwechselt werden."
   # --- decoys: other compartments ---
   - id: calu
     image:
       src: hpa-golgi-images/calu-bj.jpg
-      alt: { en: "Fluorescence micrograph of large fibroblasts: a fine, grainy green network filling the cytoplasm around the blue nuclei and reaching far out, faint red microtubules." }
+      alt:
+        en: "Fluorescence micrograph of large fibroblasts: a fine, grainy green network filling the cytoplasm around the blue nuclei and reaching far out, faint red microtubules."
+        fr: "Micrographie en fluorescence de grands fibroblastes : un réseau vert fin et granuleux qui remplit le cytoplasme autour des noyaux bleus et s'étend loin, microtubules rouge pâle."
+        de: "Fluoreszenzaufnahme großer Fibroblasten: ein feines, körniges grünes Netz, das das Zytoplasma um die blauen Zellkerne füllt und weit hinausreicht, schwach rote Mikrotubuli."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000128595-CALU/subcellular"
       modified: true
     valid: false
-    note: { en: "Calumenin (CALU), a calcium-binding protein of the ER lumen. Endoplasmic reticulum (BJ fibroblasts): a fine network through the whole cytoplasm, densest near the nucleus but not a compact cap." }
+    note:
+      en: "Calumenin (CALU), a calcium-binding protein of the ER lumen. Endoplasmic reticulum (BJ fibroblasts): a fine network through the whole cytoplasm, densest near the nucleus but not a compact cap."
+      fr: "La caluménine (CALU), une protéine de liaison au calcium de la lumière du RE. Réticulum endoplasmique (fibroblastes BJ) : un réseau fin dans tout le cytoplasme, plus dense près du noyau mais sans coiffe compacte."
+      de: "Calumenin (CALU), ein calciumbindendes Protein des ER-Lumens. Endoplasmatisches Retikulum (BJ-Fibroblasten): ein feines Netz durch das ganze Zytoplasma, nahe dem Kern am dichtesten, aber keine kompakte Kappe."
   - id: abcd3
     image:
       src: hpa-golgi-images/abcd3-u251mg.jpg
-      alt: { en: "Fluorescence micrograph of cells with strong red microtubules: many small, evenly sized green dots scattered across the whole cytoplasm." }
+      alt:
+        en: "Fluorescence micrograph of cells with strong red microtubules: many small, evenly sized green dots scattered across the whole cytoplasm."
+        fr: "Micrographie en fluorescence de cellules aux microtubules rouges intenses : de nombreux petits points verts de taille régulière, dispersés dans tout le cytoplasme."
+        de: "Fluoreszenzaufnahme von Zellen mit kräftig roten Mikrotubuli: viele kleine, gleich große grüne Punkte, über das ganze Zytoplasma verstreut."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000117528-ABCD3/subcellular"
       modified: true
     valid: false
-    note: { en: "ABCD3 (PMP70), an ABC transporter of the peroxisomal membrane. Peroxisomes (U-251MG cells): many small round dots spread through the cytoplasm, not clustered beside the nucleus." }
+    note:
+      en: "ABCD3 (PMP70), an ABC transporter of the peroxisomal membrane. Peroxisomes (U-251MG cells): many small round dots spread through the cytoplasm, not clustered beside the nucleus."
+      fr: "ABCD3 (PMP70), un transporteur ABC de la membrane des peroxysomes. Peroxysomes (cellules U-251MG) : de nombreux petits points ronds répartis dans le cytoplasme, et non regroupés à côté du noyau."
+      de: "ABCD3 (PMP70), ein ABC-Transporter der Peroxisomenmembran. Peroxisomen (U-251MG-Zellen): viele kleine runde Punkte im ganzen Zytoplasma, nicht neben dem Kern gebündelt."
   - id: grsf1
     image:
       src: hpa-golgi-images/grsf1-u2os.jpg
-      alt: { en: "Fluorescence micrograph of spread cells: green threads and short tubes branching around the blue nuclei and out into the cytoplasm, faint red microtubules." }
+      alt:
+        en: "Fluorescence micrograph of spread cells: green threads and short tubes branching around the blue nuclei and out into the cytoplasm, faint red microtubules."
+        fr: "Micrographie en fluorescence de cellules étalées : filaments et courts tubes verts qui se ramifient autour des noyaux bleus et dans le cytoplasme, microtubules rouge pâle."
+        de: "Fluoreszenzaufnahme ausgebreiteter Zellen: grüne Fäden und kurze Röhren, die sich um die blauen Zellkerne und hinaus ins Zytoplasma verzweigen, schwach rote Mikrotubuli."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000132463-GRSF1/subcellular"
       modified: true
     valid: false
-    note: { en: "GRSF1, an RNA-binding protein of mitochondrial RNA granules. Mitochondria (U2OS cells): a network of threads reaching across the cytoplasm." }
+    note:
+      en: "GRSF1, an RNA-binding protein of mitochondrial RNA granules. Mitochondria (U2OS cells): a network of threads reaching across the cytoplasm."
+      fr: "GRSF1, une protéine de liaison à l'ARN des granules d'ARN mitochondriaux. Mitochondries (cellules U2OS) : un réseau de filaments qui s'étend à travers le cytoplasme."
+      de: "GRSF1, ein RNA-bindendes Protein mitochondrialer RNA-Granula. Mitochondrien (U2OS-Zellen): ein Netz aus Fäden, das sich durch das Zytoplasma zieht."
   - id: dhx33
     image:
       src: hpa-golgi-images/dhx33-u2os.jpg
-      alt: { en: "Fluorescence micrograph of elongated cells: small green dots and patches inside the blue nuclei, red microtubules in the cytoplasm." }
+      alt:
+        en: "Fluorescence micrograph of elongated cells: small green dots and patches inside the blue nuclei, red microtubules in the cytoplasm."
+        fr: "Micrographie en fluorescence de cellules allongées : petits points et taches verts à l'intérieur des noyaux bleus, microtubules rouges dans le cytoplasme."
+        de: "Fluoreszenzaufnahme länglicher Zellen: kleine grüne Punkte und Flecken in den blauen Zellkernen, rote Mikrotubuli im Zytoplasma."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000005100-DHX33/subcellular"
       modified: true
     valid: false
-    note: { en: "DHX33, a DEAH-box RNA helicase involved in ribosomal RNA synthesis. Nucleoli (U2OS cells): dots inside the nucleus, none in the cytoplasm." }
+    note:
+      en: "DHX33, a DEAH-box RNA helicase involved in ribosomal RNA synthesis. Nucleoli (U2OS cells): dots inside the nucleus, none in the cytoplasm."
+      fr: "DHX33, une ARN hélicase à boîte DEAH impliquée dans la synthèse de l'ARN ribosomique. Nucléoles (cellules U2OS) : des points dans le noyau, aucun dans le cytoplasme."
+      de: "DHX33, eine DEAH-Box-RNA-Helikase, beteiligt an der Synthese ribosomaler RNA. Nukleoli (U2OS-Zellen): Punkte im Zellkern, keine im Zytoplasma."
 reveal:
   en: "In immunofluorescence, the Golgi is a compact ribbon or cap of stacks on one side of the nucleus, around the centrosome where microtubules converge. GORASP2 and GOLIM4 show the classic juxtanuclear cap; in flat U2OS cells GOLGA2 (GM130) stacks spread into separate elements, and in crowded A-431 cells TMEM165 curls around the nucleus. The decoys: ER (calumenin, a fine network filling the cytoplasm), peroxisomes (ABCD3, many small dots everywhere), mitochondria (GRSF1, threads across the cytoplasm) and nucleoli (DHX33, dots inside the nucleus). Images: Human Protein Atlas v26, CC BY 4.0, cropped and downscaled."
+  fr: "En immunofluorescence, le Golgi forme un ruban ou une coiffe compacte d'empilements d'un côté du noyau, autour du centrosome où convergent les microtubules. GORASP2 et GOLIM4 montrent la coiffe juxtanucléaire classique ; dans les cellules U2OS plates, les empilements marqués par GOLGA2 (GM130) se dispersent en éléments séparés, et dans les cellules A-431 serrées, TMEM165 s'enroule autour du noyau. Les leurres : RE (caluménine, un réseau fin qui remplit le cytoplasme), peroxysomes (ABCD3, de nombreux petits points partout), mitochondries (GRSF1, des filaments à travers le cytoplasme) et nucléoles (DHX33, des points dans le noyau). Images : Human Protein Atlas v26, CC BY 4.0, recadrées et réduites."
+  de: "In der Immunfluoreszenz ist der Golgi ein kompaktes Band oder eine Kappe aus Stapeln an einer Seite des Zellkerns, um das Zentrosom, an dem die Mikrotubuli zusammenlaufen. GORASP2 und GOLIM4 zeigen die klassische juxtanukleäre Kappe; in flachen U2OS-Zellen verteilen sich die mit GOLGA2 (GM130) markierten Stapel in getrennte Elemente, und in dicht gedrängten A-431-Zellen legt sich TMEM165 um den Kern. Die Distraktoren: ER (Calumenin, ein feines Netz, das das Zytoplasma füllt), Peroxisomen (ABCD3, viele kleine Punkte überall), Mitochondrien (GRSF1, Fäden durch das Zytoplasma) und Nukleoli (DHX33, Punkte im Zellkern). Bilder: Human Protein Atlas v26, CC BY 4.0, zugeschnitten und verkleinert."
 sources:
   - kind: website
     label: "Human Protein Atlas, licence and citation guidelines (CC BY 4.0; image credit: Human Protein Atlas)"
@@ -164,3 +216,6 @@ review:
     at phone size its bright juxtanuclear ribbons read as Golgi more easily than expected. GOLGA2 moves 2 -> 3:
     sparse, dim, separate elements, some over the nucleus, that can pass for scattered dots. Images unchanged.
     Tier weights 10 + 25 + 25 + 50: a typical expert taking GORASP2, GOLIM4 and TMEM165 banks about 55%.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

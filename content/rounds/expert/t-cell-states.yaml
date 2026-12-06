@@ -8,122 +8,189 @@ status: draft
 topics: [immunology, markers, t-cells, cancer]
 prompt:
   en: "Name a marker of regulatory T cells (Tregs) or of exhausted T cells."
+  fr: "Cite un marqueur des lymphocytes T régulateurs (Treg) ou des lymphocytes T épuisés."
+  de: "Nenne einen Marker regulatorischer T-Zellen (Tregs) oder erschöpfter T-Zellen."
 time_limit_s: 25
 answers:
   # --- tier 1: what most people say ---
   - canonical: "FOXP3"
     aliases: ["Foxp3", "scurfin"]
     tier: 1
-    note: { en: "The lineage-defining transcription factor of Tregs. Human conventional T cells can express it transiently when activated, so panels pair it with CD4 and CD25." }
+    note:
+      en: "The lineage-defining transcription factor of Tregs. Human conventional T cells can express it transiently when activated, so panels pair it with CD4 and CD25."
+      fr: "Le facteur de transcription qui définit la lignée des Treg. Les lymphocytes T conventionnels humains peuvent l'exprimer transitoirement une fois activés, d'où son association à CD4 et CD25 dans les panels."
+      de: "Der linienbestimmende Transkriptionsfaktor der Tregs. Menschliche konventionelle T-Zellen können ihn nach Aktivierung vorübergehend exprimieren, daher kombinieren Panels ihn mit CD4 und CD25."
   - canonical: "IL2RA"
     aliases: ["CD25", "IL-2Rα", "IL2R alpha", "IL-2 receptor alpha"]
     tier: 1
-    note: { en: "CD25, high on Tregs, which depend on IL-2. Activated conventional T cells also upregulate it." }
+    note:
+      en: "CD25, high on Tregs, which depend on IL-2. Activated conventional T cells also upregulate it."
+      fr: "CD25, élevé sur les Treg, qui dépendent de l'IL-2. Les lymphocytes T conventionnels activés le surexpriment aussi."
+      de: "CD25, hoch auf Tregs, die von IL-2 abhängen. Auch aktivierte konventionelle T-Zellen regulieren es hoch."
   - canonical: "PDCD1"
     aliases: ["PD-1", "CD279"]
     tier: 1
-    note: { en: "PD-1, the founding inhibitory receptor of exhaustion. Sustained high PD-1 marks exhausted cells; transient PD-1 just means recent activation." }
+    note:
+      en: "PD-1, the founding inhibitory receptor of exhaustion. Sustained high PD-1 marks exhausted cells; transient PD-1 just means recent activation."
+      fr: "PD-1, le récepteur inhibiteur fondateur de l'épuisement. Un PD-1 élevé et durable marque les cellules épuisées ; un PD-1 transitoire signale juste une activation récente."
+      de: "PD-1, der prototypische inhibitorische Rezeptor der Erschöpfung. Anhaltend hohes PD-1 kennzeichnet erschöpfte Zellen; vorübergehendes PD-1 bedeutet nur eine kürzliche Aktivierung."
   # --- tier 2: solid working knowledge ---
   - canonical: "HAVCR2"
     aliases: ["TIM-3", "CD366"]
     tier: 2
-    note: { en: "TIM-3: with PD-1, marks the most terminally exhausted cells." }
+    note: { en: "TIM-3: with PD-1, marks the most terminally exhausted cells.", fr: "TIM-3 : avec PD-1, marque les cellules au stade d'épuisement le plus terminal.", de: "TIM-3: kennzeichnet zusammen mit PD-1 die am stärksten terminal erschöpften Zellen." }
   - canonical: "LAG3"
     aliases: ["LAG-3", "CD223"]
     tier: 2
-    note: { en: "LAG-3, an inhibitory receptor co-expressed with PD-1 on exhausted cells (also on some Tregs)." }
+    note:
+      en: "LAG-3, an inhibitory receptor co-expressed with PD-1 on exhausted cells (also on some Tregs)."
+      fr: "LAG-3, un récepteur inhibiteur coexprimé avec PD-1 sur les cellules épuisées (et sur certains Treg)."
+      de: "LAG-3, ein inhibitorischer Rezeptor, der auf erschöpften Zellen mit PD-1 koexprimiert wird (auch auf manchen Tregs)."
   - canonical: "CTLA4"
     aliases: ["CTLA-4", "CD152"]
     tier: 2
-    note: { en: "Constitutive on Tregs and a key part of their suppressive toolkit; also induced on activated and exhausted T cells." }
+    note:
+      en: "Constitutive on Tregs and a key part of their suppressive toolkit; also induced on activated and exhausted T cells."
+      fr: "Constitutif sur les Treg et pièce maîtresse de leur arsenal suppresseur ; aussi induit sur les lymphocytes T activés et épuisés."
+      de: "Konstitutiv auf Tregs und ein zentraler Teil ihres suppressiven Werkzeugkastens; auch auf aktivierten und erschöpften T-Zellen induziert."
   - canonical: "TIGIT"
     aliases: ["VSIG9", "VSTM3"]
     tier: 2
-    note: { en: "Inhibitory receptor on exhausted CD8 T cells, and on many Tregs." }
+    note: { en: "Inhibitory receptor on exhausted CD8 T cells, and on many Tregs.", fr: "Récepteur inhibiteur des lymphocytes T CD8 épuisés, et de nombreux Treg.", de: "Inhibitorischer Rezeptor auf erschöpften CD8-T-Zellen und auf vielen Tregs." }
   - canonical: "TOX"
     aliases: []
     tier: 2
-    note: { en: "The transcription factor that programs the exhausted state, shown independently by several groups in 2019." }
+    note:
+      en: "The transcription factor that programs the exhausted state, shown independently by several groups in 2019."
+      fr: "Le facteur de transcription qui programme l'état d'épuisement, montré indépendamment par plusieurs équipes en 2019."
+      de: "Der Transkriptionsfaktor, der den Erschöpfungszustand programmiert, 2019 unabhängig von mehreren Gruppen gezeigt."
   - canonical: "ENTPD1"
     aliases: ["CD39"]
     tier: 2
-    note: { en: "CD39 turns ATP into AMP: on Tregs, and on tumour-reactive exhausted CD8 T cells." }
+    note:
+      en: "CD39 turns ATP into AMP: on Tregs, and on tumour-reactive exhausted CD8 T cells."
+      fr: "CD39 convertit l'ATP en AMP : sur les Treg, et sur les lymphocytes T CD8 épuisés réactifs contre la tumeur."
+      de: "CD39 wandelt ATP in AMP um: auf Tregs und auf tumorreaktiven, erschöpften CD8-T-Zellen."
   - canonical: "TCF7"
     aliases: ["TCF1", "TCF-1"]
     tier: 2
-    note: { en: "TCF1 marks the stem-like 'progenitor exhausted' PD-1+ cells that respond to checkpoint blockade. On its own it also marks naive and memory T cells." }
+    note:
+      en: "TCF1 marks the stem-like 'progenitor exhausted' PD-1+ cells that respond to checkpoint blockade. On its own it also marks naive and memory T cells."
+      fr: "TCF1 marque les cellules PD-1+ « progénitrices épuisées », de type souche, qui répondent aux inhibiteurs de checkpoint. Seul, il marque aussi les lymphocytes T naïfs et mémoire."
+      de: "TCF1 kennzeichnet die stammzellartigen „Progenitor-exhausted“-PD-1+-Zellen, die auf Checkpoint-Blockade ansprechen. Allein kennzeichnet es auch naive und Gedächtnis-T-Zellen."
   - canonical: "IL7R"
     aliases: ["CD127", "CD127lo", "CD127low", "IL-7R", "IL-7Rα"]
     tier: 2
-    note: { en: "A negative marker: human Tregs are CD25-high, CD127-low, and exhausted cells lose IL-7R too (naive and memory T cells keep it high)." }
+    note:
+      en: "A negative marker: human Tregs are CD25-high, CD127-low, and exhausted cells lose IL-7R too (naive and memory T cells keep it high)."
+      fr: "Un marqueur négatif : les Treg humains sont CD25-high, CD127-low, et les cellules épuisées perdent aussi l'IL-7R (les lymphocytes T naïfs et mémoire le gardent élevé)."
+      de: "Ein Negativmarker: Menschliche Tregs sind CD25-high, CD127-low, und erschöpfte Zellen verlieren IL-7R ebenfalls (naive und Gedächtnis-T-Zellen behalten es hoch)."
   # --- tier 3: specialist knowledge ---
   - canonical: "IKZF2"
     aliases: ["Helios"]
     tier: 3
-    note: { en: "Helios, an Ikaros-family transcription factor in most FOXP3+ Tregs." }
+    note: { en: "Helios, an Ikaros-family transcription factor in most FOXP3+ Tregs.", fr: "Helios, un facteur de transcription de la famille Ikaros, présent dans la plupart des Treg FOXP3+.", de: "Helios, ein Transkriptionsfaktor der Ikaros-Familie in den meisten FOXP3+-Tregs." }
   - canonical: "IKZF4"
     aliases: ["Eos"]
     tier: 3
-    note: { en: "Eos, an Ikaros-family partner of FOXP3 that helps silence Treg target genes." }
+    note:
+      en: "Eos, an Ikaros-family partner of FOXP3 that helps silence Treg target genes."
+      fr: "Eos, un partenaire de FOXP3 de la famille Ikaros, qui contribue à éteindre des gènes cibles des Treg."
+      de: "Eos, ein Partner von FOXP3 aus der Ikaros-Familie, der hilft, Treg-Zielgene stillzulegen."
   - canonical: "TNFRSF18"
     aliases: ["GITR", "CD357", "AITR"]
     tier: 3
-    note: { en: "GITR: high on Tregs; also induced on activated T cells." }
+    note: { en: "GITR: high on Tregs; also induced on activated T cells.", fr: "GITR : élevé sur les Treg ; aussi induit sur les lymphocytes T activés.", de: "GITR: hoch auf Tregs; auch auf aktivierten T-Zellen induziert." }
   - canonical: "LRRC32"
     aliases: ["GARP"]
     tier: 3
-    note: { en: "GARP holds latent TGF-β on the surface of activated Tregs (and platelets)." }
+    note: { en: "GARP holds latent TGF-β on the surface of activated Tregs (and platelets).", fr: "GARP retient le TGF-β latent à la surface des Treg activés (et des plaquettes).", de: "GARP hält latentes TGF-β an der Oberfläche aktivierter Tregs (und Thrombozyten)." }
   - canonical: "CCR8"
     aliases: ["CD198", "CDw198"]
     tier: 3
-    note: { en: "Chemokine receptor enriched on tumour-infiltrating Tregs in several cancers." }
+    note: { en: "Chemokine receptor enriched on tumour-infiltrating Tregs in several cancers.", fr: "Récepteur de chimiokines enrichi sur les Treg infiltrant la tumeur dans plusieurs cancers.", de: "Chemokinrezeptor, angereichert auf tumorinfiltrierenden Tregs bei mehreren Krebsarten." }
   - canonical: "CD244"
     aliases: ["2B4", "SLAMF4"]
     tier: 3
-    note: { en: "2B4, one of the inhibitory receptors co-expressed by exhausted CD8 T cells (also on NK cells)." }
+    note:
+      en: "2B4, one of the inhibitory receptors co-expressed by exhausted CD8 T cells (also on NK cells)."
+      fr: "2B4, l'un des récepteurs inhibiteurs coexprimés par les lymphocytes T CD8 épuisés (aussi sur les cellules NK)."
+      de: "2B4, einer der inhibitorischen Rezeptoren, die erschöpfte CD8-T-Zellen koexprimieren (auch auf NK-Zellen)."
   - canonical: "CD160"
     aliases: []
     tier: 3
-    note: { en: "Another inhibitory receptor co-expressed on exhausted CD8 T cells (also on NK cells)." }
+    note:
+      en: "Another inhibitory receptor co-expressed on exhausted CD8 T cells (also on NK cells)."
+      fr: "Un autre récepteur inhibiteur coexprimé sur les lymphocytes T CD8 épuisés (aussi sur les cellules NK)."
+      de: "Ein weiterer inhibitorischer Rezeptor, koexprimiert auf erschöpften CD8-T-Zellen (auch auf NK-Zellen)."
   - canonical: "CXCL13"
     aliases: ["BCA-1", "BLC"]
     tier: 3
-    note: { en: "In human tumours, a hallmark transcript of tumour-reactive, exhausted CD8 T cells (and of follicular or peripheral helper CD4 T cells)." }
+    note:
+      en: "In human tumours, a hallmark transcript of tumour-reactive, exhausted CD8 T cells (and of follicular or peripheral helper CD4 T cells)."
+      fr: "Dans les tumeurs humaines, un transcrit caractéristique des lymphocytes T CD8 épuisés réactifs contre la tumeur (et des lymphocytes T CD4 auxiliaires folliculaires ou périphériques)."
+      de: "In menschlichen Tumoren ein Kennzeichen-Transkript tumorreaktiver, erschöpfter CD8-T-Zellen (und follikulärer oder peripherer CD4-T-Helferzellen)."
   - canonical: "TNFRSF4"
     aliases: ["OX40", "CD134"]
     tier: 3
-    note: { en: "OX40: high on tumour-infiltrating Tregs; also induced on activated conventional T cells." }
+    note:
+      en: "OX40: high on tumour-infiltrating Tregs; also induced on activated conventional T cells."
+      fr: "OX40 : élevé sur les Treg infiltrant la tumeur ; aussi induit sur les lymphocytes T conventionnels activés."
+      de: "OX40: hoch auf tumorinfiltrierenden Tregs; auch auf aktivierten konventionellen T-Zellen induziert."
   - canonical: "TNFRSF9"
     aliases: ["4-1BB", "CD137"]
     tier: 3
-    note: { en: "4-1BB: on activated tumour Tregs, and a marker of tumour-reactive, exhaustion-prone CD8 T cells; also a plain activation marker." }
+    note:
+      en: "4-1BB: on activated tumour Tregs, and a marker of tumour-reactive, exhaustion-prone CD8 T cells; also a plain activation marker."
+      fr: "4-1BB : sur les Treg tumoraux activés, et marqueur des lymphocytes T CD8 réactifs contre la tumeur et enclins à l'épuisement ; c'est aussi un simple marqueur d'activation."
+      de: "4-1BB: auf aktivierten Tumor-Tregs und ein Marker tumorreaktiver, zur Erschöpfung neigender CD8-T-Zellen; auch ein einfacher Aktivierungsmarker."
   - canonical: "CCR4"
     aliases: ["CD194"]
     tier: 3
-    note: { en: "Chemokine receptor on effector Tregs (the target of anti-CCR4 Treg depletion); also on Th2 and skin-homing T cells." }
+    note:
+      en: "Chemokine receptor on effector Tregs (the target of anti-CCR4 Treg depletion); also on Th2 and skin-homing T cells."
+      fr: "Récepteur de chimiokines des Treg effecteurs (la cible de la déplétion des Treg par anti-CCR4) ; aussi sur les lymphocytes Th2 et les lymphocytes T à tropisme cutané."
+      de: "Chemokinrezeptor auf Effektor-Tregs (Ziel der Treg-Depletion mit Anti-CCR4); auch auf Th2-Zellen und Skin-Homing-T-Zellen."
   - canonical: "EOMES"
     aliases: ["Eomes", "eomesodermin", "TBR2"]
     tier: 3
-    note: { en: "Eomes-high cells are the terminally exhausted subset in chronic infection; Eomes is also expressed by effector and memory CD8 T cells and NK cells." }
+    note:
+      en: "Eomes-high cells are the terminally exhausted subset in chronic infection; Eomes is also expressed by effector and memory CD8 T cells and NK cells."
+      fr: "Les cellules Eomes-high forment la sous-population en épuisement terminal dans l'infection chronique ; Eomes est aussi exprimé par les lymphocytes T CD8 effecteurs et mémoire et par les cellules NK."
+      de: "Eomes-high-Zellen sind die terminal erschöpfte Subpopulation bei chronischer Infektion; Eomes wird auch von Effektor- und Gedächtnis-CD8-T-Zellen sowie NK-Zellen exprimiert."
   - canonical: "BTLA"
     aliases: ["CD272"]
     tier: 3
-    note: { en: "An inhibitory receptor on exhausted, tumour-specific CD8 T cells (also on B cells and naive T cells)." }
+    note:
+      en: "An inhibitory receptor on exhausted, tumour-specific CD8 T cells (also on B cells and naive T cells)."
+      fr: "Un récepteur inhibiteur des lymphocytes T CD8 épuisés spécifiques de la tumeur (aussi sur les lymphocytes B et les lymphocytes T naïfs)."
+      de: "Ein inhibitorischer Rezeptor auf erschöpften, tumorspezifischen CD8-T-Zellen (auch auf B-Zellen und naiven T-Zellen)."
 wrong:
   - text: "CD4"
     aliases: []
-    note: { en: "Most Tregs are CD4+, but so is every helper T cell: CD4 is the gate, not the marker." }
+    note:
+      en: "Most Tregs are CD4+, but so is every helper T cell: CD4 is the gate, not the marker."
+      fr: "La plupart des Treg sont CD4+, mais tous les lymphocytes T auxiliaires aussi : CD4 est le gate, pas le marqueur."
+      de: "Die meisten Tregs sind CD4+, aber das ist jede T-Helferzelle auch: CD4 ist das Gate, nicht der Marker."
   - text: "CD8A"
     aliases: ["CD8"]
-    note: { en: "Exhausted CD8 T cells are CD8+, but so are all cytotoxic T cells: CD8 is the gate, not the state." }
+    note:
+      en: "Exhausted CD8 T cells are CD8+, but so are all cytotoxic T cells: CD8 is the gate, not the state."
+      fr: "Les lymphocytes T CD8 épuisés sont CD8+, mais tous les lymphocytes T cytotoxiques aussi : CD8 est le gate, pas l'état."
+      de: "Erschöpfte CD8-T-Zellen sind CD8+, aber das sind alle zytotoxischen T-Zellen: CD8 ist das Gate, nicht der Zustand."
   - text: "CD3E"
     aliases: ["CD3"]
-    note: { en: "CD3 marks every T cell, whatever its state." }
+    note: { en: "CD3 marks every T cell, whatever its state.", fr: "CD3 marque tous les lymphocytes T, quel que soit leur état.", de: "CD3 markiert jede T-Zelle, egal in welchem Zustand." }
   - text: "CD274"
     aliases: ["PD-L1", "B7-H1"]
-    note: { en: "PD-L1 is the ligand, mostly on tumour and myeloid cells. Activated T cells and Tregs can express some, but it does not mark them: exhausted T cells carry its receptor, PD-1." }
+    note:
+      en: "PD-L1 is the ligand, mostly on tumour and myeloid cells. Activated T cells and Tregs can express some, but it does not mark them: exhausted T cells carry its receptor, PD-1."
+      fr: "PD-L1 est le ligand, surtout sur les cellules tumorales et myéloïdes. Les lymphocytes T activés et les Treg peuvent en exprimer un peu, mais il ne les caractérise pas : les lymphocytes T épuisés portent son récepteur, PD-1."
+      de: "PD-L1 ist der Ligand, vor allem auf Tumor- und myeloischen Zellen. Aktivierte T-Zellen und Tregs können etwas davon exprimieren, aber es kennzeichnet sie nicht: Erschöpfte T-Zellen tragen seinen Rezeptor, PD-1."
 reveal:
   en: "Tregs are defined by FOXP3 with high CD25 (and, in humans, low CD127). Exhausted T cells keep high levels of several inhibitory receptors (PD-1, TIM-3, LAG-3, TIGIT, CTLA-4, 2B4, CD160) under the transcription factor TOX, with a TCF1+ progenitor pool. Several markers are shared or also mark activation (CTLA-4, CD39, TIGIT, CD25), so tissue panels combine them, e.g. CD4 with FOXP3, or CD8 with PD-1 and TIM-3."
+  fr: "Les Treg se définissent par FOXP3 avec un CD25 élevé (et, chez l'humain, un CD127 faible). Les lymphocytes T épuisés maintiennent des niveaux élevés de plusieurs récepteurs inhibiteurs (PD-1, TIM-3, LAG-3, TIGIT, CTLA-4, 2B4, CD160) sous le contrôle du facteur de transcription TOX, avec un réservoir de progéniteurs TCF1+. Plusieurs marqueurs sont partagés ou marquent aussi l'activation (CTLA-4, CD39, TIGIT, CD25), donc les panels tissulaires les combinent, p. ex. CD4 avec FOXP3, ou CD8 avec PD-1 et TIM-3."
+  de: "Tregs sind durch FOXP3 mit hohem CD25 definiert (und beim Menschen niedrigem CD127). Erschöpfte T-Zellen behalten hohe Spiegel mehrerer inhibitorischer Rezeptoren (PD-1, TIM-3, LAG-3, TIGIT, CTLA-4, 2B4, CD160) unter Kontrolle des Transkriptionsfaktors TOX, mit einem TCF1+-Progenitorpool. Mehrere Marker werden geteilt oder kennzeichnen auch Aktivierung (CTLA-4, CD39, TIGIT, CD25), daher kombinieren Gewebepanels sie, z. B. CD4 mit FOXP3 oder CD8 mit PD-1 und TIM-3."
 sources:
   - kind: database
     label: "HGNC: approved symbols, alias and previous symbols (CC0)"
@@ -224,3 +291,6 @@ review:
     cites a second group (Scott 2019); PD-L1 wrong-answer note now says activated T cells and Tregs
     can express some. The "left out" list above is superseded for these five; still left out: T-bet,
     NR4A family, CD38, CD101, LAYN, CD73, IL-10, TGF-β, KLRG1, CD57. New DOIs checked on Crossref.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

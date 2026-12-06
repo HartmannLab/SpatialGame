@@ -9,100 +9,158 @@ status: draft
 topics: [cells, proteins, imaging]
 prompt:
   en: "Real microscope photos of human cells grown in a dish. Green shows where one protein sits; blue is the nucleus, the cell's control room. Every cell is wrapped in a thin outer skin, the membrane. In which pictures does the green protein sit at the cell's edge, in that outer skin?"
+  fr: "De vraies photos au microscope de cellules humaines cultivées dans une boîte. Le vert montre où se trouve une protéine ; le bleu, c'est le noyau, le poste de commande de la cellule. Chaque cellule est emballée dans une fine peau extérieure, la membrane. Sur quelles images la protéine verte se trouve-t-elle au bord de la cellule, dans cette peau extérieure ?"
+  de: "Echte Mikroskopfotos von menschlichen Zellen, die in einer Schale gewachsen sind. Grün zeigt, wo ein bestimmtes Protein sitzt; Blau ist der Zellkern, die Kommandozentrale der Zelle. Jede Zelle ist von einer dünnen äußeren Haut umhüllt, der Membran. Auf welchen Bildern sitzt das grüne Protein am Rand der Zelle, in dieser äußeren Haut?"
 prompt_note:
   en: "Tip: a protein at the edge draws thin green outlines around the cells, like a honeycomb, and the inside of each cell stays darker."
+  fr: "Astuce : une protéine au bord dessine de fins contours verts autour des cellules, comme un nid d'abeilles, et l'intérieur de chaque cellule reste plus sombre."
+  de: "Tipp: Ein Protein am Rand zeichnet dünne grüne Umrisse um die Zellen, wie Bienenwaben, und das Innere jeder Zelle bleibt dunkler."
 candidates:
   # --- valid: at the cell's edge (plasma membrane) ---
   - id: lsr
     image:
       src: hpa-cell-edge-images/lsr-caco2.jpg
-      alt: { en: "Fluorescence micrograph: a tightly packed sheet of cells, each outlined by a thin bright green line like a honeycomb, with a dark inside and a blue nucleus." }
+      alt:
+        en: "Fluorescence micrograph: a tightly packed sheet of cells, each outlined by a thin bright green line like a honeycomb, with a dark inside and a blue nucleus."
+        fr: "Image de microscopie à fluorescence : une couche de cellules serrées, chacune entourée d'une fine ligne vert vif comme un nid d'abeilles, avec un intérieur sombre et un noyau bleu."
+        de: "Fluoreszenzmikroskopisches Bild: eine dicht gepackte Zellschicht, jede Zelle von einer dünnen, leuchtend grünen Linie umrandet wie eine Bienenwabe, mit dunklem Inneren und blauem Zellkern."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000105699-LSR/subcellular"
       modified: true
     valid: true
     tier: 1
-    note: { en: "LSR sits in the membrane where neighbouring cells touch, and helps seal the corners where three gut-lining cells meet (HPA: plasma membrane and cell junctions, CACO-2 cells)." }
+    note:
+      en: "LSR sits in the membrane where neighbouring cells touch, and helps seal the corners where three gut-lining cells meet (HPA: plasma membrane and cell junctions, CACO-2 cells)."
+      fr: "LSR se trouve dans la membrane, là où les cellules voisines se touchent, et aide à sceller les coins où se rejoignent trois cellules de la paroi intestinale (HPA : membrane plasmique et jonctions cellulaires, cellules CACO-2)."
+      de: "LSR sitzt in der Membran dort, wo sich benachbarte Zellen berühren, und hilft, die Ecken abzudichten, an denen drei Zellen der Darmschleimhaut zusammentreffen (HPA: Plasmamembran und Zellverbindungen, CACO-2-Zellen)."
   - id: ctnnb1
     image:
       src: hpa-cell-edge-images/ctnnb1-a431.jpg
-      alt: { en: "Fluorescence micrograph: large flat cells with a faint green inside, separated by thick, bright green borders; blue nuclei in the middle." }
+      alt:
+        en: "Fluorescence micrograph: large flat cells with a faint green inside, separated by thick, bright green borders; blue nuclei in the middle."
+        fr: "Image de microscopie à fluorescence : de grandes cellules plates à l'intérieur légèrement vert, séparées par d'épaisses bordures vert vif ; des noyaux bleus au milieu."
+        de: "Fluoreszenzmikroskopisches Bild: große, flache Zellen mit schwach grünem Inneren, getrennt durch dicke, leuchtend grüne Grenzen; blaue Zellkerne in der Mitte."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000168036-CTNNB1/subcellular"
       modified: true
     valid: true
     tier: 1
-    note: { en: "Beta-catenin helps neighbouring cells hold on to each other at their edges, so the borders between cells light up (HPA: plasma membrane and cell junctions, A-431 skin cancer cells)." }
+    note:
+      en: "Beta-catenin helps neighbouring cells hold on to each other at their edges, so the borders between cells light up (HPA: plasma membrane and cell junctions, A-431 skin cancer cells)."
+      fr: "La bêta-caténine aide les cellules voisines à s'accrocher les unes aux autres par leurs bords : les frontières entre cellules s'illuminent (HPA : membrane plasmique et jonctions cellulaires, cellules de cancer de la peau A-431)."
+      de: "Beta-Catenin hilft benachbarten Zellen, sich an ihren Rändern aneinander festzuhalten, deshalb leuchten die Grenzen zwischen den Zellen (HPA: Plasmamembran und Zellverbindungen, A-431-Hautkrebszellen)."
   - id: slc2a1
     image:
       src: hpa-cell-edge-images/slc2a1-hepg2.jpg
-      alt: { en: "Fluorescence micrograph: a small clump of cells on a black background; some cells have a bright green rim, others a fainter rim with a few green dots, around blue nuclei." }
+      alt:
+        en: "Fluorescence micrograph: a small clump of cells on a black background; some cells have a bright green rim, others a fainter rim with a few green dots, around blue nuclei."
+        fr: "Image de microscopie à fluorescence : un petit amas de cellules sur fond noir ; certaines ont un contour vert vif, d'autres un contour plus pâle avec quelques points verts, autour de noyaux bleus."
+        de: "Fluoreszenzmikroskopisches Bild: ein kleiner Zellhaufen auf schwarzem Grund; manche Zellen haben einen leuchtend grünen Rand, andere einen schwächeren Rand mit ein paar grünen Punkten, um blaue Zellkerne."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000117394-SLC2A1/subcellular"
       modified: true
     valid: true
     tier: 2
-    note: { en: "GLUT1 is a door in the cell's outer skin that lets sugar in. Some cells here have more of it than others (HPA: plasma membrane, Hep-G2 liver cancer cells)." }
+    note:
+      en: "GLUT1 is a door in the cell's outer skin that lets sugar in. Some cells here have more of it than others (HPA: plasma membrane, Hep-G2 liver cancer cells)."
+      fr: "GLUT1 est une porte dans la peau extérieure de la cellule, qui laisse entrer le sucre. Ici, certaines cellules en ont plus que d'autres (HPA : membrane plasmique, cellules de cancer du foie Hep-G2)."
+      de: "GLUT1 ist eine Tür in der äußeren Haut der Zelle, die Zucker hereinlässt. Manche Zellen hier haben mehr davon als andere (HPA: Plasmamembran, Hep-G2-Leberkrebszellen)."
   - id: erbb2
     image:
       src: hpa-cell-edge-images/erbb2-rt4.jpg
-      alt: { en: "Fluorescence micrograph: a dim sheet of cells with large blue nuclei, separated by very thin, faint green lines." }
+      alt:
+        en: "Fluorescence micrograph: a dim sheet of cells with large blue nuclei, separated by very thin, faint green lines."
+        fr: "Image de microscopie à fluorescence : une couche sombre de cellules aux gros noyaux bleus, séparées par de très fines lignes vertes, pâles."
+        de: "Fluoreszenzmikroskopisches Bild: eine matte Zellschicht mit großen blauen Zellkernen, getrennt durch sehr dünne, schwache grüne Linien."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000141736-ERBB2/subcellular"
       modified: true
     valid: true
     tier: 3
-    note: { en: "HER2 is an antenna in the membrane that picks up growth signals. The faint outlines are easy to miss (HPA: plasma membrane, RT-4 bladder cancer cells)." }
+    note:
+      en: "HER2 is an antenna in the membrane that picks up growth signals. The faint outlines are easy to miss (HPA: plasma membrane, RT-4 bladder cancer cells)."
+      fr: "HER2 est une antenne dans la membrane qui capte des signaux de croissance. Ses contours pâles passent facilement inaperçus (HPA : membrane plasmique, cellules de cancer de la vessie RT-4)."
+      de: "HER2 ist eine Antenne in der Membran, die Wachstumssignale empfängt. Die schwachen Umrisse übersieht man leicht (HPA: Plasmamembran, RT-4-Blasenkrebszellen)."
   # --- decoys: inside the cell ---
   - id: hdac1
     image:
       src: hpa-cell-edge-images/hdac1-a431.jpg
-      alt: { en: "Fluorescence micrograph: a few scattered oval nuclei glowing bright green and turquoise on a black background; nothing green around them." }
+      alt:
+        en: "Fluorescence micrograph: a few scattered oval nuclei glowing bright green and turquoise on a black background; nothing green around them."
+        fr: "Image de microscopie à fluorescence : quelques noyaux ovales dispersés, qui brillent en vert vif et turquoise sur fond noir ; rien de vert autour."
+        de: "Fluoreszenzmikroskopisches Bild: ein paar verstreute ovale Zellkerne, die auf schwarzem Grund leuchtend grün und türkis strahlen; um sie herum nichts Grünes."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000116478-HDAC1/subcellular"
       modified: true
     valid: false
-    note: { en: "HDAC1 helps pack DNA and switch genes off, so it works inside the nucleus, which turns green (HPA: nucleoplasm, A-431 cells)." }
+    note:
+      en: "HDAC1 helps pack DNA and switch genes off, so it works inside the nucleus, which turns green (HPA: nucleoplasm, A-431 cells)."
+      fr: "HDAC1 aide à compacter l'ADN et à éteindre des gènes : elle travaille donc dans le noyau, qui devient vert (HPA : nucléoplasme, cellules A-431)."
+      de: "HDAC1 hilft, DNA zu verpacken und Gene abzuschalten, deshalb arbeitet es im Zellkern, der grün wird (HPA: Nukleoplasma, A-431-Zellen)."
   - id: phb2
     image:
       src: hpa-cell-edge-images/phb2-a431.jpg
-      alt: { en: "Fluorescence micrograph: one blue nucleus surrounded by a tangle of short green threads, with more threads scattered around." }
+      alt:
+        en: "Fluorescence micrograph: one blue nucleus surrounded by a tangle of short green threads, with more threads scattered around."
+        fr: "Image de microscopie à fluorescence : un noyau bleu entouré d'un enchevêtrement de courts filaments verts, avec d'autres filaments éparpillés autour."
+        de: "Fluoreszenzmikroskopisches Bild: ein blauer Zellkern, umgeben von einem Gewirr kurzer grüner Fäden, und weitere Fäden ringsum verstreut."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000215021-PHB2/subcellular"
       modified: true
     valid: false
-    note: { en: "Prohibitin 2 works inside mitochondria, the cell's power plants: green threads around the nucleus, not an outline (HPA: mitochondria, A-431 cells)." }
+    note:
+      en: "Prohibitin 2 works inside mitochondria, the cell's power plants: green threads around the nucleus, not an outline (HPA: mitochondria, A-431 cells)."
+      fr: "La prohibitine 2 travaille dans les mitochondries, les centrales électriques de la cellule : des filaments verts autour du noyau, pas un contour (HPA : mitochondries, cellules A-431)."
+      de: "Prohibitin 2 arbeitet in den Mitochondrien, den Kraftwerken der Zelle: grüne Fäden um den Zellkern, kein Umriss (HPA: Mitochondrien, A-431-Zellen)."
   - id: b4galt1
     image:
       src: hpa-cell-edge-images/b4galt1-u2os.jpg
-      alt: { en: "Fluorescence micrograph: blue nuclei, each with a small bright green crescent or blob pressed against one side." }
+      alt:
+        en: "Fluorescence micrograph: blue nuclei, each with a small bright green crescent or blob pressed against one side."
+        fr: "Image de microscopie à fluorescence : des noyaux bleus, chacun avec, collé contre un côté, un petit croissant ou une petite tache vert vif."
+        de: "Fluoreszenzmikroskopisches Bild: blaue Zellkerne, jeder mit einem kleinen, leuchtend grünen Halbmond oder Fleck, der an einer Seite anliegt."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000086062-B4GALT1/subcellular"
       modified: true
     valid: false
-    note: { en: "B4GALT1 adds sugar tags to proteins in the Golgi apparatus, the cell's packing centre, which sits right next to the nucleus (HPA: Golgi apparatus, U2OS cells)." }
+    note:
+      en: "B4GALT1 adds sugar tags to proteins in the Golgi apparatus, the cell's packing centre, which sits right next to the nucleus (HPA: Golgi apparatus, U2OS cells)."
+      fr: "B4GALT1 ajoute des étiquettes en sucre aux protéines dans l'appareil de Golgi, le centre d'emballage de la cellule, situé juste à côté du noyau (HPA : appareil de Golgi, cellules U2OS)."
+      de: "B4GALT1 hängt im Golgi-Apparat, dem Packzentrum der Zelle direkt neben dem Zellkern, Zuckeranhänger an Proteine (HPA: Golgi-Apparat, U2OS-Zellen)."
   - id: stau1
     image:
       src: hpa-cell-edge-images/stau1-a431.jpg
-      alt: { en: "Fluorescence micrograph: round cells whose whole body is filled with grainy green, around a blue nucleus that stays blue." }
+      alt:
+        en: "Fluorescence micrograph: round cells whose whole body is filled with grainy green, around a blue nucleus that stays blue."
+        fr: "Image de microscopie à fluorescence : des cellules rondes entièrement remplies d'un vert granuleux, autour d'un noyau bleu qui reste bleu."
+        de: "Fluoreszenzmikroskopisches Bild: runde Zellen, deren ganzer Körper mit körnigem Grün gefüllt ist, um einen blauen Zellkern, der blau bleibt."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000124214-STAU1/subcellular"
       modified: true
     valid: false
-    note: { en: "Staufen 1 carries RNA messages around the cytoplasm, the jelly that fills the cell. The green fills the whole cell instead of drawing its outline (HPA: cytosol, A-431 cells)." }
+    note:
+      en: "Staufen 1 carries RNA messages around the cytoplasm, the jelly that fills the cell. The green fills the whole cell instead of drawing its outline (HPA: cytosol, A-431 cells)."
+      fr: "Staufen 1 transporte des messages d'ARN dans le cytoplasme, la gelée qui remplit la cellule. Le vert remplit toute la cellule au lieu d'en dessiner le contour (HPA : cytosol, cellules A-431)."
+      de: "Staufen 1 trägt RNA-Botschaften durch das Zytoplasma, die geleeartige Masse, die die Zelle füllt. Das Grün füllt die ganze Zelle, statt ihren Umriss zu zeichnen (HPA: Zytosol, A-431-Zellen)."
 reveal:
   - speaker: lumma
-    text: { en: "Proteins in the outer skin glue cells together, let sugar in or catch signals from outside. The others work inside: in the nucleus, the power plants, the packing centre or the jelly." }
+    text:
+      en: "Proteins in the outer skin glue cells together, let sugar in or catch signals from outside. The others work inside: in the nucleus, the power plants, the packing centre or the jelly."
+      fr: "Les protéines de la peau extérieure collent les cellules entre elles, laissent entrer le sucre ou captent des signaux venus du dehors. Les autres travaillent à l'intérieur : dans le noyau, les centrales électriques, le centre d'emballage ou la gelée."
+      de: "Proteine in der äußeren Haut kleben Zellen zusammen, lassen Zucker herein oder fangen Signale von außen auf. Die anderen arbeiten innen: im Zellkern, in den Kraftwerken, im Packzentrum oder im Gelee."
   - speaker: noly
-    text: { en: "And proteins on the surface are easy for medicines to reach! Some breast cancers carry extra HER2 on their cells, and antibody medicines can latch onto it from outside." }
+    text:
+      en: "And proteins on the surface are easy for medicines to reach! Some breast cancers carry extra HER2 on their cells, and antibody medicines can latch onto it from outside."
+      fr: "Et les protéines à la surface sont faciles à atteindre pour les médicaments ! Certains cancers du sein portent trop de HER2 sur leurs cellules, et des médicaments à base d'anticorps peuvent s'y accrocher depuis l'extérieur."
+      de: "Und Proteine an der Oberfläche sind für Medikamente leicht erreichbar! Manche Brustkrebsarten tragen extra viel HER2 auf ihren Zellen, und Antikörper-Medikamente können sich von außen daran festhalten."
 sources:
   - kind: website
     label: "Human Protein Atlas, licence and citation guidelines (CC BY 4.0; image credit: Human Protein Atlas)"
@@ -184,3 +242,6 @@ review:
     cancer (Cellosaurus); I only named the cell type where it helps. (5) Reveal: HER2 overexpression in some
     breast cancers and antibody medicines that bind it from outside (trastuzumab) are textbook oncology, sourced
     to the Swain et al. 2023 review.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

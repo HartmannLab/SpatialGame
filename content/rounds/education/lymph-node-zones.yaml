@@ -7,12 +7,19 @@ type: spot
 status: draft
 topics: [histology, immunology]
 prompt:
-  en: "A real slice of a lymph node, one of the small bean-shaped immune stations of the body, stained pink and purple (H&E). Each purple dot is a cell, mostly immune cells. Tap the meeting points where immune cells team up to learn how to fight a germ: you have 2 taps."
+  en: "A real slice of a lymph node, one of the small bean-shaped immune stations of the body, stained pink and purple (H&E). Each purple dot is a cell, most of them immune cells. Tap the meeting points where immune cells team up to learn how to fight a germ: you have 2 taps."
+  fr: "Une vraie tranche de ganglion lymphatique, l’une des petites stations immunitaires du corps en forme de haricot, colorée en rose et violet (coloration HE). Chaque point violet est une cellule, le plus souvent une cellule immunitaire. Touche les points de rendez-vous où les cellules immunitaires font équipe pour apprendre à combattre un microbe : tu as 2 essais."
+  de: "Eine echte Scheibe eines Lymphknotens, einer der kleinen bohnenförmigen Immunstationen des Körpers, rosa und lila gefärbt (HE-Färbung). Jeder lila Punkt ist eine Zelle, meist eine Immunzelle. Tippe auf die Treffpunkte, an denen sich Immunzellen zusammentun, um zu lernen, wie man einen Keim bekämpft: Du hast 2 Versuche."
 prompt_note:
   en: "Tip: a meeting point is a round ball of tightly packed dark dots, often with a paler centre."
+  fr: "Astuce : un point de rendez-vous est une boule ronde de points sombres très serrés, souvent avec un centre plus pâle."
+  de: "Tipp: Ein Treffpunkt ist eine runde Kugel aus dicht gepackten dunklen Punkten, oft mit einer helleren Mitte."
 image:
   src: lymph-node-zones/reactive-lymph-node-haggstrom.jpg
-  alt: { en: "H&E micrograph of a lymph node: purple tissue made of countless small dark dots; on the right, two large round balls of densely packed dark dots, each with a paler centre, sit against the thin pink outer capsule." }
+  alt:
+    en: "H&E micrograph of a lymph node: purple tissue made of countless small dark dots; on the right, two large round balls of densely packed dark dots, each with a paler centre, sit against the thin pink outer capsule."
+    fr: "Image au microscope d’un ganglion lymphatique en coloration HE : tissu violet fait d’innombrables petits points sombres ; à droite, deux grandes boules rondes de points sombres très serrés, chacune avec un centre plus pâle, s’appuient contre la fine capsule externe rose."
+    de: "HE-gefärbte Mikroskopaufnahme eines Lymphknotens: lila Gewebe aus unzähligen kleinen dunklen Punkten; rechts liegen zwei große runde Kugeln aus dicht gepackten dunklen Punkten, jede mit einer helleren Mitte, an der dünnen rosa Außenkapsel."
   credit: "Mikael Häggström, M.D., \"Histopathology of a reactive lymph node in cholecystitis\", CC0, via Wikimedia Commons (cropped and resized)"
   license: CC0-1.0
   source_url: "https://commons.wikimedia.org/wiki/File:Histopathology_of_a_reactive_lymph_node_in_cholecystitis.jpg"
@@ -34,7 +41,7 @@ targets:
       - [0.602, 0.25]
       - [0.594, 0.156]
       - [0.597, 0.062]
-    label: { en: "Follicle with a germinal centre" }
+    label: { en: "Follicle with a germinal centre", fr: "Follicule avec un centre germinatif", de: "Follikel mit Keimzentrum" }
   - shape: polygon
     points:
       - [0.688, 0.609]
@@ -49,12 +56,18 @@ targets:
       - [0.57, 0.828]
       - [0.594, 0.734]
       - [0.625, 0.664]
-    label: { en: "Follicle with a germinal centre" }
+    label: { en: "Follicle with a germinal centre", fr: "Follicule avec un centre germinatif", de: "Follikel mit Keimzentrum" }
 reveal:
   - speaker: lumma
-    text: { en: "These balls are follicles. In their pale centres, called germinal centres, B cells multiply and practise making better and better antibodies against a germ." }
+    text:
+      en: "These balls are follicles. In their pale centres, called germinal centres, B cells multiply and practise making better and better antibodies against a germ."
+      fr: "Ces boules sont des follicules. Dans leur centre pâle, appelé centre germinatif, les lymphocytes B se multiplient et s’entraînent à fabriquer des anticorps de plus en plus efficaces contre un microbe."
+      de: "Diese Kugeln sind Follikel. In ihrer hellen Mitte, dem Keimzentrum, vermehren sich B-Zellen und üben, immer bessere Antikörper gegen einen Keim herzustellen."
   - speaker: noly
-    text: { en: "This node sat next to an inflamed gallbladder, so its meeting points were busy. That's why lymph nodes swell when you're ill: immune cells crowd in!" }
+    text:
+      en: "This node sat next to an inflamed gallbladder, so its meeting points were busy. That's why lymph nodes swell when you're ill: immune cells crowd in!"
+      fr: "Ce ganglion était voisin d’une vésicule biliaire enflammée, alors ses points de rendez-vous étaient très animés. Voilà pourquoi les ganglions gonflent quand tu es malade : les cellules immunitaires y affluent !"
+      de: "Dieser Lymphknoten lag neben einer entzündeten Gallenblase, deshalb war an seinen Treffpunkten viel los. Darum schwellen Lymphknoten an, wenn du krank bist: Immunzellen strömen hinein!"
 sources:
   - kind: website
     label: "Mikael Häggström, \"Histopathology of a reactive lymph node in cholecystitis\" (H&E; lymph node by the cystic duct in a case of cholecystitis), CC0, Wikimedia Commons file page"
@@ -87,3 +100,6 @@ review:
     in Crossref); swelling from immune cells gathering in nodes from the Cleveland Clinic page (checked 2026-12-05).
     Noly's "inflamed gallbladder" follows the author's description (cholecystitis). Game copy at 640 px rather than
     800 to stay under 80 KB (the spot canvas is 600 px).
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

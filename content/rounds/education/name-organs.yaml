@@ -9,8 +9,12 @@ status: draft
 topics: [anatomy, scale]
 prompt:
   en: "Name as many organs of the human body as you can."
+  fr: "Nomme autant d’organes du corps humain que possible."
+  de: "Nenne so viele Organe des menschlichen Körpers wie möglich."
 prompt_note:
   en: "(source: OpenStax Anatomy and Physiology)"
+  fr: "(source : OpenStax Anatomy and Physiology)"
+  de: "(Quelle: OpenStax Anatomy and Physiology)"
 time_limit_s: 45
 multi: true
 seconds_per_answer: 4
@@ -19,204 +23,338 @@ answers:
   - canonical: "Heart"
     aliases: []
     tier: 1
+    names: { fr: ["Cœur", "Coeur"], de: ["Herz"] }
   - canonical: "Brain"
     aliases: ["cerebrum", "cerebellum", "brainstem", "brain stem", "hypothalamus", "hippocampus"]
     tier: 1
+    names:
+      fr: ["Cerveau", "Encéphale", "Cervelet", "Tronc cérébral", "Hippocampe"]
+      de: ["Gehirn", "Hirn", "Großhirn", "Kleinhirn", "Hirnstamm", "Stammhirn"]
   - canonical: "Lungs"
     aliases: ["lung", "bronchi", "bronchus", "bronchioles", "alveoli", "alveolus"]
     tier: 1
+    names:
+      fr: ["Poumons", "Poumon", "Bronches", "Bronche", "Bronchiole", "Alvéoles", "Alvéole", "Alvéoles pulmonaires"]
+      de: ["Lunge", "Lungen", "Lungenflügel", "Lungenfluegel", "Bronchien", "Bronchie", "Bronchiolen", "Lungenbläschen", "Lungenblaeschen", "Alveolen", "Alveole"]
   - canonical: "Liver"
     aliases: []
     tier: 1
+    names: { fr: ["Foie"], de: ["Leber"] }
   - canonical: "Kidneys"
     aliases: ["kidney"]
     tier: 1
+    names: { fr: ["Reins", "Rein"], de: ["Nieren", "Niere"] }
   - canonical: "Stomach"
     aliases: []
     tier: 1
+    names: { fr: ["Estomac"], de: ["Magen"] }
   - canonical: "Small intestine"
     aliases: ["small intestines", "small bowel", "duodenum", "jejunum", "ileum"]
     tier: 1
+    names:
+      fr: ["Intestin grêle", "Intestins grêles", "Iléon"]
+      de: ["Dünndarm", "Duenndarm", "Zwölffingerdarm", "Zwoelffingerdarm", "Leerdarm", "Krummdarm"]
   - canonical: "Large intestine"
     aliases: ["large intestines", "large bowel", "colon", "caecum", "cecum", "rectum", "anus", "anal canal"]
     tier: 1
+    names: { fr: ["Gros intestin", "Côlon", "Cæcum", "Canal anal"], de: ["Dickdarm", "Kolon", "Mastdarm", "Enddarm", "Rektum", "After", "Analkanal"] }
   - canonical: "Bladder"
     aliases: ["urinary bladder"]
     tier: 1
+    names: { fr: ["Vessie"], de: ["Harnblase", "Blase"] }
   - canonical: "Eyes"
     aliases: ["eye", "eyeball", "eyeballs", "retina", "cornea", "iris", "lens"]
     tier: 1
+    names:
+      fr: ["Yeux", "Œil", "Oeil", "Globe oculaire", "Globes oculaires", "Rétine", "Cornée", "Cristallin"]
+      de: ["Augen", "Auge", "Augapfel", "Augäpfel", "Augaepfel", "Netzhaut", "Hornhaut", "Regenbogenhaut", "Linse", "Augenlinse"]
   # --- Tier 2: player B, or slower to come to mind ---
   - canonical: "Skin"
     aliases: ["epidermis", "dermis"]
     tier: 2
-    note: { en: "Your largest organ." }
+    note: { en: "Your largest organ.", fr: "Ton plus grand organe.", de: "Dein größtes Organ." }
+    names: { fr: ["Peau", "Épiderme", "Derme"], de: ["Haut", "Oberhaut"] }
   - canonical: "Mouth"
     aliases: ["oral cavity"]
     tier: 2
+    names: { fr: ["Bouche", "Cavité buccale"], de: ["Mund", "Mundhöhle", "Mundhoehle"] }
   - canonical: "Pancreas"
     aliases: []
     tier: 2
+    names: { fr: ["Pancréas"], de: ["Bauchspeicheldrüse", "Bauchspeicheldruese", "Pankreas"] }
   - canonical: "Spleen"
     aliases: []
     tier: 2
+    names: { fr: ["Rate"], de: ["Milz"] }
   - canonical: "Gallbladder"
     aliases: ["gall bladder"]
     tier: 2
+    names: { fr: ["Vésicule biliaire", "Vésicule"], de: ["Gallenblase", "Galle"] }
   - canonical: "Oesophagus"
     aliases: ["esophagus", "gullet", "food pipe"]
     tier: 2
+    names: { fr: ["Œsophage", "Oesophage"], de: ["Speiseröhre", "Speiseroehre", "Ösophagus"] }
   - canonical: "Appendix"
     aliases: ["vermiform appendix"]
     tier: 2
+    names: { fr: ["Appendice"], de: ["Wurmfortsatz", "Blinddarm"] }
   - canonical: "Thyroid"
     aliases: ["thyroid gland"]
     tier: 2
+    names: { fr: ["Thyroïde", "Glande thyroïde"], de: ["Schilddrüse", "Schilddruese"] }
   - canonical: "Spinal cord"
     aliases: []
     tier: 2
+    names: { fr: ["Moelle épinière"], de: ["Rückenmark", "Rueckenmark"] }
   - canonical: "Tongue"
     aliases: []
     tier: 2
+    names: { fr: ["Langue"], de: ["Zunge"] }
   - canonical: "Ears"
     aliases: ["ear", "inner ear", "cochlea", "eardrum"]
     tier: 2
+    names:
+      fr: ["Oreilles", "Oreille", "Oreille interne", "Cochlée", "Tympan"]
+      de: ["Ohren", "Ohr", "Innenohr", "Hörschnecke", "Hoerschnecke", "Gehörschnecke", "Gehoerschnecke", "Trommelfell"]
   - canonical: "Nose"
     aliases: ["nasal cavity", "nasal passages", "nostrils", "nostril", "sinuses"]
     tier: 2
+    names:
+      fr: ["Nez", "Fosses nasales", "Cavité nasale", "Narines", "Narine", "Sinus"]
+      de: ["Nase", "Nasenhöhle", "Nasenhoehle", "Nasenlöcher", "Nasenloecher", "Nasenloch", "Nebenhöhlen", "Nebenhoehlen", "Nasennebenhöhlen", "Nasennebenhoehlen"]
   - canonical: "Teeth"
     aliases: ["tooth"]
     tier: 2
+    names: { fr: ["Dents", "Dent"], de: ["Zähne", "Zaehne", "Zahn"] }
   - canonical: "Trachea"
     aliases: ["windpipe", "wind pipe"]
     tier: 2
+    names: { fr: ["Trachée", "Trachée-artère"], de: ["Luftröhre", "Luftroehre"] }
   - canonical: "Larynx"
     aliases: ["voice box", "vocal cords", "adam's apple"]
     tier: 2
+    names: { fr: ["Larynx", "Cordes vocales", "Pomme d'Adam"], de: ["Kehlkopf", "Stimmbänder", "Stimmbaender", "Adamsapfel"] }
   - canonical: "Pharynx"
     aliases: ["throat"]
     tier: 2
+    names: { fr: ["Pharynx", "Gorge"], de: ["Rachen", "Schlund"] }
   - canonical: "Lymph nodes"
     aliases: ["lymph node", "lymph gland", "lymph glands"]
     tier: 2
+    names:
+      fr: ["Ganglions lymphatiques", "Ganglion lymphatique", "Ganglions", "Ganglion", "Nœuds lymphatiques", "Noeuds lymphatiques", "Nœud lymphatique", "Noeud lymphatique"]
+      de: ["Lymphknoten", "Lymphdrüsen", "Lymphdruesen", "Lymphdrüse", "Lymphdruese"]
   - canonical: "Tonsils"
     aliases: ["tonsil", "adenoids"]
     tier: 2
+    names: { fr: ["Amygdales", "Amygdale", "Végétations", "Végétations adénoïdes"], de: ["Mandeln", "Mandel", "Gaumenmandeln", "Gaumenmandel", "Rachenmandel"] }
   - canonical: "Pituitary gland"
     aliases: ["pituitary", "hypophysis"]
     tier: 2
+    names: { fr: ["Hypophyse", "Glande pituitaire"], de: ["Hirnanhangsdrüse", "Hirnanhangsdruese", "Hirnanhangdrüse", "Hirnanhangdruese", "Hypophyse"] }
   - canonical: "Adrenal glands"
     aliases: ["adrenal gland", "adrenal", "adrenals", "suprarenal gland", "suprarenal glands"]
     tier: 2
+    names: { fr: ["Glandes surrénales", "Glande surrénale", "Surrénales", "Surrénale"], de: ["Nebennieren", "Nebenniere"] }
   - canonical: "Salivary glands"
     aliases: ["salivary gland", "parotid gland", "parotid glands", "submandibular gland", "submandibular glands"]
     tier: 2
+    names:
+      fr: ["Glandes salivaires", "Glande salivaire", "Parotides", "Parotide", "Glandes parotides", "Glande parotide", "Glandes sous-maxillaires", "Glande sous-maxillaire", "Glandes submandibulaires", "Glande submandibulaire"]
+      de: ["Speicheldrüsen", "Speicheldruesen", "Speicheldrüse", "Speicheldruese", "Ohrspeicheldrüsen", "Ohrspeicheldruesen", "Ohrspeicheldrüse", "Ohrspeicheldruese", "Unterkieferspeicheldrüse", "Unterkieferspeicheldruese"]
   - canonical: "Ureters"
     aliases: ["ureter"]
     tier: 2
+    names: { fr: ["Uretères", "Uretère"], de: ["Harnleiter"] }
   - canonical: "Urethra"
     aliases: []
     tier: 2
+    names: { fr: ["Urètre"], de: ["Harnröhre", "Harnroehre"] }
   - canonical: "Uterus"
     aliases: ["womb", "cervix"]
     tier: 2
+    names: { fr: ["Utérus", "Col de l'utérus", "Col utérin"], de: ["Gebärmutter", "Gebaermutter", "Gebärmutterhals", "Gebaermutterhals", "Muttermund"] }
   - canonical: "Ovaries"
     aliases: ["ovary"]
     tier: 2
+    names: { fr: ["Ovaires", "Ovaire"], de: ["Eierstöcke", "Eierstoecke", "Eierstock"] }
   - canonical: "Fallopian tubes"
     aliases: ["fallopian tube", "uterine tube", "uterine tubes", "oviduct", "oviducts"]
     tier: 2
+    names: { fr: ["Trompes de Fallope", "Trompe de Fallope", "Trompes utérines", "Trompe utérine", "Trompes"], de: ["Eileiter"] }
   - canonical: "Testes"
     aliases: ["testis", "testicle", "testicles", "testicals"]
     tier: 2
+    names: { fr: ["Testicules", "Testicule"], de: ["Hoden"] }
   - canonical: "Prostate"
     aliases: ["prostate gland"]
     tier: 2
+    names: { fr: ["Prostate"], de: ["Prostata", "Vorsteherdrüse", "Vorsteherdruese"] }
   - canonical: "Breasts"
     aliases: ["breast", "mammary gland", "mammary glands"]
     tier: 2
+    names:
+      fr: ["Seins", "Sein", "Glandes mammaires", "Glande mammaire"]
+      de: ["Brüste", "Brueste", "Brust", "Brustdrüsen", "Brustdruesen", "Brustdrüse", "Brustdruese", "Milchdrüsen", "Milchdruesen", "Milchdrüse", "Milchdruese"]
   - canonical: "Vagina"
     aliases: []
     tier: 2
+    names: { fr: ["Vagin"], de: ["Vagina", "Scheide"] }
   - canonical: "Penis"
     aliases: []
     tier: 2
+    names: { fr: ["Pénis"], de: ["Penis"] }
   - canonical: "Clitoris"
     aliases: []
     tier: 2
+    names: { fr: ["Clitoris"], de: ["Klitoris", "Kitzler"] }
   # --- Tier 3: player C ---
   - canonical: "Thymus"
     aliases: ["thymus gland"]
     tier: 3
+    names: { fr: ["Thymus"], de: ["Thymus", "Thymusdrüse", "Thymusdruese"] }
   - canonical: "Pineal gland"
     aliases: ["pineal", "pineal body"]
     tier: 3
+    names: { fr: ["Glande pinéale", "Épiphyse"], de: ["Zirbeldrüse", "Zirbeldruese", "Epiphyse"] }
   - canonical: "Parathyroid glands"
     aliases: ["parathyroid", "parathyroids", "parathyroid gland"]
     tier: 3
+    names:
+      fr: ["Glandes parathyroïdes", "Glande parathyroïde", "Parathyroïdes", "Parathyroïde"]
+      de: ["Nebenschilddrüsen", "Nebenschilddruesen", "Nebenschilddrüse", "Nebenschilddruese", "Epithelkörperchen", "Epithelkoerperchen"]
   - canonical: "Bone marrow"
     aliases: ["marrow"]
     tier: 3
+    names: { fr: ["Moelle osseuse"], de: ["Knochenmark"] }
   - canonical: "Placenta"
     aliases: []
     tier: 3
+    names: { fr: ["Placenta"], de: ["Plazenta", "Mutterkuchen"] }
   - canonical: "Epididymis"
     aliases: ["epididymides"]
     tier: 3
+    names: { fr: ["Épididyme", "Épididymes"], de: ["Nebenhoden"] }
   - canonical: "Seminal vesicles"
     aliases: ["seminal vesicle"]
     tier: 3
+    names:
+      fr: ["Vésicules séminales", "Vésicule séminale"]
+      de: ["Bläschendrüsen", "Blaeschendruesen", "Bläschendrüse", "Blaeschendruese", "Samenbläschen", "Samenblaeschen", "Samenblasen", "Samenblase"]
   - canonical: "Vas deferens"
     aliases: ["ductus deferens", "sperm duct", "sperm ducts", "vasa deferentia"]
     tier: 3
+    names: { fr: ["Canal déférent", "Canaux déférents", "Conduit déférent", "Conduits déférents"], de: ["Samenleiter"] }
   - canonical: "Bulbourethral glands"
     aliases: ["bulbourethral gland", "cowper's glands", "cowper's gland"]
     tier: 3
+    names:
+      fr: ["Glandes bulbo-urétrales", "Glande bulbo-urétrale", "Glandes de Cowper", "Glande de Cowper"]
+      de: ["Cowper-Drüsen", "Cowper-Druesen", "Cowper-Drüse", "Cowper-Druese", "Cowpersche Drüsen", "Cowpersche Druesen", "Bulbourethraldrüsen", "Bulbourethraldruesen"]
 wrong:
   - text: "intestines"
     aliases: ["intestine", "gut", "guts", "bowel", "bowels"]
-    note: { en: "Two organs! The small intestine or the large intestine? Each one counts." }
+    note:
+      en: "Two organs! The small intestine or the large intestine? Each one counts."
+      fr: "Deux organes ! L’intestin grêle ou le gros intestin ? Chacun compte."
+      de: "Zwei Organe! Dünndarm oder Dickdarm? Jeder zählt einzeln."
+    names: { fr: ["Intestins", "Intestin", "Boyaux"], de: ["Darm", "Därme", "Daerme", "Gedärme", "Gedaerme"] }
   - text: "bones"
     aliases: ["bone", "skeleton", "skull"]
-    note: { en: "Bones make up a whole system, the skeleton (206 bones in an adult), so they're not on this list. Try an organ like the spleen!" }
+    note:
+      en: "Bones make up a whole system, the skeleton (206 bones in an adult), so they're not on this list. Try an organ like the spleen!"
+      fr: "Les os forment tout un système, le squelette (206 os chez l’adulte), donc ils ne sont pas sur cette liste. Essaie un organe comme la rate !"
+      de: "Knochen bilden ein ganzes System, das Skelett (206 Knochen bei Erwachsenen), deshalb stehen sie nicht auf dieser Liste. Versuch es mit einem Organ wie der Milz!"
+    names: { fr: ["Os", "Squelette", "Crâne"], de: ["Knochen", "Skelett", "Schädel", "Schaedel"] }
   - text: "spine"
     aliases: ["backbone", "vertebrae"]
-    note: { en: "Your spine is a stack of bones, but the spinal cord inside it counts!" }
+    note:
+      en: "Your spine is a stack of bones, but the spinal cord inside it counts!"
+      fr: "Ta colonne vertébrale est une pile d’os, mais la moelle épinière à l’intérieur compte !"
+      de: "Deine Wirbelsäule ist ein Stapel aus Knochen, aber das Rückenmark darin zählt!"
+    names: { fr: ["Colonne vertébrale", "Vertèbres", "Vertèbre", "Rachis"], de: ["Wirbelsäule", "Wirbelsaeule", "Wirbel"] }
   - text: "muscles"
     aliases: ["muscle"]
-    note: { en: "Muscles make up a whole system, with hundreds of them all over your body, so they're not on this list." }
+    note:
+      en: "Muscles make up a whole system, with hundreds of them all over your body, so they're not on this list."
+      fr: "Les muscles forment tout un système, avec des centaines de muscles dans tout ton corps, donc ils ne sont pas sur cette liste."
+      de: "Muskeln bilden ein ganzes System, mit Hunderten davon überall in deinem Körper, deshalb stehen sie nicht auf dieser Liste."
+    names: { fr: ["Muscles", "Muscle"], de: ["Muskeln", "Muskel", "Muskulatur"] }
   - text: "diaphragm"
     aliases: []
-    note: { en: "Your main breathing muscle, the dome under your lungs. Muscles are a whole system, so they're not on this list, but the lungs are!" }
+    note:
+      en: "Your main breathing muscle, the dome under your lungs. Muscles are a whole system, so they're not on this list, but the lungs are!"
+      fr: "Ton principal muscle pour respirer, le dôme sous tes poumons. Les muscles forment tout un système, donc ils ne sont pas sur cette liste, mais les poumons, si !"
+      de: "Dein wichtigster Atemmuskel, die Kuppel unter deiner Lunge. Muskeln sind ein ganzes System und stehen deshalb nicht auf dieser Liste, die Lunge aber schon!"
+    names: { fr: ["Diaphragme"], de: ["Zwerchfell"] }
   - text: "blood vessels"
     aliases: ["blood vessel", "veins", "vein", "arteries", "artery", "capillaries", "aorta"]
-    note: { en: "A huge network that reaches every organ. Together with the heart, it forms the cardiovascular system." }
+    note:
+      en: "A huge network that reaches every organ. Together with the heart, it forms the cardiovascular system."
+      fr: "Un immense réseau qui atteint chaque organe. Avec le cœur, il forme le système cardiovasculaire."
+      de: "Ein riesiges Netz, das jedes Organ erreicht. Zusammen mit dem Herzen bildet es das Herz-Kreislauf-System."
+    names:
+      fr: ["Vaisseaux sanguins", "Vaisseau sanguin", "Vaisseaux", "Veines", "Veine", "Artères", "Artère", "Capillaires", "Aorte"]
+      de: ["Blutgefäße", "Blutgefaesse", "Blutgefäß", "Blutgefaess", "Gefäße", "Gefaesse", "Adern", "Ader", "Venen", "Vene", "Arterien", "Arterie", "Kapillaren", "Kapillare", "Hauptschlagader", "Schlagader", "Schlagadern"]
   - text: "nerves"
     aliases: ["nerve", "nervous system"]
-    note: { en: "Nerves form a network all over your body. Its control centres, the brain and the spinal cord, do count!" }
+    note:
+      en: "Nerves form a network all over your body. Its control centres, the brain and the spinal cord, do count!"
+      fr: "Les nerfs forment un réseau dans tout ton corps. Ses centres de commande, le cerveau et la moelle épinière, comptent bien, eux !"
+      de: "Nerven bilden ein Netz in deinem ganzen Körper. Seine Steuerzentralen, Gehirn und Rückenmark, zählen aber!"
+    names: { fr: ["Nerfs", "Nerf", "Système nerveux"], de: ["Nerven", "Nerv", "Nervensystem"] }
   - text: "blood"
     aliases: []
-    note: { en: "Blood is a liquid tissue that flows through every organ, not an organ itself." }
+    note:
+      en: "Blood is a liquid tissue that flows through every organ, not an organ itself."
+      fr: "Le sang est un tissu liquide qui circule dans chaque organe, pas un organe en lui-même."
+      de: "Blut ist ein flüssiges Gewebe, das durch jedes Organ fließt, aber selbst kein Organ."
+    names: { fr: ["Sang"], de: ["Blut"] }
   - text: "hair"
     aliases: ["nails", "nail", "fingernails", "toenails"]
-    note: { en: "Hair and nails grow out of the skin and count as parts of it. The skin itself is an organ, though!" }
+    note:
+      en: "Hair and nails grow out of the skin and count as parts of it. The skin itself is an organ, though!"
+      fr: "Les cheveux, les poils et les ongles poussent à partir de la peau et en font partie. Mais la peau elle-même est bien un organe !"
+      de: "Haare und Nägel wachsen aus der Haut und gelten als Teil von ihr. Die Haut selbst ist aber ein Organ!"
+    names:
+      fr: ["Cheveux", "Cheveu", "Poils", "Poil", "Ongles", "Ongle"]
+      de: ["Haare", "Haar", "Nägel", "Naegel", "Nagel", "Fingernägel", "Fingernaegel", "Zehennägel", "Zehennaegel"]
   - text: "glands"
     aliases: ["gland"]
-    note: { en: "Which one? Several glands count here." }
+    note: { en: "Which one? Several glands count here.", fr: "Laquelle ? Plusieurs glandes comptent ici.", de: "Welche denn? Hier zählen mehrere Drüsen." }
+    names: { fr: ["Glandes", "Glande"], de: ["Drüsen", "Druesen", "Drüse", "Druese"] }
   - text: "gonads"
     aliases: ["gonad"]
-    note: { en: "Which ones? The ovaries and the testes both count." }
+    note:
+      en: "Which ones? The ovaries and the testes both count."
+      fr: "Lesquelles ? Les ovaires et les testicules comptent tous les deux."
+      de: "Welche denn? Eierstöcke und Hoden zählen beide."
+    names: { fr: ["Gonades", "Gonade"], de: ["Keimdrüsen", "Keimdruesen", "Keimdrüse", "Keimdruese", "Gonaden", "Gonade"] }
   - text: "belly"
     aliases: ["tummy", "abdomen"]
-    note: { en: "That's a whole region, packed with organs. Which ones are inside?" }
+    note:
+      en: "That's a whole region, packed with organs. Which ones are inside?"
+      fr: "C’est toute une région, remplie d’organes. Lesquels se trouvent dedans ?"
+      de: "Das ist eine ganze Region voller Organe. Welche stecken darin?"
+    names: { fr: ["Ventre", "Bide"], de: ["Bauch", "Bauchraum", "Unterleib"] }
   - text: "fat"
     aliases: ["body fat", "adipose tissue"]
-    note: { en: "Fat is a tissue spread all over the body (it even sends out hormones), not a single organ." }
+    note:
+      en: "Fat is a tissue spread all over the body (it even sends out hormones), not a single organ."
+      fr: "La graisse est un tissu réparti dans tout le corps (elle envoie même des hormones), pas un organe unique."
+      de: "Fett ist ein Gewebe, das im ganzen Körper verteilt ist (es sendet sogar Hormone aus), kein einzelnes Organ."
+    names: { fr: ["Graisse", "Gras", "Graisse corporelle", "Tissu adipeux"], de: ["Fett", "Körperfett", "Koerperfett", "Fettgewebe"] }
 reveal:
   - speaker: lumma
-    text: { en: "We counted the organs named in an anatomy textbook, from the heart to the tiny pineal gland. Bones, muscles, nerves and blood vessels are whole systems spread through the body, so they weren't on our list." }
+    text:
+      en: "We counted the organs named in an anatomy textbook, from the heart to the tiny pineal gland. Bones, muscles, nerves and blood vessels are whole systems spread through the body, so they weren't on our list."
+      fr: "Nous avons compté les organes cités dans un manuel d’anatomie, du cœur à la minuscule glande pinéale. Les os, les muscles, les nerfs et les vaisseaux sanguins sont des systèmes entiers répartis dans tout le corps, donc ils n’étaient pas sur notre liste."
+      de: "Wir haben die Organe gezählt, die ein Anatomie-Lehrbuch nennt, vom Herzen bis zur winzigen Zirbeldrüse. Knochen, Muskeln, Nerven und Blutgefäße sind ganze Systeme, die sich durch den Körper ziehen, deshalb standen sie nicht auf unserer Liste."
   - speaker: noly
-    text: { en: "Each organ is a team of tissues with its own job. Earthling researchers are mapping them cell by cell, to see what changes when one gets sick!" }
+    text:
+      en: "Each organ is a team of tissues with its own job. Earthling researchers are mapping them cell by cell, to see what changes when one gets sick!"
+      fr: "Chaque organe est une équipe de tissus avec son propre travail. Les scientifiques terriens les cartographient cellule par cellule, pour voir ce qui change quand l’un d’eux tombe malade !"
+      de: "Jedes Organ ist ein Team aus Geweben mit einer eigenen Aufgabe. Forschende der Erdlinge kartieren sie Zelle für Zelle, um zu sehen, was sich ändert, wenn eines krank wird!"
 sources:
   - kind: textbook
     label: "OpenStax Anatomy and Physiology 2e, section 1.2: Structural organization of the human body (an organ is an anatomically distinct structure composed of two or more tissue types; organ-system figures 1.4 and 1.5)"
@@ -304,3 +442,6 @@ review:
     systems" rather than "networks". Scoring: `seconds_per_answer: 4` (par 11.25 tier-1
     equivalents in 45 s), because organ names are short and familiar and the default 5 s let player
     A reach about 80-90% with 7-8 big organs; now about 60-70%. Tune after playtesting.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

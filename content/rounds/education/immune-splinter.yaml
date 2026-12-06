@@ -7,63 +7,101 @@ status: draft
 topics: [immunology, infection, disease]
 prompt:
   en: "Ouch, a splinter! A few bacteria sneaked into your finger with it. Which of these help your body find and fight them?"
+  fr: "Aïe, une écharde ! Quelques bactéries se sont glissées dans ton doigt avec elle. Parmi ces propositions, lesquelles aident ton corps à les trouver et à les combattre ?"
+  de: "Autsch, ein Splitter! Ein paar Bakterien sind mit ihm in deinen Finger geschlüpft. Was davon hilft deinem Körper, sie zu finden und zu bekämpfen?"
 candidates:
   - id: redness-swelling
-    label: { en: "Redness, warmth and swelling" }
+    label: { en: "Redness, warmth and swelling", fr: "Rougeur, chaleur et gonflement", de: "Rötung, Wärme und Schwellung" }
     valid: true
     tier: 1
-    note: { en: "Signs of inflammation: nearby blood vessels widen and leak a little, bringing more blood and more defenders to the spot." }
+    note:
+      en: "Signs of inflammation: nearby blood vessels widen and leak a little, bringing more blood and more defenders to the spot."
+      fr: "Ce sont les signes de l'inflammation : les vaisseaux sanguins voisins s'élargissent et fuient un peu, ce qui amène plus de sang et plus de défenseurs sur place."
+      de: "Zeichen einer Entzündung: Blutgefäße in der Nähe weiten sich und werden ein wenig undicht, so kommen mehr Blut und mehr Verteidiger an die Stelle."
   - id: white-cells-exit
-    label: { en: "White blood cells squeezing out of blood vessels" }
+    label: { en: "White blood cells squeezing out of blood vessels", fr: "Des globules blancs qui se faufilent hors des vaisseaux", de: "Weiße Blutkörperchen zwängen sich aus den Gefäßen" }
     valid: true
     tier: 1
-    note: { en: "They slip between the cells of the vessel wall to reach the splinter." }
+    note:
+      en: "They slip between the cells of the vessel wall to reach the splinter."
+      fr: "Ils se glissent entre les cellules de la paroi du vaisseau pour atteindre l'écharde."
+      de: "Sie schlüpfen zwischen den Zellen der Gefäßwand hindurch, um zum Splitter zu gelangen."
   - id: germ-eaters
-    label: { en: "Cells that swallow and digest bacteria" }
+    label: { en: "Cells that swallow and digest bacteria", fr: "Des cellules qui avalent et digèrent les bactéries", de: "Zellen, die Bakterien verschlucken und verdauen" }
     valid: true
     tier: 2
-    note: { en: "Phagocytes such as neutrophils and macrophages gulp bacteria down and break them apart." }
+    note:
+      en: "Phagocytes such as neutrophils and macrophages gulp bacteria down and break them apart."
+      fr: "Des phagocytes comme les neutrophiles et les macrophages engloutissent les bactéries et les mettent en pièces."
+      de: "Fresszellen (Phagozyten) wie Neutrophile und Makrophagen verschlingen Bakterien und zerlegen sie."
   - id: alarm-signals
-    label: { en: "Chemical 'come here' signals" }
+    label: { en: "Chemical 'come here' signals", fr: "Des signaux chimiques « viens par ici »", de: "Chemische „Komm her“-Signale" }
     valid: true
     tier: 2
-    note: { en: "Cells at the scene release messengers (chemokines) that call more defenders from further away." }
+    note:
+      en: "Cells at the scene release messengers (chemokines) that call more defenders from further away."
+      fr: "Les cellules sur place libèrent des messagers (les chimiokines) qui appellent d'autres défenseurs venus de plus loin."
+      de: "Zellen vor Ort setzen Botenstoffe (Chemokine) frei, die weitere Verteidiger von weiter weg herbeirufen."
   - id: antibodies
-    label: { en: "Antibodies that stick to the bacteria" }
+    label: { en: "Antibodies that stick to the bacteria", fr: "Des anticorps qui collent aux bactéries", de: "Antikörper, die an den Bakterien kleben" }
     valid: true
     tier: 2
-    note: { en: "Y-shaped proteins made by B cells. They tag germs so other cells can destroy them more easily." }
+    note:
+      en: "Y-shaped proteins made by B cells. They tag germs so other cells can destroy them more easily."
+      fr: "Des protéines en forme de Y fabriquées par les lymphocytes B. Elles marquent les microbes pour que d'autres cellules les détruisent plus facilement."
+      de: "Y-förmige Proteine, die von B-Zellen hergestellt werden. Sie markieren Keime, damit andere Zellen sie leichter zerstören können."
   - id: lymph-nodes
-    label: { en: "Nearby lymph nodes" }
+    label: { en: "Nearby lymph nodes", fr: "Les ganglions lymphatiques voisins", de: "Lymphknoten in der Nähe" }
     valid: true
     tier: 2
-    note: { en: "Fluid from the finger drains to lymph nodes, where T and B cells meet the invader and get ready to fight. That's why 'glands' can swell when you're ill." }
+    note:
+      en: "Fluid from the finger drains to lymph nodes, where T and B cells meet the invader and get ready to fight. That's why 'glands' can swell when you're ill."
+      fr: "Le liquide du doigt s'écoule vers les ganglions lymphatiques, où les lymphocytes T et B rencontrent l'envahisseur et se préparent au combat. C'est pour ça qu'on peut « avoir des ganglions » quand on est malade."
+      de: "Flüssigkeit aus dem Finger fließt zu den Lymphknoten, wo T- und B-Zellen auf den Eindringling treffen und sich auf den Kampf vorbereiten. Deshalb hat man manchmal „dicke Drüsen“, wenn man krank ist."
   - id: hole-punchers
-    label: { en: "Blood proteins that punch holes in bacteria" }
+    label: { en: "Blood proteins that punch holes in bacteria", fr: "Des protéines du sang qui percent des trous dans les bactéries", de: "Bluteiweiße, die Löcher in Bakterien stanzen" }
     valid: true
     tier: 3
-    note: { en: "The complement system: proteins that tag bacteria and can poke holes in many of them." }
+    note:
+      en: "The complement system: proteins that tag bacteria and can poke holes in many of them."
+      fr: "Le système du complément : des protéines qui marquent les bactéries et peuvent percer des trous dans beaucoup d'entre elles."
+      de: "Das Komplementsystem: Proteine, die Bakterien markieren und viele von ihnen durchlöchern können."
   - id: knights
-    label: { en: "Tiny knights with swords" }
+    label: { en: "Tiny knights with swords", fr: "De minuscules chevaliers armés d'épées", de: "Winzige Ritter mit Schwertern" }
     valid: false
-    note: { en: "Cute, but your defenders are cells and proteins, not knights." }
+    note:
+      en: "Cute, but your defenders are cells and proteins, not knights."
+      fr: "Mignon, mais tes défenseurs sont des cellules et des protéines, pas des chevaliers."
+      de: "Süß, aber deine Verteidiger sind Zellen und Proteine, keine Ritter."
   - id: ask-nicely
-    label: { en: "Asking the bacteria nicely to leave" }
+    label: { en: "Asking the bacteria nicely to leave", fr: "Demander gentiment aux bactéries de partir", de: "Die Bakterien höflich bitten zu gehen" }
     valid: false
-    note: { en: "Bacteria don't listen. Lumma tried." }
+    note: { en: "Bacteria don't listen. Lumma tried.", fr: "Les bactéries n'écoutent pas. Lumma a essayé.", de: "Bakterien hören nicht zu. Lumma hat es versucht." }
   - id: red-cells-eat
-    label: { en: "Red blood cells gobbling up the bacteria" }
+    label: { en: "Red blood cells gobbling up the bacteria", fr: "Des globules rouges qui dévorent les bactéries", de: "Rote Blutkörperchen fressen die Bakterien auf" }
     valid: false
-    note: { en: "Red blood cells carry oxygen. They have no nucleus and can't swallow anything." }
+    note:
+      en: "Red blood cells carry oxygen. They have no nucleus and can't swallow anything."
+      fr: "Les globules rouges transportent l'oxygène. Ils n'ont pas de noyau et ne peuvent rien avaler."
+      de: "Rote Blutkörperchen transportieren Sauerstoff. Sie haben keinen Zellkern und können nichts verschlucken."
   - id: insulin
-    label: { en: "Insulin rushing in to kill the bacteria" }
+    label: { en: "Insulin rushing in to kill the bacteria", fr: "L'insuline qui accourt pour tuer les bactéries", de: "Insulin eilt herbei und tötet die Bakterien" }
     valid: false
-    note: { en: "Insulin is a hormone that helps your cells take up sugar. It's not a germ killer." }
+    note:
+      en: "Insulin is a hormone that helps your cells take up sugar. It's not a germ killer."
+      fr: "L'insuline est une hormone qui aide tes cellules à absorber le sucre. Ce n'est pas une tueuse de microbes."
+      de: "Insulin ist ein Hormon, das deinen Zellen hilft, Zucker aufzunehmen. Ein Keimkiller ist es nicht."
 reveal:
   - speaker: noly
-    text: { en: "What a team! Alarm signals call white blood cells out of the vessels, and the germ-eaters clean up the splinter site." }
+    text:
+      en: "What a team! Alarm signals call white blood cells out of the vessels, and the germ-eaters clean up the splinter site."
+      fr: "Quelle équipe ! Les signaux d'alarme font sortir les globules blancs des vaisseaux, et les mangeurs de microbes nettoient le coin de l'écharde."
+      de: "Was für ein Team! Alarmsignale rufen weiße Blutkörperchen aus den Gefäßen, und die Fresszellen räumen rund um den Splitter auf."
   - speaker: lumma
-    text: { en: "Where each defender sits matters, and spatial omics can map them. Vaccines train this same team before a germ ever shows up!" }
+    text:
+      en: "Where each defender sits matters, and spatial omics can map them. Vaccines train this same team before a germ ever shows up!"
+      fr: "L'endroit où se trouve chaque défenseur compte, et l'omique spatiale peut les cartographier. Les vaccins entraînent cette même équipe avant même qu'un microbe se montre !"
+      de: "Wo jeder Verteidiger sitzt, ist wichtig, und die räumliche Omik kann sie kartieren. Impfungen trainieren genau dieses Team, bevor sich überhaupt ein Keim zeigt!"
 sources:
   - kind: textbook
     label: "OpenStax Anatomy and Physiology 2e, section 21.2: Barrier defenses and the innate immune response (heat, redness, pain and swelling; phagocytes; chemokines attract cells from longer distances; complement membrane attack complex kills certain pathogens)"
@@ -102,3 +140,6 @@ review:
     a broad range of bacteria"); (4) the body makes antimicrobial peptides, so I avoided any decoy
     like "your own antibiotics". The NCBI InformedHealth page on inflammation (NBK279298) would be a
     good extra source but showed a browser check when I tried to open it.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

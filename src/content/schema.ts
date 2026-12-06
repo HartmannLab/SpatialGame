@@ -2,8 +2,36 @@
 // Used at build time (vite.config.ts) and in tests; the app imports only the types.
 import { z } from "zod";
 
+/** Languages the game is translated into, besides English (the source language). */
+export const TRANSLATED = ["fr", "de"] as const;
+export const Lang = z.enum(["en", ...TRANSLATED]);
+export const TranslatedLang = z.enum(TRANSLATED);
+
 /** Player-facing text, keyed by language. English is required; other languages are optional. */
 export const Text = z.object({ en: z.string().min(1) }).catchall(z.string());
+
+/**
+ * Review status of one translation. Translations are reviewed like rounds: release builds drop every
+ * translation not marked `reviewed` (the English text is shown instead).
+ */
+export const TranslationStatus = z
+  .object({
+    status: z.enum(["draft", "reviewed"]),
+    translated_by: z.string().min(1),
+    reviewed_by: z.array(z.string()).default([]),
+    reviewed_on: z.string().optional(),
+    notes: z.string().optional(),
+  })
+  .refine((t) => t.status !== "reviewed" || t.reviewed_by.length > 0, "status 'reviewed' requires reviewed_by");
+
+/** content/translations.yaml: the interface strings (src/i18n/<lang>.json), scale ladder, intro and credits. */
+export const Translations = z.record(TranslatedLang, TranslationStatus);
+
+/**
+ * Accepted answers in other languages: the first entry is shown to players of that language; all entries,
+ * in every language, are accepted from any player.
+ */
+const LocalNames = z.partialRecord(TranslatedLang, z.array(z.string().min(1)).min(1)).optional();
 
 export const Source = z.object({
   kind: z.enum(["literature", "database", "inhouse", "synthetic", "textbook", "website"]),
@@ -81,6 +109,7 @@ export const NameAnswer = z.object({
   aliases: z.array(z.string().min(1)).default([]),
   tier: Tier,
   note: Text.optional(),
+  names: LocalNames,
 });
 
 /** Common wrong answers that deserve a friendly explanation instead of a bare "no". */
@@ -88,6 +117,7 @@ export const WrongAnswer = z.object({
   text: z.string().min(1),
   aliases: z.array(z.string().min(1)).default([]),
   note: Text,
+  names: LocalNames,
 });
 
 const base = {
@@ -107,6 +137,8 @@ const base = {
     reviewed_on: z.string().optional(),
     notes: z.string().optional(),
   }),
+  /** One entry per language this round is translated into, with its own review status. */
+  translations: z.partialRecord(TranslatedLang, TranslationStatus).optional(),
 };
 
 export const PickRound = z.object({
@@ -192,6 +224,9 @@ export const ScaleLadder = z
   );
 
 export type LocalText = z.infer<typeof Text>;
+export type LangT = z.infer<typeof Lang>;
+export type TranslatedLangT = z.infer<typeof TranslatedLang>;
+export type TranslationsT = z.infer<typeof Translations>;
 export type SourceT = z.infer<typeof Source>;
 export type ImageRefT = z.infer<typeof ImageRef>;
 export type GeneratedImageT = z.infer<typeof GeneratedImage>;

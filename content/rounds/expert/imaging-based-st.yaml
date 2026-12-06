@@ -7,53 +7,87 @@ status: draft
 topics: [technologies, spatial-transcriptomics]
 prompt:
   en: "Which of these approaches identify RNA by imaging it in place in the tissue (any number of genes)?"
+  fr: "Lesquelles de ces approches identifient l'ARN en l'imageant sur place, dans le tissu (quel que soit le nombre de gènes) ?"
+  de: "Welche dieser Ansätze identifizieren RNA, indem sie sie direkt im Gewebe abbilden (beliebig viele Gene)?"
 candidates:
   - id: multiplexed-fish
-    label: { en: "Multiplexed FISH (e.g. MERFISH, seqFISH, CosMx)" }
+    label: { en: "Multiplexed FISH (e.g. MERFISH, seqFISH, CosMx)", fr: "FISH multiplexée (p. ex. MERFISH, seqFISH, CosMx)", de: "Multiplex-FISH (z. B. MERFISH, seqFISH, CosMx)" }
     valid: true
     tier: 1
-    note: { en: "Probes hybridise to each transcript in the section; barcodes are read over rounds of fluorescence imaging, one spot per molecule." }
+    note:
+      en: "Probes hybridise to each transcript in the section; barcodes are read over rounds of fluorescence imaging, one spot per molecule."
+      fr: "Des sondes s'hybrident à chaque transcrit dans la coupe ; les barcodes sont lus au fil de cycles d'imagerie en fluorescence, un point par molécule."
+      de: "Sonden hybridisieren an jedes Transkript im Schnitt; Barcodes werden über mehrere Runden Fluoreszenz-Imaging ausgelesen, ein Punkt pro Molekül."
   - id: in-situ-sequencing
-    label: { en: "In situ sequencing (e.g. ISS, STARmap)" }
+    label: { en: "In situ sequencing (e.g. ISS, STARmap)", fr: "Séquençage in situ (p. ex. ISS, STARmap)", de: "In-situ-Sequenzierung (z. B. ISS, STARmap)" }
     valid: true
     tier: 1
-    note: { en: "Padlock or similar probes are circularised and amplified by rolling-circle amplification, then decoded over imaging cycles on the slide, by sequencing chemistry (ISS, STARmap) or by readout probes (HybISS, Xenium). Nothing goes on a sequencer." }
+    note:
+      en: "Padlock or similar probes are circularised and amplified by rolling-circle amplification, then decoded over imaging cycles on the slide, by sequencing chemistry (ISS, STARmap) or by readout probes (HybISS, Xenium). Nothing goes on a sequencer."
+      fr: "Des sondes padlock ou similaires sont circularisées et amplifiées par amplification en cercle roulant, puis décodées au fil de cycles d'imagerie sur la lame, par chimie de séquençage (ISS, STARmap) ou par sondes de lecture (HybISS, Xenium). Rien ne passe sur un séquenceur."
+      de: "Padlock- oder ähnliche Sonden werden zirkularisiert und per Rolling-Circle-Amplifikation vervielfältigt, dann über Imaging-Zyklen auf dem Objektträger dekodiert, per Sequenzierchemie (ISS, STARmap) oder mit Readout-Sonden (HybISS, Xenium). Nichts kommt auf einen Sequenzer."
   - id: low-plex-ish
-    label: { en: "Low-plex RNA in situ hybridisation (smFISH, RNAscope)" }
+    label: { en: "Low-plex RNA in situ hybridisation (smFISH, RNAscope)", fr: "ISH de l'ARN à faible multiplexage (smFISH, RNAscope)", de: "Low-Plex-RNA-In-situ-Hybridisierung (smFISH, RNAscope)" }
     valid: true
     tier: 2
-    note: { en: "Only a few genes at a time, but each transcript is detected and imaged where it sits. Multiplexed FISH grew out of smFISH." }
+    note:
+      en: "Only a few genes at a time, but each transcript is detected and imaged where it sits. Multiplexed FISH grew out of smFISH."
+      fr: "Seulement quelques gènes à la fois, mais chaque transcrit est détecté et imagé là où il se trouve. La FISH multiplexée est née de la smFISH."
+      de: "Nur wenige Gene auf einmal, aber jedes Transkript wird dort nachgewiesen und abgebildet, wo es liegt. Multiplex-FISH ist aus smFISH hervorgegangen."
   - id: ish-atlas
-    label: { en: "Genome-wide ISH atlases (e.g. Allen Mouse Brain Atlas)" }
+    label: { en: "Genome-wide ISH atlases (e.g. Allen Mouse Brain Atlas)", fr: "Atlas d'ISH pangénomiques (p. ex. Allen Mouse Brain Atlas)", de: "Genomweite ISH-Atlanten (z. B. Allen Mouse Brain Atlas)" }
     valid: true
     tier: 3
-    note: { en: "The Allen Mouse Brain Atlas imaged colorimetric ISH for about 20,000 genes, one gene per section, across serial sections. Low-tech by today's standards, but RNA read by imaging in place." }
+    note:
+      en: "The Allen Mouse Brain Atlas imaged colorimetric ISH for about 20,000 genes, one gene per section, across serial sections. Low-tech by today's standards, but RNA read by imaging in place."
+      fr: "L'Allen Mouse Brain Atlas a imagé une ISH colorimétrique pour environ 20 000 gènes, un gène par coupe, sur des coupes sériées. Rudimentaire selon les standards actuels, mais c'est bien de l'ARN lu par imagerie sur place."
+      de: "Der Allen Mouse Brain Atlas bildete kolorimetrische ISH für etwa 20.000 Gene ab, ein Gen pro Schnitt, über Serienschnitte hinweg. Nach heutigen Maßstäben Low-Tech, aber RNA, die per Bildgebung vor Ort gelesen wird."
   - id: spot-arrays
-    label: { en: "Barcoded spot arrays (e.g. Visium, Stereo-seq)" }
+    label: { en: "Barcoded spot arrays (e.g. Visium, Stereo-seq)", fr: "Matrices de spots barcodés (p. ex. Visium, Stereo-seq)", de: "Barcodierte Spot-Arrays (z. B. Visium, Stereo-seq)" }
     valid: false
-    note: { en: "Sequencing-based: RNA is captured on spatially barcoded spots and read on a sequencer. The imaging step is the H&E or immunofluorescence of the section." }
+    note:
+      en: "Sequencing-based: RNA is captured on spatially barcoded spots and read on a sequencer. The imaging step is the H&E or immunofluorescence of the section."
+      fr: "Basé sur le séquençage : l'ARN est capturé sur des spots porteurs de barcodes spatiaux et lu sur un séquenceur. L'étape d'imagerie, c'est la coloration HE ou l'immunofluorescence de la coupe."
+      de: "Sequenzierbasiert: RNA wird auf räumlich barcodierten Spots eingefangen und auf einem Sequenzer gelesen. Der Imaging-Schritt ist die HE-Färbung oder Immunfluoreszenz des Schnitts."
   - id: bead-arrays
-    label: { en: "Barcoded bead arrays (e.g. Slide-seq)" }
+    label: { en: "Barcoded bead arrays (e.g. Slide-seq)", fr: "Matrices de billes barcodées (p. ex. Slide-seq)", de: "Barcodierte Bead-Arrays (z. B. Slide-seq)" }
     valid: false
-    note: { en: "Sequencing-based: bead barcodes are decoded optically once, to know where each bead sits, but the transcripts are read by NGS." }
+    note:
+      en: "Sequencing-based: bead barcodes are decoded optically once, to know where each bead sits, but the transcripts are read by NGS."
+      fr: "Basé sur le séquençage : les barcodes des billes sont décodés optiquement une seule fois, pour savoir où se trouve chaque bille, mais les transcrits sont lus par NGS."
+      de: "Sequenzierbasiert: Die Bead-Barcodes werden einmal optisch dekodiert, um die Position jedes Beads zu kennen, die Transkripte aber per NGS gelesen."
   - id: roi-barcodes
-    label: { en: "Barcodes released from chosen regions (e.g. GeoMx)" }
+    label: { en: "Barcodes released from chosen regions (e.g. GeoMx)", fr: "Barcodes libérés de régions choisies (p. ex. GeoMx)", de: "Aus gewählten Regionen freigesetzte Barcodes (z. B. GeoMx)" }
     valid: false
-    note: { en: "Imaging only guides the choice of regions. UV light releases probe barcodes, which are collected and counted off the slide (by sequencing or nCounter)." }
+    note:
+      en: "Imaging only guides the choice of regions. UV light releases probe barcodes, which are collected and counted off the slide (by sequencing or nCounter)."
+      fr: "L'imagerie ne sert qu'à choisir les régions. La lumière UV libère les barcodes des sondes, qui sont collectés et comptés hors de la lame (par séquençage ou nCounter)."
+      de: "Imaging dient nur der Auswahl der Regionen. UV-Licht setzt Sonden-Barcodes frei, die gesammelt und abseits des Objektträgers gezählt werden (per Sequenzierung oder nCounter)."
   - id: lcm-rnaseq
-    label: { en: "Laser capture microdissection + RNA-seq" }
+    label: { en: "Laser capture microdissection + RNA-seq", fr: "Microdissection laser + RNA-seq", de: "Laser-Mikrodissektion + RNA-seq" }
     valid: false
-    note: { en: "The microscope picks the cells or regions to cut out; RNA is then extracted and sequenced in a tube." }
+    note:
+      en: "The microscope picks the cells or regions to cut out; RNA is then extracted and sequenced in a tube."
+      fr: "Le microscope sert à choisir les cellules ou régions à découper ; l'ARN est ensuite extrait et séquencé en tube."
+      de: "Am Mikroskop werden die auszuschneidenden Zellen oder Regionen gewählt; die RNA wird dann im Röhrchen extrahiert und sequenziert."
   - id: cyclic-if
-    label: { en: "Cyclic immunofluorescence (e.g. CyCIF, CODEX)" }
+    label: { en: "Cyclic immunofluorescence (e.g. CyCIF, CODEX)", fr: "Immunofluorescence cyclique (p. ex. CyCIF, CODEX)", de: "Zyklische Immunfluoreszenz (z. B. CyCIF, CODEX)" }
     valid: false
-    note: { en: "Imaging in place, but of proteins: antibodies, not RNA probes, are read over rounds of staining." }
+    note:
+      en: "Imaging in place, but of proteins: antibodies, not RNA probes, are read over rounds of staining."
+      fr: "De l'imagerie sur place, mais de protéines : ce sont des anticorps, et non des sondes ARN, qui sont lus au fil des cycles de marquage."
+      de: "Imaging vor Ort, aber von Proteinen: Über mehrere Färberunden werden Antikörper ausgelesen, keine RNA-Sonden."
   - id: scrnaseq
-    label: { en: "Dissociated single-cell RNA-seq" }
+    label: { en: "Dissociated single-cell RNA-seq", fr: "RNA-seq single-cell sur cellules dissociées", de: "Single-Cell-RNA-seq nach Dissoziation" }
     valid: false
-    note: { en: "Cells are taken out of the tissue before sequencing, so positions are lost and nothing is imaged." }
+    note:
+      en: "Cells are taken out of the tissue before sequencing, so positions are lost and nothing is imaged."
+      fr: "Les cellules sont extraites du tissu avant le séquençage : les positions sont perdues et rien n'est imagé."
+      de: "Die Zellen werden vor der Sequenzierung aus dem Gewebe gelöst, die Positionen gehen also verloren, und nichts wird abgebildet."
 reveal:
   en: "Imaging-based methods read RNA where it sits, through probes and microscopy: smFISH, its multiplexed descendants and in situ sequencing (one spot per molecule), and classic colorimetric ISH (one gene per section). Sequencing-based methods tag RNA with spatial barcodes (spots, beads, regions) and decode them on a sequencer: usually whole-transcriptome, but without single-molecule positions."
+  fr: "Les méthodes par imagerie lisent l'ARN là où il se trouve, grâce à des sondes et à la microscopie : la smFISH, ses descendantes multiplexées et le séquençage in situ (un point par molécule), et l'ISH colorimétrique classique (un gène par coupe). Les méthodes par séquençage marquent l'ARN avec des barcodes spatiaux (spots, billes, régions) et les décodent sur un séquenceur : en général sur tout le transcriptome, mais sans la position de chaque molécule."
+  de: "Bildbasierte Methoden lesen RNA dort, wo sie liegt, mit Sonden und Mikroskopie: smFISH, seine Multiplex-Nachfahren und In-situ-Sequenzierung (ein Punkt pro Molekül) sowie klassische kolorimetrische ISH (ein Gen pro Schnitt). Sequenzierbasierte Methoden versehen RNA mit räumlichen Barcodes (Spots, Beads, Regionen) und dekodieren sie auf einem Sequenzer: meist das ganze Transkriptom, aber ohne Positionen einzelner Moleküle."
 sources:
   - kind: literature
     label: "Moses & Pachter (2022) Museum of spatial transcriptomics. Nat Methods 19:534-546"
@@ -136,3 +170,6 @@ review:
     readout probes (HybISS, Xenium), not "base by base"; GeoMx note mentions nCounter readout;
     atlas label now "Allen Mouse Brain Atlas"; HybISS source added (Gyllborg et al. 2020, Crossref-checked). Nit not applied: low-plex ISH stays tier 2 (as
     tier 1 the atlas would carry over 60% of the round's weight).
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

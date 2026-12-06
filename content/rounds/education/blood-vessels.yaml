@@ -8,11 +8,18 @@ status: draft
 topics: [histology]
 prompt:
   en: "A real slice of lung, stained pink and purple the way hospital labs do (H&E). Most of it is thin-walled air sacs, where the air you breathe arrives. Tap the blood vessels: you have 3 taps."
+  fr: "Une vraie coupe de poumon, colorée en rose et violet comme le font les laboratoires des hôpitaux (coloration HE). On y voit surtout de petits sacs d'air aux parois fines, là où arrive l'air que tu respires. Touche les vaisseaux sanguins : tu as 3 essais."
+  de: "Ein echter Schnitt durch eine Lunge, rosa und violett gefärbt, wie es Krankenhauslabore machen (HE-Färbung). Das meiste sind dünnwandige Lungenbläschen, in denen die Luft ankommt, die du einatmest. Tippe die Blutgefäße an: Du hast 3 Versuche."
 prompt_note:
   en: "Tip: vessels are tubes with a wall of their own, cut across or along, and packed with bright red blood cells."
+  fr: "Astuce : les vaisseaux sont des tubes avec leur propre paroi, coupés en travers ou dans la longueur, et remplis de globules rouge vif."
+  de: "Tipp: Gefäße sind Röhren mit einer eigenen Wand, quer oder längs angeschnitten und voller leuchtend roter Blutkörperchen."
 image:
   src: blood-vessels/normal-lung-yale-rosen.jpg
-  alt: { en: "H&E micrograph of normal lung: a lace of thin pink walls around empty air sacs, a large empty airway with a wavy purple lining in the middle, a round thick-walled vessel packed with red blood cells at the bottom left, and three smaller red-filled vessels around the airway." }
+  alt:
+    en: "H&E micrograph of normal lung: a lace of thin pink walls around empty air sacs, a large empty airway with a wavy purple lining in the middle, a round thick-walled vessel packed with red blood cells at the bottom left, and three smaller red-filled vessels around the airway."
+    fr: "Micrographie HE d'un poumon normal : une dentelle de fines parois roses autour de sacs d'air vides, au milieu une grande voie aérienne vide bordée d'un revêtement violet ondulé, en bas à gauche un vaisseau rond à paroi épaisse rempli de globules rouges, et trois vaisseaux plus petits remplis de rouge autour de la voie aérienne."
+    de: "HE-Mikroskopbild einer gesunden Lunge: ein Spitzenmuster aus dünnen rosa Wänden um leere Lungenbläschen, in der Mitte ein großer leerer Atemweg mit gewellter violetter Auskleidung, unten links ein rundes, dickwandiges Gefäß voller roter Blutkörperchen und drei kleinere, rot gefüllte Gefäße rund um den Atemweg."
   credit: "Yale Rosen, \"Normal lung\", CC BY-SA 2.0, via Wikimedia Commons (cropped and resized; this version is also CC BY-SA 2.0)"
   license: CC-BY-SA-2.0
   source_url: "https://commons.wikimedia.org/wiki/File:Normal_lung_(3661529848).jpg"
@@ -23,12 +30,12 @@ targets:
     cx: 0.195
     cy: 0.79
     r: 0.15
-    label: { en: "Small artery (pulmonary arteriole)" }
+    label: { en: "Small artery (pulmonary arteriole)", fr: "Petite artère (artériole pulmonaire)", de: "Kleine Arterie (Lungenarteriole)" }
   - shape: circle
     cx: 0.171
     cy: 0.29
     r: 0.085
-    label: { en: "Blood vessel next to the airway" }
+    label: { en: "Blood vessel next to the airway", fr: "Vaisseau sanguin près de la voie aérienne", de: "Blutgefäß neben dem Atemweg" }
   - shape: polygon
     points:
       - [0.759, 0.283]
@@ -40,17 +47,23 @@ targets:
       - [0.908, 0.283]
       - [0.818, 0.32]
       - [0.766, 0.315]
-    label: { en: "Blood vessel cut along its length" }
+    label: { en: "Blood vessel cut along its length", fr: "Vaisseau sanguin coupé dans la longueur", de: "Längs angeschnittenes Blutgefäß" }
   - shape: circle
     cx: 0.759
     cy: 0.677
     r: 0.075
-    label: { en: "Blood vessel" }
+    label: { en: "Blood vessel", fr: "Vaisseau sanguin", de: "Blutgefäß" }
 reveal:
   - speaker: lumma
-    text: { en: "Blood vessels are tubes with a wall. The big round one is a small artery bringing blood to the air sacs, whose thin walls are a web of tiny vessels where red blood cells pick up oxygen." }
+    text:
+      en: "Blood vessels are tubes with a wall. The big round one is a small artery bringing blood to the air sacs, whose thin walls are a web of tiny vessels where red blood cells pick up oxygen."
+      fr: "Les vaisseaux sanguins sont des tubes avec une paroi. Le gros rond est une petite artère qui apporte le sang aux sacs d'air, dont les fines parois forment un réseau de minuscules vaisseaux où les globules rouges se chargent en oxygène."
+      de: "Blutgefäße sind Röhren mit einer Wand. Das große runde ist eine kleine Arterie, die Blut zu den Lungenbläschen bringt. Deren dünne Wände sind ein Netz aus winzigen Gefäßen, in denen rote Blutkörperchen Sauerstoff aufnehmen."
   - speaker: noly
-    text: { en: "And that loose red clump in an air sac? No wall around it, so not a vessel: just a few spilled blood cells. Tumours, by the way, send signals to grow new vessels, and some cancer medicines block that!" }
+    text:
+      en: "And that loose red clump in an air sac? No wall around it, so not a vessel: just a few spilled blood cells. Tumours, by the way, send signals to grow new vessels, and some cancer medicines block that!"
+      fr: "Et ce petit amas rouge, tout seul dans un sac d'air ? Pas de paroi autour, donc pas un vaisseau : juste quelques globules échappés. Au fait, les tumeurs envoient des signaux pour faire pousser de nouveaux vaisseaux, et certains médicaments contre le cancer bloquent ça !"
+      de: "Und der lose rote Klumpen in einem Lungenbläschen? Keine Wand drumherum, also kein Gefäß: nur ein paar ausgetretene Blutkörperchen. Tumoren senden übrigens Signale, damit neue Gefäße wachsen, und manche Krebsmedikamente blockieren das!"
 sources:
   - kind: website
     label: "Yale Rosen, \"Normal lung\" (terminal bronchiole with adjacent pulmonary arteriole and normal alveoli, H&E), CC BY-SA 2.0, Wikimedia Commons file page (Flickr review passed)"
@@ -87,3 +100,6 @@ review:
     their own wall, packed with red cells, which rules out the loose clump and the empty air sacs. Lumma's line is
     standard lung anatomy (NHLBI page checked 2026-12-05); Noly keeps the angiogenesis link from the earlier version
     (NCI fact sheet).
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

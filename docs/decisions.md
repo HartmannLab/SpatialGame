@@ -214,3 +214,34 @@ Append-only. Each entry gives a date, the decision, and why. If a decision chang
 - **No synthetic images:** the synthetic placeholders looked too obvious. All image rounds move to real, openly licensed images.
 - **`mito-proteins-many` is parked** in `content/parked/` (not loaded) until its source is settled.
 - **Versioning:** `0.X.Y`. Bump X for mechanics or engine changes, Y for minor changes or question-database updates. This batch is 0.5.0, because scoring and session length changed.
+
+## 2026-12-06: Round 9: towards a first shareable version (v0.6.0)
+
+- **The v0.5.0 APK works.** The user's feedback before sharing:
+- **End-of-game recap:** the summary page ends with one entry per round: the question, the score, what you found, what you missed (or busted on) and the reveal's take-home message. Round results now store what the player chose, so the saved Daily shows the recap too. Results saved before v0.6 show the question and the message only.
+- **Even 2-column grids:** a pick round shown in two columns needs an even number of candidates. A test enforces it. The longest label in any language decides whether a text round uses one or two columns, so the layout is the same in every language.
+- **Translations (EN, FR, DE):**
+  - Players choose the language by tapping a pixel flag on the title screen.
+  - The first visit follows the device language.
+  - Translations are reviewed like rounds:
+    - each round file has a `translations:` status per language
+    - `content/translations.yaml` covers the interface, intro, ladder and credits
+    - the `#review` page shows each translation above the English original
+    - the review sheet has a column block per language
+  - Release builds only offer languages whose interface is reviewed, and drop unreviewed translations.
+  - "Name it" answers accept local names from every player, in every language.
+  - Rules and glossary: `docs/translation-guide.md`.
+- **Reviewer mode:**
+  - Off by default, so the game feels finished.
+  - Triple-tap the title UFO to toggle it.
+  - It shows round ids, draft badges, the round count and the link to the content review page. `#review` still works directly.
+- **Android status bar:** a translucent band now sits under the status bar, so scrolled content no longer runs into the clock and icons. The system bars stay visible.
+- **Spot rounds** get the same Give up / Stop & bank button as pick rounds.
+- **"Name as many" rounds per session:** at least 1, at most 2, in both Daily and Quick play, when the pool allows. The cap is Claude's suggestion, to keep sessions varied; the user asked for at least one.
+- **Content fixes:**
+  - `resolution-classes` now asks for single-cell resolution *and* a spatial readout. Dissociated scRNA-seq has the resolution but no positions.
+  - `spatial-statistics`: neighbourhood enrichment is now explicitly a permutation test on a spatial neighbour graph, and Moran's I explicitly "across the tissue".
+- **New "name as many" rounds** (drafts, to be reviewed; they ship in v0.6.1 after a fact-check and translation):
+  - Expert: immune cell types, monogenic disease genes, eponymous cell types, disease ambassadors
+  - Education: infections, age-related diseases, skin diseases
+- **Answer matching** ignores a leading article ("le foie", "die Leber") and reads ß as ss.

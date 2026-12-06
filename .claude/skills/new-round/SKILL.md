@@ -9,10 +9,11 @@ description: Draft a new LabGame round (pick-until-you-bust, name-it, or spot-th
 2. **Place the file**: `content/rounds/<mode>/<id>.yaml`. `mode` is `education` or `expert` and must match the folder; `id` is kebab-case and must match the file name.
 3. **Pick the right type** (see `docs/decisions.md`):
    - `name` only when the answer set is closed and can be listed fully (gene families, platforms, the 37 mtDNA genes...). Canonical gene answers use HGNC symbols; aliases cover CD names, protein names and old symbols. No spelling may map to two answers; common wrong answers go in `wrong` with a friendly note.
-   - `pick`: 8–12 candidates, tiers 1 (obvious) to 3 (rare). Decoys must be clearly wrong to someone who knows, never arguable. An invented decoy name must be checked (web search) to make sure no real tool has it. Candidates can be text or images.
+   - `pick`: 8–12 candidates (an even number when shown as a 2-column grid), tiers 1 (obvious) to 3 (rare). Decoys must be clearly wrong to someone who knows, never arguable. An invented decoy name must be checked (web search) to make sure no real tool has it. Candidates can be text or images.
    - `spot`: a generator image (`src/images/`) or a file in `content/images/` with `credit` and `license`, plus polygon/circle targets in normalised coordinates.
 4. **Source everything**: DOIs for methods and papers, HGNC/NCBI for genes, vendor docs for platforms. Ground truth computed on the group's unshared data is cited as `kind: inhouse`, `label: "Hartmann Lab datasets"`. Synthetic images get a `kind: synthetic` source.
 5. **Reveal**: education rounds use a two-line dialogue between the hosts (`- speaker: lumma|noly`, `text: { en: ... }`), cute, light and accurate (see `docs/characters.md` for their personalities). Expert rounds use a neutral note (`reveal: { en: ... }`), with no character narration.
 6. **Status**: always `status: draft`, `review.drafted_by: "Claude (draft)"`, `review.reviewed_by: []`. Never mark a round reviewed; only a group member does that. Put anything uncertain in `review.notes`.
-7. **Validate**: `npx vitest run tests/content.test.ts`.
-8. **Optionally** run the `content-reviewer` agent on the new file, then report the reviewer flags to the user.
+7. **Translations**: draft in English first. Once the round is fact-checked, add `fr:` and `de:` to every text, local `names` for "Name it" answers, and a `translations:` block with `status: draft` (see `docs/translation-guide.md`).
+8. **Validate**: `npx vitest run tests/content.test.ts tests/i18n.test.ts`.
+9. **Optionally** run the `content-reviewer` agent on the new file, then report the reviewer flags to the user.

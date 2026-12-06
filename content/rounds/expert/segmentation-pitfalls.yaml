@@ -7,64 +7,104 @@ status: draft
 topics: [quality-control, segmentation, imaging]
 prompt:
   en: "Which of these are well-known sources of error when assigning molecules to cells in imaging-based spatial data?"
+  fr: "Lesquels de ces points sont des sources d'erreur bien connues lors de l'attribution des molécules aux cellules dans les données spatiales d'imagerie ?"
+  de: "Welche davon sind bekannte Fehlerquellen bei der Zuordnung von Molekülen zu Zellen in Imaging-basierten räumlichen Daten?"
 candidates:
   - id: misassignment
-    label: { en: "Transcripts from neighbours assigned to the wrong cell" }
+    label: { en: "Transcripts from neighbours assigned to the wrong cell", fr: "Transcrits de cellules voisines attribués à la mauvaise cellule", de: "Transkripte von Nachbarzellen der falschen Zelle zugeordnet" }
     valid: true
     tier: 1
-    note: { en: "Imperfect boundaries let transcripts spill into adjacent cells, creating mixed profiles such as 'T cells' expressing epithelial genes." }
+    note:
+      en: "Imperfect boundaries let transcripts spill into adjacent cells, creating mixed profiles such as 'T cells' expressing epithelial genes."
+      fr: "Des contours imparfaits laissent déborder des transcrits dans les cellules adjacentes, ce qui crée des profils mixtes, comme des « lymphocytes T » exprimant des gènes épithéliaux."
+      de: "Ungenaue Zellgrenzen lassen Transkripte in benachbarte Zellen überlaufen, was gemischte Profile erzeugt, etwa „T-Zellen“, die epitheliale Gene exprimieren."
   - id: nuclear-only
-    label: { en: "Nuclear stain only: cytoplasm guessed by expansion" }
+    label: { en: "Nuclear stain only: cytoplasm guessed by expansion", fr: "Marquage nucléaire seul : cytoplasme estimé par expansion", de: "Nur Kernfärbung: Zytoplasma per Expansion geschätzt" }
     valid: true
     tier: 1
-    note: { en: "With only DAPI, masks are nuclei grown by a fixed distance, which misses cytoplasm in big cells and crosses into neighbours in dense tissue." }
+    note:
+      en: "With only DAPI, masks are nuclei grown by a fixed distance, which misses cytoplasm in big cells and crosses into neighbours in dense tissue."
+      fr: "Avec le DAPI seul, les masques sont des noyaux agrandis d'une distance fixe, ce qui manque le cytoplasme des grandes cellules et empiète sur les voisines dans un tissu dense."
+      de: "Mit DAPI allein sind die Masken um einen festen Abstand vergrößerte Kerne: Bei großen Zellen wird so Zytoplasma verfehlt, in dichtem Gewebe ragen die Masken in Nachbarzellen."
   - id: under-segmentation
-    label: { en: "Touching cells merged into one (under-segmentation)" }
+    label: { en: "Touching cells merged into one (under-segmentation)", fr: "Cellules accolées fusionnées en une seule (sous-segmentation)", de: "Sich berührende Zellen verschmolzen (Untersegmentierung)" }
     valid: true
     tier: 1
-    note: { en: "Dense tissue such as lymphoid aggregates or tumour nests produces merged masks with doublet-like profiles." }
+    note:
+      en: "Dense tissue such as lymphoid aggregates or tumour nests produces merged masks with doublet-like profiles."
+      fr: "Un tissu dense, comme des agrégats lymphoïdes ou des massifs tumoraux, produit des masques fusionnés aux profils de type doublet."
+      de: "Dichtes Gewebe wie lymphatische Aggregate oder Tumornester erzeugt verschmolzene Masken mit dublettenartigen Profilen."
   - id: over-segmentation
-    label: { en: "Large or odd-shaped cells split (over-segmentation)" }
+    label: { en: "Large or odd-shaped cells split (over-segmentation)", fr: "Cellules grandes ou irrégulières scindées (sur-segmentation)", de: "Große oder unregelmäßige Zellen geteilt (Übersegmentierung)" }
     valid: true
     tier: 2
-    note: { en: "Big cells such as adipocytes, megakaryocytes or muscle fibres can be cut into several 'cells', each with part of the profile." }
+    note:
+      en: "Big cells such as adipocytes, megakaryocytes or muscle fibres can be cut into several 'cells', each with part of the profile."
+      fr: "De grandes cellules comme les adipocytes, les mégacaryocytes ou les fibres musculaires peuvent être découpées en plusieurs « cellules », chacune avec une partie du profil."
+      de: "Große Zellen wie Adipozyten, Megakaryozyten oder Muskelfasern können in mehrere „Zellen“ zerschnitten werden, jede mit einem Teil des Profils."
   - id: section-plane
-    label: { en: "Cells only partly inside the section" }
+    label: { en: "Cells only partly inside the section", fr: "Cellules seulement en partie dans la coupe", de: "Zellen nur teilweise im Schnitt" }
     valid: true
     tier: 2
-    note: { en: "A 5–10 µm section cuts through 3D cells, so many are fragments: fewer transcripts, sometimes no nucleus in the plane." }
+    note:
+      en: "A 5–10 µm section cuts through 3D cells, so many are fragments: fewer transcripts, sometimes no nucleus in the plane."
+      fr: "Une coupe de 5–10 µm traverse des cellules en 3D, si bien que beaucoup ne sont que des fragments : moins de transcrits, parfois pas de noyau dans le plan."
+      de: "Ein 5–10 µm dicker Schnitt durchtrennt 3D-Zellen, viele sind also Fragmente: weniger Transkripte, manchmal kein Kern in der Ebene."
   - id: processes
-    label: { en: "Thin processes (e.g. neurons, glia) missed by masks" }
+    label: { en: "Thin processes (e.g. neurons, glia) missed by masks", fr: "Fins prolongements (p. ex. neurones, glie) manqués par les masques", de: "Dünne Fortsätze (z. B. Neurone, Glia) von Masken verfehlt" }
     valid: true
     tier: 3
-    note: { en: "Compact masks miss axons, dendrites and glial processes, so their transcripts end up unassigned or in other cells." }
+    note:
+      en: "Compact masks miss axons, dendrites and glial processes, so their transcripts end up unassigned or in other cells."
+      fr: "Des masques compacts manquent les axones, les dendrites et les prolongements gliaux, dont les transcrits restent non attribués ou finissent dans d'autres cellules."
+      de: "Kompakte Masken verfehlen Axone, Dendriten und Gliafortsätze, deren Transkripte dann nicht zugeordnet werden oder in anderen Zellen landen."
   - id: domain-shift
-    label: { en: "Models trained on other tissues or stains" }
+    label: { en: "Models trained on other tissues or stains", fr: "Modèles entraînés sur d'autres tissus ou colorations", de: "Auf anderen Geweben oder Färbungen trainierte Modelle" }
     valid: true
     tier: 3
-    note: { en: "Deep-learning segmenters generalise only as far as their training data: a new tissue, stain or magnification often needs retraining or fine-tuning." }
+    note:
+      en: "Deep-learning segmenters generalise only as far as their training data: a new tissue, stain or magnification often needs retraining or fine-tuning."
+      fr: "Les outils de segmentation par deep learning ne généralisent que dans les limites de leurs données d'entraînement : un nouveau tissu, une nouvelle coloration ou un autre grossissement demandent souvent un réentraînement ou un fine-tuning."
+      de: "Deep-Learning-Segmentierer generalisieren nur so weit wie ihre Trainingsdaten: Ein neues Gewebe, eine neue Färbung oder Vergrößerung erfordert oft Retraining oder Fine-Tuning."
   - id: membrane-stain
-    label: { en: "Adding a membrane stain to DAPI worsens assignment" }
+    label: { en: "Adding a membrane stain to DAPI worsens assignment", fr: "Ajouter un marquage membranaire au DAPI dégrade l'attribution", de: "Membranfärbung zusätzlich zu DAPI verschlechtert die Zuordnung" }
     valid: false
-    note: { en: "The opposite: membrane or cytoplasm markers next to a nuclear stain improve whole-cell segmentation, which is why newer imaging workflows add cell-boundary stains (Greenwald et al. 2022)." }
+    note:
+      en: "The opposite: membrane or cytoplasm markers next to a nuclear stain improve whole-cell segmentation, which is why newer imaging workflows add cell-boundary stains (Greenwald et al. 2022)."
+      fr: "C'est l'inverse : des marqueurs membranaires ou cytoplasmiques en plus d'un marquage nucléaire améliorent la segmentation des cellules entières, c'est pourquoi les workflows d'imagerie récents ajoutent des marquages des limites cellulaires (Greenwald et al. 2022)."
+      de: "Im Gegenteil: Membran- oder Zytoplasmamarker zusätzlich zur Kernfärbung verbessern die Ganzzellsegmentierung, weshalb neuere Imaging-Workflows Zellgrenzfärbungen ergänzen (Greenwald et al. 2022)."
   - id: ambient-rna
-    label: { en: "Ambient RNA from lysed cells in droplets" }
+    label: { en: "Ambient RNA from lysed cells in droplets", fr: "ARN ambiant de cellules lysées dans les gouttelettes", de: "Ambiente RNA lysierter Zellen in Droplets" }
     valid: false
-    note: { en: "A droplet scRNA-seq artefact: free RNA in the cell suspension gets encapsulated with cells. No droplets in imaging-based data." }
+    note:
+      en: "A droplet scRNA-seq artefact: free RNA in the cell suspension gets encapsulated with cells. No droplets in imaging-based data."
+      fr: "Un artefact du scRNA-seq en gouttelettes : l'ARN libre de la suspension cellulaire est encapsulé avec les cellules. Pas de gouttelettes dans les données d'imagerie."
+      de: "Ein Artefakt der Droplet-basierten scRNA-seq: Freie RNA aus der Zellsuspension wird mit den Zellen verkapselt. In Imaging-Daten gibt es keine Droplets."
   - id: index-hopping
-    label: { en: "Index hopping between pooled sequencing libraries" }
+    label: { en: "Index hopping between pooled sequencing libraries", fr: "Index hopping entre librairies de séquençage poolées", de: "Index Hopping zwischen gepoolten Sequenzier-Libraries" }
     valid: false
-    note: { en: "A sequencer artefact, where reads swap sample indices. Imaging-based data never go through library pooling." }
+    note:
+      en: "A sequencer artefact, where reads swap sample indices. Imaging-based data never go through library pooling."
+      fr: "Un artefact du séquenceur, où des reads échangent leurs index d'échantillon. Les données d'imagerie ne passent jamais par un pooling de librairies."
+      de: "Ein Sequenzierartefakt, bei dem Reads ihre Probenindizes tauschen. Imaging-basierte Daten durchlaufen nie ein Library-Pooling."
   - id: dissociation-stress
-    label: { en: "Dissociation-induced stress genes" }
+    label: { en: "Dissociation-induced stress genes", fr: "Gènes de stress induits par la dissociation", de: "Dissoziationsbedingte Stressgene" }
     valid: false
-    note: { en: "Enzymatic dissociation induces immediate-early genes in scRNA-seq. Sections are fixed in place, which is one reason to use spatial methods." }
+    note:
+      en: "Enzymatic dissociation induces immediate-early genes in scRNA-seq. Sections are fixed in place, which is one reason to use spatial methods."
+      fr: "La dissociation enzymatique induit des gènes de réponse précoce immédiate en scRNA-seq. Les coupes sont fixées en place, ce qui est une des raisons d'utiliser des méthodes spatiales."
+      de: "Enzymatische Dissoziation induziert bei scRNA-seq Immediate-Early-Gene. Schnitte sind an Ort und Stelle fixiert, ein Grund, räumliche Methoden zu nutzen."
   - id: spot-averaging
-    label: { en: "Several cells averaged in each 55 µm spot" }
+    label: { en: "Several cells averaged in each 55 µm spot", fr: "Plusieurs cellules moyennées dans chaque spot de 55 µm", de: "Mehrere Zellen pro 55-µm-Spot gemittelt" }
     valid: false
-    note: { en: "A resolution limit of standard spot arrays, solved by deconvolution. No segmentation is involved." }
+    note:
+      en: "A resolution limit of standard spot arrays, solved by deconvolution. No segmentation is involved."
+      fr: "Une limite de résolution des arrays à spots standard, résolue par la déconvolution. Aucune segmentation n'intervient."
+      de: "Eine Auflösungsgrenze klassischer Spot-Arrays, gelöst durch Dekonvolution. Segmentierung spielt dabei keine Rolle."
 reveal:
   en: "Segmentation turns transcripts or pixels into cells, and every boundary error moves molecules between cells: merged or split cells, nuclei-only masks, cells cut by the section plane, missed processes, and models that do not transfer to new tissues. Droplet, sequencer and dissociation artefacts belong to other technologies."
+  fr: "La segmentation transforme des transcrits ou des pixels en cellules, et chaque erreur de contour déplace des molécules d'une cellule à l'autre : cellules fusionnées ou scindées, masques limités aux noyaux, cellules coupées par le plan de section, prolongements manqués et modèles qui ne se transposent pas à de nouveaux tissus. Les artefacts de gouttelettes, de séquenceur et de dissociation relèvent d'autres technologies."
+  de: "Segmentierung macht aus Transkripten oder Pixeln Zellen, und jeder Grenzfehler verschiebt Moleküle zwischen Zellen: verschmolzene oder geteilte Zellen, reine Kernmasken, von der Schnittebene angeschnittene Zellen, verfehlte Fortsätze und Modelle, die sich nicht auf neue Gewebe übertragen lassen. Droplet-, Sequenzier- und Dissoziationsartefakte gehören zu anderen Technologien."
 sources:
   - kind: literature
     label: "Petukhov et al. (2022) Cell segmentation in imaging-based spatial transcriptomics (Baysor). Nat Biotechnol 40:345-354"
@@ -129,3 +169,6 @@ review:
     chapter ("cells represent a slice through a 3D system") and Atta et al. 2024 (cell volume
     normalisation used to account for partially imaged cells). Now 12 candidates: 7 valid,
     5 decoys. New DOI checked on Crossref.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

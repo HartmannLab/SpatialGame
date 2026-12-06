@@ -7,67 +7,114 @@ status: draft
 topics: [scale, cell-biology, microscopy]
 prompt:
   en: "Earthling eyes can make out things down to about a tenth of a millimetre. Which of these are too small to see without a microscope?"
+  fr: "Les yeux des Terriens distinguent des choses jusqu’à environ un dixième de millimètre. Lesquelles de ces choses sont trop petites pour être vues sans microscope ?"
+  de: "Die Augen der Erdlinge erkennen Dinge bis hinunter zu etwa einem Zehntelmillimeter. Was davon ist zu klein, um es ohne Mikroskop zu sehen?"
 candidates:
   - id: bacterium
-    label: { en: "A typical bacterium" }
+    label: { en: "A typical bacterium", fr: "Une bactérie ordinaire", de: "Ein typisches Bakterium" }
     valid: true
     tier: 1
-    note: { en: "A typical bacterium is about a thousandth of a millimetre long: a hundred times too small for your eyes. A few rare giant bacteria are big enough to see, but they're the exceptions." }
+    note:
+      en: "A typical bacterium is about a thousandth of a millimetre long: a hundred times too small for your eyes. A few rare giant bacteria are big enough to see, but they're the exceptions."
+      fr: "Une bactérie typique mesure environ un millième de millimètre : cent fois trop petite pour tes yeux. Quelques rares bactéries géantes sont assez grandes pour être vues, mais ce sont des exceptions."
+      de: "Ein typisches Bakterium ist ungefähr einen tausendstel Millimeter lang: hundertmal zu klein für deine Augen. Ein paar seltene Riesenbakterien sind groß genug, um sie zu sehen, aber das sind Ausnahmen."
   - id: flu-virus
-    label: { en: "A flu virus" }
+    label: { en: "A flu virus", fr: "Un virus de la grippe", de: "Ein Grippevirus" }
     valid: true
     tier: 1
-    note: { en: "Just under a ten-thousandth of a millimetre. Viruses are so small that you need an electron microscope to see their shape." }
+    note:
+      en: "Just under a ten-thousandth of a millimetre. Viruses are so small that you need an electron microscope to see their shape."
+      fr: "Un peu moins d’un dix-millième de millimètre. Les virus sont si petits qu’il faut un microscope électronique pour voir leur forme."
+      de: "Knapp einen zehntausendstel Millimeter groß. Viren sind so klein, dass man ein Elektronenmikroskop braucht, um ihre Form zu sehen."
   - id: red-blood-cell
-    label: { en: "A red blood cell" }
+    label: { en: "A red blood cell", fr: "Un globule rouge", de: "Ein rotes Blutkörperchen" }
     valid: true
     tier: 1
-    note: { en: "About 8 thousandths of a millimetre across: about 250 of them would fit across a pinhead." }
+    note:
+      en: "About 8 thousandths of a millimetre across: about 250 of them would fit across a pinhead."
+      fr: "Environ 8 millièmes de millimètre de large : on pourrait en aligner environ 250 sur une tête d’épingle."
+      de: "Etwa 8 tausendstel Millimeter breit: Rund 250 davon passen nebeneinander über einen Stecknadelkopf."
   - id: dna-molecule
-    label: { en: "One DNA molecule" }
+    label: { en: "One DNA molecule", fr: "Une seule molécule d’ADN", de: "Ein einzelnes DNA-Molekül" }
     valid: true
     tier: 2
-    note: { en: "It can be centimetres long, but it is only 2 millionths of a millimetre wide: far too thin to see." }
+    note:
+      en: "It can be centimetres long, but it is only 2 millionths of a millimetre wide: far too thin to see."
+      fr: "Elle peut mesurer plusieurs centimètres de long, mais seulement 2 millionièmes de millimètre de large : bien trop fine pour être vue."
+      de: "Es kann Zentimeter lang sein, ist aber nur 2 millionstel Millimeter breit: viel zu dünn, um es zu sehen."
   - id: capillary
-    label: { en: "A capillary (a kind of blood vessel)" }
+    label: { en: "A capillary (a kind of blood vessel)", fr: "Un capillaire (un type de vaisseau sanguin)", de: "Eine Kapillare (eine Art Blutgefäß)" }
     valid: true
     tier: 2
-    note: { en: "Capillaries are only 5 to 10 thousandths of a millimetre wide, just wide enough for a red blood cell to squeeze through. The veins you can see are much bigger." }
+    note:
+      en: "Capillaries are only 5 to 10 thousandths of a millimetre wide, just wide enough for a red blood cell to squeeze through. The veins you can see are much bigger."
+      fr: "Les capillaires ne font que 5 à 10 millièmes de millimètre de large, juste assez pour qu’un globule rouge s’y faufile. Les veines que tu peux voir sont bien plus grosses."
+      de: "Kapillaren sind nur 5 bis 10 tausendstel Millimeter breit, gerade breit genug, dass sich ein rotes Blutkörperchen hindurchzwängen kann. Die Venen, die du sehen kannst, sind viel größer."
   - id: ribosome
-    label: { en: "A ribosome" }
+    label: { en: "A ribosome", fr: "Un ribosome", de: "Ein Ribosom" }
     valid: true
     tier: 2
-    note: { en: "The cell's protein-making machine is about 20 to 30 millionths of a millimetre across. An ordinary light microscope can't make one out." }
+    note:
+      en: "The cell's protein-making machine is about 20 to 30 millionths of a millimetre across. An ordinary light microscope can't make one out."
+      fr: "La machine à fabriquer les protéines de la cellule mesure environ 20 à 30 millionièmes de millimètre. Un microscope optique ordinaire ne peut pas la distinguer."
+      de: "Die Proteinmaschine der Zelle ist etwa 20 bis 30 millionstel Millimeter groß. Ein normales Lichtmikroskop kann sie nicht erkennen."
   - id: nerve-fibre
-    label: { en: "A single nerve fibre running from your spine to your toe" }
+    label:
+      en: "A single nerve fibre running from your spine to your toe"
+      fr: "Une seule fibre nerveuse, de ta colonne vertébrale jusqu’à ton orteil"
+      de: "Eine einzelne Nervenfaser, die von deiner Wirbelsäule bis zum Zeh reicht"
     valid: true
     tier: 3
-    note: { en: "It can be about a metre long, but it is only 1 to 20 thousandths of a millimetre thick. The nerves you could see are bundles of many fibres." }
+    note:
+      en: "It can be about a metre long, but it is only 1 to 20 thousandths of a millimetre thick. The nerves you could see are bundles of many fibres."
+      fr: "Elle peut mesurer environ un mètre de long, mais seulement 1 à 20 millièmes de millimètre d’épaisseur. Les nerfs que tu pourrais voir sont des faisceaux de nombreuses fibres."
+      de: "Sie kann etwa einen Meter lang sein, ist aber nur 1 bis 20 tausendstel Millimeter dick. Die Nerven, die du sehen könntest, sind Bündel aus vielen Fasern."
   - id: moon
-    label: { en: "The Moon, seen from Earth" }
+    label: { en: "The Moon, seen from Earth", fr: "La Lune, vue de la Terre", de: "Der Mond, von der Erde aus gesehen" }
     valid: false
-    note: { en: "It looks small, but it's gigantic and easy to see on a clear night. We sometimes park our ship behind it!" }
+    note:
+      en: "It looks small, but it's gigantic and easy to see on a clear night. We sometimes park our ship behind it!"
+      fr: "Elle a l’air petite, mais elle est gigantesque et facile à voir par une nuit claire. Nous garons parfois notre vaisseau derrière !"
+      de: "Er sieht klein aus, ist aber riesig und in einer klaren Nacht leicht zu sehen. Manchmal parken wir unser Raumschiff dahinter!"
   - id: ant
-    label: { en: "An ant" }
+    label: { en: "An ant", fr: "Une fourmi", de: "Eine Ameise" }
     valid: false
-    note: { en: "Even small ants are easy to spot marching across the kitchen floor." }
+    note:
+      en: "Even small ants are easy to spot marching across the kitchen floor."
+      fr: "Même les petites fourmis se repèrent facilement quand elles défilent sur le sol de la cuisine."
+      de: "Selbst kleine Ameisen sieht man leicht, wenn sie über den Küchenboden marschieren."
   - id: salt-grain
-    label: { en: "A grain of table salt" }
+    label: { en: "A grain of table salt", fr: "Un grain de sel de table", de: "Ein Körnchen Speisesalz" }
     valid: false
-    note: { en: "Small, but you can see each grain sparkle on your plate." }
+    note:
+      en: "Small, but you can see each grain sparkle on your plate."
+      fr: "Petit, mais tu peux voir chaque grain briller dans ton assiette."
+      de: "Klein, aber du kannst jedes Körnchen auf deinem Teller glitzern sehen."
   - id: lymph-node
-    label: { en: "A lymph node" }
+    label: { en: "A lymph node", fr: "Un ganglion lymphatique", de: "Ein Lymphknoten" }
     valid: false
-    note: { en: "Lymph nodes are small, bean-shaped and usually up to 2.5 cm long: easy to see. Doctors can feel swollen ones in your neck when you're ill." }
+    note:
+      en: "Lymph nodes are small, bean-shaped and usually up to 2.5 cm long: easy to see. Doctors can feel swollen ones in your neck when you're ill."
+      fr: "Les ganglions lymphatiques sont petits, en forme de haricot, et mesurent en général jusqu’à 2,5 cm : faciles à voir. Les médecins peuvent sentir ceux qui ont gonflé dans ton cou quand tu es malade."
+      de: "Lymphknoten sind klein, bohnenförmig und meist bis zu 2,5 cm lang: leicht zu sehen. Wenn du krank bist, können Ärztinnen und Ärzte geschwollene Lymphknoten an deinem Hals ertasten."
   - id: dna-clump
-    label: { en: "A clump of DNA pulled out of strawberries" }
+    label: { en: "A clump of DNA pulled out of strawberries", fr: "Un amas d’ADN extrait de fraises", de: "Ein DNA-Klumpen aus Erdbeeren" }
     valid: false
-    note: { en: "In this classic school experiment, countless DNA strands clump together into white threads you can see. One molecule on its own stays invisible." }
+    note:
+      en: "In this classic school experiment, countless DNA strands clump together into white threads you can see. One molecule on its own stays invisible."
+      fr: "Dans cette expérience classique à l’école, d’innombrables brins d’ADN s’agglutinent en filaments blancs visibles. Une molécule seule reste invisible."
+      de: "Bei diesem klassischen Schulexperiment verklumpen unzählige DNA-Stränge zu weißen Fäden, die man sehen kann. Ein einzelnes Molekül bleibt unsichtbar."
 reveal:
   - speaker: noly
-    text: { en: "Germs, cells, even the DNA of a whole cell: all invisible to Earthling eyes! The biggest human cell by volume, the egg, is only just big enough to see." }
+    text:
+      en: "Germs, cells, even the DNA of a whole cell: all invisible to Earthling eyes! The biggest human cell by volume, the egg, is only just big enough to see."
+      fr: "Microbes, cellules, même l’ADN d’une cellule entière : tout ça est invisible pour les yeux des Terriens ! La plus grosse cellule humaine en volume, l’ovule, est tout juste assez grande pour être vue."
+      de: "Keime, Zellen, sogar die DNA einer ganzen Zelle: alles unsichtbar für Erdlingsaugen! Die größte menschliche Zelle nach Volumen, die Eizelle, ist gerade eben groß genug, um sie zu sehen."
   - speaker: lumma
-    text: { en: "That's why doctors look at blood and tissue under microscopes to spot infections and sick cells. Spatial omics zooms further still, down to molecules, and keeps track of where each one sits." }
+    text:
+      en: "That's why doctors look at blood and tissue under microscopes to spot infections and sick cells. Spatial omics zooms further still, down to molecules, and keeps track of where each one sits."
+      fr: "C’est pour ça que les médecins observent le sang et les tissus au microscope, pour repérer les infections et les cellules malades. L’omique spatiale zoome encore plus loin, jusqu’aux molécules, et retient où chacune se trouve."
+      de: "Deshalb untersuchen Ärztinnen und Ärzte Blut und Gewebe unter dem Mikroskop, um Infektionen und kranke Zellen zu finden. Räumliche Omik zoomt noch weiter hinein, bis zu den Molekülen, und merkt sich, wo jedes einzelne sitzt."
 sources:
   - kind: textbook
     label: "OpenStax Biology 2e, section 4.2: Prokaryotic cells, Figure 4.6 (relative sizes: the naked eye is used for things 100 µm and up; bacteria and mitochondria are about 1 µm; a flu virus is just under 100 nm; light microscopes from about 100 nm)"
@@ -146,3 +193,6 @@ review:
     uses the SEER figure only ("usually up to 2.5 cm"); (4) nits: "A typical bacterium", with the
     rare giants mentioned (Volland et al. 2022); ribosome note "An ordinary light microscope can't
     make one out"; reveal "the biggest human cell by volume". Tiers now: T1 3, T2 3, T3 1.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

@@ -1,0 +1,13 @@
+# Review status of the translations that are not tied to a round: the interface strings (src/i18n/<lang>.json,
+# including the intro dialogue), the scale ladder (content/scale-ladder.yaml) and the credits screen.
+# Each round file has its own `translations:` block. Like rounds, translations are drafted by Claude and only a
+# group member who speaks the language marks them `reviewed`. Release builds only offer languages whose
+# interface is reviewed, and drop every unreviewed translation (English is shown instead).
+fr:
+  status: draft
+  translated_by: Claude
+  reviewed_by: []
+de:
+  status: draft
+  translated_by: Claude
+  reviewed_by: []

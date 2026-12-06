@@ -7,67 +7,111 @@ status: draft
 topics: [genes, dna, cell-biology]
 prompt:
   en: "A gene is a recipe written in DNA. Which of these steps help your cells turn that recipe into a working protein?"
+  fr: "Un gène est une recette écrite dans l'ADN. Parmi ces étapes, lesquelles aident tes cellules à transformer cette recette en une protéine qui fonctionne ?"
+  de: "Ein Gen ist ein Rezept, geschrieben in DNA. Welche dieser Schritte helfen deinen Zellen, aus dem Rezept ein funktionierendes Protein zu machen?"
 candidates:
   - id: working-copy
-    label: { en: "Making a working copy of the gene" }
+    label: { en: "Making a working copy of the gene", fr: "Faire une copie de travail du gène", de: "Eine Arbeitskopie des Gens anfertigen" }
     valid: true
     tier: 1
-    note: { en: "The copy is made of RNA, DNA's close cousin. The original gene stays safe in the nucleus, like a precious cookbook that never leaves the library." }
+    note:
+      en: "The copy is made of RNA, DNA's close cousin. The original gene stays safe in the nucleus, like a precious cookbook that never leaves the library."
+      fr: "La copie est faite d'ARN, le proche cousin de l'ADN. Le gène original reste à l'abri dans le noyau, comme un précieux livre de recettes qui ne quitte jamais la bibliothèque."
+      de: "Die Kopie besteht aus RNA, einer nahen Verwandten der DNA. Das Original-Gen bleibt sicher im Zellkern, wie ein kostbares Kochbuch, das nie die Bibliothek verlässt."
   - id: building-blocks
-    label: { en: "Joining building blocks into a long chain" }
+    label: { en: "Joining building blocks into a long chain", fr: "Assembler des briques en une longue chaîne", de: "Bausteine zu einer langen Kette verbinden" }
     valid: true
     tier: 1
-    note: { en: "A protein is a chain of building blocks called amino acids. The gene's recipe says which one comes next." }
+    note:
+      en: "A protein is a chain of building blocks called amino acids. The gene's recipe says which one comes next."
+      fr: "Une protéine est une chaîne de briques appelées acides aminés. La recette du gène dit laquelle vient ensuite."
+      de: "Ein Protein ist eine Kette aus Bausteinen, den Aminosäuren. Das Rezept des Gens sagt, welche als Nächste kommt."
   - id: leave-nucleus
-    label: { en: "Sending the copy out of the nucleus" }
+    label: { en: "Sending the copy out of the nucleus", fr: "Envoyer la copie hors du noyau", de: "Die Kopie aus dem Zellkern schicken" }
     valid: true
     tier: 2
-    note: { en: "The RNA copy (messenger RNA) leaves the nucleus through tiny pores and travels to where proteins are built." }
+    note:
+      en: "The RNA copy (messenger RNA) leaves the nucleus through tiny pores and travels to where proteins are built."
+      fr: "La copie d'ARN (l'ARN messager) sort du noyau par de minuscules pores et voyage jusqu'à l'endroit où les protéines sont fabriquées."
+      de: "Die RNA-Kopie (Boten-RNA) verlässt den Zellkern durch winzige Poren und reist dorthin, wo Proteine gebaut werden."
   - id: ribosomes
-    label: { en: "Tiny machines called ribosomes reading the copy" }
+    label: { en: "Tiny machines called ribosomes reading the copy", fr: "De minuscules machines, les ribosomes, qui lisent la copie", de: "Winzige Maschinen namens Ribosomen lesen die Kopie" }
     valid: true
     tier: 2
-    note: { en: "Ribosomes read the RNA copy three letters at a time. Most three-letter 'words' stand for one building block, and a few mean 'stop'." }
+    note:
+      en: "Ribosomes read the RNA copy three letters at a time. Most three-letter 'words' stand for one building block, and a few mean 'stop'."
+      fr: "Les ribosomes lisent la copie d'ARN trois lettres à la fois. La plupart des « mots » de trois lettres désignent une brique, et quelques-uns veulent dire « stop »."
+      de: "Ribosomen lesen die RNA-Kopie drei Buchstaben auf einmal. Die meisten „Wörter“ aus drei Buchstaben stehen für einen Baustein, und ein paar bedeuten „Stopp“."
   - id: folding
-    label: { en: "Folding the chain into its working shape" }
+    label: { en: "Folding the chain into its working shape", fr: "Replier la chaîne dans sa forme active", de: "Die Kette in ihre funktionierende Form falten" }
     valid: true
     tier: 2
-    note: { en: "A protein's job depends on its 3D shape. Some proteins get help from 'chaperone' proteins to fold just right." }
+    note:
+      en: "A protein's job depends on its 3D shape. Some proteins get help from 'chaperone' proteins to fold just right."
+      fr: "Le travail d'une protéine dépend de sa forme en 3D. Certaines protéines se font aider par des protéines « chaperons » pour se plier juste comme il faut."
+      de: "Die Aufgabe eines Proteins hängt von seiner 3D-Form ab. Manche Proteine bekommen Hilfe von „Chaperon“-Proteinen, um sich genau richtig zu falten."
   - id: splicing
-    label: { en: "Snipping out bits of the copy that aren't needed" }
+    label: { en: "Snipping out bits of the copy that aren't needed", fr: "Couper les morceaux inutiles de la copie", de: "Unnötige Stücke aus der Kopie herausschneiden" }
     valid: true
     tier: 3
-    note: { en: "Most of your genes contain stretches (introns) that are cut out of the RNA copy while it is still in the nucleus. This is called splicing." }
+    note:
+      en: "Most of your genes contain stretches (introns) that are cut out of the RNA copy while it is still in the nucleus. This is called splicing."
+      fr: "La plupart de tes gènes contiennent des passages (les introns) qui sont coupés de la copie d'ARN pendant qu'elle est encore dans le noyau. C'est ce qu'on appelle l'épissage."
+      de: "Die meisten deiner Gene enthalten Abschnitte (Introns), die aus der RNA-Kopie herausgeschnitten werden, solange sie noch im Zellkern ist. Das nennt man Spleißen."
   - id: adapters
-    label: { en: "Adapter molecules bringing each building block" }
+    label: { en: "Adapter molecules bringing each building block", fr: "Des molécules adaptatrices qui apportent chaque brique", de: "Adapter-Moleküle bringen jeden Baustein" }
     valid: true
     tier: 3
-    note: { en: "Transfer RNAs match each three-letter word of the copy to the right amino acid and carry it to the ribosome." }
+    note:
+      en: "Transfer RNAs match each three-letter word of the copy to the right amino acid and carry it to the ribosome."
+      fr: "Les ARN de transfert associent chaque mot de trois lettres de la copie au bon acide aminé et l'apportent au ribosome."
+      de: "Transfer-RNAs ordnen jedem Drei-Buchstaben-Wort der Kopie die richtige Aminosäure zu und bringen sie zum Ribosom."
   - id: french
-    label: { en: "Translating it into French" }
+    label: { en: "Translating it into French", fr: "La traduire en français", de: "Das Rezept ins Französische übersetzen" }
     valid: false
-    note: { en: "Ha! The real step is called 'translation', but it turns RNA language into protein language, not English into French." }
+    note:
+      en: "Ha! The real step is called 'translation', but it turns RNA language into protein language, not English into French."
+      fr: "Ha ! La vraie étape s'appelle bien la « traduction », mais elle fait passer de la langue de l'ARN à celle des protéines, pas de l'anglais au français."
+      de: "Ha! Der echte Schritt heißt „Translation“, also Übersetzung, aber er übersetzt die Sprache der RNA in die Sprache der Proteine, nicht Deutsch ins Französische."
   - id: full-moon
-    label: { en: "Waiting for a full moon" }
+    label: { en: "Waiting for a full moon", fr: "Attendre la pleine lune", de: "Auf Vollmond warten" }
     valid: false
-    note: { en: "Your cells make proteins day and night, whatever the Moon is doing." }
+    note:
+      en: "Your cells make proteins day and night, whatever the Moon is doing."
+      fr: "Tes cellules fabriquent des protéines jour et nuit, quoi que fasse la Lune."
+      de: "Deine Zellen bauen Tag und Nacht Proteine, ganz egal, was der Mond gerade macht."
   - id: dna-itself
-    label: { en: "Turning the gene's DNA itself into protein" }
+    label: { en: "Turning the gene's DNA itself into protein", fr: "Transformer l'ADN du gène lui-même en protéine", de: "Die DNA des Gens selbst in Protein verwandeln" }
     valid: false
-    note: { en: "The DNA is never used up. The cell works from copies, so one gene can be used again and again." }
+    note:
+      en: "The DNA is never used up. The cell works from copies, so one gene can be used again and again."
+      fr: "L'ADN n'est jamais consommé. La cellule travaille à partir de copies, alors un même gène peut servir encore et encore."
+      de: "Die DNA wird nie verbraucht. Die Zelle arbeitet mit Kopien, deshalb kann ein Gen immer wieder benutzt werden."
   - id: food-proteins
-    label: { en: "Using proteins from food as they are" }
+    label: { en: "Using proteins from food as they are", fr: "Utiliser telles quelles les protéines des aliments", de: "Proteine aus der Nahrung unverändert verwenden" }
     valid: false
-    note: { en: "Your gut breaks the proteins in food down into single building blocks first. Your cells then build their own proteins from them." }
+    note:
+      en: "Your gut breaks the proteins in food down into single building blocks first. Your cells then build their own proteins from them."
+      fr: "Ton intestin découpe d'abord les protéines des aliments en briques individuelles. Tes cellules s'en servent ensuite pour construire leurs propres protéines."
+      de: "Dein Darm zerlegt die Proteine aus der Nahrung zuerst in einzelne Bausteine. Daraus bauen deine Zellen dann ihre eigenen Proteine."
   - id: sunlight
-    label: { en: "Catching sunlight to power the copying" }
+    label: { en: "Catching sunlight to power the copying", fr: "Capter la lumière du soleil pour faire tourner la copie", de: "Sonnenlicht einfangen, um das Kopieren anzutreiben" }
     valid: false
-    note: { en: "That's how plants make their sugar. Your cells power protein-making with energy from food." }
+    note:
+      en: "That's how plants make their sugar. Your cells power protein-making with energy from food."
+      fr: "C'est comme ça que les plantes fabriquent leur sucre. Tes cellules, elles, fabriquent leurs protéines avec l'énergie des aliments."
+      de: "So machen Pflanzen ihren Zucker. Deine Zellen treiben den Proteinbau mit Energie aus der Nahrung an."
 reveal:
   - speaker: noly
-    text: { en: "DNA to RNA to protein: Earthling cells never cook straight from the cookbook, they work from copies! Spatial omics reads those RNA copies right where they sit, to see which recipes each cell is cooking." }
+    text:
+      en: "DNA to RNA to protein: Earthling cells never cook straight from the cookbook, they work from copies! Spatial omics reads those RNA copies right where they sit, to see which recipes each cell is cooking."
+      fr: "De l'ADN à l'ARN, puis à la protéine : les cellules terriennes ne cuisinent jamais directement dans le livre de recettes, elles travaillent avec des copies ! L'omique spatiale lit ces copies d'ARN là où elles se trouvent, pour voir quelles recettes chaque cellule est en train de cuisiner."
+      de: "Von DNA zu RNA zu Protein: Erdlingszellen kochen nie direkt aus dem Kochbuch, sie arbeiten mit Kopien! Die räumliche Omik liest diese RNA-Kopien genau dort, wo sie liegen, um zu sehen, welche Rezepte jede Zelle gerade kocht."
   - speaker: lumma
-    text: { en: "mRNA vaccines borrow this very kitchen: they hand cells a copy of the recipe for a harmless piece of a virus, so the immune system can practise on it." }
+    text:
+      en: "mRNA vaccines borrow this very kitchen: they hand cells a copy of the recipe for a harmless piece of a virus, so the immune system can practise on it."
+      fr: "Les vaccins à ARN messager empruntent justement cette cuisine : ils donnent aux cellules une copie de la recette d'un morceau inoffensif de virus, pour que le système immunitaire puisse s'entraîner dessus."
+      de: "mRNA-Impfstoffe leihen sich genau diese Küche: Sie geben den Zellen eine Kopie des Rezepts für ein harmloses Stück eines Virus, damit das Immunsystem daran üben kann."
 sources:
   - kind: website
     label: "MedlinePlus Genetics (NIH): How do genes direct the production of proteins? (transcription into RNA in the nucleus; mRNA carries the message out of the nucleus; ribosomes read it in the cytoplasm; codons of three nucleotides; tRNA assembles the protein one amino acid at a time; stop codons). Updated 2021-03-26"
@@ -112,3 +156,6 @@ review:
     Round 8 fact-check (2026-12-05): nits only. The splicing note now says "Most of your genes
     contain stretches (introns)" (nearly all human protein-coding genes have introns), and the
     food decoy label is now "Using proteins from food as they are" (clearer than "ready-made").
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

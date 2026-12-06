@@ -7,65 +7,105 @@ status: draft
 topics: [cell-communication, immunology, computational-methods]
 prompt:
   en: "Which of these are genuine ligand–receptor pairs (ligand – receptor)?"
+  fr: "Lesquelles de ces paires sont de vraies paires ligand–récepteur (ligand – récepteur) ?"
+  de: "Welche davon sind echte Ligand-Rezeptor-Paare (Ligand – Rezeptor)?"
 candidates:
   - id: pdl1-pd1
-    label: { en: "PD-L1 – PD-1" }
+    label: { en: "PD-L1 – PD-1", fr: "PD-L1 – PD-1", de: "PD-L1 – PD-1" }
     valid: true
     tier: 1
-    note: { en: "CD274 on tumour and myeloid cells engages PDCD1 on T cells: the checkpoint targeted by anti-PD-1/PD-L1 therapy (Freeman et al. 2000)." }
+    note:
+      en: "CD274 on tumour and myeloid cells engages PDCD1 on T cells: the checkpoint targeted by anti-PD-1/PD-L1 therapy (Freeman et al. 2000)."
+      fr: "CD274, sur les cellules tumorales et myéloïdes, engage PDCD1 sur les lymphocytes T : le point de contrôle ciblé par les thérapies anti-PD-1/PD-L1 (Freeman et al. 2000)."
+      de: "CD274 auf Tumor- und myeloischen Zellen bindet PDCD1 auf T-Zellen: der Checkpoint, auf den die Anti-PD-1/PD-L1-Therapie zielt (Freeman et al. 2000)."
   - id: cxcl12-cxcr4
-    label: { en: "CXCL12 – CXCR4" }
+    label: { en: "CXCL12 – CXCR4", fr: "CXCL12 – CXCR4", de: "CXCL12 – CXCR4" }
     valid: true
     tier: 1
-    note: { en: "SDF-1 and its receptor: homing to bone marrow niches and a classic stromal–immune axis. CXCL12 also binds ACKR3 (CXCR7)." }
+    note:
+      en: "SDF-1 and its receptor: homing to bone marrow niches and a classic stromal–immune axis. CXCL12 also binds ACKR3 (CXCR7)."
+      fr: "SDF-1 et son récepteur : le homing vers les niches de la moelle osseuse et un axe stroma–immunité classique. CXCL12 se lie aussi à ACKR3 (CXCR7)."
+      de: "SDF-1 und sein Rezeptor: Homing in Knochenmarknischen und eine klassische Achse zwischen Stroma und Immunzellen. CXCL12 bindet auch ACKR3 (CXCR7)."
   - id: cd86-cd28
-    label: { en: "CD86 – CD28" }
+    label: { en: "CD86 – CD28", fr: "CD86 – CD28", de: "CD86 – CD28" }
     valid: true
     tier: 2
-    note: { en: "B7-2 on antigen-presenting cells co-stimulates T cells through CD28; CTLA-4 competes for the same ligands." }
+    note:
+      en: "B7-2 on antigen-presenting cells co-stimulates T cells through CD28; CTLA-4 competes for the same ligands."
+      fr: "B7-2, sur les cellules présentatrices d'antigène, co-stimule les lymphocytes T via CD28 ; CTLA-4 entre en compétition pour les mêmes ligands."
+      de: "B7-2 auf antigenpräsentierenden Zellen kostimuliert T-Zellen über CD28; CTLA-4 konkurriert um dieselben Liganden."
   - id: ccl21-ccr7
-    label: { en: "CCL21 – CCR7" }
+    label: { en: "CCL21 – CCR7", fr: "CCL21 – CCR7", de: "CCL21 – CCR7" }
     valid: true
     tier: 2
-    note: { en: "CCL19 and CCL21 bring CCR7+ T cells and dendritic cells into lymph node T-cell zones and tertiary lymphoid structures." }
+    note:
+      en: "CCL19 and CCL21 bring CCR7+ T cells and dendritic cells into lymph node T-cell zones and tertiary lymphoid structures."
+      fr: "CCL19 et CCL21 attirent les lymphocytes T et les cellules dendritiques CCR7+ dans les zones T des ganglions lymphatiques et dans les structures lymphoïdes tertiaires."
+      de: "CCL19 und CCL21 locken CCR7+ T-Zellen und dendritische Zellen in die T-Zell-Zonen der Lymphknoten und in tertiäre lymphatische Strukturen."
   - id: cxcl13-cxcr5
-    label: { en: "CXCL13 – CXCR5" }
+    label: { en: "CXCL13 – CXCR5", fr: "CXCL13 – CXCR5", de: "CXCL13 – CXCR5" }
     valid: true
     tier: 2
-    note: { en: "Organises B-cell follicles and attracts Tfh cells; CXCL13 is a common TLS marker in spatial studies." }
+    note:
+      en: "Organises B-cell follicles and attracts Tfh cells; CXCL13 is a common TLS marker in spatial studies."
+      fr: "Organise les follicules B et attire les cellules Tfh ; CXCL13 est un marqueur courant des TLS dans les études spatiales."
+      de: "Organisiert B-Zell-Follikel und lockt Tfh-Zellen an; CXCL13 ist in räumlichen Studien ein gängiger TLS-Marker."
   - id: cd47-sirpa
-    label: { en: "CD47 – SIRPα" }
+    label: { en: "CD47 – SIRPα", fr: "CD47 – SIRPα", de: "CD47 – SIRPα" }
     valid: true
     tier: 2
-    note: { en: "The 'don't eat me' signal: CD47 on target cells inhibits phagocytosis by SIRPα+ macrophages." }
+    note:
+      en: "The 'don't eat me' signal: CD47 on target cells inhibits phagocytosis by SIRPα+ macrophages."
+      fr: "Le signal « ne me mange pas » : CD47, sur les cellules cibles, inhibe la phagocytose par les macrophages SIRPα+."
+      de: "Das „Friss mich nicht“-Signal: CD47 auf Zielzellen hemmt die Phagozytose durch SIRPα+ Makrophagen."
   - id: mif-cd74
-    label: { en: "MIF – CD74" }
+    label: { en: "MIF – CD74", fr: "MIF – CD74", de: "MIF – CD74" }
     valid: true
     tier: 3
-    note: { en: "MIF binds CD74 (Leng et al. 2003), which signals with CD44 (Shi et al. 2006): one of the most frequent hits in communication analyses." }
+    note:
+      en: "MIF binds CD74 (Leng et al. 2003), which signals with CD44 (Shi et al. 2006): one of the most frequent hits in communication analyses."
+      fr: "MIF se lie à CD74 (Leng et al. 2003), qui signale avec CD44 (Shi et al. 2006) : l'un des résultats les plus fréquents des analyses de communication."
+      de: "MIF bindet CD74 (Leng et al. 2003), das zusammen mit CD44 signalisiert (Shi et al. 2006): einer der häufigsten Treffer in Kommunikationsanalysen."
   - id: spp1-cd44
-    label: { en: "SPP1 – CD44" }
+    label: { en: "SPP1 – CD44", fr: "SPP1 – CD44", de: "SPP1 – CD44" }
     valid: true
     tier: 3
-    note: { en: "Osteopontin binds CD44 (Weber et al. 1996) as well as integrins; SPP1+ macrophage signalling is a recurring theme in tumours and fibrosis." }
+    note:
+      en: "Osteopontin binds CD44 (Weber et al. 1996) as well as integrins; SPP1+ macrophage signalling is a recurring theme in tumours and fibrosis."
+      fr: "L'ostéopontine se lie à CD44 (Weber et al. 1996) ainsi qu'à des intégrines ; la signalisation des macrophages SPP1+ est un thème récurrent dans les tumeurs et la fibrose."
+      de: "Osteopontin bindet CD44 (Weber et al. 1996) sowie Integrine; Signale von SPP1+ Makrophagen sind ein wiederkehrendes Thema bei Tumoren und Fibrose."
   - id: pdl1-ctla4
-    label: { en: "PD-L1 – CTLA-4" }
+    label: { en: "PD-L1 – CTLA-4", fr: "PD-L1 – CTLA-4", de: "PD-L1 – CTLA-4" }
     valid: false
-    note: { en: "Mismatched checkpoints: CTLA-4 binds CD80 and CD86. PD-L1 binds PD-1 (and CD80)." }
+    note:
+      en: "Mismatched checkpoints: CTLA-4 binds CD80 and CD86. PD-L1 binds PD-1 (and CD80)."
+      fr: "Checkpoints mal appariés : CTLA-4 se lie à CD80 et CD86. PD-L1 se lie à PD-1 (et à CD80)."
+      de: "Falsch kombinierte Checkpoints: CTLA-4 bindet CD80 und CD86. PD-L1 bindet PD-1 (und CD80)."
   - id: csf1-kit
-    label: { en: "CSF1 – KIT" }
+    label: { en: "CSF1 – KIT", fr: "CSF1 – KIT", de: "CSF1 – KIT" }
     valid: false
-    note: { en: "Related receptor family, wrong partner: CSF1 (M-CSF) binds CSF1R; KIT binds stem cell factor (KITLG)." }
+    note:
+      en: "Related receptor family, wrong partner: CSF1 (M-CSF) binds CSF1R; KIT binds stem cell factor (KITLG)."
+      fr: "Famille de récepteurs apparentée, mauvais partenaire : CSF1 (M-CSF) se lie à CSF1R ; KIT se lie au facteur de cellules souches (KITLG)."
+      de: "Verwandte Rezeptorfamilie, falscher Partner: CSF1 (M-CSF) bindet CSF1R; KIT bindet den Stammzellfaktor (KITLG)."
   - id: vegfa-egfr
-    label: { en: "VEGFA – EGFR" }
+    label: { en: "VEGFA – EGFR", fr: "VEGFA – EGFR", de: "VEGFA – EGFR" }
     valid: false
-    note: { en: "VEGF-A binds VEGFR1, VEGFR2 (KDR) and neuropilins. EGFR binds EGF, TGF-α and other EGF-family ligands." }
+    note:
+      en: "VEGF-A binds VEGFR1, VEGFR2 (KDR) and neuropilins. EGFR binds EGF, TGF-α and other EGF-family ligands."
+      fr: "VEGF-A se lie à VEGFR1, VEGFR2 (KDR) et aux neuropilines. EGFR se lie à l'EGF, au TGF-α et à d'autres ligands de la famille de l'EGF."
+      de: "VEGF-A bindet VEGFR1, VEGFR2 (KDR) und Neuropiline. EGFR bindet EGF, TGF-α und weitere Liganden der EGF-Familie."
   - id: cxcl12-cxcr5
-    label: { en: "CXCL12 – CXCR5" }
+    label: { en: "CXCL12 – CXCR5", fr: "CXCL12 – CXCR5", de: "CXCL12 – CXCR5" }
     valid: false
-    note: { en: "CXCR5's only known chemokine ligand is CXCL13. CXCL12 binds CXCR4 and ACKR3." }
+    note:
+      en: "CXCR5's only known chemokine ligand is CXCL13. CXCL12 binds CXCR4 and ACKR3."
+      fr: "Le seul ligand chimiokine connu de CXCR5 est CXCL13. CXCL12 se lie à CXCR4 et ACKR3."
+      de: "Der einzige bekannte Chemokin-Ligand von CXCR5 ist CXCL13. CXCL12 bindet CXCR4 und ACKR3."
 reveal:
   en: "Ligand–receptor inference (CellPhoneDB, CellChat and the like) is only as good as its curated pairs. The well-known axes in tissue maps include checkpoints (PD-L1–PD-1, CD80/86–CD28), homing chemokines (CXCL12–CXCR4, CCL19/21–CCR7, CXCL13–CXCR5) and myeloid signals (CD47–SIRPα, MIF–CD74, SPP1–CD44). Look-alike names do not imply binding."
+  fr: "L'inférence ligand–récepteur (CellPhoneDB, CellChat, etc.) ne vaut que ce que valent ses paires curées. Parmi les axes bien connus des cartes tissulaires : les checkpoints (PD-L1–PD-1, CD80/86–CD28), les chimiokines de homing (CXCL12–CXCR4, CCL19/21–CCR7, CXCL13–CXCR5) et les signaux myéloïdes (CD47–SIRPα, MIF–CD74, SPP1–CD44). Des noms qui se ressemblent n'impliquent pas une liaison."
+  de: "Ligand-Rezeptor-Inferenz (CellPhoneDB, CellChat und Co.) ist nur so gut wie ihre kuratierten Paare. Zu den bekannten Achsen in Gewebekarten gehören Checkpoints (PD-L1–PD-1, CD80/86–CD28), Homing-Chemokine (CXCL12–CXCR4, CCL19/21–CCR7, CXCL13–CXCR5) und myeloische Signale (CD47–SIRPα, MIF–CD74, SPP1–CD44). Ähnliche Namen bedeuten keine Bindung."
 sources:
   - kind: literature
     label: "Freeman et al. (2000) Engagement of the PD-1 immunoinhibitory receptor by a novel B7 family member leads to negative regulation of lymphocyte activation. J Exp Med 192:1027-1034"
@@ -141,3 +181,6 @@ review:
     2003) from signalling (CD74 with CD44, Shi et al. 2006, added to sources and checked on
     Crossref). CD86–CD28 moved to tier 2 (nit: co-stimulation is textbook immunology but less
     present in spatial papers than PD-L1–PD-1 or CXCL12–CXCR4). Tiers now 2×1, 4×2, 2×3.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

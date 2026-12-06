@@ -7,8 +7,12 @@ status: draft
 topics: [genes, mitochondria, quality-control]
 prompt:
   en: "Name as many genes of the human mitochondrial genome as you can."
+  fr: "Cite autant de gènes du génome mitochondrial humain que possible."
+  de: "Nenne so viele Gene des menschlichen Mitochondriengenoms wie möglich."
 prompt_note:
   en: "(source: HGNC)"
+  fr: "(source : HGNC)"
+  de: "(Quelle: HGNC)"
 time_limit_s: 45
 multi: true
 answers:
@@ -16,18 +20,31 @@ answers:
   - canonical: "MT-CO1"
     aliases: ["COX1", "COI", "COXI", "CO1", "cytochrome c oxidase I", "cytochrome c oxidase subunit 1"]
     tier: 1
-    note: { en: "Complex IV core subunit, and the classic DNA barcode for telling animal species apart." }
+    note:
+      en: "Complex IV core subunit, and the classic DNA barcode for telling animal species apart."
+      fr: "Sous-unité centrale du complexe IV, et le code-barres ADN classique pour distinguer les espèces animales."
+      de: "Kernuntereinheit von Komplex IV und der klassische DNA-Barcode zur Unterscheidung von Tierarten."
+    names: { fr: ["MT-CO1", "cytochrome c oxydase I", "sous-unité 1 de la cytochrome c oxydase"], de: ["MT-CO1", "Cytochrom-c-Oxidase I", "Cytochrom-c-Oxidase-Untereinheit 1"] }
   - canonical: "MT-CO2"
     aliases: ["COX2", "COII", "COXII", "CO2", "cytochrome c oxidase II", "cytochrome c oxidase subunit 2"]
     tier: 1
-    note: { en: "Complex IV subunit. Not to be confused with PTGS2, the cyclooxygenase also nicknamed COX2." }
+    note:
+      en: "Complex IV subunit. Not to be confused with PTGS2, the cyclooxygenase also nicknamed COX2."
+      fr: "Sous-unité du complexe IV. À ne pas confondre avec PTGS2, la cyclooxygénase également surnommée COX2."
+      de: "Untereinheit von Komplex IV. Nicht zu verwechseln mit PTGS2, der Cyclooxygenase, die ebenfalls COX2 genannt wird."
+    names: { fr: ["MT-CO2", "cytochrome c oxydase II", "sous-unité 2 de la cytochrome c oxydase"], de: ["MT-CO2", "Cytochrom-c-Oxidase II", "Cytochrom-c-Oxidase-Untereinheit 2"] }
   - canonical: "MT-CO3"
     aliases: ["COX3", "COIII", "COXIII", "CO3", "cytochrome c oxidase III", "cytochrome c oxidase subunit 3"]
     tier: 1
+    names: { fr: ["MT-CO3", "cytochrome c oxydase III", "sous-unité 3 de la cytochrome c oxydase"], de: ["MT-CO3", "Cytochrom-c-Oxidase III", "Cytochrom-c-Oxidase-Untereinheit 3"] }
   - canonical: "MT-CYB"
     aliases: ["CYTB", "COB", "UQCR3", "cytochrome b", "cyt b"]
     tier: 1
-    note: { en: "The only mitochondrially encoded subunit of complex III, and a favourite marker in phylogenetics." }
+    note:
+      en: "The only mitochondrially encoded subunit of complex III, and a favourite marker in phylogenetics."
+      fr: "La seule sous-unité du complexe III codée par le génome mitochondrial, et un marqueur prisé en phylogénétique."
+      de: "Die einzige mitochondrial codierte Untereinheit von Komplex III und ein beliebter Marker in der Phylogenetik."
+    names: { de: ["MT-CYB", "Cytochrom b"] }
   - canonical: "MT-ATP6"
     aliases: ["ATP6", "ATPase 6", "Su6m"]
     tier: 1
@@ -37,7 +54,10 @@ answers:
   - canonical: "MT-ATP8"
     aliases: ["ATP8", "ATPase 8", "A6L", "URFA6L"]
     tier: 2
-    note: { en: "Its reading frame overlaps MT-ATP6 by a few dozen bases." }
+    note:
+      en: "Its reading frame overlaps MT-ATP6 by a few dozen bases."
+      fr: "Son cadre de lecture chevauche celui de MT-ATP6 sur quelques dizaines de bases."
+      de: "Sein Leserahmen überlappt mit dem von MT-ATP6 um einige Dutzend Basen."
   - canonical: "MT-ND2"
     aliases: ["ND2", "NAD2"]
     tier: 2
@@ -47,7 +67,10 @@ answers:
   - canonical: "MT-ND4"
     aliases: ["ND4", "NAD4"]
     tier: 2
-    note: { en: "The m.11778G>A variant in this gene is the most common cause of Leber hereditary optic neuropathy." }
+    note:
+      en: "The m.11778G>A variant in this gene is the most common cause of Leber hereditary optic neuropathy."
+      fr: "Le variant m.11778G>A de ce gène est la cause la plus fréquente de la neuropathie optique héréditaire de Leber."
+      de: "Die Variante m.11778G>A in diesem Gen ist die häufigste Ursache der Leberschen hereditären Optikusneuropathie."
   - canonical: "MT-ND4L"
     aliases: ["ND4L", "NAD4L"]
     tier: 2
@@ -57,139 +80,228 @@ answers:
   - canonical: "MT-ND6"
     aliases: ["ND6", "NAD6"]
     tier: 2
-    note: { en: "The only protein-coding gene on the light strand." }
+    note: { en: "The only protein-coding gene on the light strand.", fr: "Le seul gène codant une protéine situé sur le brin léger.", de: "Das einzige proteincodierende Gen auf dem leichten Strang." }
   # --- 2 rRNA genes ---
   - canonical: "MT-RNR1"
     aliases: ["12S rRNA", "12S", "RNR1", "12S ribosomal RNA", "MOTS-c"]
     tier: 2
-    note: { en: "12S rRNA. It also hides the short ORF for the micropeptide MOTS-c." }
+    note:
+      en: "12S rRNA. It also hides the short ORF for the micropeptide MOTS-c."
+      fr: "L'ARNr 12S. Il cache aussi le court ORF du micropeptide MOTS-c."
+      de: "12S-rRNA. Im Gen steckt außerdem der kurze ORF des Mikropeptids MOTS-c."
+    names: { fr: ["MT-RNR1", "ARNr 12S", "ARN ribosomique 12S"] }
   - canonical: "MT-RNR2"
     aliases: ["16S rRNA", "16S", "RNR2", "16S ribosomal RNA", "humanin"]
     tier: 2
-    note: { en: "16S rRNA. It also hides the short ORF for the micropeptide humanin." }
+    note:
+      en: "16S rRNA. It also hides the short ORF for the micropeptide humanin."
+      fr: "L'ARNr 16S. Il cache aussi le court ORF du micropeptide humanine."
+      de: "16S-rRNA. Im Gen steckt außerdem der kurze ORF des Mikropeptids Humanin."
+    names: { fr: ["MT-RNR2", "ARNr 16S", "ARN ribosomique 16S"] }
   # --- 22 tRNA genes ---
   - canonical: "MT-TF"
     aliases: ["tRNA-Phe", "trnF", "TRNF", "mt-tRNA-Phe"]
     tier: 3
+    names: { fr: ["MT-TF", "ARNt-Phe"] }
   - canonical: "MT-TV"
     aliases: ["tRNA-Val", "trnV", "TRNV", "mt-tRNA-Val"]
     tier: 3
+    names: { fr: ["MT-TV", "ARNt-Val"] }
   - canonical: "MT-TL1"
     aliases: ["tRNA-Leu(UUR)", "tRNA-Leu (UUA/G)", "tRNA-Leu1", "TRNL1", "trnL1", "mt-tRNA-Leu(UUR)"]
     tier: 3
-    note: { en: "Home of m.3243A>G, the classic MELAS variant." }
+    note: { en: "Home of m.3243A>G, the classic MELAS variant.", fr: "Siège de m.3243A>G, le variant classique du MELAS.", de: "Sitz von m.3243A>G, der klassischen MELAS-Variante." }
+    names: { fr: ["MT-TL1", "ARNt-Leu(UUR)", "ARNt-Leu1"] }
   - canonical: "MT-TI"
     aliases: ["tRNA-Ile", "trnI", "TRNI", "mt-tRNA-Ile"]
     tier: 3
+    names: { fr: ["MT-TI", "ARNt-Ile"] }
   - canonical: "MT-TQ"
     aliases: ["tRNA-Gln", "trnQ", "TRNQ", "mt-tRNA-Gln"]
     tier: 3
+    names: { fr: ["MT-TQ", "ARNt-Gln"] }
   - canonical: "MT-TM"
     aliases: ["tRNA-Met", "trnM", "TRNM", "mt-tRNA-Met"]
     tier: 3
+    names: { fr: ["MT-TM", "ARNt-Met"] }
   - canonical: "MT-TW"
     aliases: ["tRNA-Trp", "trnW", "TRNW", "mt-tRNA-Trp"]
     tier: 3
+    names: { fr: ["MT-TW", "ARNt-Trp"] }
   - canonical: "MT-TA"
     aliases: ["tRNA-Ala", "TRNA-Ala", "mt-tRNA-Ala"]
     tier: 3
+    names: { fr: ["MT-TA", "ARNt-Ala"] }
   - canonical: "MT-TN"
     aliases: ["tRNA-Asn", "trnN", "TRNN", "mt-tRNA-Asn"]
     tier: 3
+    names: { fr: ["MT-TN", "ARNt-Asn"] }
   - canonical: "MT-TC"
     aliases: ["tRNA-Cys", "trnC", "TRNC", "mt-tRNA-Cys"]
     tier: 3
+    names: { fr: ["MT-TC", "ARNt-Cys"] }
   - canonical: "MT-TY"
     aliases: ["tRNA-Tyr", "trnY", "TRNY", "mt-tRNA-Tyr"]
     tier: 3
+    names: { fr: ["MT-TY", "ARNt-Tyr"] }
   - canonical: "MT-TS1"
     aliases: ["tRNA-Ser(UCN)", "tRNA-Ser1", "TRNS1", "trnS1", "mt-tRNA-Ser(UCN)"]
     tier: 3
+    names: { fr: ["MT-TS1", "ARNt-Ser(UCN)", "ARNt-Ser1"] }
   - canonical: "MT-TD"
     aliases: ["tRNA-Asp", "trnD", "TRND", "mt-tRNA-Asp"]
     tier: 3
+    names: { fr: ["MT-TD", "ARNt-Asp"] }
   - canonical: "MT-TK"
     aliases: ["tRNA-Lys", "trnK", "TRNK", "mt-tRNA-Lys"]
     tier: 3
-    note: { en: "Home of m.8344A>G, the classic MERRF variant." }
+    note: { en: "Home of m.8344A>G, the classic MERRF variant.", fr: "Siège de m.8344A>G, le variant classique du MERRF.", de: "Sitz von m.8344A>G, der klassischen MERRF-Variante." }
+    names: { fr: ["MT-TK", "ARNt-Lys"] }
   - canonical: "MT-TG"
     aliases: ["tRNA-Gly", "trnG", "TRNG", "mt-tRNA-Gly"]
     tier: 3
+    names: { fr: ["MT-TG", "ARNt-Gly"] }
   - canonical: "MT-TR"
     aliases: ["tRNA-Arg", "trnR", "TRNR", "mt-tRNA-Arg"]
     tier: 3
+    names: { fr: ["MT-TR", "ARNt-Arg"] }
   - canonical: "MT-TH"
     aliases: ["tRNA-His", "trnH", "TRNH", "mt-tRNA-His"]
     tier: 3
+    names: { fr: ["MT-TH", "ARNt-His"] }
   - canonical: "MT-TS2"
     aliases: ["tRNA-Ser(AGY)", "tRNA-Ser (AGU/C)", "tRNA-Ser2", "TRNS2", "trnS2", "mt-tRNA-Ser(AGY)"]
     tier: 3
-    note: { en: "Famous for lacking the whole D-arm, an oddity among tRNAs." }
+    note:
+      en: "Famous for lacking the whole D-arm, an oddity among tRNAs."
+      fr: "Célèbre pour l'absence complète du bras D, une bizarrerie parmi les ARNt."
+      de: "Berühmt dafür, dass ihr der ganze D-Arm fehlt, eine Kuriosität unter den tRNAs."
+    names: { fr: ["MT-TS2", "ARNt-Ser(AGY)", "ARNt-Ser2"] }
   - canonical: "MT-TL2"
     aliases: ["tRNA-Leu(CUN)", "tRNA-Leu2", "TRNL2", "trnL2", "mt-tRNA-Leu(CUN)"]
     tier: 3
+    names: { fr: ["MT-TL2", "ARNt-Leu(CUN)", "ARNt-Leu2"] }
   - canonical: "MT-TE"
     aliases: ["tRNA-Glu", "trnE", "TRNE", "mt-tRNA-Glu"]
     tier: 3
+    names: { fr: ["MT-TE", "ARNt-Glu"] }
   - canonical: "MT-TT"
     aliases: ["tRNA-Thr", "trnT", "TRNT", "mt-tRNA-Thr"]
     tier: 3
+    names: { fr: ["MT-TT", "ARNt-Thr"] }
   - canonical: "MT-TP"
     aliases: ["tRNA-Pro", "trnP", "TRNP", "mt-tRNA-Pro"]
     tier: 3
+    names: { fr: ["MT-TP", "ARNt-Pro"] }
   # --- beyond the classic 37 ---
   - canonical: "MT-LIPCAR"
     aliases: ["LIPCAR"]
     tier: 3
-    note: { en: "Bonus! Not one of the classic 37, but HGNC lists this long non-coding RNA as mitochondrially encoded." }
+    note:
+      en: "Bonus! Not one of the classic 37, but HGNC lists this long non-coding RNA as mitochondrially encoded."
+      fr: "Bonus ! Il ne fait pas partie des 37 classiques, mais le HGNC répertorie ce long ARN non codant comme codé par le génome mitochondrial."
+      de: "Bonus! Nicht unter den klassischen 37, aber das HGNC führt diese lange nichtcodierende RNA als mitochondrial codiert."
 wrong:
   - text: "tRNA"
     aliases: ["mt-tRNA", "transfer RNA"]
-    note: { en: "There are 22 of them! Which amino acid? (e.g. tRNA-Phe)" }
+    note: { en: "There are 22 of them! Which amino acid? (e.g. tRNA-Phe)", fr: "Il y en a 22 ! Pour quel acide aminé ? (p. ex. ARNt-Phe)", de: "Davon gibt es 22! Für welche Aminosäure? (z. B. tRNA-Phe)" }
+    names: { fr: ["ARNt", "ARN de transfert", "ARNt mitochondrial"] }
   - text: "tRNA-Leu"
     aliases: ["mt-tRNA-Leu"]
-    note: { en: "There are two leucine tRNAs. Which one: tRNA-Leu(UUR) or tRNA-Leu(CUN)?" }
+    note:
+      en: "There are two leucine tRNAs. Which one: tRNA-Leu(UUR) or tRNA-Leu(CUN)?"
+      fr: "Il y a deux ARNt de la leucine. Lequel : ARNt-Leu(UUR) ou ARNt-Leu(CUN) ?"
+      de: "Es gibt zwei Leucin-tRNAs. Welche: tRNA-Leu(UUR) oder tRNA-Leu(CUN)?"
+    names: { fr: ["ARNt-Leu"] }
   - text: "tRNA-Ser"
     aliases: ["mt-tRNA-Ser"]
-    note: { en: "There are two serine tRNAs. Which one: tRNA-Ser(UCN) or tRNA-Ser(AGY)?" }
+    note:
+      en: "There are two serine tRNAs. Which one: tRNA-Ser(UCN) or tRNA-Ser(AGY)?"
+      fr: "Il y a deux ARNt de la sérine. Lequel : ARNt-Ser(UCN) ou ARNt-Ser(AGY) ?"
+      de: "Es gibt zwei Serin-tRNAs. Welche: tRNA-Ser(UCN) oder tRNA-Ser(AGY)?"
+    names: { fr: ["ARNt-Ser"] }
   - text: "rRNA"
     aliases: ["mt-rRNA", "ribosomal RNA"]
-    note: { en: "Two of those. Which one: 12S or 16S?" }
+    note: { en: "Two of those. Which one: 12S or 16S?", fr: "Il y en a deux. Lequel : 12S ou 16S ?", de: "Davon gibt es zwei. Welche: 12S oder 16S?" }
+    names: { fr: ["ARNr", "ARN ribosomique"], de: ["ribosomale RNA"] }
   - text: "cytochrome c oxidase"
     aliases: ["COX", "complex IV"]
-    note: { en: "Three of its subunits are mitochondrially encoded. Name them one by one!" }
+    note:
+      en: "Three of its subunits are mitochondrially encoded. Name them one by one!"
+      fr: "Trois de ses sous-unités sont codées par le génome mitochondrial. Cite-les une par une !"
+      de: "Drei ihrer Untereinheiten sind mitochondrial codiert. Nenne sie einzeln!"
+    names: { fr: ["cytochrome c oxydase", "complexe IV"], de: ["Cytochrom-c-Oxidase", "Komplex IV"] }
   - text: "complex I"
     aliases: ["NADH dehydrogenase", "NADH:ubiquinone oxidoreductase"]
-    note: { en: "Seven of its subunits are mitochondrially encoded. Name them one by one!" }
+    note:
+      en: "Seven of its subunits are mitochondrially encoded. Name them one by one!"
+      fr: "Sept de ses sous-unités sont codées par le génome mitochondrial. Cite-les une par une !"
+      de: "Sieben seiner Untereinheiten sind mitochondrial codiert. Nenne sie einzeln!"
+    names: { fr: ["complexe I", "NADH déshydrogénase"], de: ["Komplex I"] }
   - text: "complex III"
     aliases: ["cytochrome bc1", "ubiquinol-cytochrome c reductase"]
-    note: { en: "Only one of its subunits is mitochondrially encoded. Which?" }
+    note:
+      en: "Only one of its subunits is mitochondrially encoded. Which?"
+      fr: "Une seule de ses sous-unités est codée par le génome mitochondrial. Laquelle ?"
+      de: "Nur eine seiner Untereinheiten ist mitochondrial codiert. Welche?"
+    names: { fr: ["complexe III"], de: ["Komplex III", "Cytochrom-bc1-Komplex"] }
   - text: "ATP synthase"
     aliases: ["complex V", "ATPase"]
-    note: { en: "Two of its subunits are mitochondrially encoded. Name them one by one!" }
+    note:
+      en: "Two of its subunits are mitochondrially encoded. Name them one by one!"
+      fr: "Deux de ses sous-unités sont codées par le génome mitochondrial. Cite-les une par une !"
+      de: "Zwei ihrer Untereinheiten sind mitochondrial codiert. Nenne sie einzeln!"
+    names: { fr: ["complexe V"], de: ["Komplex V"] }
   - text: "complex II"
     aliases: ["SDHA", "SDHB", "SDHC", "SDHD", "succinate dehydrogenase"]
-    note: { en: "Complex II is the one respiratory complex that is entirely nuclear-encoded." }
+    note:
+      en: "Complex II is the one respiratory complex that is entirely nuclear-encoded."
+      fr: "Le complexe II est le seul complexe respiratoire entièrement codé par le génome nucléaire."
+      de: "Komplex II ist der einzige Atmungskettenkomplex, der vollständig im Zellkern codiert ist."
+    names: { fr: ["complexe II", "succinate déshydrogénase"], de: ["Komplex II", "Succinat-Dehydrogenase"] }
   - text: "MT-CO4"
     aliases: ["COX4", "COX4I1", "COXIV", "CO4"]
-    note: { en: "COX4I1 is nuclear-encoded. Only COX subunits I to III come from the mitochondrial genome." }
+    note:
+      en: "COX4I1 is nuclear-encoded. Only COX subunits I to III come from the mitochondrial genome."
+      fr: "COX4I1 est codé par le génome nucléaire. Seules les sous-unités I à III de la COX proviennent du génome mitochondrial."
+      de: "COX4I1 ist im Zellkern codiert. Nur die COX-Untereinheiten I bis III stammen aus dem Mitochondriengenom."
   - text: "MT-ATP5"
     aliases: ["ATP5", "ATP5F1A", "ATP5F1B"]
-    note: { en: "The ATP5 genes are nuclear-encoded. The mitochondrial ATP synthase genes are ATP6 and ATP8." }
+    note:
+      en: "The ATP5 genes are nuclear-encoded. The mitochondrial ATP synthase genes are ATP6 and ATP8."
+      fr: "Les gènes ATP5 sont codés par le génome nucléaire. Les gènes mitochondriaux de l'ATP synthase sont ATP6 et ATP8."
+      de: "Die ATP5-Gene sind im Zellkern codiert. Die mitochondrialen ATP-Synthase-Gene sind ATP6 und ATP8."
   - text: "CYCS"
     aliases: ["cytochrome c", "cyt c"]
-    note: { en: "Cytochrome c is nuclear-encoded and imported into mitochondria." }
+    note:
+      en: "Cytochrome c is nuclear-encoded and imported into mitochondria."
+      fr: "Le cytochrome c est codé par le génome nucléaire et importé dans les mitochondries."
+      de: "Cytochrom c ist im Zellkern codiert und wird in die Mitochondrien importiert."
+    names: { de: ["Cytochrom c"] }
   - text: "TFAM"
     aliases: []
-    note: { en: "The mitochondrial transcription factor A is nuclear-encoded and imported, like ~99% of mitochondrial proteins." }
+    note:
+      en: "The mitochondrial transcription factor A is nuclear-encoded and imported, like ~99% of mitochondrial proteins."
+      fr: "Le facteur de transcription mitochondrial A est codé par le génome nucléaire et importé, comme ~99 % des protéines mitochondriales."
+      de: "Der mitochondriale Transkriptionsfaktor A ist im Zellkern codiert und wird importiert, wie ~99 % der mitochondrialen Proteine."
   - text: "POLG"
     aliases: ["POLG1", "polymerase gamma"]
-    note: { en: "The mtDNA polymerase is nuclear-encoded. The mitochondrion outsources its own copying!" }
+    note:
+      en: "The mtDNA polymerase is nuclear-encoded. The mitochondrion outsources its own copying!"
+      fr: "La polymérase de l'ADNmt est codée par le génome nucléaire. La mitochondrie sous-traite sa propre copie !"
+      de: "Die mtDNA-Polymerase ist im Zellkern codiert. Das Mitochondrium lagert sein eigenes Kopieren aus!"
+    names: { fr: ["ADN polymérase gamma"], de: ["DNA-Polymerase gamma"] }
   - text: "D-loop"
     aliases: ["MT-DLOOP", "control region"]
-    note: { en: "The control region holds the replication origin and promoters, but no gene." }
+    note:
+      en: "The control region holds the replication origin and promoters, but no gene."
+      fr: "La région de contrôle contient l'origine de réplication et des promoteurs, mais aucun gène."
+      de: "Die Kontrollregion enthält den Replikationsursprung und Promotoren, aber kein Gen."
+    names: { fr: ["boucle D", "région de contrôle"], de: ["Kontrollregion", "D-Schleife"] }
 reveal:
   en: "The human mitochondrial genome (16,569 bp) encodes 13 proteins, 2 rRNAs and 22 tRNAs. In single-cell and spatial QC, a high fraction of MT- reads often flags stressed or damaged cells, but some tissues, such as heart and kidney, are naturally mitochondria-rich."
+  fr: "Le génome mitochondrial humain (16 569 pb) code 13 protéines, 2 ARNr et 22 ARNt. En contrôle qualité single-cell et spatial, une forte proportion de reads MT- signale souvent des cellules stressées ou endommagées, mais certains tissus, comme le cœur et le rein, sont naturellement riches en mitochondries."
+  de: "Das menschliche Mitochondriengenom (16.569 bp) codiert 13 Proteine, 2 rRNAs und 22 tRNAs. In der Single-Cell- und Spatial-QC weist ein hoher Anteil an MT-Reads oft auf gestresste oder geschädigte Zellen hin, doch manche Gewebe wie Herz und Niere sind von Natur aus reich an Mitochondrien."
 sources:
   - kind: database
     label: "HGNC gene group 1974: Mitochondrially encoded protein coding genes (symbols, aliases, previous symbols; CC0)"
@@ -243,3 +355,6 @@ review:
     easy for experts in 45 s, while 250+ would demand tRNAs from almost everyone. Someone
     who types the ~8 genes seen in QC plots scores about 110 (55%). Tune after playtesting
     on phones.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

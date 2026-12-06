@@ -8,11 +8,18 @@ status: draft
 topics: [histology, cancer]
 prompt:
   en: "Pathologists, doctors who study tissue under the microscope, hunt for cells that look wrong. This real slice of large intestine (colon), stained pink and purple (H&E), shows healthy lining and a cancer side by side. Tap the cancer."
+  fr: "Les pathologistes, des médecins qui étudient les tissus au microscope, traquent les cellules qui ont l’air anormales. Cette vraie tranche de gros intestin (côlon), colorée en rose et violet (coloration HE), montre côte à côte une paroi interne saine et un cancer. Touche le cancer."
+  de: "In der Pathologie untersuchen Ärztinnen und Ärzte Gewebe unter dem Mikroskop und suchen nach Zellen, die nicht richtig aussehen. Diese echte Scheibe vom Dickdarm (Kolon), rosa und lila gefärbt (HE-Färbung), zeigt gesunde Schleimhaut und einen Krebs nebeneinander. Tippe auf den Krebs."
 prompt_note:
   en: "Tip: each purple dot is a cell's nucleus. Healthy lining here is tidy, with neat ring-shaped glands full of pale, bubbly cells. Cancer looks crowded, darker and messy."
+  fr: "Astuce : chaque point violet est le noyau d’une cellule. Ici, la paroi saine est bien rangée, avec de jolies glandes en forme d’anneau remplies de cellules pâles pleines de bulles. Le cancer a l’air entassé, plus sombre et en désordre."
+  de: "Tipp: Jeder lila Punkt ist ein Zellkern. Gesunde Schleimhaut ist hier ordentlich, mit sauberen ringförmigen Drüsen voller blasser, blasiger Zellen. Krebs sieht gedrängt, dunkler und unordentlich aus."
 image:
   src: spot-tumour/colorectal-adenocarcinoma-nephron.jpg
-  alt: { en: "H&E micrograph of the colon: on the left, neat round and tube-shaped glands filled with pale bubbly cells; in the middle, a narrow pink band dotted with small dark cells; on the right, crowded, dark purple, branching glands in pink tissue." }
+  alt:
+    en: "H&E micrograph of the colon: on the left, neat round and tube-shaped glands filled with pale bubbly cells; in the middle, a narrow pink band dotted with small dark cells; on the right, crowded, dark purple, branching glands in pink tissue."
+    fr: "Image au microscope du côlon en coloration HE : à gauche, des glandes rondes et en forme de tube bien rangées, remplies de cellules pâles pleines de bulles ; au milieu, une étroite bande rose parsemée de petites cellules sombres ; à droite, des glandes ramifiées, entassées et violet foncé, dans un tissu rose."
+    de: "HE-gefärbte Mikroskopaufnahme des Dickdarms: links ordentliche runde und röhrenförmige Drüsen voller blasser, blasiger Zellen; in der Mitte ein schmales rosa Band mit kleinen dunklen Zellen; rechts gedrängte, dunkellila, verzweigte Drüsen in rosa Gewebe."
   credit: "Nephron, \"Colorectal adenocarcinoma - alt -- low mag\", CC BY-SA 3.0, via Wikimedia Commons (cropped and resized; this version is also CC BY-SA 3.0)"
   license: CC-BY-SA-3.0
   source_url: "https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_-_alt_--_low_mag.jpg"
@@ -28,12 +35,18 @@ targets:
       - [0.57, 0.75]
       - [0.575, 0.5]
       - [0.56, 0.25]
-    label: { en: "Colorectal adenocarcinoma (cancer)" }
+    label: { en: "Colorectal adenocarcinoma (cancer)", fr: "Adénocarcinome colorectal (cancer)", de: "Kolorektales Adenokarzinom (Krebs)" }
 reveal:
   - speaker: lumma
-    text: { en: "Cancer cells crowd together with big, dark nuclei and build messy, branching glands instead of the neat round ones of the healthy lining." }
+    text:
+      en: "Cancer cells crowd together with big, dark nuclei and build messy, branching glands instead of the neat round ones of the healthy lining."
+      fr: "Les cellules cancéreuses s’entassent, avec de gros noyaux sombres, et construisent des glandes ramifiées en désordre au lieu des jolies glandes rondes de la paroi saine."
+      de: "Krebszellen drängen sich mit großen, dunklen Zellkernen zusammen und bauen unordentliche, verzweigte Drüsen statt der ordentlichen runden Drüsen der gesunden Schleimhaut."
   - speaker: noly
-    text: { en: "And the pale bubbles on the healthy side? Mucus-making cells that keep the gut slippery. The cancer glands have lost most of them!" }
+    text:
+      en: "And the pale bubbles on the healthy side? Mucus-making cells that keep the gut slippery. The cancer glands have lost most of them!"
+      fr: "Et les bulles pâles du côté sain ? Ce sont des cellules qui fabriquent du mucus pour que l’intestin reste glissant. Les glandes cancéreuses en ont perdu la plupart !"
+      de: "Und die blassen Bläschen auf der gesunden Seite? Das sind schleimbildende Zellen, die den Darm schön glitschig halten. Den Krebsdrüsen fehlen die meisten davon!"
 sources:
   - kind: website
     label: "Nephron, \"Colorectal adenocarcinoma - alt -- low mag\" (H&E), CC BY-SA 3.0 (also GFDL), Wikimedia Commons file page"
@@ -62,3 +75,6 @@ review:
     synthetic tumour edge; in this image I could not say confidently which dark cells are tumour-associated, so
     Noly's line now uses the goblet cells (healthy side) instead. Game copy at 640 px rather than 800: dense H&E
     texture compresses poorly, and the spot canvas is 600 px.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

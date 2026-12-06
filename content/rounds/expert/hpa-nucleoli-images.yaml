@@ -8,95 +8,147 @@ status: draft
 topics: [subcellular, protein-localisation, imaging, nucleus]
 prompt:
   en: "Human Protein Atlas immunofluorescence of cultured human cells. Green = the protein of interest, blue = nucleus (DAPI), red = microtubules; green on red looks yellow, green on blue looks cyan. Which images show a nucleolar protein?"
+  fr: "Immunofluorescence du Human Protein Atlas sur des cellules humaines en culture. Vert = la protéine d'intérêt, bleu = noyau (DAPI), rouge = microtubules ; le vert sur du rouge paraît jaune, le vert sur du bleu paraît cyan. Quelles images montrent une protéine nucléolaire ?"
+  de: "Immunfluoreszenz des Human Protein Atlas an kultivierten menschlichen Zellen. Grün = das untersuchte Protein, Blau = Zellkern (DAPI), Rot = Mikrotubuli; Grün auf Rot erscheint gelb, Grün auf Blau cyan. Welche Bilder zeigen ein nukleoläres Protein?"
 candidates:
   # --- valid: nucleoli ---
   - id: nop16
     image:
       src: hpa-nucleoli-images/nop16-mcf7.jpg
-      alt: { en: "Fluorescence micrograph of a tight cluster of cells: blue nuclei, each with one or two round, bright green bodies inside, dense red microtubules around them." }
+      alt:
+        en: "Fluorescence micrograph of a tight cluster of cells: blue nuclei, each with one or two round, bright green bodies inside, dense red microtubules around them."
+        fr: "Micrographie en fluorescence d'un amas serré de cellules : noyaux bleus contenant chacun un ou deux corps ronds vert vif, microtubules rouges denses autour."
+        de: "Fluoreszenzaufnahme eines dichten Zellhaufens: blaue Zellkerne mit je einem oder zwei runden, leuchtend grünen Körperchen darin, dichte rote Mikrotubuli drumherum."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000048162-NOP16/subcellular"
       modified: true
     valid: true
     tier: 1
-    note: { en: "NOP16, a nucleolar protein of ribosome biogenesis. Nucleoli (MCF-7 cells): one or two compact, rounded bodies per nucleus." }
+    note:
+      en: "NOP16, a nucleolar protein of ribosome biogenesis. Nucleoli (MCF-7 cells): one or two compact, rounded bodies per nucleus."
+      fr: "NOP16, une protéine nucléolaire de la biogenèse des ribosomes. Nucléoles (cellules MCF-7) : un ou deux corps compacts et arrondis par noyau."
+      de: "NOP16, ein nukleoläres Protein der Ribosomenbiogenese. Nukleoli (MCF-7-Zellen): ein oder zwei kompakte, rundliche Körperchen pro Kern."
   - id: ddx50
     image:
       src: hpa-nucleoli-images/ddx50-u2os.jpg
-      alt: { en: "Fluorescence micrograph of large flat cells: blue nuclei containing several bright green irregular bodies, fine red microtubules in the cytoplasm." }
+      alt:
+        en: "Fluorescence micrograph of large flat cells: blue nuclei containing several bright green irregular bodies, fine red microtubules in the cytoplasm."
+        fr: "Micrographie en fluorescence de grandes cellules plates : noyaux bleus contenant plusieurs corps irréguliers vert vif, fins microtubules rouges dans le cytoplasme."
+        de: "Fluoreszenzaufnahme großer flacher Zellen: blaue Zellkerne mit mehreren leuchtend grünen, unregelmäßigen Körperchen, feine rote Mikrotubuli im Zytoplasma."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000107625-DDX50/subcellular"
       modified: true
     valid: true
     tier: 1
-    note: { en: "DDX50, a DEAD-box RNA helicase (paralogue of the nucleolar helicase DDX21). Nucleoli (U2OS cells): a few bright, irregular bodies per nucleus, nothing in the cytoplasm." }
+    note:
+      en: "DDX50, a DEAD-box RNA helicase (paralogue of the nucleolar helicase DDX21). Nucleoli (U2OS cells): a few bright, irregular bodies per nucleus, nothing in the cytoplasm."
+      fr: "DDX50, une ARN hélicase à boîte DEAD (paralogue de l'hélicase nucléolaire DDX21). Nucléoles (cellules U2OS) : quelques corps brillants et irréguliers par noyau, rien dans le cytoplasme."
+      de: "DDX50, eine DEAD-Box-RNA-Helikase (Paralog der nukleolären Helikase DDX21). Nukleoli (U2OS-Zellen): einige helle, unregelmäßige Körperchen pro Kern, nichts im Zytoplasma."
   - id: tbl3
     image:
       src: hpa-nucleoli-images/tbl3-u2os.jpg
-      alt: { en: "Fluorescence micrograph of spread cells with dense red microtubules: blue nuclei with two to five small green patches inside each." }
+      alt:
+        en: "Fluorescence micrograph of spread cells with dense red microtubules: blue nuclei with two to five small green patches inside each."
+        fr: "Micrographie en fluorescence de cellules étalées aux microtubules rouges denses : noyaux bleus contenant chacun deux à cinq petites taches vertes."
+        de: "Fluoreszenzaufnahme ausgebreiteter Zellen mit dichten roten Mikrotubuli: blaue Zellkerne mit je zwei bis fünf kleinen grünen Flecken."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000183751-TBL3/subcellular"
       modified: true
     valid: true
     tier: 2
-    note: { en: "TBL3 (UTP13), a component of the small-subunit processome that processes pre-18S rRNA. Nucleoli (U2OS cells): several small nucleoli per nucleus, with a weaker signal." }
+    note:
+      en: "TBL3 (UTP13), a component of the small-subunit processome that processes pre-18S rRNA. Nucleoli (U2OS cells): several small nucleoli per nucleus, with a weaker signal."
+      fr: "TBL3 (UTP13), un composant du processome de la petite sous-unité, qui mature le pré-ARNr 18S. Nucléoles (cellules U2OS) : plusieurs petits nucléoles par noyau, avec un signal plus faible."
+      de: "TBL3 (UTP13), Bestandteil des Small-Subunit-Prozessoms, das die Prä-18S-rRNA prozessiert. Nukleoli (U2OS-Zellen): mehrere kleine Nukleoli pro Kern, mit schwächerem Signal."
   - id: ubtf
     image:
       src: hpa-nucleoli-images/ubtf-u2os.jpg
-      alt: { en: "Fluorescence micrograph of a few spread cells: blue nuclei with clusters of tiny green beads grouped in a few spots, red microtubules in the cytoplasm." }
+      alt:
+        en: "Fluorescence micrograph of a few spread cells: blue nuclei with clusters of tiny green beads grouped in a few spots, red microtubules in the cytoplasm."
+        fr: "Micrographie en fluorescence de quelques cellules étalées : noyaux bleus avec des grappes de minuscules perles vertes regroupées en quelques endroits, microtubules rouges dans le cytoplasme."
+        de: "Fluoreszenzaufnahme einiger ausgebreiteter Zellen: blaue Zellkerne mit Gruppen winziger grüner Perlen an wenigen Stellen, rote Mikrotubuli im Zytoplasma."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000108312-UBTF/subcellular"
       modified: true
     valid: true
     tier: 3
-    note: { en: "UBTF (UBF), the RNA polymerase I transcription factor that binds the rDNA repeats. Nucleoli fibrillar center (U2OS cells): clusters of small beads, one cluster per nucleolus, instead of whole nucleoli." }
+    note:
+      en: "UBTF (UBF), the RNA polymerase I transcription factor that binds the rDNA repeats. Nucleoli fibrillar center (U2OS cells): clusters of small beads, one cluster per nucleolus, instead of whole nucleoli."
+      fr: "UBTF (UBF), le facteur de transcription de l'ARN polymérase I qui se lie aux répétitions d'ADNr. Centre fibrillaire des nucléoles (cellules U2OS) : des grappes de petites perles, une grappe par nucléole, au lieu de nucléoles entiers."
+      de: "UBTF (UBF), der Transkriptionsfaktor der RNA-Polymerase I, der an die rDNA-Repeats bindet. Fibrilläres Zentrum der Nukleoli (U2OS-Zellen): Gruppen kleiner Perlen, eine Gruppe pro Nukleolus, statt ganzer Nukleoli."
   # --- decoys: other compartments ---
   - id: hnrnpa1
     image:
       src: hpa-nucleoli-images/hnrnpa1-pc3.jpg
-      alt: { en: "Fluorescence micrograph of cultured cells: whole nuclei bright cyan-green, each with two or three round dark holes, thin red microtubules around them." }
+      alt:
+        en: "Fluorescence micrograph of cultured cells: whole nuclei bright cyan-green, each with two or three round dark holes, thin red microtubules around them."
+        fr: "Micrographie en fluorescence de cellules en culture : noyaux entiers d'un vert cyan vif, chacun percé de deux ou trois trous ronds sombres, fins microtubules rouges autour."
+        de: "Fluoreszenzaufnahme kultivierter Zellen: ganze Zellkerne leuchtend cyangrün, jeweils mit zwei oder drei runden dunklen Löchern, dünne rote Mikrotubuli drumherum."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000135486-HNRNPA1/subcellular"
       modified: true
     valid: false
-    note: { en: "HNRNPA1, an abundant RNA-binding protein of pre-mRNA processing. Nucleoplasm (PC-3 cells): it fills the nucleus and leaves the nucleoli as dark holes, the negative of a nucleolar pattern." }
+    note:
+      en: "HNRNPA1, an abundant RNA-binding protein of pre-mRNA processing. Nucleoplasm (PC-3 cells): it fills the nucleus and leaves the nucleoli as dark holes, the negative of a nucleolar pattern."
+      fr: "HNRNPA1, une protéine abondante de liaison à l'ARN, impliquée dans la maturation des pré-ARNm. Nucléoplasme (cellules PC-3) : elle remplit le noyau et laisse les nucléoles en trous sombres, le négatif d'un motif nucléolaire."
+      de: "HNRNPA1, ein häufiges RNA-bindendes Protein der Prä-mRNA-Prozessierung. Nukleoplasma (PC-3-Zellen): Es füllt den Kern und spart die Nukleoli als dunkle Löcher aus, das Negativ eines nukleolären Musters."
   - id: srrm2
     image:
       src: hpa-nucleoli-images/srrm2-u2os.jpg
-      alt: { en: "Fluorescence micrograph of cultured cells: blue nuclei packed with many bright green irregular blobs, red microtubules around them." }
+      alt:
+        en: "Fluorescence micrograph of cultured cells: blue nuclei packed with many bright green irregular blobs, red microtubules around them."
+        fr: "Micrographie en fluorescence de cellules en culture : noyaux bleus remplis de nombreuses taches irrégulières vert vif, microtubules rouges autour."
+        de: "Fluoreszenzaufnahme kultivierter Zellen: blaue Zellkerne voller leuchtend grüner, unregelmäßiger Flecken, rote Mikrotubuli drumherum."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000167978-SRRM2/subcellular"
       modified: true
     valid: false
-    note: { en: "SRRM2 (SRm300), a scaffold protein of nuclear speckles. Nuclear speckles (U2OS cells): twenty or more irregular, partly connected blobs spread through the nucleoplasm, not a few compact nucleoli." }
+    note:
+      en: "SRRM2 (SRm300), a scaffold protein of nuclear speckles. Nuclear speckles (U2OS cells): twenty or more irregular, partly connected blobs spread through the nucleoplasm, not a few compact nucleoli."
+      fr: "SRRM2 (SRm300), une protéine d'échafaudage des speckles nucléaires. Speckles nucléaires (cellules U2OS) : une vingtaine de taches irrégulières ou plus, en partie connectées, réparties dans le nucléoplasme, et non quelques nucléoles compacts."
+      de: "SRRM2 (SRm300), ein Gerüstprotein der Nuclear Speckles. Nuclear Speckles (U2OS-Zellen): zwanzig oder mehr unregelmäßige, teils verbundene Flecken im Nukleoplasma, nicht wenige kompakte Nukleoli."
   - id: tmpo
     image:
       src: hpa-nucleoli-images/tmpo-a431.jpg
-      alt: { en: "Fluorescence micrograph of crowded cells: large blue nuclei outlined by a sharp bright cyan-green rim, faint red microtubules between them." }
+      alt:
+        en: "Fluorescence micrograph of crowded cells: large blue nuclei outlined by a sharp bright cyan-green rim, faint red microtubules between them."
+        fr: "Micrographie en fluorescence de cellules serrées : grands noyaux bleus soulignés d'un liseré net vert cyan vif, microtubules rouge pâle entre eux."
+        de: "Fluoreszenzaufnahme dicht gedrängter Zellen: große blaue Zellkerne mit scharfem, leuchtend cyangrünem Saum, schwach rote Mikrotubuli dazwischen."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000120802-TMPO/subcellular"
       modified: true
     valid: false
-    note: { en: "TMPO (LAP2), a lamina-associated protein of the inner nuclear membrane. Nuclear membrane (A-431 cells): a rim around each nucleus." }
+    note:
+      en: "TMPO (LAP2), a lamina-associated protein of the inner nuclear membrane. Nuclear membrane (A-431 cells): a rim around each nucleus."
+      fr: "TMPO (LAP2), une protéine associée à la lamina, de la membrane nucléaire interne. Membrane nucléaire (cellules A-431) : un liseré autour de chaque noyau."
+      de: "TMPO (LAP2), ein laminaassoziiertes Protein der inneren Kernmembran. Kernmembran (A-431-Zellen): ein Saum um jeden Kern."
   - id: g3bp1
     image:
       src: hpa-nucleoli-images/g3bp1-u251mg.jpg
-      alt: { en: "Fluorescence micrograph of cultured cells: dark blue nuclei surrounded by bright green filling the whole cytoplasm." }
+      alt:
+        en: "Fluorescence micrograph of cultured cells: dark blue nuclei surrounded by bright green filling the whole cytoplasm."
+        fr: "Micrographie en fluorescence de cellules en culture : noyaux bleu foncé entourés d'un vert vif qui remplit tout le cytoplasme."
+        de: "Fluoreszenzaufnahme kultivierter Zellen: dunkelblaue Zellkerne, umgeben von leuchtendem Grün, das das ganze Zytoplasma füllt."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000145907-G3BP1/subcellular"
       modified: true
     valid: false
-    note: { en: "G3BP1, an RNA-binding protein that nucleates stress granules. Cytosol (U-251MG cells): diffuse staining of the whole cytoplasm, none in the nucleus." }
+    note:
+      en: "G3BP1, an RNA-binding protein that nucleates stress granules. Cytosol (U-251MG cells): diffuse staining of the whole cytoplasm, none in the nucleus."
+      fr: "G3BP1, une protéine de liaison à l'ARN qui nuclée les granules de stress. Cytosol (cellules U-251MG) : marquage diffus de tout le cytoplasme, rien dans le noyau."
+      de: "G3BP1, ein RNA-bindendes Protein, das Stressgranula nukleiert. Zytosol (U-251MG-Zellen): diffuse Färbung des ganzen Zytoplasmas, keine im Zellkern."
 reveal:
   en: "In immunofluorescence, nucleoli are one to a few compact, rounded bodies per nucleus, in DAPI-poor regions. Proteins of the whole nucleolus (NOP16, DDX50, TBL3) fill these bodies; UBTF, which binds rDNA, marks only the fibrillar centres, as clusters of small beads inside each nucleolus. The decoys: nucleoplasm (HNRNPA1 fills the nucleus and leaves the nucleoli as dark holes), nuclear speckles (SRRM2: many irregular blobs through the nucleoplasm), nuclear membrane (TMPO: a rim) and cytosol (G3BP1). Images: Human Protein Atlas v26, CC BY 4.0, cropped and downscaled."
+  fr: "En immunofluorescence, les nucléoles sont un à quelques corps compacts et arrondis par noyau, dans des régions pauvres en DAPI. Les protéines de tout le nucléole (NOP16, DDX50, TBL3) remplissent ces corps ; UBTF, qui se lie à l'ADNr, ne marque que les centres fibrillaires, sous forme de grappes de petites perles dans chaque nucléole. Les leurres : nucléoplasme (HNRNPA1 remplit le noyau et laisse les nucléoles en trous sombres), speckles nucléaires (SRRM2 : de nombreuses taches irrégulières dans le nucléoplasme), membrane nucléaire (TMPO : un liseré) et cytosol (G3BP1). Images : Human Protein Atlas v26, CC BY 4.0, recadrées et réduites."
+  de: "In der Immunfluoreszenz sind Nukleoli ein bis wenige kompakte, rundliche Körperchen pro Kern, in DAPI-armen Bereichen. Proteine des ganzen Nukleolus (NOP16, DDX50, TBL3) füllen diese Körperchen; UBTF, das an rDNA bindet, markiert nur die fibrillären Zentren, als Gruppen kleiner Perlen in jedem Nukleolus. Die Distraktoren: Nukleoplasma (HNRNPA1 füllt den Kern und spart die Nukleoli als dunkle Löcher aus), Nuclear Speckles (SRRM2: viele unregelmäßige Flecken im Nukleoplasma), Kernmembran (TMPO: ein Saum) und Zytosol (G3BP1). Bilder: Human Protein Atlas v26, CC BY 4.0, zugeschnitten und verkleinert."
 sources:
   - kind: website
     label: "Human Protein Atlas, licence and citation guidelines (CC BY 4.0; image credit: Human Protein Atlas)"
@@ -164,3 +216,6 @@ review:
     beaded fibrillar centres are not resolved at phone size and look like small clustered dots, the closest to a
     nuclear-body pattern (tier 3). Decoys stay clear at that size: SRRM2 fills the nucleus with many speckles,
     HNRNPA1 is the negative image, TMPO a rim, G3BP1 cytoplasmic. Images and notes unchanged.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

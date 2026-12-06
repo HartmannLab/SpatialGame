@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, dirname, join, sep } from "node:path";
 import { parse } from "yaml";
 import type { z } from "zod";
-import { Credits, Round, ScaleLadder, type CreditsT, type RoundT, type ScaleLadderT } from "./schema.ts";
+import { Credits, Round, ScaleLadder, Translations, type CreditsT, type RoundT, type ScaleLadderT, type TranslationsT } from "./schema.ts";
 
 export class ContentError extends Error {}
 
@@ -13,7 +13,7 @@ function formatIssues(file: string, error: z.ZodError): string {
 }
 
 /** Validate one parsed YAML document according to where the file lives. */
-export function validateContent(file: string, data: unknown): RoundT | ScaleLadderT | CreditsT {
+export function validateContent(file: string, data: unknown): RoundT | ScaleLadderT | CreditsT | TranslationsT {
   const norm = file.split(sep).join("/");
   if (norm.includes("/content/rounds/")) {
     const res = Round.safeParse(data);
@@ -34,10 +34,15 @@ export function validateContent(file: string, data: unknown): RoundT | ScaleLadd
     if (!res.success) throw new ContentError(formatIssues(file, res.error));
     return res.data;
   }
+  if (norm.endsWith("/content/translations.yaml")) {
+    const res = Translations.safeParse(data);
+    if (!res.success) throw new ContentError(formatIssues(file, res.error));
+    return res.data;
+  }
   throw new ContentError(`${file}: unknown content location`);
 }
 
-export function readContentFile(file: string): RoundT | ScaleLadderT | CreditsT {
+export function readContentFile(file: string): RoundT | ScaleLadderT | CreditsT | TranslationsT {
   return validateContent(file, parse(readFileSync(file, "utf8")));
 }
 

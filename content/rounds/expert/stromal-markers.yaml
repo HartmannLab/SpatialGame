@@ -8,64 +8,104 @@ status: draft
 topics: [markers, stroma, fibroblasts, vasculature, cell-identity]
 prompt:
   en: "Which of these are standard markers of stromal cells (fibroblasts, endothelial cells or pericytes), rather than of epithelial or immune cells?"
+  fr: "Lesquels de ces marqueurs sont des marqueurs standard des cellules stromales (fibroblastes, cellules endothéliales ou péricytes), plutôt que des cellules épithéliales ou immunitaires ?"
+  de: "Welche davon sind Standardmarker für Stromazellen (Fibroblasten, Endothelzellen oder Perizyten) und nicht für epitheliale oder Immunzellen?"
 candidates:
   - id: pecam1
-    label: { en: "CD31 (PECAM1)" }
+    label: { en: "CD31 (PECAM1)", fr: "CD31 (PECAM1)", de: "CD31 (PECAM1)" }
     valid: true
     tier: 1
-    note: { en: "The classic pan-endothelial marker. It is also on platelets and many leukocytes, so panels read it together with CD45." }
+    note:
+      en: "The classic pan-endothelial marker. It is also on platelets and many leukocytes, so panels read it together with CD45."
+      fr: "Le marqueur pan-endothélial classique. Il est aussi présent sur les plaquettes et de nombreux leucocytes, d'où sa lecture conjointe avec CD45 dans les panels."
+      de: "Der klassische pan-endotheliale Marker. Er sitzt auch auf Thrombozyten und vielen Leukozyten, daher wird er in Panels zusammen mit CD45 gelesen."
   - id: acta2
-    label: { en: "αSMA (ACTA2)" }
+    label: { en: "αSMA (ACTA2)", fr: "αSMA (ACTA2)", de: "αSMA (ACTA2)" }
     valid: true
     tier: 1
-    note: { en: "Alpha smooth muscle actin: myofibroblasts (including myCAFs), pericytes and vascular smooth muscle. Myoepithelial cells also carry it." }
+    note:
+      en: "Alpha smooth muscle actin: myofibroblasts (including myCAFs), pericytes and vascular smooth muscle. Myoepithelial cells also carry it."
+      fr: "Actine musculaire lisse alpha : myofibroblastes (dont les myCAF), péricytes et muscle lisse vasculaire. Les cellules myoépithéliales l'expriment aussi."
+      de: "Alpha-Glattmuskelaktin: Myofibroblasten (einschließlich myCAFs), Perizyten und glatte Gefäßmuskulatur. Auch Myoepithelzellen tragen es."
   - id: col1a1
-    label: { en: "Collagen I (COL1A1)" }
+    label: { en: "Collagen I (COL1A1)", fr: "Collagène I (COL1A1)", de: "Kollagen I (COL1A1)" }
     valid: true
     tier: 1
-    note: { en: "The main product of fibroblasts and a top fibroblast transcript in every single-cell atlas." }
+    note:
+      en: "The main product of fibroblasts and a top fibroblast transcript in every single-cell atlas."
+      fr: "Le principal produit des fibroblastes et l'un de leurs transcrits majeurs dans tous les atlas single-cell."
+      de: "Das Hauptprodukt der Fibroblasten und eines ihrer Top-Transkripte in jedem Single-Cell-Atlas."
   - id: pdgfrb
-    label: { en: "PDGFRβ (PDGFRB)" }
+    label: { en: "PDGFRβ (PDGFRB)", fr: "PDGFRβ (PDGFRB)", de: "PDGFRβ (PDGFRB)" }
     valid: true
     tier: 2
-    note: { en: "On pericytes and other mural cells, and on many fibroblasts: a standard mesenchymal marker." }
+    note:
+      en: "On pericytes and other mural cells, and on many fibroblasts: a standard mesenchymal marker."
+      fr: "Sur les péricytes et les autres cellules murales, et sur de nombreux fibroblastes : un marqueur mésenchymateux standard."
+      de: "Auf Perizyten und anderen muralen Zellen sowie auf vielen Fibroblasten: ein mesenchymaler Standardmarker."
   - id: cdh5
-    label: { en: "VE-cadherin (CDH5)" }
+    label: { en: "VE-cadherin (CDH5)", fr: "VE-cadhérine (CDH5)", de: "VE-Cadherin (CDH5)" }
     valid: true
     tier: 2
-    note: { en: "The adherens-junction cadherin of endothelial cells, the vascular counterpart of epithelial E-cadherin." }
+    note:
+      en: "The adherens-junction cadherin of endothelial cells, the vascular counterpart of epithelial E-cadherin."
+      fr: "La cadhérine des jonctions adhérentes des cellules endothéliales, le pendant vasculaire de l'E-cadhérine épithéliale."
+      de: "Das Cadherin der Adherens Junctions von Endothelzellen, das vaskuläre Gegenstück zum epithelialen E-Cadherin."
   - id: fap
-    label: { en: "FAP (fibroblast activation protein)" }
+    label: { en: "FAP (fibroblast activation protein)", fr: "FAP (protéine d'activation des fibroblastes)", de: "FAP (Fibroblasten-Aktivierungsprotein)" }
     valid: true
     tier: 2
-    note: { en: "A surface protease of activated fibroblasts, high on cancer-associated fibroblasts and in wound healing and fibrosis." }
+    note:
+      en: "A surface protease of activated fibroblasts, high on cancer-associated fibroblasts and in wound healing and fibrosis."
+      fr: "Une protéase de surface des fibroblastes activés, abondante sur les fibroblastes associés au cancer ainsi que dans la cicatrisation et la fibrose."
+      de: "Eine Oberflächenprotease aktivierter Fibroblasten, hoch auf krebsassoziierten Fibroblasten sowie bei Wundheilung und Fibrose."
   - id: rgs5
-    label: { en: "RGS5" }
+    label: { en: "RGS5", fr: "RGS5", de: "RGS5" }
     valid: true
     tier: 3
-    note: { en: "A classic pericyte marker in single-cell atlases of the mouse vasculature, and strongly expressed by pericytes of remodelling and tumour vessels in mouse models." }
+    note:
+      en: "A classic pericyte marker in single-cell atlases of the mouse vasculature, and strongly expressed by pericytes of remodelling and tumour vessels in mouse models."
+      fr: "Un marqueur classique des péricytes dans les atlas single-cell du système vasculaire de la souris, fortement exprimé par les péricytes des vaisseaux en remodelage et des vaisseaux tumoraux dans les modèles murins."
+      de: "Ein klassischer Perizytenmarker in Single-Cell-Atlanten des Gefäßsystems der Maus, in Mausmodellen stark exprimiert von Perizyten sich umbauender und tumoraler Gefäße."
   - id: col17a1
-    label: { en: "Collagen XVII (COL17A1)" }
+    label: { en: "Collagen XVII (COL17A1)", fr: "Collagène XVII (COL17A1)", de: "Kollagen XVII (COL17A1)" }
     valid: false
-    note: { en: "A collagen, but an epithelial one: the transmembrane hemidesmosome protein of basal keratinocytes (BP180, the bullous pemphigoid antigen)." }
+    note:
+      en: "A collagen, but an epithelial one: the transmembrane hemidesmosome protein of basal keratinocytes (BP180, the bullous pemphigoid antigen)."
+      fr: "Un collagène, mais épithélial : la protéine transmembranaire des hémidesmosomes des kératinocytes basaux (BP180, l'antigène de la pemphigoïde bulleuse)."
+      de: "Ein Kollagen, aber ein epitheliales: das Transmembranprotein der Hemidesmosomen basaler Keratinozyten (BP180, das Antigen des bullösen Pemphigoids)."
   - id: cdh1
-    label: { en: "E-cadherin (CDH1)" }
+    label: { en: "E-cadherin (CDH1)", fr: "E-cadhérine (CDH1)", de: "E-Cadherin (CDH1)" }
     valid: false
-    note: { en: "The adherens-junction cadherin of epithelial cells. Endothelial cells use VE-cadherin instead." }
+    note:
+      en: "The adherens-junction cadherin of epithelial cells. Endothelial cells use VE-cadherin instead."
+      fr: "La cadhérine des jonctions adhérentes des cellules épithéliales. Les cellules endothéliales utilisent à la place la VE-cadhérine."
+      de: "Das Cadherin der Adherens Junctions von Epithelzellen. Endothelzellen nutzen stattdessen VE-Cadherin."
   - id: pan-ck
-    label: { en: "Pan-cytokeratin (e.g. AE1/AE3)" }
+    label: { en: "Pan-cytokeratin (e.g. AE1/AE3)", fr: "Pan-cytokératine (p. ex. AE1/AE3)", de: "Pan-Zytokeratin (z. B. AE1/AE3)" }
     valid: false
-    note: { en: "Keratin intermediate filaments mark epithelial cells; pan-cytokeratin is the usual tumour or epithelium channel in spatial panels." }
+    note:
+      en: "Keratin intermediate filaments mark epithelial cells; pan-cytokeratin is the usual tumour or epithelium channel in spatial panels."
+      fr: "Les filaments intermédiaires de kératine marquent les cellules épithéliales ; la pan-cytokératine est le canal tumeur ou épithélium habituel des panels spatiaux."
+      de: "Keratin-Intermediärfilamente markieren Epithelzellen; Pan-Zytokeratin ist der übliche Tumor- oder Epithelkanal in räumlichen Panels."
   - id: ptprc
-    label: { en: "CD45 (PTPRC)" }
+    label: { en: "CD45 (PTPRC)", fr: "CD45 (PTPRC)", de: "CD45 (PTPRC)" }
     valid: false
-    note: { en: "The pan-leukocyte marker, on virtually all leukocytes: used to exclude immune cells from stromal gates." }
+    note:
+      en: "The pan-leukocyte marker, on virtually all leukocytes: used to exclude immune cells from stromal gates."
+      fr: "Le marqueur pan-leucocytaire, présent sur pratiquement tous les leucocytes : il sert à exclure les cellules immunitaires lors du gating des cellules stromales."
+      de: "Der Pan-Leukozytenmarker, auf praktisch allen Leukozyten: dient dazu, Immunzellen aus Stroma-Gates auszuschließen."
   - id: itgb6
-    label: { en: "Integrin β6 (ITGB6)" }
+    label: { en: "Integrin β6 (ITGB6)", fr: "Intégrine β6 (ITGB6)", de: "Integrin β6 (ITGB6)" }
     valid: false
-    note: { en: "Integrin αvβ6 is restricted to epithelial cells: low in healthy tissue, induced in wound healing, fibrosis and carcinomas, where it activates TGF-β that then acts on fibroblasts." }
+    note:
+      en: "Integrin αvβ6 is restricted to epithelial cells: low in healthy tissue, induced in wound healing, fibrosis and carcinomas, where it activates TGF-β that then acts on fibroblasts."
+      fr: "L'intégrine αvβ6 est restreinte aux cellules épithéliales : faible dans le tissu sain, induite dans la cicatrisation, la fibrose et les carcinomes, où elle active le TGF-β qui agit ensuite sur les fibroblastes."
+      de: "Integrin αvβ6 ist auf Epithelzellen beschränkt: niedrig in gesundem Gewebe, induziert bei Wundheilung, Fibrose und Karzinomen, wo es TGF-β aktiviert, das dann auf Fibroblasten wirkt."
 reveal:
   en: "Stromal cells are usually defined by what they express and what they lack: fibroblasts carry collagen I, PDGFRα/β and, when activated, FAP or αSMA; endothelial cells CD31 and VE-cadherin; pericytes PDGFRβ, RGS5 and αSMA. A clean stromal gate is also negative for epithelial (EpCAM, E-cadherin, cytokeratins) and immune (CD45) markers, which is how most spatial panels separate the three compartments."
+  fr: "Les cellules stromales se définissent en général par ce qu'elles expriment et ce qui leur manque : les fibroblastes portent le collagène I, PDGFRα/β et, une fois activés, FAP ou αSMA ; les cellules endothéliales CD31 et la VE-cadhérine ; les péricytes PDGFRβ, RGS5 et αSMA. Une population stromale bien isolée est aussi négative pour les marqueurs épithéliaux (EpCAM, E-cadhérine, cytokératines) et immunitaires (CD45) : c'est ainsi que la plupart des panels spatiaux séparent les trois compartiments."
+  de: "Stromazellen werden meist darüber definiert, was sie exprimieren und was ihnen fehlt: Fibroblasten tragen Kollagen I, PDGFRα/β und, wenn aktiviert, FAP oder αSMA; Endothelzellen CD31 und VE-Cadherin; Perizyten PDGFRβ, RGS5 und αSMA. Ein sauberes Stroma-Gate ist außerdem negativ für epitheliale (EpCAM, E-Cadherin, Zytokeratine) und Immunmarker (CD45); so trennen die meisten räumlichen Panels die drei Kompartimente."
 sources:
   - kind: literature
     label: "Sahai E et al. (2020) A framework for advancing our understanding of cancer-associated fibroblasts. Nat Rev Cancer 20:174-186 (consensus statement: CAF markers, and exclusion of epithelial, endothelial and leukocyte markers)"
@@ -132,3 +172,6 @@ review:
     evidence (Vanlandewijck 2018, Armulik 2011); a human source was not verified (the adult heart atlas
     mentions RGS5 only in a smooth-muscle context). CD45 note now says "virtually all leukocytes".
     EpCAM is still named in the reveal as an epithelial marker (Trzpis 2007 kept as its source).
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

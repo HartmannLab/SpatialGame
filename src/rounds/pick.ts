@@ -7,6 +7,7 @@ import { cloneCanvas, renderImage } from "../images";
 import { MULTIPLEX_CHANNELS } from "../images/multiplex";
 import { h } from "../ui/dom";
 import { moodFor, replay, type RoundOutcome } from "./common";
+import { singleColumn } from "./layout";
 
 function legend(): HTMLElement {
   return h(
@@ -16,9 +17,6 @@ function legend(): HTMLElement {
     ...MULTIPLEX_CHANNELS.map((c) => h("span", { class: "legend-item" }, h("i", { style: `background:${c.color}` }), c.marker)),
   );
 }
-
-/** Above this many characters, a label no longer fits half a phone screen comfortably. */
-const LONG_LABEL = 34;
 
 export function playPick(round: PickRoundT, mount: HTMLElement): Promise<RoundOutcome> {
   const order = shuffled(round.candidates);
@@ -30,7 +28,7 @@ export function playPick(round: PickRoundT, mount: HTMLElement): Promise<RoundOu
 
   const status = h("p", { class: "status" }, t("pick.hint"));
   // Long text labels get one full-width button per row, so they stay readable on a phone.
-  const longLabels = !hasImages && order.some((c) => c.label && lt(c.label).length > LONG_LABEL);
+  const longLabels = singleColumn(order);
   const grid = h("div", { class: `pick-grid ${hasImages ? "images" : "chips"}${longLabels ? " single" : ""}` });
   const stopBtn = h("button", { class: "btn secondary", type: "button" }, t("pick.stopEmpty"));
   const buttons = new Map<string, HTMLButtonElement>();
@@ -46,7 +44,7 @@ export function playPick(round: PickRoundT, mount: HTMLElement): Promise<RoundOu
     grid.append(btn);
   }
   const credits = [...new Set(order.flatMap((c) => (c.image && "src" in c.image ? [`${c.image.credit} (${c.image.license})`] : [])))];
-  const creditLine = credits.length ? h("p", { class: "img-credit" }, `${t("images.credit")}: ${credits.join("; ")}`) : "";
+  const creditLine = credits.length ? h("p", { class: "img-credit" }, `${t("images.credit")}${t("punct.colon")}${credits.join("; ")}`) : "";
   mount.append(usesMultiplex ? legend() : "", grid, creditLine, status, h("div", { class: "actions" }, stopBtn));
 
   return new Promise((resolve) => {

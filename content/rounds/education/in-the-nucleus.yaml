@@ -7,67 +7,123 @@ status: draft
 topics: [cell-biology, organelles, dna]
 prompt:
   en: "The nucleus is the cell's control room. Which of these jobs happen inside the nucleus?"
+  fr: "Le noyau est la salle de contrôle de la cellule. Lesquelles de ces tâches se font à l’intérieur du noyau ?"
+  de: "Der Zellkern ist die Schaltzentrale der Zelle. Welche dieser Aufgaben werden im Zellkern erledigt?"
 candidates:
   - id: store-dna
-    label: { en: "Keeping the DNA safe" }
+    label: { en: "Keeping the DNA safe", fr: "Garder l’ADN à l’abri", de: "Die DNA sicher aufbewahren" }
     valid: true
     tier: 1
-    note: { en: "Almost all of a cell's DNA sits in the nucleus. Only the mitochondria keep a tiny genome of their own." }
+    note:
+      en: "Almost all of a cell's DNA sits in the nucleus. Only the mitochondria keep a tiny genome of their own."
+      fr: "Presque tout l’ADN d’une cellule se trouve dans le noyau. Seules les mitochondries gardent un tout petit génome à elles."
+      de: "Fast die ganze DNA einer Zelle liegt im Zellkern. Nur die Mitochondrien haben ein winziges eigenes Genom."
   - id: copy-dna
-    label: { en: "Copying the DNA before the cell divides" }
+    label:
+      en: "Copying the DNA before the cell divides"
+      fr: "Copier l’ADN avant que la cellule se divise"
+      de: "Die DNA kopieren, bevor sich die Zelle teilt"
     valid: true
     tier: 1
-    note: { en: "Each new cell needs a full set of instructions, so the DNA is copied first, right there in the nucleus." }
+    note:
+      en: "Each new cell needs a full set of instructions, so the DNA is copied first, right there in the nucleus."
+      fr: "Chaque nouvelle cellule a besoin d’un jeu complet d’instructions : l’ADN est donc d’abord copié, directement dans le noyau."
+      de: "Jede neue Zelle braucht einen kompletten Satz Anleitungen. Deshalb wird die DNA zuerst kopiert, direkt im Zellkern."
   - id: rna-copies
-    label: { en: "Making RNA copies of genes" }
+    label: { en: "Making RNA copies of genes", fr: "Faire des copies des gènes en ARN", de: "RNA-Kopien von Genen herstellen" }
     valid: true
     tier: 2
-    note: { en: "Genes are copied into messenger RNA, which then travels out of the nucleus to be read." }
+    note:
+      en: "Genes are copied into messenger RNA, which then travels out of the nucleus to be read."
+      fr: "Les gènes sont copiés en ARN messager, qui sort ensuite du noyau pour être lu."
+      de: "Gene werden in Boten-RNA kopiert, die dann den Zellkern verlässt, um gelesen zu werden."
   - id: switch-genes
-    label: { en: "Switching genes on and off" }
+    label: { en: "Switching genes on and off", fr: "Allumer et éteindre des gènes", de: "Gene an- und ausschalten" }
     valid: true
     tier: 2
-    note: { en: "Proteins land on the DNA and decide which genes get copied. That's how a skin cell and a nerve cell, with the same DNA, end up so different." }
+    note:
+      en: "Proteins land on the DNA and decide which genes get copied. That's how a skin cell and a nerve cell, with the same DNA, end up so different."
+      fr: "Des protéines se posent sur l’ADN et décident quels gènes sont copiés. C’est ainsi qu’une cellule de la peau et une cellule nerveuse, avec le même ADN, deviennent si différentes."
+      de: "Proteine setzen sich auf die DNA und entscheiden, welche Gene kopiert werden. So werden eine Hautzelle und eine Nervenzelle mit derselben DNA so verschieden."
   - id: repair-dna
-    label: { en: "Fixing damaged DNA" }
+    label: { en: "Fixing damaged DNA", fr: "Réparer l’ADN abîmé", de: "Beschädigte DNA reparieren" }
     valid: true
     tier: 2
-    note: { en: "Repair crews patch up DNA damage, for example from the sun's UV light, every day." }
+    note:
+      en: "Repair crews patch up DNA damage, for example from the sun's UV light, every day."
+      fr: "Des équipes de réparation rafistolent chaque jour les dégâts de l’ADN, par exemple ceux causés par les UV du soleil."
+      de: "Reparaturtrupps flicken jeden Tag Schäden an der DNA, zum Beispiel durch das UV-Licht der Sonne."
   - id: ribosome-parts
-    label: { en: "Putting together the two halves of ribosomes, the protein-making machines" }
+    label:
+      en: "Putting together the two halves of ribosomes, the protein-making machines"
+      fr: "Assembler les deux moitiés des ribosomes, les machines qui fabriquent les protéines"
+      de: "Die zwei Hälften der Ribosomen zusammenbauen, der Maschinen, die Proteine herstellen"
     valid: true
     tier: 3
-    note: { en: "A dense spot in the nucleus, the nucleolus, makes ribosome RNA and assembles the two halves, then ships them out through pores." }
+    note:
+      en: "A dense spot in the nucleus, the nucleolus, makes ribosome RNA and assembles the two halves, then ships them out through pores."
+      fr: "Une zone dense du noyau, le nucléole, fabrique l’ARN des ribosomes et assemble les deux moitiés, puis les expédie dehors par des pores."
+      de: "Ein dichter Fleck im Zellkern, das Kernkörperchen (Nukleolus), stellt Ribosomen-RNA her, baut die zwei Hälften zusammen und schickt sie durch Poren nach draußen."
   - id: dna-spools
-    label: { en: "Winding DNA around protein spools" }
+    label: { en: "Winding DNA around protein spools", fr: "Enrouler l’ADN autour de bobines de protéines", de: "DNA um Spulen aus Protein wickeln" }
     valid: true
     tier: 3
-    note: { en: "DNA wraps around proteins called histones, like thread on spools, so a huge length of it fits in a tiny nucleus." }
+    note:
+      en: "DNA wraps around proteins called histones, like thread on spools, so a huge length of it fits in a tiny nucleus."
+      fr: "L’ADN s’enroule autour de protéines appelées histones, comme du fil sur des bobines. Ainsi, une énorme longueur d’ADN tient dans un minuscule noyau."
+      de: "Die DNA wickelt sich um Proteine namens Histone, wie Garn um Spulen. So passt eine riesige Länge DNA in einen winzigen Zellkern."
   - id: holiday-photos
-    label: { en: "Storing the cell's holiday photos" }
+    label: { en: "Storing the cell's holiday photos", fr: "Ranger les photos de vacances de la cellule", de: "Die Urlaubsfotos der Zelle aufbewahren" }
     valid: false
-    note: { en: "Cells don't go on holiday! The only album in the nucleus is the DNA." }
+    note:
+      en: "Cells don't go on holiday! The only album in the nucleus is the DNA."
+      fr: "Les cellules ne partent pas en vacances ! Le seul album du noyau, c’est l’ADN."
+      de: "Zellen fahren nicht in den Urlaub! Das einzige Album im Zellkern ist die DNA."
   - id: digest-lunch
-    label: { en: "Digesting your lunch" }
+    label: { en: "Digesting your lunch", fr: "Digérer ton déjeuner", de: "Dein Mittagessen verdauen" }
     valid: false
-    note: { en: "That's a job for your stomach and gut, a team of billions of cells." }
+    note:
+      en: "That's a job for your stomach and gut, a team of billions of cells."
+      fr: "Ça, c’est le travail de ton estomac et de ton intestin, une équipe de milliards de cellules."
+      de: "Das ist ein Job für deinen Magen und Darm, ein Team aus Milliarden von Zellen."
   - id: energy
-    label: { en: "Making most of the cell's energy" }
+    label:
+      en: "Making most of the cell's energy"
+      fr: "Produire l’essentiel de l’énergie de la cellule"
+      de: "Den Großteil der Energie der Zelle herstellen"
     valid: false
-    note: { en: "That's the mitochondria's job: they are the cell's power stations." }
+    note:
+      en: "That's the mitochondria's job: they are the cell's power stations."
+      fr: "C’est le travail des mitochondries : ce sont les centrales électriques de la cellule."
+      de: "Das ist die Aufgabe der Mitochondrien: Sie sind die Kraftwerke der Zelle."
   - id: ship-out
-    label: { en: "Packing proteins into bubbles to send out of the cell" }
+    label:
+      en: "Packing proteins into bubbles to send out of the cell"
+      fr: "Emballer des protéines dans des bulles pour les envoyer hors de la cellule"
+      de: "Proteine in Bläschen verpacken, um sie aus der Zelle zu schicken"
     valid: false
-    note: { en: "That's the Golgi apparatus, the cell's post office, out in the cytoplasm." }
+    note:
+      en: "That's the Golgi apparatus, the cell's post office, out in the cytoplasm."
+      fr: "Ça, c’est l’appareil de Golgi, la poste de la cellule, dehors dans le cytoplasme."
+      de: "Das macht der Golgi-Apparat, die Poststelle der Zelle, draußen im Zytoplasma."
   - id: most-proteins
-    label: { en: "Building most of the cell's proteins" }
+    label: { en: "Building most of the cell's proteins", fr: "Fabriquer la plupart des protéines de la cellule", de: "Die meisten Proteine der Zelle bauen" }
     valid: false
-    note: { en: "Ribosomes build proteins outside the nucleus, in the cytoplasm. That's why RNA copies have to leave the nucleus first, and proteins needed inside are carried back in." }
+    note:
+      en: "Ribosomes build proteins outside the nucleus, in the cytoplasm. That's why RNA copies have to leave the nucleus first, and proteins needed inside are carried back in."
+      fr: "Les ribosomes fabriquent les protéines hors du noyau, dans le cytoplasme. C’est pourquoi les copies en ARN doivent d’abord sortir du noyau, et les protéines utiles à l’intérieur doivent ensuite y être ramenées."
+      de: "Ribosomen bauen Proteine außerhalb des Zellkerns, im Zytoplasma. Deshalb müssen die RNA-Kopien zuerst den Zellkern verlassen, und Proteine, die drinnen gebraucht werden, werden wieder hineingebracht."
 reveal:
   - speaker: lumma
-    text: { en: "The nucleus keeps the DNA, copies it, fixes it and decides which genes to use. But the proteins are built outside, so many of them have to be shipped back in. I love knowing who works where!" }
+    text:
+      en: "The nucleus keeps the DNA, copies it, fixes it and decides which genes to use. But the proteins are built outside, so many of them have to be shipped back in. I love knowing who works where!"
+      fr: "Le noyau garde l’ADN, le copie, le répare et décide quels gènes utiliser. Mais les protéines sont fabriquées dehors, alors beaucoup doivent y être renvoyées. J’adore savoir qui travaille où !"
+      de: "Der Zellkern bewahrt die DNA auf, kopiert sie, repariert sie und entscheidet, welche Gene benutzt werden. Aber die Proteine werden draußen gebaut, also müssen viele zurück hineingeschickt werden. Ich liebe es zu wissen, wer wo arbeitet!"
   - speaker: noly
-    text: { en: "And pathologists check the size and shape of nuclei to spot sick cells, such as cancer cells. A good look at the control room tells you a lot!" }
+    text:
+      en: "And pathologists check the size and shape of nuclei to spot sick cells, such as cancer cells. A good look at the control room tells you a lot!"
+      fr: "Et les pathologistes examinent la taille et la forme des noyaux pour repérer les cellules malades, comme les cellules cancéreuses. Un bon coup d’œil dans la salle de contrôle en dit long !"
+      de: "Und in der Pathologie prüft man Größe und Form der Zellkerne, um kranke Zellen zu erkennen, zum Beispiel Krebszellen. Ein guter Blick in die Schaltzentrale verrät eine Menge!"
 sources:
   - kind: textbook
     label: "OpenStax Biology 2e, section 4.3: Eukaryotic cells (the nucleus houses the cell's DNA and directs the synthesis of ribosomes and proteins; the nucleolus assembles ribosomal subunits, exported through nuclear pores; chromatin, DNA coiled around histones; ribosomes in the cytoplasm make proteins; mitochondria make ATP)"
@@ -119,3 +175,6 @@ review:
     ribosomes", and the note says the nucleolus makes ribosome RNA and assembles the two halves
     (subunits) before shipping them out (OpenStax Biology 2e 4.3: the nucleolus "aggregates the
     ribosomal RNA with associated proteins to assemble the ribosomal subunits").
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

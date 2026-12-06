@@ -1,6 +1,6 @@
 # Game plan (living document)
 
-Status: **v0.4** (2026-12-04). Planning rounds 1–7 are answered (see `decisions.md`). The APK runs on Android. Audience rules are in `content-guidelines.md`. Items marked _TBD_ are listed under Open questions.
+Status: **v0.6** (2026-12-06). Planning rounds 1–9 are answered (see `decisions.md`). The APK runs on Android. Audience rules are in `content-guidelines.md`, translation rules in `translation-guide.md`. Items marked _TBD_ are listed under Open questions.
 
 ## Pitch
 
@@ -15,7 +15,7 @@ These are settled; see `decisions.md`.
 - Static, with no backend and no third-party services. Zero running cost.
 - The build is one HTML file that works from disk or any static host. Later it may become an installable web app or an APK.
 - No collection of player answers. Rarity comes from offline tiers.
-- Mobile-first, reached by QR code. English first, with all text in per-language data.
+- Mobile-first, reached by QR code. English, French and German, with all text in per-language data.
 - Every round carries sources and a reviewer before it ships in a release build.
 
 ## Round types
@@ -24,16 +24,18 @@ These are settled; see `decisions.md`.
 |---|---|---|
 | **Pick until you bust** | A grid of text or image candidates. Tap valid ones one by one: tier 1 = 10 pts, tier 2 = 25, tier 3 = 50. **Stop** banks the points. A wrong pick ends the round and halves its points. | Education (main), Expert |
 | **Name it** | Single mode: type one answer before the timer ends. Multi mode: name as many as you can (e.g. 45 s); distinct answers add up towards a par score. Retries are allowed until time's up. The answer scores by tier, so obvious answers float. Only for closed answer sets. Matching is exact on canonical names and aliases after normalisation. One typo is forgiven only for answers of 8 characters or more. | Mostly Expert |
-| **Spot the region** | Tap on a tissue image or spatial map. Each distinct target found counts, up to the number of taps. | Both |
+| **Spot the region** | Tap on a tissue image or spatial map. Each distinct target found counts, up to the number of taps. Give up / Stop banks what was found. | Both |
 
-Each round scores a fraction from 0 to 1. A session is 5 rounds. The mean fraction maps linearly onto the 15-level scale ladder.
+Each round scores a fraction from 0 to 1 of its budget (100 points; "name as many" rounds 120). A session is 7 rounds. The share of all available points maps onto the 15-level scale ladder.
 
 Later types: Order it, Higher/lower, Guess the gene from its pattern.
 
 ## Sessions
 
-- **Daily observation:** 5 rounds a day, the same for everyone, picked from the date and mode with no server. One attempt per day per mode, saved in the browser, ending in share text. Repeats across days are fine while the pool is small.
-- **Quick play:** 5 random rounds, replayable.
+- **Daily observation:** 7 rounds a day, the same for everyone, picked from the date and mode with no server. One attempt per day per mode, saved in the browser, ending in share text. Repeats across days are fine while the pool is small.
+- **Quick play:** 7 random rounds, replayable.
+- **Every session** holds one or two "name as many" rounds (when the pool allows).
+- **Summary:** the zoom-in animation, the share text, then a recap of each round (found, missed, take-home message).
 
 ## Content
 
@@ -41,8 +43,9 @@ Later types: Order it, Higher/lower, Guess the gene from its pattern.
 - **No companies** are named in questions; technology names are fine.
 - **Review workflow:**
   1. Claude drafts rounds with the `new-round` skill and fact-checks them with the `content-reviewer` agent.
-  2. Group members play a playtest build (each round shows its id) and check rounds on the **content review page** (`#review`). They record verdicts in a shared Google Sheet made from `npm run review-sheet`: approved, corrected (+ what to change) or rejected (+ why), plus the reviewer's name.
+  2. Group members play a playtest build in **reviewer mode** (triple-tap the title UFO: round ids, draft badges, a link to the review page) and check rounds on the **content review page** (`#review`). They record verdicts in a shared Google Sheet made from `npm run review-sheet`: approved, corrected (+ what to change) or rejected (+ why), plus the reviewer's name.
   3. The developer applies corrections and sets `status: reviewed` with the reviewer's name.
+  4. Translations follow the same path, per language (`translation-guide.md`): the review page switches language and shows the English original under each text.
 - **Images:**
   - code-drawn synthetic placeholders (exact ground truth)
   - the group's shareable images, supplied on request
@@ -102,7 +105,7 @@ The data tool `tools/hpa_mito_round.py` (uv) regenerates the HPA mitochondrial-p
    - static hosting (for example GitHub Pages)
    - QR poster
    - optional PWA or APK wrapper
-5. **Later:** more round types, German, a teacher page.
+5. **Later:** more round types, more languages, a teacher page.
 
 ## Next steps (proposal, 2026-12-04)
 
@@ -118,7 +121,7 @@ The data tool `tools/hpa_mito_round.py` (uv) regenerates the HPA mitochondrial-p
 4. **Game feel:**
    - optional sound and haptics (off by default)
    - a colour-blind check of stain colours
-   - a German translation (the i18n is ready)
+   - ~~a German translation~~ French and German translations, drafted in v0.6 (to be reviewed)
 5. **Going public:**
    - Settle the copyright holder and contact.
    - Make the repo public.
