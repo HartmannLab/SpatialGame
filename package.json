@@ -1,7 +1,7 @@
 {
   "name": "labgame",
   "private": true,
-  "version": "0.6.0",
+  "version": "0.6.1",
   "type": "module",
   "description": "A spatial omics edugame (working title: Spatial Visitors)",
   "scripts": {

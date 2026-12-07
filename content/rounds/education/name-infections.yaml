@@ -1,0 +1,1180 @@
+# Drafted by Claude (2026-12-06): Education "name as many" round on infectious diseases.
+# Needs review by a group member before it ships.
+# Closed, curated list: human diseases caused by a virus, bacterium, fungus or parasite (protozoa, worms,
+# lice and mites), plus prion diseases, as named in the WHO fact sheets and neglected tropical disease list,
+# the NHS Health A to Z and the MedlinePlus "Infections" topics.
+# Credit rules (see review.notes):
+#   - Synonyms of one illness never score twice (flu = influenza = swine flu; HIV = AIDS; cold sores = genital
+#     herpes = herpes simplex; warts = verrucas = HPV; food poisoning = stomach bug = gastroenteritis).
+#   - The five hepatitis viruses are ONE answer, "Viral hepatitis (A to E)", so the letters can't be farmed.
+#   - A general illness and a specific germ that can cause it are different answers (pneumonia and pneumococcal
+#     disease; food poisoning and salmonella; meningitis and meningococcal disease).
+#   - Family names and lay "X infection" phrases get friendly hints, not points (STI, chest infection,
+#     "a virus", worms, brain/bone/joint/sinus/eye/kidney infection).
+id: name-infections
+mode: education
+type: name
+status: draft
+topics: [disease, infection, immunology]
+prompt:
+  en: "Name as many infectious diseases as you can."
+  fr: "Nomme autant de maladies infectieuses que possible."
+  de: "Nenne so viele Infektionskrankheiten wie möglich."
+prompt_note:
+  en: "(source: WHO, NHS and MedlinePlus)"
+  fr: "(source : OMS, NHS et MedlinePlus)"
+  de: "(Quelle: WHO, NHS und MedlinePlus)"
+time_limit_s: 60
+multi: true
+seconds_per_answer: 4.5
+answers:
+  # --- Tier 1: the infections player A lists first ---
+  - canonical: "Common cold"
+    aliases: ["cold", "colds", "a cold", "the cold", "the common cold", "head cold", "rhinovirus", "rhinovirus infection", "coryza"]
+    tier: 1
+    names:
+      fr: ["Rhume", "Rhumes", "Rhinopharyngite"]
+      de: ["Erkältung", "Erkaeltung", "Schnupfen", "Grippaler Infekt"]
+  - canonical: "Flu"
+    aliases: ["influenza", "the flu", "seasonal flu", "seasonal influenza", "swine flu", "Spanish flu", "1918 flu", "pandemic flu", "H1N1", "influenza A", "influenza B", "grippe"]
+    tier: 1
+    names:
+      fr: ["Grippe", "Grippe saisonnière", "Grippe espagnole", "Grippe porcine", "Influenza"]
+      de: ["Grippe", "Echte Grippe", "Saisonale Grippe", "Spanische Grippe", "Schweinegrippe", "Influenza"]
+  - canonical: "COVID-19"
+    aliases: ["covid", "covid 19", "coronavirus", "corona", "the coronavirus", "coronavirus disease", "SARS-CoV-2", "long covid"]
+    tier: 1
+    names:
+      fr: ["COVID-19", "Covid long"]
+      de: ["COVID-19", "Coronavirus-Krankheit", "Corona-Infektion"]
+  - canonical: "Chickenpox"
+    aliases: ["chicken pox", "varicella"]
+    tier: 1
+    names:
+      fr: ["Varicelle"]
+      de: ["Windpocken", "Varizellen", "Wasserpocken"]
+  - canonical: "Measles"
+    aliases: ["the measles", "measels", "rubeola"]
+    tier: 1
+    names:
+      fr: ["Rougeole"]
+      de: ["Masern"]
+  - canonical: "Mumps"
+    aliases: ["the mumps"]
+    tier: 1
+    names:
+      fr: ["Oreillons"]
+      de: ["Mumps", "Ziegenpeter"]
+  - canonical: "HIV/AIDS"
+    aliases: ["HIV", "AIDS", "HIV infection", "human immunodeficiency virus", "acquired immunodeficiency syndrome", "acquired immune deficiency syndrome"]
+    tier: 1
+    names:
+      fr: ["VIH/sida", "VIH", "Sida", "Syndrome d’immunodéficience acquise", "Virus de l’immunodéficience humaine"]
+      de: ["HIV/Aids", "HIV-Infektion", "Erworbenes Immundefektsyndrom"]
+  - canonical: "Malaria"
+    aliases: ["maleria", "plasmodium", "plasmodium falciparum"]
+    tier: 1
+    names:
+      fr: ["Paludisme", "Palu"]
+      de: ["Malaria", "Sumpffieber", "Wechselfieber"]
+  - canonical: "Tuberculosis"
+    aliases: ["TB", "consumption", "mycobacterium tuberculosis"]
+    tier: 1
+    names:
+      fr: ["Tuberculose", "TBC", "Phtisie"]
+      de: ["Tuberkulose", "Tbc", "Schwindsucht"]
+  - canonical: "Ebola"
+    aliases: ["ebola virus", "ebola virus disease", "ebola fever", "EVD"]
+    tier: 1
+    names:
+      fr: ["Ebola", "Maladie à virus Ebola", "Fièvre Ebola", "Fièvre hémorragique Ebola"]
+      de: ["Ebola", "Ebolafieber", "Ebolavirus-Krankheit"]
+  - canonical: "Rabies"
+    aliases: ["hydrophobia"]
+    tier: 1
+    names:
+      fr: ["Rage"]
+      de: ["Tollwut"]
+  - canonical: "Plague"
+    aliases: ["the plague", "plauge", "bubonic plague", "pneumonic plague", "black death", "the black death", "black plague", "yersinia pestis"]
+    tier: 1
+    names:
+      fr: ["Peste", "Peste bubonique", "Peste noire", "Peste pulmonaire"]
+      de: ["Pest", "Beulenpest", "Schwarzer Tod", "Lungenpest"]
+  - canonical: "Smallpox"
+    aliases: ["small pox", "variola"]
+    tier: 1
+    names:
+      fr: ["Variole"]
+      de: ["Pocken", "Blattern"]
+  - canonical: "Polio"
+    aliases: ["poliomyelitis", "poliovirus", "infantile paralysis"]
+    tier: 1
+    names:
+      fr: ["Polio", "Poliomyélite", "Paralysie infantile"]
+      de: ["Polio", "Kinderlähmung", "Kinderlaehmung"]
+  - canonical: "Pneumonia"
+    aliases: ["nemonia", "lung infection", "walking pneumonia", "bacterial pneumonia", "viral pneumonia", "double pneumonia", "pneumococcal pneumonia"]
+    tier: 1
+    names:
+      fr: ["Pneumonie", "Pneumopathie", "Infection pulmonaire", "Fluxion de poitrine"]
+      de: ["Lungenentzündung", "Lungenentzuendung", "Pneumonie", "Lungeninfektion"]
+  - canonical: "Stomach bug (gastroenteritis)"
+    aliases: ["stomach bug", "gastroenteritis", "gastro", "tummy bug", "stomach flu", "gastric flu", "stomach virus", "food poisoning", "diarrhoeal disease", "diarrheal disease", "infectious diarrhoea", "infectious diarrhea", "traveller's diarrhoea", "traveler's diarrhea"]
+    tier: 1
+    note:
+      en: "Food poisoning counts here too; naming a germ behind it, like salmonella, scores extra!"
+      fr: "L’intoxication alimentaire compte ici aussi ; nommer un microbe responsable, comme la salmonelle, rapporte en plus !"
+      de: "Lebensmittelvergiftung zählt hier mit; einen Erreger dahinter zu nennen, etwa Salmonellen, bringt extra Punkte!"
+    names:
+      fr: ["Gastro-entérite", "Gastroentérite", "Intoxication alimentaire", "Toxi-infection alimentaire", "Diarrhée infectieuse", "Turista", "Grippe intestinale"]
+      de: ["Magen-Darm-Grippe", "Magen-Darm-Infekt", "Gastroenteritis", "Brechdurchfall", "Lebensmittelvergiftung", "Reisedurchfall", "Durchfallerkrankung"]
+  - canonical: "Herpes simplex"
+    aliases: ["herpes", "cold sores", "cold sore", "genital herpes", "oral herpes", "herpes labialis", "fever blisters", "fever blister", "HSV", "HSV-1", "HSV-2", "herpes simplex virus"]
+    tier: 1
+    names:
+      fr: ["Herpès", "Bouton de fièvre", "Boutons de fièvre", "Herpès labial", "Herpès génital"]
+      de: ["Herpes", "Lippenherpes", "Fieberbläschen", "Fieberblaeschen", "Genitalherpes"]
+  # --- Tier 2: player B (high-school biology, vaccines, news, everyday infections) ---
+  - canonical: "Viral hepatitis (A to E)"
+    aliases: ["hepatitis", "viral hepatitis", "hep", "hepatitis A", "hepatitis B", "hepatitis C", "hepatitis D", "hepatitis E", "hep A", "hep B", "hep C", "hep D", "hep E", "HAV", "HBV", "HCV", "HDV", "HEV", "hepatitis A virus", "hepatitis B virus", "hepatitis C virus", "hepatitis delta", "delta hepatitis", "infectious hepatitis"]
+    tier: 2
+    note:
+      en: "The five hepatitis viruses, A to E, count as one answer."
+      fr: "Les cinq virus de l’hépatite, de A à E, comptent pour une seule réponse."
+      de: "Die fünf Hepatitis-Viren, A bis E, zählen als eine Antwort."
+    names:
+      fr: ["Hépatite virale (A à E)", "Hépatite virale", "Hépatites", "Hépatite delta"]
+      de: ["Virushepatitis (A bis E)", "Virushepatitis", "Leberentzündung", "Ansteckende Gelbsucht"]
+  - canonical: "Shingles"
+    aliases: ["herpes zoster", "zoster"]
+    tier: 2
+    names:
+      fr: ["Zona"]
+      de: ["Gürtelrose", "Guertelrose"]
+  - canonical: "Rubella"
+    aliases: ["german measles"]
+    tier: 2
+    names:
+      fr: ["Rubéole"]
+      de: ["Röteln", "Roeteln"]
+  - canonical: "Glandular fever (mono)"
+    aliases: ["glandular fever", "mono", "mononucleosis", "infectious mononucleosis", "kissing disease", "Epstein-Barr virus", "Epstein Barr", "EBV"]
+    tier: 2
+    names:
+      fr: ["Mononucléose", "Mononucléose infectieuse", "Maladie du baiser", "Virus d’Epstein-Barr"]
+      de: ["Pfeiffersches Drüsenfieber", "Pfeiffersches Druesenfieber", "Drüsenfieber", "Druesenfieber", "Mononukleose", "Kusskrankheit"]
+  - canonical: "Warts (HPV)"
+    aliases: ["warts", "wart", "HPV", "HPV infection", "human papillomavirus", "papillomavirus", "genital warts", "verruca", "verrucas", "verrucae", "plantar warts", "plantar wart"]
+    tier: 2
+    names:
+      fr: ["Verrues (HPV)", "Verrues", "Verrue", "Verrue plantaire", "Papillomavirus humain", "Condylomes", "VPH"]
+      de: ["Warzen (HPV)", "Warzen", "Warze", "Dornwarzen", "Feigwarzen", "Genitalwarzen", "Humane Papillomviren", "Papillomvirus"]
+  - canonical: "Norovirus"
+    aliases: ["norovirus infection", "winter vomiting bug", "winter vomiting disease", "norwalk virus"]
+    tier: 2
+    names:
+      fr: ["Norovirus", "Gastro à norovirus"]
+      de: ["Norovirus", "Noroviren", "Norovirus-Infektion"]
+  - canonical: "Dengue"
+    aliases: ["dengue fever", "breakbone fever"]
+    tier: 2
+    names:
+      fr: ["Dengue", "Fièvre dengue"]
+      de: ["Denguefieber"]
+  - canonical: "Zika"
+    aliases: ["zika virus", "zika fever", "zika virus disease"]
+    tier: 2
+    names:
+      fr: ["Zika", "Maladie à virus Zika"]
+      de: ["Zika", "Zika-Fieber"]
+  - canonical: "Yellow fever"
+    aliases: []
+    tier: 2
+    names:
+      fr: ["Fièvre jaune"]
+      de: ["Gelbfieber"]
+  - canonical: "SARS"
+    aliases: ["severe acute respiratory syndrome"]
+    tier: 2
+    names:
+      fr: ["SRAS", "Syndrome respiratoire aigu sévère"]
+      de: ["SARS", "Schweres akutes Atemwegssyndrom"]
+  - canonical: "Mpox"
+    aliases: ["monkeypox", "monkey pox", "m pox"]
+    tier: 2
+    names:
+      fr: ["Mpox", "Variole du singe", "Variole simienne"]
+      de: ["Mpox", "Affenpocken"]
+  - canonical: "Bird flu (avian influenza)"
+    aliases: ["bird flu", "avian flu", "avian influenza", "bird influenza", "H5N1", "H7N9"]
+    tier: 2
+    names:
+      fr: ["Grippe aviaire", "Influenza aviaire"]
+      de: ["Vogelgrippe", "Aviäre Influenza", "Aviaere Influenza"]
+  - canonical: "Hand, foot and mouth disease"
+    aliases: ["hand foot and mouth", "hand foot mouth", "hand foot mouth disease", "hand, foot & mouth disease", "hand foot & mouth", "HFMD", "coxsackie", "coxsackievirus"]
+    tier: 2
+    names:
+      fr: ["Syndrome pieds-mains-bouche", "Maladie pieds-mains-bouche", "Pieds-mains-bouche", "Syndrome main-pied-bouche"]
+      de: ["Hand-Fuß-Mund-Krankheit", "Hand-Fuß-Mund", "HFMK"]
+  - canonical: "Cholera"
+    aliases: ["vibrio cholerae"]
+    tier: 2
+    names:
+      fr: ["Choléra"]
+  - canonical: "Typhoid fever"
+    aliases: ["typhoid", "enteric fever", "paratyphoid", "paratyphoid fever", "salmonella typhi"]
+    tier: 2
+    names:
+      fr: ["Fièvre typhoïde", "Typhoïde", "Paratyphoïde"]
+      de: ["Typhus abdominalis", "Bauchtyphus", "Paratyphus"]
+  - canonical: "Whooping cough"
+    aliases: ["pertussis", "100 day cough", "hundred day cough"]
+    tier: 2
+    names:
+      fr: ["Coqueluche"]
+      de: ["Keuchhusten"]
+  - canonical: "Diphtheria"
+    aliases: []
+    tier: 2
+    names:
+      fr: ["Diphtérie"]
+      de: ["Diphtherie"]
+  - canonical: "Tetanus"
+    aliases: ["lockjaw", "lock jaw"]
+    tier: 2
+    names:
+      fr: ["Tétanos"]
+      de: ["Tetanus", "Wundstarrkrampf"]
+  - canonical: "Leprosy"
+    aliases: ["hansen's disease", "hansen disease"]
+    tier: 2
+    names:
+      fr: ["Lèpre", "Maladie de Hansen"]
+      de: ["Lepra", "Aussatz"]
+  - canonical: "Meningitis"
+    aliases: ["bacterial meningitis", "viral meningitis", "meningococcal meningitis", "pneumococcal meningitis"]
+    tier: 2
+    names:
+      fr: ["Méningite", "Méningite bactérienne", "Méningite virale", "Méningite à méningocoque", "Méningite à pneumocoque"]
+      de: ["Meningitis", "Hirnhautentzündung", "Hirnhautentzuendung"]
+  - canonical: "Sepsis"
+    aliases: ["blood poisoning", "septicaemia", "septicemia", "septic shock"]
+    tier: 2
+    note:
+      en: "The body's extreme reaction to an infection."
+      fr: "La réaction extrême du corps à une infection."
+      de: "Die extreme Reaktion des Körpers auf eine Infektion."
+    names:
+      fr: ["Septicémie", "Choc septique", "Empoisonnement du sang"]
+      de: ["Sepsis", "Blutvergiftung", "Septischer Schock"]
+  - canonical: "Bronchitis"
+    aliases: ["acute bronchitis", "chest cold"]
+    tier: 2
+    names:
+      fr: ["Bronchite", "Bronchite aiguë"]
+      de: ["Bronchitis", "Akute Bronchitis"]
+  - canonical: "Urinary tract infection"
+    aliases: ["UTI", "UTIs", "urine infection", "urinary infection", "bladder infection", "cystitis", "pyelonephritis"]
+    tier: 2
+    names:
+      fr: ["Infection urinaire", "Cystite", "Infection de la vessie", "Pyélonéphrite"]
+      de: ["Harnwegsinfekt", "Harnwegsinfektion", "Blasenentzündung", "Blasenentzuendung", "Zystitis", "Nierenbeckenentzündung", "Nierenbeckenentzuendung"]
+  - canonical: "Ear infection"
+    aliases: ["ear infections", "middle ear infection", "otitis media", "otitis", "outer ear infection", "otitis externa", "swimmer's ear"]
+    tier: 2
+    names:
+      fr: ["Otite", "Otite moyenne", "Otite externe", "Infection de l’oreille"]
+      de: ["Mittelohrentzündung", "Mittelohrentzuendung", "Ohrenentzündung", "Ohrenentzuendung", "Gehörgangsentzündung", "Gehoergangsentzuendung"]
+  - canonical: "Tonsillitis"
+    aliases: []
+    tier: 2
+    names:
+      fr: ["Angine", "Amygdalite"]
+      de: ["Mandelentzündung", "Mandelentzuendung", "Tonsillitis", "Angina tonsillaris"]
+  - canonical: "Sinusitis"
+    aliases: []
+    tier: 2
+    names:
+      fr: ["Sinusite"]
+      de: ["Sinusitis", "Nasennebenhöhlenentzündung", "Nasennebenhoehlenentzuendung", "Nebenhöhlenentzündung", "Nebenhoehlenentzuendung"]
+  - canonical: "Strep throat"
+    aliases: ["strep", "strep A", "group A strep", "strep infection", "streptococcal infection", "streptococcus", "streptococcal pharyngitis", "strep pharyngitis"]
+    tier: 2
+    names:
+      fr: ["Angine à streptocoque", "Angine streptococcique", "Streptocoque", "Streptocoque A", "Infection à streptocoque"]
+      de: ["Streptokokken-Angina", "Streptokokken", "Streptokokkeninfektion"]
+  - canonical: "Scarlet fever"
+    aliases: ["scarlatina"]
+    tier: 2
+    names:
+      fr: ["Scarlatine"]
+      de: ["Scharlach"]
+  - canonical: "Conjunctivitis"
+    aliases: ["pink eye", "pinkeye", "infective conjunctivitis", "bacterial conjunctivitis", "viral conjunctivitis"]
+    tier: 2
+    names:
+      fr: ["Conjonctivite"]
+      de: ["Bindehautentzündung", "Bindehautentzuendung", "Konjunktivitis"]
+  - canonical: "Stye"
+    aliases: ["styes", "sty", "hordeolum"]
+    tier: 2
+    names:
+      fr: ["Orgelet", "Compère-loriot"]
+      de: ["Gerstenkorn"]
+  - canonical: "Croup"
+    aliases: ["laryngotracheobronchitis"]
+    tier: 2
+    names:
+      fr: ["Laryngite", "Laryngite striduleuse", "Faux croup"]
+      de: ["Pseudokrupp", "Krupp", "Krupphusten"]
+  - canonical: "Chlamydia"
+    aliases: ["chlamydia infection", "chlamydia trachomatis"]
+    tier: 2
+    names:
+      fr: ["Chlamydia", "Chlamydiose", "Infection à chlamydia"]
+      de: ["Chlamydien", "Chlamydieninfektion"]
+  - canonical: "Gonorrhoea"
+    aliases: ["gonorrhea", "the clap", "gonococcal infection"]
+    tier: 2
+    names:
+      fr: ["Gonorrhée", "Blennorragie"]
+      de: ["Gonorrhö", "Gonorrhoe", "Tripper"]
+  - canonical: "Syphilis"
+    aliases: ["treponema pallidum"]
+    tier: 2
+    names:
+      fr: ["Syphilis", "Vérole"]
+      de: ["Syphilis", "Lues"]
+  - canonical: "Lyme disease"
+    aliases: ["lyme", "lyme borreliosis", "borreliosis"]
+    tier: 2
+    names:
+      fr: ["Maladie de Lyme", "Borréliose de Lyme"]
+      de: ["Borreliose", "Lyme-Borreliose", "Lyme-Krankheit"]
+  - canonical: "Salmonella"
+    aliases: ["salmonellosis", "salmonella infection", "salmonella poisoning"]
+    tier: 2
+    names:
+      fr: ["Salmonellose", "Salmonelle", "Salmonelles"]
+      de: ["Salmonellen", "Salmonellose", "Salmonellenvergiftung", "Salmonelleninfektion"]
+  - canonical: "E. coli infection"
+    aliases: ["e coli", "escherichia coli", "e coli O157", "O157", "STEC"]
+    tier: 2
+    names:
+      fr: ["Infection à E. coli"]
+      de: ["E.-coli-Infektion", "EHEC"]
+  - canonical: "Staph infection (MRSA)"
+    aliases: ["MRSA", "staph", "staph infection", "staphylococcus", "staphylococcal infection", "staphylococcus aureus", "staph aureus", "golden staph"]
+    tier: 2
+    names:
+      fr: ["Infection à staphylocoque (SARM)", "Staphylocoque", "Staphylocoque doré", "SARM", "Staphylococcie"]
+      de: ["Staphylokokken-Infektion (MRSA)", "Staphylokokken", "Staphylokokkeninfektion"]
+  - canonical: "Anthrax"
+    aliases: ["bacillus anthracis"]
+    tier: 2
+    names:
+      fr: ["Maladie du charbon", "Charbon"]
+      de: ["Milzbrand", "Anthrax"]
+  - canonical: "Athlete's foot"
+    aliases: ["tinea pedis"]
+    tier: 2
+    names:
+      fr: ["Pied d’athlète", "Mycose du pied", "Mycose des pieds"]
+      de: ["Fußpilz"]
+  - canonical: "Ringworm"
+    aliases: ["tinea", "tinea corporis", "tinea capitis", "scalp ringworm", "jock itch", "tinea cruris"]
+    tier: 2
+    names:
+      fr: ["Teigne", "Dermatophytose", "Herpès circiné"]
+      de: ["Hautpilz", "Ringelflechte", "Kopfpilz"]
+  - canonical: "Thrush (candidiasis)"
+    aliases: ["thrush", "candidiasis", "candida", "yeast infection", "vaginal thrush", "oral thrush", "candida auris"]
+    tier: 2
+    names:
+      fr: ["Candidose", "Mycose vaginale", "Muguet"]
+      de: ["Soor", "Candidose", "Scheidenpilz", "Mundsoor", "Hefepilzinfektion"]
+  - canonical: "Fungal nail infection"
+    aliases: ["onychomycosis", "nail fungus", "toenail fungus", "tinea unguium"]
+    tier: 2
+    names:
+      fr: ["Mycose des ongles", "Mycose de l’ongle", "Onychomycose"]
+      de: ["Nagelpilz", "Onychomykose"]
+  - canonical: "Lice"
+    aliases: ["head lice", "louse", "head louse", "nits", "pediculosis", "body lice", "pubic lice", "crabs", "crab lice"]
+    tier: 2
+    names:
+      fr: ["Poux", "Pou", "Lentes", "Pédiculose", "Morpions"]
+      de: ["Läuse", "Laeuse", "Laus", "Kopfläuse", "Kopflaeuse", "Nissen", "Filzläuse", "Filzlaeuse"]
+  - canonical: "Scabies"
+    aliases: []
+    tier: 2
+    names:
+      fr: ["Gale"]
+      de: ["Krätze", "Kraetze", "Skabies"]
+  - canonical: "Threadworms"
+    aliases: ["threadworm", "pinworms", "pinworm", "enterobiasis"]
+    tier: 2
+    names:
+      fr: ["Oxyures", "Oxyure", "Oxyurose"]
+      de: ["Madenwürmer", "Madenwuermer", "Madenwurm", "Oxyuren"]
+  - canonical: "Tapeworm"
+    aliases: ["tapeworms", "tapeworm infection", "taeniasis", "cysticercosis", "neurocysticercosis"]
+    tier: 2
+    names:
+      fr: ["Ténia", "Ver solitaire", "Cysticercose"]
+      de: ["Bandwurm", "Bandwürmer", "Bandwuermer", "Zystizerkose"]
+  - canonical: "Dysentery"
+    aliases: ["shigellosis", "shigella", "bacillary dysentery", "amoebic dysentery", "amebic dysentery", "amoebiasis", "amebiasis"]
+    tier: 2
+    names:
+      fr: ["Dysenterie", "Shigellose", "Amibiase", "Dysenterie amibienne"]
+      de: ["Ruhr", "Shigellose", "Amöbenruhr", "Amoebenruhr", "Bakterienruhr"]
+  - canonical: "Impetigo"
+    aliases: ["school sores"]
+    tier: 2
+    names:
+      fr: ["Impétigo"]
+      de: ["Impetigo", "Borkenflechte", "Grindflechte"]
+  - canonical: "Cellulitis"
+    aliases: ["erysipelas"]
+    tier: 2
+    names:
+      fr: ["Cellulite infectieuse", "Érysipèle", "Dermohypodermite"]
+      de: ["Phlegmone", "Wundrose", "Erysipel"]
+  # --- Tier 3: player C (BSc: microbiology and parasitology courses, travel and tropical medicine) ---
+  - canonical: "RSV infection"
+    aliases: ["RSV", "respiratory syncytial virus", "bronchiolitis"]
+    tier: 3
+    names:
+      fr: ["Infection à VRS", "VRS", "Virus respiratoire syncytial", "Bronchiolite"]
+      de: ["RSV-Infektion", "RS-Virus", "Respiratorisches Synzytial-Virus"]
+  - canonical: "Rotavirus"
+    aliases: ["rotavirus infection"]
+    tier: 3
+    names:
+      de: ["Rotavirus", "Rotaviren"]
+  - canonical: "Slapped cheek syndrome"
+    aliases: ["slapped cheek", "fifth disease", "parvovirus", "parvovirus B19", "erythema infectiosum"]
+    tier: 3
+    names:
+      fr: ["Mégalérythème épidémique", "Cinquième maladie", "Érythème infectieux"]
+      de: ["Ringelröteln", "Ringelroeteln", "Fünfte Krankheit", "Fuenfte Krankheit"]
+  - canonical: "Roseola"
+    aliases: ["roseola infantum", "sixth disease", "exanthem subitum"]
+    tier: 3
+    names:
+      fr: ["Roséole", "Exanthème subit", "Sixième maladie"]
+      de: ["Dreitagefieber", "Drei-Tage-Fieber"]
+  - canonical: "Molluscum contagiosum"
+    aliases: ["molluscum"]
+    tier: 3
+    names:
+      de: ["Dellwarzen", "Dellwarze"]
+  - canonical: "Cytomegalovirus"
+    aliases: ["CMV", "cytomegalovirus infection"]
+    tier: 3
+    names:
+      fr: ["Cytomégalovirus", "Infection à CMV"]
+      de: ["Zytomegalie", "Cytomegalie", "Zytomegalievirus"]
+  - canonical: "MERS"
+    aliases: ["middle east respiratory syndrome", "MERS-CoV", "camel flu"]
+    tier: 3
+    names:
+      fr: ["MERS", "Syndrome respiratoire du Moyen-Orient"]
+      de: ["MERS", "Nahost-Atemwegssyndrom"]
+  - canonical: "West Nile fever"
+    aliases: ["west nile", "west nile virus", "west nile disease"]
+    tier: 3
+    names:
+      fr: ["Fièvre du Nil occidental", "Virus du Nil occidental"]
+      de: ["West-Nil-Fieber", "West-Nil-Virus"]
+  - canonical: "Chikungunya"
+    aliases: ["chikungunya fever"]
+    tier: 3
+    names:
+      de: ["Chikungunya", "Chikungunya-Fieber"]
+  - canonical: "Japanese encephalitis"
+    aliases: []
+    tier: 3
+    names:
+      fr: ["Encéphalite japonaise"]
+      de: ["Japanische Enzephalitis"]
+  - canonical: "Tick-borne encephalitis"
+    aliases: ["TBE"]
+    tier: 3
+    names:
+      fr: ["Encéphalite à tiques", "Méningo-encéphalite à tiques"]
+      de: ["FSME", "Frühsommer-Meningoenzephalitis", "Fruehsommer-Meningoenzephalitis", "Zeckenenzephalitis"]
+  - canonical: "Encephalitis"
+    aliases: ["viral encephalitis"]
+    tier: 3
+    names:
+      fr: ["Encéphalite", "Encéphalite virale"]
+      de: ["Enzephalitis", "Gehirnentzündung", "Gehirnentzuendung", "Hirnentzündung", "Hirnentzuendung"]
+  - canonical: "Lassa fever"
+    aliases: ["lassa"]
+    tier: 3
+    names:
+      fr: ["Fièvre de Lassa"]
+      de: ["Lassafieber", "Lassa-Fieber"]
+  - canonical: "Marburg virus disease"
+    aliases: ["marburg", "marburg virus", "marburg fever", "marburg haemorrhagic fever", "marburg hemorrhagic fever"]
+    tier: 3
+    names:
+      fr: ["Maladie à virus Marburg", "Fièvre de Marburg"]
+      de: ["Marburgfieber", "Marburg-Virus-Krankheit"]
+  - canonical: "Nipah virus infection"
+    aliases: ["nipah", "nipah virus"]
+    tier: 3
+    names:
+      fr: ["Infection à virus Nipah"]
+      de: ["Nipah-Virus-Infektion"]
+  - canonical: "Hantavirus"
+    aliases: ["hantavirus infection", "hantavirus pulmonary syndrome"]
+    tier: 3
+    names:
+      fr: ["Hantavirus", "Infection à hantavirus"]
+      de: ["Hantavirus", "Hantavirus-Infektion", "Hantaviren"]
+  - canonical: "Rift Valley fever"
+    aliases: []
+    tier: 3
+    names:
+      fr: ["Fièvre de la vallée du Rift"]
+      de: ["Rifttalfieber", "Rift-Valley-Fieber"]
+  - canonical: "Crimean-Congo haemorrhagic fever"
+    aliases: ["crimean congo hemorrhagic fever", "crimean congo fever", "CCHF"]
+    tier: 3
+    names:
+      fr: ["Fièvre hémorragique de Crimée-Congo"]
+      de: ["Krim-Kongo-Fieber", "Krim-Kongo-Hämorrhagisches Fieber"]
+  - canonical: "Cowpox"
+    aliases: ["cowpox virus", "catpox"]
+    tier: 3
+    names:
+      fr: ["Variole bovine"]
+      de: ["Kuhpocken"]
+  - canonical: "Prion disease (CJD)"
+    aliases: ["prion disease", "prion diseases", "prions", "CJD", "Creutzfeldt-Jakob disease", "Creutzfeldt Jakob", "vCJD", "variant CJD", "mad cow disease", "BSE", "bovine spongiform encephalopathy", "kuru"]
+    tier: 3
+    note:
+      en: "Prions are misfolded proteins, not germs; most CJD isn't caught, but prions can spread in rare cases, so prion diseases count."
+      fr: "Les prions sont des protéines mal repliées, pas des microbes ; la plupart des MCJ ne s’attrapent pas, mais les prions peuvent se transmettre dans de rares cas, donc les maladies à prions comptent."
+      de: "Prionen sind falsch gefaltete Proteine, keine Keime; die meisten CJK-Fälle sind nicht ansteckend, aber in seltenen Fällen werden Prionen übertragen, deshalb zählen Prionenkrankheiten."
+    names:
+      fr: ["Maladie à prions (MCJ)", "Maladie à prions", "Maladies à prions", "Maladie de Creutzfeldt-Jakob", "MCJ", "Maladie de la vache folle", "Vache folle", "ESB"]
+      de: ["Prionenkrankheit (CJK)", "Prionenkrankheit", "Prionenerkrankung", "Prionen", "Creutzfeldt-Jakob-Krankheit", "CJK", "Rinderwahnsinn"]
+  - canonical: "Necrotising fasciitis"
+    aliases: ["necrotizing fasciitis", "flesh-eating disease", "flesh eating bacteria"]
+    tier: 3
+    names:
+      fr: ["Fasciite nécrosante", "Bactérie mangeuse de chair"]
+      de: ["Nekrotisierende Fasziitis", "Fleischfressende Bakterien"]
+  - canonical: "Pneumococcal disease"
+    aliases: ["pneumococcus", "pneumococcal infection", "streptococcus pneumoniae"]
+    tier: 3
+    names:
+      fr: ["Infection à pneumocoque", "Pneumocoque", "Pneumococcie"]
+      de: ["Pneumokokken-Erkrankung", "Pneumokokken", "Pneumokokkeninfektion"]
+  - canonical: "Meningococcal disease"
+    aliases: ["meningococcus", "meningococcal infection", "meningococcal septicaemia", "meningococcal septicemia", "neisseria meningitidis"]
+    tier: 3
+    names:
+      fr: ["Infection à méningocoque", "Méningocoque", "Méningococcie", "Purpura fulminans"]
+      de: ["Meningokokken-Erkrankung", "Meningokokken", "Meningokokkeninfektion", "Meningokokken-Sepsis"]
+  - canonical: "Endocarditis"
+    aliases: ["infective endocarditis", "bacterial endocarditis"]
+    tier: 3
+    names:
+      fr: ["Endocardite", "Endocardite infectieuse"]
+      de: ["Endokarditis", "Herzinnenhautentzündung", "Herzinnenhautentzuendung"]
+  - canonical: "Gum disease (periodontitis)"
+    aliases: ["gum disease", "periodontitis", "gingivitis", "periodontal disease"]
+    tier: 3
+    names:
+      fr: ["Maladie des gencives (parodontite)", "Maladie des gencives", "Parodontite", "Gingivite", "Maladie parodontale", "Parodontose"]
+      de: ["Zahnfleischentzündung (Parodontitis)", "Zahnfleischentzündung", "Zahnfleischentzuendung", "Parodontitis", "Gingivitis", "Parodontose"]
+  - canonical: "Legionnaires' disease"
+    aliases: ["legionnaires", "legionnaire's disease", "legionella", "legionellosis"]
+    tier: 3
+    names:
+      fr: ["Légionellose", "Maladie du légionnaire", "Légionelle"]
+      de: ["Legionärskrankheit", "Legionaerskrankheit", "Legionellose", "Legionellen"]
+  - canonical: "Listeriosis"
+    aliases: ["listeria", "listeria infection"]
+    tier: 3
+    names:
+      fr: ["Listériose"]
+      de: ["Listeriose", "Listerien"]
+  - canonical: "Campylobacter infection"
+    aliases: ["campylobacter", "campylobacteriosis"]
+    tier: 3
+    names:
+      fr: ["Campylobactériose", "Infection à Campylobacter"]
+      de: ["Campylobacter-Infektion", "Campylobacter-Enteritis"]
+  - canonical: "C. diff infection"
+    aliases: ["c diff", "c difficile", "clostridium difficile", "clostridioides difficile", "clostridium difficile infection"]
+    tier: 3
+    names:
+      fr: ["Infection à C. difficile"]
+      de: ["C.-difficile-Infektion", "Clostridien-Infektion"]
+  - canonical: "H. pylori infection"
+    aliases: ["h pylori", "helicobacter pylori", "helicobacter", "helicobacter pylori infection"]
+    tier: 3
+    names:
+      fr: ["Infection à H. pylori"]
+      de: ["H.-pylori-Infektion", "Helicobacter-Infektion"]
+  - canonical: "Botulism"
+    aliases: ["clostridium botulinum"]
+    tier: 3
+    names:
+      fr: ["Botulisme"]
+      de: ["Botulismus"]
+  - canonical: "Toxic shock syndrome"
+    aliases: ["TSS"]
+    tier: 3
+    names:
+      fr: ["Syndrome du choc toxique", "Choc toxique"]
+      de: ["Toxisches Schocksyndrom"]
+  - canonical: "Haemophilus influenzae infection"
+    aliases: ["Hib", "haemophilus influenzae", "hemophilus influenzae", "haemophilus influenzae type b", "haemophilus", "hemophilus"]
+    tier: 3
+    names:
+      fr: ["Infection à Haemophilus influenzae"]
+      de: ["Haemophilus-influenzae-Infektion", "Hib-Infektion"]
+  - canonical: "Pelvic inflammatory disease"
+    aliases: ["PID"]
+    tier: 3
+    names:
+      fr: ["Salpingite", "Infection génitale haute", "Maladie inflammatoire pelvienne"]
+      de: ["Entzündliche Beckenerkrankung", "Adnexitis", "Eileiterentzündung", "Eileiterentzuendung"]
+  - canonical: "Osteomyelitis"
+    aliases: []
+    tier: 3
+    names:
+      fr: ["Ostéomyélite"]
+      de: ["Osteomyelitis", "Knochenmarkentzündung", "Knochenmarkentzuendung"]
+  - canonical: "Septic arthritis"
+    aliases: ["infectious arthritis"]
+    tier: 3
+    names:
+      fr: ["Arthrite septique", "Arthrite infectieuse"]
+      de: ["Septische Arthritis", "Bakterielle Arthritis"]
+  - canonical: "Typhus"
+    aliases: ["epidemic typhus", "scrub typhus", "murine typhus"]
+    tier: 3
+    names:
+      fr: ["Typhus", "Typhus exanthématique"]
+      de: ["Fleckfieber", "Flecktyphus"]
+  - canonical: "Rocky Mountain spotted fever"
+    aliases: ["spotted fever", "RMSF"]
+    tier: 3
+    names:
+      fr: ["Fièvre pourprée des montagnes Rocheuses"]
+      de: ["Rocky-Mountain-Fleckfieber", "Felsengebirgsfleckfieber"]
+  - canonical: "Q fever"
+    aliases: ["coxiella"]
+    tier: 3
+    names:
+      fr: ["Fièvre Q"]
+      de: ["Q-Fieber"]
+  - canonical: "Brucellosis"
+    aliases: ["brucella", "malta fever", "undulant fever"]
+    tier: 3
+    names:
+      fr: ["Brucellose", "Fièvre de Malte"]
+      de: ["Brucellose", "Maltafieber", "Bang-Krankheit"]
+  - canonical: "Leptospirosis"
+    aliases: ["weil's disease", "leptospira"]
+    tier: 3
+    names:
+      fr: ["Leptospirose", "Maladie de Weil"]
+      de: ["Leptospirose", "Morbus Weil", "Weil-Krankheit"]
+  - canonical: "Cat scratch disease"
+    aliases: ["cat scratch fever", "bartonella", "bartonellosis"]
+    tier: 3
+    names:
+      fr: ["Maladie des griffes du chat", "Bartonellose"]
+      de: ["Katzenkratzkrankheit", "Bartonellose"]
+  - canonical: "Psittacosis"
+    aliases: ["parrot fever", "ornithosis"]
+    tier: 3
+    names:
+      fr: ["Psittacose", "Ornithose"]
+      de: ["Papageienkrankheit", "Psittakose", "Ornithose"]
+  - canonical: "Tularaemia"
+    aliases: ["tularemia", "rabbit fever"]
+    tier: 3
+    names:
+      fr: ["Tularémie"]
+      de: ["Tularämie", "Tularaemie", "Hasenpest"]
+  - canonical: "Trachoma"
+    aliases: []
+    tier: 3
+    names:
+      fr: ["Trachome"]
+      de: ["Trachom"]
+  - canonical: "Yaws"
+    aliases: []
+    tier: 3
+    names:
+      fr: ["Pian"]
+      de: ["Frambösie", "Framboesie"]
+  - canonical: "Buruli ulcer"
+    aliases: []
+    tier: 3
+    names:
+      fr: ["Ulcère de Buruli"]
+      de: ["Buruli-Ulkus", "Buruli-Geschwür", "Buruli-Geschwuer"]
+  - canonical: "Trichomoniasis"
+    aliases: ["trich", "trichomonas"]
+    tier: 3
+    names:
+      fr: ["Trichomonase", "Trichomonose"]
+      de: ["Trichomoniasis", "Trichomonaden"]
+  - canonical: "Toxoplasmosis"
+    aliases: ["toxoplasma", "toxo"]
+    tier: 3
+    names:
+      fr: ["Toxoplasmose"]
+      de: ["Toxoplasmose"]
+  - canonical: "Giardiasis"
+    aliases: ["giardia", "beaver fever", "lambliasis"]
+    tier: 3
+    names:
+      fr: ["Giardiase", "Lambliase"]
+      de: ["Giardiasis", "Lamblienruhr"]
+  - canonical: "Cryptosporidiosis"
+    aliases: ["cryptosporidium"]
+    tier: 3
+    names:
+      fr: ["Cryptosporidiose"]
+      de: ["Kryptosporidiose"]
+  - canonical: "Sleeping sickness"
+    aliases: ["african sleeping sickness", "african trypanosomiasis", "human african trypanosomiasis"]
+    tier: 3
+    names:
+      fr: ["Maladie du sommeil", "Trypanosomiase africaine"]
+      de: ["Schlafkrankheit", "Afrikanische Trypanosomiasis"]
+  - canonical: "Chagas disease"
+    aliases: ["chagas", "american trypanosomiasis"]
+    tier: 3
+    names:
+      fr: ["Maladie de Chagas", "Trypanosomiase américaine"]
+      de: ["Chagas-Krankheit", "Amerikanische Trypanosomiasis"]
+  - canonical: "Leishmaniasis"
+    aliases: ["leishmania", "kala-azar", "visceral leishmaniasis", "cutaneous leishmaniasis"]
+    tier: 3
+    names:
+      fr: ["Leishmaniose", "Bouton d’Orient"]
+      de: ["Leishmaniose", "Orientbeule"]
+  - canonical: "Naegleria infection"
+    aliases: ["brain-eating amoeba", "naegleria", "naegleria fowleri", "naegleriasis", "primary amoebic meningoencephalitis", "PAM"]
+    tier: 3
+    names:
+      fr: ["Infection à Naegleria", "Amibe mangeuse de cerveau", "Méningo-encéphalite amibienne primitive"]
+      de: ["Naegleria-Infektion", "Hirnfressende Amöbe", "Hirnfressende Amoebe"]
+  - canonical: "Schistosomiasis"
+    aliases: ["bilharzia", "bilharziasis", "snail fever", "schistosoma"]
+    tier: 3
+    names:
+      fr: ["Schistosomiase", "Bilharziose"]
+      de: ["Bilharziose", "Schistosomiasis"]
+  - canonical: "River blindness"
+    aliases: ["onchocerciasis"]
+    tier: 3
+    names:
+      fr: ["Cécité des rivières", "Onchocercose"]
+      de: ["Flussblindheit", "Onchozerkose"]
+  - canonical: "Lymphatic filariasis (elephantiasis)"
+    aliases: ["lymphatic filariasis", "elephantiasis", "filariasis"]
+    tier: 3
+    names:
+      fr: ["Filariose lymphatique (éléphantiasis)", "Filariose lymphatique", "Éléphantiasis", "Filariose"]
+      de: ["Lymphatische Filariose (Elefantiasis)", "Lymphatische Filariose", "Elefantiasis", "Filariose"]
+  - canonical: "Guinea worm disease"
+    aliases: ["guinea worm", "dracunculiasis"]
+    tier: 3
+    names:
+      fr: ["Dracunculose", "Ver de Guinée", "Filaire de Médine"]
+      de: ["Medinawurm", "Guineawurm", "Drakunkulose"]
+  - canonical: "Hookworm"
+    aliases: ["hookworms", "hookworm infection", "ancylostomiasis"]
+    tier: 3
+    names:
+      fr: ["Ankylostomose", "Ankylostome"]
+      de: ["Hakenwurm", "Hakenwürmer", "Hakenwuermer"]
+  - canonical: "Roundworm"
+    aliases: ["roundworms", "roundworm infection", "ascariasis", "ascaris"]
+    tier: 3
+    names:
+      fr: ["Ascaridiose", "Ver rond"]
+      de: ["Spulwurm", "Spulwürmer", "Spulwuermer"]
+  - canonical: "Trichinosis"
+    aliases: ["trichinellosis", "trichinella"]
+    tier: 3
+    names:
+      fr: ["Trichinose"]
+      de: ["Trichinose", "Trichinen"]
+  - canonical: "Hydatid disease"
+    aliases: ["echinococcosis", "echinococcus", "hydatid cyst"]
+    tier: 3
+    names:
+      fr: ["Échinococcose", "Hydatidose", "Kyste hydatique"]
+      de: ["Echinokokkose", "Fuchsbandwurm", "Hundebandwurm"]
+  - canonical: "Aspergillosis"
+    aliases: ["aspergillus"]
+    tier: 3
+    names:
+      fr: ["Aspergillose"]
+      de: ["Aspergillose"]
+  - canonical: "Histoplasmosis"
+    aliases: ["histoplasma"]
+    tier: 3
+    names:
+      fr: ["Histoplasmose"]
+      de: ["Histoplasmose"]
+  - canonical: "Cryptococcosis"
+    aliases: ["cryptococcus", "cryptococcal meningitis"]
+    tier: 3
+    names:
+      fr: ["Cryptococcose", "Méningite à cryptocoque"]
+      de: ["Kryptokokkose"]
+  - canonical: "Pneumocystis pneumonia"
+    aliases: ["pneumocystis", "PCP", "PJP"]
+    tier: 3
+    names:
+      fr: ["Pneumocystose", "Pneumonie à Pneumocystis"]
+      de: ["Pneumocystis-Pneumonie"]
+  - canonical: "Valley fever"
+    aliases: ["coccidioidomycosis"]
+    tier: 3
+    names:
+      fr: ["Coccidioïdomycose", "Fièvre de la vallée"]
+      de: ["Kokzidioidomykose", "Talfieber"]
+  - canonical: "Mucormycosis"
+    aliases: ["black fungus", "zygomycosis"]
+    tier: 3
+    names:
+      fr: ["Mucormycose", "Champignon noir"]
+      de: ["Mukormykose", "Schwarzer Pilz"]
+wrong:
+  - text: "STI"
+    aliases: ["STIs", "STD", "STDs", "sexually transmitted infection", "sexually transmitted infections", "sexually transmitted disease", "sexually transmitted diseases", "venereal disease", "VD"]
+    note:
+      en: "Which one? Chlamydia, gonorrhoea, syphilis and others each count."
+      fr: "Laquelle ? Chlamydia, gonorrhée, syphilis et d’autres comptent chacune."
+      de: "Welche? Chlamydien, Tripper, Syphilis und andere zählen jeweils einzeln."
+    names:
+      fr: ["IST", "MST", "Infection sexuellement transmissible", "Infections sexuellement transmissibles", "Maladie sexuellement transmissible", "Maladie vénérienne"]
+      de: ["Geschlechtskrankheit", "Geschlechtskrankheiten", "Sexuell übertragbare Infektion", "Sexuell übertragbare Krankheit"]
+  - text: "chest infection"
+    aliases: ["chest infections", "respiratory infection", "respiratory tract infection", "lower respiratory tract infection", "LRTI", "RTI"]
+    note:
+      en: "Which one? Pneumonia and bronchitis are the two main chest infections, and each one counts."
+      fr: "Laquelle ? La pneumonie et la bronchite sont les deux grandes infections des bronches et des poumons, et chacune compte."
+      de: "Welche? Lungenentzündung und Bronchitis sind die zwei wichtigsten Infekte der unteren Atemwege, und beide zählen."
+    names:
+      fr: ["Infection respiratoire", "Infection des voies respiratoires", "Infection respiratoire basse", "Infection bronchique"]
+      de: ["Atemwegsinfekt", "Atemwegsinfektion", "Infekt der unteren Atemwege", "Brustinfekt"]
+  - text: "brain infection"
+    aliases: ["brain infections"]
+    note:
+      en: "Which one? Meningitis and encephalitis both count."
+      fr: "Laquelle ? La méningite et l’encéphalite comptent toutes les deux."
+      de: "Welche? Meningitis und Enzephalitis zählen beide."
+    names:
+      fr: ["Infection du cerveau", "Infection cérébrale"]
+      de: ["Gehirninfektion", "Hirninfektion"]
+  - text: "throat infection"
+    aliases: ["throat infections"]
+    note:
+      en: "Which one? Tonsillitis and strep throat both count."
+      fr: "Laquelle ? L’angine (amygdalite) et l’angine à streptocoque comptent toutes les deux."
+      de: "Welche? Mandelentzündung und Streptokokken-Angina zählen beide."
+    names:
+      fr: ["Infection de la gorge"]
+      de: ["Halsinfektion", "Halsentzündung", "Halsentzuendung"]
+  - text: "skin infection"
+    aliases: ["skin infections"]
+    note:
+      en: "Which one? Impetigo and cellulitis both count."
+      fr: "Laquelle ? L’impétigo et la cellulite infectieuse comptent tous les deux."
+      de: "Welche? Impetigo und Wundrose zählen beide."
+    names:
+      fr: ["Infection de la peau", "Infection cutanée"]
+      de: ["Hautinfektion", "Hautinfekt"]
+  - text: "bone infection"
+    aliases: ["bone infections", "joint infection", "joint infections", "sinus infection", "sinus infections", "eye infection", "eye infections", "kidney infection", "kidney infections", "gum infection"]
+    note:
+      en: "Right idea! Do you know its medical name?"
+      fr: "Bonne idée ! Tu connais son nom médical ?"
+      de: "Gute Idee! Kennst du den medizinischen Namen?"
+    names:
+      fr: ["Infection des os", "Infection osseuse", "Infection articulaire", "Infection des sinus", "Infection de l’œil", "Infection oculaire", "Infection rénale", "Infection du rein", "Infection des gencives"]
+      de: ["Knocheninfektion", "Gelenkinfektion", "Nebenhöhleninfekt", "Nebenhoehleninfekt", "Augeninfektion", "Niereninfektion", "Zahnfleischinfektion"]
+  - text: "infection"
+    aliases: ["infections", "infectious disease", "contagious disease", "virus", "viruses", "viral infection", "bacteria", "bacterial infection", "germ", "germs", "bug", "microbe", "pathogen"]
+    note:
+      en: "Which one? Name a disease that a germ causes."
+      fr: "Laquelle ? Nomme une maladie causée par un microbe."
+      de: "Welche? Nenne eine Krankheit, die ein Keim verursacht."
+    names:
+      fr: ["Maladie infectieuse", "Maladie contagieuse", "Infection virale", "Bactérie", "Bactéries", "Infection bactérienne", "Microbes", "Germe", "Germes", "Pathogène"]
+      de: ["Infektion", "Infekt", "Infektionskrankheit", "Ansteckende Krankheit", "Viren", "Virusinfektion", "Bakterien", "Bakterium", "Bakterielle Infektion", "Keim", "Keime", "Erreger", "Krankheitserreger", "Mikrobe"]
+  - text: "fungal infection"
+    aliases: ["fungal infections", "fungus", "fungi", "mycosis"]
+    note:
+      en: "Which one? Athlete's foot and thrush are two fungal infections that count."
+      fr: "Laquelle ? Le pied d’athlète et la candidose sont deux mycoses qui comptent."
+      de: "Welche? Fußpilz und Soor sind zwei Pilzinfektionen, die zählen."
+    names:
+      fr: ["Mycose", "Mycoses", "Champignon", "Champignons", "Infection fongique"]
+      de: ["Pilzinfektion", "Pilzinfektionen", "Pilz", "Pilze", "Mykose"]
+  - text: "parasites"
+    aliases: ["parasite", "parasitic infection", "worms", "worm", "intestinal worms"]
+    note:
+      en: "Which one? Malaria, tapeworms and head lice all count."
+      fr: "Lequel ? Le paludisme, le ténia et les poux comptent tous."
+      de: "Welcher? Malaria, Bandwurm und Läuse zählen alle."
+    names:
+      fr: ["Infection parasitaire", "Vers", "Ver", "Vers intestinaux"]
+      de: ["Parasit", "Parasiten", "Parasitenbefall", "Würmer", "Wuermer", "Wurm", "Wurmbefall"]
+  - text: "fever"
+    aliases: ["cough", "sore throat", "runny nose", "diarrhoea", "diarrhea", "vomiting", "rash", "spots"]
+    note:
+      en: "That's a symptom, a sign of illness. Which infectious disease causes it?"
+      fr: "C’est un symptôme, un signe de maladie. Quelle maladie infectieuse le provoque ?"
+      de: "Das ist ein Symptom, ein Zeichen von Krankheit. Welche Infektionskrankheit steckt dahinter?"
+    names:
+      fr: ["Fièvre", "Toux", "Mal de gorge", "Nez qui coule", "Diarrhée", "Vomissements", "Éruption", "Boutons"]
+      de: ["Fieber", "Husten", "Halsschmerzen", "Laufende Nase", "Durchfall", "Erbrechen", "Ausschlag", "Pickel"]
+  - text: "allergy"
+    aliases: ["allergies", "hay fever", "hayfever", "allergic reaction", "food allergy"]
+    note:
+      en: "Allergies happen when the immune system overreacts to harmless things like pollen. No germ is involved, so they don't count."
+      fr: "Une allergie, c’est le système immunitaire qui réagit trop fort à des choses inoffensives comme le pollen. Aucun microbe n’est en cause, donc ça ne compte pas."
+      de: "Bei einer Allergie überreagiert das Immunsystem auf Harmloses wie Pollen. Kein Keim ist beteiligt, deshalb zählt sie nicht."
+    names:
+      fr: ["Allergie", "Rhume des foins", "Réaction allergique", "Allergie alimentaire"]
+      de: ["Allergie", "Allergien", "Heuschnupfen", "Allergische Reaktion", "Lebensmittelallergie"]
+  - text: "asthma"
+    aliases: []
+    note:
+      en: "Asthma is a long-term condition of the airways, not an infection. Colds can set it off, though!"
+      fr: "L’asthme est une maladie chronique des voies respiratoires, pas une infection. Un rhume peut quand même le déclencher !"
+      de: "Asthma ist eine langwierige Erkrankung der Atemwege, keine Infektion. Erkältungen können es aber auslösen!"
+    names:
+      fr: ["Asthme"]
+  - text: "diabetes"
+    aliases: ["type 1 diabetes", "type 2 diabetes", "diabetes mellitus"]
+    note:
+      en: "Diabetes is about how the body handles sugar. You can't catch it from someone."
+      fr: "Le diabète concerne la façon dont le corps gère le sucre. On ne l’attrape pas au contact de quelqu’un."
+      de: "Bei Diabetes geht es darum, wie der Körper mit Zucker umgeht. Man kann sich nicht bei jemandem anstecken."
+    names:
+      fr: ["Diabète", "Diabète de type 1", "Diabète de type 2"]
+      de: ["Zuckerkrankheit", "Typ-1-Diabetes", "Typ-2-Diabetes"]
+  - text: "cancer"
+    aliases: ["cancers", "tumour", "tumor", "leukaemia", "leukemia", "cervical cancer", "liver cancer", "stomach cancer"]
+    note:
+      en: "You can't catch cancer. A few germs raise the risk of some cancers, though: name the infection, like HPV or hepatitis B!"
+      fr: "Le cancer ne s’attrape pas. Mais quelques microbes augmentent le risque de certains cancers : nomme l’infection, comme le HPV ou l’hépatite B !"
+      de: "Krebs ist nicht ansteckend. Einige Keime erhöhen aber das Risiko für manche Krebsarten: Nenne die Infektion, etwa HPV oder Hepatitis B!"
+    names:
+      fr: ["Tumeur", "Leucémie", "Cancer du col de l’utérus", "Cancer du foie", "Cancer de l’estomac"]
+      de: ["Krebs", "Leukämie", "Leukaemie", "Gebärmutterhalskrebs", "Gebaermutterhalskrebs", "Leberkrebs", "Magenkrebs"]
+  - text: "heart disease"
+    aliases: ["heart attack", "stroke", "high blood pressure", "hypertension"]
+    note:
+      en: "Most heart and blood vessel diseases aren't caused by germs, so they're not on this list."
+      fr: "La plupart des maladies du cœur et des vaisseaux ne sont pas causées par des microbes, donc elles ne sont pas sur cette liste."
+      de: "Die meisten Herz- und Gefäßkrankheiten werden nicht von Keimen verursacht, deshalb stehen sie nicht auf dieser Liste."
+    names:
+      fr: ["Maladie cardiaque", "Crise cardiaque", "Infarctus", "AVC", "Accident vasculaire cérébral"]
+      de: ["Herzkrankheit", "Herzinfarkt", "Schlaganfall", "Bluthochdruck"]
+  - text: "stomach ulcer"
+    aliases: ["stomach ulcers", "ulcer", "ulcers", "peptic ulcer", "gastric ulcer"]
+    note:
+      en: "Most stomach ulcers come from a bacterium or from some painkillers. Name the bacterial infection itself to score!"
+      fr: "La plupart des ulcères de l’estomac viennent d’une bactérie ou de certains antidouleurs. Nomme l’infection bactérienne elle-même pour marquer des points !"
+      de: "Die meisten Magengeschwüre kommen von einem Bakterium oder von bestimmten Schmerzmitteln. Nenne die bakterielle Infektion selbst, um zu punkten!"
+    names:
+      fr: ["Ulcère", "Ulcères", "Ulcère de l’estomac", "Ulcère gastrique"]
+      de: ["Magengeschwür", "Magengeschwuer", "Magengeschwüre", "Geschwür", "Ulkus"]
+  - text: "tooth decay"
+    aliases: ["cavities", "cavity", "caries", "dental caries"]
+    note:
+      en: "Tooth decay starts when mouth bacteria turn sugar into acid. Those bacteria live in nearly everyone's mouth and sugar is the main driver, so global health studies group it with the non-infectious diseases."
+      fr: "La carie commence quand les bactéries de la bouche transforment le sucre en acide. Ces bactéries vivent dans presque toutes les bouches et le sucre est le principal coupable, donc les études mondiales sur la santé la rangent parmi les maladies non infectieuses."
+      de: "Karies beginnt, wenn Mundbakterien Zucker in Säure verwandeln. Diese Bakterien leben in fast jedem Mund, und Zucker ist der Hauptauslöser, deshalb zählen globale Gesundheitsstudien Karies zu den nicht übertragbaren Krankheiten."
+    names:
+      fr: ["Carie", "Carie dentaire"]
+      de: ["Karies", "Zahnkaries", "Zahnfäule", "Zahnfaeule", "Loch im Zahn"]
+  - text: "scurvy"
+    aliases: ["rickets"]
+    note:
+      en: "That comes from a lack of a vitamin (C for scurvy, D for rickets), not from a germ."
+      fr: "Ça vient d’un manque de vitamine (C pour le scorbut, D pour le rachitisme), pas d’un microbe."
+      de: "Das kommt von einem Vitaminmangel (C bei Skorbut, D bei Rachitis), nicht von einem Keim."
+    names:
+      fr: ["Scorbut", "Rachitisme"]
+      de: ["Skorbut", "Rachitis"]
+  - text: "snakebite"
+    aliases: ["snake bite", "snakebite envenoming"]
+    note:
+      en: "Snakebite is on the WHO list of neglected tropical diseases, but it's a poisoning by venom, not an infection."
+      fr: "La morsure de serpent figure sur la liste de l’OMS des maladies tropicales négligées, mais c’est un empoisonnement par le venin, pas une infection."
+      de: "Schlangenbisse stehen auf der WHO-Liste der vernachlässigten Tropenkrankheiten, sind aber eine Vergiftung durch Gift, keine Infektion."
+    names:
+      fr: ["Morsure de serpent", "Envenimation"]
+      de: ["Schlangenbiss", "Schlangenbisse"]
+reveal:
+  - speaker: lumma
+    text:
+      en: "We counted diseases caused by germs: viruses, bacteria, fungi and parasites, plus prions, odd proteins that can spread. You can't catch allergies, asthma or diabetes, so they weren't on our list."
+      fr: "Nous avons compté les maladies causées par des microbes : virus, bactéries, champignons et parasites, plus les prions, d’étranges protéines qui peuvent se transmettre. Les allergies, l’asthme et le diabète ne s’attrapent pas, donc ils n’étaient pas sur notre liste."
+      de: "Wir haben Krankheiten gezählt, die Keime verursachen: Viren, Bakterien, Pilze und Parasiten, dazu Prionen, seltsame Proteine, die sich übertragen können. Allergien, Asthma und Diabetes kann man sich nicht einfangen, deshalb standen sie nicht auf unserer Liste."
+  - speaker: noly
+    text:
+      en: "Germs don't spread evenly through a body: they settle in some spots, and immune cells rush to meet them there. Earthling researchers map those meeting points cell by cell to learn how the body fights back!"
+      fr: "Les microbes ne se répartissent pas partout pareil dans le corps : ils s’installent à certains endroits, et les cellules immunitaires foncent à leur rencontre. Les chercheurs terriens cartographient ces points de rencontre cellule par cellule pour comprendre comment le corps se défend !"
+      de: "Keime verteilen sich nicht gleichmäßig im Körper: Sie siedeln sich an bestimmten Stellen an, und Immunzellen eilen dorthin. Die Forschenden der Erdlinge kartieren diese Treffpunkte Zelle für Zelle, um zu verstehen, wie sich der Körper wehrt!"
+sources:
+  - kind: website
+    label: "WHO fact sheets (one per infectious disease: influenza, hepatitis A to E, measles, malaria, tuberculosis, Ebola, rabies, plague, cholera, dengue, mpox, meningitis, sepsis and more)"
+    url: "https://www.who.int/news-room/fact-sheets"
+  - kind: website
+    label: "WHO: Neglected tropical diseases (Buruli ulcer, Chagas disease, dracunculiasis, echinococcosis, human African trypanosomiasis, leishmaniasis, leprosy, lymphatic filariasis, onchocerciasis, schistosomiasis, soil-transmitted helminthiases, taeniasis/cysticercosis, trachoma, yaws; also snakebite envenoming, which is not an infection)"
+    url: "https://www.who.int/health-topics/neglected-tropical-diseases"
+  - kind: website
+    label: "NHS Health A to Z (conditions pages for common infections: cold, flu, chickenpox, threadworms, impetigo, stye, tonsillitis, cystitis, roseola and more)"
+    url: "https://www.nhs.uk/conditions/"
+  - kind: database
+    label: "MedlinePlus (NIH): Infections health topics (e.g. C. diff, Campylobacter, Cat scratch disease, Haemophilus, Infectious arthritis, Bone infections, Pelvic inflammatory disease, Valley fever)"
+    url: "https://medlineplus.gov/infections.html"
+  - kind: database
+    label: "MedlinePlus (NIH): Meningococcal infections (meningococcal bacteria cause meningitis and sepsis)"
+    url: "https://medlineplus.gov/meningococcalinfections.html"
+  - kind: website
+    label: "WHO: Influenza (avian and other zoonotic) fact sheet (bird flu is a separate disease from seasonal flu)"
+    url: "https://www.who.int/news-room/fact-sheets/detail/influenza-(avian-and-other-zoonotic)"
+  - kind: website
+    label: "NHS: Creutzfeldt-Jakob disease (caused by an abnormal infectious protein called a prion; technically infectious but very different from viruses and bacteria; most cases are sporadic)"
+    url: "https://www.nhs.uk/conditions/creutzfeldt-jakob-disease-cjd/"
+  - kind: website
+    label: "NHS: Hepatitis (types A, B, C, D and E; some forms are not infectious, e.g. alcohol-related hepatitis)"
+    url: "https://www.nhs.uk/conditions/hepatitis/"
+  - kind: website
+    label: "NHS: Endocarditis (inflammation of the inner lining of the heart, usually caused by an infection)"
+    url: "https://www.nhs.uk/conditions/endocarditis/"
+  - kind: website
+    label: "NIDCR (NIH): Gum disease (periodontal disease is an infection of the tissues that hold the teeth in place)"
+    url: "https://www.nidcr.nih.gov/health-info/gum-disease"
+  - kind: website
+    label: "DermNet: Cowpox (a viral skin infection caught from cats and rodents; a milder relative of smallpox)"
+    url: "https://dermnetnz.org/topics/cowpox"
+  - kind: website
+    label: "NHS: Chest infection (the main types are pneumonia and bronchitis)"
+    url: "https://www.nhs.uk/conditions/chest-infection/"
+  - kind: website
+    label: "NHS: Food poisoning (caused by bacteria, viruses or parasites in food)"
+    url: "https://www.nhs.uk/conditions/food-poisoning/"
+  - kind: website
+    label: "NHS: Stomach ulcer (main causes: H. pylori infection and regular use of anti-inflammatory painkillers)"
+    url: "https://www.nhs.uk/conditions/stomach-ulcer/"
+  - kind: website
+    label: "NHS: Allergies (a reaction of the body to a particular food or substance)"
+    url: "https://www.nhs.uk/conditions/allergies/"
+  - kind: website
+    label: "NHS: Asthma (symptoms can be triggered by allergies, exercise, smoke, cold air or infections)"
+    url: "https://www.nhs.uk/conditions/asthma/"
+  - kind: website
+    label: "NHS: Scurvy (caused by a severe lack of vitamin C)"
+    url: "https://www.nhs.uk/conditions/scurvy/"
+  - kind: website
+    label: "WHO: Cancer fact sheet (about 10% of cancers diagnosed in 2022 were attributed to carcinogenic infections, such as HPV and hepatitis)"
+    url: "https://www.who.int/news-room/fact-sheets/detail/cancer"
+  - kind: website
+    label: "WHO: Oral health fact sheet (caries results when plaque converts free sugars into acids; oral diseases share risk factors with non-communicable diseases and belong on the NCD agenda)"
+    url: "https://www.who.int/news-room/fact-sheets/detail/oral-health"
+  - kind: literature
+    label: "Pitts NB et al. (2017) Dental caries. Nat Rev Dis Primers 3:17030 (a biofilm-mediated, sugar-driven, multifactorial disease)"
+    url: "https://doi.org/10.1038/nrdp.2017.30"
+  - kind: literature
+    label: "Holdener C et al. (2025) Spatial transcriptomics to study virus-host interactions. Annu Rev Virol 12:379-399 (review)"
+    url: "https://doi.org/10.1146/annurev-virology-092623-104926"
+  - kind: literature
+    label: "Rendeiro AF et al. (2021) The spatial landscape of lung pathology during COVID-19 progression. Nature 593:564-569 (imaging mass cytometry of infected lungs; immune infiltration where the virus is)"
+    url: "https://doi.org/10.1038/s41586-021-03475-6"
+  - kind: literature
+    label: "McCaffrey EF et al. (2022) The immunoregulatory landscape of human tuberculosis granulomas. Nat Immunol 23:318-329 (multiplexed imaging of the immune cells around the bacteria)"
+    url: "https://doi.org/10.1038/s41590-021-01121-x"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New Education "name as many" round (disease relevance). Selection rule (explained in the reveal):
+    human diseases caused by a virus, bacterium, fungus or parasite (protozoa, worms, lice, mites),
+    as named by WHO fact sheets and the WHO NTD list, the NHS Health A to Z and MedlinePlus Infections,
+    plus prion diseases (NHS: prions are "technically infectious"). 136 answers: 17 tier 1, 50 tier 2,
+    69 tier 3 (above the usual ~120 because many tropical and zoonotic infections are real BSc-level
+    answers; the reveal folds them as "N more").
+    Credit rules: (1) synonyms never score twice: flu, influenza, swine flu and Spanish flu are one
+    answer; HIV and AIDS are one; cold sores and genital herpes are one (both HSV-1/2); warts,
+    verrucas and HPV are one; food poisoning, stomach bug, gastroenteritis and diarrhoeal disease are
+    one; UTI covers cystitis and pyelonephritis; strep throat covers "strep A"; dysentery covers
+    shigellosis and amoebiasis; prion disease covers CJD, vCJD, BSE ("mad cow") and kuru. (2) The five
+    hepatitis viruses are ONE answer, "Viral hepatitis (A to E)", with bare "hepatitis" and every
+    letter as aliases, so typing A to E can't be farmed. (3) A general illness and a named germ that
+    can cause it are separate answers, because naming the germ is extra knowledge: pneumonia and
+    pneumococcal disease, meningitis and meningococcal disease, stomach bug and salmonella/norovirus/
+    E. coli. The rule for germ names: "[germ] [site disease]" (pneumococcal pneumonia, meningococcal
+    meningitis) maps to the site disease; the bare germ or "[germ] disease" maps to the germ answer.
+    (4) Family names and lay "X infection" phrases get a hint and no points: STI, chest infection,
+    "infection"/"virus"/"germs", "fungal infection", "parasites"/"worms", brain infection
+    (meningitis or encephalitis), throat infection, skin infection, and a "Right idea! Do you know
+    its medical name?" hint for bone, joint, sinus, eye, kidney and gum infection. Otherwise lay
+    phrases would let players pass par on tier-3 answers with no knowledge. Symptoms (fever, cough,
+    rash, diarrhoea) get a hint too; "diarrhoeal disease" and "infectious diarrhoea" are accepted.
+    Tiers: tier 1 = the 17 infections almost everyone knows (cold, flu, COVID-19, childhood
+    infections, HIV, malaria, TB, Ebola, rabies, plague, smallpox, polio, pneumonia, stomach bug,
+    herpes/cold sores); tier 2 = vaccine-schedule and school-biology diseases, STIs, common named
+    germs (salmonella, E. coli, MRSA), everyday infections of a body site (ear, throat, sinus, eye,
+    urinary, skin: impetigo, cellulitis, stye, croup, nail fungus, consistent with the skin round)
+    and diseases often in the news (Zika, dengue, mpox, bird flu, SARS); tier 3 = microbiology and
+    tropical-medicine knowledge (zoonoses, NTDs, opportunistic fungi, worms, endocarditis, gum
+    disease).
+    Borderline choices to confirm: (a) prion disease accepted (tier 3) although prions are not germs
+    and most CJD is sporadic; (b) bird flu is a separate answer from flu (separate WHO fact sheet),
+    swine flu and Spanish flu are aliases of flu; (c) sepsis, meningitis, encephalitis, UTI, ear
+    infection, conjunctivitis, sinusitis and stye are accepted as infections of a site even though
+    several germs cause them (encephalitis can also be autoimmune; conjunctivitis can be allergic);
+    (d) gum disease is accepted (NIDCR: "an infection"), tooth decay gets a hint (bacteria are
+    involved, but GBD and WHO class caries with the non-communicable oral disorders; Pitts 2017:
+    sugar-driven); (e) bacterial vaginosis, appendicitis, rheumatic fever and bed bugs are neither
+    accepted nor hinted; (f) stomach ulcer hints at H. pylori; (g) athlete's foot and ringworm are
+    separate answers although both are tinea.
+    Translations: German "Typhus" means typhoid fever but English "typhus" is the rickettsial
+    disease (German "Fleckfieber"), so bare "Typhus" stays with the English answer and the German
+    names for typhoid are "Typhus abdominalis"/"Bauchtyphus"; French "anthrax" can also mean a
+    carbuncle; French "angine" is mapped to tonsillitis and "angine à streptocoque" to strep throat.
+    Scoring: 60 s, `seconds_per_answer: 4.5` (par 13.3 tier-1 equivalents). Names are short (TB,
+    flu, measles) and player A has 17 tier-1 options, so the default 5 s would let A reach about
+    75-80%; at 4.5 s, A typing 8-9 mostly tier-1 answers gets about 65-70%, and player C reaches par
+    with about 9-10 answers mixing tiers. Tune after playtesting.
+    Fact-check 2026-12-06 (content-reviewer): gum disease moved from the tooth-decay hint to a
+    tier-3 answer (NIDCR) and the tooth-decay note reworded; the hepatitis letters merged into one
+    tier-2 answer and the "hepatitis" hint deleted; lay "X infection" aliases removed from
+    encephalitis, osteomyelitis, septic arthritis, sinusitis, conjunctivitis and UTI and replaced
+    by hints; diabetes note and reveal now say "you can't catch" (a virus may help trigger type 1
+    diabetes); prion note says most CJD isn't caught; Spanish/1918/pandemic flu aliases; new
+    answers cowpox, endocarditis and meningococcal disease; misspellings measels, maleria, plauge,
+    nemonia; impetigo, cellulitis, fungal nail infection, stye, croup and sinusitis moved to tier 2;
+    canonical names "Naegleria infection", "Lymphatic filariasis (elephantiasis)", "Thrush
+    (candidiasis)", "Lice"; rickettsia aliases dropped from typhus; coxsackie aliases for hand, foot
+    and mouth disease. French and German translations and local names added (draft).
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

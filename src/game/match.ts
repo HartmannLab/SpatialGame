@@ -54,7 +54,8 @@ export function matchAnswer(round: Pick<NameRoundT, "answers" | "wrong">, input:
   if (answerIdx >= 0) return { kind: "answer", index: answerIdx, fuzzy: false };
   const wrongIdx = round.wrong.findIndex((w) => wrongForms(w).some((f) => normalizeAnswer(f) === n));
   if (wrongIdx >= 0) return { kind: "wrong", index: wrongIdx };
-  if (n.length >= FUZZY_MIN_LENGTH) {
+  // No typo tolerance for inputs with digits: gene symbols in a family differ by one character (PAFAH1B1 vs PAFAH1B2).
+  if (n.length >= FUZZY_MIN_LENGTH && !/\d/.test(n)) {
     // Accept one typo only if exactly one answer is that close, and no known wrong answer is.
     const close = round.answers
       .map((a, i) => ({ i, d: Math.min(...answerForms(a).map((f) => editDistance(normalizeAnswer(f), n, 1))) }))

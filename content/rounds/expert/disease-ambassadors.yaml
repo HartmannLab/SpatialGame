@@ -1,0 +1,811 @@
+# Drafted by Claude (2026-12-06, revised after the 2026-12-07 fact-check). Needs review by a group member before it ships.
+# Closed, curated list of people who became a public face of a disease or medical condition, or of research on it.
+# Selection rule (also stated in the reveal), a person counts if they are one of:
+#   (a) a patient, or a family acting by choice, who made a diagnosis public and used that profile to raise
+#       awareness or research funds;
+#   (b) a long-time public champion who fronted the campaign or foundation of one disease without having it;
+#   (c) a person whose named case or cells changed medical research.
+# Scientists and doctors count only in one of those roles, never for their own research (hints under `wrong`).
+# Notes only use facts the person, their family or the cited historical record made public.
+# Family members who carried the campaign are accepted on the patient's entry (Marjorie Guthrie, the Odones,
+# Nancy Reagan, Nancy Brinker, Yasmin Aga Khan). Bare surnames are accepted only when distinctive; common ones (Fox,
+# Moore, Brown, Taylor, Lewis, John, Ford, Gray, Quinn, Thomas, Thompson, Johnson, White) get a hint.
+# "Jimmy" alone is Einar Gustafson, the Jimmy of the Jimmy Fund; "Jimmy V" is Jim Valvano; "Carter" is Jimmy Carter.
+# People's names are not translated; local names (`names`) only add French/German forms of nicknames and titles.
+id: disease-ambassadors
+mode: expert
+type: name
+status: draft
+topics: [disease, history, society]
+prompt:
+  en: "Name as many patients, relatives or campaigners as you can who became a public face of a disease or medical condition, or of research on it."
+  fr: "Cite autant de patients, de proches ou de militants que possible qui sont devenus le visage public d'une maladie ou d'une affection, ou de la recherche qui s'y consacre."
+  de: "Nenne so viele Betroffene, Angehörige oder Engagierte wie möglich, die zum öffentlichen Gesicht einer Krankheit, eines medizinischen Leidens oder der Forschung dazu wurden."
+prompt_note:
+  en: "(sources: patient foundations, archives and research papers)"
+  fr: "(sources : fondations de patients, archives et articles scientifiques)"
+  de: "(Quellen: Patientenstiftungen, Archive und Fachartikel)"
+time_limit_s: 60
+multi: true
+seconds_per_answer: 8
+answers:
+  # --- Tier 1: names nearly every biomedical researcher knows ---
+  - canonical: "Henrietta Lacks"
+    aliases: ["Lacks", "Henrietta"]
+    tier: 1
+    note:
+      en: "Her cervical cancer cells, taken in 1951 without her knowledge or consent, became HeLa, the first lasting human cell line; her family now has a say in access to its genome data."
+      fr: "Ses cellules de cancer du col de l'utérus, prélevées en 1951 à son insu et sans son consentement, sont devenues HeLa, la première lignée de cellules humaines durable ; sa famille a désormais son mot à dire sur l'accès à son génome."
+      de: "Ihre Gebärmutterhalskrebszellen, 1951 ohne ihr Wissen und ihre Zustimmung entnommen, wurden zu HeLa, der ersten dauerhaften menschlichen Zelllinie; ihre Familie entscheidet heute beim Zugang zu deren Genomdaten mit."
+  - canonical: "Angelina Jolie"
+    aliases: ["Jolie", "Angelina", "Angelina Jolie Pitt"]
+    tier: 1
+    note:
+      en: "Wrote in 2013 about her BRCA1 mutation and preventive surgery; referrals to breast cancer genetics services rose sharply after."
+      fr: "A raconté en 2013 sa mutation BRCA1 et sa chirurgie préventive ; les orientations vers les consultations d'oncogénétique du sein ont ensuite fortement augmenté."
+      de: "Schrieb 2013 über ihre BRCA1-Mutation und ihre vorsorgliche Operation; danach stiegen die Überweisungen an genetische Brustkrebs-Beratungsstellen stark an."
+  - canonical: "Michael J. Fox"
+    aliases: ["Michael Fox", "MJ Fox", "Michael Andrew Fox"]
+    tier: 1
+    note:
+      en: "Actor diagnosed with Parkinson's disease in 1991; the foundation he started in 2000 is a major funder of Parkinson's research."
+      fr: "Acteur chez qui la maladie de Parkinson a été diagnostiquée en 1991 ; la fondation qu'il a créée en 2000 finance largement la recherche sur Parkinson."
+      de: "Schauspieler, bei dem 1991 Parkinson diagnostiziert wurde; seine 2000 gegründete Stiftung ist eine wichtige Geldgeberin der Parkinson-Forschung."
+  - canonical: "Stephen Hawking"
+    aliases: ["Hawking", "Hawkins", "Steven Hawking", "Stephen William Hawking"]
+    tier: 1
+    note:
+      en: "Physicist who lived with motor neurone disease (ALS) for 55 years, from age 21, and was a patron of a UK charity for the disease."
+      fr: "Physicien qui a vécu 55 ans avec la maladie de Charcot (SLA), depuis ses 21 ans, et parrainait une association britannique consacrée à cette maladie."
+      de: "Physiker, der ab seinem 21. Lebensjahr 55 Jahre mit ALS lebte und Schirmherr einer britischen Hilfsorganisation für diese Krankheit war."
+  - canonical: "Lou Gehrig"
+    aliases: ["Gehrig", "Lou Gherig", "Gherig", "Henry Louis Gehrig"]
+    tier: 1
+    note:
+      en: "Baseball star whose ALS diagnosis and 1939 farewell speech made the disease so well known in the US that it is still called Lou Gehrig's disease."
+      fr: "Star du baseball dont le diagnostic de SLA et le discours d'adieu de 1939 ont rendu la maladie si connue aux États-Unis qu'on l'y appelle encore « maladie de Lou Gehrig »."
+      de: "Baseballstar, dessen ALS-Diagnose und Abschiedsrede von 1939 die Krankheit in den USA so bekannt machten, dass sie dort bis heute „Lou-Gehrig-Krankheit“ heißt."
+  - canonical: "Magic Johnson"
+    aliases: ["Magic", "Earvin Johnson", "Earvin Magic Johnson"]
+    tier: 1
+    note:
+      en: "Basketball star who announced in 1991 that he had HIV, changing how many people saw the virus, and has campaigned on HIV since."
+      fr: "Star du basket qui a annoncé en 1991 être séropositif, changeant le regard de beaucoup sur le virus, et milite depuis contre le VIH."
+      de: "Basketballstar, der 1991 bekannt gab, HIV-positiv zu sein, damit den Blick vieler auf das Virus veränderte und sich seither gegen HIV engagiert."
+  - canonical: "Christopher Reeve"
+    aliases: ["Reeve", "Reeves", "Christopher Reeves", "Chris Reeve"]
+    tier: 1
+    note:
+      en: "Actor paralysed by a spinal cord injury in 1995; his foundation funds research on spinal cord repair."
+      fr: "Acteur paralysé par une lésion de la moelle épinière en 1995 ; sa fondation finance la recherche sur la réparation de la moelle épinière."
+      de: "Schauspieler, der 1995 durch eine Rückenmarksverletzung gelähmt wurde; seine Stiftung fördert Forschung zur Reparatur des Rückenmarks."
+  - canonical: "Freddie Mercury"
+    aliases: ["Mercury", "Freddy Mercury", "Farrokh Bulsara"]
+    tier: 1
+    note:
+      en: "Singer who confirmed he had AIDS a day before he died in 1991; his bandmates and manager then set up an AIDS charity in his name."
+      fr: "Chanteur qui a confirmé être atteint du sida la veille de sa mort en 1991 ; ses musiciens et son manager ont ensuite créé une association de lutte contre le sida à son nom."
+      de: "Sänger, der einen Tag vor seinem Tod 1991 bestätigte, an AIDS erkrankt zu sein; seine Bandkollegen und sein Manager gründeten danach eine AIDS-Stiftung in seinem Namen."
+  - canonical: "Muhammad Ali"
+    aliases: ["Ali", "Muhammed Ali", "Mohammed Ali", "Cassius Clay"]
+    tier: 1
+    note:
+      en: "Boxing champion who lived with Parkinson's disease for over 30 years; a Parkinson's centre in Phoenix carries his name."
+      fr: "Champion de boxe qui a vécu plus de 30 ans avec la maladie de Parkinson ; un centre consacré à Parkinson à Phoenix porte son nom."
+      de: "Boxweltmeister, der über 30 Jahre mit Parkinson lebte; ein Parkinson-Zentrum in Phoenix trägt seinen Namen."
+
+  # --- Tier 2: well known to many researchers, or famous research patients ---
+  - canonical: "Terry Fox"
+    aliases: ["Terrance Fox", "Terrance Stanley Fox"]
+    tier: 2
+    note:
+      en: "After losing a leg to bone cancer, he ran across much of Canada in 1980; over one billion Canadian dollars has since been raised for cancer research in his name."
+      fr: "Amputé d'une jambe à cause d'un cancer des os, il a traversé en courant une grande partie du Canada en 1980 ; plus d'un milliard de dollars canadiens ont depuis été récoltés en son nom pour la recherche sur le cancer."
+      de: "Nachdem er durch Knochenkrebs ein Bein verloren hatte, lief er 1980 quer durch einen Großteil Kanadas; seither wurden in seinem Namen über eine Milliarde kanadische Dollar für die Krebsforschung gesammelt."
+  - canonical: "Ryan White"
+    aliases: ["Ryan Wayne White"]
+    tier: 2
+    note:
+      en: "Teenager with haemophilia who got HIV from a blood product and fought to go back to school; a US HIV care programme bears his name."
+      fr: "Adolescent hémophile, contaminé par le VIH via un produit sanguin, qui s'est battu pour retourner à l'école ; un programme américain de soins du VIH porte son nom."
+      de: "Jugendlicher mit Hämophilie, der sich über ein Blutprodukt mit HIV infizierte und für seine Rückkehr in die Schule kämpfte; ein US-Programm zur HIV-Versorgung trägt seinen Namen."
+  - canonical: "Emily Whitehead"
+    aliases: ["Whitehead", "Emily"]
+    tier: 2
+    note:
+      en: "In 2012, aged 6, she was the first child treated with CAR T cells for leukaemia, and she has been in remission since."
+      fr: "En 2012, à 6 ans, elle a été la première enfant traitée par cellules CAR-T contre une leucémie, et elle est en rémission depuis."
+      de: "2012 wurde sie mit 6 Jahren als erstes Kind mit CAR-T-Zellen gegen Leukämie behandelt und ist seitdem in Remission."
+  - canonical: "Timothy Ray Brown"
+    aliases: ["Timothy Brown", "Berlin patient"]
+    tier: 2
+    names: { fr: ["Timothy Ray Brown", "patient de Berlin"], de: ["Timothy Ray Brown", "Berliner Patient"] }
+    note:
+      en: "The \"Berlin patient\", first person cured of HIV, after stem cell transplants for leukaemia from a donor lacking a working CCR5 gene."
+      fr: "Le « patient de Berlin », première personne guérie du VIH, après des greffes de cellules souches contre une leucémie, d'un donneur dépourvu de gène CCR5 fonctionnel."
+      de: "Der „Berliner Patient“, der erste von HIV geheilte Mensch, nach Stammzelltransplantationen gegen Leukämie von einem Spender ohne funktionierendes CCR5-Gen."
+  - canonical: "Henry Molaison"
+    aliases: ["Molaison", "HM", "Patient HM", "Henry Gustav Molaison"]
+    tier: 2
+    note:
+      en: "\"Patient H.M.\": after epilepsy surgery in 1953 he could no longer form new long-term memories, showing that the hippocampus and nearby areas are needed for them."
+      fr: "Le « patient H.M. » : après une opération contre l'épilepsie en 1953, il ne pouvait plus former de nouveaux souvenirs à long terme, ce qui a montré le rôle indispensable de l'hippocampe et des zones voisines."
+      de: "„Patient H.M.“: Nach einer Epilepsie-Operation 1953 konnte er keine neuen Langzeiterinnerungen mehr bilden, was zeigte, dass der Hippocampus und benachbarte Areale dafür nötig sind."
+  - canonical: "Phineas Gage"
+    aliases: ["Gage", "Phineas P. Gage"]
+    tier: 2
+    note:
+      en: "An iron rod passed through his head in 1848 and changed his behaviour, at least for a time, an early clue that the frontal lobes shape personality."
+      fr: "Une barre de fer lui a traversé le crâne en 1848 et a changé son comportement, au moins pour un temps : un premier indice du rôle des lobes frontaux dans la personnalité."
+      de: "1848 durchbohrte eine Eisenstange seinen Kopf und veränderte, zumindest eine Zeit lang, sein Verhalten: ein früher Hinweis darauf, dass die Frontallappen die Persönlichkeit prägen."
+  - canonical: "Ronald Reagan"
+    aliases: ["Reagan", "Ronald Wilson Reagan", "President Reagan", "Nancy Reagan"]
+    tier: 2
+    note:
+      en: "Former US president who shared his Alzheimer's diagnosis in a 1994 letter to the public; Nancy Reagan later campaigned for research."
+      fr: "Ancien président des États-Unis qui a annoncé son diagnostic de maladie d'Alzheimer dans une lettre publique en 1994 ; Nancy Reagan a ensuite milité pour la recherche."
+      de: "Ehemaliger US-Präsident, der seine Alzheimer-Diagnose 1994 in einem öffentlichen Brief bekannt machte; Nancy Reagan setzte sich später für die Forschung ein."
+  - canonical: "Diana, Princess of Wales"
+    aliases: ["Diana", "Princess Diana", "Lady Diana", "Lady Di", "Princess Di", "Diana Spencer", "Lady Diana Spencer"]
+    tier: 2
+    names: { fr: ["Diana, princesse de Galles", "princesse Diana"], de: ["Diana, Prinzessin von Wales", "Prinzessin Diana"] }
+    note:
+      en: "In 1987 she shook hands with patients with AIDS without gloves, challenging the fear that HIV spreads by touch."
+      fr: "En 1987, elle a serré sans gants la main de patients atteints du sida, défiant la peur d'une transmission du VIH par le toucher."
+      de: "1987 schüttelte sie Menschen mit AIDS ohne Handschuhe die Hand und stellte sich damit gegen die Angst, HIV werde durch Berührung übertragen."
+  - canonical: "Elizabeth Taylor"
+    aliases: ["Liz Taylor", "Dame Elizabeth Taylor", "Elizabeth Rosemond Taylor"]
+    tier: 2
+    note:
+      en: "Actor who in 1985 became founding chair of an AIDS research foundation, one of the first stars to campaign on AIDS."
+      fr: "Actrice qui a présidé dès 1985 une fondation de recherche sur le sida, l'une des premières stars à s'engager contre le sida."
+      de: "Schauspielerin, die 1985 Gründungsvorsitzende einer AIDS-Forschungsstiftung wurde, als einer der ersten Stars, die sich gegen AIDS engagierten."
+  - canonical: "Franklin D. Roosevelt"
+    aliases: ["FDR", "Roosevelt", "Franklin Roosevelt", "Franklin Delano Roosevelt", "President Roosevelt"]
+    tier: 2
+    note:
+      en: "Paralysed in 1921 by an illness diagnosed as polio; as US president he founded the polio foundation that funded the Salk vaccine."
+      fr: "Paralysé en 1921 par une maladie diagnostiquée comme la polio ; président des États-Unis, il a fondé la fondation contre la polio qui a financé le vaccin de Salk."
+      de: "1921 durch eine als Kinderlähmung diagnostizierte Krankheit gelähmt; als US-Präsident gründete er die Polio-Stiftung, die den Salk-Impfstoff finanzierte."
+  - canonical: "Jesse Gelsinger"
+    aliases: ["Gelsinger"]
+    tier: 2
+    note:
+      en: "Had a mild form of OTC deficiency and joined a gene therapy trial in 1999; his death led to stronger safety and consent rules for such trials."
+      fr: "Atteint d'une forme légère de déficit en OTC, il a participé à un essai de thérapie génique en 1999 ; sa mort a conduit à renforcer les règles de sécurité et de consentement de ces essais."
+      de: "Hatte eine milde Form des OTC-Mangels und nahm 1999 an einer Gentherapie-Studie teil; sein Tod führte zu strengeren Sicherheits- und Einwilligungsregeln für solche Studien."
+  - canonical: "David Vetter"
+    aliases: ["Vetter", "Bubble Boy", "David Phillip Vetter"]
+    tier: 2
+    names: { fr: ["David Vetter", "enfant bulle", "garçon bulle"], de: ["David Vetter", "Junge in der Blase", "Junge in der Plastikblase"] }
+    note:
+      en: "Born with severe combined immunodeficiency (SCID) in 1971, he lived 12 years in sterile isolators, and his case shaped research on SCID and transplants."
+      fr: "Né en 1971 avec un déficit immunitaire combiné sévère (DICS), il a vécu 12 ans dans des bulles stériles, et son cas a marqué la recherche sur ce déficit et sur les greffes."
+      de: "1971 mit einem schweren kombinierten Immundefekt (SCID) geboren, lebte er 12 Jahre in sterilen Isolatoren, und sein Fall prägte die Forschung zu SCID und Transplantationen."
+  - canonical: "Mary Mallon"
+    aliases: ["Mallon", "Typhoid Mary"]
+    tier: 2
+    names: { fr: ["Mary Mallon", "Marie Typhoïde"], de: ["Mary Mallon", "Typhus-Mary"] }
+    note:
+      en: "A cook in early 1900s New York, the first person in the US identified as a healthy carrier of typhoid; she was kept in isolation for more than 25 years."
+      fr: "Cuisinière à New York au début des années 1900, première personne identifiée aux États-Unis comme porteuse saine de la typhoïde ; elle a été maintenue à l'isolement plus de 25 ans."
+      de: "Köchin im New York der frühen 1900er-Jahre und der erste Mensch in den USA, der als gesunde Typhus-Trägerin erkannt wurde; sie wurde mehr als 25 Jahre isoliert."
+  - canonical: "Lorenzo Odone"
+    aliases: ["Odone", "Lorenzo", "Augusto Odone", "Michaela Odone"]
+    tier: 2
+    note:
+      en: "Had adrenoleukodystrophy (ALD); his parents Augusto and Michaela developed \"Lorenzo's oil\", later studied in boys diagnosed before symptoms."
+      fr: "Atteint d'adrénoleucodystrophie (ALD) ; ses parents, Augusto et Michaela, ont mis au point l'« huile de Lorenzo », étudiée ensuite chez des garçons diagnostiqués avant les symptômes."
+      de: "Hatte Adrenoleukodystrophie (ALD); seine Eltern Augusto und Michaela entwickelten „Lorenzos Öl“, das später bei Jungen untersucht wurde, die vor den ersten Symptomen diagnostiziert waren."
+  - canonical: "Joseph Meister"
+    aliases: ["Meister"]
+    tier: 2
+    note:
+      en: "In 1885, aged 9, he was the first person publicly reported saved by Pasteur's rabies vaccine after a dog bite."
+      fr: "En 1885, à 9 ans, il a été la première personne présentée publiquement comme sauvée par le vaccin de Pasteur contre la rage, après une morsure de chien."
+      de: "1885 war er mit 9 Jahren nach einem Hundebiss der erste Mensch, dessen Rettung durch Pasteurs Tollwutimpfstoff öffentlich bekannt wurde."
+  - canonical: "James Phipps"
+    aliases: ["Phipps"]
+    tier: 2
+    note:
+      en: "In 1796, aged 8, he was the boy Edward Jenner inoculated with cowpox and then tested against smallpox, the experiment that launched vaccination."
+      fr: "En 1796, à 8 ans, il a été inoculé par Edward Jenner avec la vaccine puis exposé à la variole : l'expérience qui a lancé la vaccination."
+      de: "1796 impfte Edward Jenner den Achtjährigen mit Kuhpocken und setzte ihn dann den Pocken aus: das Experiment, mit dem die Impfung begann."
+  - canonical: "Lance Armstrong"
+    aliases: ["Armstrong"]
+    tier: 2
+    note:
+      en: "Cyclist treated for testicular cancer in 1996 who started a foundation for people living with cancer."
+      fr: "Cycliste soigné pour un cancer du testicule en 1996, qui a créé une fondation pour les personnes vivant avec un cancer."
+      de: "Radrennfahrer, der 1996 wegen Hodenkrebs behandelt wurde und eine Stiftung für Menschen mit Krebs gründete."
+  - canonical: "Elton John"
+    aliases: ["Sir Elton John", "Reginald Dwight", "Reginald Kenneth Dwight"]
+    tier: 2
+    note:
+      en: "Singer who set up an AIDS foundation in 1992 that funds HIV prevention and care."
+      fr: "Chanteur qui a créé en 1992 une fondation contre le sida finançant la prévention et les soins du VIH."
+      de: "Sänger, der 1992 eine AIDS-Stiftung gründete, die HIV-Prävention und -Versorgung finanziert."
+  - canonical: "Rock Hudson"
+    aliases: ["Hudson"]
+    tier: 2
+    note:
+      en: "Actor who in 1985 was one of the first famous people to say publicly he had AIDS; his gift helped found an AIDS research foundation."
+      fr: "Acteur qui, en 1985, a été l'une des premières célébrités à dire publiquement qu'il avait le sida ; son don a aidé à créer une fondation de recherche sur le sida."
+      de: "Schauspieler, der 1985 als einer der ersten Prominenten öffentlich sagte, dass er AIDS hatte; seine Spende half, eine AIDS-Forschungsstiftung zu gründen."
+  - canonical: "Nelson Mandela"
+    aliases: ["Mandela", "Madiba", "Nelson Rolihlahla Mandela"]
+    tier: 2
+    note:
+      en: "Former South African president who started the 46664 HIV awareness campaign, named after his prison number, and in 2005 said publicly that his son had died of AIDS."
+      fr: "Ancien président sud-africain qui a lancé la campagne de sensibilisation au VIH 46664, d'après son numéro de prisonnier, et a dit publiquement en 2005 que son fils était mort du sida."
+      de: "Ehemaliger Präsident Südafrikas, der die HIV-Aufklärungskampagne 46664 nach seiner Häftlingsnummer startete und 2005 öffentlich sagte, dass sein Sohn an AIDS gestorben war."
+
+  # --- Tier 3: deeper cuts, campaigners known in one field or country, and research patients ---
+  - canonical: "Einar Gustafson"
+    aliases: ["Jimmy", "Gustafson", "Einar", "Jimmy Gustafson"]
+    tier: 3
+    note:
+      en: "The boy with cancer known as \"Jimmy\" on a 1948 radio show, after whom the Jimmy Fund for cancer care and research is named; his real name became public in 1998."
+      fr: "Le garçon atteint d'un cancer, surnommé « Jimmy » dans une émission de radio de 1948, qui a donné son nom au Jimmy Fund pour les soins et la recherche contre le cancer ; son vrai nom n'a été révélé qu'en 1998."
+      de: "Der krebskranke Junge, der 1948 in einer Radiosendung „Jimmy“ genannt wurde und dem Jimmy Fund für Krebsversorgung und -forschung seinen Namen gab; sein echter Name wurde erst 1998 bekannt."
+  - canonical: "Pete Frates"
+    aliases: ["Frates", "Peter Frates"]
+    tier: 3
+    note:
+      en: "Former college baseball player with ALS who helped spread the 2014 Ice Bucket Challenge, whose funds supported research that found new ALS genes."
+      fr: "Ancien joueur de baseball universitaire atteint de SLA qui a contribué à diffuser l'Ice Bucket Challenge en 2014, dont les dons ont financé des recherches ayant identifié de nouveaux gènes de la SLA."
+      de: "Ehemaliger College-Baseballspieler mit ALS, der 2014 die Ice Bucket Challenge mitverbreitete; mit den Spenden wurde Forschung finanziert, die neue ALS-Gene fand."
+  - canonical: "Nancy Wexler"
+    aliases: ["Wexler", "Nancy Sabin Wexler"]
+    tier: 3
+    note:
+      en: "Her mother had Huntington's disease; through the Hereditary Disease Foundation she championed the Venezuelan family study that helped find the HD gene in 1993."
+      fr: "Sa mère avait la maladie de Huntington ; par la Hereditary Disease Foundation, elle a porté l'étude des familles vénézuéliennes qui a aidé à trouver le gène en 1993."
+      de: "Ihre Mutter hatte Chorea Huntington; über die Hereditary Disease Foundation trieb sie die Studie venezolanischer Familien voran, die 1993 half, das Huntington-Gen zu finden."
+  - canonical: "Jimmy Carter"
+    aliases: ["Carter", "James Earl Carter", "President Carter"]
+    tier: 3
+    note:
+      en: "Former US president whose centre led the campaign against Guinea worm disease, from 3.5 million cases a year in 1986 to 10 (provisional) in 2025."
+      fr: "Ancien président des États-Unis dont le centre a mené la lutte contre la dracunculose (ver de Guinée), de 3,5 millions de cas par an en 1986 à 10 (chiffre provisoire) en 2025."
+      de: "Ehemaliger US-Präsident, dessen Zentrum den Kampf gegen den Medinawurm anführte: von 3,5 Millionen Fällen pro Jahr 1986 auf 10 (vorläufig) im Jahr 2025."
+  - canonical: "Jerry Lewis"
+    aliases: ["Joseph Levitch"]
+    tier: 3
+    note:
+      en: "Comedian who hosted a yearly telethon for muscular dystrophy from 1966 to 2010."
+      fr: "Humoriste qui a animé chaque année un téléthon pour la myopathie de 1966 à 2010."
+      de: "Komiker, der von 1966 bis 2010 jährlich eine Spendengala im Fernsehen für Muskeldystrophie moderierte."
+  - canonical: "Jim Valvano"
+    aliases: ["Valvano", "Jimmy V", "Jim V", "Jimmy Valvano", "James Valvano"]
+    tier: 3
+    note:
+      en: "Basketball coach with cancer whose 1993 \"Don't give up\" speech launched a cancer research foundation."
+      fr: "Entraîneur de basket atteint d'un cancer dont le discours « Don't give up » de 1993 a lancé une fondation de recherche sur le cancer."
+      de: "Basketballtrainer mit Krebs, dessen „Don't give up“-Rede von 1993 eine Krebsforschungsstiftung ins Leben rief."
+  - canonical: "Arthur Ashe"
+    aliases: ["Ashe"]
+    tier: 3
+    note:
+      en: "Tennis champion who got HIV from a blood transfusion and in 1992 went public and campaigned on AIDS."
+      fr: "Champion de tennis contaminé par le VIH lors d'une transfusion, qui l'a révélé en 1992 et s'est engagé contre le sida."
+      de: "Tennischampion, der sich bei einer Bluttransfusion mit HIV infizierte, dies 1992 öffentlich machte und sich gegen AIDS engagierte."
+  - canonical: "Elizabeth Glaser"
+    aliases: ["Glaser"]
+    tier: 3
+    note:
+      en: "Got HIV from a 1981 blood transfusion; after both her children were found to have it too, she co-founded a pediatric AIDS foundation in 1988."
+      fr: "Contaminée par le VIH lors d'une transfusion en 1981 ; après avoir appris que ses deux enfants l'étaient aussi, elle a cofondé en 1988 une fondation contre le sida pédiatrique."
+      de: "Infizierte sich 1981 bei einer Bluttransfusion mit HIV; nachdem sich zeigte, dass auch ihre beiden Kinder infiziert waren, gründete sie 1988 eine Stiftung gegen AIDS bei Kindern mit."
+  - canonical: "Betty Ford"
+    aliases: ["Elizabeth Ann Ford", "First Lady Betty Ford"]
+    tier: 3
+    note:
+      en: "US First Lady who spoke openly about her breast cancer in 1974, when the subject was rarely discussed."
+      fr: "Première dame des États-Unis qui a parlé ouvertement de son cancer du sein en 1974, quand le sujet était rarement abordé."
+      de: "US-First-Lady, die 1974 offen über ihren Brustkrebs sprach, als das Thema kaum besprochen wurde."
+  - canonical: "Kylie Minogue"
+    aliases: ["Minogue", "Kylie"]
+    tier: 3
+    note:
+      en: "Singer whose 2005 breast cancer diagnosis was followed by a sharp rise in mammogram bookings in Australia."
+      fr: "Chanteuse dont le diagnostic de cancer du sein en 2005 a été suivi d'une forte hausse des rendez-vous de mammographie en Australie."
+      de: "Sängerin, nach deren Brustkrebsdiagnose 2005 die Mammografie-Termine in Australien stark zunahmen."
+  - canonical: "Jade Goody"
+    aliases: ["Goody"]
+    tier: 3
+    note:
+      en: "TV personality who shared her cervical cancer publicly until her death in 2009; cervical screening in England rose after."
+      fr: "Personnalité de la télévision qui a partagé publiquement son cancer du col de l'utérus jusqu'à sa mort en 2009 ; le dépistage a ensuite augmenté en Angleterre."
+      de: "TV-Persönlichkeit, die ihren Gebärmutterhalskrebs bis zu ihrem Tod 2009 öffentlich machte; danach nahm die Krebsvorsorge in England zu."
+  - canonical: "Katie Couric"
+    aliases: ["Couric", "Katherine Couric"]
+    tier: 3
+    note:
+      en: "TV host who, after her husband died of colon cancer, had a colonoscopy on air in 2000; colonoscopy rates rose after."
+      fr: "Présentatrice qui, après la mort de son mari d'un cancer du côlon, a subi une coloscopie en direct en 2000 ; le nombre de coloscopies a ensuite augmenté."
+      de: "Moderatorin, die sich nach dem Tod ihres Mannes an Darmkrebs 2000 vor laufender Kamera einer Darmspiegelung unterzog; danach stieg die Zahl der Darmspiegelungen."
+  - canonical: "Susan G. Komen"
+    aliases: ["Komen", "Susan Komen", "Suzy Komen", "Nancy Brinker"]
+    tier: 3
+    note:
+      en: "Died of breast cancer in 1980; her sister Nancy Brinker kept a promise to her by founding a breast cancer foundation in her name in 1982."
+      fr: "Morte d'un cancer du sein en 1980 ; sa sœur Nancy Brinker a tenu sa promesse en créant en 1982 une fondation contre le cancer du sein à son nom."
+      de: "Starb 1980 an Brustkrebs; ihre Schwester Nancy Brinker hielt ihr Versprechen und gründete 1982 eine Brustkrebsstiftung in ihrem Namen."
+  - canonical: "Mary Tyler Moore"
+    aliases: []
+    tier: 3
+    note:
+      en: "Actor with type 1 diabetes who chaired a type 1 diabetes research foundation for decades."
+      fr: "Actrice atteinte de diabète de type 1 qui a présidé pendant des décennies une fondation de recherche sur cette maladie."
+      de: "Schauspielerin mit Typ-1-Diabetes, die jahrzehntelang den Vorsitz einer Forschungsstiftung für Typ-1-Diabetes innehatte."
+  - canonical: "Terry Pratchett"
+    aliases: ["Pratchett", "Sir Terry Pratchett", "Terence Pratchett"]
+    tier: 3
+    note:
+      en: "Author with a rare form of Alzheimer's disease who pledged about one million dollars to Alzheimer's research in 2008."
+      fr: "Auteur atteint d'une forme rare de maladie d'Alzheimer qui a promis environ un million de dollars à la recherche sur Alzheimer en 2008."
+      de: "Autor mit einer seltenen Form der Alzheimer-Krankheit, der 2008 rund eine Million Dollar für die Alzheimer-Forschung zusagte."
+  - canonical: "Woody Guthrie"
+    aliases: ["Guthrie", "Woodrow Wilson Guthrie", "Marjorie Guthrie"]
+    tier: 3
+    note:
+      en: "Folk singer who died of Huntington's disease in 1967; his wife Marjorie then founded the group that became the Huntington's Disease Society of America."
+      fr: "Chanteur folk mort de la maladie de Huntington en 1967 ; sa femme Marjorie a alors fondé l'association devenue la Huntington's Disease Society of America."
+      de: "Folksänger, der 1967 an Chorea Huntington starb; seine Frau Marjorie gründete daraufhin die Gruppe, aus der die Huntington's Disease Society of America wurde."
+  - canonical: "Sam Berns"
+    aliases: ["Berns", "Sampson Berns"]
+    tier: 3
+    note:
+      en: "Had progeria; his parents set up a progeria research foundation in 1999, whose work led to the first progeria drug, approved in 2020."
+      fr: "Atteint de progéria ; ses parents ont créé en 1999 une fondation de recherche sur la progéria, dont les travaux ont mené au premier médicament contre la maladie, approuvé en 2020."
+      de: "Hatte Progerie; seine Eltern gründeten 1999 eine Progerie-Forschungsstiftung, deren Arbeit zum ersten, 2020 zugelassenen Progerie-Medikament führte."
+  - canonical: "Victoria Gray"
+    aliases: []
+    tier: 3
+    note:
+      en: "In 2019 she was the first person with sickle cell disease treated with CRISPR gene editing in a trial, and shared her story; the therapy was approved in 2023."
+      fr: "En 2019, elle a été la première personne atteinte de drépanocytose traitée par édition génique CRISPR dans un essai, et a raconté son parcours ; la thérapie a été approuvée en 2023."
+      de: "2019 wurde sie als erster Mensch mit Sichelzellkrankheit in einer Studie mit CRISPR-Geneditierung behandelt und erzählte ihre Geschichte; die Therapie wurde 2023 zugelassen."
+  - canonical: "Ashanti DeSilva"
+    aliases: ["DeSilva", "Ashanti", "Ashanthi DeSilva"]
+    tier: 3
+    note:
+      en: "In 1990, aged 4, she was the first patient in an approved gene therapy trial, for ADA deficiency (a form of SCID)."
+      fr: "En 1990, à 4 ans, elle a été la première patiente d'un essai autorisé de thérapie génique, contre le déficit en ADA (une forme de DICS)."
+      de: "1990 war sie mit 4 Jahren die erste Patientin einer genehmigten Gentherapie-Studie, gegen ADA-Mangel (eine Form von SCID)."
+  - canonical: "Leonard Thompson"
+    aliases: []
+    tier: 3
+    note:
+      en: "In 1922, aged 14, he was the first person with type 1 diabetes treated with insulin, in Toronto."
+      fr: "En 1922, à 14 ans, il a été la première personne atteinte de diabète de type 1 traitée par insuline, à Toronto."
+      de: "1922 wurde er mit 14 Jahren in Toronto als erster Mensch mit Typ-1-Diabetes mit Insulin behandelt."
+  - canonical: "John Moore"
+    aliases: []
+    tier: 3
+    note:
+      en: "His leukaemia cells were used to make a cell line without his knowledge; his 1990 court case (in California) made doctors disclose financial interests to patients, though the court ruled he did not own his cells."
+      fr: "Ses cellules leucémiques ont servi à créer une lignée cellulaire à son insu ; son procès de 1990 (en Californie) a obligé les médecins à déclarer leurs intérêts financiers aux patients, même si le tribunal a jugé qu'il n'était pas propriétaire de ses cellules."
+      de: "Aus seinen Leukämiezellen wurde ohne sein Wissen eine Zelllinie hergestellt; sein Prozess von 1990 (in Kalifornien) verpflichtete Ärzte, Patienten finanzielle Interessen offenzulegen, auch wenn das Gericht entschied, dass ihm seine Zellen nicht gehörten."
+  - canonical: "Pat Quinn"
+    aliases: ["Patrick Quinn"]
+    tier: 3
+    note:
+      en: "Had ALS and, with Pete Frates, helped spread the 2014 Ice Bucket Challenge."
+      fr: "Atteint de SLA, il a contribué avec Pete Frates à diffuser l'Ice Bucket Challenge en 2014."
+      de: "Hatte ALS und half 2014 gemeinsam mit Pete Frates, die Ice Bucket Challenge zu verbreiten."
+  - canonical: "Danny Thomas"
+    aliases: []
+    tier: 3
+    note:
+      en: "Entertainer who founded a children's research hospital in Memphis, opened in 1962, to treat and study childhood cancer."
+      fr: "Artiste de variétés qui a fondé à Memphis un hôpital de recherche pédiatrique, ouvert en 1962, pour soigner et étudier les cancers de l'enfant."
+      de: "Entertainer, der in Memphis ein 1962 eröffnetes Forschungskrankenhaus für Kinder gründete, um Krebs bei Kindern zu behandeln und zu erforschen."
+  - canonical: "Mildred Scheel"
+    aliases: ["Scheel"]
+    tier: 3
+    note:
+      en: "Doctor and wife of a German president who founded German Cancer Aid in 1974."
+      fr: "Médecin et épouse d'un président allemand, qui a fondé en 1974 l'Aide allemande contre le cancer (Deutsche Krebshilfe)."
+      de: "Ärztin und Ehefrau eines Bundespräsidenten, die 1974 die Deutsche Krebshilfe gründete."
+  - canonical: "José Carreras"
+    aliases: ["Carreras", "Josep Carreras"]
+    tier: 3
+    note:
+      en: "Tenor treated for leukaemia in 1987 who founded a leukaemia research foundation the next year."
+      fr: "Ténor soigné pour une leucémie en 1987, qui a créé l'année suivante une fondation de recherche sur la leucémie."
+      de: "Tenor, der 1987 wegen Leukämie behandelt wurde und im Jahr darauf eine Leukämie-Forschungsstiftung gründete."
+  - canonical: "Adam Castillejo"
+    aliases: ["Castillejo", "London patient"]
+    tier: 3
+    names: { fr: ["Adam Castillejo", "patient de Londres"], de: ["Adam Castillejo", "Londoner Patient"] }
+    note:
+      en: "The \"London patient\", second person cured of HIV after a stem cell transplant for lymphoma, who went public in 2020."
+      fr: "Le « patient de Londres », deuxième personne guérie du VIH après une greffe de cellules souches contre un lymphome, qui a révélé son identité en 2020."
+      de: "Der „Londoner Patient“, der zweite nach einer Stammzelltransplantation gegen ein Lymphom von HIV geheilte Mensch, der 2020 an die Öffentlichkeit ging."
+  - canonical: "Rita Hayworth"
+    aliases: ["Hayworth", "Yasmin Aga Khan", "Princess Yasmin Aga Khan", "Margarita Cansino"]
+    tier: 3
+    note:
+      en: "Actor diagnosed with Alzheimer's disease in 1981; her daughter Yasmin Aga Khan has raised awareness and funds for Alzheimer's research ever since."
+      fr: "Actrice chez qui la maladie d'Alzheimer a été diagnostiquée en 1981 ; sa fille Yasmin Aga Khan mobilise depuis l'attention et des fonds pour la recherche sur Alzheimer."
+      de: "Schauspielerin, bei der 1981 Alzheimer diagnostiziert wurde; ihre Tochter Yasmin Aga Khan setzt sich seitdem für Aufklärung und Spenden für die Alzheimer-Forschung ein."
+  - canonical: "Nkosi Johnson"
+    aliases: ["Nkosi", "Xolani Nkosi"]
+    tier: 3
+    note:
+      en: "Born with HIV, he spoke at the 2000 International AIDS Conference in Durban at age 11, asking people to care for and accept those with HIV."
+      fr: "Né avec le VIH, il a pris la parole à 11 ans à la Conférence internationale sur le sida de Durban en 2000, demandant qu'on soigne et accepte les personnes vivant avec le VIH."
+      de: "Mit HIV geboren, sprach er 2000 mit 11 Jahren auf der Welt-AIDS-Konferenz in Durban und bat darum, Menschen mit HIV zu versorgen und anzunehmen."
+  - canonical: "Line Renaud"
+    aliases: []
+    tier: 3
+    note:
+      en: "French singer and actor who has raised funds against AIDS since 1985 and in 1994 became the first president of the charity now called Sidaction."
+      fr: "Chanteuse et actrice française qui collecte des fonds contre le sida depuis 1985 et a présidé en 1994 l'association devenue Sidaction."
+      de: "Französische Sängerin und Schauspielerin, die seit 1985 Geld gegen AIDS sammelt und 1994 erste Präsidentin des heute Sidaction genannten Vereins wurde."
+wrong:
+  - text: "Fox"
+    note:
+      en: "Two people named Fox count: add a first name."
+      fr: "Deux personnes nommées Fox comptent : ajoute un prénom."
+      de: "Zwei Menschen namens Fox zählen: Ergänze einen Vornamen."
+  - text: "Moore"
+    note:
+      en: "Two people named Moore count: add a first name."
+      fr: "Deux personnes nommées Moore comptent : ajoute un prénom."
+      de: "Zwei Menschen namens Moore zählen: Ergänze einen Vornamen."
+  - text: "Terry"
+    note:
+      en: "Two Terrys count: add a surname."
+      fr: "Deux Terry comptent : ajoute un nom de famille."
+      de: "Zwei Terrys zählen: Ergänze einen Nachnamen."
+  - text: "Brown"
+    aliases: ["Johnson", "Taylor", "Lewis", "White", "Ford", "Gray", "Grey", "Quinn", "Thomas", "Thompson", "John", "Renaud"]
+    note:
+      en: "Too common alone: type the full name."
+      fr: "Trop courant seul : tape le nom complet."
+      de: "Allein zu häufig: Tippe den vollen Namen."
+  - text: "Michael"
+    aliases: ["Elizabeth", "Mary", "Nancy", "Line"]
+    note:
+      en: "Add a surname."
+      fr: "Ajoute un nom de famille."
+      de: "Ergänze einen Nachnamen."
+  - text: "HeLa"
+    aliases: ["HeLa cells", "HeLa cell"]
+    names: { fr: ["cellules HeLa"], de: ["HeLa-Zellen"] }
+    note:
+      en: "That's the cell line. Name the woman it came from."
+      fr: "C'est la lignée cellulaire. Nomme la femme dont elle provient."
+      de: "Das ist die Zelllinie. Nenne die Frau, von der sie stammt."
+  - text: "Sidney Farber"
+    aliases: ["Farber"]
+    note:
+      en: "Doctors only count as patients or campaigners. The child his clinic's cancer fund was named after counts."
+      fr: "Les médecins ne comptent que comme patients ou militants. L'enfant qui a donné son nom au fonds contre le cancer de sa clinique compte."
+      de: "Ärzte zählen nur als Betroffene oder Engagierte. Das Kind, nach dem der Krebsfonds seiner Klinik benannt ist, zählt."
+  - text: "Louis Pasteur"
+    aliases: ["Pasteur"]
+    note:
+      en: "Scientists only count as patients or campaigners. The first person he vaccinated against rabies counts."
+      fr: "Les scientifiques ne comptent que comme patients ou militants. La première personne qu'il a vaccinée contre la rage compte."
+      de: "Wissenschaftler zählen nur als Betroffene oder Engagierte. Der erste Mensch, den er gegen Tollwut impfte, zählt."
+  - text: "Edward Jenner"
+    aliases: ["Jenner"]
+    note:
+      en: "Scientists only count as patients or campaigners. The boy he first vaccinated counts."
+      fr: "Les scientifiques ne comptent que comme patients ou militants. Le garçon qu'il a vacciné en premier compte."
+      de: "Wissenschaftler zählen nur als Betroffene oder Engagierte. Der Junge, den er als Ersten impfte, zählt."
+  - text: "Jonas Salk"
+    aliases: ["Salk"]
+    note:
+      en: "Scientists only count as patients or campaigners. The US president whose polio foundation funded his vaccine counts."
+      fr: "Les scientifiques ne comptent que comme patients ou militants. Le président des États-Unis dont la fondation contre la polio a financé son vaccin compte."
+      de: "Wissenschaftler zählen nur als Betroffene oder Engagierte. Der US-Präsident, dessen Polio-Stiftung seinen Impfstoff finanzierte, zählt."
+  - text: "Marie Curie"
+    aliases: ["Curie", "Maria Sklodowska-Curie"]
+    note:
+      en: "Scientists only count as patients or campaigners, not for their research."
+      fr: "Les scientifiques ne comptent que comme patients ou militants, pas pour leurs recherches."
+      de: "Wissenschaftler zählen nur als Betroffene oder Engagierte, nicht für ihre Forschung."
+  - text: "Ice Bucket Challenge"
+    aliases: ["ALS Ice Bucket Challenge"]
+    note:
+      en: "Name the people with ALS who helped spread it."
+      fr: "Nomme les personnes atteintes de SLA qui l'ont fait connaître."
+      de: "Nenne die Menschen mit ALS, die sie verbreitet haben."
+  - text: "Lorenzo's oil"
+    names: { fr: ["huile de Lorenzo"], de: ["Lorenzos Öl"] }
+    note:
+      en: "Name the boy it was named after, or his parents."
+      fr: "Nomme le garçon qui lui a donné son nom, ou ses parents."
+      de: "Nenne den Jungen, nach dem es benannt ist, oder seine Eltern."
+  - text: "Jimmy Fund"
+    note:
+      en: "Name the boy it is named after."
+      fr: "Nomme le garçon qui lui a donné son nom."
+      de: "Nenne den Jungen, nach dem er benannt ist."
+  - text: "Lou Gehrig's disease"
+    aliases: ["Lou Gherig's disease"]
+    names: { fr: ["maladie de Lou Gehrig"], de: ["Lou-Gehrig-Krankheit"] }
+    note:
+      en: "That's ALS. Name the baseball player it is named after."
+      fr: "C'est la SLA. Nomme le joueur de baseball qui lui a donné son nom."
+      de: "Das ist ALS. Nenne den Baseballspieler, nach dem sie benannt ist."
+reveal:
+  en: "This round accepts 58 people: patients or families who went public with a diagnosis to raise awareness or research funds, long-time champions who fronted one disease's cause, and people whose named case or cells changed research. Scientists and doctors count only in those roles. In June and July 2013, after Angelina Jolie wrote about her BRCA1 mutation, UK referrals to breast cancer family-history clinics and genetics services were nearly 2.5 times those a year earlier."
+  fr: "Cette observation accepte 58 personnes : des patients ou des familles qui ont rendu public un diagnostic pour sensibiliser ou financer la recherche, des personnalités engagées de longue date pour une maladie, et des personnes dont le cas ou les cellules, connus sous leur nom, ont fait avancer la recherche. Les scientifiques et les médecins ne comptent que dans ces rôles. En juin et juillet 2013, après le texte d'Angelina Jolie sur sa mutation BRCA1, les orientations vers les consultations d'oncogénétique du sein au Royaume-Uni ont été près de 2,5 fois plus nombreuses qu'un an plus tôt."
+  de: "Diese Beobachtung akzeptiert 58 Personen: Betroffene oder Familien, die eine Diagnose öffentlich machten, um aufzuklären oder Forschungsgelder zu sammeln, langjährige Fürsprecher einer Krankheit und Menschen, deren namentlich bekannter Fall oder deren Zellen die Forschung voranbrachten. Wissenschaftler und Ärzte zählen nur in diesen Rollen. Im Juni und Juli 2013, nachdem Angelina Jolie über ihre BRCA1-Mutation geschrieben hatte, gab es in Großbritannien fast 2,5-mal so viele Überweisungen an Brustkrebs-Familiensprechstunden und genetische Beratungsstellen wie ein Jahr zuvor."
+sources:
+  - kind: literature
+    label: "Henrietta Lacks: Hudson KL, Collins FS (2013) Family matters. Nature 500:141-142 (NIH agreement with the Lacks family on HeLa genome data)"
+    url: "https://doi.org/10.1038/500141a"
+  - kind: literature
+    label: "Angelina Jolie (and the reveal fact): Evans DGR et al. (2014) The Angelina Jolie effect: how high celebrity profile can have a major impact on provision of cancer related services. Breast Cancer Res 16:442"
+    url: "https://doi.org/10.1186/s13058-014-0442-6"
+  - kind: website
+    label: "Michael J. Fox: Michael's story (Michael J. Fox Foundation for Parkinson's Research)"
+    url: "https://www.michaeljfox.org/michaels-story"
+  - kind: website
+    label: "Stephen Hawking: Professor Stephen Hawking, one year on (MND Association)"
+    url: "https://www.mndassociation.org/professor-stephen-hawking-one-year-on"
+  - kind: website
+    label: "Lou Gehrig: Luckiest Man (National Baseball Hall of Fame)"
+    url: "https://baseballhall.org/discover/lou-gehrig-luckiest-man"
+  - kind: website
+    label: "Magic Johnson: Magic Johnson announces he is HIV-positive, November 7, 1991 (HISTORY)"
+    url: "https://www.history.com/this-day-in-history/november-7/magic-johnson-announces-he-is-hiv-positive"
+  - kind: website
+    label: "Christopher Reeve: History of the Reeve Foundation"
+    url: "https://www.christopherreeve.org/community/about-us/history-of-the-reeve-foundation/"
+  - kind: website
+    label: "Freddie Mercury: Freddie Mercury left powerful legacy for AIDS movement, 30 years on (ITV News, 2021)"
+    url: "https://www.itv.com/news/2021-11-23/freddie-mercury-left-powerful-legacy-for-aids-movement-30-years-on-charity"
+  - kind: website
+    label: "Muhammad Ali: Muhammad Ali Parkinson Center (Barrow Neurological Institute)"
+    url: "https://www.barrowneuro.org/centers-programs/muhammad-ali-parkinson-center/"
+  - kind: website
+    label: "Terry Fox: Terry's story (Terry Fox Foundation)"
+    url: "https://terryfox.org/terrys-story/"
+  - kind: website
+    label: "Terry Fox: Terry Fox Foundation surpasses $1B in donations (CP24, 20 September 2026)"
+    url: "https://www.cp24.com/news/canada/2026/09/20/terry-fox-foundation-surpasses-1b-in-donations-meet-some-of-the-runners-who-helped-get-it-there/"
+  - kind: website
+    label: "Ryan White: About the Ryan White HIV/AIDS Program (US Health Resources and Services Administration)"
+    url: "https://ryanwhite.hrsa.gov/about"
+  - kind: literature
+    label: "Emily Whitehead: Grupp SA et al. (2013) Chimeric antigen receptor-modified T cells for acute lymphoid leukemia. N Engl J Med 368:1509-1518"
+    url: "https://doi.org/10.1056/NEJMoa1215134"
+  - kind: website
+    label: "Emily Whitehead: Emily Whitehead Foundation"
+    url: "https://emilywhiteheadfoundation.org/"
+  - kind: literature
+    label: "Timothy Ray Brown: Hütter G et al. (2009) Long-term control of HIV by CCR5 Delta32/Delta32 stem-cell transplantation. N Engl J Med 360:692-698"
+    url: "https://doi.org/10.1056/NEJMoa0802905"
+  - kind: literature
+    label: "Timothy Ray Brown: Brown TR (2015) I am the Berlin patient: a personal reflection. AIDS Res Hum Retroviruses 31:2-3"
+    url: "https://doi.org/10.1089/aid.2014.0224"
+  - kind: literature
+    label: "Henry Molaison: Squire LR (2009) The legacy of patient H.M. for neuroscience. Neuron 61:6-9"
+    url: "https://doi.org/10.1016/j.neuron.2008.12.023"
+  - kind: literature
+    label: "Phineas Gage: Macmillan M, Lena ML (2010) Rehabilitating Phineas Gage. Neuropsychol Rehabil 20:641-658"
+    url: "https://doi.org/10.1080/09602011003760527"
+  - kind: website
+    label: "Ronald Reagan: Reagan's letter announcing his Alzheimer's diagnosis (Ronald Reagan Presidential Library)"
+    url: "https://www.reaganlibrary.gov/reagans/ronald-reagan/reagans-letter-announcing-his-alzheimers-diagnosis"
+  - kind: website
+    label: "Diana, Princess of Wales: 100 Women of the Year, 1987 (TIME)"
+    url: "https://time.com/5793707/diana-princess-of-wales-100-women-of-the-year"
+  - kind: website
+    label: "Elizabeth Taylor and Rock Hudson: Dame Elizabeth Taylor (amfAR)"
+    url: "https://www.amfar.org/about/dame-elizabeth-taylor/"
+  - kind: website
+    label: "Franklin D. Roosevelt: History of March of Dimes"
+    url: "https://www.marchofdimes.org/about-us/mission/history/history-march-dimes"
+  - kind: website
+    label: "Franklin D. Roosevelt: Polio and FDR (US National Park Service)"
+    url: "https://www.nps.gov/articles/000/polio.htm"
+  - kind: literature
+    label: "Franklin D. Roosevelt (why the note says 'diagnosed as polio'): Goldman AS et al. (2003) What was the cause of Franklin Delano Roosevelt's paralytic illness? J Med Biogr 11:232-240"
+    url: "https://doi.org/10.1177/096777200301100412"
+  - kind: literature
+    label: "Jesse Gelsinger: Wilson JM (2009) Lessons learned from the gene therapy trial for ornithine transcarbamylase deficiency. Mol Genet Metab 96:151-157"
+    url: "https://doi.org/10.1016/j.ymgme.2008.12.016"
+  - kind: website
+    label: "David Vetter: David Vetter's death (PBS American Experience, The Boy in the Bubble)"
+    url: "https://www.pbs.org/wgbh/americanexperience/features/bubble-david-vetters-death"
+  - kind: literature
+    label: "David Vetter: Shearer WT et al. (1985) Epstein-Barr virus-associated B-cell proliferations of diverse clonal origins after bone marrow transplantation in a 12-year-old patient with severe combined immunodeficiency. N Engl J Med 312:1151-1159"
+    url: "https://doi.org/10.1056/NEJM198505023121804"
+  - kind: literature
+    label: "Mary Mallon: Marineli F et al. (2013) Mary Mallon (1869-1938) and the history of typhoid fever. Ann Gastroenterol 26:132-134"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3959940/"
+  - kind: literature
+    label: "Lorenzo Odone: Moser HW et al. (2005) Follow-up of 89 asymptomatic patients with adrenoleukodystrophy treated with Lorenzo's oil. Arch Neurol 62:1073-1080"
+    url: "https://doi.org/10.1001/archneur.62.7.1073"
+  - kind: website
+    label: "Lorenzo Odone: Boy whose parents made \"Lorenzo's Oil\" dies at 30 (CBS News, 2008)"
+    url: "https://www.cbsnews.com/news/boy-whose-parents-made-lorenzos-oil-dies-at-30"
+  - kind: website
+    label: "Joseph Meister: The history of the first rabies vaccination in 1885 (Institut Pasteur)"
+    url: "https://www.pasteur.fr/en/research-journal/news/history-first-rabies-vaccination-1885"
+  - kind: literature
+    label: "James Phipps: Riedel S (2005) Edward Jenner and the history of smallpox and vaccination. Proc (Bayl Univ Med Cent) 18:21-25"
+    url: "https://doi.org/10.1080/08998280.2005.11928028"
+  - kind: website
+    label: "Lance Armstrong: Lance Armstrong (Encyclopaedia Britannica)"
+    url: "https://www.britannica.com/biography/Lance-Armstrong"
+  - kind: website
+    label: "Elton John: Our history (Elton John AIDS Foundation)"
+    url: "https://www.eltonjohnaidsfoundation.org/about-us/our-history/"
+  - kind: website
+    label: "Rock Hudson: amfAR introduction and history (amfAR archive)"
+    url: "https://archive.amfar.org/amfAR-Introduction-and-History/"
+  - kind: website
+    label: "Nelson Mandela: Mandela's legacy in the fight against AIDS (The World, 2013): the 46664 charity named after his Robben Island prison number; announcing on 6 January 2005 that his son Makgatho had died of AIDS"
+    url: "https://theworld.org/stories/2013/12/06/mandelas-legacy-fight-against-aids"
+  - kind: website
+    label: "Einar Gustafson: \"Jimmy\" was inspiration for the Jimmy Fund (Jimmy Fund, Dana-Farber)"
+    url: "https://jimmyfund.org/about-us/about-the-jimmy-fund/einar-gustafson-jimmy-was-inspiration-for-the-jimmy-fund"
+  - kind: website
+    label: "Pete Frates and Pat Quinn: The ALS Ice Bucket Challenge (ALS Association)"
+    url: "https://www.als.org/IBC"
+  - kind: literature
+    label: "Ice Bucket Challenge-funded gene discovery: Kenna KP et al. (2016) NEK1 variants confer susceptibility to amyotrophic lateral sclerosis. Nat Genet 48:1037-1042"
+    url: "https://doi.org/10.1038/ng.3626"
+  - kind: website
+    label: "Nancy Wexler: The hunt for the Huntington's gene, a conversation with Nancy Wexler (Lasker Foundation)"
+    url: "https://laskerfoundation.org/the-hunt-for-the-huntingtons-gene-a-conversation-with-nancy-wexler/"
+  - kind: literature
+    label: "Nancy Wexler: The Huntington's Disease Collaborative Research Group (1993) A novel gene containing a trinucleotide repeat that is expanded and unstable on Huntington's disease chromosomes. Cell 72:971-983"
+    url: "https://doi.org/10.1016/0092-8674(93)90585-E"
+  - kind: website
+    label: "Jimmy Carter: Guinea Worm Eradication Program (The Carter Center)"
+    url: "https://www.cartercenter.org/health/guinea_worm/"
+  - kind: website
+    label: "Jerry Lewis: MDA history (Muscular Dystrophy Association)"
+    url: "https://www.mda.org/about-mda/history"
+  - kind: website
+    label: "Jim Valvano: About the V Foundation for Cancer Research"
+    url: "https://www.v.org/about/"
+  - kind: website
+    label: "Arthur Ashe: Arthur Ashe's other great serve, as activist for health (PBS NewsHour)"
+    url: "https://www.pbs.org/newshour/health/arthur-ashes-other-great-serve-as-activist-for-health"
+  - kind: website
+    label: "Elizabeth Glaser: Elizabeth's story (Elizabeth Glaser Pediatric AIDS Foundation)"
+    url: "https://pedaids.org/about/elizabeths-story"
+  - kind: website
+    label: "Betty Ford: Betty Ford and breast cancer (Gerald R. Ford Presidential Library blog, US National Archives, 2024)"
+    url: "https://ford.blogs.archives.gov/2024/09/26/betty-ford-breast-cancer"
+  - kind: literature
+    label: "Kylie Minogue: Chapman S et al. (2005) Impact of news of celebrity illness on breast cancer screening: Kylie Minogue's breast cancer diagnosis. Med J Aust 183:247-250"
+    url: "https://doi.org/10.5694/j.1326-5377.2005.tb07029.x"
+  - kind: literature
+    label: "Jade Goody: Lancucki L et al. (2012) The impact of Jade Goody's diagnosis and death on the NHS Cervical Screening Programme. J Med Screen 19:89-93"
+    url: "https://doi.org/10.1258/jms.2012.012028"
+  - kind: literature
+    label: "Katie Couric: Cram P et al. (2003) The impact of a celebrity promotional campaign on the use of colon cancer screening: the Katie Couric effect. Arch Intern Med 163:1601-1605"
+    url: "https://doi.org/10.1001/archinte.163.13.1601"
+  - kind: website
+    label: "Susan G. Komen: biography (National Women's History Museum)"
+    url: "https://womenshistory.org/education-resources/biographies/susan-g-komen"
+  - kind: website
+    label: "Mary Tyler Moore: NIH MedlinePlus Magazine remembers Mary Tyler Moore (US National Library of Medicine; international chair of the type 1 diabetes research foundation from 1984)"
+    url: "https://magazine.medlineplus.gov/article/nih-medlineplus-magazine-remembers-mary-tyler-moore"
+  - kind: website
+    label: "Terry Pratchett: Terry Pratchett gave us a million dollars for Alzheimer's research, here's what we did with it (The Conversation, 2015)"
+    url: "https://theconversation.com/terry-pratchett-gave-us-a-million-dollars-for-alzheimers-research-heres-what-we-did-with-it-38813"
+  - kind: website
+    label: "Woody and Marjorie Guthrie: HDSA pays tribute to founder Marjorie Guthrie (Huntington's Disease Society of America)"
+    url: "https://hdsa.org/news/hdsa-pays-tribute-to-founder-marjorie-guthrie-50-years-of-the-guthrie-family-legacy/"
+  - kind: website
+    label: "Sam Berns: About us (Progeria Research Foundation)"
+    url: "https://www.progeriaresearch.org/about-us/"
+  - kind: website
+    label: "Sam Berns: Progeria, lonafarnib and the clinical trials behind the first approved treatment (Boston Children's Hospital)"
+    url: "https://answers.childrenshospital.org/progeria-lonafarnib-clinical-trials/"
+  - kind: website
+    label: "Victoria Gray: Sickle cell patient reveals why she is volunteering for landmark gene-editing study (NPR, 2019)"
+    url: "https://www.npr.org/sections/health-shots/2019/07/29/744826505/sickle-cell-patient-reveals-why-she-is-volunteering-for-landmark-gene-editing-st"
+  - kind: literature
+    label: "Victoria Gray: Frangoul H et al. (2021) CRISPR-Cas9 gene editing for sickle cell disease and beta-thalassemia. N Engl J Med 384:252-260"
+    url: "https://doi.org/10.1056/NEJMoa2031054"
+  - kind: literature
+    label: "Ashanti DeSilva: Blaese RM et al. (1995) T lymphocyte-directed gene therapy for ADA- SCID: initial trial results after 4 years. Science 270:475-480"
+    url: "https://doi.org/10.1126/science.270.5235.475"
+  - kind: website
+    label: "Ashanti DeSilva: Making history with the 1990 gene therapy trial (GEN, 2016)"
+    url: "https://www.genengnews.com/insights/making-history-with-the-1990-gene-therapy-trial/"
+  - kind: literature
+    label: "Leonard Thompson: Rosenfeld L (2002) Insulin: discovery and controversy. Clin Chem 48:2270-2288"
+    url: "https://doi.org/10.1093/clinchem/48.12.2270"
+  - kind: website
+    label: "John Moore: Moore v. Regents of the University of California (1990) (Embryo Project Encyclopedia, Arizona State University)"
+    url: "https://embryo.asu.edu/pages/moore-v-regents-university-california-1990"
+  - kind: website
+    label: "Danny Thomas: Danny Thomas, founder (St. Jude Children's Research Hospital)"
+    url: "https://www.stjude.org/about-st-jude/history/danny-thomas.html"
+  - kind: website
+    label: "Mildred Scheel: Stiftung Deutsche Krebshilfe, founded by Dr. Mildred Scheel on 25 September 1974 (Federal City of Bonn)"
+    url: "https://www.bonn.de/themen-entdecken/wirtschaft-wissenschaft/wissenschaft/wissenschaftsregion/wissenschaftliche-einrichtungen/bildung-und-information/stiftung-deutsche-krebshilfe.php"
+  - kind: website
+    label: "José Carreras: Josep Carreras and the fight against leukaemia (Josep Carreras Leukaemia Foundation)"
+    url: "https://fcarreras.org/en/josep-carreras-and-the-fight-against-leukaemia/"
+  - kind: literature
+    label: "Adam Castillejo: Gupta RK et al. (2020) Evidence for HIV-1 cure after CCR5Delta32/Delta32 allogeneic haemopoietic stem-cell transplantation 30 months post analytical treatment interruption. Lancet HIV 7:e340-e347"
+    url: "https://doi.org/10.1016/S2352-3018(20)30069-2"
+  - kind: website
+    label: "Adam Castillejo: London patient, second person cured of HIV, reveals his identity (Live Science, 2020)"
+    url: "https://www.livescience.com/second-person-cured-hiv-adam-castillejo.html"
+  - kind: website
+    label: "Rita Hayworth: Rita Hayworth, a bombshell diagnosis (Alzheimer's Association, 2023): diagnosed in 1981; her daughter Princess Yasmin Aga Khan's galas and advocacy"
+    url: "https://www.alz.org/news/2023/rita-hayworth-a-bombshell-diagnosis"
+  - kind: website
+    label: "Nkosi Johnson: International Children's Peace Prize 2005 laureate (KidsRights): born 1989, spoke at the Durban AIDS conference on 9 July 2000, died at 12"
+    url: "https://www.kidsrights.org/advocacy/winners/nkosi-johnson/"
+  - kind: website
+    label: "Nkosi Johnson: Hutch researcher, South African pediatrician recalls HIV hero Nkosi Johnson at AIDS 2016 (Fred Hutch News)"
+    url: "https://www.fredhutch.org/en/news/center-news/2016/07/hutch-researcher--south-african-pediatrician-recalls-hiv-hero-nk.html"
+  - kind: website
+    label: "Line Renaud: Line Renaud et l'Association des artistes contre le sida (INA archive, 26 October 1985)"
+    url: "https://mediaclip.ina.fr/en/cab85107476-line-renaud-and-the-association-des-artistes-contre-le-sida.html"
+  - kind: website
+    label: "Line Renaud: Sidaction press kit 2024 (history: 'Ensemble contre le Sida' created in 1994, chaired by Line Renaud; she is vice-president)"
+    url: "https://www.sidaction.org/wp-content/uploads/2024/03/sidaction-dp2024.pdf"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    SELECTION RULE: see the header. 58 people, tiers 9 / 20 / 29. Tiers are a guess at how readily a
+    biomedical or spatial omics researcher recalls the person, not a measure of their impact; please
+    reorder freely. The list leans to the US and UK because that is where most famous campaigns
+    started; people from elsewhere: Mildred Scheel, José Carreras, Line Renaud, Nelson Mandela and Nkosi
+    Johnson (Terry Fox and Leonard Thompson are Canadian). Suggestions for other countries are welcome,
+    each with a public source. SCORING: 60 s and seconds_per_answer 8 (par 7.5 tier-1 equivalents, i.e.
+    7.5 tier-1, 5 tier-2 or 3.75 tier-3 names): full names are slow to type on a phone, and 8 s is the
+    pace of recall for people rather than symbols; surnames shorten typing where they are unambiguous.
+    AMBIGUITY: "Jimmy" alone is Einar Gustafson (the Jimmy Fund's "Jimmy"); "Jimmy V" and "Jim V" are
+    Jim Valvano; "Carter" is Jimmy Carter. Common surnames (and "Renaud", also a French singer's stage
+    name) are not accepted alone and get a hint. Family members who carried a campaign are accepted on
+    the patient's entry (Nancy Reagan, Marjorie Guthrie, Augusto and Michaela Odone, Nancy Brinker,
+    Yasmin Aga Khan). Organisation names (Jimmy Fund, Lorenzo's oil, Ice Bucket Challenge) and disease
+    nicknames (Lou Gehrig's disease) get a hint pointing to the person. Common misspellings accepted:
+    Gherig, Hawkins, Reeves. LOCAL NAMES: only nicknames and titles (patient de Berlin / Berliner
+    Patient, Marie Typhoïde / Typhus-Mary, enfant bulle / Junge in der Blase, princesse Diana /
+    Prinzessin Diana); people's names are not translated. BORDERLINE, please confirm: (1) Christopher
+    Reeve and Phineas Gage had injuries, not diseases; the prompt now says "disease or medical condition".
+    (2) Lance Armstrong: included for his cancer foundation; the note does not mention doping. (3) Mary
+    Mallon: a famous carrier case, but her name was made public by health officials and the press, not
+    by her; the note says she was kept in isolation for more than 25 years, and "Typhoid Mary" is
+    accepted because players will type it. (4) People who did not consent at the time (Henrietta Lacks,
+    John Moore) are included because their cases changed consent rules; the Lacks family now speaks
+    publicly about Henrietta. Henry Molaison was named by researchers after his death. (5) Nancy Wexler
+    and Mildred Scheel were a scientist and a doctor, but they count as a relative and a campaigner. (6)
+    Stephen Hawking counts as a patient, not for his physics. (7) FDR's illness was diagnosed as polio;
+    Goldman et al. (2003) argue Guillain-Barré syndrome was more likely, so the note says "diagnosed as
+    polio". (8) Jerry Lewis's telethon was also criticised by some disability advocates; the note stays
+    factual. (9) Category (b) champions (Diana, Elizabeth Taylor, Elton John, Jimmy Carter, Danny Thomas,
+    Jerry Lewis, Line Renaud; Mary Tyler Moore also had the disease) widen the list beyond patients; the
+    prompt names campaigners to make that clear. (10) Nelson Mandela's 2005 statement about his son's
+    cause of death was questioned by one relative at the time; the note only says what Mandela said
+    publicly. LEFT OUT: Father Damien, Louis Washkansky (heart transplant patient, not a disease face),
+    Randy Pausch, Carrie Fisher, Sharon Terry, and philanthropists who fund many diseases (no single
+    disease). NOTES are shown in the multi-round feedback line, so each is one sentence. SOURCES:
+    Britannica, ALS Association, NIH and NPR pages refuse automated fetches; they were checked through
+    search results, so open them in a browser when reviewing. FACT-CHECK 2026-12-07 (content-reviewer,
+    applied): Einar Gustafson's note says "cancer" (sources differ between leukaemia and lymphoma) and
+    that his name became public in 1998; prompt adds "or medical condition"; reveal wording on UK
+    referrals and "people whose named case"; Jolie, Terry Fox (over one billion Canadian dollars, CP24
+    2026), Elizabeth Glaser (both children), Mary Tyler Moore ("for decades"), Joseph Meister ("first
+    publicly reported"), Nancy Wexler (relative and campaigner), Phineas Gage ("at least for a time"),
+    Mary Mallon, Henrietta Lacks, John Moore, Henry Molaison, Jerry Lewis, Diana, Gehrig, Carter and
+    Phipps notes adjusted; Goldman 2003 cited for FDR; Rita Hayworth, Nelson Mandela, Nkosi Johnson and
+    Line Renaud added; Gustafson, Frates and Wexler moved to tier 3, Mercury and Ali to tier 1, Elton John
+    and Rock Hudson to tier 2; misspellings and hints added. French and German texts drafted by Claude
+    (translations: draft).
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

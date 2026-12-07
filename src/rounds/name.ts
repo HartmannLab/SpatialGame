@@ -111,7 +111,8 @@ export function playName(round: NameRoundT, mount: HTMLElement): Promise<RoundOu
       if (found.includes(m.index)) return reject(t("name.already"));
       found.push(m.index);
       points = multiPointsSoFar(round, found);
-      feedback.textContent = msg;
+      // The answer's note teaches something (or explains how it was credited), so show it with the points.
+      feedback.textContent = a.note ? `${msg} · ${lt(a.note)}` : msg;
       const chip = h("span", { class: `chip tier-${a.tier}` }, answerName(a));
       chips.prepend(chip);
       replay(chip, "pop");

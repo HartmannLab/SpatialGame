@@ -38,6 +38,8 @@ describe("answer matching", () => {
   it("forgives one typo only in long answers", () => {
     expect(matchAnswer(nameRound, "manose receptor")).toEqual({ kind: "answer", index: 1, fuzzy: true });
     expect(matchAnswer(nameRound, "CD8").kind).toBe("none"); // never fuzzy-matched to CD4 or CD68
+    const genes = { answers: [{ canonical: "PAFAH1B1", aliases: [], tier: 1 as const }], wrong: [] };
+    expect(matchAnswer(genes, "PAFAH1B2").kind).toBe("none"); // never a typo across numbered gene names
   });
   it("explains known wrong answers", () => {
     expect(matchAnswer(nameRound, "cd3")).toEqual({ kind: "wrong", index: 0 });

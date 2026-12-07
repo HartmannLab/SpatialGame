@@ -245,3 +245,25 @@ Append-only. Each entry gives a date, the decision, and why. If a decision chang
   - Expert: immune cell types, monogenic disease genes, eponymous cell types, disease ambassadors
   - Education: infections, age-related diseases, skin diseases
 - **Answer matching** ignores a leading article ("le foie", "die Leber") and reads ß as ss.
+
+## 2026-12-07: v0.6.1: more "name as many" rounds
+
+- **Seven new "name as many" rounds** (drafts, fact-checked by the `content-reviewer` agent, translated to French and German as drafts):
+  - Education: infections, age-related diseases, skin diseases
+  - Expert: immune cell types, eponymous cell types, monogenic disease genes, disease ambassadors
+- **Answer notes in multi rounds:** an accepted answer's `note` now shows in the feedback line, after the points. Notes stay one short sentence.
+- **Matching:**
+  - No typo tolerance for answers containing digits, so PAFAH1B2 never counts as PAFAH1B1 or SLC25A13 as SLC25A12 (short answers already had no typo tolerance).
+  - En and em dashes are ignored, like hyphens.
+  - œ and æ read as oe and ae.
+- **Monogenic disease genes:** generated from Orphadata (CC BY 4.0), ClinGen and HGNC (CC0) by `tools/monogenic_genes_round.py` (raw downloads stay in the gitignored `data/raw/`). Two caps keep the tiers honest:
+  - **Family cap:** members of a gene family with 4 or more accepted genes (BBS1–9, PEX, MT-ND, FANC…) are tier 1, except a few curated flagships, so listing one family can't reach full points.
+  - **"Famous for other reasons" cap:** cell-type markers and well-known cancer or risk genes are at most tier 2.
+- **Pace per round** (`seconds_per_answer`, default 5 s, the round 8 rule): answers that are short to type get a faster pace, longer ones a slower pace. **To confirm by the user.**
+  - monogenic disease genes 4 s (gene symbols)
+  - immune cell types 3.5 s (Treg, Th17, pDC…)
+  - infections 4.5 s
+  - age-related diseases 6 s (fewer answers, harder to recall)
+  - disease ambassadors 8 s (full names, fewer people)
+  - skin diseases and eponymous cell types keep 5 s
+- **Disease ambassadors** includes people from outside the English-speaking world, and counts injuries (Christopher Reeve, Phineas Gage) as "medical conditions".

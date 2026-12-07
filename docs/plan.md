@@ -1,6 +1,6 @@
 # Game plan (living document)
 
-Status: **v0.6** (2026-12-06). Planning rounds 1–9 are answered (see `decisions.md`). The APK runs on Android. Audience rules are in `content-guidelines.md`, translation rules in `translation-guide.md`. Items marked _TBD_ are listed under Open questions.
+Status: **v0.6.1** (2026-12-07): 7 new "name as many" rounds on top of v0.6. Planning rounds 1–9 are answered (see `decisions.md`). The APK runs on Android. Audience rules are in `content-guidelines.md`, translation rules in `translation-guide.md`. Items marked _TBD_ are listed under Open questions.
 
 ## Pitch
 

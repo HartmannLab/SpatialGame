@@ -1,0 +1,1024 @@
+# Drafted by Claude (2026-12-06), fact-checked and translated (FR/DE) the same day. Needs review by a group member before it ships.
+# Closed, curated list. Selection rule: cell types whose name honours a real person, as the term name or an EXACT
+# synonym in the Cell Ontology (CL release 2026-11-13; normal cells of any species) or as a term in the NCI Thesaurus
+# "Cell" and "Abnormal Cell" branches (pathological cells), plus Anitschkow and Aschoff cells (Robbins pathology; the
+# classic eponyms found in neither).
+# The eponym must name the cell itself. Not counted (hints under `wrong`): structures named after people (islets of
+# Langerhans, loop of Henle, crypts of Lieberkühn, Bowman's capsule, organ of Corti, Hensen's node, Peyer's patches,
+# Malpighian corpuscles, Graafian follicles, Brodmann areas, rests of Malassez, Scarpa's ganglion), corpuscles,
+# glands, bodies, granules and organelles (Golgi apparatus).
+# Also excluded: RELATED or BROAD CL synonyms (Golgi type I/II neuron, Polyak's shrub cell); cell lines (HeLa, Raji);
+# the assay-defined CFU-Hill colony; "Virchow cell" (NCIt files it under bone cells, pathology uses it for leprosy
+# macrophages); Türk and Creutzfeldt cells (real, but in neither ontology).
+# Non-human cells count, since the prompt doesn't say "human": Mauthner and Rohon-Beard neurons (fish, amphibians),
+# Kenyon and Semper cells (insects), Kolmer-Agduhr neurons (fish and other vertebrates).
+# Pathological cells count: they are named, distinct cell types in diagnostic pathology. All but two are tier 3.
+# Bare surnames are accepted ("Purkinje"), except where the surname mainly names a disease, test or structure:
+# Alzheimer, Paget, Hodgkin, Gaucher, Niemann-Pick, Sézary, Pelger-Huët, Warthin-Finkeldey, Mikulicz, Tzanck and
+# Aschoff need "X cell" (no hint gives them away); bare "Golgi" gets a hint. Spellings without diacritics and with
+# ae/oe/ue are accepted ("Mueller", "Boettcher", "Huerthle"). The CL or NCIt id and the person behind each answer
+# are in the comment above it. Local `names` give "cellule de X" / "X-Zelle" forms, displayed in the player's language.
+id: eponymous-cells
+mode: expert
+type: name
+status: draft
+topics: [histology, cells, disease]
+prompt:
+  en: "Name as many cell types named after a person as you can."
+  fr: "Cite autant de types cellulaires nommés d'après une personne que possible."
+  de: "Nenne so viele nach einer Person benannte Zelltypen wie möglich."
+prompt_note:
+  en: "(sources: Cell Ontology, NCI Thesaurus)"
+  fr: "(sources : Cell Ontology, NCI Thesaurus)"
+  de: "(Quellen: Cell Ontology, NCI Thesaurus)"
+time_limit_s: 45
+multi: true
+seconds_per_answer: 5
+answers:
+  # --- Tier 1: the classic histology eponyms ---
+  # CL:0000121 (Jan Evangelista Purkyně)
+  - canonical: "Purkinje cell"
+    aliases: ["Purkinje cells", "Purkinje", "Purkinje's cell", "Purkinje's cells", "Purkyne", "Purkyne cell", "Purkyne cells", "Purkyne's cell", "Purkyne's cells", "Purkinji", "Purkinji cell", "Purkinji cells", "Purkinji's cell", "Purkinji's cells", "Purkinje neuron", "Purkinje neurons", "cerebellar Purkinje cell", "cerebellar Purkinje cells"]
+    tier: 1
+    names:
+      fr: ["Cellule de Purkinje", "Cellules de Purkinje", "neurone de Purkinje", "neurones de Purkinje"]
+      de: ["Purkinje-Zelle", "Purkinje-Zellen", "Purkinje-Neurone"]
+    note:
+      en: "Output neurons of the cerebellar cortex; Purkyně's fibres in the heart count separately."
+      fr: "Neurones de sortie du cortex cérébelleux ; les fibres de Purkinje du cœur comptent à part."
+      de: "Ausgangsneurone der Kleinhirnrinde; die Purkinje-Fasern des Herzens zählen extra."
+  # CL:0002573 (Theodor Schwann)
+  - canonical: "Schwann cell"
+    aliases: ["Schwann cells", "Schwann", "Schwann's cell", "Schwann's cells", "Schwan", "Schwan cell", "Schwan cells", "Schwan's cell", "Schwan's cells", "myelinating Schwann cell", "myelinating Schwann cells", "non-myelinating Schwann cell", "non-myelinating Schwann cells", "terminal Schwann cell", "terminal Schwann cells"]
+    tier: 1
+    names:
+      fr: ["Cellule de Schwann", "Cellules de Schwann"]
+      de: ["Schwann-Zelle", "Schwann-Zellen"]
+    note:
+      en: "The myelinating glia of peripheral nerves."
+      fr: "Les cellules gliales myélinisantes des nerfs périphériques."
+      de: "Die myelinbildenden Gliazellen der peripheren Nerven."
+  # CL:0000178 (Franz Leydig)
+  - canonical: "Leydig cell"
+    aliases: ["Leydig cells", "Leydig", "Leydig's cell", "Leydig's cells", "Leidig", "Leidig cell", "Leidig cells", "Leidig's cell", "Leidig's cells", "interstitial cell of Leydig", "interstitial cells of Leydig"]
+    tier: 1
+    names:
+      fr: ["Cellule de Leydig", "Cellules de Leydig", "cellule interstitielle de Leydig", "cellules interstitielles de Leydig"]
+      de: ["Leydig-Zelle", "Leydig-Zellen", "Leydig-Zwischenzelle", "Leydig-Zwischenzellen"]
+    note:
+      en: "Make testosterone between the seminiferous tubules."
+      fr: "Produisent la testostérone entre les tubes séminifères."
+      de: "Bilden Testosteron zwischen den Hodenkanälchen."
+  # CL:0000216 (Enrico Sertoli)
+  - canonical: "Sertoli cell"
+    aliases: ["Sertoli cells", "Sertoli", "Sertoli's cell", "Sertoli's cells"]
+    tier: 1
+    names:
+      fr: ["Cellule de Sertoli", "Cellules de Sertoli"]
+      de: ["Sertoli-Zelle", "Sertoli-Zellen"]
+    note:
+      en: "Nurse cells of the seminiferous tubules that support developing sperm."
+      fr: "Cellules nourricières des tubes séminifères, qui soutiennent les spermatozoïdes en formation."
+      de: "Ammenzellen der Hodenkanälchen, die die reifenden Spermien versorgen."
+  # CL:0000091 (Karl Wilhelm von Kupffer)
+  - canonical: "Kupffer cell"
+    aliases: ["Kupffer cells", "Kupffer", "Kupffer's cell", "Kupffer's cells", "Kupfer", "Kupfer cell", "Kupfer cells", "Kupfer's cell", "Kupfer's cells", "Kuppfer", "Kuppfer cell", "Kuppfer cells", "Kuppfer's cell", "Kuppfer's cells", "von Kupffer", "von Kupffer cell", "von Kupffer cells", "von Kupffer's cell", "von Kupffer's cells", "stellate cell of von Kupffer"]
+    tier: 1
+    names:
+      fr: ["Cellule de Kupffer", "Cellules de Kupffer"]
+      de: ["Kupffer-Zelle", "Kupffer-Zellen", "Kupffer-Sternzelle", "Kupffer-Sternzellen", "Kupffersche Sternzelle", "Kupffersche Sternzellen"]
+    note:
+      en: "Liver macrophages lining the sinusoids."
+      fr: "Macrophages du foie qui tapissent les sinusoïdes."
+      de: "Lebermakrophagen, die die Sinusoide auskleiden."
+  # CL:0000453 (Paul Langerhans)
+  - canonical: "Langerhans cell"
+    aliases: ["Langerhans cells", "Langerhans", "Langerhan", "Langerhan cell", "Langerhan cells"]
+    tier: 1
+    names:
+      fr: ["Cellule de Langerhans", "Cellules de Langerhans"]
+      de: ["Langerhans-Zelle", "Langerhans-Zellen"]
+    note:
+      en: "Antigen-presenting cells of the epidermis; the islets of Langerhans don't count."
+      fr: "Cellules présentatrices d'antigène de l'épiderme ; les îlots de Langerhans ne comptent pas."
+      de: "Antigenpräsentierende Zellen der Epidermis; die Langerhans-Inseln zählen nicht."
+  # CL:0000510 (Joseph Paneth)
+  - canonical: "Paneth cell"
+    aliases: ["Paneth cells", "Paneth", "Paneth's cell", "Paneth's cells"]
+    tier: 1
+    names:
+      fr: ["Cellule de Paneth", "Cellules de Paneth"]
+      de: ["Paneth-Zelle", "Paneth-Zellen", "Paneth-Körnerzelle", "Paneth-Koernerzelle", "Paneth-Körnerzellen", "Paneth-Koernerzellen"]
+    note:
+      en: "Antimicrobial cells at the base of small-intestinal crypts."
+      fr: "Cellules antimicrobiennes au fond des cryptes de l'intestin grêle."
+      de: "Antimikrobielle Zellen am Grund der Dünndarmkrypten."
+  # --- Tier 2: solid histology and pathology knowledge ---
+  # CL:0000242 (Friedrich Sigmund Merkel)
+  - canonical: "Merkel cell"
+    aliases: ["Merkel cells", "Merkel", "Merkel's cell", "Merkel's cells", "Merkel–Ranvier cell", "Merkel–Ranvier cells"]
+    tier: 2
+    names:
+      fr: ["Cellule de Merkel", "Cellules de Merkel"]
+      de: ["Merkel-Zelle", "Merkel-Zellen", "Merkel-Tastzelle", "Merkel-Tastzellen"]
+    note:
+      en: "Touch-sensing cells of the epidermis, and the origin of Merkel cell carcinoma."
+      fr: "Cellules du toucher de l'épiderme, à l'origine du carcinome à cellules de Merkel."
+      de: "Tastzellen der Epidermis und Ursprung des Merkelzellkarzinoms."
+  # CL:0008049 (Volodymyr Betz)
+  - canonical: "Betz cell"
+    aliases: ["Betz cells", "Betz", "Betz's cell", "Betz's cells", "pyramidal cell of Betz", "Betz neuron", "Betz neurons"]
+    tier: 2
+    names:
+      fr: ["Cellule de Betz", "Cellules de Betz", "cellule pyramidale de Betz", "cellules pyramidales de Betz"]
+      de: ["Betz-Zelle", "Betz-Zellen", "Betz-Riesenzelle", "Betz-Riesenzellen", "Betzsche Riesenzelle", "Betzsche Riesenzellen"]
+    note:
+      en: "Giant layer-5 pyramidal neurons of the primary motor cortex."
+      fr: "Neurones pyramidaux géants de la couche 5 du cortex moteur primaire."
+      de: "Riesige Pyramidenneurone der Schicht 5 im primären motorischen Kortex."
+  # CL:0000636 (Heinrich Müller)
+  - canonical: "Müller glia"
+    aliases: ["Müller", "Müller cell", "Müller cells", "Müller's cell", "Müller's cells", "Mueller", "Mueller cell", "Mueller cells", "Mueller's cell", "Mueller's cells", "Mueller glia", "Müller glial cell", "Müller glial cells", "Mueller glial cell", "Mueller glial cells"]
+    tier: 2
+    names:
+      fr: ["Glie de Müller", "cellule de Müller", "cellules de Müller", "cellule gliale de Müller", "cellules gliales de Müller"]
+      de: ["Müller-Glia", "Müller-Zelle", "Mueller-Zelle", "Müller-Zellen", "Mueller-Zellen", "Müller-Gliazelle", "Mueller-Gliazelle", "Müller-Gliazellen", "Mueller-Gliazellen"]
+    note:
+      en: "Radial glia spanning the whole retina, after Heinrich Müller."
+      fr: "Glie radiaire qui traverse toute la rétine, d'après Heinrich Müller."
+      de: "Radiale Glia, die die ganze Netzhaut durchspannt, nach Heinrich Müller."
+  # CL:0000644 (Gottlieb Heinrich Bergmann)
+  - canonical: "Bergmann glia"
+    aliases: ["Bergmann", "Bergmann cell", "Bergmann cells", "Bergmann's cell", "Bergmann's cells", "Bergman", "Bergman cell", "Bergman cells", "Bergman's cell", "Bergman's cells", "Bergmann glial cell", "Bergmann glial cells", "Bergmann astrocyte", "Bergmann astrocytes"]
+    tier: 2
+    names:
+      fr: ["Glie de Bergmann", "cellule de Bergmann", "cellules de Bergmann", "cellule gliale de Bergmann", "cellules gliales de Bergmann"]
+      de: ["Bergmann-Glia", "Bergmann-Zelle", "Bergmann-Zellen", "Bergmann-Gliazelle", "Bergmann-Gliazellen"]
+    note:
+      en: "Radial astrocytes of the cerebellum that guide migrating granule cells."
+      fr: "Astrocytes radiaires du cervelet qui guident la migration des cellules en grain."
+      de: "Radiale Astrozyten des Kleinhirns, die wandernde Körnerzellen leiten."
+  # CL:0000119 (Camillo Golgi)
+  - canonical: "Golgi cell"
+    aliases: ["Golgi cells", "Golgi's cell", "Golgi's cells", "cerebellar Golgi cell", "cerebellar Golgi cells", "Golgi neuron", "Golgi neurons"]
+    tier: 2
+    names:
+      fr: ["Cellule de Golgi", "Cellules de Golgi"]
+      de: ["Golgi-Zelle", "Golgi-Zellen"]
+    note:
+      en: "Inhibitory interneurons of the cerebellar granular layer."
+      fr: "Interneurones inhibiteurs de la couche granulaire du cervelet."
+      de: "Hemmende Interneurone der Körnerzellschicht des Kleinhirns."
+  # CL:0000695 (Santiago Ramón y Cajal, Gustaf Retzius)
+  - canonical: "Cajal–Retzius cell"
+    aliases: ["Cajal–Retzius cells", "Cajal–Retzius", "Cajal–Retzius neuron", "Cajal–Retzius neurons", "Retzius", "Retzius cell", "Retzius cells", "CR cell", "CR cells", "horizontal cell of Cajal"]
+    tier: 2
+    names:
+      fr: ["Cellule de Cajal-Retzius", "Cellules de Cajal-Retzius", "neurone de Cajal-Retzius", "neurones de Cajal-Retzius"]
+      de: ["Cajal-Retzius-Zelle", "Cajal-Retzius-Zellen", "Cajal-Retzius-Neurone"]
+    note:
+      en: "Reelin-secreting neurons that pattern the developing cortex."
+      fr: "Neurones sécréteurs de reeline qui organisent le cortex en développement."
+      de: "Reelin-sezernierende Neurone, die den sich entwickelnden Kortex ordnen."
+  # CL:0002088 (Santiago Ramón y Cajal)
+  - canonical: "Interstitial cell of Cajal"
+    aliases: ["interstitial cells of Cajal", "ICC", "ICCs", "interstitial Cajal cell", "interstitial Cajal cells", "Cajal interstitial cell", "Cajal interstitial cells"]
+    tier: 2
+    names:
+      fr: ["Cellule interstitielle de Cajal", "Cellules interstitielles de Cajal", "CIC"]
+      de: ["Interstitielle Cajal-Zelle", "Interstitielle Cajal-Zellen", "interstitielle Zelle von Cajal"]
+    note:
+      en: "Pacemaker cells that drive the rhythmic contractions of the gut."
+      fr: "Cellules pacemaker qui rythment les contractions de l'intestin."
+      de: "Schrittmacherzellen, die die rhythmischen Darmkontraktionen antreiben."
+  # CL:0002068 Purkinje myocyte (Jan Evangelista Purkyně)
+  - canonical: "Purkinje fibre"
+    aliases: ["Purkinje fibres", "Purkinje fiber", "Purkinje fibers", "Purkinje myocyte", "Purkinje myocytes", "Purkinje fibre cell", "Purkinje fibre cells", "Purkinje fiber cell", "Purkinje fiber cells", "cardiac Purkinje cell", "cardiac Purkinje cells", "Purkinje muscle cell", "Purkinje muscle cells"]
+    tier: 2
+    names:
+      fr: ["Fibre de Purkinje", "Fibres de Purkinje", "myocyte de Purkinje", "myocytes de Purkinje", "cellule de Purkinje cardiaque", "cellules de Purkinje cardiaque"]
+      de: ["Purkinje-Faser", "Purkinje-Fasern", "Purkinje-Myozyt", "Purkinje-Myozyten"]
+    note:
+      en: "Fast-conducting cardiomyocytes of the heart's conduction system."
+      fr: "Cardiomyocytes à conduction rapide du système de conduction cardiaque."
+      de: "Schnell leitende Herzmuskelzellen des Erregungsleitungssystems."
+  # CL:0000158 club cell, exact synonym (Max Clara)
+  - canonical: "Clara cell"
+    aliases: ["Clara cells", "Clara", "Clara's cell", "Clara's cells"]
+    tier: 2
+    names:
+      fr: ["Cellule de Clara", "Cellules de Clara"]
+      de: ["Clara-Zelle", "Clara-Zellen"]
+    note:
+      en: "Renamed 'club cell' from 2013: Max Clara, an active Nazi Party member, described them in 1937 using tissue from prisoners executed by the Nazi regime (Winkelmann & Noack 2010)."
+      fr: "Rebaptisées « cellules club » à partir de 2013 : Max Clara, membre actif du parti nazi, les a décrites en 1937 à partir de tissus de prisonniers exécutés par le régime nazi (Winkelmann & Noack 2010)."
+      de: "Seit 2013 „Club-Zellen“ genannt: Max Clara, aktives NSDAP-Mitglied, beschrieb sie 1937 an Gewebe von Gefangenen, die das NS-Regime hingerichtet hatte (Winkelmann & Noack 2010)."
+  # NCIT:C12660 (Dorothy Reed, Carl Sternberg)
+  - canonical: "Reed–Sternberg cell"
+    aliases: ["Reed–Sternberg cells", "Reed–Sternberg", "Sternberg–Reed cell", "Sternberg–Reed cells", "Reed", "Sternberg", "RS cell", "RS cells", "HRS cell", "HRS cells", "Hodgkin and Reed–Sternberg cell", "Hodgkin and Reed–Sternberg cells"]
+    tier: 2
+    names:
+      fr: ["Cellule de Reed-Sternberg", "Cellules de Reed-Sternberg", "cellule de Sternberg", "cellules de Sternberg"]
+      de: ["Reed-Sternberg-Zelle", "Reed-Sternberg-Zellen", "Sternberg-Reed-Zelle", "Sternberg-Reed-Zellen", "Sternberg-Riesenzelle", "Sternberg-Riesenzellen"]
+    note:
+      en: "Large, often binucleated, B-cell-derived tumour cells of classic Hodgkin lymphoma."
+      fr: "Grandes cellules tumorales souvent binucléées, issues de lymphocytes B, du lymphome de Hodgkin classique."
+      de: "Große, oft zweikernige Tumorzellen aus B-Zellen beim klassischen Hodgkin-Lymphom."
+  # NCIT:C12562 (Theodor Langhans)
+  - canonical: "Langhans giant cell"
+    aliases: ["Langhans giant cells", "Langhans", "Langhans cell", "Langhans cells", "Langhans-type giant cell", "Langhans-type giant cells", "Langerhans giant cell", "Langerhans giant cells"]
+    tier: 2
+    names:
+      fr: ["Cellule géante de Langhans", "Cellules géantes de Langhans", "cellule de Langhans", "cellules de Langhans", "cellule géante de Langerhans", "cellules géantes de Langerhans"]
+      de: ["Langhans-Riesenzelle", "Langhans-Riesenzellen", "Langhans-Zelle", "Langhans-Zellen", "Langerhans-Riesenzelle", "Langerhans-Riesenzellen"]
+    note:
+      en: "Fused macrophages with a horseshoe of nuclei in tuberculous granulomas; 'Langerhans giant cell' is a classic mix-up, accepted."
+      fr: "Macrophages fusionnés aux noyaux en fer à cheval, dans les granulomes tuberculeux ; « cellule géante de Langerhans » est une confusion classique, acceptée."
+      de: "Verschmolzene Makrophagen mit hufeisenförmig angeordneten Kernen in tuberkulösen Granulomen; „Langerhans-Riesenzelle“ ist eine klassische Verwechslung und zählt auch."
+  # --- Tier 3: specialist eponyms (neuroscience, inner ear, endocrine, non-human, pathology) ---
+  # CL:0000632 hepatic stellate cell, exact synonym (Toshio Ito)
+  - canonical: "Ito cell"
+    aliases: ["Ito cells", "Ito", "Ito's cell", "Ito's cells"]
+    tier: 3
+    names:
+      fr: ["Cellule d'Ito", "Cellules d'Ito"]
+      de: ["Ito-Zelle", "Ito-Zellen"]
+    note:
+      en: "Hepatic stellate cells: they store vitamin A and drive liver fibrosis."
+      fr: "Les cellules étoilées du foie : elles stockent la vitamine A et entraînent la fibrose hépatique."
+      de: "Hepatische Sternzellen: Sie speichern Vitamin A und treiben die Leberfibrose an."
+  # NCIT:C33463 (Birdsey Renshaw)
+  - canonical: "Renshaw cell"
+    aliases: ["Renshaw cells", "Renshaw", "Renshaw's cell", "Renshaw's cells"]
+    tier: 3
+    names:
+      fr: ["Cellule de Renshaw", "Cellules de Renshaw"]
+      de: ["Renshaw-Zelle", "Renshaw-Zellen"]
+    note:
+      en: "Spinal interneurons that feed inhibition back onto motor neurons."
+      fr: "Interneurones spinaux qui renvoient une inhibition sur les motoneurones."
+      de: "Rückenmarksinterneurone, die Motoneurone rückwirkend hemmen."
+  # CL:4023076 Martinotti neuron (Carlo Martinotti, 1889, a student of Camillo Golgi)
+  - canonical: "Martinotti cell"
+    aliases: ["Martinotti cells", "Martinotti", "Martinotti's cell", "Martinotti's cells", "Martinotti neuron", "Martinotti neurons"]
+    tier: 3
+    names:
+      fr: ["Cellule de Martinotti", "Cellules de Martinotti"]
+      de: ["Martinotti-Zelle", "Martinotti-Zellen"]
+    note:
+      en: "SST+ cortical interneurons whose axons climb to layer 1."
+      fr: "Interneurones corticaux SST+ dont l'axone monte jusqu'à la couche 1."
+      de: "SST+ kortikale Interneurone, deren Axone bis in Schicht 1 aufsteigen."
+  # CL:0011006 (Ernesto Lugaro)
+  - canonical: "Lugaro cell"
+    aliases: ["Lugaro cells", "Lugaro", "Lugaro's cell", "Lugaro's cells"]
+    tier: 3
+    names:
+      fr: ["Cellule de Lugaro", "Cellules de Lugaro"]
+      de: ["Lugaro-Zelle", "Lugaro-Zellen"]
+    note:
+      en: "Inhibitory interneurons just below the cerebellar Purkinje cell layer."
+      fr: "Interneurones inhibiteurs juste sous la couche des cellules de Purkinje du cervelet."
+      de: "Hemmende Interneurone direkt unter der Purkinje-Zellschicht des Kleinhirns."
+  # CL:0000129 microglial cell, exact synonym (Pío del Río Hortega)
+  - canonical: "Hortega cell"
+    aliases: ["Hortega cells", "Hortega", "Hortega's cell", "Hortega's cells", "Río Hortega", "Río Hortega cell", "Río Hortega cells", "Río Hortega's cell", "Río Hortega's cells", "del Río Hortega", "del Río Hortega cell", "del Río Hortega cells", "del Río Hortega's cell", "del Río Hortega's cells"]
+    tier: 3
+    names:
+      fr: ["Cellule de Hortega", "Cellules de Hortega", "cellule de del Río Hortega", "cellules de del Río Hortega"]
+      de: ["Hortega-Zelle", "Hortega-Zellen"]
+    note:
+      en: "An old name for microglia, after Pío del Río Hortega."
+      fr: "Un ancien nom de la microglie, d'après Pío del Río Hortega."
+      de: "Ein alter Name für Mikroglia, nach Pío del Río Hortega."
+  # CL:0000633 (Victor Hensen)
+  - canonical: "Hensen cell"
+    aliases: ["Hensen cells", "Hensen", "Hensen's cell", "Hensen's cells", "cell of Hensen", "cells of Hensen"]
+    tier: 3
+    names:
+      fr: ["Cellule de Hensen", "Cellules de Hensen"]
+      de: ["Hensen-Zelle", "Hensen-Zellen", "Hensen-Stützzelle", "Hensen-Stuetzzelle", "Hensen-Stützzellen", "Hensen-Stuetzzellen"]
+    note:
+      en: "Tall supporting cells at the outer edge of the organ of Corti."
+      fr: "Hautes cellules de soutien au bord externe de l'organe de Corti."
+      de: "Hohe Stützzellen am äußeren Rand des Corti-Organs."
+  # CL:0000635 (Otto Deiters)
+  - canonical: "Deiters cell"
+    aliases: ["Deiters cells", "Deiters", "Deiter", "Deiter cell", "Deiter cells"]
+    tier: 3
+    names:
+      fr: ["Cellule de Deiters", "Cellules de Deiters"]
+      de: ["Deiters-Zelle", "Deiters-Zellen", "Deiters-Stützzelle", "Deiters-Stuetzzelle", "Deiters-Stützzellen", "Deiters-Stuetzzellen"]
+    note:
+      en: "Supporting cells that cradle the outer hair cells of the cochlea."
+      fr: "Cellules de soutien qui portent les cellules ciliées externes de la cochlée."
+      de: "Stützzellen, die die äußeren Haarzellen der Cochlea tragen."
+  # CL:0000634 (Friedrich Matthias Claudius)
+  - canonical: "Claudius cell"
+    aliases: ["Claudius cells", "Claudius", "cell of Claudius", "cells of Claudius"]
+    tier: 3
+    names:
+      fr: ["Cellule de Claudius", "Cellules de Claudius"]
+      de: ["Claudius-Zelle", "Claudius-Zellen"]
+    note:
+      en: "Supporting cells lining the floor of the cochlear duct, beyond the Hensen cells."
+      fr: "Cellules de soutien qui tapissent le plancher du canal cochléaire, au-delà des cellules de Hensen."
+      de: "Stützzellen am Boden des Ductus cochlearis, jenseits der Hensen-Zellen."
+  # CL:0002084 (Arthur Böttcher)
+  - canonical: "Böttcher cell"
+    aliases: ["Böttcher cells", "Böttcher", "Böttcher's cell", "Böttcher's cells", "Boettcher", "Boettcher cell", "Boettcher cells", "Boettcher's cell", "Boettcher's cells"]
+    tier: 3
+    names:
+      fr: ["Cellule de Böttcher", "Cellules de Böttcher"]
+      de: ["Böttcher-Zelle", "Boettcher-Zelle", "Böttcher-Zellen", "Boettcher-Zellen"]
+    note:
+      en: "Cells beneath the Claudius cells, only in the basal turn of the cochlea."
+      fr: "Cellules sous les cellules de Claudius, seulement dans le tour basal de la cochlée."
+      de: "Zellen unter den Claudius-Zellen, nur in der basalen Windung der Cochlea."
+  # CL:1000191 pillar cell, exact synonyms 'pillar cell of Corti', 'rod cell of Corti' (Alfonso Corti)
+  - canonical: "Pillar cell of Corti"
+    aliases: ["pillar cells of Corti", "rod cell of Corti", "rod cells of Corti", "rods of Corti", "pillars of Corti", "Corti rod", "Corti pillar cell", "Corti pillar cells"]
+    tier: 3
+    names:
+      fr: ["Cellule pilier de Corti", "Cellules piliers de Corti", "pilier de Corti", "piliers de Corti"]
+      de: ["Corti-Pfeilerzelle", "Corti-Pfeilerzellen", "Corti-Pfeiler", "Pfeilerzelle des Corti-Organs"]
+    note:
+      en: "Stiff inner and outer pillar cells that frame the tunnel of Corti."
+      fr: "Cellules piliers internes et externes, rigides, qui encadrent le tunnel de Corti."
+      de: "Steife innere und äußere Pfeilerzellen, die den Corti-Tunnel einrahmen."
+  # CL:0000577 type EC enteroendocrine cell, exact synonym (Nikolai Kulchitsky)
+  - canonical: "Kulchitsky cell"
+    aliases: ["Kulchitsky cells", "Kulchitsky", "Kulchitsky's cell", "Kulchitsky's cells", "Kultschitzky", "Kultschitzky cell", "Kultschitzky cells", "Kultschitzky's cell", "Kultschitzky's cells", "Kulchitski", "Kulchitski cell", "Kulchitski cells", "Kulchitski's cell", "Kulchitski's cells", "Kulchitzky", "Kulchitzky cell", "Kulchitzky cells", "Kulchitzky's cell", "Kulchitzky's cells", "Kultschitsky", "Kultschitsky cell", "Kultschitsky cells", "Kultschitsky's cell", "Kultschitsky's cells"]
+    tier: 3
+    names:
+      fr: ["Cellule de Kulchitsky", "Cellules de Kulchitsky", "cellule de Kultschitzky", "cellules de Kultschitzky"]
+      de: ["Kultschitzky-Zelle", "Kultschitzky-Zellen", "Kulchitsky-Zelle", "Kulchitsky-Zellen"]
+    note:
+      en: "Enterochromaffin cells, the gut's main source of serotonin."
+      fr: "Les cellules entérochromaffines, principale source de sérotonine de l'intestin."
+      de: "Enterochromaffine Zellen, die Hauptquelle des Serotonins im Darm."
+  # CL:0002066 (Friedrich Feyrter)
+  - canonical: "Feyrter cell"
+    aliases: ["Feyrter cells", "Feyrter", "Feyrter's cell", "Feyrter's cells"]
+    tier: 3
+    names:
+      fr: ["Cellule de Feyrter", "Cellules de Feyrter"]
+      de: ["Feyrter-Zelle", "Feyrter-Zellen"]
+    note:
+      en: "Pulmonary neuroendocrine cells of the airway epithelium."
+      fr: "Cellules neuroendocrines pulmonaires de l'épithélium des voies aériennes."
+      de: "Pulmonale neuroendokrine Zellen des Atemwegsepithels."
+  # CL:0002200 oxyphil cell of thyroid, exact synonyms 'Hurthle cells', 'Askanazy cells' (Karl Hürthle, Max Askanazy)
+  - canonical: "Hürthle cell"
+    aliases: ["Hürthle cells", "Hürthle", "Hürthle's cell", "Hürthle's cells", "Huerthle", "Huerthle cell", "Huerthle cells", "Huerthle's cell", "Huerthle's cells", "Hurtle", "Hurtle cell", "Hurtle cells", "Hurtle's cell", "Hurtle's cells", "Askanazy", "Askanazy cell", "Askanazy cells", "Askanazy's cell", "Askanazy's cells"]
+    tier: 3
+    names:
+      fr: ["Cellule de Hürthle", "Cellules de Hürthle", "cellule d'Askanazy", "cellules d'Askanazy"]
+      de: ["Hürthle-Zelle", "Huerthle-Zelle", "Hürthle-Zellen", "Huerthle-Zellen", "Askanazy-Zelle", "Askanazy-Zellen"]
+    note:
+      en: "A misnomer: Askanazy described these oncocytic cells, and WHO 2022 now calls them 'oncocytic'."
+      fr: "Un nom erroné : c'est Askanazy qui a décrit ces cellules oncocytaires, et l'OMS 2022 dit désormais « oncocytaires »."
+      de: "Eine Fehlbenennung: Askanazy beschrieb diese onkozytären Zellen, und die WHO 2022 nennt sie jetzt „onkozytär“."
+  # CL:2000056 (Theodor Meynert)
+  - canonical: "Meynert cell"
+    aliases: ["Meynert cells", "Meynert", "Meynert's cell", "Meynert's cells", "solitary cell of Meynert", "solitary cells of Meynert"]
+    tier: 3
+    names:
+      fr: ["Cellule de Meynert", "Cellules de Meynert", "cellule solitaire de Meynert", "cellules solitaires de Meynert"]
+      de: ["Meynert-Zelle", "Meynert-Zellen"]
+    note:
+      en: "Large solitary pyramidal neurons deep (layers 5–6) in the primary visual cortex."
+      fr: "Grands neurones pyramidaux solitaires, en profondeur (couches 5–6) dans le cortex visuel primaire."
+      de: "Große solitäre Pyramidenneurone tief (Schichten 5–6) im primären visuellen Kortex."
+  # CL:4030039 (Constantin von Economo)
+  - canonical: "von Economo neuron"
+    aliases: ["von Economo neurons", "von Economo", "Economo", "Economo neuron", "Economo neurons", "von Economo cell", "von Economo cells", "VEN", "VENs"]
+    tier: 3
+    names:
+      fr: ["Neurone de von Economo", "Neurones de von Economo", "cellule de von Economo", "cellules de von Economo"]
+      de: ["Von-Economo-Neuron", "Von-Economo-Neurone", "Von-Economo-Zelle", "Von-Economo-Zellen"]
+    note:
+      en: "Large spindle-shaped neurons of the anterior cingulate and frontoinsular cortex."
+      fr: "Grands neurones fusiformes du cortex cingulaire antérieur et fronto-insulaire."
+      de: "Große spindelförmige Neurone im vorderen Gyrus cinguli und im frontoinsulären Kortex."
+  # CL:0000669 pericyte, exact synonym 'cell of Rouget' (Charles-Marie Benjamin Rouget)
+  - canonical: "Rouget cell"
+    aliases: ["Rouget cells", "Rouget", "Rouget's cell", "Rouget's cells", "cell of Rouget", "cells of Rouget", "pericyte of Rouget"]
+    tier: 3
+    names:
+      fr: ["Cellule de Rouget", "Cellules de Rouget"]
+      de: ["Rouget-Zelle", "Rouget-Zellen"]
+    note:
+      en: "The original name for pericytes."
+      fr: "Le nom d'origine des péricytes."
+      de: "Der ursprüngliche Name der Perizyten."
+  # CL:4042004 choroid epiplexus macrophage, exact synonym (Walther Kolmer)
+  - canonical: "Kolmer cell"
+    aliases: ["Kolmer cells", "Kolmer", "Kolmer's cell", "Kolmer's cells"]
+    tier: 3
+    names:
+      fr: ["Cellule de Kolmer", "Cellules de Kolmer"]
+      de: ["Kolmer-Zelle", "Kolmer-Zellen"]
+    note:
+      en: "Epiplexus macrophages sitting on the choroid plexus."
+      fr: "Macrophages épiplexuels posés sur les plexus choroïdes."
+      de: "Epiplexus-Makrophagen auf dem Plexus choroideus."
+  # CL:0002173 extraglomerular mesangial cell, exact synonym (Norbert Goormaghtigh)
+  - canonical: "Goormaghtigh cell"
+    aliases: ["Goormaghtigh cells", "Goormaghtigh", "Goormaghtigh's cell", "Goormaghtigh's cells", "Goormaghtig", "Goormaghtig cell", "Goormaghtig cells", "Goormaghtig's cell", "Goormaghtig's cells"]
+    tier: 3
+    names:
+      fr: ["Cellule de Goormaghtigh", "Cellules de Goormaghtigh"]
+      de: ["Goormaghtigh-Zelle", "Goormaghtigh-Zellen"]
+    note:
+      en: "Extraglomerular mesangial (lacis) cells of the juxtaglomerular apparatus."
+      fr: "Cellules mésangiales extraglomérulaires (cellules du lacis) de l'appareil juxtaglomérulaire."
+      de: "Extraglomeruläre Mesangiumzellen (Lacis-Zellen) des juxtaglomerulären Apparats."
+  # CL:0000207 olfactory receptor cell, exact synonym (Max Schultze)
+  - canonical: "Schultze cell"
+    aliases: ["Schultze cells", "Schultze", "Schultze's cell", "Schultze's cells", "Schulze", "Schulze cell", "Schulze cells", "Schulze's cell", "Schulze's cells"]
+    tier: 3
+    names:
+      fr: ["Cellule de Schultze", "Cellules de Schultze"]
+      de: ["Schultze-Zelle", "Schultze-Zellen"]
+    note:
+      en: "Olfactory receptor neurons, after Max Schultze."
+      fr: "Les neurones récepteurs olfactifs, d'après Max Schultze."
+      de: "Riechsinneszellen, nach Max Schultze."
+  # CL:0020052, CL:0020053 (stubby and spiny Dogiel type I; Alexander Dogiel)
+  - canonical: "Dogiel type I neuron"
+    aliases: ["Dogiel type I neurons", "Dogiel type I", "Dogiel I neuron", "Dogiel I neurons", "Dogiel type 1 neuron", "Dogiel type 1 neurons", "Dogiel type 1", "Dogiel I", "Dogiel type I cell", "Dogiel type I cells"]
+    tier: 3
+    names:
+      fr: ["Neurone de Dogiel de type I", "Neurones de Dogiel de type I", "cellule de Dogiel de type I", "cellules de Dogiel de type I"]
+      de: ["Dogiel-Typ-I-Neuron", "Dogiel-Typ-I-Neurone", "Dogiel-Typ-I-Zelle", "Dogiel-Typ-I-Zellen"]
+    note:
+      en: "Enteric neurons with many short dendrites and one long axon."
+      fr: "Neurones entériques aux nombreuses dendrites courtes et à un seul long axone."
+      de: "Enterische Neurone mit vielen kurzen Dendriten und einem langen Axon."
+  # CL:0020045 (Alexander Dogiel)
+  - canonical: "Dogiel type II neuron"
+    aliases: ["Dogiel type II neurons", "Dogiel type II", "Dogiel II neuron", "Dogiel II neurons", "Dogiel type 2 neuron", "Dogiel type 2 neurons", "Dogiel type 2", "Dogiel II", "Dogiel type II cell", "Dogiel type II cells"]
+    tier: 3
+    names:
+      fr: ["Neurone de Dogiel de type II", "Neurones de Dogiel de type II", "cellule de Dogiel de type II", "cellules de Dogiel de type II"]
+      de: ["Dogiel-Typ-II-Neuron", "Dogiel-Typ-II-Neurone", "Dogiel-Typ-II-Zelle", "Dogiel-Typ-II-Zellen"]
+    note:
+      en: "Smooth, multiaxonal enteric neurons: the gut's own sensory neurons."
+      fr: "Neurones entériques lisses et multiaxonaux : les neurones sensoriels propres à l'intestin."
+      de: "Glatte, multiaxonale enterische Neurone: die eigenen Sinnesneurone des Darms."
+  # CL:0002080 pancreatic centro-acinar cell, exact synonym (Paul Langerhans)
+  - canonical: "Centroacinar cell of Langerhans"
+    aliases: ["centroacinar cells of Langerhans"]
+    tier: 3
+    names:
+      fr: ["Cellule centroacineuse de Langerhans", "Cellules centroacineuses de Langerhans"]
+      de: ["Zentroazinäre Zelle von Langerhans", "Zentroazinaere Zelle von Langerhans", "zentroazinäre Zellen von Langerhans", "zentroazinaere Zellen von Langerhans"]
+    note:
+      en: "Pale duct cells capping the pancreatic acini, also described by Paul Langerhans."
+      fr: "Cellules canalaires pâles qui coiffent les acini pancréatiques, décrites aussi par Paul Langerhans."
+      de: "Blasse Gangzellen, die den Pankreasazini aufsitzen, ebenfalls von Paul Langerhans beschrieben."
+  # CL:0000246 Mauthner neuron (Ludwig Mauthner); fish and amphibians
+  - canonical: "Mauthner cell"
+    aliases: ["Mauthner cells", "Mauthner", "Mauthner's cell", "Mauthner's cells", "Mauthner neuron", "Mauthner neurons"]
+    tier: 3
+    names:
+      fr: ["Cellule de Mauthner", "Cellules de Mauthner", "neurone de Mauthner", "neurones de Mauthner"]
+      de: ["Mauthner-Zelle", "Mauthner-Zellen", "Mauthner-Neurone"]
+    note:
+      en: "A giant hindbrain neuron pair that triggers the escape reflex of fish and amphibians."
+      fr: "Une paire de neurones géants du rhombencéphale qui déclenche le réflexe de fuite des poissons et des amphibiens."
+      de: "Ein riesiges Neuronenpaar im Rautenhirn, das den Fluchtreflex von Fischen und Amphibien auslöst."
+  # CL:0000247 (Josef Victor Rohon, John Beard); fish and amphibian embryos
+  - canonical: "Rohon–Beard neuron"
+    aliases: ["Rohon–Beard neurons", "Rohon–Beard", "Rohon–Beard cell", "Rohon–Beard cells"]
+    tier: 3
+    names:
+      fr: ["Neurone de Rohon-Beard", "Neurones de Rohon-Beard", "cellule de Rohon-Beard", "cellules de Rohon-Beard"]
+      de: ["Rohon-Beard-Neuron", "Rohon-Beard-Neurone", "Rohon-Beard-Zelle", "Rohon-Beard-Zellen"]
+    note:
+      en: "Early sensory neurons of fish and amphibian embryos."
+      fr: "Neurones sensoriels précoces des embryons de poissons et d'amphibiens."
+      de: "Frühe sensorische Neurone von Fisch- und Amphibienembryonen."
+  # CL:0000673 (Frederick C. Kenyon); insects
+  - canonical: "Kenyon cell"
+    aliases: ["Kenyon cells", "Kenyon", "Kenyon's cell", "Kenyon's cells", "Kenyon neuron", "Kenyon neurons"]
+    tier: 3
+    names:
+      fr: ["Cellule de Kenyon", "Cellules de Kenyon"]
+      de: ["Kenyon-Zelle", "Kenyon-Zellen"]
+    note:
+      en: "Intrinsic neurons of the insect mushroom body, central to olfactory learning."
+      fr: "Neurones intrinsèques des corps pédonculés des insectes, au cœur de l'apprentissage olfactif."
+      de: "Intrinsische Neurone der Pilzkörper von Insekten, zentral für olfaktorisches Lernen."
+  # CL:0005007 (Walther Kolmer, Erik Agduhr); exact synonyms 'Kolmer-Agduhr cell', 'KA cell'
+  - canonical: "Kolmer–Agduhr neuron"
+    aliases: ["Kolmer–Agduhr neurons", "Kolmer–Agduhr", "Kolmer–Agduhr cell", "Kolmer–Agduhr cells", "KA cell", "KA cells", "KA neuron", "KA neurons", "Agduhr", "Agduhr cell", "Agduhr cells"]
+    tier: 3
+    names:
+      fr: ["Neurone de Kolmer-Agduhr", "Neurones de Kolmer-Agduhr", "cellule de Kolmer-Agduhr", "cellules de Kolmer-Agduhr"]
+      de: ["Kolmer-Agduhr-Neuron", "Kolmer-Agduhr-Neurone", "Kolmer-Agduhr-Zelle", "Kolmer-Agduhr-Zellen"]
+    note:
+      en: "Spinal neurons that contact the cerebrospinal fluid, in fish and other vertebrates."
+      fr: "Neurones spinaux en contact avec le liquide cérébrospinal, chez les poissons et d'autres vertébrés."
+      de: "Rückenmarksneurone mit Kontakt zum Liquor, bei Fischen und anderen Wirbeltieren."
+  # CL:0000718 compound eye cone cell, exact synonym (Carl Semper); insects
+  - canonical: "Semper cell"
+    aliases: ["Semper cells", "Semper", "Semper's cell", "Semper's cells"]
+    tier: 3
+    names:
+      fr: ["Cellule de Semper", "Cellules de Semper"]
+      de: ["Semper-Zelle", "Semper-Zellen"]
+    note:
+      en: "Cells that secrete the crystalline cone of the insect compound eye."
+      fr: "Cellules qui sécrètent le cône cristallin de l'œil composé des insectes."
+      de: "Zellen, die den Kristallkegel des Facettenauges von Insekten abscheiden."
+  # CL:3000001 (J. Isfred I. Hofbauer)
+  - canonical: "Hofbauer cell"
+    aliases: ["Hofbauer cells", "Hofbauer", "Hofbauer's cell", "Hofbauer's cells"]
+    tier: 3
+    names:
+      fr: ["Cellule de Hofbauer", "Cellules de Hofbauer"]
+      de: ["Hofbauer-Zelle", "Hofbauer-Zellen"]
+    note:
+      en: "Fetal macrophages of the placental villi."
+      fr: "Macrophages fœtaux des villosités placentaires."
+      de: "Fetale Makrophagen der Plazentazotten."
+  # NCIT:C37021 (Thomas Hodgkin)
+  - canonical: "Hodgkin cell"
+    aliases: ["Hodgkin cells", "Hodgkin's cell", "Hodgkin's cells", "mononuclear Hodgkin cell", "mononuclear Hodgkin cells"]
+    tier: 3
+    names:
+      fr: ["Cellule de Hodgkin", "Cellules de Hodgkin"]
+      de: ["Hodgkin-Zelle", "Hodgkin-Zellen"]
+    note:
+      en: "The mononuclear partner of the Reed–Sternberg cell in classic Hodgkin lymphoma."
+      fr: "Le partenaire mononucléé de la cellule de Reed-Sternberg dans le lymphome de Hodgkin classique."
+      de: "Der einkernige Partner der Reed-Sternberg-Zelle beim klassischen Hodgkin-Lymphom."
+  # NCIT:C36732 (Karl Touton)
+  - canonical: "Touton giant cell"
+    aliases: ["Touton giant cells", "Touton", "Touton cell", "Touton cells", "Touton's cell", "Touton's cells"]
+    tier: 3
+    names:
+      fr: ["Cellule géante de Touton", "Cellules géantes de Touton", "cellule de Touton", "cellules de Touton"]
+      de: ["Touton-Riesenzelle", "Touton-Riesenzellen", "Touton-Zelle", "Touton-Zellen"]
+    note:
+      en: "Foamy multinucleated cells with a wreath of nuclei, in xanthomas and xanthogranulomas."
+      fr: "Cellules spumeuses multinucléées à couronne de noyaux, dans les xanthomes et les xanthogranulomes."
+      de: "Schaumige mehrkernige Zellen mit Kernkranz, in Xanthomen und Xanthogranulomen."
+  # NCIT:C36731 (Philippe Gaucher)
+  - canonical: "Gaucher cell"
+    aliases: ["Gaucher cells", "Gaucher's cell", "Gaucher's cells"]
+    tier: 3
+    names:
+      fr: ["Cellule de Gaucher", "Cellules de Gaucher"]
+      de: ["Gaucher-Zelle", "Gaucher-Zellen"]
+    note:
+      en: "Lipid-laden macrophages with 'crumpled tissue paper' cytoplasm, in Gaucher disease."
+      fr: "Macrophages chargés de lipides au cytoplasme en « papier froissé », dans la maladie de Gaucher."
+      de: "Lipidbeladene Makrophagen mit Zytoplasma wie „zerknittertes Seidenpapier“, beim Morbus Gaucher."
+  # NCIT:C36844 (Albert Niemann, Ludwig Pick)
+  - canonical: "Niemann–Pick cell"
+    aliases: ["Niemann–Pick cells"]
+    tier: 3
+    names:
+      fr: ["Cellule de Niemann-Pick", "Cellules de Niemann-Pick"]
+      de: ["Niemann-Pick-Zelle", "Niemann-Pick-Zellen"]
+    note:
+      en: "Foamy, lipid-laden macrophages of Niemann–Pick disease."
+      fr: "Macrophages spumeux chargés de lipides de la maladie de Niemann-Pick."
+      de: "Schaumige, lipidbeladene Makrophagen beim Morbus Niemann-Pick."
+  # NCIT:C37079 (Frederick Walker Mott)
+  - canonical: "Mott cell"
+    aliases: ["Mott cells", "Mott", "Mott's cell", "Mott's cells"]
+    tier: 3
+    names:
+      fr: ["Cellule de Mott", "Cellules de Mott"]
+      de: ["Mott-Zelle", "Mott-Zellen"]
+    note:
+      en: "Plasma cells stuffed with immunoglobulin globules (Russell bodies)."
+      fr: "Plasmocytes bourrés de globules d'immunoglobulines (corps de Russell)."
+      de: "Plasmazellen voller Immunglobulin-Kügelchen (Russell-Körperchen)."
+  # NCIT:C36722 (Albert Sézary)
+  - canonical: "Sézary cell"
+    aliases: ["Sézary cells", "Sézary's cell", "Sézary's cells"]
+    tier: 3
+    names:
+      fr: ["Cellule de Sézary", "Cellules de Sézary"]
+      de: ["Sézary-Zelle", "Sézary-Zellen"]
+    note:
+      en: "Malignant T cells with a convoluted, cerebriform nucleus, in Sézary syndrome."
+      fr: "Lymphocytes T malins au noyau convoluté, cérébriforme, dans le syndrome de Sézary."
+      de: "Maligne T-Zellen mit gewundenem, zerebriformem Kern, beim Sézary-Syndrom."
+  # NCIT:C36736 (Hal Downey)
+  - canonical: "Downey cell"
+    aliases: ["Downey cells", "Downey", "Downey's cell", "Downey's cells"]
+    tier: 3
+    names:
+      fr: ["Cellule de Downey", "Cellules de Downey"]
+      de: ["Downey-Zelle", "Downey-Zellen"]
+    note:
+      en: "Atypical reactive lymphocytes of infectious mononucleosis."
+      fr: "Lymphocytes réactionnels atypiques de la mononucléose infectieuse."
+      de: "Atypische reaktive Lymphozyten der infektiösen Mononukleose."
+  # NCIT:C36721 (Karel Pelger, Gauthier Jean Huët)
+  - canonical: "Pelger–Huët cell"
+    aliases: ["Pelger–Huët cells", "Pelger cell", "Pelger cells", "pseudo-Pelger cell", "pseudo-Pelger cells"]
+    tier: 3
+    names:
+      fr: ["Cellule de Pelger-Huët", "Cellules de Pelger-Huët"]
+      de: ["Pelger-Huët-Zelle", "Pelger-Huët-Zellen", "Pelger-Zelle", "Pelger-Zellen"]
+    note:
+      en: "Neutrophils with a bilobed, 'pince-nez' nucleus."
+      fr: "Neutrophiles au noyau bilobé, en « pince-nez »."
+      de: "Neutrophile mit zweilappigem, brillenförmigem Kern."
+  # NCIT:C39665 (Arnault Tzanck)
+  - canonical: "Tzanck cell"
+    aliases: ["Tzanck cells", "Tzanck's cell", "Tzanck's cells"]
+    tier: 3
+    names:
+      fr: ["Cellule de Tzanck", "Cellules de Tzanck"]
+      de: ["Tzanck-Zelle", "Tzanck-Zellen"]
+    note:
+      en: "Rounded, detached (acantholytic) keratinocytes, classically in pemphigus."
+      fr: "Kératinocytes arrondis et détachés (acantholytiques), classiquement dans le pemphigus."
+      de: "Abgerundete, losgelöste (akantholytische) Keratinozyten, klassisch beim Pemphigus."
+  # NCIT:C36754 (James Paget)
+  - canonical: "Paget cell"
+    aliases: ["Paget cells", "Paget's cell", "Paget's cells"]
+    tier: 3
+    names:
+      fr: ["Cellule de Paget", "Cellules de Paget"]
+      de: ["Paget-Zelle", "Paget-Zellen"]
+    note:
+      en: "Large, pale adenocarcinoma cells spreading in the epidermis, in Paget disease of the nipple and extramammary Paget disease."
+      fr: "Grandes cellules pâles d'adénocarcinome qui s'étendent dans l'épiderme, dans la maladie de Paget du mamelon et la maladie de Paget extramammaire."
+      de: "Große, blasse Adenokarzinomzellen, die sich in der Epidermis ausbreiten, beim Morbus Paget der Brustwarze und beim extramammären Morbus Paget."
+  # NCIT:C36738 (Jan Mikulicz-Radecki)
+  - canonical: "Mikulicz cell"
+    aliases: ["Mikulicz cells", "Mikulicz's cell", "Mikulicz's cells"]
+    tier: 3
+    names:
+      fr: ["Cellule de Mikulicz", "Cellules de Mikulicz"]
+      de: ["Mikulicz-Zelle", "Mikulicz-Zellen"]
+    note:
+      en: "Foamy macrophages packed with bacteria in rhinoscleroma."
+      fr: "Macrophages spumeux bourrés de bactéries dans le rhinosclérome."
+      de: "Schaumige Makrophagen voller Bakterien beim Rhinosklerom."
+  # NCIT:C36812 Warthin-Finkeldey polykaryocyte (Aldred Warthin, Wilhelm Finkeldey)
+  - canonical: "Warthin–Finkeldey cell"
+    aliases: ["Warthin–Finkeldey cells", "Warthin–Finkeldey giant cell", "Warthin–Finkeldey giant cells", "Warthin–Finkeldey polykaryocyte", "Warthin–Finkeldey polykaryocytes"]
+    tier: 3
+    names:
+      fr: ["Cellule de Warthin-Finkeldey", "Cellules de Warthin-Finkeldey"]
+      de: ["Warthin-Finkeldey-Zelle", "Warthin-Finkeldey-Zellen", "Warthin-Finkeldey-Riesenzelle", "Warthin-Finkeldey-Riesenzellen"]
+    note:
+      en: "Multinucleated giant cells in lymphoid tissue during measles."
+      fr: "Cellules géantes multinucléées du tissu lymphoïde pendant la rougeole."
+      de: "Mehrkernige Riesenzellen im lymphatischen Gewebe bei Masern."
+  # NCIT:C120911 (Alois Alzheimer)
+  - canonical: "Alzheimer type II astrocyte"
+    aliases: ["Alzheimer type II astrocytes", "Alzheimer astrocyte", "Alzheimer astrocytes", "Alzheimer type 2 astrocyte", "Alzheimer type 2 astrocytes", "Alzheimer type II cell", "Alzheimer type II cells", "Alzheimer type 2 cell", "Alzheimer type 2 cells", "Alzheimer type II glia", "Alzheimer type 2 glia"]
+    tier: 3
+    names:
+      fr: ["Astrocyte d'Alzheimer de type II", "Astrocytes d'Alzheimer de type II", "astrocyte Alzheimer de type II", "astrocytes Alzheimers de type II", "cellule d'Alzheimer de type II", "cellules d'Alzheimer de type II"]
+      de: ["Alzheimer-Typ-II-Astrozyt", "Alzheimer-Typ-II-Astrozyten", "Alzheimer-Typ-II-Glia", "Alzheimer-Typ-II-Zelle", "Alzheimer-Typ-II-Zellen"]
+    note:
+      en: "Swollen astrocytes with pale nuclei in hepatic encephalopathy, unrelated to Alzheimer's disease."
+      fr: "Astrocytes gonflés aux noyaux pâles dans l'encéphalopathie hépatique, sans lien avec la maladie d'Alzheimer."
+      de: "Geschwollene Astrozyten mit blassen Kernen bei hepatischer Enzephalopathie, ohne Bezug zur Alzheimer-Krankheit."
+  # Robbins pathology (Nikolai Anichkov); not in CL or NCIt
+  - canonical: "Anitschkow cell"
+    aliases: ["Anitschkow cells", "Anitschkow", "Anitschkow's cell", "Anitschkow's cells", "Anichkov", "Anichkov cell", "Anichkov cells", "Anichkov's cell", "Anichkov's cells", "Anitschkoff", "Anitschkoff cell", "Anitschkoff cells", "Anitschkoff's cell", "Anitschkoff's cells", "Anitschkov", "Anitschkov cell", "Anitschkov cells", "Anitschkov's cell", "Anitschkov's cells", "Anichkow", "Anichkow cell", "Anichkow cells", "Anichkow's cell", "Anichkow's cells", "Anitchkov", "Anitchkov cell", "Anitchkov cells", "Anitchkov's cell", "Anitchkov's cells"]
+    tier: 3
+    names:
+      fr: ["Cellule d'Anitschkow", "Cellules d'Anitschkow", "cellule d'Anitchkov", "cellules d'Anitchkov"]
+      de: ["Anitschkow-Zelle", "Anitschkow-Zellen"]
+    note:
+      en: "Macrophages with a wavy 'caterpillar' nucleus in the Aschoff bodies of rheumatic carditis."
+      fr: "Macrophages au noyau ondulé « en chenille » dans les nodules d'Aschoff de la cardite rhumatismale."
+      de: "Makrophagen mit gewelltem „Raupen“-Kern in den Aschoff-Knötchen der rheumatischen Karditis."
+  # Robbins pathology (Ludwig Aschoff); not in CL or NCIt
+  - canonical: "Aschoff cell"
+    aliases: ["Aschoff cells", "Aschoff's cell", "Aschoff's cells", "Aschoff giant cell", "Aschoff giant cells"]
+    tier: 3
+    names:
+      fr: ["Cellule d'Aschoff", "Cellules d'Aschoff", "cellule géante d'Aschoff", "cellules géantes d'Aschoff"]
+      de: ["Aschoff-Zelle", "Aschoff-Zellen", "Aschoff-Riesenzelle", "Aschoff-Riesenzellen"]
+    note:
+      en: "Large multinucleated cells of the Aschoff bodies in rheumatic carditis."
+      fr: "Grandes cellules multinucléées des nodules d'Aschoff dans la cardite rhumatismale."
+      de: "Große mehrkernige Zellen der Aschoff-Knötchen bei rheumatischer Karditis."
+wrong:
+  - text: "Cajal"
+    aliases: ["Cajal cell", "Cajal cells", "Ramón y Cajal", "y Cajal"]
+    names:
+      fr: ["cellule de Cajal", "cellules de Cajal"]
+      de: ["Cajal-Zelle", "Cajal-Zellen"]
+    note:
+      en: "Cajal–Retzius cell or interstitial cell of Cajal? Both count."
+      fr: "Cellule de Cajal-Retzius ou cellule interstitielle de Cajal ? Les deux comptent."
+      de: "Cajal-Retzius-Zelle oder interstitielle Cajal-Zelle? Beide zählen."
+  - text: "Dogiel"
+    aliases: ["Dogiel cell", "Dogiel cells", "Dogiel neuron", "Dogiel neurons"]
+    names:
+      fr: ["cellule de Dogiel", "cellules de Dogiel", "neurone de Dogiel", "neurones de Dogiel"]
+      de: ["Dogiel-Zelle", "Dogiel-Zellen", "Dogiel-Neurone"]
+    note:
+      en: "Dogiel type I or type II? Both count."
+      fr: "Dogiel de type I ou de type II ? Les deux comptent."
+      de: "Dogiel Typ I oder Typ II? Beide zählen."
+  - text: "Corti"
+    aliases: ["organ of Corti", "Corti organ", "Corti cell", "Corti cells"]
+    names:
+      fr: ["organe de Corti", "organes de Corti", "cellule de Corti", "cellules de Corti"]
+      de: ["Corti-Organ", "Corti-Zelle", "Corti-Zellen"]
+    note:
+      en: "The organ of Corti is the whole hearing organ; its pillar cells ('rods of Corti') count."
+      fr: "L'organe de Corti est l'organe de l'audition tout entier ; ses cellules piliers (« piliers de Corti ») comptent."
+      de: "Das Corti-Organ ist das ganze Hörorgan; seine Pfeilerzellen („Corti-Pfeiler“) zählen."
+  - text: "Golgi"
+    aliases: []
+    note:
+      en: "Golgi cell (cerebellum) or Golgi apparatus? The cell counts."
+      fr: "Cellule de Golgi (cervelet) ou appareil de Golgi ? La cellule compte."
+      de: "Golgi-Zelle (Kleinhirn) oder Golgi-Apparat? Die Zelle zählt."
+  - text: "Golgi apparatus"
+    aliases: ["Golgi body", "Golgi bodies", "Golgi complex"]
+    names:
+      fr: ["appareil de Golgi", "appareils de Golgi", "complexe de Golgi", "complexes de Golgi"]
+      de: ["Golgi-Apparat", "Golgi-Komplex"]
+    note:
+      en: "An organelle; the cerebellar Golgi cell counts, though!"
+      fr: "Un organite ; la cellule de Golgi du cervelet, elle, compte !"
+      de: "Eine Organelle; die Golgi-Zelle des Kleinhirns zählt aber!"
+  - text: "Golgi type I neuron"
+    aliases: ["Golgi type I neurons", "Golgi type II neuron", "Golgi type II neurons", "Golgi type 1 neuron", "Golgi type 1 neurons", "Golgi type 2 neuron", "Golgi type 2 neurons", "Golgi type I", "Golgi type II"]
+    names:
+      fr: ["neurone de Golgi de type I", "neurones de Golgi de type I", "neurone de Golgi de type II", "neurones de Golgi de type II"]
+      de: ["Golgi-Typ-I-Neuron", "Golgi-Typ-I-Neurone", "Golgi-Typ-II-Neuron", "Golgi-Typ-II-Neurone"]
+    note:
+      en: "Broad classes of neurons (long or short axon), not single cell types; the cerebellar Golgi cell counts!"
+      fr: "De grandes classes de neurones (axone long ou court), pas des types cellulaires ; la cellule de Golgi du cervelet compte !"
+      de: "Grobe Neuronenklassen (langes oder kurzes Axon), keine einzelnen Zelltypen; die Golgi-Zelle des Kleinhirns zählt!"
+  - text: "Cajal body"
+    aliases: ["Cajal bodies", "coiled body", "coiled bodies"]
+    names:
+      fr: ["corps de Cajal"]
+      de: ["Cajal-Körperchen", "Cajal-Koerperchen"]
+    note:
+      en: "A nuclear body, not a cell."
+      fr: "Un corps nucléaire, pas une cellule."
+      de: "Ein Kernkörperchen, keine Zelle."
+  - text: "islets of Langerhans"
+    aliases: ["islet of Langerhans", "islet", "islet cell", "islet cells", "pancreatic islet", "islet of Langerhans cell", "islet of Langerhans cells"]
+    names:
+      fr: ["îlots de Langerhans", "îlot de Langerhans", "cellule des îlots", "cellules des îlots"]
+      de: ["Langerhans-Inseln", "Langerhans-Insel", "Inselzelle", "Inselzellen"]
+    note:
+      en: "Clusters of several endocrine cell types; Langerhans cells (in the skin) do count!"
+      fr: "Des amas de plusieurs types de cellules endocrines ; les cellules de Langerhans (de la peau), elles, comptent !"
+      de: "Haufen aus mehreren endokrinen Zelltypen; Langerhans-Zellen (in der Haut) zählen aber!"
+  - text: "Meissner corpuscle"
+    aliases: ["Meissner corpuscles", "Meissner", "Meissner's corpuscle", "Meissner's corpuscles", "Meissner plexus", "Meissner's plexus", "Pacinian corpuscle", "Pacinian corpuscles", "Pacini", "Pacinian", "Vater-Pacini corpuscle", "Vater-Pacini corpuscles", "Ruffini", "Ruffini ending", "Ruffini corpuscle", "Ruffini corpuscles", "Krause", "Krause end bulb", "Auerbach", "Auerbach's plexus"]
+    names:
+      fr: ["corpuscule de Meissner", "corpuscules de Meissner", "corpuscule de Pacini", "corpuscules de Pacini", "corpuscule de Ruffini", "corpuscules de Ruffini", "plexus de Meissner", "plexus d'Auerbach"]
+      de: ["Meissner-Körperchen", "Meissner-Koerperchen", "Vater-Pacini-Körperchen", "Vater-Pacini-Koerperchen", "Pacini-Körperchen", "Pacini-Koerperchen", "Ruffini-Körperchen", "Ruffini-Koerperchen", "Krause-Endkolben", "Auerbach-Plexus"]
+    note:
+      en: "Corpuscles and end bulbs are nerve endings, and plexuses are nerve networks: not cells."
+      fr: "Corpuscules et bulbes terminaux sont des terminaisons nerveuses, les plexus des réseaux de nerfs : pas des cellules."
+      de: "Körperchen und Endkolben sind Nervenendigungen, Plexus sind Nervengeflechte: keine Zellen."
+  - text: "Hassall's corpuscle"
+    aliases: ["Hassall's corpuscles", "Hassall", "Hassall corpuscle", "Hassall corpuscles", "Hassall body", "Hassall bodies"]
+    names:
+      fr: ["corpuscule de Hassall", "corpuscules de Hassall"]
+      de: ["Hassall-Körperchen", "Hassall-Koerperchen"]
+    note:
+      en: "Whorls of thymic epithelial cells, not a cell type."
+      fr: "Des tourbillons de cellules épithéliales du thymus, pas un type cellulaire."
+      de: "Wirbel aus Thymusepithelzellen, kein Zelltyp."
+  - text: "Brunner's gland"
+    aliases: ["Brunner's glands", "Brunner", "Brunner gland", "Brunner glands", "Bartholin", "Bartholin's gland", "Bartholin's glands", "Cowper", "Cowper's gland", "Cowper's glands", "Meibomian gland", "Meibomian glands", "von Ebner gland", "von Ebner glands", "von Ebner's gland", "von Ebner's glands"]
+    names:
+      fr: ["glande de Brunner", "glandes de Brunner", "glande de Bartholin", "glandes de Bartholin", "glande de Cowper", "glandes de Cowper", "glande de Meibomius", "glandes de Meibomius"]
+      de: ["Brunner-Drüse", "Brunner-Druese", "Brunner-Drüsen", "Brunner-Druesen", "Bartholin-Drüse", "Bartholin-Druese", "Bartholin-Drüsen", "Bartholin-Druesen", "Cowper-Drüse", "Cowper-Druese", "Cowper-Drüsen", "Cowper-Druesen", "Meibom-Drüse", "Meibom-Druese", "Meibom-Drüsen", "Meibom-Druesen"]
+    note:
+      en: "A gland is a structure made of many cells, not a cell type."
+      fr: "Une glande est une structure faite de nombreuses cellules, pas un type cellulaire."
+      de: "Eine Drüse ist eine Struktur aus vielen Zellen, kein Zelltyp."
+  - text: "Barr body"
+    aliases: ["Barr bodies", "Barr", "Nissl body", "Nissl bodies", "Nissl", "Nissl substance", "Lewy body", "Lewy bodies", "Lewy", "Weibel-Palade body", "Weibel-Palade bodies", "Weibel-Palade", "Birbeck granule", "Birbeck granules", "Birbeck", "Hirano body", "Hirano bodies", "Mallory body", "Mallory bodies", "Mallory-Denk body", "Mallory-Denk bodies", "Negri body", "Negri bodies", "Howell-Jolly body", "Howell-Jolly bodies", "Heinz body", "Heinz bodies", "Döhle body", "Döhle bodies", "Auer rod", "Call-Exner body", "Call-Exner bodies", "Herring body", "Herring bodies"]
+    names:
+      fr: ["corps de Barr", "corps de Nissl", "corps de Lewy", "corps de Weibel-Palade", "granule de Birbeck", "granules de Birbeck", "corps de Mallory", "corps de Howell-Jolly", "corps de Heinz", "corps de Döhle", "bâtonnet d'Auer", "bâtonnets d'Auer"]
+      de: ["Barr-Körperchen", "Barr-Koerperchen", "Nissl-Schollen", "Nissl-Substanz", "Lewy-Körperchen", "Lewy-Koerperchen", "Weibel-Palade-Körperchen", "Weibel-Palade-Koerperchen", "Birbeck-Granula", "Mallory-Körperchen", "Mallory-Koerperchen", "Howell-Jolly-Körperchen", "Howell-Jolly-Koerperchen", "Heinz-Innenkörperchen", "Heinz-Innenkoerperchen", "Döhle-Körperchen", "Doehle-Koerperchen", "Auer-Stäbchen", "Auer-Staebchen"]
+    note:
+      en: "Bodies, granules and rods are structures inside or between cells, not cell types."
+      fr: "Corps, granules et bâtonnets sont des structures dans ou entre les cellules, pas des types cellulaires."
+      de: "Körperchen, Granula und Stäbchen sind Strukturen in oder zwischen Zellen, keine Zelltypen."
+  - text: "Russell body"
+    aliases: ["Russell bodies", "Russell"]
+    names:
+      fr: ["corps de Russell"]
+      de: ["Russell-Körperchen", "Russell-Koerperchen"]
+    note:
+      en: "Immunoglobulin globules inside plasma cells; a plasma cell full of them carries another eponym!"
+      fr: "Des globules d'immunoglobulines dans les plasmocytes ; un plasmocyte qui en est rempli porte un autre éponyme !"
+      de: "Immunglobulin-Kügelchen in Plasmazellen; eine Plasmazelle voller davon trägt ein anderes Eponym!"
+  - text: "Aschoff body"
+    aliases: ["Aschoff bodies", "Aschoff", "Aschoff nodule", "Aschoff-Geipel body", "Aschoff-Geipel bodies"]
+    names:
+      fr: ["nodule d'Aschoff", "nodules d'Aschoff", "corps d'Aschoff"]
+      de: ["Aschoff-Knötchen", "Aschoff-Knoetchen", "Aschoff-Körperchen", "Aschoff-Koerperchen"]
+    note:
+      en: "A nodule, not a cell, but cells inside it carry eponyms."
+      fr: "Un nodule, pas une cellule, mais des cellules à l'intérieur portent des éponymes."
+      de: "Ein Knötchen, keine Zelle, aber Zellen darin tragen Eponyme."
+  - text: "Pick"
+    aliases: ["Pick cell", "Pick cells", "Pick body", "Pick bodies", "Pick disease"]
+    names:
+      fr: ["cellule de Pick", "cellules de Pick", "corps de Pick", "maladie de Pick", "maladies de Pick"]
+      de: ["Pick-Zelle", "Pick-Zellen", "Pick-Körperchen", "Pick-Koerperchen", "Pick-Krankheit", "Morbus Pick"]
+    note:
+      en: "'Pick cells' of Pick disease (Arnold Pick) aren't in the ontologies used here; Ludwig Pick's Niemann–Pick cells count."
+      fr: "Les « cellules de Pick » de la maladie de Pick (Arnold Pick) ne figurent pas dans les ontologies utilisées ici ; les cellules de Niemann-Pick, de Ludwig Pick, comptent."
+      de: "„Pick-Zellen“ der Pick-Krankheit (Arnold Pick) stehen nicht in den hier genutzten Ontologien; die Niemann-Pick-Zellen von Ludwig Pick zählen."
+  - text: "Remak"
+    aliases: ["Remak cell", "Remak cells", "Remak bundle", "Remak bundles", "Remak fibre", "Remak fibres", "Remak fiber", "Remak fibers", "Remak Schwann cell", "Remak Schwann cells"]
+    names:
+      fr: ["cellule de Remak", "cellules de Remak", "fibre de Remak", "fibres de Remak", "faisceau de Remak", "faisceaux de Remak"]
+      de: ["Remak-Zelle", "Remak-Zellen", "Remak-Faser", "Remak-Fasern", "Remak-Bündel", "Remak-Buendel"]
+    note:
+      en: "Remak bundles are small axons wrapped by non-myelinating Schwann cells; Schwann cells count!"
+      fr: "Les faisceaux de Remak sont de petits axones enveloppés par des cellules de Schwann non myélinisantes ; les cellules de Schwann comptent !"
+      de: "Remak-Bündel sind kleine Axone, umhüllt von nicht-myelinisierenden Schwann-Zellen; Schwann-Zellen zählen!"
+  - text: "Virchow"
+    aliases: ["Virchow cell", "Virchow cells", "Virchow's cell", "Virchow's cells", "Virchow node", "Virchow nodes", "Virchow-Robin space"]
+    names:
+      fr: ["cellule de Virchow", "cellules de Virchow", "ganglion de Virchow", "ganglions de Virchow"]
+      de: ["Virchow-Zelle", "Virchow-Zellen", "Virchow-Drüse", "Virchow-Druese", "Virchow-Drüsen", "Virchow-Druesen", "Virchow-Robin-Raum"]
+    note:
+      en: "'Virchow cells' means different cells in different sources (leprosy macrophages, bone cells), so it's left out."
+      fr: "« Cellules de Virchow » désigne des cellules différentes selon les sources (macrophages de la lèpre, cellules osseuses), donc elles sont exclues."
+      de: "„Virchow-Zellen“ meint je nach Quelle verschiedene Zellen (Lepra-Makrophagen, Knochenzellen), daher nicht dabei."
+  - text: "Türk cell"
+    aliases: ["Türk cells", "Tuerk cell", "Tuerk cells", "Türk", "Tuerk", "Creutzfeldt cell", "Creutzfeldt cells", "Creutzfeldt", "Creutzfeldt astrocyte", "Creutzfeldt astrocytes"]
+    names:
+      fr: ["cellule de Türk", "cellules de Türk", "cellule de Creutzfeldt", "cellules de Creutzfeldt"]
+      de: ["Türk-Zelle", "Tuerk-Zelle", "Türk-Zellen", "Tuerk-Zellen", "Creutzfeldt-Zelle", "Creutzfeldt-Zellen"]
+    note:
+      en: "Real, but not in the Cell Ontology or the NCI Thesaurus, so not on this list."
+      fr: "Elles existent, mais ne figurent ni dans la Cell Ontology ni dans le NCI Thesaurus, donc pas sur cette liste."
+      de: "Gibt es, aber weder in der Cell Ontology noch im NCI Thesaurus, also nicht auf dieser Liste."
+  - text: "node of Ranvier"
+    aliases: ["Ranvier", "Schmidt-Lanterman incisure", "Schmidt-Lanterman"]
+    names:
+      fr: ["nœud de Ranvier", "nœuds de Ranvier", "incisure de Schmidt-Lanterman", "incisures de Schmidt-Lanterman"]
+      de: ["Ranvier-Schnürring", "Ranvier-Schnuerring", "Ranvierscher Schnürring", "Ranvierscher Schnuerring", "Schmidt-Lanterman-Einkerbung"]
+    note:
+      en: "Gaps and clefts in the myelin sheath, not cells; the Schwann cells that make it count!"
+      fr: "Des interruptions et des incisures de la gaine de myéline, pas des cellules ; les cellules de Schwann qui la forment comptent !"
+      de: "Lücken und Einkerbungen der Myelinscheide, keine Zellen; die Schwann-Zellen, die sie bilden, zählen!"
+  - text: "bundle of His"
+    aliases: ["His bundle", "His bundles", "His", "His-Purkinje system"]
+    names:
+      fr: ["faisceau de His", "faisceaux de His"]
+      de: ["His-Bündel", "His-Buendel"]
+    note:
+      en: "A bundle of conducting cells in the heart; the Purkinje fibres downstream count!"
+      fr: "Un faisceau de cellules conductrices du cœur ; les fibres de Purkinje en aval comptent !"
+      de: "Ein Bündel leitender Herzzellen; die nachgeschalteten Purkinje-Fasern zählen!"
+  - text: "Hensen's node"
+    aliases: ["Hensen's nodes", "Hensen node", "Hensen nodes", "primitive node", "primitive nodes"]
+    names:
+      fr: ["nœud de Hensen", "nœuds de Hensen", "nœud primitif", "nœuds primitifs"]
+      de: ["Hensen-Knoten", "Primitivknoten"]
+    note:
+      en: "An embryonic structure (the primitive node), not a cell; the Hensen cells of the inner ear count!"
+      fr: "Une structure embryonnaire (le nœud primitif), pas une cellule ; les cellules de Hensen de l'oreille interne comptent !"
+      de: "Eine embryonale Struktur (der Primitivknoten), keine Zelle; die Hensen-Zellen des Innenohrs zählen!"
+  - text: "Peyer's patch"
+    aliases: ["Peyer's patchs", "Peyer", "Peyer patch", "Peyer patchs", "crypt of Lieberkühn", "Lieberkühn", "loop of Henle", "Henle", "Bowman's capsule", "Bowman", "Haversian canal", "Havers", "Scarpa's ganglion", "Scarpa", "Müllerian duct", "Müllerian ducts", "Wolffian duct", "Wolffian ducts", "Wolff", "Malassez", "rests of Malassez", "Wharton's jelly", "Wharton", "islands of Calleja", "Calleja", "crescents of Giannuzzi", "Giannuzzi", "nucleus basalis of Meynert", "Edinger-Westphal nucleus", "Clarke's column", "space of Disse", "Disse", "Glisson's capsule", "Glisson", "Malpighian corpuscle", "Malpighian corpuscles", "Malpighian tubule", "Malpighian tubules", "Malpighian layer", "Malpighi", "Graafian follicle", "Graafian follicles", "Graaf", "de Graaf", "Brodmann area", "Brodmann areas", "Brodmann"]
+    names:
+      fr: ["plaque de Peyer", "plaques de Peyer", "crypte de Lieberkühn", "cryptes de Lieberkühn", "anse de Henle", "anses de Henle", "capsule de Bowman", "capsules de Bowman", "canal de Havers", "canaux de Havers", "ganglion de Scarpa", "ganglions de Scarpa", "canal de Müller", "canaux de Müller", "canal de Wolff", "canaux de Wolff", "débris de Malassez", "gelée de Wharton", "gelées de Wharton", "îlots de Calleja", "croissant de Giannuzzi", "croissants de Giannuzzi", "noyau basal de Meynert", "noyaus basaux de Meynert", "noyau d'Edinger-Westphal", "noyaus d'Edinger-Westphal", "colonne de Clarke", "colonnes de Clarke", "espace de Disse", "espaces de Disse", "capsule de Glisson", "capsules de Glisson", "corpuscule de Malpighi", "corpuscules de Malpighi", "tube de Malpighi", "tubes de Malpighi", "couche de Malpighi", "couches de Malpighi", "follicule de De Graaf", "follicules de De Graaf", "follicule de Graaf", "follicules de Graaf", "aire de Brodmann", "aires de Brodmann"]
+      de: ["Peyer-Plaque", "Peyer-Plaquen", "Lieberkühn-Krypte", "Lieberkuehn-Krypte", "Lieberkühn-Krypten", "Lieberkuehn-Krypten", "Henle-Schleife", "Henle-Schleifen", "Bowman-Kapsel", "Havers-Kanal", "Scarpa-Ganglion", "Müller-Gang", "Mueller-Gang", "Wolff-Gang", "Malassez-Epithelreste", "Malassez-Epithelresten", "Wharton-Sulze", "Wharton-Sulzen", "Calleja-Inseln", "Giannuzzi-Halbmond", "Nucleus basalis Meynert", "Edinger-Westphal-Kern", "Clarke-Säule", "Clarke-Saeule", "Clarke-Säulen", "Clarke-Saeulen", "Disse-Raum", "Glisson-Kapsel", "Malpighi-Körperchen", "Malpighi-Koerperchen", "Malpighi-Gefäß", "Malpighi-Gefaeß", "Graaf-Follikel", "Brodmann-Areal"]
+    note:
+      en: "Named after a person, but a structure (duct, crypt, loop, follicle, ganglion, cortical area...), not a cell type."
+      fr: "Nommé d'après une personne, mais c'est une structure (canal, crypte, anse, follicule, ganglion, aire corticale...), pas un type cellulaire."
+      de: "Nach einer Person benannt, aber eine Struktur (Gang, Krypte, Schleife, Follikel, Ganglion, Rindenfeld ...), kein Zelltyp."
+  - text: "club cell"
+    aliases: ["club cells", "hepatic stellate cell", "hepatic stellate cells", "microglia", "microglial cell", "microglial cells", "pericyte", "enterochromaffin cell", "enterochromaffin cells", "EC cell", "EC cells", "oncocyte", "oxyphil cell", "oxyphil cells", "extraglomerular mesangial cell", "extraglomerular mesangial cells", "lacis cell", "lacis cells", "olfactory receptor neuron", "olfactory receptor neurons", "epiplexus macrophage", "epiplexus macrophages", "pulmonary neuroendocrine cell", "pulmonary neuroendocrine cells", "outer phalangeal cell", "outer phalangeal cells"]
+    names:
+      fr: ["cellule club", "cellules clubs", "cellule étoilée du foie", "cellules étoilées du foie", "cellule étoilée hépatique", "cellules étoilées hépatiques", "microglie", "péricytes", "cellule entérochromaffine", "cellules entérochromaffines", "cellule oxyphile", "cellules oxyphiles", "cellule mésangiale extraglomérulaire", "cellules mésangiales extraglomérulaires", "neurone récepteur olfactif", "neurones récepteurs olfactifs", "neurone olfactif", "neurones olfactifs", "macrophage épiplexuel", "macrophages épiplexuels", "cellule neuroendocrine pulmonaire", "cellules neuroendocrines pulmonaires"]
+      de: ["Club-Zelle", "Club-Zellen", "Keulenzelle", "Keulenzellen", "hepatische Sternzelle", "hepatische Sternzellen", "Mikroglia", "Perizyt", "Perizyten", "enterochromaffine Zelle", "enterochromaffine Zellen", "Onkozyt", "Onkozyten", "oxyphile Zelle", "oxyphile Zellen", "extraglomeruläre Mesangiumzelle", "extraglomerulaere Mesangiumzelle", "extraglomeruläre Mesangiumzellen", "extraglomerulaere Mesangiumzellen", "Riechsinneszelle", "Riechsinneszellen", "olfaktorisches Neuron", "olfaktorisches Neurone", "Epiplexus-Makrophage", "Epiplexus-Makrophagen", "pulmonale neuroendokrine Zelle", "pulmonale neuroendokrine Zellen"]
+    note:
+      en: "Right cell, but that's not its eponym! Type the person's name instead."
+      fr: "Bonne cellule, mais ce n'est pas son éponyme ! Tape plutôt le nom de la personne."
+      de: "Richtige Zelle, aber nicht ihr Eponym! Tippe lieber den Namen der Person."
+  - text: "HeLa"
+    aliases: ["HeLa cell", "HeLa cells", "Raji", "Raji cell", "Raji cells"]
+    names:
+      fr: ["cellule HeLa", "cellules HeLa"]
+      de: ["HeLa-Zelle", "HeLa-Zellen"]
+    note:
+      en: "Cell lines named after the patients they came from, not cell types."
+      fr: "Des lignées cellulaires nommées d'après les patients dont elles proviennent, pas des types cellulaires."
+      de: "Zelllinien, nach den Patienten benannt, von denen sie stammen, keine Zelltypen."
+reveal:
+  en: "Counted: cell types named after a person in the Cell Ontology (any species) or the NCI Thesaurus, healthy or diseased, plus Anitschkow and Aschoff cells from pathology textbooks. Bodies, glands, organelles and structures such as the islets of Langerhans didn't count. Hodgkin and Reed–Sternberg cells together usually make up only 0.1–2% of the cells in Hodgkin lymphoma; the rest are immune cells around them."
+  fr: "Comptés : les types cellulaires nommés d'après une personne dans la Cell Ontology (toutes espèces) ou le NCI Thesaurus, sains ou pathologiques, plus les cellules d'Anitschkow et d'Aschoff des manuels de pathologie. Les corps, glandes, organites et structures comme les îlots de Langerhans ne comptaient pas. Les cellules de Hodgkin et de Reed-Sternberg ne forment ensemble, en général, que 0,1 à 2 % des cellules d'un lymphome de Hodgkin ; le reste, ce sont les cellules immunitaires autour d'elles."
+  de: "Gezählt: nach einer Person benannte Zelltypen in der Cell Ontology (alle Spezies) oder im NCI Thesaurus, gesund oder krankhaft, dazu Anitschkow- und Aschoff-Zellen aus Pathologie-Lehrbüchern. Körperchen, Drüsen, Organellen und Strukturen wie die Langerhans-Inseln zählten nicht. Hodgkin- und Reed-Sternberg-Zellen machen zusammen meist nur 0,1–2 % der Zellen eines Hodgkin-Lymphoms aus; der Rest sind Immunzellen um sie herum."
+sources:
+  - kind: database
+    label: "Cell Ontology (CL), release 2026-11-13: term names and EXACT synonyms of cell types of any species (ids in the comments), browsed via EMBL-EBI OLS"
+    url: "https://www.ebi.ac.uk/ols4/ontologies/cl"
+  - kind: literature
+    label: "Diehl et al. (2016) The Cell Ontology 2016: enhanced content, modularization, and ontology interoperability. J Biomed Semantics 7:44"
+    url: "https://doi.org/10.1186/s13326-016-0088-7"
+  - kind: database
+    label: "NCI Thesaurus, 'Abnormal Cell' branch (NCIT:C12913): Reed-Sternberg, Hodgkin, Langhans, Touton, Gaucher, Niemann-Pick, Mott, Sezary, Downey, Pelger-Huet, Tzanck, Paget, Mikulicz and Warthin-Finkeldey cells, Alzheimer type II astrocyte; Renshaw cell (NCIT:C33463) in the 'Cell' branch"
+    url: "https://www.ebi.ac.uk/ols4/ontologies/ncit/classes?obo_id=NCIT:C12913"
+  - kind: textbook
+    label: "Kumar, Abbas & Aster. Robbins and Cotran Pathologic Basis of Disease, 10th edition (2020), chapter on the heart: Aschoff bodies, Anitschkow ('caterpillar') cells and Aschoff giant cells in rheumatic carditis"
+  - kind: literature
+    label: "Spina et al. (2014) Incidental Histological Diagnosis of Acute Rheumatic Myocarditis: Case Report and Review of the Literature. Front Pediatr 2:126 (Anitschkow cells in valve tissue)"
+    url: "https://doi.org/10.3389/fped.2014.00126"
+  - kind: literature
+    label: "Winkelmann & Noack (2010) The Clara cell: a 'Third Reich eponym'? Eur Respir J 36:722-727"
+    url: "https://doi.org/10.1183/09031936.00146609"
+  - kind: literature
+    label: "Irwin et al. (2013) Spread the word about the journal in 2013: from citation manipulation to invalidation of patient-reported outcomes measures to renaming the Clara cell to new journal features. Chest 143:1-4 (club cell from 2013)"
+    url: "https://doi.org/10.1378/chest.12-2762"
+  - kind: literature
+    label: "Asa & Mete (2021) Oncocytic change in thyroid pathology. Front Endocrinol 12:678119 (Hürthle described other cells; Askanazy described the oncocytes)"
+    url: "https://doi.org/10.3389/fendo.2021.678119"
+  - kind: literature
+    label: "Baloch et al. (2022) Overview of the 2022 WHO classification of thyroid neoplasms. Endocr Pathol 33:27-63 ('oncocytic' replaces 'Hürthle cell'; Hürthle cell note)"
+    url: "https://doi.org/10.1007/s12022-022-09707-3"
+  - kind: literature
+    label: "Küppers, Engert & Hansmann (2012) Hodgkin lymphoma. J Clin Invest 122:3439-3447 (Hodgkin and Reed-Sternberg cells usually about 0.1-2% of cells in the tissue)"
+    url: "https://doi.org/10.1172/JCI61245"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New Expert "name as many" round requested by the domain expert. Selection rule in the header comment; the
+    reveal gives it in short. 61 answers: 7 tier 1, 11 tier 2, 43 tier 3; 24 hint entries under `wrong`.
+    Every answer was checked against the ontologies (EBI OLS, 2026-12-06): CL term name or EXACT synonym for normal
+    cells of any species, NCIt term for pathological cells. Anitschkow and Aschoff cells are the exceptions (Robbins
+    only), kept because the domain expert listed Anitschkow cells and the fact-check asked for Aschoff cells. The
+    people are all real anatomists, pathologists, zoologists and physicians (names in the comments); please
+    spot-check the less famous ones (Böttcher, Claudius, Kolmer, Agduhr, Goormaghtigh, Feyrter, Downey, Finkeldey).
+    Tiers: tier 1 = the seven eponyms from every histology course (Purkinje, Schwann, Leydig, Sertoli, Kupffer,
+    Langerhans, Paneth). Tier 2 = solid histology/pathology knowledge across subfields: Merkel, Betz, Müller and
+    Bergmann glia, Golgi cell, Cajal–Retzius, interstitial cells of Cajal, Purkinje fibres, Clara, Reed–Sternberg,
+    Langhans giant cell. Tier 3 = subfield eponyms (cortex and cerebellum interneurons, inner ear, endocrine, old
+    synonyms such as Rouget, Hortega, Schultze), non-human cells, Hofbauer cells, and all other pathological cells.
+    Pathological cells count: they are named cell types in diagnostic pathology (NCIt "Abnormal Cell"), and
+    without them the list would be mostly neuro and inner ear. Only Reed–Sternberg and Langhans are tier 2.
+    Scoring: 45 s with the default 5 s per answer (par 9 tier-1 equivalents). Bare surnames make typing short, but
+    recall is slower than in other rounds. A strong expert reaches par with the 7 tier-1 eponyms plus 2 tier-2
+    (7 + 3 = 10). Someone who recalls 5 classics scores 56%. Tune after playtesting.
+    Borderline decisions to confirm:
+    (1) Clara cell is accepted (CL exact synonym of club cell), and the note explains the 2013 renaming and why. If
+    you'd rather not feature this eponym, drop it; "club cell" is already a hint.
+    (2) Purkinje cell (cerebellar neuron) and Purkinje fibre (cardiac myocyte, CL:0002068) are two answers; the bare
+    surname maps to the neuron.
+    (3) Hürthle and Askanazy are one answer (same CL term); the note gives the misnomer story (Asa & Mete 2021) and
+    the WHO 2022 term (Baloch 2022).
+    (4) "Langerhans giant cell" is accepted as an alias of Langhans giant cell: CL lists it as an EXACT synonym of
+    multinucleated giant cell, a textbook mix-up. The note points it out.
+    (5) Hodgkin cell (mononuclear, NCIT:C37021) and Reed–Sternberg cell are separate answers, as in NCIt; "HRS cell"
+    maps to Reed–Sternberg.
+    (6) Bare surnames: accepted in general, but not where the surname is mainly a disease, test or structure
+    (Alzheimer, Paget, Hodgkin, Gaucher, Niemann-Pick, Sézary, Pelger-Huët, Warthin-Finkeldey, Mikulicz, Tzanck,
+    Aschoff): those need "X cell", and no hint gives the cell away. Bare "Reed" and "Sternberg" still score. Bare
+    "Cajal", "Dogiel", "Corti", "Pick" and "Golgi" are ambiguous and get hints; bare "Hensen" scores the Hensen cell,
+    while "Hensen's node" gets a hint.
+    (7) Meynert cell: CL defines it vaguely and files it under primary motor cortex pyramidal cells, while the
+    literature places Meynert cells deep (layers 5–6) in the primary visual cortex; the note follows the literature.
+    (8) Pillar cell of Corti and centroacinar cell of Langerhans are accepted only because CL has EXACT eponymous
+    synonyms ("rod cell of Corti", "centroacinar cell of Langerhans"); both are tier-3 trivia. Drop them if the
+    EXACT-synonym rule feels too literal.
+    (9) "Right cell, wrong name" hints (club cell, hepatic stellate cell, microglia, pericyte, enterochromaffin cell,
+    oncocyte...) nudge the player towards the eponym without giving it away.
+    (10) Not accepted: Remak cells (no CL/NCIt term; hint), Virchow cells (ambiguous; hint), Türk and Creutzfeldt
+    cells (real, but in neither ontology; hint), Arias-Stella (a reaction), Kurloff cells, and structure-named
+    cells (Bowman's capsule epithelial cell etc.).
+    (11) Non-human cells (Mauthner, Rohon–Beard, Kenyon, Kolmer–Agduhr, Semper) count at tier 3, since the prompt
+    doesn't say "human"; Kurloff cells (guinea pig) stay out because they have no CL or NCIt term.
+    Fact-check 2026-12-06 applied: bare disease/test surnames removed (see 6), so typing five disease names no longer
+    reaches par; non-human eponyms with CL terms accepted (Mauthner, Rohon–Beard, Kenyon, Kolmer–Agduhr, plus
+    Semper cell, an EXACT synonym of CL:0000718); Aschoff cell / Aschoff giant cell accepted (Robbins) and the
+    Aschoff body hint reworded; bare "Golgi" now a hint; Pick hint corrected (Arnold vs Ludwig Pick); reveal
+    corrected (Hodgkin and Reed–Sternberg cells together are about 0.1–2% of the tumour, Küppers 2012); Paget,
+    Clara, Meynert, Tzanck and Hürthle notes refined; Martinotti comment fixed (Carlo Martinotti, 1889, a student
+    of Golgi); Hofbauer moved to tier 3; Councilman bodies dropped from the bodies hint (they are dead hepatocytes);
+    hints added for Hensen's node, Malpighian, Graafian and Brodmann structures, and Türk/Creutzfeldt cells; aliases
+    added (Cajal–Retzius neuron, Cajal interstitial cell, Merkel–Ranvier cell, Alzheimer type II cell/glia);
+    sources aligned (Asa & Mete 2021, Spina 2014 title); notes cut to one sentence for the feedback line of multi
+    rounds. normalizeAnswer now strips en dashes, so hyphen variants of dashed names are no longer listed.
+    Translations (draft, 2026-12-06): French and German on every text. Local `names` give "cellule de X" /
+    "X-Zelle" forms (display first, with plurals and German ae/oe/ue spellings); bare surnames work in every language.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

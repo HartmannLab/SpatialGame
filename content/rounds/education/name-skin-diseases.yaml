@@ -1,0 +1,844 @@
+# Drafted by Claude (2026-12-06): Education "name as many" round on skin diseases and conditions.
+# Needs review by a group member before it ships.
+# Closed, curated list: conditions of the skin, hair and nails as named in the NHS Health A to Z, the
+# MedlinePlus "Skin, Hair and Nails" topics and dermatology patient guides (American Academy of Dermatology,
+# DermNet): inflammatory rashes, skin infections (including infections whose main sign is a rash or sores, which
+# MedlinePlus files under skin), lumps, growths and birthmarks, pigment, hair, nail and sweat conditions, and
+# skin cancers.
+# Not counted (friendly hints): normal features (freckles, wrinkles, age spots, scars, cellulite), injuries
+# (cuts, bruises, burns, bites; sunburn is the exception, see review.notes) and signs shared by many conditions
+# (rash, itch, blister).
+# Credit rules: "skin cancer" and each named skin cancer (melanoma, basal cell, squamous cell...) are separate
+# answers; synonyms never score twice (eczema = atopic dermatitis = dermatitis; dandruff = seborrhoeic
+# dermatitis; cold sores = herpes simplex; warts = verrucas).
+id: name-skin-diseases
+mode: education
+type: name
+status: draft
+topics: [disease, skin, anatomy]
+prompt:
+  en: "Name as many skin diseases or conditions as you can."
+  fr: "Nomme autant de maladies ou d’affections de la peau que possible."
+  de: "Nenne so viele Hautkrankheiten oder Hautprobleme wie möglich."
+prompt_note:
+  en: "(source: NHS, MedlinePlus and dermatology guides)"
+  fr: "(source : NHS, MedlinePlus et guides de dermatologie)"
+  de: "(Quelle: NHS, MedlinePlus und Dermatologie-Ratgeber)"
+time_limit_s: 60
+multi: true
+seconds_per_answer: 5
+answers:
+  # --- Tier 1: what player A thinks of first ---
+  - canonical: "Acne"
+    aliases: ["spots", "pimples", "pimple", "zits", "zit", "acne vulgaris", "blackheads", "blackhead", "whiteheads",
+      "whitehead", "breakouts", "cystic acne", "teenage acne", "acne scars"]
+    tier: 1
+    names:
+      fr: ["Acné", "Boutons", "Bouton", "Points noirs", "Point noir", "Points blancs", "Acné juvénile"]
+      de: ["Akne", "Pickel", "Mitesser", "Pubertätsakne", "Pubertaetsakne", "Unreine Haut"]
+  - canonical: "Eczema"
+    aliases: ["atopic eczema", "atopic dermatitis", "dermatitis", "allergic eczema", "infantile eczema",
+      "childhood eczema", "flexural eczema", "excema", "exzema", "eczma"]
+    tier: 1
+    names:
+      fr: ["Eczéma", "Eczéma atopique", "Dermatite atopique", "Dermatite", "Exéma"]
+      de: ["Ekzem", "Ekzeme", "Exzem", "Neurodermitis", "Atopische Dermatitis", "Atopisches Ekzem"]
+  - canonical: "Psoriasis"
+    aliases: ["plaque psoriasis", "guttate psoriasis", "scalp psoriasis", "nail psoriasis", "pustular psoriasis",
+      "psoraisis"]
+    tier: 1
+    names:
+      de: ["Schuppenflechte", "Psoriasis"]
+  - canonical: "Warts"
+    aliases: ["wart", "verruca", "verrucas", "verrucae", "plantar wart", "plantar warts", "common warts",
+      "genital warts", "HPV"]
+    tier: 1
+    names:
+      fr: ["Verrues", "Verrue", "Verrue plantaire", "Condylomes", "Papillomavirus"]
+      de: ["Warzen", "Warze", "Dornwarzen", "Dornwarze", "Stachelwarzen", "Feigwarzen"]
+  - canonical: "Skin cancer"
+    aliases: ["skin cancers", "cancer of the skin", "non-melanoma skin cancer"]
+    tier: 1
+    names:
+      fr: ["Cancer de la peau", "Cancers de la peau", "Cancer cutané"]
+      de: ["Hautkrebs", "Heller Hautkrebs", "Weißer Hautkrebs", "Weisser Hautkrebs"]
+  - canonical: "Dandruff (seborrhoeic dermatitis)"
+    aliases: ["dandruff", "seborrhoeic dermatitis", "seborrheic dermatitis", "seborrhoeic eczema", "seborrheic eczema",
+      "seb derm", "cradle cap"]
+    tier: 1
+    note:
+      en: "Dandruff is the mildest form of seborrhoeic dermatitis, so they count as one answer."
+      fr: "Les pellicules sont la forme la plus légère de la dermatite séborrhéique, donc elles comptent pour une seule réponse."
+      de: "Schuppen sind die mildeste Form der seborrhoischen Dermatitis, deshalb zählen sie als eine Antwort."
+    names:
+      fr: ["Pellicules (dermatite séborrhéique)", "Pellicules", "Dermatite séborrhéique", "Eczéma séborrhéique",
+        "Croûtes de lait"]
+      de: ["Schuppen (seborrhoische Dermatitis)", "Schuppen", "Kopfschuppen", "Seborrhoische Dermatitis",
+        "Seborrhoisches Ekzem", "Kopfgneis", "Milchschorf"]
+  - canonical: "Sunburn"
+    aliases: ["sun burn", "sunburnt", "sunburned"]
+    tier: 1
+    names:
+      fr: ["Coup de soleil", "Coups de soleil", "Érythème solaire"]
+      de: ["Sonnenbrand"]
+  - canonical: "Cold sores"
+    aliases: ["cold sore", "herpes", "herpes simplex", "oral herpes", "genital herpes", "herpes labialis",
+      "fever blister", "fever blisters", "HSV"]
+    tier: 1
+    names:
+      fr: ["Bouton de fièvre", "Boutons de fièvre", "Herpès", "Herpès labial", "Herpès génital"]
+      de: ["Lippenherpes", "Herpes", "Fieberbläschen", "Fieberblaeschen", "Genitalherpes"]
+  - canonical: "Athlete's foot"
+    aliases: ["tinea pedis"]
+    tier: 1
+    names:
+      fr: ["Pied d’athlète", "Mycose du pied", "Mycose des pieds"]
+      de: ["Fußpilz"]
+  - canonical: "Moles"
+    aliases: ["mole", "naevus", "naevi", "nevus", "nevi", "beauty spot", "beauty spots"]
+    tier: 1
+    names:
+      fr: ["Grains de beauté", "Grain de beauté", "Nævus"]
+      de: ["Muttermale", "Muttermal", "Leberflecken", "Leberfleck", "Nävus"]
+  - canonical: "Hives"
+    aliases: ["urticaria", "nettle rash", "welts"]
+    tier: 1
+    names:
+      fr: ["Urticaire"]
+      de: ["Nesselsucht", "Nesselausschlag", "Urtikaria", "Quaddeln"]
+  - canonical: "Chickenpox"
+    aliases: ["chicken pox", "varicella"]
+    tier: 1
+    names:
+      fr: ["Varicelle"]
+      de: ["Windpocken", "Varizellen", "Wasserpocken"]
+  - canonical: "Nappy rash"
+    aliases: ["diaper rash", "nappy dermatitis", "diaper dermatitis"]
+    tier: 1
+    names:
+      fr: ["Érythème fessier", "Érythème du siège", "Fesses rouges"]
+      de: ["Windeldermatitis", "Windelausschlag", "Wunder Po", "Windelsoor"]
+  - canonical: "Birthmarks"
+    aliases: ["birthmark", "port wine stain", "port-wine stain", "strawberry mark", "strawberry birthmark",
+      "haemangioma", "hemangioma", "infantile haemangioma", "café au lait spots", "café au lait spot",
+      "mongolian spot", "congenital dermal melanocytosis", "stork mark", "salmon patch"]
+    tier: 1
+    names:
+      fr: ["Taches de naissance", "Tache de naissance", "Tache de vin", "Angiome", "Angiome plan", "Hémangiome",
+        "Tache café au lait", "Taches café au lait"]
+      de: ["Geburtsmale", "Geburtsmal", "Feuermal", "Blutschwamm", "Hämangiom", "Haemangiom", "Storchenbiss",
+        "Café-au-lait-Fleck", "Milchkaffeeflecken"]
+  - canonical: "Stretch marks"
+    aliases: ["stretch mark", "striae"]
+    tier: 1
+    names:
+      fr: ["Vergetures", "Vergeture"]
+      de: ["Dehnungsstreifen", "Schwangerschaftsstreifen"]
+  - canonical: "Dry skin"
+    aliases: ["xerosis", "xeroderma", "very dry skin"]
+    tier: 1
+    names:
+      fr: ["Peau sèche", "Sécheresse cutanée", "Xérose"]
+      de: ["Trockene Haut", "Xerose"]
+  # --- Tier 2: player B, or slower to come to mind ---
+  - canonical: "Melanoma"
+    aliases: ["malignant melanoma", "skin melanoma", "melanomas"]
+    tier: 2
+    names:
+      fr: ["Mélanome", "Mélanome malin"]
+      de: ["Melanom", "Schwarzer Hautkrebs", "Malignes Melanom"]
+  - canonical: "Rosacea"
+    aliases: ["acne rosacea", "rhinophyma", "rosacia"]
+    tier: 2
+    names:
+      fr: ["Rosacée", "Couperose"]
+      de: ["Rosazea", "Kupferfinne", "Couperose"]
+  - canonical: "Vitiligo"
+    aliases: []
+    tier: 2
+    names:
+      de: ["Weißfleckenkrankheit", "Weissfleckenkrankheit", "Vitiligo"]
+  - canonical: "Shingles"
+    aliases: ["herpes zoster", "zoster"]
+    tier: 2
+    names:
+      fr: ["Zona"]
+      de: ["Gürtelrose", "Guertelrose"]
+  - canonical: "Measles"
+    aliases: ["rubeola"]
+    tier: 2
+    names:
+      fr: ["Rougeole"]
+      de: ["Masern"]
+  - canonical: "Impetigo"
+    aliases: ["school sores"]
+    tier: 2
+    names:
+      fr: ["Impétigo"]
+      de: ["Impetigo", "Borkenflechte", "Grindflechte"]
+  - canonical: "Ringworm"
+    aliases: ["tinea", "tinea corporis", "tinea capitis", "scalp ringworm", "jock itch", "tinea cruris"]
+    tier: 2
+    names:
+      fr: ["Teigne", "Dermatophytose", "Herpès circiné"]
+      de: ["Hautpilz", "Ringelflechte", "Kopfpilz"]
+  - canonical: "Cellulitis"
+    aliases: ["erysipelas"]
+    tier: 2
+    names:
+      fr: ["Cellulite infectieuse", "Érysipèle", "Dermohypodermite"]
+      de: ["Phlegmone", "Wundrose", "Erysipel"]
+  - canonical: "Scabies"
+    aliases: []
+    tier: 2
+    names:
+      fr: ["Gale"]
+      de: ["Krätze", "Kraetze", "Skabies"]
+  - canonical: "Lice"
+    aliases: ["head lice", "louse", "head louse", "nits", "pediculosis", "body lice", "pubic lice", "crabs", "crab lice"]
+    tier: 2
+    names:
+      fr: ["Poux", "Pou", "Lentes", "Pédiculose", "Morpions"]
+      de: ["Läuse", "Laeuse", "Laus", "Kopfläuse", "Kopflaeuse", "Nissen", "Filzläuse", "Filzlaeuse"]
+  - canonical: "Contact dermatitis"
+    aliases: ["allergic contact dermatitis", "irritant contact dermatitis", "irritant dermatitis", "poison ivy",
+      "poison oak", "poison sumac", "nickel allergy"]
+    tier: 2
+    names:
+      fr: ["Eczéma de contact", "Dermatite de contact", "Allergie au nickel"]
+      de: ["Kontaktekzem", "Kontaktdermatitis", "Kontaktallergie", "Nickelallergie"]
+  - canonical: "Heat rash"
+    aliases: ["prickly heat", "miliaria"]
+    tier: 2
+    names:
+      fr: ["Bourbouille", "Miliaire", "Boutons de chaleur"]
+      de: ["Hitzepickel", "Hitzeausschlag", "Schweißfrieseln", "Schweissfrieseln"]
+  - canonical: "Boils"
+    aliases: ["boil", "furuncle", "furuncles", "carbuncle", "carbuncles", "abscess", "skin abscess"]
+    tier: 2
+    names:
+      fr: ["Furoncles", "Furoncle", "Abcès", "Abcès cutané"]
+      de: ["Furunkel", "Karbunkel", "Abszess", "Eitergeschwür", "Eitergeschwuer"]
+  - canonical: "Skin tags"
+    aliases: ["skin tag", "acrochordon", "acrochorda"]
+    tier: 2
+    names:
+      fr: ["Acrochordons", "Acrochordon", "Excroissances de peau"]
+      de: ["Stielwarzen", "Stielwarze", "Hautanhängsel", "Hautanhaengsel"]
+  - canonical: "Skin cysts"
+    aliases: ["skin cyst", "cyst", "cysts", "sebaceous cyst", "sebaceous cysts", "epidermoid cyst", "pilar cyst"]
+    tier: 2
+    names:
+      fr: ["Kystes", "Kyste", "Kyste sébacé", "Kyste épidermoïde"]
+      de: ["Zysten", "Zyste", "Talgzyste", "Grützbeutel", "Gruetzbeutel", "Atherom"]
+  - canonical: "Corns and calluses"
+    aliases: ["corn", "corns", "callus", "calluses", "callouses", "callous"]
+    tier: 2
+    names:
+      fr: ["Cors et durillons", "Cors", "Cor au pied", "Durillon", "Durillons", "Callosité", "Callosités"]
+      de: ["Hühneraugen und Hornhaut", "Hühnerauge", "Huehnerauge", "Hühneraugen", "Huehneraugen", "Hornhaut",
+        "Schwiele", "Schwielen"]
+  - canonical: "Ingrown toenail"
+    aliases: ["ingrown toenails", "ingrowing toenail", "ingrown nail", "ingrown nails"]
+    tier: 2
+    names:
+      fr: ["Ongle incarné", "Ongles incarnés"]
+      de: ["Eingewachsener Zehennagel", "Eingewachsener Nagel", "Eingewachsene Nägel", "Eingewachsene Naegel"]
+  - canonical: "Fungal nail infection"
+    aliases: ["onychomycosis", "nail fungus", "toenail fungus", "fungal nails", "tinea unguium"]
+    tier: 2
+    names:
+      fr: ["Mycose des ongles", "Mycose de l’ongle", "Onychomycose"]
+      de: ["Nagelpilz", "Onychomykose"]
+  - canonical: "Hair loss (alopecia)"
+    aliases: ["hair loss", "alopecia", "alopecia areata", "baldness", "balding", "male pattern baldness",
+      "female pattern hair loss", "androgenetic alopecia", "thinning hair"]
+    tier: 2
+    names:
+      fr: ["Perte de cheveux (alopécie)", "Perte de cheveux", "Chute de cheveux", "Chute des cheveux", "Alopécie",
+        "Calvitie", "Pelade"]
+      de: ["Haarausfall (Alopezie)", "Haarausfall", "Alopezie", "Glatze", "Kreisrunder Haarausfall", "Geheimratsecken"]
+  - canonical: "Excessive sweating (hyperhidrosis)"
+    aliases: ["excessive sweating", "hyperhidrosis", "sweating too much", "heavy sweating"]
+    tier: 2
+    names:
+      fr: ["Transpiration excessive (hyperhidrose)", "Transpiration excessive", "Sueurs excessives", "Hyperhidrose"]
+      de: ["Übermäßiges Schwitzen (Hyperhidrose)", "Übermäßiges Schwitzen", "Uebermaessiges Schwitzen",
+        "Starkes Schwitzen", "Hyperhidrose"]
+  - canonical: "Skin ulcers"
+    aliases: ["skin ulcer", "leg ulcer", "leg ulcers", "venous leg ulcer", "venous ulcer", "pressure ulcer",
+      "pressure ulcers", "pressure sore", "pressure sores", "bedsores", "bed sores", "decubitus ulcer"]
+    tier: 2
+    names:
+      fr: ["Ulcères cutanés", "Ulcère cutané", "Ulcère de jambe", "Ulcère variqueux", "Escarre", "Escarres"]
+      de: ["Hautgeschwüre", "Hautgeschwuere", "Hautgeschwür", "Ulcus cruris", "Offenes Bein", "Dekubitus",
+        "Druckgeschwür", "Druckgeschwuer", "Wundliegen"]
+  - canonical: "Chilblains"
+    aliases: ["chilblain", "pernio"]
+    tier: 2
+    names:
+      fr: ["Engelures", "Engelure"]
+      de: ["Frostbeulen", "Frostbeule", "Pernionen"]
+  - canonical: "Folliculitis"
+    aliases: ["razor bumps", "shaving rash", "ingrown hairs", "ingrown hair", "pseudofolliculitis", "barber's itch"]
+    tier: 2
+    names:
+      fr: ["Folliculite", "Feu du rasoir", "Poils incarnés", "Poil incarné", "Pseudofolliculite"]
+      de: ["Follikulitis", "Haarbalgentzündung", "Haarbalgentzuendung", "Rasurbrand", "Rasierpickel",
+        "Eingewachsene Haare"]
+  - canonical: "Polymorphic light eruption"
+    aliases: ["polymorphous light eruption", "PLE", "sun allergy", "sun rash"]
+    tier: 2
+    names:
+      fr: ["Lucite estivale", "Lucite polymorphe", "Lucite", "Allergie au soleil"]
+      de: ["Sonnenallergie", "Polymorphe Lichtdermatose", "Sonnenekzem"]
+  - canonical: "Albinism"
+    aliases: ["oculocutaneous albinism"]
+    tier: 2
+    names:
+      fr: ["Albinisme"]
+      de: ["Albinismus"]
+  # --- Tier 3: player C (BSc: pathology, immunology, genetics; less common conditions) ---
+  - canonical: "Basal cell carcinoma"
+    aliases: ["basal cell cancer", "BCC", "rodent ulcer"]
+    tier: 3
+    names:
+      fr: ["Carcinome basocellulaire", "Basaliome", "Épithélioma basocellulaire"]
+      de: ["Basalzellkarzinom", "Basaliom", "Basalzellkrebs"]
+  - canonical: "Squamous cell carcinoma"
+    aliases: ["squamous cell cancer", "cutaneous squamous cell carcinoma", "SCC", "Bowen's disease"]
+    tier: 3
+    names:
+      fr: ["Carcinome épidermoïde", "Carcinome spinocellulaire", "Épithélioma spinocellulaire", "Maladie de Bowen"]
+      de: ["Plattenepithelkarzinom", "Spinaliom", "Stachelzellkrebs", "Morbus Bowen"]
+  - canonical: "Actinic keratosis"
+    aliases: ["actinic keratoses", "solar keratosis", "solar keratoses", "AK"]
+    tier: 3
+    names:
+      fr: ["Kératose actinique", "Kératoses actiniques", "Kératose solaire"]
+      de: ["Aktinische Keratose", "Solare Keratose", "Lichtschwiele"]
+  - canonical: "Seborrhoeic keratosis"
+    aliases: ["seborrheic keratosis", "seborrhoeic keratoses", "seborrheic keratoses", "seborrhoeic wart",
+      "seborrhoeic warts", "seborrheic wart", "seborrheic warts", "basal cell papilloma"]
+    tier: 3
+    names:
+      fr: ["Kératose séborrhéique", "Kératoses séborrhéiques", "Verrue séborrhéique", "Verrues séborrhéiques"]
+      de: ["Seborrhoische Keratose", "Alterswarzen", "Alterswarze", "Seborrhoische Warze"]
+  - canonical: "Merkel cell carcinoma"
+    aliases: ["merkel cell cancer"]
+    tier: 3
+    names:
+      fr: ["Carcinome de Merkel", "Carcinome à cellules de Merkel"]
+      de: ["Merkelzellkarzinom", "Merkel-Zell-Karzinom"]
+  - canonical: "Kaposi sarcoma"
+    aliases: ["kaposi's sarcoma"]
+    tier: 3
+    names:
+      fr: ["Sarcome de Kaposi", "Maladie de Kaposi"]
+      de: ["Kaposi-Sarkom"]
+  - canonical: "Cutaneous T-cell lymphoma"
+    aliases: ["mycosis fungoides", "CTCL", "skin lymphoma"]
+    tier: 3
+    names:
+      fr: ["Lymphome T cutané", "Lymphome cutané", "Mycosis fongoïde"]
+      de: ["Kutanes T-Zell-Lymphom", "Hautlymphom"]
+  - canonical: "Molluscum contagiosum"
+    aliases: ["molluscum"]
+    tier: 3
+    names:
+      de: ["Dellwarzen", "Dellwarze"]
+  - canonical: "Pityriasis versicolor"
+    aliases: ["tinea versicolor"]
+    tier: 3
+    names:
+      de: ["Kleienpilzflechte", "Kleiepilzflechte"]
+  - canonical: "Pityriasis rosea"
+    aliases: []
+    tier: 3
+    names:
+      fr: ["Pityriasis rosé de Gibert", "Pityriasis rosé"]
+      de: ["Röschenflechte", "Roeschenflechte"]
+  - canonical: "Lichen planus"
+    aliases: []
+    tier: 3
+    names:
+      fr: ["Lichen plan"]
+      de: ["Knötchenflechte", "Knoetchenflechte", "Lichen ruber planus", "Lichen ruber"]
+  - canonical: "Lichen sclerosus"
+    aliases: []
+    tier: 3
+    names:
+      fr: ["Lichen scléreux", "Lichen scléro-atrophique"]
+  - canonical: "Hidradenitis suppurativa"
+    aliases: ["acne inversa", "HS"]
+    tier: 3
+    names:
+      fr: ["Hidradénite suppurée", "Maladie de Verneuil", "Acné inversée"]
+      de: ["Akne inversa"]
+  - canonical: "Lupus"
+    aliases: ["cutaneous lupus", "discoid lupus", "lupus erythematosus", "systemic lupus erythematosus", "SLE",
+      "butterfly rash"]
+    tier: 3
+    names:
+      fr: ["Lupus", "Lupus érythémateux", "Lupus érythémateux disséminé", "Lupus discoïde"]
+      de: ["Lupus", "Lupus erythematodes", "Systemischer Lupus erythematodes", "Schmetterlingserythem",
+        "Schmetterlingsflechte"]
+  - canonical: "Scleroderma"
+    aliases: ["systemic sclerosis", "morphoea", "morphea"]
+    tier: 3
+    names:
+      fr: ["Sclérodermie", "Sclérodermie systémique", "Morphée"]
+      de: ["Sklerodermie", "Systemische Sklerose", "Zirkumskripte Sklerodermie"]
+  - canonical: "Pemphigus"
+    aliases: ["pemphigus vulgaris"]
+    tier: 3
+  - canonical: "Bullous pemphigoid"
+    aliases: ["pemphigoid"]
+    tier: 3
+    names:
+      fr: ["Pemphigoïde bulleuse", "Pemphigoïde"]
+      de: ["Bullöses Pemphigoid", "Bulloeses Pemphigoid"]
+  - canonical: "Dermatitis herpetiformis"
+    aliases: []
+    tier: 3
+    names:
+      fr: ["Dermatite herpétiforme"]
+      de: ["Dermatitis herpetiformis Duhring", "Morbus Duhring"]
+  - canonical: "Keratosis pilaris"
+    aliases: ["chicken skin"]
+    tier: 3
+    names:
+      fr: ["Kératose pilaire", "Peau de poulet"]
+      de: ["Keratosis pilaris", "Reibeisenhaut"]
+  - canonical: "Ichthyosis"
+    aliases: ["ichthyosis vulgaris", "fish scale disease"]
+    tier: 3
+    names:
+      fr: ["Ichtyose"]
+      de: ["Ichthyose", "Fischschuppenkrankheit"]
+  - canonical: "Epidermolysis bullosa"
+    aliases: ["butterfly skin", "EB"]
+    tier: 3
+    names:
+      fr: ["Épidermolyse bulleuse", "Peau de papillon", "Enfants papillons"]
+      de: ["Epidermolysis bullosa", "Schmetterlingskrankheit", "Schmetterlingskinder"]
+  - canonical: "Melasma"
+    aliases: ["chloasma", "mask of pregnancy"]
+    tier: 3
+    names:
+      fr: ["Mélasma", "Masque de grossesse"]
+      de: ["Melasma", "Schwangerschaftsmaske", "Schwangerschaftsflecken"]
+  - canonical: "Angioedema"
+    aliases: []
+    tier: 3
+    names:
+      fr: ["Angiœdème", "Angio-œdème", "Œdème de Quincke"]
+      de: ["Angioödem", "Angiooedem", "Quincke-Ödem", "Quincke-Oedem"]
+  - canonical: "Erythema multiforme"
+    aliases: []
+    tier: 3
+    names:
+      fr: ["Érythème polymorphe"]
+      de: ["Erythema multiforme", "Kokardenerythem"]
+  - canonical: "Stevens-Johnson syndrome"
+    aliases: ["SJS", "toxic epidermal necrolysis", "TEN"]
+    tier: 3
+    names:
+      fr: ["Syndrome de Stevens-Johnson", "Syndrome de Lyell", "Nécrolyse épidermique toxique"]
+      de: ["Stevens-Johnson-Syndrom", "Lyell-Syndrom", "Toxische epidermale Nekrolyse"]
+  - canonical: "Keloids"
+    aliases: ["keloid", "keloid scar", "keloid scars"]
+    tier: 3
+    names:
+      fr: ["Chéloïdes", "Chéloïde", "Cicatrice chéloïde"]
+      de: ["Keloide", "Keloid", "Wulstnarbe", "Wulstnarben"]
+  - canonical: "Lipoma"
+    aliases: ["lipomas", "fatty lump"]
+    tier: 3
+    names:
+      fr: ["Lipome", "Lipomes", "Boule de graisse"]
+      de: ["Lipom", "Lipome", "Fettgeschwulst"]
+  - canonical: "Milia"
+    aliases: ["milium", "milk spots"]
+    tier: 3
+    names:
+      fr: ["Grains de milium", "Grains de lait"]
+      de: ["Milien", "Hautgrieß", "Hautgriess", "Grießkörner", "Griesskoerner"]
+  - canonical: "Discoid eczema"
+    aliases: ["nummular eczema", "nummular dermatitis"]
+    tier: 3
+    names:
+      fr: ["Eczéma nummulaire", "Eczéma discoïde"]
+      de: ["Nummuläres Ekzem", "Nummulaeres Ekzem", "Münzekzem", "Muenzekzem"]
+  - canonical: "Pompholyx"
+    aliases: ["dyshidrotic eczema", "dyshidrosis"]
+    tier: 3
+    names:
+      fr: ["Dysidrose", "Eczéma dyshidrosique"]
+      de: ["Dyshidrose", "Dyshidrotisches Ekzem"]
+  - canonical: "Varicose eczema"
+    aliases: ["stasis dermatitis", "stasis eczema", "venous eczema", "gravitational eczema"]
+    tier: 3
+    names:
+      fr: ["Eczéma variqueux", "Dermite de stase", "Dermatite de stase"]
+      de: ["Stauungsekzem", "Stauungsdermatitis", "Varikoses Ekzem"]
+  - canonical: "Perioral dermatitis"
+    aliases: []
+    tier: 3
+    names:
+      fr: ["Dermatite péri-orale", "Dermite péri-orale"]
+      de: ["Periorale Dermatitis", "Mundrose"]
+  - canonical: "Intertrigo"
+    aliases: ["sweat rash"]
+    tier: 3
+    names:
+      de: ["Intertrigo", "Hautwolf", "Wundsein"]
+  - canonical: "Paronychia"
+    aliases: ["whitlow"]
+    tier: 3
+    names:
+      fr: ["Périonyxis", "Panaris", "Tourniole"]
+      de: ["Paronychie", "Nagelbettentzündung", "Nagelbettentzuendung"]
+  - canonical: "Hirsutism"
+    aliases: ["excessive hair growth", "excess hair growth", "excessive hair"]
+    tier: 3
+    names:
+      fr: ["Hirsutisme", "Pilosité excessive"]
+      de: ["Hirsutismus", "Übermäßige Behaarung", "Uebermaessige Behaarung", "Starke Behaarung"]
+  - canonical: "Leprosy"
+    aliases: ["hansen's disease", "hansen disease"]
+    tier: 3
+    names:
+      fr: ["Lèpre", "Maladie de Hansen"]
+      de: ["Lepra", "Aussatz"]
+  - canonical: "Leishmaniasis"
+    aliases: ["cutaneous leishmaniasis", "leishmania"]
+    tier: 3
+    names:
+      fr: ["Leishmaniose", "Leishmaniose cutanée", "Bouton d’Orient"]
+      de: ["Leishmaniose", "Hautleishmaniose", "Orientbeule"]
+  - canonical: "Granuloma annulare"
+    aliases: []
+    tier: 3
+    names:
+      fr: ["Granulome annulaire"]
+      de: ["Granuloma anulare", "Ringgranulom"]
+  - canonical: "Xeroderma pigmentosum"
+    aliases: ["XP"]
+    tier: 3
+    note:
+      en: "A rare genetic condition: the skin can't repair DNA damaged by sunlight."
+      fr: "Une maladie génétique rare : la peau ne peut pas réparer l’ADN abîmé par le soleil."
+      de: "Eine seltene Erbkrankheit: Die Haut kann vom Sonnenlicht geschädigte DNA nicht reparieren."
+    names:
+      fr: ["Xeroderma pigmentosum", "Maladie des enfants de la lune", "Enfants de la lune"]
+      de: ["Mondscheinkrankheit", "Mondscheinkinder"]
+  - canonical: "Rubella"
+    aliases: ["german measles"]
+    tier: 3
+    names:
+      fr: ["Rubéole"]
+      de: ["Röteln", "Roeteln"]
+  - canonical: "Slapped cheek syndrome"
+    aliases: ["slapped cheek", "fifth disease", "parvovirus", "erythema infectiosum"]
+    tier: 3
+    names:
+      fr: ["Mégalérythème épidémique", "Cinquième maladie", "Érythème infectieux"]
+      de: ["Ringelröteln", "Ringelroeteln", "Fünfte Krankheit", "Fuenfte Krankheit"]
+  - canonical: "Roseola"
+    aliases: ["roseola infantum", "sixth disease", "exanthem subitum"]
+    tier: 3
+    names:
+      fr: ["Roséole", "Exanthème subit", "Sixième maladie"]
+      de: ["Dreitagefieber", "Drei-Tage-Fieber"]
+  - canonical: "Hand, foot and mouth disease"
+    aliases: ["hand foot and mouth", "hand foot mouth", "hand foot mouth disease", "hand, foot & mouth disease",
+      "hand foot & mouth", "HFMD", "coxsackie", "coxsackievirus"]
+    tier: 3
+    names:
+      fr: ["Syndrome pieds-mains-bouche", "Maladie pieds-mains-bouche", "Pieds-mains-bouche", "Syndrome main-pied-bouche"]
+      de: ["Hand-Fuß-Mund-Krankheit", "Hand-Fuß-Mund", "HFMK"]
+  - canonical: "Scarlet fever"
+    aliases: ["scarlatina"]
+    tier: 3
+    names:
+      fr: ["Scarlatine"]
+      de: ["Scharlach"]
+  - canonical: "Sarcoidosis"
+    aliases: ["sarcoid", "cutaneous sarcoidosis"]
+    tier: 3
+    names:
+      fr: ["Sarcoïdose"]
+      de: ["Sarkoidose", "Morbus Boeck"]
+  - canonical: "Acanthosis nigricans"
+    aliases: []
+    tier: 3
+  - canonical: "Porphyria"
+    aliases: ["porphyria cutanea tarda"]
+    tier: 3
+    names:
+      fr: ["Porphyrie", "Porphyrie cutanée tardive"]
+      de: ["Porphyrie"]
+  - canonical: "Behçet's disease"
+    aliases: ["behçet's", "behçet's syndrome", "behcet disease"]
+    tier: 3
+    names:
+      fr: ["Maladie de Behçet"]
+      de: ["Morbus Behçet", "Behçet-Krankheit"]
+wrong:
+  - text: "rash"
+    aliases: ["rashes", "skin rash", "itch", "itching", "itchy skin", "pruritus", "blister", "blisters", "redness", "red skin"]
+    note:
+      en: "That's a sign shared by many conditions. Which one causes it?"
+      fr: "C’est un signe commun à beaucoup d’affections. Laquelle le provoque ?"
+      de: "Das ist ein Zeichen, das bei vielen Erkrankungen vorkommt. Welche steckt dahinter?"
+    names:
+      fr: ["Éruption", "Éruption cutanée", "Démangeaisons", "Démangeaison", "Prurit", "Ampoule", "Ampoules", "Cloque",
+        "Cloques", "Rougeurs", "Peau rouge"]
+      de: ["Ausschlag", "Hautausschlag", "Juckreiz", "Jucken", "Blase", "Blasen", "Rötung", "Roetung", "Rote Haut"]
+  - text: "allergy"
+    aliases: ["allergies", "skin allergy", "allergic reaction", "allergic rash"]
+    note:
+      en: "Allergies can show up on the skin in different ways. Which one? Hives and contact dermatitis both count."
+      fr: "Les allergies peuvent se voir sur la peau de plusieurs façons. Laquelle ? L’urticaire et l’eczéma de contact comptent tous les deux."
+      de: "Allergien zeigen sich auf der Haut auf verschiedene Weise. Welche? Nesselsucht und Kontaktekzem zählen beide."
+    names:
+      fr: ["Allergie", "Allergie cutanée", "Réaction allergique"]
+      de: ["Allergie", "Allergien", "Hautallergie", "Allergische Reaktion"]
+  - text: "cancer"
+    aliases: ["cancers", "carcinoma", "tumour", "tumor"]
+    note:
+      en: "Which kind? Skin cancer counts, and so does each of its main types."
+      fr: "Quel type ? Le cancer de la peau compte, et chacun de ses principaux types aussi."
+      de: "Welche Art? Hautkrebs zählt, und jede seiner Hauptformen auch."
+    names:
+      fr: ["Tumeur", "Carcinome"]
+      de: ["Krebs", "Karzinom"]
+  - text: "skin infection"
+    aliases: ["skin infections", "bacterial skin infection", "viral skin infection", "fungal skin infection", "fungal infection", "fungus"]
+    note:
+      en: "Which one? Impetigo, cellulitis, ringworm and athlete's foot are a few that count."
+      fr: "Laquelle ? L’impétigo, la cellulite infectieuse, la teigne et le pied d’athlète en font partie."
+      de: "Welche? Impetigo, Wundrose, Hautpilz und Fußpilz sind ein paar, die zählen."
+    names:
+      fr: ["Infection de la peau", "Infection cutanée", "Infection fongique", "Mycose", "Champignon", "Champignons"]
+      de: ["Hautinfektion", "Hautinfekt", "Pilzinfektion", "Pilz"]
+  - text: "freckles"
+    aliases: ["freckle"]
+    note:
+      en: "Freckles are just small patches of extra skin colour, not growths, so they don't count. Moles do!"
+      fr: "Les taches de rousseur sont juste de petites zones de peau plus colorée, pas des excroissances, donc elles ne comptent pas. Les grains de beauté, si !"
+      de: "Sommersprossen sind nur kleine Flecken mit mehr Hautfarbe, keine Wucherungen, deshalb zählen sie nicht. Muttermale schon!"
+    names:
+      fr: ["Taches de rousseur", "Tache de rousseur", "Éphélides"]
+      de: ["Sommersprossen", "Sommersprosse"]
+  - text: "wrinkles"
+    aliases: ["wrinkle", "fine lines", "crow's feet", "sagging skin", "grey hair", "gray hair", "age spots", "liver spots",
+      "sun spots", "sunspots", "solar lentigo", "solar lentigines", "lentigo"]
+    note:
+      en: "Wrinkles, grey hair and age spots come with normal skin ageing, so they aren't skin conditions."
+      fr: "Les rides, les cheveux gris et les taches de vieillesse viennent avec le vieillissement normal de la peau, donc ce ne sont pas des affections de la peau."
+      de: "Falten, graue Haare und Altersflecken gehören zur normalen Hautalterung, deshalb sind sie keine Hauterkrankungen."
+    names:
+      fr: ["Rides", "Ride", "Ridules", "Pattes d’oie", "Cheveux gris", "Cheveux blancs", "Taches de vieillesse",
+        "Taches brunes", "Taches solaires", "Lentigo solaire"]
+      de: ["Falten", "Falte", "Krähenfüße", "Kraehenfuesse", "Graue Haare", "Altersflecken", "Pigmentflecken",
+        "Sonnenflecken", "Lentigo solaris"]
+  - text: "scars"
+    aliases: ["scar", "scarring"]
+    note:
+      en: "Scars are the skin's normal way of healing. Raised, overgrown keloid scars do count!"
+      fr: "Les cicatrices sont la façon normale dont la peau guérit. Les cicatrices épaisses et en relief, les chéloïdes, comptent !"
+      de: "Narben sind der normale Weg, wie Haut heilt. Dicke, wulstige Keloide zählen aber!"
+    names:
+      fr: ["Cicatrices", "Cicatrice"]
+      de: ["Narben", "Narbe"]
+  - text: "cellulite"
+    aliases: []
+    note:
+      en: "Cellulite is a normal dimpling of the fat layer under the skin, not a skin condition."
+      fr: "La cellulite (peau d’orange) est un capiton normal de la graisse sous la peau, pas une maladie de peau. Si tu pensais à l’infection, essaie « cellulite infectieuse » !"
+      de: "Cellulite ist eine normale Dellenbildung im Fettgewebe unter der Haut, keine Hauterkrankung."
+    names:
+      fr: ["Peau d’orange", "Capitons"]
+      de: ["Orangenhaut"]
+  - text: "cuts"
+    aliases: ["cut", "bruises", "bruise", "burns", "burn", "grazes", "graze", "scratches", "scratch", "wounds", "wound",
+      "insect bites", "insect bite", "bites", "bug bites", "mosquito bites", "bee sting", "stings", "splinter", "frostbite"]
+    note:
+      en: "Cuts, bruises, burns and bites are injuries, not skin conditions. Sunburn counts: health guides list it as a skin reaction to UV light."
+      fr: "Les coupures, les bleus, les brûlures et les piqûres sont des blessures, pas des affections de la peau. Le coup de soleil compte : les guides de santé le classent comme une réaction de la peau aux UV."
+      de: "Schnitte, blaue Flecken, Verbrennungen und Stiche sind Verletzungen, keine Hauterkrankungen. Sonnenbrand zählt: Gesundheitsratgeber führen ihn als Reaktion der Haut auf UV-Licht."
+    names:
+      fr: ["Coupure", "Coupures", "Bleu", "Bleus", "Ecchymose", "Brûlure", "Brûlures", "Égratignure", "Égratignures",
+        "Écorchure", "Plaie", "Plaies", "Piqûre", "Piqûres", "Piqûre d’insecte", "Piqûres d’insectes",
+        "Piqûre de moustique", "Piqûres de moustiques", "Piqûre de guêpe", "Écharde", "Gelure", "Gelures", "Morsure",
+        "Morsures"]
+      de: ["Schnitt", "Schnittwunde", "Schnittwunden", "Bluterguss", "Blauer Fleck", "Blaue Flecken", "Verbrennung",
+        "Verbrennungen", "Schürfwunde", "Schuerfwunde", "Kratzer", "Wunde", "Wunden", "Insektenstich", "Insektenstiche",
+        "Mückenstich", "Mueckenstich", "Mückenstiche", "Bienenstich", "Stich", "Stiche", "Splitter", "Erfrierung",
+        "Erfrierungen", "Biss", "Bisse"]
+  - text: "jaundice"
+    aliases: []
+    note:
+      en: "Jaundice turns the skin yellow, but the cause lies in the liver or the blood, not in the skin itself."
+      fr: "La jaunisse rend la peau jaune, mais la cause se trouve dans le foie ou le sang, pas dans la peau elle-même."
+      de: "Gelbsucht färbt die Haut gelb, aber die Ursache liegt in der Leber oder im Blut, nicht in der Haut selbst."
+    names:
+      fr: ["Jaunisse", "Ictère"]
+      de: ["Gelbsucht", "Ikterus"]
+  - text: "varicose veins"
+    aliases: ["varicose vein"]
+    note:
+      en: "Varicose veins are swollen veins under the skin, a blood vessel condition. The itchy varicose eczema they can cause does count!"
+      fr: "Les varices sont des veines gonflées sous la peau, un problème de vaisseaux sanguins. L’eczéma variqueux qui démange, qu’elles peuvent provoquer, compte !"
+      de: "Krampfadern sind geschwollene Venen unter der Haut, ein Problem der Blutgefäße. Das juckende Stauungsekzem, das sie auslösen können, zählt!"
+    names:
+      fr: ["Varices", "Varice"]
+      de: ["Krampfadern", "Krampfader", "Varizen"]
+reveal:
+  - speaker: lumma
+    text:
+      en: "We listed conditions of the skin, hair and nails from Earthling health guides: rashes, skin infections, lumps and bumps, and skin cancers. Freckles, wrinkles and scars are normal, and cuts or bruises are injuries, so they weren't on our list."
+      fr: "Nous avons listé les affections de la peau, des cheveux et des ongles d’après les guides de santé terriens : éruptions, infections de la peau, boules et bosses, et cancers de la peau. Les taches de rousseur, les rides et les cicatrices sont normales, et les coupures ou les bleus sont des blessures, donc ils n’étaient pas sur notre liste."
+      de: "Wir haben Erkrankungen von Haut, Haaren und Nägeln aus den Gesundheitsratgebern der Erdlinge gesammelt: Ausschläge, Hautinfektionen, Knoten und Beulen und Hautkrebs. Sommersprossen, Falten und Narben sind normal, und Schnitte oder blaue Flecken sind Verletzungen, deshalb standen sie nicht auf unserer Liste."
+  - speaker: noly
+    text:
+      en: "Skin is packed with immune cells right under the surface. Researchers map where they sit in psoriasis, eczema and melanoma to see what goes wrong, and what helps!"
+      fr: "La peau est remplie de cellules immunitaires juste sous la surface. Les chercheurs cartographient où elles se trouvent dans le psoriasis, l’eczéma et le mélanome pour voir ce qui se dérègle, et ce qui aide !"
+      de: "Die Haut steckt direkt unter der Oberfläche voller Immunzellen. Forschende kartieren, wo sie bei Schuppenflechte, Neurodermitis und Melanom sitzen, um zu sehen, was schiefläuft und was hilft!"
+sources:
+  - kind: website
+    label: "NHS Health A to Z (conditions pages, e.g. atopic eczema, psoriasis, acne, rosacea, vitiligo, hives, impetigo, cellulitis, scabies, skin tags, birthmarks, stretch marks, corns and calluses, hyperhidrosis, chilblains, heat rash, hair loss, sunburn, moles, varicose eczema)"
+    url: "https://www.nhs.uk/conditions/"
+  - kind: database
+    label: "MedlinePlus (NIH): Skin, Hair and Nails health topics (also files chickenpox, measles, rubella, fifth disease, shingles, leishmaniasis, porphyria and Behçet's syndrome under skin)"
+    url: "https://medlineplus.gov/skinhairandnails.html"
+  - kind: website
+    label: "American Academy of Dermatology: Diseases and conditions A to Z"
+    url: "https://www.aad.org/public/diseases/a-z"
+  - kind: website
+    label: "DermNet: dermatology topics A to Z"
+    url: "https://dermnetnz.org/topics"
+  - kind: website
+    label: "American Academy of Dermatology: Seborrheic dermatitis (dandruff may be considered its mildest form)"
+    url: "https://www.aad.org/public/diseases/a-z/seborrheic-dermatitis-overview"
+  - kind: website
+    label: "NHS: Non-melanoma skin cancer (basal cell carcinoma and squamous cell carcinoma)"
+    url: "https://www.nhs.uk/conditions/non-melanoma-skin-cancer/"
+  - kind: website
+    label: "NHS: Melanoma skin cancer"
+    url: "https://www.nhs.uk/conditions/melanoma-skin-cancer/"
+  - kind: website
+    label: "NHS: Sunburn (damage to the skin caused by too much sun)"
+    url: "https://www.nhs.uk/conditions/sunburn/"
+  - kind: website
+    label: "NHS: Moles (most people have them, usually harmless)"
+    url: "https://www.nhs.uk/conditions/moles/"
+  - kind: website
+    label: "NHS: Contact dermatitis"
+    url: "https://www.nhs.uk/conditions/contact-dermatitis/"
+  - kind: website
+    label: "NHS: Rashes in babies and children (chickenpox, measles, scarlet fever, hand, foot and mouth disease, slapped cheek syndrome, impetigo and more)"
+    url: "https://www.nhs.uk/conditions/rashes-babies-and-children/"
+  - kind: website
+    label: "NHS: Roseola (a common viral illness in babies and young children, with a high temperature followed by a rash)"
+    url: "https://www.nhs.uk/conditions/roseola/"
+  - kind: website
+    label: "MedlinePlus Genetics: Xeroderma pigmentosum (extreme sensitivity to UV light from a DNA repair defect)"
+    url: "https://medlineplus.gov/genetics/condition/xeroderma-pigmentosum/"
+  - kind: website
+    label: "DermNet: Ephelis (freckle): pigment cells make more pigment than usual in otherwise normal skin, with no increase in their number"
+    url: "https://dermnetnz.org/topics/ephelis"
+  - kind: website
+    label: "DermNet: Cellulite (dimpling seen on the thighs, buttocks and abdomen of nearly all women, due to fat bulging into the dermis)"
+    url: "https://dermnetnz.org/topics/cellulite"
+  - kind: website
+    label: "MedlinePlus (NIH): Skin aging (wrinkles, age spots and dryness come with age)"
+    url: "https://medlineplus.gov/skinaging.html"
+  - kind: website
+    label: "NHS: Scars (including raised keloid scars)"
+    url: "https://www.nhs.uk/conditions/scars/"
+  - kind: website
+    label: "NHS: Jaundice (yellow skin or eyes, often a sign of a liver problem)"
+    url: "https://www.nhs.uk/conditions/jaundice/"
+  - kind: website
+    label: "NHS: Varicose eczema (common in people with varicose veins, caused by increased pressure in the leg veins)"
+    url: "https://www.nhs.uk/conditions/varicose-eczema/"
+  - kind: website
+    label: "NHS: Varicose veins (swollen and enlarged veins)"
+    url: "https://www.nhs.uk/conditions/varicose-veins/"
+  - kind: literature
+    label: "Castillo RL et al. (2023) Spatial transcriptomics stratifies psoriatic disease severity by emergent cellular ecosystems. Sci Immunol 8:eabq7991"
+    url: "https://doi.org/10.1126/sciimmunol.abq7991"
+  - kind: literature
+    label: "Mitamura Y et al. (2023) Spatial transcriptomics combined with single-cell RNA-sequencing unravels the complex inflammatory cell network in atopic dermatitis. Allergy 78:2215-2231"
+    url: "https://doi.org/10.1111/all.15781"
+  - kind: literature
+    label: "Thrane K et al. (2018) Spatially resolved transcriptomics enables dissection of genetic heterogeneity in stage III cutaneous malignant melanoma. Cancer Res 78:5970-5979"
+    url: "https://doi.org/10.1158/0008-5472.CAN-18-0747"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New Education "name as many" round (disease relevance). Selection rule (explained in the reveal):
+    conditions of the skin, hair and nails named by the NHS Health A to Z, MedlinePlus "Skin, Hair
+    and Nails" and dermatology patient guides (AAD, DermNet). 89 answers: 16 tier 1, 25 tier 2,
+    48 tier 3.
+    Credit rules: (1) "skin cancer" is its own tier-1 answer, and melanoma (tier 2), basal cell
+    carcinoma, squamous cell carcinoma, Merkel cell carcinoma, Kaposi sarcoma and cutaneous T-cell
+    lymphoma (tier 3) each score on top: there are only a few named types, so a player can't farm
+    them, and knowing them is real knowledge; "non-melanoma skin cancer" maps to the generic answer;
+    bare "cancer" gets a "which kind?" hint. (2) Synonyms never score twice: eczema, atopic
+    dermatitis and bare "dermatitis" are one answer (the NHS and AAD use eczema and dermatitis
+    interchangeably), while contact dermatitis, discoid eczema, pompholyx, varicose eczema, perioral
+    dermatitis and dermatitis herpetiformis are separate conditions; dandruff, seborrhoeic dermatitis
+    and cradle cap are one answer (AAD: dandruff is its mildest form); cold sores and genital herpes
+    are one (herpes simplex); pressure sores and leg ulcers are one ("skin ulcers"); "sweat rash"
+    is intertrigo (NHS), not heat rash.
+    Tiers: tier 1 = the 16 everyday conditions (acne, eczema, psoriasis, warts, skin cancer,
+    dandruff, sunburn, cold sores, athlete's foot, moles, hives, chickenpox, nappy rash, birthmarks,
+    stretch marks, dry skin); tier 2 = well-known but slower to come to mind (melanoma, rosacea,
+    vitiligo, rash-type infections, lice and scabies, heat rash, lumps and bumps, nails, hair loss,
+    sweating, skin ulcers, chilblains, folliculitis, sun allergy, albinism); tier 3 = immunology,
+    pathology and genetics knowledge (blistering and autoimmune diseases, rare cancers, keratoses,
+    genetic skin diseases such as xeroderma pigmentosum, epidermolysis bullosa and ichthyosis).
+    Borderline choices to confirm: (a) sunburn accepted (tier 1) although it is skin damage rather
+    than a disease, because players will type it and the NHS and MedlinePlus list it; other injuries
+    (cuts, bruises, burns, bites, frostbite) get a hint; (b) moles accepted (tier 1) as a benign skin
+    growth listed by the NHS and AAD, while freckles get a hint (DermNet: extra pigment in otherwise
+    normal skin, no extra pigment cells); (c) chickenpox (tier 1), shingles and measles (tier 2),
+    rubella, slapped cheek, roseola, hand, foot and mouth disease and scarlet fever (tier 3) are
+    accepted because MedlinePlus files most of them under skin and the NHS lists them among rashes;
+    these overlap with the infections round; (d) benign growths and marks are accepted (skin tags,
+    birthmarks, cysts, lipoma, milia, keloids, stretch marks), while wrinkles, age spots, scars and
+    cellulite are not (age spots now share the wrinkles hint, MedlinePlus skin ageing); (e) hair
+    loss (including pattern baldness), hirsutism, hyperhidrosis and nail conditions are accepted as
+    hair, sweat and nail conditions; the age round neither accepts nor hints at baldness, so there
+    is no contradiction; (f) lupus, scleroderma, sarcoidosis, Behçet's and porphyria are systemic
+    diseases with skin signs; (g) "HPV" is an alias of warts and "herpes" of cold sores; (h)
+    jaundice and varicose veins get hints.
+    Translations: French "cellulite" is the fat dimpling (wrong-answer hint) and the infection is
+    "cellulite infectieuse"/"érysipèle"; the French hint tells players who meant the infection to
+    type "cellulite infectieuse". German lay "Cellulitis" (fat dimpling) is left out because it
+    normalizes to the English canonical "Cellulitis" (infection). German "Leberflecken" are moles,
+    "Alterswarzen" are seborrhoeic keratoses, "Altersflecken" go to the wrinkles hint, and
+    "Weißfleckenkrankheit" is mapped to vitiligo only (it is sometimes also used for lichen
+    sclerosus).
+    Scoring: 60 s, `seconds_per_answer: 5` (par 12 tier-1 equivalents). With 16 tier-1 options,
+    player A typing 7-8 mostly tier-1 answers gets about 60-70%; player C reaches par with about
+    8-9 answers mixing tiers. I chose to move dry skin, stretch marks, birthmarks, chickenpox and
+    nappy rash to tier 1 (these are what player A types first) rather than lower par with 4.5 s per
+    answer, which would have kept them as tier-2 bonuses for player A. Tune after playtesting.
+    Fact-check 2026-12-06 (content-reviewer): age spots answer removed and merged into the wrinkles
+    hint; freckles, cellulite and cuts notes reworded (sources now DermNet instead of Cleveland
+    Clinic); skin ulcers, chilblains, folliculitis, polymorphic light eruption and albinism moved to
+    tier 2; dry skin, stretch marks, birthmarks, chickenpox and nappy rash moved to tier 1;
+    misspellings excema, exzema, eczma, psoraisis, rosacia; Kawasaki disease dropped (systemic
+    vasculitis) and roseola added (NHS); "sweat rash" moved to intertrigo; "Head lice" renamed
+    "Lice"; coxsackie aliases for hand, foot and mouth disease; Noly now says researchers map where
+    immune cells sit (spot-level and single-cell studies). French and German translations and local
+    names added (draft).
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

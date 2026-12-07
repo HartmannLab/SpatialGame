@@ -1,0 +1,731 @@
+# Drafted by Claude (2026-12-06): Education "name as many" round on diseases that become much more common
+# with age. Needs review by a group member before it ships.
+# Closed, curated list. Rule: a disease or condition listed by WHO, the Global Burden of Disease study or a
+# national health service as rising steeply with age, as shown by
+#   (1) the Global Burden of Disease "age-related diseases" (Chang et al. 2019, Lancet Public Health: 92 causes
+#       whose incidence among adults aged 25+ rises quadratically with age),
+#   (2) the WHO "Ageing and health" fact sheet (common conditions of older age and geriatric syndromes), or
+#   (3) an NHS, NIH (NHLBI, NIAMS, NEI) or CDC page stating that the risk rises with age, mostly after 50 or 65.
+# Credit rules (see review.notes):
+#   - Cancers count as ONE answer, "Cancer (most types)": most adult cancers become more common with age, so
+#     "organ + cancer" would otherwise be an endless list. Cancers of the young (testicular, childhood) get a hint.
+#   - "Dementia" and named dementias (Alzheimer's, vascular, Lewy body) are separate answers.
+#   - Synonyms never score twice (heart attack = coronary heart disease; arthritis = osteoarthritis;
+#     emphysema = COPD; deafness = hearing loss).
+#   - Umbrella words get a "which one?" hint (cardiovascular disease, vision loss).
+id: name-age-diseases
+mode: education
+type: name
+status: draft
+topics: [disease, ageing]
+prompt:
+  en: "Name as many diseases as you can that become much more common with age."
+  fr: "Nomme autant de maladies que possible qui deviennent beaucoup plus fréquentes avec l’âge."
+  de: "Nenne so viele Krankheiten wie möglich, die mit dem Alter viel häufiger werden."
+prompt_note:
+  en: "(source: WHO, NHS, NIH and the Global Burden of Disease study)"
+  fr: "(source : OMS, NHS, NIH et l’étude Global Burden of Disease)"
+  de: "(Quelle: WHO, NHS, NIH und die Global-Burden-of-Disease-Studie)"
+time_limit_s: 60
+multi: true
+seconds_per_answer: 6
+answers:
+  # --- Tier 1: what player A thinks of first ---
+  - canonical: "Dementia"
+    aliases: ["dementias", "senile dementia", "senility"]
+    tier: 1
+    names:
+      fr: ["Démence", "Démences", "Démence sénile", "Sénilité"]
+      de: ["Demenz", "Demenzen", "Altersdemenz", "Senile Demenz"]
+  - canonical: "Alzheimer's disease"
+    aliases: ["alzheimer's", "alzheimer", "alzheimer disease", "alzheimer's dementia", "alzhiemers", "alzhiemer's", "alzeimers"]
+    tier: 1
+    names:
+      fr: ["Maladie d’Alzheimer", "Alzheimer", "Démence de type Alzheimer"]
+      de: ["Alzheimer-Krankheit", "Alzheimer", "Morbus Alzheimer", "Alzheimer-Demenz"]
+  - canonical: "Parkinson's disease"
+    aliases: ["parkinson's", "parkinson", "parkinson disease", "parkinsonism"]
+    tier: 1
+    names:
+      fr: ["Maladie de Parkinson", "Parkinson"]
+      de: ["Parkinson-Krankheit", "Parkinson", "Morbus Parkinson", "Schüttellähmung", "Schuettellaehmung"]
+  - canonical: "Cancer (most types)"
+    aliases: ["cancer", "cancers", "tumour", "tumours", "tumor", "tumors", "malignancy", "carcinoma",
+      "prostate cancer", "breast cancer", "bowel cancer", "colon cancer", "colorectal cancer", "rectal cancer",
+      "lung cancer", "skin cancer", "melanoma", "basal cell carcinoma", "squamous cell carcinoma",
+      "bladder cancer", "kidney cancer", "pancreatic cancer", "pancreas cancer", "stomach cancer", "gastric cancer",
+      "oesophageal cancer", "esophageal cancer", "liver cancer", "ovarian cancer", "uterine cancer", "womb cancer",
+      "endometrial cancer", "thyroid cancer", "brain cancer", "brain tumour", "brain tumor", "mouth cancer",
+      "oral cancer", "throat cancer", "head and neck cancer", "laryngeal cancer", "gallbladder cancer",
+      "mesothelioma", "leukaemia", "leukemia", "chronic lymphocytic leukaemia", "chronic lymphocytic leukemia",
+      "CLL", "acute myeloid leukaemia", "acute myeloid leukemia", "AML", "myeloma", "multiple myeloma", "lymphoma",
+      "non-hodgkin lymphoma", "myelodysplastic syndrome", "MDS"]
+    tier: 1
+    note:
+      en: "Most cancers become more common with age, so they all count as one answer."
+      fr: "La plupart des cancers deviennent plus fréquents avec l’âge, donc ils comptent tous pour une seule réponse."
+      de: "Die meisten Krebsarten werden mit dem Alter häufiger, deshalb zählen sie alle als eine Antwort."
+    names:
+      fr: ["Cancer (la plupart des types)", "Tumeur", "Tumeurs", "Tumeur maligne", "Carcinome", "Cancer de la prostate",
+        "Cancer du sein", "Cancer colorectal", "Cancer du côlon", "Cancer de l’intestin", "Cancer du rectum",
+        "Cancer du poumon", "Cancer de la peau", "Mélanome", "Cancer de la vessie", "Cancer du rein",
+        "Cancer du pancréas", "Cancer de l’estomac", "Cancer de l’œsophage", "Cancer du foie", "Cancer de l’ovaire",
+        "Cancer de l’utérus", "Cancer de l’endomètre", "Cancer de la thyroïde", "Cancer du cerveau",
+        "Tumeur cérébrale", "Cancer de la bouche", "Cancer de la gorge", "Cancer du larynx", "Mésothéliome",
+        "Leucémie", "Leucémies", "Myélome", "Myélome multiple", "Lymphome"]
+      de: ["Krebs (die meisten Arten)", "Krebs", "Krebserkrankung", "Tumor", "Tumoren", "Karzinom", "Prostatakrebs",
+        "Brustkrebs", "Darmkrebs", "Dickdarmkrebs", "Lungenkrebs", "Hautkrebs", "Schwarzer Hautkrebs",
+        "Weißer Hautkrebs", "Weisser Hautkrebs", "Melanom", "Blasenkrebs", "Nierenkrebs", "Bauchspeicheldrüsenkrebs",
+        "Bauchspeicheldruesenkrebs", "Magenkrebs", "Speiseröhrenkrebs", "Speiseroehrenkrebs", "Leberkrebs",
+        "Eierstockkrebs", "Gebärmutterkrebs", "Gebaermutterkrebs", "Schilddrüsenkrebs", "Schilddruesenkrebs",
+        "Hirntumor", "Mundhöhlenkrebs", "Mundhoehlenkrebs", "Kehlkopfkrebs", "Leukämie", "Leukaemie", "Blutkrebs",
+        "Lymphom", "Lymphdrüsenkrebs", "Lymphdruesenkrebs", "Myelom", "Multiples Myelom"]
+  - canonical: "Osteoarthritis"
+    aliases: ["arthritis", "OA", "wear and tear arthritis", "degenerative arthritis", "degenerative joint disease"]
+    tier: 1
+    names:
+      fr: ["Arthrose", "Arthrite", "Rhumatismes", "Usure des articulations"]
+      de: ["Arthrose", "Arthritis", "Gelenkverschleiß", "Gelenkverschleiss", "Rheuma"]
+  - canonical: "Osteoporosis"
+    aliases: ["brittle bones", "fragile bones", "thinning bones", "bone loss", "osteopenia"]
+    tier: 1
+    names:
+      fr: ["Ostéoporose", "Ostéopénie", "Os fragiles", "Fragilité osseuse", "Perte osseuse"]
+      de: ["Osteoporose", "Knochenschwund", "Brüchige Knochen", "Bruechige Knochen", "Osteopenie"]
+  - canonical: "Coronary heart disease"
+    aliases: ["heart disease", "heart attack", "heart attacks", "coronary artery disease", "ischaemic heart disease",
+      "ischemic heart disease", "CHD", "CAD", "angina", "myocardial infarction"]
+    tier: 1
+    names:
+      fr: ["Maladie coronarienne", "Maladie coronaire", "Cardiopathie ischémique", "Crise cardiaque", "Infarctus",
+        "Infarctus du myocarde", "Angine de poitrine", "Maladie cardiaque", "Maladie du cœur"]
+      de: ["Koronare Herzkrankheit", "KHK", "Herzinfarkt", "Herzkrankheit", "Herzkranzgefäßerkrankung",
+        "Herzkranzgefaesserkrankung", "Angina pectoris", "Infarkt"]
+  - canonical: "Stroke"
+    aliases: ["strokes", "ischaemic stroke", "ischemic stroke", "brain haemorrhage", "brain hemorrhage",
+      "cerebral haemorrhage", "cerebral hemorrhage", "haemorrhagic stroke", "hemorrhagic stroke", "mini stroke",
+      "TIA", "transient ischaemic attack", "transient ischemic attack", "cerebrovascular disease", "brain attack"]
+    tier: 1
+    names:
+      fr: ["AVC", "Accident vasculaire cérébral", "Attaque cérébrale", "Infarctus cérébral", "Hémorragie cérébrale",
+        "AIT", "Accident ischémique transitoire"]
+      de: ["Schlaganfall", "Hirninfarkt", "Hirnblutung", "Gehirnschlag", "Apoplex", "Transitorische ischämische Attacke"]
+  - canonical: "High blood pressure"
+    aliases: ["hypertension", "high BP", "raised blood pressure", "hypertensive heart disease"]
+    tier: 1
+    names:
+      fr: ["Hypertension", "Hypertension artérielle", "Tension élevée", "Trop de tension"]
+      de: ["Bluthochdruck", "Hoher Blutdruck", "Hypertonie", "Arterielle Hypertonie"]
+  - canonical: "Type 2 diabetes"
+    aliases: ["diabetes", "type II diabetes", "type two diabetes", "diabetes type 2", "T2D", "adult onset diabetes",
+      "diabetes mellitus"]
+    tier: 1
+    names:
+      fr: ["Diabète de type 2", "Diabète", "Diabète de l’adulte", "Diabète gras"]
+      de: ["Typ-2-Diabetes", "Diabetes Typ 2", "Zuckerkrankheit", "Altersdiabetes", "Alterszucker"]
+  - canonical: "Cataracts"
+    aliases: ["cataract"]
+    tier: 1
+    names:
+      fr: ["Cataracte", "Cataractes"]
+      de: ["Grauer Star", "Katarakt"]
+  - canonical: "Hearing loss"
+    aliases: ["deafness", "deaf", "going deaf", "hard of hearing", "loss of hearing", "hearing impairment",
+      "age-related hearing loss", "presbycusis"]
+    tier: 1
+    names:
+      fr: ["Perte auditive", "Surdité", "Sourd", "Baisse de l’audition", "Malentendant", "Presbyacousie"]
+      de: ["Schwerhörigkeit", "Schwerhoerigkeit", "Hörverlust", "Hoerverlust", "Altersschwerhörigkeit",
+        "Altersschwerhoerigkeit", "Taubheit", "Presbyakusis"]
+  # --- Tier 2: player B, or slower to come to mind ---
+  - canonical: "Heart failure"
+    aliases: ["congestive heart failure", "CHF", "cardiac failure", "weak heart"]
+    tier: 2
+    names:
+      fr: ["Insuffisance cardiaque", "Défaillance cardiaque"]
+      de: ["Herzinsuffizienz", "Herzschwäche", "Herzschwaeche"]
+  - canonical: "COPD"
+    aliases: ["chronic obstructive pulmonary disease", "chronic obstructive lung disease", "emphysema",
+      "chronic bronchitis"]
+    tier: 2
+    names:
+      fr: ["BPCO", "Bronchopneumopathie chronique obstructive", "Emphysème", "Bronchite chronique"]
+      de: ["COPD", "Chronisch obstruktive Lungenerkrankung", "Lungenemphysem", "Emphysem", "Chronische Bronchitis", "Raucherlunge"]
+  - canonical: "Glaucoma"
+    aliases: []
+    tier: 2
+    names:
+      fr: ["Glaucome"]
+      de: ["Grüner Star", "Gruener Star", "Glaukom"]
+  - canonical: "Macular degeneration"
+    aliases: ["age-related macular degeneration", "AMD", "ARMD", "macular disease", "wet AMD", "dry AMD"]
+    tier: 2
+    names:
+      fr: ["DMLA", "Dégénérescence maculaire", "Dégénérescence maculaire liée à l’âge", "Maculopathie"]
+      de: ["Makuladegeneration", "Altersbedingte Makuladegeneration"]
+  - canonical: "Presbyopia"
+    aliases: ["age-related long-sightedness", "age-related farsightedness", "long-sightedness", "long sightedness",
+      "farsightedness", "far-sightedness"]
+    tier: 2
+    note:
+      en: "The eye's lens stiffens with age, so close-up reading gets harder for almost everyone after about 45."
+      fr: "Le cristallin de l’œil durcit avec l’âge, donc lire de près devient plus difficile pour presque tout le monde après 45 ans environ."
+      de: "Die Augenlinse wird mit dem Alter steifer, deshalb fällt Lesen aus der Nähe ab etwa 45 fast allen schwerer."
+    names:
+      fr: ["Presbytie", "Presbyte", "Hypermétropie"]
+      de: ["Alterssichtigkeit", "Altersweitsichtigkeit", "Weitsichtigkeit", "Presbyopie"]
+  - canonical: "Shingles"
+    aliases: ["herpes zoster", "zoster"]
+    tier: 2
+    names:
+      fr: ["Zona"]
+      de: ["Gürtelrose", "Guertelrose"]
+  - canonical: "Pneumonia"
+    aliases: ["lung infection", "chest infection", "lower respiratory infection", "lower respiratory tract infection"]
+    tier: 2
+    names:
+      fr: ["Pneumonie", "Pneumopathie", "Infection pulmonaire", "Infection respiratoire basse"]
+      de: ["Lungenentzündung", "Lungenentzuendung", "Pneumonie", "Lungeninfektion"]
+  - canonical: "Chronic kidney disease"
+    aliases: ["kidney disease", "CKD", "kidney failure", "renal failure", "chronic renal failure", "renal disease"]
+    tier: 2
+    names:
+      fr: ["Insuffisance rénale chronique", "Insuffisance rénale", "Maladie rénale chronique", "Maladie des reins", "IRC"]
+      de: ["Chronische Nierenkrankheit", "Chronische Niereninsuffizienz", "Niereninsuffizienz", "Nierenschwäche",
+        "Nierenschwaeche", "Nierenversagen", "Nierenkrankheit"]
+  - canonical: "Enlarged prostate"
+    aliases: ["prostate enlargement", "benign prostate enlargement", "benign prostatic hyperplasia", "BPH",
+      "enlarged prostate gland", "swollen prostate"]
+    tier: 2
+    names:
+      fr: ["Hypertrophie de la prostate", "Adénome de la prostate", "Hyperplasie bénigne de la prostate", "HBP"]
+      de: ["Prostatavergrößerung", "Prostatavergroesserung", "Gutartige Prostatavergrößerung", "Vergrößerte Prostata",
+        "Vergroesserte Prostata", "Benigne Prostatahyperplasie"]
+  - canonical: "Urinary incontinence"
+    aliases: ["incontinence", "bladder weakness", "weak bladder", "leaky bladder", "overactive bladder",
+      "bladder control problems"]
+    tier: 2
+    names:
+      fr: ["Incontinence urinaire", "Fuites urinaires", "Vessie hyperactive"]
+      de: ["Harninkontinenz", "Inkontinenz", "Blasenschwäche", "Blasenschwaeche", "Reizblase", "Überaktive Blase",
+        "Ueberaktive Blase"]
+  - canonical: "Back and neck pain"
+    aliases: ["back pain", "neck pain", "low back pain", "lower back pain", "bad back", "backache", "back ache",
+      "chronic back pain"]
+    tier: 2
+    names:
+      fr: ["Mal de dos et de cou", "Mal de dos", "Mal au dos", "Douleurs dorsales", "Lombalgie", "Lumbago",
+        "Mal de cou", "Cervicalgie"]
+      de: ["Rücken- und Nackenschmerzen", "Rückenschmerzen", "Rueckenschmerzen", "Nackenschmerzen", "Kreuzschmerzen",
+        "Hexenschuss"]
+  - canonical: "Gout"
+    aliases: []
+    tier: 2
+    names:
+      fr: ["Goutte"]
+      de: ["Gicht"]
+  - canonical: "Atherosclerosis"
+    aliases: ["arteriosclerosis", "hardening of the arteries", "clogged arteries", "furred arteries", "narrowed arteries"]
+    tier: 2
+    names:
+      fr: ["Athérosclérose", "Artériosclérose", "Artères bouchées", "Durcissement des artères"]
+      de: ["Arteriosklerose", "Atherosklerose", "Arterienverkalkung", "Gefäßverkalkung", "Gefaessverkalkung"]
+  # --- Tier 3: player C (BSc: physiology, pathology, clinical rotations of friends and family) ---
+  - canonical: "Atrial fibrillation"
+    aliases: ["AF", "afib", "a fib", "atrial flutter", "irregular heartbeat", "irregular heart beat", "arrhythmia",
+      "heart arrhythmia"]
+    tier: 3
+    names:
+      fr: ["Fibrillation auriculaire", "Fibrillation atriale", "FA", "Flutter auriculaire", "Arythmie",
+        "Arythmie cardiaque", "Troubles du rythme cardiaque"]
+      de: ["Vorhofflimmern", "Vorhofflattern", "Herzrhythmusstörung", "Herzrhythmusstoerung", "Herzstolpern", "Arrhythmie"]
+  - canonical: "Heart valve disease"
+    aliases: ["valve disease", "heart valve problems", "aortic stenosis", "aortic valve stenosis", "aortic valve disease",
+      "calcific aortic valve disease", "mitral valve disease", "mitral regurgitation"]
+    tier: 3
+    names:
+      fr: ["Valvulopathie", "Maladie des valves cardiaques", "Rétrécissement aortique", "Sténose aortique", "Insuffisance mitrale"]
+      de: ["Herzklappenerkrankung", "Herzklappenfehler", "Aortenklappenstenose", "Aortenstenose", "Mitralklappeninsuffizienz"]
+  - canonical: "Peripheral arterial disease"
+    aliases: ["peripheral artery disease", "PAD", "peripheral vascular disease", "PVD", "claudication"]
+    tier: 3
+    names:
+      fr: ["Artériopathie des membres inférieurs", "AOMI", "Artériopathie oblitérante", "Artérite des jambes",
+        "Claudication intermittente"]
+      de: ["Periphere arterielle Verschlusskrankheit", "pAVK", "Schaufensterkrankheit", "Raucherbein"]
+  - canonical: "Abdominal aortic aneurysm"
+    aliases: ["aortic aneurysm", "AAA", "aneurysm", "aneurysms"]
+    tier: 3
+    names:
+      fr: ["Anévrisme de l’aorte abdominale", "Anévrisme aortique", "Anévrisme", "Anévrysme"]
+      de: ["Bauchaortenaneurysma", "Aortenaneurysma", "Aneurysma"]
+  - canonical: "Pulmonary fibrosis"
+    aliases: ["idiopathic pulmonary fibrosis", "IPF", "lung fibrosis", "interstitial lung disease", "ILD"]
+    tier: 3
+    names:
+      fr: ["Fibrose pulmonaire", "Fibrose pulmonaire idiopathique", "FPI", "Pneumopathie interstitielle"]
+      de: ["Lungenfibrose", "Idiopathische Lungenfibrose", "Interstitielle Lungenerkrankung"]
+  - canonical: "Vascular dementia"
+    aliases: ["multi-infarct dementia"]
+    tier: 3
+    names:
+      fr: ["Démence vasculaire"]
+      de: ["Vaskuläre Demenz", "Vaskulaere Demenz", "Multiinfarktdemenz"]
+  - canonical: "Lewy body dementia"
+    aliases: ["dementia with lewy bodies", "lewy body disease", "lewy bodies", "lewy body", "DLB"]
+    tier: 3
+    names:
+      fr: ["Démence à corps de Lewy", "Maladie à corps de Lewy", "Corps de Lewy"]
+      de: ["Lewy-Körperchen-Demenz", "Lewy-Koerperchen-Demenz", "Lewy-Body-Demenz"]
+  - canonical: "Motor neurone disease"
+    aliases: ["motor neuron disease", "MND", "ALS", "amyotrophic lateral sclerosis", "lou gehrig's disease"]
+    tier: 3
+    names:
+      fr: ["Maladie de Charcot", "SLA", "Sclérose latérale amyotrophique", "Maladie du motoneurone"]
+      de: ["Amyotrophe Lateralsklerose", "Motoneuron-Erkrankung"]
+  - canonical: "Mild cognitive impairment"
+    aliases: ["MCI"]
+    tier: 3
+    names:
+      fr: ["Trouble cognitif léger", "Troubles cognitifs légers"]
+      de: ["Leichte kognitive Beeinträchtigung", "Leichte kognitive Beeintraechtigung", "Leichte kognitive Störung",
+        "Leichte kognitive Stoerung"]
+  - canonical: "Frailty"
+    aliases: ["frailty syndrome", "frail"]
+    tier: 3
+    names:
+      fr: ["Fragilité", "Syndrome de fragilité"]
+      de: ["Gebrechlichkeit", "Altersgebrechlichkeit"]
+  - canonical: "Sarcopenia"
+    aliases: ["muscle loss", "age-related muscle loss", "muscle wasting"]
+    tier: 3
+    names:
+      fr: ["Sarcopénie", "Fonte musculaire", "Perte musculaire", "Perte de masse musculaire"]
+      de: ["Sarkopenie", "Muskelschwund", "Muskelabbau"]
+  - canonical: "Delirium"
+    aliases: ["acute confusion", "acute confusional state"]
+    tier: 3
+    names:
+      fr: ["Syndrome confusionnel", "Confusion aiguë", "État confusionnel aigu"]
+      de: ["Delir", "Akute Verwirrtheit", "Verwirrtheitszustand"]
+  - canonical: "Pressure ulcers"
+    aliases: ["pressure ulcer", "pressure sores", "pressure sore", "bedsores", "bedsore", "bed sores",
+      "decubitus ulcer", "decubitus ulcers"]
+    tier: 3
+    names:
+      fr: ["Escarres", "Escarre", "Plaies de pression"]
+      de: ["Dekubitus", "Druckgeschwür", "Druckgeschwuer", "Druckgeschwüre", "Wundliegen"]
+  - canonical: "Polymyalgia rheumatica"
+    aliases: ["polymyalgia", "PMR"]
+    tier: 3
+    names:
+      fr: ["Pseudo-polyarthrite rhizomélique", "PPR", "Polymyalgie rhumatismale"]
+      de: ["Polymyalgia rheumatica", "Polymyalgie"]
+  - canonical: "Giant cell arteritis"
+    aliases: ["temporal arteritis", "GCA", "cranial arteritis"]
+    tier: 3
+    names:
+      fr: ["Maladie de Horton", "Artérite à cellules géantes", "Artérite temporale"]
+      de: ["Riesenzellarteriitis", "Arteriitis temporalis", "Morbus Horton"]
+  - canonical: "Paget's disease of bone"
+    aliases: ["paget's disease", "paget disease of bone", "osteitis deformans"]
+    tier: 3
+    names:
+      fr: ["Maladie de Paget", "Maladie osseuse de Paget"]
+      de: ["Morbus Paget", "Paget-Krankheit", "Osteodystrophia deformans"]
+  - canonical: "Diverticular disease"
+    aliases: ["diverticulitis", "diverticulosis", "diverticula"]
+    tier: 3
+    names:
+      fr: ["Diverticulose", "Diverticulite", "Diverticules", "Maladie diverticulaire"]
+      de: ["Divertikulose", "Divertikulitis", "Divertikel", "Divertikelkrankheit"]
+  - canonical: "Spinal stenosis"
+    aliases: ["lumbar spinal stenosis", "lumbar stenosis", "cervical spinal stenosis"]
+    tier: 3
+    names:
+      fr: ["Sténose spinale", "Canal lombaire étroit", "Sténose du canal rachidien", "Rétrécissement du canal rachidien"]
+      de: ["Spinalkanalstenose", "Wirbelkanalverengung", "Spinalstenose"]
+  - canonical: "Stomach ulcer"
+    aliases: ["stomach ulcers", "peptic ulcer", "peptic ulcer disease", "gastric ulcer", "duodenal ulcer", "ulcer", "ulcers"]
+    tier: 3
+    names:
+      fr: ["Ulcère de l’estomac", "Ulcère gastrique", "Ulcère", "Ulcères", "Ulcère duodénal", "Ulcère peptique"]
+      de: ["Magengeschwür", "Magengeschwuer", "Magengeschwüre", "Zwölffingerdarmgeschwür", "Zwoelffingerdarmgeschwuer",
+        "Geschwür", "Ulkus"]
+  - canonical: "Tooth loss"
+    aliases: ["edentulism", "losing teeth", "loss of teeth", "toothlessness"]
+    tier: 3
+    names:
+      fr: ["Perte des dents", "Perte de dents", "Chute des dents", "Édentement"]
+      de: ["Zahnverlust", "Zahnausfall", "Zahnlosigkeit"]
+wrong:
+  - text: "measles"
+    aliases: ["mumps", "rubella", "german measles", "whooping cough", "croup", "hand foot and mouth disease"]
+    note:
+      en: "That's mostly a childhood infection. This list is about diseases that become much more common as people get older."
+      fr: "C’est surtout une infection de l’enfance. Cette liste parle des maladies qui deviennent beaucoup plus fréquentes avec l’âge."
+      de: "Das ist vor allem eine Kinderkrankheit. Diese Liste handelt von Krankheiten, die mit dem Alter viel häufiger werden."
+    names:
+      fr: ["Rougeole", "Oreillons", "Rubéole", "Coqueluche", "Laryngite", "Syndrome pieds-mains-bouche"]
+      de: ["Masern", "Ziegenpeter", "Röteln", "Roeteln", "Keuchhusten", "Pseudokrupp", "Hand-Fuß-Mund-Krankheit"]
+  - text: "chickenpox"
+    aliases: ["chicken pox", "varicella"]
+    note:
+      en: "Chickenpox mostly affects children. But its virus can wake up decades later as shingles, which does count!"
+      fr: "La varicelle touche surtout les enfants. Mais son virus peut se réveiller des dizaines d’années plus tard sous forme de zona, et ça, ça compte !"
+      de: "Windpocken treffen vor allem Kinder. Ihr Virus kann aber Jahrzehnte später als Gürtelrose wieder aufwachen, und die zählt!"
+    names:
+      fr: ["Varicelle"]
+      de: ["Windpocken", "Varizellen"]
+  - text: "type 1 diabetes"
+    aliases: ["type one diabetes", "type I diabetes", "juvenile diabetes"]
+    note:
+      en: "Type 1 diabetes can start at any age, but usually in children, teens or young adults. Type 2 is the one that becomes more common with age."
+      fr: "Le diabète de type 1 peut commencer à tout âge, mais en général chez les enfants, les ados ou les jeunes adultes. C’est le type 2 qui devient plus fréquent avec l’âge."
+      de: "Typ-1-Diabetes kann in jedem Alter beginnen, meist aber bei Kindern, Jugendlichen oder jungen Erwachsenen. Typ 2 ist der, der mit dem Alter häufiger wird."
+    names:
+      fr: ["Diabète de type 1", "Diabète juvénile", "Diabète insulinodépendant"]
+      de: ["Typ-1-Diabetes", "Diabetes Typ 1", "Jugenddiabetes"]
+  - text: "multiple sclerosis"
+    aliases: ["MS"]
+    note:
+      en: "MS usually starts in younger adults, often between 20 and 50, so it doesn't fit here."
+      fr: "La SEP commence en général chez des adultes jeunes, souvent entre 20 et 50 ans, donc elle n’a pas sa place ici."
+      de: "MS beginnt meist bei jüngeren Erwachsenen, oft zwischen 20 und 50, deshalb passt sie hier nicht."
+    names:
+      fr: ["Sclérose en plaques", "SEP"]
+      de: ["Multiple Sklerose"]
+  - text: "asthma"
+    aliases: []
+    note:
+      en: "Asthma usually starts in childhood, though it can begin at any age."
+      fr: "L’asthme commence en général dans l’enfance, même s’il peut apparaître à tout âge."
+      de: "Asthma beginnt meist in der Kindheit, kann aber in jedem Alter auftreten."
+    names:
+      fr: ["Asthme"]
+  - text: "flu"
+    aliases: ["influenza", "cold", "common cold", "covid", "covid 19", "coronavirus"]
+    note:
+      en: "People of every age catch these. They can hit older people harder, though."
+      fr: "On les attrape à tout âge. Mais elles peuvent frapper plus fort les personnes âgées."
+      de: "Menschen jeden Alters stecken sich damit an. Ältere trifft es aber oft härter."
+    names:
+      fr: ["Grippe", "Rhume"]
+      de: ["Grippe", "Erkältung", "Erkaeltung", "Schnupfen", "Corona"]
+  - text: "depression"
+    aliases: []
+    note:
+      en: "Depression can affect anyone, and older adults have it about as often as adults overall, so it isn't on this list."
+      fr: "La dépression peut toucher tout le monde, et les personnes âgées en souffrent à peu près aussi souvent que l’ensemble des adultes, donc elle n’est pas sur cette liste."
+      de: "Depressionen können jeden treffen, und ältere Menschen haben sie etwa so oft wie Erwachsene insgesamt, deshalb stehen sie nicht auf dieser Liste."
+    names:
+      fr: ["Dépression", "Déprime"]
+      de: ["Depressionen", "Altersdepression"]
+  - text: "anxiety"
+    aliases: ["anxiety disorder", "anxiety disorders"]
+    note:
+      en: "Anxiety can affect anyone and doesn't become much more common with age."
+      fr: "L’anxiété peut toucher tout le monde et ne devient pas beaucoup plus fréquente avec l’âge."
+      de: "Angststörungen können jeden treffen und werden mit dem Alter nicht viel häufiger."
+    names:
+      fr: ["Anxiété", "Trouble anxieux", "Troubles anxieux", "Angoisse"]
+      de: ["Angststörung", "Angststoerung", "Angststörungen", "Angst", "Ängste", "Aengste"]
+  - text: "memory loss"
+    aliases: ["forgetfulness", "forgetful", "forgetting things", "memory problems"]
+    note:
+      en: "Some forgetfulness is a normal part of getting older. When memory problems get in the way of daily life, it may be dementia, which counts."
+      fr: "Un peu d’oubli fait partie du vieillissement normal. Quand les troubles de la mémoire gênent la vie de tous les jours, ça peut être une démence, qui compte."
+      de: "Etwas Vergesslichkeit gehört zum normalen Älterwerden. Wenn Gedächtnisprobleme den Alltag stören, kann es eine Demenz sein, und die zählt."
+    names:
+      fr: ["Perte de mémoire", "Trous de mémoire", "Troubles de la mémoire", "Oublis"]
+      de: ["Gedächtnisverlust", "Gedaechtnisverlust", "Gedächtnisprobleme", "Gedaechtnisprobleme", "Vergesslichkeit"]
+  - text: "old age"
+    aliases: ["ageing", "aging", "getting old", "growing old", "senescence"]
+    note:
+      en: "Ageing itself isn't a disease, but it raises the risk of many. Which ones?"
+      fr: "Vieillir n’est pas une maladie, mais ça augmente le risque de beaucoup d’entre elles. Lesquelles ?"
+      de: "Altern selbst ist keine Krankheit, erhöht aber das Risiko für viele. Welche?"
+    names:
+      fr: ["Vieillesse", "Vieillissement", "Vieillir", "Sénescence"]
+      de: ["Alter", "Altern", "Älterwerden", "Aelterwerden", "Seneszenz"]
+  - text: "wrinkles"
+    aliases: ["wrinkle", "grey hair", "gray hair", "white hair", "age spots", "liver spots", "sagging skin", "crow's feet"]
+    note:
+      en: "Wrinkles and grey hair change how skin and hair look, but they aren't diseases."
+      fr: "Les rides et les cheveux gris changent l’aspect de la peau et des cheveux, mais ce ne sont pas des maladies."
+      de: "Falten und graue Haare verändern, wie Haut und Haare aussehen, sind aber keine Krankheiten."
+    names:
+      fr: ["Rides", "Ride", "Cheveux gris", "Cheveux blancs", "Taches de vieillesse", "Taches brunes", "Peau qui pend",
+        "Pattes d’oie"]
+      de: ["Falten", "Falte", "Graue Haare", "Weiße Haare", "Weisse Haare", "Altersflecken", "Schlaffe Haut",
+        "Krähenfüße", "Kraehenfuesse"]
+  - text: "menopause"
+    aliases: ["the menopause", "perimenopause"]
+    note:
+      en: "Menopause is a natural part of life, not a disease."
+      fr: "La ménopause est une étape naturelle de la vie, pas une maladie."
+      de: "Die Wechseljahre sind ein natürlicher Teil des Lebens, keine Krankheit."
+    names:
+      fr: ["Ménopause", "Périménopause", "Préménopause"]
+      de: ["Wechseljahre", "Klimakterium"]
+  - text: "testicular cancer"
+    aliases: ["testicle cancer", "childhood cancer", "childhood cancers", "cancer in children"]
+    note:
+      en: "That one is most common in younger people. Most other cancers do become more common with age!"
+      fr: "Celui-là touche surtout des personnes plus jeunes. La plupart des autres cancers deviennent bien plus fréquents avec l’âge !"
+      de: "Der tritt vor allem bei jüngeren Menschen auf. Die meisten anderen Krebsarten werden mit dem Alter aber häufiger!"
+    names:
+      fr: ["Cancer du testicule", "Cancer des testicules", "Cancer de l’enfant", "Cancers de l’enfant", "Cancer pédiatrique"]
+      de: ["Hodenkrebs", "Kinderkrebs", "Krebs bei Kindern"]
+  - text: "cardiovascular disease"
+    aliases: ["cardiovascular diseases", "CVD", "heart problems", "heart trouble", "circulatory disease",
+      "heart and circulatory disease"]
+    note:
+      en: "Which one? Heart attacks, heart failure, strokes and high blood pressure all count."
+      fr: "Laquelle ? Infarctus, insuffisance cardiaque, AVC et hypertension comptent tous."
+      de: "Welche? Herzinfarkt, Herzschwäche, Schlaganfall und Bluthochdruck zählen alle."
+    names:
+      fr: ["Maladie cardiovasculaire", "Maladies cardiovasculaires", "Problèmes cardiaques", "Problèmes de cœur",
+        "Maladie circulatoire"]
+      de: ["Herz-Kreislauf-Erkrankung", "Herz-Kreislauf-Erkrankungen", "Kardiovaskuläre Erkrankung", "Herzprobleme",
+        "Kreislaufprobleme"]
+  - text: "vision loss"
+    aliases: ["loss of vision", "sight loss", "poor eyesight", "bad eyesight", "failing eyesight", "poor vision",
+      "eyesight problems", "blindness", "blind", "reading glasses", "eye disease", "eye problems"]
+    note:
+      en: "Which one? Cataracts, glaucoma, macular degeneration and presbyopia all count."
+      fr: "Laquelle ? La cataracte, le glaucome, la DMLA et la presbytie comptent toutes."
+      de: "Welche? Grauer Star, Grüner Star, Makuladegeneration und Alterssichtigkeit zählen alle."
+    names:
+      fr: ["Baisse de la vue", "Perte de vision", "Mauvaise vue", "Problèmes de vue", "Cécité", "Aveugle",
+        "Lunettes de lecture", "Maladie des yeux"]
+      de: ["Sehverlust", "Sehschwäche", "Sehschwaeche", "Schlechte Augen", "Sehprobleme", "Blindheit", "Blind",
+        "Lesebrille", "Augenkrankheit"]
+  - text: "falls"
+    aliases: ["fall", "falling", "fracture", "fractures", "broken hip", "hip fracture", "broken bone", "broken bones"]
+    note:
+      en: "Falls become more common with age, but they're injuries. Osteoporosis, which makes bones break easily, counts!"
+      fr: "Les chutes deviennent plus fréquentes avec l’âge, mais ce sont des blessures. L’ostéoporose, qui rend les os faciles à casser, compte !"
+      de: "Stürze werden mit dem Alter häufiger, sind aber Verletzungen. Osteoporose, durch die Knochen leicht brechen, zählt!"
+    names:
+      fr: ["Chutes", "Chute", "Fracture", "Fractures", "Fracture de la hanche", "Fracture du col du fémur", "Os cassés"]
+      de: ["Stürze", "Stuerze", "Sturz", "Knochenbruch", "Knochenbrüche", "Knochenbrueche", "Hüftfraktur",
+        "Hueftfraktur", "Oberschenkelhalsbruch"]
+reveal:
+  - speaker: lumma
+    text:
+      en: "We listed diseases whose cases climb steeply as Earthlings get older, from global health studies. Most cancers counted as one answer, and ageing itself, wrinkles or the menopause aren't diseases at all."
+      fr: "Nous avons listé les maladies dont les cas grimpent en flèche quand les Terriens vieillissent, d’après des études de santé mondiale. La plupart des cancers comptaient pour une seule réponse, et le vieillissement lui-même, les rides ou la ménopause ne sont pas du tout des maladies."
+      de: "Wir haben Krankheiten gesammelt, deren Fälle steil ansteigen, wenn Erdlinge älter werden, laut weltweiten Gesundheitsstudien. Die meisten Krebsarten zählten als eine Antwort, und das Altern selbst, Falten oder die Wechseljahre sind gar keine Krankheiten."
+  - speaker: noly
+    text:
+      en: "Tissues change cell by cell as the years go by. Researchers map those changes, in brains with Alzheimer's for example, to find ways to help people stay healthy for longer!"
+      fr: "Les tissus changent cellule par cellule au fil des années. Les chercheurs cartographient ces changements, par exemple dans des cerveaux atteints d’Alzheimer, pour trouver comment aider les gens à rester en bonne santé plus longtemps !"
+      de: "Gewebe verändern sich mit den Jahren Zelle für Zelle. Forschende kartieren diese Veränderungen, zum Beispiel in Gehirnen mit Alzheimer, um Wege zu finden, wie Menschen länger gesund bleiben!"
+sources:
+  - kind: literature
+    label: "Chang AY et al. (2019) Measuring population ageing: an analysis of the Global Burden of Disease Study 2017. Lancet Public Health 4:e159-e167 (92 age-related diseases: incidence among adults aged 25+ rises quadratically with age; includes ischaemic heart disease, stroke, atrial fibrillation, valve diseases, peripheral artery disease, 35 cancers, COPD, interstitial lung disease, chronic kidney disease, Alzheimer's disease and other dementias, Parkinson's disease, motor neuron disease, hearing loss, cataract, glaucoma, macular degeneration, refraction disorders, lower respiratory infections, peptic ulcer disease, decubitus ulcer)"
+    url: "https://doi.org/10.1016/S2468-2667(19)30019-2"
+  - kind: website
+    label: "WHO: Ageing and health fact sheet (common conditions in older age: hearing loss, cataracts and refractive errors, back and neck pain, osteoarthritis, COPD, diabetes, depression, dementia; geriatric syndromes: frailty, urinary incontinence, falls, delirium, pressure ulcers)"
+    url: "https://www.who.int/news-room/fact-sheets/detail/ageing-and-health"
+  - kind: literature
+    label: "Niccoli T & Partridge L (2012) Ageing as a risk factor for disease. Curr Biol 22:R741-R752 (review: cancer, cardiovascular disease and neurodegeneration rise with age)"
+    url: "https://doi.org/10.1016/j.cub.2012.07.024"
+  - kind: website
+    label: "WHO: Cancer fact sheet (the incidence of cancer rises dramatically with age)"
+    url: "https://www.who.int/news-room/fact-sheets/detail/cancer"
+  - kind: website
+    label: "Cancer Research UK: Testicular cancer incidence statistics (rates highest in males aged 30 to 34; 2% of cases at 75 and over)"
+    url: "https://www.cancerresearchuk.org/health-professional/cancer-statistics/statistics-by-cancer-type/testicular-cancer/incidence"
+  - kind: website
+    label: "WHO: Childhood cancer fact sheet (about 400 000 children and adolescents aged 0-19 develop cancer each year)"
+    url: "https://www.who.int/news-room/fact-sheets/detail/cancer-in-children"
+  - kind: website
+    label: "WHO: Osteoarthritis fact sheet (about 73% of people living with osteoarthritis are older than 55)"
+    url: "https://www.who.int/news-room/fact-sheets/detail/osteoarthritis"
+  - kind: website
+    label: "NHS: Osteoporosis (the risk increases as you get older; bones become fragile and break more easily)"
+    url: "https://www.nhs.uk/conditions/osteoporosis/"
+  - kind: website
+    label: "NHS: Type 2 diabetes (risk increases with older age)"
+    url: "https://www.nhs.uk/conditions/type-2-diabetes/"
+  - kind: website
+    label: "CDC NCHS Data Brief 364: Hypertension prevalence among adults, United States 2017-2018 (22.4% at 18-39, 54.5% at 40-59, 74.5% at 60 and over)"
+    url: "https://www.cdc.gov/nchs/products/databriefs/db364.htm"
+  - kind: website
+    label: "NHLBI (NIH): Heart failure causes and risk factors (people 65 or older have a higher risk)"
+    url: "https://www.nhlbi.nih.gov/health/heart-failure/causes"
+  - kind: website
+    label: "NHLBI (NIH): Atrial fibrillation causes and risk factors (risk increases with age, especially over 65)"
+    url: "https://www.nhlbi.nih.gov/health/atrial-fibrillation/causes"
+  - kind: website
+    label: "NHLBI (NIH): Atherosclerosis causes and risk factors (plaque gets worse with age; risk rises after 45 in men and 55 in women)"
+    url: "https://www.nhlbi.nih.gov/health/atherosclerosis/causes"
+  - kind: website
+    label: "NHS: Abdominal aortic aneurysm (screening offered to all men at 65, as they are most at risk)"
+    url: "https://www.nhs.uk/conditions/abdominal-aortic-aneurysm/"
+  - kind: website
+    label: "NHS: Idiopathic pulmonary fibrosis (mainly affects people aged 70 or over)"
+    url: "https://www.nhs.uk/conditions/idiopathic-pulmonary-fibrosis/"
+  - kind: website
+    label: "NHS: Motor neurone disease (adults of any age, but usually over 50)"
+    url: "https://www.nhs.uk/conditions/motor-neurone-disease/"
+  - kind: literature
+    label: "Gillis C et al. (2019) The incidence of mild cognitive impairment: a systematic review and data synthesis. Alzheimers Dement (Amst) 11:248-256 (22.5, 40.9 and 60.1 new cases per 1000 person-years at 75-79, 80-84 and 85+)"
+    url: "https://doi.org/10.1016/j.dadm.2019.01.004"
+  - kind: literature
+    label: "Cruz-Jentoft AJ et al. (2019) Sarcopenia: revised European consensus on definition and diagnosis. Age Ageing 48:16-31 (age-related loss of muscle strength and mass)"
+    url: "https://doi.org/10.1093/ageing/afy169"
+  - kind: website
+    label: "NEI (NIH): Presbyopia (a normal part of aging; everyone gets it as they get older, usually after 45)"
+    url: "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/presbyopia"
+  - kind: website
+    label: "NHS: Cataracts (usually affects older adults), Glaucoma (most common in adults aged 50 and over), Age-related macular degeneration, Hearing loss (common, particularly as you get older)"
+    url: "https://www.nhs.uk/conditions/glaucoma/"
+  - kind: website
+    label: "CDC: About shingles (risk of shingles and its complications increases as you get older)"
+    url: "https://www.cdc.gov/shingles/about/index.html"
+  - kind: website
+    label: "NHS: Shingles (caused by the chickenpox virus reactivating later in life)"
+    url: "https://www.nhs.uk/conditions/shingles/"
+  - kind: website
+    label: "NHS: Pneumonia (people over 65 are at higher risk of getting seriously ill)"
+    url: "https://www.nhs.uk/conditions/pneumonia/"
+  - kind: website
+    label: "NHS: Enlarged prostate (most common in men over 50)"
+    url: "https://www.nhs.uk/conditions/enlarged-prostate/"
+  - kind: website
+    label: "NHS: Urinary incontinence (increasing age raises the chances, although it is not an inevitable part of ageing)"
+    url: "https://www.nhs.uk/conditions/urinary-incontinence/"
+  - kind: website
+    label: "NHS: Gout (more common in men, especially as they get older)"
+    url: "https://www.nhs.uk/conditions/gout/"
+  - kind: website
+    label: "NHS: Polymyalgia rheumatica (an age-related condition; most people diagnosed are over 65, very rare under 50)"
+    url: "https://www.nhs.uk/conditions/polymyalgia-rheumatica/"
+  - kind: website
+    label: "NIAMS (NIH): Polymyalgia rheumatica and giant cell arteritis (occur almost exclusively in people older than 50)"
+    url: "https://www.niams.nih.gov/health-topics/polymyalgia-rheumatica-giant-cell-arteritis"
+  - kind: website
+    label: "NHS: Paget's disease of bone (fairly common in older people, rare under 50)"
+    url: "https://www.nhs.uk/conditions/pagets-disease-bone/"
+  - kind: website
+    label: "NHS: Diverticular disease and diverticulitis (most people get some diverticula as they get older)"
+    url: "https://www.nhs.uk/conditions/diverticular-disease-and-diverticulitis/"
+  - kind: website
+    label: "NIAMS (NIH): Spinal stenosis (the chances of developing it increase with age)"
+    url: "https://www.niams.nih.gov/health-topics/spinal-stenosis"
+  - kind: website
+    label: "NHS: Stomach ulcer (the risk of getting one increases as you get older)"
+    url: "https://www.nhs.uk/conditions/stomach-ulcer/"
+  - kind: website
+    label: "WHO: Oral health fact sheet (complete tooth loss: almost 7% of people aged 20 or older, 23% of people aged 60 or older)"
+    url: "https://www.who.int/news-room/fact-sheets/detail/oral-health"
+  - kind: website
+    label: "NHS: Chickenpox (mostly affects children)"
+    url: "https://www.nhs.uk/conditions/chickenpox/"
+  - kind: website
+    label: "CDC: About type 1 diabetes (can start at any age, but usually develops in children, teens or young adults)"
+    url: "https://www.cdc.gov/diabetes/about/about-type-1-diabetes.html"
+  - kind: website
+    label: "NHS: Multiple sclerosis (more likely if you are aged 20 to 50)"
+    url: "https://www.nhs.uk/conditions/multiple-sclerosis/"
+  - kind: website
+    label: "NHS: Asthma (usually starts in children, but it can happen at any age)"
+    url: "https://www.nhs.uk/conditions/asthma/"
+  - kind: website
+    label: "WHO: Influenza (seasonal) fact sheet (all age groups can be affected, some groups are more at risk)"
+    url: "https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)"
+  - kind: website
+    label: "WHO: Depressive disorder fact sheet (5.2% of adults and 5.4% of adults aged 70 and older, in 2023)"
+    url: "https://www.who.int/news-room/fact-sheets/detail/depression"
+  - kind: website
+    label: "WHO: Anxiety disorders fact sheet (5.8% of the global population; symptoms often start in childhood or adolescence)"
+    url: "https://www.who.int/news-room/fact-sheets/detail/anxiety-disorders"
+  - kind: website
+    label: "WHO: Mental disorders fact sheet (nearly 1 in 7 people had a mental disorder in 2023, anxiety and depression the most common) and Mental health of older adults fact sheet (14.75% of adults aged 70+, most commonly anxiety or depression)"
+    url: "https://www.who.int/news-room/fact-sheets/detail/mental-health-of-older-adults"
+  - kind: website
+    label: "NHS: Memory loss (can just be a natural part of getting older; increasing forgetfulness can be a sign of dementia)"
+    url: "https://www.nhs.uk/conditions/memory-loss/"
+  - kind: website
+    label: "MedlinePlus (NIH): Skin aging (wrinkles, age spots and dryness come with age)"
+    url: "https://medlineplus.gov/skinaging.html"
+  - kind: website
+    label: "NHS: Menopause and perimenopause (a natural part of life, usually between 45 and 55)"
+    url: "https://www.nhs.uk/conditions/menopause/"
+  - kind: literature
+    label: "Chen W-T et al. (2020) Spatial transcriptomics and in situ sequencing to study Alzheimer's disease. Cell 182:976-991 (plaque-induced genes, mouse model)"
+    url: "https://doi.org/10.1016/j.cell.2020.06.038"
+  - kind: literature
+    label: "Miyoshi E et al. (2024) Spatial and single-nucleus transcriptomic analysis of genetic and sporadic forms of Alzheimer's disease. Nat Genet 56:2704-2717 (human brain)"
+    url: "https://doi.org/10.1038/s41588-024-01961-x"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New Education "name as many" round (disease relevance). Selection rule (explained in the reveal
+    in everyday words): diseases or conditions listed by WHO, the GBD study or a national health
+    service and rising steeply with age: the GBD age-related disease list (Chang et al. 2019:
+    incidence in adults 25+ rising quadratically with age), the WHO "Ageing and health" fact sheet
+    (common conditions and geriatric syndromes), or an NHS/NIH/CDC page stating that risk rises with
+    age. 45 answers: 12 tier 1, 13 tier 2, 20 tier 3.
+    The list is shorter than the other "name as many" rounds because the category is narrow: it is
+    deliberately limited to diseases a lay player or a BSc biologist could name, not every GBD cause
+    (occupational lung diseases, endocarditis, pancreatitis, encephalitis and diarrhoeal diseases are
+    in GBD's 92 but left out as surprising to players).
+    Credit rules: (1) cancers are ONE answer, "Cancer (most types)", with every common adult cancer
+    as an alias, because most adult cancers rise with age (35 of GBD's 92) and listing organs would
+    let any player rack up points; the canonical name tells the player why "lung cancer" after
+    "cancer" is "already named". Testicular cancer and childhood cancers get a hint ("most common in
+    younger people"); cervical cancer and bone sarcoma are neither aliases nor hinted. (2) Dementia,
+    Alzheimer's disease, vascular dementia and Lewy body dementia are separate answers (a syndrome
+    and its named causes); frontotemporal dementia is left out (often starts at 45-65). (3) Synonyms
+    never score twice: heart attack, angina and "heart disease" are coronary heart disease;
+    arthritis is osteoarthritis; emphysema and chronic bronchitis are COPD; "diabetes" is type 2
+    diabetes; TIA is stroke; "senility" is dementia. (4) Umbrella words get a "which one?" hint:
+    "cardiovascular disease"/CVD/"heart problems" (heart attacks, heart failure, strokes, high blood
+    pressure) and "vision loss"/"blindness"/"poor eyesight" (cataracts, glaucoma, macular
+    degeneration, presbyopia).
+    Tiers: tier 1 = the 12 conditions everyone links with old age (dementia, Alzheimer's,
+    Parkinson's, cancer, arthritis, osteoporosis, heart disease, stroke, high blood pressure, type 2
+    diabetes, cataracts, hearing loss); tier 2 = other common conditions a high-school student knows
+    (heart failure, COPD, glaucoma, macular degeneration, presbyopia, shingles, pneumonia, kidney
+    disease, enlarged prostate, incontinence, back pain, gout, atherosclerosis); tier 3 = clinical
+    or physiology knowledge (AF, valve disease, PAD, AAA, pulmonary fibrosis, dementia subtypes,
+    MND, MCI, geriatric syndromes, PMR, GCA, Paget's, diverticular disease, spinal stenosis, peptic
+    ulcer, tooth loss).
+    Borderline choices to confirm: (a) depression and anxiety get a "not on this list" hint although
+    WHO lists depression among common conditions of older age, because prevalence barely changes
+    with age (WHO 2023: depression 5.2% of adults vs 5.4% at 70+; mental disorders nearly 1 in 7
+    overall vs 14.75% at 70+; anxiety symptoms often start in childhood or adolescence); (b)
+    "long-sightedness" and "farsightedness" (FR "hypermétropie", DE "Weitsichtigkeit") are accepted
+    as presbyopia although strictly hyperopia is a different refractive error; (c) pneumonia (GBD
+    lower respiratory infections) and shingles are accepted, flu and colds get a hint; (d) back and
+    neck pain and urinary incontinence are accepted as conditions (WHO lists them); falls and hip
+    fractures get a hint pointing to osteoporosis (injuries, not diseases); (e) MND rises with age
+    only up to about 75 (NHS: usually over 50); (f) tooth loss accepted from the WHO oral health
+    figures, gum disease not; (g) "aneurysm" maps to abdominal aortic aneurysm although brain
+    aneurysms peak earlier; (h) hair loss and baldness are neither accepted nor hinted, so the skin
+    round can accept them without a contradiction; (i) rheumatoid arthritis, hypothyroidism,
+    tinnitus and varicose veins are left out (age link weaker or not sourced).
+    Translations: German "Leberflecken" means moles, not liver spots, so it is left out here (the
+    skin round maps it to moles); German "Altersflecken" and French "taches de vieillesse" go to the
+    wrinkles hint; German "Grauer Star"/"Grüner Star" are cataracts/glaucoma; French "maladie de
+    Charcot" is ALS (MND).
+    Scoring: 60 s, `seconds_per_answer: 6` (par 10 tier-1 equivalents), because answers are long
+    ("high blood pressure", "macular degeneration", "Alzheimer's") and recall is slower than for
+    organs. Player A typing about 6-7 answers gets 60-70%; player C reaches par with about 7-8
+    answers mixing tiers (e.g. 3 tier 1 + 3 tier 2 + 2 tier 3 = 11.5). Tune after playtesting.
+    Fact-check 2026-12-06 (content-reviewer): canonical renamed "Cancer (most types)" and the reveal
+    now says "most cancers"; testicular/childhood cancer hint added (CRUK, WHO); wrinkles note says
+    they aren't diseases (age spots kept in that hint); anxiety split from depression with its own
+    hint (WHO); depression note compares older adults with adults overall; "cardiovascular disease"
+    and CVD moved from coronary heart disease to a "which one?" hint; vision-loss and falls hints
+    added; misspellings alzhiemers/alzeimers; atherosclerosis moved to tier 2; prompt reordered;
+    reveal says "whose cases climb steeply". French and German translations and local names added
+    (draft).
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

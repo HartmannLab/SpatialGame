@@ -1,0 +1,1166 @@
+# Drafted by Claude (2026-12-06), fact-checked and translated (FR/DE) the same day. Needs review by a group member before it ships.
+# Closed, curated list. Selection rule: mature leukocyte types that have their own term in the Cell Ontology
+# (CL release 2026-11-13, subtree of CL:0000738 "leukocyte"), at every level: lineage (T cell), subset (CD4 T cell,
+# Th17 cell) and named tissue-resident type (Kupffer cell).
+# Parent vs child: each level is its own answer and counts once ("T cell", "CD4 T cell" and "Th17 cell" are three
+# answers); a typed parent never credits its children. Finer CL subsets that are not on the list (thymic Treg,
+# class-switched memory B cell, dermal DC...) are aliases of their nearest listed parent, so they score once with it.
+# Macrophages: those with a name or a textbook niche of their own count separately (Kupffer, microglia, alveolar,
+# Langerhans, osteoclast, Hofbauer, red pulp, splenic marginal zone, marginal metallophilic, subcapsular sinus,
+# medullary, tingible body, border-associated, lipid-associated). Organ-qualified CL macrophage terms without one
+# (kidney, gut, adipose, peritoneal, thymic...) all score once, as "Tissue-resident macrophage".
+# Not counted (friendly hints under `wrong`): umbrella groups spanning several lineages (leukocyte, lymphocyte,
+# granulocyte, myeloid cell, APC, PBMC); precursors and progenitors (HSC, thymocytes, pro-/pre-B and transitional B
+# cells, myelocytes); polarisation states and context labels (M0/M1/M2 macrophages, MDSC, TAM, TIL, foam cells), even
+# where CL has a term for them; non-leukocytes (erythrocytes, platelets, megakaryocytes, M cells, FRCs); DC3 and Tph
+# cells (no CL term yet).
+# Documented exceptions: follicular dendritic cells (CL files them under leukocyte although they are stromal; see the
+# note) and tissue-resident memory T cells (CL only has lung-specific Trm terms, CL:4033038-40; accepted as one answer).
+# Marker aliases: normalisation strips "+" and "-", so sign-only aliases whose opposite sign names another population
+# (CD16+ monocyte, CD4+CD25+ T cell, CD45RA+ effector memory T cell, CD8α+ DC...) are left out; see review note (9).
+# The CL id(s) behind each answer are in the comment above it. Local `names` put the French or German cell type name
+# first, so it displays in the player's language; abbreviations and CD names work in every language.
+id: immune-cell-types
+mode: expert
+type: name
+status: draft
+topics: [immunology, cells]
+prompt:
+  en: "Name as many immune cell types as you can."
+  fr: "Cite autant de types de cellules immunitaires que possible."
+  de: "Nenne so viele Immunzelltypen wie möglich."
+prompt_note:
+  en: "(source: Cell Ontology)"
+  fr: "(source : Cell Ontology)"
+  de: "(Quelle: Cell Ontology)"
+time_limit_s: 45
+multi: true
+seconds_per_answer: 3.5
+answers:
+  # --- Tier 1: lineages and the subsets everyone names ---
+  # CL:0000084
+  - canonical: "T cell"
+    aliases: ["T cells", "T lymphocyte", "T lymphocytes", "CD3+ T cell", "CD3+ T cells"]
+    tier: 1
+    names:
+      fr: ["Lymphocyte T", "Lymphocytes T", "cellule T", "cellules T", "LT"]
+      de: ["T-Zelle", "T-Zellen", "T-Lymphozyt", "T-Lymphozyten"]
+  # CL:0000624 (CD4+ alpha-beta T cell), CL:0000912 (helper T cell)
+  - canonical: "CD4 T cell"
+    aliases: ["CD4 T cells", "CD4 T", "CD4", "CD4 cell", "CD4 cells", "CD4 lymphocyte", "CD4 lymphocytes", "helper T cell", "helper T cells", "T helper cell", "T helper cells", "T helper", "T helpers", "Th cell", "Th cells", "Th"]
+    tier: 1
+    names:
+      fr: ["Lymphocyte T CD4", "Lymphocytes T CD4", "LT CD4", "cellule T CD4", "cellules T CD4", "lymphocyte T auxiliaire", "lymphocytes T auxiliaires", "lymphocyte T helper", "lymphocytes T helper"]
+      de: ["CD4-T-Zelle", "CD4-T-Zellen", "T-Helferzelle", "T-Helferzellen", "CD4-T-Lymphozyt", "CD4-T-Lymphozyten", "CD4-positive T-Zelle", "CD4-positive T-Zellen"]
+  # CL:0000625 (CD8+ alpha-beta T cell), CL:0000910 (cytotoxic T cell)
+  - canonical: "CD8 T cell"
+    aliases: ["CD8 T cells", "CD8 T", "CD8", "CD8 cell", "CD8 cells", "CD8 lymphocyte", "CD8 lymphocytes", "cytotoxic T cell", "cytotoxic T cells", "cytotoxic T lymphocyte", "cytotoxic T lymphocytes", "CTL", "CTLs", "killer T cell", "killer T cells", "Tc", "Tc cell", "Tc cells"]
+    tier: 1
+    names:
+      fr: ["Lymphocyte T CD8", "Lymphocytes T CD8", "LT CD8", "cellule T CD8", "cellules T CD8", "lymphocyte T cytotoxique", "lymphocytes T cytotoxiques", "LTC"]
+      de: ["CD8-T-Zelle", "CD8-T-Zellen", "zytotoxische T-Zelle", "zytotoxische T-Zellen", "T-Killerzelle", "T-Killerzellen", "Killer-T-Zelle", "Killer-T-Zellen", "zytotoxischer T-Lymphozyt", "zytotoxische T-Lymphozyten", "CD8-T-Lymphozyt", "CD8-T-Lymphozyten"]
+  # CL:0000815
+  - canonical: "Regulatory T cell"
+    aliases: ["Regulatory T cells", "Treg", "Tregs", "Treg cell", "Treg cells", "regulatory T", "T regulatory cell", "T regulatory cells", "suppressor T cell", "suppressor T cells", "thymic Treg", "thymic Tregs", "tTreg", "natural Treg", "natural Tregs", "nTreg", "peripheral Treg", "peripheral Tregs", "pTreg", "induced Treg", "induced Tregs", "iTreg", "memory Treg", "memory Tregs", "naive Treg", "naive Tregs"]
+    tier: 1
+    names:
+      fr: ["Lymphocyte T régulateur", "Lymphocytes T régulateurs", "LT régulateur", "LT régulateurs", "LTreg", "cellule T régulatrice", "cellules T régulatrices", "lymphocyte T suppresseur", "lymphocytes T suppresseurs"]
+      de: ["Regulatorische T-Zelle", "Regulatorische T-Zellen", "T-regulatorische Zelle", "T-regulatorische Zellen", "Suppressor-T-Zelle", "Suppressor-T-Zellen", "T-Suppressorzelle", "T-Suppressorzellen"]
+    note:
+      en: "FOXP3+ Tregs, thymic or induced; FOXP3-negative Tr1 and follicular Tfr cells count separately."
+      fr: "Les Treg FOXP3+, thymiques ou induits ; les Tr1 (FOXP3 négatifs) et les Tfr folliculaires comptent à part."
+      de: "FOXP3+ Tregs, thymisch oder induziert; FOXP3-negative Tr1- und follikuläre Tfr-Zellen zählen extra."
+  # CL:0000236
+  - canonical: "B cell"
+    aliases: ["B cells", "B lymphocyte", "B lymphocytes", "CD19+ B cell", "CD19+ B cells", "CD20+ B cell", "CD20+ B cells"]
+    tier: 1
+    names:
+      fr: ["Lymphocyte B", "Lymphocytes B", "cellule B", "cellules B", "LB"]
+      de: ["B-Zelle", "B-Zellen", "B-Lymphozyt", "B-Lymphozyten"]
+  # CL:0000786
+  - canonical: "Plasma cell"
+    aliases: ["Plasma cells", "plasmocyte", "plasmocytes", "plasmacyte", "plasmacytes", "long-lived plasma cell", "long-lived plasma cells", "short-lived plasma cell", "short-lived plasma cells", "LLPC", "plasma B cell", "plasma B cells", "CD138+ plasma cell", "CD138+ plasma cells"]
+    tier: 1
+    names:
+      fr: ["Plasmocyte", "plasmocyte à longue durée de vie", "plasmocytes à longue durée de vie"]
+      de: ["Plasmazelle", "Plasmazellen", "langlebige Plasmazelle", "langlebige Plasmazellen"]
+  # CL:0000623
+  - canonical: "NK cell"
+    aliases: ["NK cells", "NK", "natural killer cell", "natural killer cells", "natural killer", "NK lymphocyte", "NK lymphocytes", "pit cell", "pit cells", "hepatic pit cell", "hepatic pit cells", "liver-resident NK cell", "liver-resident NK cells"]
+    tier: 1
+    names:
+      fr: ["Cellule NK", "Cellules NK", "lymphocyte NK", "lymphocytes NK", "cellule tueuse naturelle", "cellules tueuses naturelles"]
+      de: ["NK-Zelle", "NK-Zellen", "natürliche Killerzelle", "natuerliche Killerzelle", "natürliche Killerzellen", "natuerliche Killerzellen"]
+  # CL:0000576
+  - canonical: "Monocyte"
+    aliases: ["Monocytes", "mono", "monos"]
+    tier: 1
+    names:
+      de: ["Monozyt", "Monozyten"]
+  # CL:0000235
+  - canonical: "Macrophage"
+    aliases: ["Macrophages", "Mφ", "mac", "macs", "histiocyte", "histiocytes", "monocyte-derived macrophage", "monocyte-derived macrophages", "MDM", "MDMs"]
+    tier: 1
+    names:
+      fr: ["Macrophage", "macrophage dérivé des monocytes", "macrophages dérivés des monocytes"]
+      de: ["Makrophage", "Makrophagen", "Histiozyt", "Histiozyten"]
+  # CL:0000451
+  - canonical: "Dendritic cell"
+    aliases: ["Dendritic cells", "DC", "DCs", "dendritic"]
+    tier: 1
+    names:
+      fr: ["Cellule dendritique", "Cellules dendritiques"]
+      de: ["Dendritische Zelle", "Dendritische Zellen", "DZ"]
+  # CL:0000775
+  - canonical: "Neutrophil"
+    aliases: ["Neutrophils", "PMN", "PMNs", "polymorphonuclear neutrophil", "polymorphonuclear neutrophils", "polymorphonuclear leukocyte", "polymorphonuclear leukocytes", "neutrophilic granulocyte", "neutrophilic granulocytes", "neutro", "neutros", "segmented neutrophil", "segmented neutrophils", "band neutrophil", "band neutrophils"]
+    tier: 1
+    names:
+      fr: ["Polynucléaire neutrophile", "Polynucléaires neutrophiles", "neutrophile", "neutrophiles", "PNN", "granulocyte neutrophile", "granulocytes neutrophiles"]
+      de: ["Neutrophiler Granulozyt", "Neutrophile Granulozyten", "Neutrophiler", "Neutrophilen", "segmentkerniger Granulozyt", "segmentkernige Granulozyten", "stabkerniger Granulozyt", "stabkernige Granulozyten"]
+  # CL:0000771
+  - canonical: "Eosinophil"
+    aliases: ["Eosinophils", "eos", "eosino", "eosinophilic granulocyte", "eosinophilic granulocytes"]
+    tier: 1
+    names:
+      fr: ["Polynucléaire éosinophile", "Polynucléaires éosinophiles", "éosinophile", "éosinophiles", "PNE", "granulocyte éosinophile", "granulocytes éosinophiles"]
+      de: ["Eosinophiler Granulozyt", "Eosinophile Granulozyten", "Eosinophiler", "Eosinophilen"]
+  # CL:0000767
+  - canonical: "Basophil"
+    aliases: ["Basophils", "baso", "basos", "basophilic granulocyte", "basophilic granulocytes"]
+    tier: 1
+    names:
+      fr: ["Polynucléaire basophile", "Polynucléaires basophiles", "basophile", "basophiles", "PNB", "granulocyte basophile", "granulocytes basophiles"]
+      de: ["Basophiler Granulozyt", "Basophile Granulozyten", "Basophiler", "Basophilen"]
+  # CL:0000097
+  - canonical: "Mast cell"
+    aliases: ["Mast cells", "mastocyte", "mastocytes", "mucosal mast cell", "mucosal mast cells", "connective tissue mast cell", "connective tissue mast cells"]
+    tier: 1
+    names:
+      fr: ["Mastocyte"]
+      de: ["Mastzelle", "Mastzellen"]
+  # --- Tier 2: subsets and tissue types with solid working knowledge ---
+  # CL:0000545
+  - canonical: "Th1 cell"
+    aliases: ["Th1 cells", "Th1", "Th1s", "T helper 1 cell", "T helper 1 cells", "T helper 1", "type 1 helper T cell", "type 1 helper T cells"]
+    tier: 2
+    names:
+      fr: ["Lymphocyte Th1", "Lymphocytes Th1", "cellule Th1", "cellules Th1", "LT Th1"]
+      de: ["Th1-Zelle", "Th1-Zellen", "Typ-1-T-Helferzelle", "Typ-1-T-Helferzellen"]
+  # CL:0000546
+  - canonical: "Th2 cell"
+    aliases: ["Th2 cells", "Th2", "Th2s", "T helper 2 cell", "T helper 2 cells", "T helper 2", "type 2 helper T cell", "type 2 helper T cells"]
+    tier: 2
+    names:
+      fr: ["Lymphocyte Th2", "Lymphocytes Th2", "cellule Th2", "cellules Th2", "LT Th2"]
+      de: ["Th2-Zelle", "Th2-Zellen", "Typ-2-T-Helferzelle", "Typ-2-T-Helferzellen"]
+  # CL:0000899
+  - canonical: "Th17 cell"
+    aliases: ["Th17 cells", "Th17", "Th17s", "T helper 17 cell", "T helper 17 cells", "T helper 17", "type 17 helper T cell", "type 17 helper T cells"]
+    tier: 2
+    names:
+      fr: ["Lymphocyte Th17", "Lymphocytes Th17", "cellule Th17", "cellules Th17", "LT Th17"]
+      de: ["Th17-Zelle", "Th17-Zellen"]
+    note:
+      en: "IL-17-producing helpers that guard barriers and drive several autoimmune diseases."
+      fr: "Auxiliaires producteurs d'IL-17 qui protègent les barrières et alimentent plusieurs maladies auto-immunes."
+      de: "IL-17-produzierende Helferzellen, die Barrieren schützen und mehrere Autoimmunerkrankungen antreiben."
+  # CL:0002038 (CL:0009062 germinal center T cell maps here)
+  - canonical: "T follicular helper cell"
+    aliases: ["T follicular helper cells", "Tfh", "Tfhs", "Tfh cell", "Tfh cells", "follicular helper T cell", "follicular helper T cells", "T follicular helper", "follicular T helper cell", "follicular T helper cells", "GC Tfh", "GC Tfhs", "germinal centre Tfh", "germinal centre Tfhs", "germinal center T cell", "germinal center T cells", "germinal centre T cell", "germinal centre T cells"]
+    tier: 2
+    names:
+      fr: ["Lymphocyte T folliculaire auxiliaire", "Lymphocytes T folliculaires auxiliaires", "lymphocyte T helper folliculaire", "lymphocytes T helper folliculaires", "cellule Tfh", "cellules Tfh"]
+      de: ["Follikuläre T-Helferzelle", "Follikulaere T-Helferzelle", "Follikuläre T-Helferzellen", "Follikulaere T-Helferzellen", "Tfh-Zelle", "Tfh-Zellen"]
+    note:
+      en: "CXCR5+ helpers that select and license B cells in germinal centres."
+      fr: "Auxiliaires CXCR5+ qui sélectionnent et activent les lymphocytes B dans les centres germinatifs."
+      de: "CXCR5+ Helferzellen, die B-Zellen in Keimzentren selektieren und aktivieren."
+  # CL:0000798
+  - canonical: "γδ T cell"
+    aliases: ["γδ T cells", "γδT", "γδ", "gd T cell", "gd T cells", "gdT", "Vδ1 T cell", "Vδ1 T cells", "Vδ2 T cell", "Vδ2 T cells", "Vγ9Vδ2 T cell", "Vγ9Vδ2 T cells", "dendritic epidermal T cell", "dendritic epidermal T cells", "DETC"]
+    tier: 2
+    names:
+      fr: ["Lymphocyte T γδ", "Lymphocytes T γδ", "LT γδ"]
+      de: ["γδ-T-Zelle", "γδ-T-Zellen"]
+    note:
+      en: "Their receptor uses γ and δ chains instead of α and β."
+      fr: "Leur récepteur utilise des chaînes γ et δ au lieu de α et β."
+      de: "Ihr Rezeptor besteht aus γ- und δ-Ketten statt α und β."
+  # CL:0000940
+  - canonical: "MAIT cell"
+    aliases: ["MAIT cells", "MAIT", "MAITs", "mucosal-associated invariant T cell", "mucosal-associated invariant T cells"]
+    tier: 2
+    names:
+      fr: ["Cellule MAIT", "Cellules MAIT", "lymphocyte MAIT", "lymphocytes MAIT"]
+      de: ["MAIT-Zelle", "MAIT-Zellen"]
+    note:
+      en: "Innate-like T cells that recognise intermediates of microbial riboflavin synthesis (5-OP-RU) on MR1."
+      fr: "Lymphocytes T de type inné qui reconnaissent, sur MR1, des intermédiaires de la synthèse microbienne de riboflavine (5-OP-RU)."
+      de: "Innate-like T-Zellen, die Zwischenprodukte der mikrobiellen Riboflavinsynthese (5-OP-RU) auf MR1 erkennen."
+  # CL:0000814 (mature NK T cell; CL:0000921 type I, CL:0000922 type II)
+  - canonical: "NKT cell"
+    aliases: ["NKT cells", "NKT", "NKTs", "natural killer T cell", "natural killer T cells", "iNKT", "iNKTs", "iNKT cell", "iNKT cells", "invariant NKT cell", "invariant NKT cells", "invariant natural killer T cell", "invariant natural killer T cells", "type I NKT cell", "type I NKT cells", "type II NKT cell", "type II NKT cells"]
+    tier: 2
+    names:
+      fr: ["Lymphocyte NKT", "Lymphocytes NKT", "cellule NKT", "cellules NKT", "lymphocyte T NK", "lymphocytes T NK"]
+      de: ["NKT-Zelle", "NKT-Zellen", "natürliche Killer-T-Zelle", "natuerliche Killer-T-Zelle", "natürliche Killer-T-Zellen", "natuerliche Killer-T-Zellen", "iNKT-Zelle", "iNKT-Zellen"]
+    note:
+      en: "T cells that recognise lipid antigens presented by CD1d."
+      fr: "Lymphocytes T qui reconnaissent des antigènes lipidiques présentés par CD1d."
+      de: "T-Zellen, die von CD1d präsentierte Lipidantigene erkennen."
+  # CL:0000898
+  - canonical: "Naive T cell"
+    aliases: ["Naive T cells", "naive T", "Tn", "TN cell", "TN cells", "Tnaive", "naive CD4 T cell", "naive CD4 T cells", "naive CD8 T cell", "naive CD8 T cells"]
+    tier: 2
+    names:
+      fr: ["Lymphocyte T naïf", "Lymphocytes T naïfs", "LT naïf", "LT naïfs", "cellule T naïve", "cellules T naïves"]
+      de: ["Naive T-Zelle", "Naive T-Zellen"]
+  # CL:0000813
+  - canonical: "Memory T cell"
+    aliases: ["Memory T cells", "memory T", "Tmem", "memory CD4 T cell", "memory CD4 T cells", "memory CD8 T cell", "memory CD8 T cells"]
+    tier: 2
+    names:
+      fr: ["Lymphocyte T mémoire", "Lymphocytes T mémoire", "LT mémoire", "cellule T mémoire", "cellules T mémoire"]
+      de: ["Gedächtnis-T-Zelle", "Gedaechtnis-T-Zelle", "Gedächtnis-T-Zellen", "Gedaechtnis-T-Zellen", "T-Gedächtniszelle", "T-Gedaechtniszelle", "T-Gedächtniszellen", "T-Gedaechtniszellen", "Memory-T-Zelle", "Memory-T-Zellen"]
+  # CL:0000911
+  - canonical: "Effector T cell"
+    aliases: ["Effector T cells", "effector T", "Teff", "Teffs", "Teff cell", "Teff cells", "effector CD4 T cell", "effector CD4 T cells", "effector CD8 T cell", "effector CD8 T cells"]
+    tier: 2
+    names:
+      fr: ["Lymphocyte T effecteur", "Lymphocytes T effecteurs", "LT effecteur", "LT effecteurs"]
+      de: ["Effektor-T-Zelle", "Effektor-T-Zellen", "T-Effektorzelle", "T-Effektorzellen"]
+  # CL:0000904, CL:0000907 (CD4 and CD8 central memory)
+  - canonical: "Central memory T cell"
+    aliases: ["Central memory T cells", "Tcm", "Tcms", "TCM cell", "TCM cells", "central memory T", "central memory", "T central memory cell", "T central memory cells", "central memory CD8 T cell", "central memory CD8 T cells", "central memory CD4 T cell", "central memory CD4 T cells"]
+    tier: 2
+    names:
+      fr: ["Lymphocyte T mémoire central", "Lymphocytes T mémoire centraux", "LT mémoire central", "LT mémoire centraux", "lymphocyte T mémoire centrale", "lymphocytes T mémoire centrales"]
+      de: ["Zentrale Gedächtnis-T-Zelle", "Zentrale Gedaechtnis-T-Zelle", "Zentrale Gedächtnis-T-Zellen", "Zentrale Gedaechtnis-T-Zellen", "zentrale Memory-T-Zelle", "zentrale Memory-T-Zellen", "Central-Memory-T-Zelle", "Central-Memory-T-Zellen"]
+    note:
+      en: "CCR7+ CD62L+ memory cells that patrol lymph nodes."
+      fr: "Cellules mémoire CCR7+ CD62L+ qui patrouillent dans les ganglions lymphatiques."
+      de: "CCR7+ CD62L+ Gedächtniszellen, die durch die Lymphknoten patrouillieren."
+  # CL:0000905, CL:0000913 (CD4 and CD8 effector memory)
+  - canonical: "Effector memory T cell"
+    aliases: ["Effector memory T cells", "Tem", "Tems", "TEM cell", "TEM cells", "effector memory T", "effector memory", "T effector memory cell", "T effector memory cells", "effector memory CD8 T cell", "effector memory CD8 T cells", "effector memory CD4 T cell", "effector memory CD4 T cells"]
+    tier: 2
+    names:
+      fr: ["Lymphocyte T mémoire effecteur", "Lymphocytes T mémoire effecteurs", "LT mémoire effecteur", "LT mémoire effecteurs"]
+      de: ["Effektor-Gedächtnis-T-Zelle", "Effektor-Gedaechtnis-T-Zelle", "Effektor-Gedächtnis-T-Zellen", "Effektor-Gedaechtnis-T-Zellen", "Effektor-Memory-T-Zelle", "Effektor-Memory-T-Zellen"]
+    note:
+      en: "CCR7-negative memory cells that patrol peripheral tissues."
+      fr: "Cellules mémoire CCR7 négatives qui patrouillent dans les tissus périphériques."
+      de: "CCR7-negative Gedächtniszellen, die periphere Gewebe überwachen."
+  # CL:4033038, CL:4033039, CL:4033040 (lung resident memory T cells; no generic CL term yet)
+  - canonical: "Tissue-resident memory T cell"
+    aliases: ["Tissue-resident memory T cells", "Trm", "Trms", "TRM cell", "TRM cells", "resident memory T cell", "resident memory T cells", "tissue-resident memory", "resident memory", "T resident memory cell", "T resident memory cells", "CD103+ Trm", "CD103+ Trms"]
+    tier: 2
+    names:
+      fr: ["Lymphocyte T mémoire résident", "Lymphocytes T mémoire résidents", "LT mémoire résident", "LT mémoire résidents", "lymphocyte T résident mémoire", "lymphocytes T résidents mémoire"]
+      de: ["Gewebsständige Gedächtnis-T-Zelle", "Gewebsstaendige Gedaechtnis-T-Zelle", "Gewebsständige Gedächtnis-T-Zellen", "Gewebsstaendige Gedaechtnis-T-Zellen", "gewebsresidente Gedächtnis-T-Zelle", "gewebsresidente Gedaechtnis-T-Zelle", "gewebsresidente Gedächtnis-T-Zellen", "gewebsresidente Gedaechtnis-T-Zellen", "residente Gedächtnis-T-Zelle", "residente Gedaechtnis-T-Zelle", "residente Gedächtnis-T-Zellen", "residente Gedaechtnis-T-Zellen", "gewebsresidente Memory-T-Zelle", "gewebsresidente Memory-T-Zellen"]
+    note:
+      en: "Memory T cells that stay in a tissue instead of recirculating, often CD69+ CD103+."
+      fr: "Lymphocytes T mémoire qui restent dans un tissu au lieu de recirculer, souvent CD69+ CD103+."
+      de: "Gedächtnis-T-Zellen, die im Gewebe bleiben statt zu rezirkulieren, oft CD69+ CD103+."
+  # CL:0011025
+  - canonical: "Exhausted T cell"
+    aliases: ["Exhausted T cells", "Tex", "Texs", "exhausted T", "exhausted CD8 T cell", "exhausted CD8 T cells", "exhausted CD4 T cell", "exhausted CD4 T cells", "dysfunctional T cell", "dysfunctional T cells", "progenitor exhausted T cell", "progenitor exhausted T cells", "Tpex", "terminally exhausted T cell", "terminally exhausted T cells"]
+    tier: 2
+    names:
+      fr: ["Lymphocyte T épuisé", "Lymphocytes T épuisés", "LT épuisé", "LT épuisés"]
+      de: ["Erschöpfte T-Zelle", "Erschoepfte T-Zelle", "Erschöpfte T-Zellen", "Erschoepfte T-Zellen", "exhaustierte T-Zelle", "exhaustierte T-Zellen"]
+    note:
+      en: "An epigenetically imprinted state of chronically stimulated T cells, not just tired effectors."
+      fr: "Un état épigénétiquement figé des lymphocytes T stimulés de façon chronique, pas de simples effecteurs fatigués."
+      de: "Ein epigenetisch fixierter Zustand chronisch stimulierter T-Zellen, nicht bloß müde Effektoren."
+  # CL:0000788
+  - canonical: "Naive B cell"
+    aliases: ["Naive B cells", "naive B"]
+    tier: 2
+    names:
+      fr: ["Lymphocyte B naïf", "Lymphocytes B naïfs", "LB naïf", "LB naïfs"]
+      de: ["Naive B-Zelle", "Naive B-Zellen"]
+  # CL:0000787 (double-negative B cells map here; DN2 maps to age-associated B cell)
+  - canonical: "Memory B cell"
+    aliases: ["Memory B cells", "memory B", "Bmem", "Bmems", "class-switched memory B cell", "class-switched memory B cells", "switched memory B cell", "switched memory B cells", "unswitched memory B cell", "unswitched memory B cells", "IgM memory B cell", "IgM memory B cells", "double negative B cell", "double negative B cells", "DN B cell", "DN B cells"]
+    tier: 2
+    names:
+      fr: ["Lymphocyte B mémoire", "Lymphocytes B mémoire", "LB mémoire"]
+      de: ["Gedächtnis-B-Zelle", "Gedaechtnis-B-Zelle", "Gedächtnis-B-Zellen", "Gedaechtnis-B-Zellen", "B-Gedächtniszelle", "B-Gedaechtniszelle", "B-Gedächtniszellen", "B-Gedaechtniszellen", "Memory-B-Zelle", "Memory-B-Zellen"]
+  # CL:0000844
+  - canonical: "Germinal centre B cell"
+    aliases: ["Germinal centre B cells", "germinal center B cell", "germinal center B cells", "GC B cell", "GC B cells", "GC B", "GCBs", "germinal centre B", "germinal center B"]
+    tier: 2
+    names:
+      fr: ["Lymphocyte B du centre germinatif", "Lymphocytes B du centre germinatif", "LB du centre germinatif"]
+      de: ["Keimzentrums-B-Zelle", "Keimzentrums-B-Zellen", "Keimzentrum-B-Zelle", "Keimzentrum-B-Zellen"]
+  # CL:0000980
+  - canonical: "Plasmablast"
+    aliases: ["Plasmablasts"]
+    tier: 2
+    names:
+      fr: ["Plasmablaste", "Plasmablastes"]
+  # CL:0000845 (spleen), CL:0009060 (lymph node)
+  - canonical: "Marginal zone B cell"
+    aliases: ["Marginal zone B cells", "MZ B cell", "MZ B cells", "MZB", "MZBs", "marginal zone B", "monocytoid B cell", "monocytoid B cells"]
+    tier: 2
+    names:
+      fr: ["Lymphocyte B de la zone marginale", "Lymphocytes B de la zone marginale", "LB de la zone marginale"]
+      de: ["Marginalzonen-B-Zelle", "Marginalzonen-B-Zellen", "Marginalzone-B-Zelle", "Marginalzone-B-Zellen"]
+    note:
+      en: "Line the splenic marginal zone and answer blood-borne antigens fast."
+      fr: "Bordent la zone marginale de la rate et répondent vite aux antigènes du sang."
+      de: "Säumen die Marginalzone der Milz und reagieren schnell auf Antigene aus dem Blut."
+  # CL:0001065
+  - canonical: "Innate lymphoid cell"
+    aliases: ["Innate lymphoid cells", "ILC", "ILCs"]
+    tier: 2
+    names:
+      fr: ["Cellule lymphoïde innée", "Cellules lymphoïdes innées"]
+      de: ["Angeborene lymphoide Zelle", "Angeborene lymphoide Zellen", "angeborene lymphatische Zelle", "angeborene lymphatische Zellen", "innate lymphoide Zelle", "innate lymphoide Zellen"]
+    note:
+      en: "The family: NK cells, ILC1, ILC2, ILC3 and LTi cells, and each one counts too."
+      fr: "La famille : cellules NK, ILC1, ILC2, ILC3 et cellules LTi, et chacune compte aussi."
+      de: "Die Familie: NK-Zellen, ILC1, ILC2, ILC3 und LTi-Zellen, und jede zählt auch."
+  # CL:0001068
+  - canonical: "ILC1"
+    aliases: ["ILC1s", "ILC1 cell", "ILC1 cells", "type 1 innate lymphoid cell", "type 1 innate lymphoid cells", "group 1 innate lymphoid cell", "group 1 innate lymphoid cells"]
+    tier: 2
+    names:
+      fr: ["ILC1", "cellule lymphoïde innée de type 1", "cellules lymphoïdes innées de type 1"]
+      de: ["ILC1", "angeborene lymphoide Zelle Typ 1"]
+  # CL:0001069 (group 2 innate lymphoid cell)
+  - canonical: "ILC2"
+    aliases: ["ILC2s", "ILC2 cell", "ILC2 cells", "type 2 innate lymphoid cell", "type 2 innate lymphoid cells", "group 2 innate lymphoid cell", "group 2 innate lymphoid cells", "group 2 ILC", "group 2 ILCs", "natural helper cell", "natural helper cells", "nuocyte", "nuocytes"]
+    tier: 2
+    names:
+      fr: ["ILC2", "cellule lymphoïde innée de type 2", "cellules lymphoïdes innées de type 2"]
+      de: ["ILC2", "angeborene lymphoide Zelle Typ 2"]
+  # CL:0001071 (group 3 innate lymphoid cell)
+  - canonical: "ILC3"
+    aliases: ["ILC3s", "ILC3 cell", "ILC3 cells", "type 3 innate lymphoid cell", "type 3 innate lymphoid cells", "group 3 innate lymphoid cell", "group 3 innate lymphoid cells"]
+    tier: 2
+    names:
+      fr: ["ILC3", "cellule lymphoïde innée de type 3", "cellules lymphoïdes innées de type 3"]
+      de: ["ILC3", "angeborene lymphoide Zelle Typ 3"]
+  # CL:0000860
+  - canonical: "Classical monocyte"
+    aliases: ["Classical monocytes", "CD14+ monocyte", "CD14+ monocytes", "CD14+ mono", "Ly6Chi monocyte", "Ly6Chi monocytes", "Ly6C high monocyte", "Ly6C high monocytes", "inflammatory monocyte", "inflammatory monocytes"]
+    tier: 2
+    names:
+      fr: ["Monocyte classique", "Monocytes classiques"]
+      de: ["Klassischer Monozyt", "Klassische Monozyten"]
+  # CL:0000875
+  - canonical: "Non-classical monocyte"
+    aliases: ["Non-classical monocytes", "CD16hi monocyte", "CD16hi monocytes", "CD16high monocyte", "CD16high monocytes", "CD14dim monocyte", "CD14dim monocytes", "CD14low monocyte", "CD14low monocytes", "CD14lo monocyte", "CD14lo monocytes", "patrolling monocyte", "patrolling monocytes", "Ly6Clo monocyte", "Ly6Clo monocytes", "Ly6C low monocyte", "Ly6C low monocytes"]
+    tier: 2
+    names:
+      fr: ["Monocyte non classique", "Monocytes non classiques"]
+      de: ["Nicht-klassischer Monozyt", "Nicht-klassische Monozyten"]
+  # CL:0000990 (CL:0001006 dermal, CL:0001007 interstitial and thymic DCs map here)
+  - canonical: "Conventional dendritic cell"
+    aliases: ["Conventional dendritic cells", "cDC", "cDCs", "conventional DC", "conventional DCs", "classical dendritic cell", "classical dendritic cells", "myeloid dendritic cell", "myeloid dendritic cells", "myeloid DC", "myeloid DCs", "mDC", "dermal DC", "dermal DCs", "dermal dendritic cell", "dermal dendritic cells", "interstitial DC", "interstitial DCs", "interstitial dendritic cell", "interstitial dendritic cells", "thymic DC", "thymic DCs", "thymic dendritic cell", "thymic dendritic cells"]
+    tier: 2
+    names:
+      fr: ["Cellule dendritique conventionnelle", "Cellules dendritiques conventionnelles", "DC conventionnelle", "DC conventionnelles", "cellule dendritique classique", "cellules dendritiques classiques", "cellule dendritique myéloïde", "cellules dendritiques myéloïdes", "cellule dendritique dermique", "cellules dendritiques dermiques", "cellule dendritique interstitielle", "cellules dendritiques interstitielles", "cellule dendritique thymique", "cellules dendritiques thymiques"]
+      de: ["Konventionelle dendritische Zelle", "Konventionelle dendritische Zellen", "klassische dendritische Zelle", "klassische dendritische Zellen", "myeloische dendritische Zelle", "myeloische dendritische Zellen", "dermale dendritische Zelle", "dermale dendritische Zellen", "interstitielle dendritische Zelle", "interstitielle dendritische Zellen", "thymische dendritische Zelle", "thymische dendritische Zellen"]
+  # CL:0002394 (CD141-positive myeloid dendritic cell)
+  - canonical: "cDC1"
+    aliases: ["cDC1s", "type 1 conventional dendritic cell", "type 1 conventional dendritic cells", "conventional type 1 dendritic cell", "conventional type 1 dendritic cells", "DC1", "DC1s", "CD141+ DC", "CD141+ DCs", "CD141+ dendritic cell", "CD141+ dendritic cells", "BDCA3+ DC", "BDCA3+ DCs", "XCR1+ DC", "XCR1+ DCs", "XCR1+ dendritic cell", "XCR1+ dendritic cells", "CLEC9A+ DC", "CLEC9A+ DCs"]
+    tier: 2
+    names:
+      fr: ["cDC1", "cellule dendritique conventionnelle de type 1", "cellules dendritiques conventionnelles de type 1"]
+      de: ["cDC1", "konventionelle dendritische Zelle Typ 1"]
+    note:
+      en: "Cross-presentation specialists for CD8 T cells, dependent on BATF3 and IRF8."
+      fr: "Spécialistes de la présentation croisée aux lymphocytes T CD8, dépendantes de BATF3 et IRF8."
+      de: "Spezialisten der Kreuzpräsentation für CD8-T-Zellen, abhängig von BATF3 und IRF8."
+  # CL:0002399 (CD1c-positive myeloid dendritic cell)
+  - canonical: "cDC2"
+    aliases: ["cDC2s", "type 2 conventional dendritic cell", "type 2 conventional dendritic cells", "conventional type 2 dendritic cell", "conventional type 2 dendritic cells", "DC2", "DC2s", "CD1c+ DC", "CD1c+ DCs", "CD1c+ dendritic cell", "CD1c+ dendritic cells", "BDCA1+ DC", "BDCA1+ DCs"]
+    tier: 2
+    names:
+      fr: ["cDC2", "cellule dendritique conventionnelle de type 2", "cellules dendritiques conventionnelles de type 2"]
+      de: ["cDC2", "konventionelle dendritische Zelle Typ 2"]
+    note:
+      en: "The main activators of CD4 T cells."
+      fr: "Les principales activatrices des lymphocytes T CD4."
+      de: "Die wichtigsten Aktivatoren von CD4-T-Zellen."
+  # CL:0000784
+  - canonical: "Plasmacytoid dendritic cell"
+    aliases: ["Plasmacytoid dendritic cells", "pDC", "pDCs", "plasmacytoid DC", "plasmacytoid DCs", "plasmacytoid", "BDCA2+ DC", "BDCA2+ DCs"]
+    tier: 2
+    names:
+      fr: ["Cellule dendritique plasmacytoïde", "Cellules dendritiques plasmacytoïdes", "DC plasmacytoïde", "DC plasmacytoïdes"]
+      de: ["Plasmazytoide dendritische Zelle", "Plasmazytoide dendritische Zellen", "plasmazytoide DC"]
+    note:
+      en: "Professional producers of type I interferon against viruses."
+      fr: "Productrices professionnelles d'interféron de type I contre les virus."
+      de: "Professionelle Produzenten von Typ-I-Interferon gegen Viren."
+  # CL:0000453
+  - canonical: "Langerhans cell"
+    aliases: ["Langerhans cells", "LC", "LCs", "Langerhans", "epidermal Langerhans cell", "epidermal Langerhans cells"]
+    tier: 2
+    names:
+      fr: ["Cellule de Langerhans", "Cellules de Langerhans"]
+      de: ["Langerhans-Zelle", "Langerhans-Zellen"]
+    note:
+      en: "Filed as dendritic cells in the Cell Ontology, but macrophage-like in origin."
+      fr: "Classées parmi les cellules dendritiques dans la Cell Ontology, mais d'origine proche des macrophages."
+      de: "In der Cell Ontology als dendritische Zellen geführt, aber ihrer Herkunft nach makrophagenähnlich."
+  # CL:0000091
+  - canonical: "Kupffer cell"
+    aliases: ["Kupffer cells", "Kupffer", "Kupfer cell", "Kupfer cells", "Kuppfer cell", "Kuppfer cells", "KC", "KCs", "von Kupffer cell", "von Kupffer cells", "liver macrophage", "liver macrophages", "hepatic macrophage", "hepatic macrophages", "liver-resident macrophage", "liver-resident macrophages", "monocyte-derived Kupffer cell", "monocyte-derived Kupffer cells"]
+    tier: 2
+    names:
+      fr: ["Cellule de Kupffer", "Cellules de Kupffer", "macrophage hépatique", "macrophages hépatiques"]
+      de: ["Kupffer-Zelle", "Kupffer-Zellen", "Kupffer-Sternzelle", "Kupffer-Sternzellen", "Lebermakrophage", "Lebermakrophagen"]
+    note:
+      en: "Liver macrophages lining the sinusoids."
+      fr: "Macrophages du foie qui tapissent les sinusoïdes."
+      de: "Lebermakrophagen, die die Sinusoide auskleiden."
+  # CL:0000129
+  - canonical: "Microglia"
+    aliases: ["microglial cell", "microglial cells", "microglia cell", "microglia cells", "microglium", "microgliocyte", "microgliocytes", "brain macrophage", "brain macrophages", "brain-resident macrophage", "brain-resident macrophages", "Hortega cell", "Hortega cells"]
+    tier: 2
+    names:
+      fr: ["Microglie", "cellule microgliale", "cellules microgliales", "cellule de la microglie", "cellules de la microglie", "cellule de Hortega", "cellules de Hortega"]
+      de: ["Mikroglia", "Mikrogliazelle", "Mikrogliazellen", "Hortega-Zelle", "Hortega-Zellen"]
+    note:
+      en: "The brain's resident macrophages, seeded from the yolk sac before birth."
+      fr: "Les macrophages résidents du cerveau, issus du sac vitellin avant la naissance."
+      de: "Die residenten Makrophagen des Gehirns, schon vor der Geburt aus dem Dottersack eingewandert."
+  # CL:0000583
+  - canonical: "Alveolar macrophage"
+    aliases: ["Alveolar macrophages", "AM", "AMs", "AMφ", "alveolar Mφ", "lung alveolar macrophage", "lung alveolar macrophages", "dust cell", "dust cells"]
+    tier: 2
+    names:
+      fr: ["Macrophage alvéolaire", "Macrophages alvéolaires", "cellule à poussière", "cellules à poussière"]
+      de: ["Alveolarmakrophage", "Alveolarmakrophagen", "alveolärer Makrophage", "alveolaerer Makrophage", "alveoläre Makrophagen", "alveolaere Makrophagen", "Staubzelle", "Staubzellen"]
+    note:
+      en: "The old histology name is 'dust cells': they clear surfactant and inhaled particles."
+      fr: "Leur ancien nom histologique est « cellules à poussière » : elles éliminent le surfactant et les particules inhalées."
+      de: "Ihr alter histologischer Name ist „Staubzellen“: Sie räumen Surfactant und eingeatmete Partikel ab."
+  # CL:0000864 (organ-qualified CL macrophage terms without a name or niche of their own map here)
+  - canonical: "Tissue-resident macrophage"
+    aliases: ["Tissue-resident macrophages", "resident macrophage", "resident macrophages", "tissue macrophage", "tissue macrophages", "kidney macrophage", "kidney macrophages", "kidney-resident macrophage", "kidney-resident macrophages", "renal macrophage", "renal macrophages", "intestinal macrophage", "intestinal macrophages", "gut macrophage", "gut macrophages", "lamina propria macrophage", "lamina propria macrophages", "colon macrophage", "colon macrophages", "colonic macrophage", "colonic macrophages", "interstitial macrophage", "interstitial macrophages", "lung interstitial macrophage", "lung interstitial macrophages", "lung macrophage", "lung macrophages", "peritoneal macrophage", "peritoneal macrophages", "pleural macrophage", "pleural macrophages", "adipose macrophage", "adipose macrophages", "adipose tissue macrophage", "adipose tissue macrophages", "ATM", "splenic macrophage", "splenic macrophages", "spleen macrophage", "spleen macrophages", "white pulp macrophage", "white pulp macrophages", "lymph node macrophage", "lymph node macrophages", "thymic macrophage", "thymic macrophages", "thymic medullary macrophage", "thymic medullary macrophages", "dermal macrophage", "dermal macrophages", "skin macrophage", "skin macrophages", "cardiac macrophage", "cardiac macrophages", "heart macrophage", "heart macrophages", "decidual macrophage", "decidual macrophages", "uterine macrophage", "uterine macrophages", "bone marrow macrophage", "bone marrow macrophages", "islet macrophage", "islet macrophages", "synovial macrophage", "synovial macrophages", "osteal macrophage", "osteal macrophages", "osteomac"]
+    tier: 2
+    names:
+      fr: ["Macrophage résident", "Macrophages résidents", "macrophage tissulaire", "macrophages tissulaires", "macrophage résident tissulaire", "macrophages résidents tissulaires", "macrophage intestinal", "macrophages intestinaux", "macrophage péritonéal", "macrophages péritonéaux", "macrophage rénal", "macrophages rénaux", "macrophage splénique", "macrophages spléniques", "macrophage interstitiel", "macrophages interstitiels", "macrophage du tissu adipeux", "macrophages du tissu adipeux", "macrophage cardiaque", "macrophages cardiaques", "macrophage dermique", "macrophages dermiques", "macrophage synovial", "macrophages synoviaux", "macrophage décidual", "macrophages déciduaux", "macrophage pulmonaire", "macrophages pulmonaires"]
+      de: ["Gewebsständiger Makrophage", "Gewebsstaendiger Makrophage", "Gewebsständige Makrophagen", "Gewebsstaendige Makrophagen", "Gewebsmakrophage", "Gewebsmakrophagen", "gewebsresidenter Makrophage", "gewebsresidente Makrophagen", "residenter Makrophage", "residente Makrophagen", "Darmmakrophage", "Darmmakrophagen", "Peritonealmakrophage", "Peritonealmakrophagen", "Milzmakrophage", "Milzmakrophagen", "interstitieller Makrophage", "interstitielle Makrophagen", "Fettgewebsmakrophage", "Fettgewebsmakrophagen", "Herzmakrophage", "Herzmakrophagen", "Nierenmakrophage", "Nierenmakrophagen", "Lungenmakrophage", "Lungenmakrophagen"]
+    note:
+      en: "Organ-named macrophages (kidney, gut, adipose...) all score here, once."
+      fr: "Les macrophages nommés d'après un organe (rein, intestin, tissu adipeux...) comptent tous ici, une seule fois."
+      de: "Nach Organen benannte Makrophagen (Niere, Darm, Fettgewebe ...) zählen alle hier, einmal."
+  # CL:0000442
+  - canonical: "Follicular dendritic cell"
+    aliases: ["Follicular dendritic cells", "FDC", "FDCs", "follicular DC", "follicular DCs"]
+    tier: 2
+    names:
+      fr: ["Cellule dendritique folliculaire", "Cellules dendritiques folliculaires", "DC folliculaire", "DC folliculaires"]
+      de: ["Follikuläre dendritische Zelle", "Follikulaere dendritische Zelle", "Follikuläre dendritische Zellen", "Follikulaere dendritische Zellen"]
+    note:
+      en: "Listed among leukocytes in the Cell Ontology, but non-haematopoietic stromal cells that display antigen to B cells."
+      fr: "Classées parmi les leucocytes dans la Cell Ontology, mais ce sont des cellules stromales non hématopoïétiques qui présentent l'antigène aux lymphocytes B."
+      de: "In der Cell Ontology unter Leukozyten geführt, aber nicht-hämatopoetische Stromazellen, die B-Zellen Antigen präsentieren."
+  # CL:0000789
+  - canonical: "αβ T cell"
+    aliases: ["αβ T cells", "αβT", "ab T cell", "ab T cells"]
+    tier: 2
+    names:
+      fr: ["Lymphocyte T αβ", "Lymphocytes T αβ", "LT αβ"]
+      de: ["αβ-T-Zelle", "αβ-T-Zellen"]
+    note:
+      en: "The 'default' T cell, with α and β receptor chains."
+      fr: "Le lymphocyte T « par défaut », avec des chaînes α et β."
+      de: "Die „Standard“-T-Zelle mit α- und β-Rezeptorketten."
+  # CL:0000946
+  - canonical: "Antibody-secreting cell"
+    aliases: ["Antibody-secreting cells", "ASC", "ASCs", "antibody-producing cell", "antibody-producing cells"]
+    tier: 2
+    names:
+      fr: ["Cellule sécrétrice d'anticorps", "Cellules sécrétrices d'anticorps", "cellule productrice d'anticorps", "cellules productrices d'anticorps"]
+      de: ["Antikörpersezernierende Zelle", "Antikoerpersezernierende Zelle", "Antikörpersezernierende Zellen", "Antikoerpersezernierende Zellen", "antikörperproduzierende Zelle", "antikoerperproduzierende Zelle", "antikörperproduzierende Zellen", "antikoerperproduzierende Zellen"]
+    note:
+      en: "The umbrella for plasmablasts and plasma cells, which count separately."
+      fr: "Le terme générique pour plasmablastes et plasmocytes, qui comptent à part."
+      de: "Der Oberbegriff für Plasmablasten und Plasmazellen, die extra zählen."
+  # --- Tier 3: specialist subsets and niche macrophages ---
+  # CL:0002061
+  - canonical: "Th9 cell"
+    aliases: ["Th9 cells", "Th9", "Th9s", "T helper 9 cell", "T helper 9 cells", "T helper 9", "type 9 helper T cell", "type 9 helper T cells"]
+    tier: 3
+    names:
+      fr: ["Lymphocyte Th9", "Lymphocytes Th9", "cellule Th9", "cellules Th9"]
+      de: ["Th9-Zelle", "Th9-Zellen"]
+  # CL:0001042
+  - canonical: "Th22 cell"
+    aliases: ["Th22 cells", "Th22", "Th22s", "T helper 22 cell", "T helper 22 cells", "T helper 22", "type 22 helper T cell", "type 22 helper T cells"]
+    tier: 3
+    names:
+      fr: ["Lymphocyte Th22", "Lymphocytes Th22", "cellule Th22", "cellules Th22"]
+      de: ["Th22-Zelle", "Th22-Zellen"]
+  # CL:0000901
+  - canonical: "Tr1 cell"
+    aliases: ["Tr1 cells", "Tr1", "Tr1s", "type 1 regulatory T cell", "type 1 regulatory T cells", "T regulatory type 1 cell", "T regulatory type 1 cells"]
+    tier: 3
+    names:
+      fr: ["Lymphocyte Tr1", "Lymphocytes Tr1", "cellule Tr1", "cellules Tr1", "lymphocyte T régulateur de type 1", "lymphocytes T régulateurs de type 1"]
+      de: ["Tr1-Zelle", "Tr1-Zellen", "regulatorische T-Zelle Typ 1"]
+    note:
+      en: "IL-10-producing regulatory T cells without stable FOXP3."
+      fr: "Lymphocytes T régulateurs producteurs d'IL-10, sans FOXP3 stable."
+      de: "IL-10-produzierende regulatorische T-Zellen ohne stabiles FOXP3."
+  # CL:0009113
+  - canonical: "T follicular regulatory cell"
+    aliases: ["T follicular regulatory cells", "Tfr", "Tfrs", "Tfr cell", "Tfr cells", "follicular regulatory T cell", "follicular regulatory T cells", "T follicular regulatory"]
+    tier: 3
+    names:
+      fr: ["Lymphocyte T folliculaire régulateur", "Lymphocytes T folliculaires régulateurs", "lymphocyte T régulateur folliculaire", "lymphocytes T régulateurs folliculaires", "cellule Tfr", "cellules Tfr"]
+      de: ["Follikuläre regulatorische T-Zelle", "Follikulaere regulatorische T-Zelle", "Follikuläre regulatorische T-Zellen", "Follikulaere regulatorische T-Zellen", "Tfr-Zelle", "Tfr-Zellen"]
+  # CL:4030002
+  - canonical: "TEMRA cell"
+    aliases: ["TEMRA cells", "TEMRA", "TEMRAs", "TEMRA T cell", "TEMRA T cells", "effector memory RA T cell", "effector memory RA T cells", "effector memory T cell re-expressing CD45RA", "terminally differentiated effector memory T cell", "terminally differentiated effector memory T cells"]
+    tier: 3
+    names:
+      fr: ["Lymphocyte TEMRA", "Lymphocytes TEMRA", "LT TEMRA"]
+      de: ["TEMRA-Zelle", "TEMRA-Zellen"]
+  # CL:0020033, CL:0020034 (CD4 and CD8 stem cell memory)
+  - canonical: "Stem cell memory T cell"
+    aliases: ["Stem cell memory T cells", "Tscm", "Tscms", "TSCM cell", "TSCM cells", "stem cell-like memory T cell", "stem cell-like memory T cells", "memory stem T cell", "memory stem T cells", "T memory stem cell", "T memory stem cells"]
+    tier: 3
+    names:
+      fr: ["Lymphocyte T mémoire souche", "Lymphocytes T mémoire souches", "LT mémoire souche", "LT mémoire souches", "lymphocyte T mémoire de type souche", "lymphocytes T mémoire de type souche"]
+      de: ["Stammzellähnliche Gedächtnis-T-Zelle", "Stammzellaehnliche Gedaechtnis-T-Zelle", "Stammzellähnliche Gedächtnis-T-Zellen", "Stammzellaehnliche Gedaechtnis-T-Zellen", "Stammzell-Gedächtnis-T-Zelle", "Stammzell-Gedaechtnis-T-Zelle", "Stammzell-Gedächtnis-T-Zellen", "Stammzell-Gedaechtnis-T-Zellen", "T-Gedächtnisstammzelle", "T-Gedaechtnisstammzelle", "T-Gedächtnisstammzellen", "T-Gedaechtnisstammzellen"]
+    note:
+      en: "Naive-looking but antigen-experienced, self-renewing memory T cells."
+      fr: "Des lymphocytes T mémoire à l'allure naïve, mais qui ont déjà rencontré l'antigène et s'auto-renouvellent."
+      de: "Naiv aussehende, aber antigenerfahrene, sich selbst erneuernde Gedächtnis-T-Zellen."
+  # CL:0000917
+  - canonical: "Tc1 cell"
+    aliases: ["Tc1 cells", "Tc1", "Tc1s", "type 1 cytotoxic T cell", "type 1 cytotoxic T cells"]
+    tier: 3
+    names:
+      fr: ["Lymphocyte Tc1", "Lymphocytes Tc1", "cellule Tc1", "cellules Tc1"]
+      de: ["Tc1-Zelle", "Tc1-Zellen"]
+  # CL:0000918
+  - canonical: "Tc2 cell"
+    aliases: ["Tc2 cells", "Tc2", "Tc2s", "type 2 cytotoxic T cell", "type 2 cytotoxic T cells"]
+    tier: 3
+    names:
+      fr: ["Lymphocyte Tc2", "Lymphocytes Tc2", "cellule Tc2", "cellules Tc2"]
+      de: ["Tc2-Zelle", "Tc2-Zellen"]
+  # CL:0002128
+  - canonical: "Tc17 cell"
+    aliases: ["Tc17 cells", "Tc17", "Tc17s", "type 17 cytotoxic T cell", "type 17 cytotoxic T cells", "IL-17-producing CD8 T cell", "IL-17-producing CD8 T cells"]
+    tier: 3
+    names:
+      fr: ["Lymphocyte Tc17", "Lymphocytes Tc17", "cellule Tc17", "cellules Tc17"]
+      de: ["Tc17-Zelle", "Tc17-Zellen"]
+  # CL:0002496
+  - canonical: "Intraepithelial lymphocyte"
+    aliases: ["Intraepithelial lymphocytes", "IEL", "IELs", "intraepithelial T cell", "intraepithelial T cells"]
+    tier: 3
+    names:
+      fr: ["Lymphocyte intraépithélial", "Lymphocytes intraépithéliaux", "LIE"]
+      de: ["Intraepithelialer Lymphozyt", "Intraepitheliale Lymphozyten"]
+    note:
+      en: "Wedged between gut epithelial cells; mostly CD8 T cells, with many γδ T cells, and in mice many unusual CD8αα cells."
+      fr: "Logés entre les cellules épithéliales de l'intestin ; surtout des lymphocytes T CD8, avec beaucoup de γδ, et chez la souris de nombreuses cellules CD8αα atypiques."
+      de: "Zwischen die Darmepithelzellen eingekeilt; meist CD8-T-Zellen, mit vielen γδ-T-Zellen, bei der Maus auch vielen ungewöhnlichen CD8αα-Zellen."
+  # CL:0009112
+  - canonical: "Centroblast"
+    aliases: ["Centroblasts", "dark zone B cell", "dark zone B cells", "DZ B cell", "DZ B cells"]
+    tier: 3
+    names:
+      fr: ["Centroblaste", "Centroblastes"]
+      de: ["Zentroblast", "Zentroblasten"]
+    note:
+      en: "Dark-zone germinal centre B cells that proliferate and hypermutate."
+      fr: "Lymphocytes B de la zone sombre du centre germinatif, qui prolifèrent et hypermutent."
+      de: "B-Zellen der dunklen Zone des Keimzentrums, die proliferieren und hypermutieren."
+  # CL:0009111
+  - canonical: "Centrocyte"
+    aliases: ["Centrocytes", "light zone B cell", "light zone B cells", "LZ B cell", "LZ B cells"]
+    tier: 3
+    names:
+      de: ["Zentrozyt", "Zentrozyten"]
+    note:
+      en: "Light-zone germinal centre B cells, tested for antigen binding with Tfh help."
+      fr: "Lymphocytes B de la zone claire du centre germinatif, testés pour leur liaison à l'antigène avec l'aide des Tfh."
+      de: "B-Zellen der hellen Zone des Keimzentrums, deren Antigenbindung mit Hilfe der Tfh-Zellen geprüft wird."
+  # CL:0000843 (CL:0000822 B-2 B cell maps here)
+  - canonical: "Follicular B cell"
+    aliases: ["Follicular B cells", "FO B cell", "FO B cells", "follicular B", "B-2 B cell", "B-2 B cells", "B-2 cell", "B-2 cells", "B2"]
+    tier: 3
+    names:
+      fr: ["Lymphocyte B folliculaire", "Lymphocytes B folliculaires", "LB folliculaire", "LB folliculaires", "lymphocyte B2", "lymphocytes B2"]
+      de: ["Follikuläre B-Zelle", "Follikulaere B-Zelle", "Follikuläre B-Zellen", "Follikulaere B-Zellen", "B2-Zelle", "B2-Zellen"]
+  # CL:0000819
+  - canonical: "B-1 cell"
+    aliases: ["B-1 cells", "B-1 B cell", "B-1 B cells", "B1", "B-1a cell", "B-1a cells", "B1a", "B1b"]
+    tier: 3
+    names:
+      fr: ["Lymphocyte B1", "Lymphocytes B1", "LB1"]
+      de: ["B1-Zelle", "B1-Zellen"]
+    note:
+      en: "Innate-like B cells that make natural antibodies; clear in mice, proposed in humans (Griffin 2011) but debated."
+      fr: "Lymphocytes B de type inné qui produisent des anticorps naturels ; bien établis chez la souris, proposés chez l'humain (Griffin 2011) mais débattus."
+      de: "Innate-like B-Zellen, die natürliche Antikörper bilden; bei der Maus klar, beim Menschen vorgeschlagen (Griffin 2011), aber umstritten."
+  # CL:0000969
+  - canonical: "Regulatory B cell"
+    aliases: ["Regulatory B cells", "Breg", "Bregs", "Breg cell", "Breg cells", "regulatory B", "B10 cell", "B10 cells", "IL-10-producing B cell", "IL-10-producing B cells"]
+    tier: 3
+    names:
+      fr: ["Lymphocyte B régulateur", "Lymphocytes B régulateurs", "LB régulateur", "LB régulateurs", "LBreg"]
+      de: ["Regulatorische B-Zelle", "Regulatorische B-Zellen"]
+    note:
+      en: "Defined by function (IL-10 and other suppressive signals), not by a lineage marker."
+      fr: "Définis par leur fonction (IL-10 et autres signaux suppresseurs), pas par un marqueur de lignée."
+      de: "Über ihre Funktion definiert (IL-10 und andere suppressive Signale), nicht über einen Linienmarker."
+  # CL:4033094
+  - canonical: "Age-associated B cell"
+    aliases: ["Age-associated B cells", "ABC", "atypical B cell", "atypical B cells", "atypical memory B cell", "atypical memory B cells", "DN2 B cell", "DN2 B cells", "DN2"]
+    tier: 3
+    names:
+      fr: ["Lymphocyte B associé à l'âge", "Lymphocytes B associés à l'âge", "LB associé à l'âge", "LB associés à l'âge", "lymphocyte B atypique", "lymphocytes B atypiques"]
+      de: ["Altersassoziierte B-Zelle", "Altersassoziierte B-Zellen", "atypische B-Zelle", "atypische B-Zellen"]
+    note:
+      en: "CD11c+ T-bet+ B cells that build up with age, chronic infection and autoimmunity."
+      fr: "Lymphocytes B CD11c+ T-bet+ qui s'accumulent avec l'âge, les infections chroniques et l'auto-immunité."
+      de: "CD11c+ T-bet+ B-Zellen, die sich mit dem Alter, bei chronischen Infektionen und Autoimmunität anreichern."
+  # CL:0000938
+  - canonical: "CD56bright NK cell"
+    aliases: ["CD56bright NK cells", "CD56bright", "CD56bright NK", "CD56hi NK cell", "CD56hi NK cells", "CD56high NK cell", "CD56high NK cells"]
+    tier: 3
+    names:
+      fr: ["Cellule NK CD56bright", "Cellules NK CD56bright", "NK CD56bright"]
+      de: ["CD56bright-NK-Zelle", "CD56bright-NK-Zellen"]
+    note:
+      en: "The cytokine-producing human NK subset, enriched in lymph nodes."
+      fr: "La sous-population NK humaine productrice de cytokines, enrichie dans les ganglions."
+      de: "Die zytokinproduzierende humane NK-Subpopulation, angereichert in Lymphknoten."
+  # CL:0000939
+  - canonical: "CD56dim NK cell"
+    aliases: ["CD56dim NK cells", "CD56dim", "CD56dim NK", "CD56lo NK cell", "CD56lo NK cells"]
+    tier: 3
+    names:
+      fr: ["Cellule NK CD56dim", "Cellules NK CD56dim", "NK CD56dim"]
+      de: ["CD56dim-NK-Zelle", "CD56dim-NK-Zellen"]
+    note:
+      en: "The cytotoxic human NK subset, dominant in blood."
+      fr: "La sous-population NK humaine cytotoxique, majoritaire dans le sang."
+      de: "Die zytotoxische humane NK-Subpopulation, dominant im Blut."
+  # CL:0011018
+  - canonical: "Lymphoid tissue inducer cell"
+    aliases: ["Lymphoid tissue inducer cells", "LTi", "LTis", "LTi cell", "LTi cells"]
+    tier: 3
+    names:
+      fr: ["Cellule inductrice des tissus lymphoïdes", "Cellules inductrices des tissus lymphoïdes", "cellule LTi", "cellules LTi"]
+      de: ["Lymphgewebe-induzierende Zelle", "Lymphgewebe-induzierende Zellen", "LTi-Zelle", "LTi-Zellen"]
+    note:
+      en: "Seed lymph nodes and Peyer's patches during fetal development."
+      fr: "Amorcent les ganglions lymphatiques et les plaques de Peyer pendant le développement fœtal."
+      de: "Legen während der Fetalentwicklung Lymphknoten und Peyer-Plaques an."
+  # CL:4052028
+  - canonical: "Uterine NK cell"
+    aliases: ["Uterine NK cells", "uNK", "uNKs", "uNK cell", "uNK cells", "uterine natural killer cell", "uterine natural killer cells", "decidual NK cell", "decidual NK cells", "decidual natural killer cell", "decidual natural killer cells", "dNK", "dNKs", "dNK cell", "dNK cells"]
+    tier: 3
+    names:
+      fr: ["Cellule NK utérine", "Cellules NK utérines", "NK utérine", "NK utérines", "cellule NK déciduale", "cellules NK déciduales"]
+      de: ["Uterine NK-Zelle", "Uterine NK-Zellen", "deziduale NK-Zelle", "deziduale NK-Zellen"]
+    note:
+      en: "The most abundant immune cells of the early pregnancy decidua; they help remodel spiral arteries."
+      fr: "Les cellules immunitaires les plus abondantes de la décidue en début de grossesse ; elles aident à remodeler les artères spiralées."
+      de: "Die häufigsten Immunzellen der frühen Schwangerschaftsdezidua; sie helfen beim Umbau der Spiralarterien."
+  # CL:0002393
+  - canonical: "Intermediate monocyte"
+    aliases: ["Intermediate monocytes", "intermediate mono"]
+    tier: 3
+    names:
+      fr: ["Monocyte intermédiaire", "Monocytes intermédiaires"]
+      de: ["Intermediärer Monozyt", "Intermediaerer Monozyt", "Intermediäre Monozyten", "Intermediaere Monozyten"]
+    note:
+      en: "CD14++ CD16+, between the classical and non-classical subsets."
+      fr: "CD14++ CD16+, entre les monocytes classiques et non classiques."
+      de: "CD14++ CD16+, zwischen klassischen und nicht-klassischen Monozyten."
+  # CL:0011031
+  - canonical: "Monocyte-derived dendritic cell"
+    aliases: ["Monocyte-derived dendritic cells", "moDC", "moDCs", "monocyte-derived DC", "monocyte-derived DCs"]
+    tier: 3
+    names:
+      fr: ["Cellule dendritique dérivée des monocytes", "Cellules dendritiques dérivées des monocytes", "DC dérivée des monocytes", "DC dérivées des monocytes"]
+      de: ["Monozyten-abgeleitete dendritische Zelle", "Monozyten-abgeleitete dendritische Zellen", "monozytäre dendritische Zelle", "monozytaere dendritische Zelle", "monozytäre dendritische Zellen", "monozytaere dendritische Zellen"]
+  # CL:4047054
+  - canonical: "Migratory dendritic cell"
+    aliases: ["Migratory dendritic cells", "migratory DC", "migratory DCs", "mregDC", "mregDCs", "mature regulatory DC", "mature regulatory DCs", "mature DC enriched in immunoregulatory molecules", "LAMP3+ DC", "LAMP3+ DCs", "LAMP3+ dendritic cell", "LAMP3+ dendritic cells", "mature dendritic cell", "mature dendritic cells", "mature DC", "mature DCs"]
+    tier: 3
+    names:
+      fr: ["Cellule dendritique migratoire", "Cellules dendritiques migratoires", "DC migratoire", "DC migratoires", "cellule dendritique mature", "cellules dendritiques matures"]
+      de: ["Migratorische dendritische Zelle", "Migratorische dendritische Zellen", "migrierende dendritische Zelle", "migrierende dendritische Zellen", "reife dendritische Zelle", "reife dendritische Zellen"]
+    note:
+      en: "Antigen-loaded cDCs heading to the lymph node via CCR7; the tumour 'mregDC' programme scores here."
+      fr: "Des cDC chargées d'antigène qui rejoignent le ganglion via CCR7 ; le programme tumoral « mregDC » compte ici."
+      de: "Antigenbeladene cDCs auf dem Weg in den Lymphknoten über CCR7; das „mregDC“-Programm in Tumoren zählt hier."
+  # CL:0000092
+  - canonical: "Osteoclast"
+    aliases: ["Osteoclasts", "multinucleated osteoclast", "multinucleated osteoclasts"]
+    tier: 3
+    names:
+      fr: ["Ostéoclaste", "Ostéoclastes"]
+      de: ["Osteoklast", "Osteoklasten"]
+    note:
+      en: "Bone-resorbing, multinucleated cells of the monocyte-macrophage lineage."
+      fr: "Cellules multinucléées de la lignée monocyte-macrophage, qui résorbent l'os."
+      de: "Knochenabbauende, mehrkernige Zellen der Monozyten-Makrophagen-Linie."
+  # CL:3000001
+  - canonical: "Hofbauer cell"
+    aliases: ["Hofbauer cells", "Hofbauer", "HBC", "HBCs", "placental macrophage", "placental macrophages", "fetal placental macrophage", "fetal placental macrophages", "villous macrophage", "villous macrophages"]
+    tier: 3
+    names:
+      fr: ["Cellule de Hofbauer", "Cellules de Hofbauer", "macrophage placentaire", "macrophages placentaires"]
+      de: ["Hofbauer-Zelle", "Hofbauer-Zellen", "Plazentamakrophage", "Plazentamakrophagen"]
+    note:
+      en: "Fetal macrophages of the placental villi."
+      fr: "Macrophages fœtaux des villosités placentaires."
+      de: "Fetale Makrophagen der Plazentazotten."
+  # CL:0000874
+  - canonical: "Red pulp macrophage"
+    aliases: ["Red pulp macrophages", "RPM", "RPMs", "splenic red pulp macrophage", "splenic red pulp macrophages"]
+    tier: 3
+    names:
+      fr: ["Macrophage de la pulpe rouge", "Macrophages de la pulpe rouge"]
+      de: ["Rote-Pulpa-Makrophage", "Rote-Pulpa-Makrophagen", "Makrophage der roten Pulpa"]
+    note:
+      en: "Recycle iron from old red blood cells in the spleen."
+      fr: "Recyclent le fer des vieux globules rouges dans la rate."
+      de: "Recyceln in der Milz das Eisen alter roter Blutkörperchen."
+  # CL:0000872 (splenic marginal zone macrophage)
+  - canonical: "Marginal zone macrophage"
+    aliases: ["Marginal zone macrophages", "MZ macrophage", "MZ macrophages", "splenic marginal zone macrophage", "splenic marginal zone macrophages", "MZM", "MZMs"]
+    tier: 3
+    names:
+      fr: ["Macrophage de la zone marginale", "Macrophages de la zone marginale"]
+      de: ["Marginalzonenmakrophage", "Marginalzonenmakrophagen"]
+    note:
+      en: "Trap blood-borne microbes in the splenic marginal zone; best defined in rodents."
+      fr: "Captent les microbes du sang dans la zone marginale de la rate ; surtout décrits chez les rongeurs."
+      de: "Fangen in der Marginalzone der Milz Mikroben aus dem Blut ab; vor allem bei Nagern beschrieben."
+  # CL:0000873 (splenic metallophillic macrophage)
+  - canonical: "Marginal metallophilic macrophage"
+    aliases: ["Marginal metallophilic macrophages", "MMM", "MMMs", "metallophilic macrophage", "metallophilic macrophages", "splenic metallophilic macrophage", "splenic metallophilic macrophages"]
+    tier: 3
+    names:
+      fr: ["Macrophage métallophile marginal", "Macrophages métallophiles marginaux", "macrophage métallophile", "macrophages métallophiles"]
+      de: ["Marginaler metallophiler Makrophage", "Marginale metallophile Makrophagen", "metallophiler Makrophage", "metallophile Makrophagen"]
+    note:
+      en: "CD169+ macrophages on the inner edge of the splenic marginal zone, best defined in rodents."
+      fr: "Macrophages CD169+ du bord interne de la zone marginale de la rate, surtout décrits chez les rongeurs."
+      de: "CD169+ Makrophagen am inneren Rand der Marginalzone der Milz, vor allem bei Nagern beschrieben."
+  # CL:0009047 (macrophage of medullary sinus of lymph node)
+  - canonical: "Medullary macrophage"
+    aliases: ["Medullary macrophages", "medullary sinus macrophage", "medullary sinus macrophages", "lymph node medullary macrophage", "lymph node medullary macrophages", "lymph node medullary sinus macrophage", "lymph node medullary sinus macrophages", "medullary cord macrophage", "medullary cord macrophages"]
+    tier: 3
+    names:
+      fr: ["Macrophage médullaire", "Macrophages médullaires", "macrophage du sinus médullaire", "macrophages du sinus médullaire"]
+      de: ["Medullärer Makrophage", "Medullaerer Makrophage", "Medulläre Makrophagen", "Medullaere Makrophagen", "Markmakrophage", "Markmakrophagen", "Marksinusmakrophage", "Marksinusmakrophagen"]
+    note:
+      en: "Clear particles and microbes from the lymph in the lymph node medulla."
+      fr: "Débarrassent la lymphe des particules et des microbes dans la médullaire du ganglion."
+      de: "Reinigen im Mark des Lymphknotens die Lymphe von Partikeln und Mikroben."
+  # CL:0000887
+  - canonical: "Subcapsular sinus macrophage"
+    aliases: ["Subcapsular sinus macrophages", "SCS macrophage", "SCS macrophages", "SSM", "SSMs", "SCSM", "SCSMs", "lymph node subcapsular sinus macrophage", "lymph node subcapsular sinus macrophages", "subcapsular macrophage", "subcapsular macrophages"]
+    tier: 3
+    names:
+      fr: ["Macrophage du sinus sous-capsulaire", "Macrophages du sinus sous-capsulaire", "macrophage sous-capsulaire", "macrophages sous-capsulaires"]
+      de: ["Subkapsulärer Sinusmakrophage", "Subkapsulaerer Sinusmakrophage", "Subkapsuläre Sinusmakrophagen", "Subkapsulaere Sinusmakrophagen", "Randsinusmakrophage", "Randsinusmakrophagen"]
+    note:
+      en: "CD169+ gatekeepers that catch lymph-borne antigen and hand it to B cells."
+      fr: "Gardiens CD169+ qui captent l'antigène venu de la lymphe et le transmettent aux lymphocytes B."
+      de: "CD169+ Torwächter, die Antigen aus der Lymphe abfangen und an B-Zellen weitergeben."
+  # CL:0000888 (lymph node), CL:0000877 (spleen)
+  - canonical: "Tingible body macrophage"
+    aliases: ["Tingible body macrophages", "TBM", "TBMs", "tangible body macrophage", "tangible body macrophages"]
+    tier: 3
+    names:
+      fr: ["Macrophage à corps tingibles", "Macrophages à corps tingibles"]
+      de: ["Sternhimmelmakrophage", "Sternhimmelmakrophagen", "Tingible-Body-Makrophage", "Tingible-Body-Makrophagen"]
+    note:
+      en: "They eat apoptotic B cells in germinal centres; the stainable debris inside gave them their name."
+      fr: "Ils mangent les lymphocytes B apoptotiques des centres germinatifs ; les débris colorables qu'ils contiennent leur ont donné leur nom."
+      de: "Sie fressen apoptotische B-Zellen in Keimzentren; die anfärbbaren Trümmer in ihnen gaben ihnen den Namen."
+  # CL:4042003 (CL:0000881 perivascular macrophage, CL:4042004 choroid epiplexus macrophage map here)
+  - canonical: "Border-associated macrophage"
+    aliases: ["Border-associated macrophages", "BAM", "BAMs", "CNS-associated macrophage", "CNS-associated macrophages", "CAM", "perivascular macrophage", "perivascular macrophages", "PVM", "PVMs", "meningeal macrophage", "meningeal macrophages", "choroid plexus macrophage", "choroid plexus macrophages", "epiplexus macrophage", "epiplexus macrophages", "Kolmer cell", "Kolmer cells"]
+    tier: 3
+    names:
+      fr: ["Macrophage associé aux bordures", "Macrophages associés aux bordures", "macrophage des bordures du SNC", "macrophages des bordures du SNC", "macrophage périvasculaire", "macrophages périvasculaires", "macrophage méningé", "macrophages méningés", "macrophage des plexus choroïdes", "macrophages des plexus choroïdes"]
+      de: ["Grenzassoziierter Makrophage", "Grenzassoziierte Makrophagen", "perivaskulärer Makrophage", "perivaskulaerer Makrophage", "perivaskuläre Makrophagen", "perivaskulaere Makrophagen", "meningealer Makrophage", "meningeale Makrophagen", "Plexus-choroideus-Makrophage", "Plexus-choroideus-Makrophagen"]
+    note:
+      en: "Macrophages of the brain's borders (meninges, perivascular spaces, choroid plexus), distinct from microglia."
+      fr: "Macrophages des bordures du cerveau (méninges, espaces périvasculaires, plexus choroïdes), distincts de la microglie."
+      de: "Makrophagen an den Grenzflächen des Gehirns (Meningen, perivaskuläre Räume, Plexus choroideus), verschieden von Mikroglia."
+  # CL:4033086
+  - canonical: "Lipid-associated macrophage"
+    aliases: ["Lipid-associated macrophages", "LAM", "LAMs", "TREM2+ macrophage", "TREM2+ macrophages"]
+    tier: 3
+    names:
+      fr: ["Macrophage associé aux lipides", "Macrophages associés aux lipides"]
+      de: ["Lipid-assoziierter Makrophage", "Lipid-assoziierte Makrophagen"]
+    note:
+      en: "TREM2+ macrophages that gather around lipids in obese fat tissue, plaques and tumours."
+      fr: "Macrophages TREM2+ qui se regroupent autour des lipides dans la graisse de l'obésité, les plaques et les tumeurs."
+      de: "TREM2+ Makrophagen, die sich im Fettgewebe bei Adipositas, in Plaques und Tumoren um Lipide sammeln."
+wrong:
+  - text: "lymphocyte"
+    aliases: ["lymphocytes", "lympho", "lymphos", "lymphs"]
+    names:
+      de: ["Lymphozyt", "Lymphozyten"]
+    note:
+      en: "Too broad: T cells, B cells, NK cells and ILCs are all lymphocytes, and each counts!"
+      fr: "Trop large : lymphocytes T, B, cellules NK et ILC sont tous des lymphocytes, et chacun compte !"
+      de: "Zu allgemein: T-Zellen, B-Zellen, NK-Zellen und ILCs sind alle Lymphozyten, und jede zählt!"
+  - text: "leukocyte"
+    aliases: ["leukocytes", "leucocyte", "white blood cell", "white blood cells", "WBC", "WBCs", "immune cell", "immune cells"]
+    names:
+      fr: ["leucocyte", "leucocytes", "globule blanc", "globules blancs", "cellule immunitaire", "cellules immunitaires"]
+      de: ["Leukozyt", "Leukozyten", "weißes Blutkörperchen", "weißes Blutkoerperchen", "weiße Blutkörperchen", "weiße Blutkoerperchen", "Immunzelle", "Immunzellen"]
+    note:
+      en: "That's all of them! Name a type."
+      fr: "Ça, c'est tout le monde ! Cite un type."
+      de: "Das sind alle! Nenne einen Typ."
+  - text: "granulocyte"
+    aliases: ["granulocytes", "polymorphonuclear cell", "polymorphonuclear cells"]
+    names:
+      fr: ["granulocyte", "polynucléaire", "polynucléaires"]
+      de: ["Granulozyt", "Granulozyten"]
+    note:
+      en: "Too broad: neutrophils, eosinophils and basophils each count."
+      fr: "Trop large : neutrophiles, éosinophiles et basophiles comptent chacun."
+      de: "Zu allgemein: Neutrophile, Eosinophile und Basophile zählen jeweils."
+  - text: "myeloid cell"
+    aliases: ["myeloid cells", "myeloid", "phagocyte", "phagocytes", "mononuclear phagocyte", "mononuclear phagocytes", "antigen-presenting cell", "antigen-presenting cells", "APC", "APCs", "mononuclear cell", "mononuclear cells"]
+    names:
+      fr: ["cellule myéloïde", "cellules myéloïdes", "cellule présentatrice d'antigène", "cellules présentatrices d'antigène", "CPA", "phagocyte mononucléé", "phagocytes mononucléés", "cellule mononucléée", "cellules mononucléées"]
+      de: ["myeloische Zelle", "myeloische Zellen", "Phagozyt", "Phagozyten", "antigenpräsentierende Zelle", "antigenpraesentierende Zelle", "antigenpräsentierende Zellen", "antigenpraesentierende Zellen", "APZ", "mononukleäre Zelle", "mononukleaere Zelle", "mononukleäre Zellen", "mononukleaere Zellen"]
+    note:
+      en: "An umbrella term: monocytes, macrophages and dendritic cells each count."
+      fr: "Un terme générique : monocytes, macrophages et cellules dendritiques comptent chacun."
+      de: "Ein Oberbegriff: Monozyten, Makrophagen und dendritische Zellen zählen jeweils."
+  - text: "PBMC"
+    aliases: ["PBMCs", "peripheral blood mononuclear cell", "peripheral blood mononuclear cells", "splenocyte"]
+    names:
+      fr: ["cellule mononucléée du sang périphérique", "cellules mononucléées du sang périphérique", "splénocytes"]
+      de: ["mononukleäre Zelle des peripheren Blutes", "mononukleaere Zelle des peripheren Blutes", "Splenozyt", "Splenozyten"]
+    note:
+      en: "A sample, not a cell type: lymphocytes plus monocytes. Name what's in it!"
+      fr: "Un échantillon, pas un type cellulaire : lymphocytes et monocytes. Cite ce qu'il contient !"
+      de: "Eine Probe, kein Zelltyp: Lymphozyten plus Monozyten. Nenne, was drin ist!"
+  - text: "naive"
+    aliases: ["naive cell", "naive cells"]
+    names:
+      fr: ["naïf", "naïfs", "cellule naïve", "cellules naïves"]
+      de: ["naiv", "naive Zelle", "naive Zellen"]
+    note:
+      en: "Naive T or naive B? Both count."
+      fr: "Lymphocyte T naïf ou B naïf ? Les deux comptent."
+      de: "Naive T- oder naive B-Zelle? Beide zählen."
+  - text: "memory"
+    aliases: ["memory cell", "memory cells"]
+    names:
+      fr: ["mémoire", "cellule mémoire", "cellules mémoire"]
+      de: ["Gedächtnis", "Gedaechtnis", "Gedächtniszelle", "Gedaechtniszelle", "Gedächtniszellen", "Gedaechtniszellen"]
+    note:
+      en: "Memory T or memory B? Both count, and so do Tcm, Tem and Trm."
+      fr: "T mémoire ou B mémoire ? Les deux comptent, tout comme Tcm, Tem et Trm."
+      de: "Gedächtnis-T- oder Gedächtnis-B-Zelle? Beide zählen, ebenso Tcm, Tem und Trm."
+  - text: "M1 macrophage"
+    aliases: ["M1 macrophages", "M1", "M2", "M2 macrophage", "M2 macrophages", "M1-like macrophage", "M1-like macrophages", "M2-like macrophage", "M2-like macrophages", "M0 macrophage", "M0 macrophages", "classically activated macrophage", "classically activated macrophages", "alternatively activated macrophage", "alternatively activated macrophages"]
+    names:
+      fr: ["macrophage M1", "macrophages M1", "macrophage M2", "macrophages M2"]
+      de: ["M1-Makrophage", "M1-Makrophagen", "M2-Makrophage", "M2-Makrophagen"]
+    note:
+      en: "Polarisation states at two ends of a spectrum, not distinct types in tissue; 'macrophage' counts!"
+      fr: "Des états de polarisation aux deux bouts d'un continuum, pas des types distincts dans les tissus ; « macrophage » compte !"
+      de: "Polarisierungszustände an zwei Enden eines Spektrums, keine eigenen Typen im Gewebe; „Makrophage“ zählt!"
+  - text: "MDSC"
+    aliases: ["myeloid-derived suppressor cell", "myeloid-derived suppressor cells", "myeloid suppressor cell", "myeloid suppressor cells", "PMN-MDSC", "M-MDSC"]
+    names:
+      fr: ["cellule myéloïde suppressive", "cellules myéloïdes suppressives"]
+      de: ["myeloische Suppressorzelle", "myeloische Suppressorzellen"]
+    note:
+      en: "A functional state of pathologically activated neutrophils and monocytes; those two count!"
+      fr: "Un état fonctionnel de neutrophiles et de monocytes activés de façon pathologique ; ces deux-là comptent !"
+      de: "Ein funktioneller Zustand pathologisch aktivierter Neutrophiler und Monozyten; diese beiden zählen!"
+  - text: "TAM"
+    aliases: ["tumour-associated macrophage", "tumour-associated macrophages", "tumor-associated macrophage", "tumor-associated macrophages"]
+    names:
+      fr: ["macrophage associé aux tumeurs", "macrophages associés aux tumeurs", "macrophage associé à la tumeur", "macrophages associés à la tumeur"]
+      de: ["tumorassoziierter Makrophage", "tumorassoziierte Makrophagen"]
+    note:
+      en: "Named after where they are, not what they are: 'macrophage' counts, and so do named tissue macrophages."
+      fr: "Nommés d'après leur lieu, pas leur nature : « macrophage » compte, tout comme les macrophages tissulaires qui ont un nom."
+      de: "Nach dem Ort benannt, nicht nach dem Typ: „Makrophage“ zählt, ebenso benannte Gewebsmakrophagen."
+  - text: "TIL"
+    aliases: ["tumour-infiltrating lymphocyte", "tumour-infiltrating lymphocytes", "tumor-infiltrating lymphocyte", "tumor-infiltrating lymphocytes"]
+    names:
+      fr: ["lymphocyte infiltrant la tumeur", "lymphocytes infiltrant la tumeur", "lymphocyte infiltrant les tumeurs", "lymphocytes infiltrant les tumeurs"]
+      de: ["tumorinfiltrierender Lymphozyt", "tumorinfiltrierende Lymphozyten"]
+    note:
+      en: "A location, not a type: which lymphocytes? CD8 T cells, Tregs, B cells..."
+      fr: "Un lieu, pas un type : quels lymphocytes ? T CD8, Treg, B..."
+      de: "Ein Ort, kein Typ: Welche Lymphozyten? CD8-T-Zellen, Tregs, B-Zellen ..."
+  - text: "foam cell"
+    aliases: ["foam cells", "lipid-laden macrophage", "lipid-laden macrophages", "epithelioid macrophage", "epithelioid macrophages", "epithelioid cell", "epithelioid cells", "multinucleated giant cell", "multinucleated giant cells", "giant cell", "giant cells", "Langhans giant cell", "Langhans giant cells"]
+    names:
+      fr: ["cellule spumeuse", "cellules spumeuses", "macrophage spumeux", "macrophages spumeux", "cellule épithélioïde", "cellules épithélioïdes", "cellule géante", "cellules géantes", "cellule géante multinucléée", "cellules géantes multinucléées", "cellule géante de Langhans", "cellules géantes de Langhans"]
+      de: ["Schaumzelle", "Schaumzellen", "Epitheloidzelle", "Epitheloidzellen", "Riesenzelle", "Riesenzellen", "mehrkernige Riesenzelle", "mehrkernige Riesenzellen", "Langhans-Riesenzelle", "Langhans-Riesenzellen"]
+    note:
+      en: "Macrophage states in plaques and granulomas, not separate immune cell types."
+      fr: "Des états de macrophages dans les plaques et les granulomes, pas des types immunitaires à part."
+      de: "Makrophagenzustände in Plaques und Granulomen, keine eigenen Immunzelltypen."
+  - text: "DC3"
+    aliases: ["DC3s", "cDC3", "cDC3s"]
+    note:
+      en: "Real (Villani et al. 2017), but not yet a Cell Ontology term; cDC1, cDC2 and pDC count!"
+      fr: "Elles existent (Villani et al. 2017), mais n'ont pas encore de terme dans la Cell Ontology ; cDC1, cDC2 et pDC comptent !"
+      de: "Gibt es (Villani et al. 2017), aber noch ohne Begriff in der Cell Ontology; cDC1, cDC2 und pDC zählen!"
+  - text: "Tph"
+    aliases: ["Tphs", "Tph cell", "Tph cells", "peripheral helper T cell", "peripheral helper T cells", "T peripheral helper cell", "T peripheral helper cells", "peripheral T helper cell", "peripheral T helper cells"]
+    names:
+      fr: ["lymphocyte T auxiliaire périphérique", "lymphocytes T auxiliaires périphériques"]
+      de: ["periphere T-Helferzelle", "periphere T-Helferzellen"]
+    note:
+      en: "Real (Rao et al. 2017), but not yet a Cell Ontology term; Tfh cells count!"
+      fr: "Ils existent (Rao et al. 2017), mais n'ont pas encore de terme dans la Cell Ontology ; les Tfh comptent !"
+      de: "Gibt es (Rao et al. 2017), aber noch ohne Begriff in der Cell Ontology; Tfh-Zellen zählen!"
+  - text: "thymocyte"
+    aliases: ["thymocytes", "DP thymocyte", "DP thymocytes", "double positive thymocyte", "double positive thymocytes", "pro-B cell", "pro-B cells", "pre-B cell", "pre-B cells", "immature B cell", "immature B cells", "transitional B cell", "transitional B cells", "promyelocyte", "myelocyte", "myeloblast", "monoblast", "precursor", "progenitor", "common lymphoid progenitor", "CLP", "common myeloid progenitor", "CMP", "GMP"]
+    names:
+      fr: ["thymocyte", "précurseur", "précurseurs", "progéniteur", "progéniteurs", "lymphocyte B transitionnel", "lymphocytes B transitionnels", "lymphocyte pré-B", "lymphocytes pré-B", "lymphocyte pro-B", "lymphocytes pro-B", "myéloblaste", "myéloblastes", "monoblaste", "monoblastes"]
+      de: ["Thymozyt", "Thymozyten", "Vorläuferzelle", "Vorlaeuferzelle", "Vorläuferzellen", "Vorlaeuferzellen", "Progenitorzelle", "Progenitorzellen", "transitionale B-Zelle", "transitionale B-Zellen", "Prä-B-Zelle", "Prae-B-Zelle", "Prä-B-Zellen", "Prae-B-Zellen", "Pro-B-Zelle", "Pro-B-Zellen", "Promyelozyt", "Promyelozyten", "Myelozyt", "Myelozyten", "Myeloblasten", "Monoblasten"]
+    note:
+      en: "A developmental stage: immature cells on their way to becoming T, B or myeloid cells aren't on this list."
+      fr: "Un stade de développement : les cellules immatures en route pour devenir lymphocytes T, B ou cellules myéloïdes ne sont pas sur la liste."
+      de: "Ein Entwicklungsstadium: Unreife Zellen auf dem Weg zur T-, B- oder myeloischen Zelle stehen nicht auf der Liste."
+  - text: "haematopoietic stem cell"
+    aliases: ["haematopoietic stem cells", "hematopoietic stem cell", "hematopoietic stem cells", "HSC", "HSCs", "HSPC", "HSPCs", "stem cell", "stem cells"]
+    names:
+      fr: ["cellule souche hématopoïétique", "cellules souches hématopoïétiques", "CSH", "cellule souche", "cellules souches"]
+      de: ["hämatopoetische Stammzelle", "haematopoetische Stammzelle", "hämatopoetische Stammzellen", "haematopoetische Stammzellen", "blutbildende Stammzelle", "blutbildende Stammzellen", "Stammzelle", "Stammzellen"]
+    note:
+      en: "The ancestor of all blood cells, but a stem cell rather than an immune cell."
+      fr: "L'ancêtre de toutes les cellules sanguines, mais une cellule souche plutôt qu'une cellule immunitaire."
+      de: "Der Ursprung aller Blutzellen, aber eine Stammzelle, keine Immunzelle."
+  - text: "red blood cell"
+    aliases: ["red blood cells", "erythrocyte", "erythrocytes", "RBC", "RBCs", "platelet", "platelets", "thrombocyte", "thrombocytes", "megakaryocyte", "megakaryocytes"]
+    names:
+      fr: ["globule rouge", "globules rouges", "hématie", "hématies", "plaquette", "plaquettes", "mégacaryocyte", "mégacaryocytes"]
+      de: ["rotes Blutkörperchen", "rotes Blutkoerperchen", "Erythrozyt", "Erythrozyten", "Thrombozyt", "Thrombozyten", "Blutplättchen", "Blutplaettchen", "Megakaryozyt", "Megakaryozyten"]
+    note:
+      en: "Blood cells, but not leukocytes."
+      fr: "Des cellules du sang, mais pas des leucocytes."
+      de: "Blutzellen, aber keine Leukozyten."
+  - text: "M cell"
+    aliases: ["M cells", "microfold cell", "microfold cells"]
+    names:
+      fr: ["cellule M", "cellules M"]
+      de: ["M-Zelle", "M-Zellen"]
+    note:
+      en: "Epithelial cells that ferry gut antigens to Peyer's patches, not leukocytes."
+      fr: "Des cellules épithéliales qui transportent les antigènes intestinaux vers les plaques de Peyer, pas des leucocytes."
+      de: "Epithelzellen, die Darmantigene zu den Peyer-Plaques schleusen, keine Leukozyten."
+  - text: "fibroblastic reticular cell"
+    aliases: ["fibroblastic reticular cells", "FRC", "FRCs", "reticular cell", "reticular cells", "stromal cell", "stromal cells"]
+    names:
+      fr: ["cellule réticulaire fibroblastique", "cellules réticulaires fibroblastiques", "cellule réticulaire", "cellules réticulaires", "cellule stromale", "cellules stromales"]
+      de: ["fibroblastische Retikulumzelle", "fibroblastische Retikulumzellen", "Retikulumzelle", "Retikulumzellen", "Stromazelle", "Stromazellen"]
+    note:
+      en: "Lymph node stroma that builds the T-cell zone scaffold, not a leukocyte."
+      fr: "Le stroma du ganglion, qui forme l'échafaudage de la zone T, pas un leucocyte."
+      de: "Lymphknotenstroma, das das Gerüst der T-Zell-Zone bildet, kein Leukozyt."
+reveal:
+  en: "Counted: mature leukocyte types with their own Cell Ontology term, each level once (T cell, CD4 T cell and Th17 cell are three answers). Not counted: umbrella groups (lymphocyte, granulocyte), precursors, polarisation states and context labels (M1/M2, MDSC, TAM, TIL). Kupffer cells, microglia and alveolar macrophages settle before birth and renew themselves in place."
+  fr: "Comptés : les types de leucocytes matures qui ont leur propre terme dans la Cell Ontology, chaque niveau une fois (lymphocyte T, lymphocyte T CD4 et lymphocyte Th17 font trois réponses). Non comptés : les termes génériques (lymphocyte, granulocyte), les précurseurs, les états de polarisation et les étiquettes de contexte (M1/M2, MDSC, TAM, TIL). Les cellules de Kupffer, la microglie et les macrophages alvéolaires s'installent avant la naissance et se renouvellent sur place."
+  de: "Gezählt: reife Leukozytentypen mit eigenem Begriff in der Cell Ontology, jede Ebene einmal (T-Zelle, CD4-T-Zelle und Th17-Zelle sind drei Antworten). Nicht gezählt: Oberbegriffe (Lymphozyt, Granulozyt), Vorläufer, Polarisierungszustände und Kontextlabels (M1/M2, MDSC, TAM, TIL). Kupffer-Zellen, Mikroglia und Alveolarmakrophagen siedeln sich schon vor der Geburt an und erneuern sich vor Ort selbst."
+sources:
+  - kind: database
+    label: "Cell Ontology (CL), release 2026-11-13: subtree of CL:0000738 leukocyte (term names, exact synonyms and the CL ids in the comments), browsed via EMBL-EBI OLS"
+    url: "https://www.ebi.ac.uk/ols4/ontologies/cl/classes?obo_id=CL:0000738"
+  - kind: literature
+    label: "Diehl et al. (2016) The Cell Ontology 2016: enhanced content, modularization, and ontology interoperability. J Biomed Semantics 7:44"
+    url: "https://doi.org/10.1186/s13326-016-0088-7"
+  - kind: textbook
+    label: "Murphy, Weaver & Berg. Janeway's Immunobiology, 10th edition (2022): lineages, T helper and regulatory subsets, innate-like lymphocytes, memory subsets"
+  - kind: literature
+    label: "Vivier et al. (2018) Innate lymphoid cells: 10 years on. Cell 174:1054-1066 (NK, ILC1, ILC2, ILC3, LTi)"
+    url: "https://doi.org/10.1016/j.cell.2018.07.017"
+  - kind: literature
+    label: "Guilliams et al. (2014) Dendritic cells, monocytes and macrophages: a unified nomenclature based on ontogeny. Nat Rev Immunol 14:571-578"
+    url: "https://doi.org/10.1038/nri3712"
+  - kind: literature
+    label: "Collin & Bigley (2018) Human dendritic cell subsets: an update. Immunology 154:3-20 (cDC1, cDC2, pDC, moDC; cDC1 cross-presentation, BATF3/IRF8)"
+    url: "https://doi.org/10.1111/imm.12888"
+  - kind: literature
+    label: "Ziegler-Heitbrock et al. (2010) Nomenclature of monocytes and dendritic cells in blood. Blood 116:e74-e80 (classical, intermediate, non-classical monocytes)"
+    url: "https://doi.org/10.1182/blood-2010-02-258558"
+  - kind: literature
+    label: "Ginhoux & Guilliams (2016) Tissue-resident macrophage ontogeny and homeostasis. Immunity 44:439-449 (embryonic origin and self-maintenance of Kupffer cells, microglia, alveolar macrophages, Langerhans cells)"
+    url: "https://doi.org/10.1016/j.immuni.2016.02.024"
+  - kind: literature
+    label: "Murray et al. (2014) Macrophage activation and polarization: nomenclature and experimental guidelines. Immunity 41:14-20 (M1/M2 hint)"
+    url: "https://doi.org/10.1016/j.immuni.2014.06.008"
+  - kind: literature
+    label: "Bronte et al. (2016) Recommendations for myeloid-derived suppressor cell nomenclature and characterization standards. Nat Commun 7:12150 (MDSC hint)"
+    url: "https://doi.org/10.1038/ncomms12150"
+  - kind: literature
+    label: "Sallusto et al. (1999) Two subsets of memory T lymphocytes with distinct homing potentials and effector functions. Nature 401:708-712 (Tcm, Tem)"
+    url: "https://doi.org/10.1038/44385"
+  - kind: literature
+    label: "Mueller & Mackay (2016) Tissue-resident memory T cells: local specialists in immune defence. Nat Rev Immunol 16:79-89"
+    url: "https://doi.org/10.1038/nri.2015.3"
+  - kind: literature
+    label: "Gattinoni et al. (2011) A human memory T cell subset with stem cell-like properties. Nat Med 17:1290-1297 (Tscm)"
+    url: "https://doi.org/10.1038/nm.2446"
+  - kind: literature
+    label: "McLane, Abdel-Hakeem & Wherry (2019) CD8 T cell exhaustion during chronic viral infection and cancer. Annu Rev Immunol 37:457-495"
+    url: "https://doi.org/10.1146/annurev-immunol-041015-055318"
+  - kind: literature
+    label: "Godfrey et al. (2015) The burgeoning family of unconventional T cells. Nat Immunol 16:1114-1123 (γδ T, MAIT/MR1, NKT/CD1d)"
+    url: "https://doi.org/10.1038/ni.3298"
+  - kind: literature
+    label: "Crotty (2019) T follicular helper cell biology: a decade of discovery and diseases. Immunity 50:1132-1148"
+    url: "https://doi.org/10.1016/j.immuni.2019.04.011"
+  - kind: literature
+    label: "Rao et al. (2017) Pathologically expanded peripheral T helper cell subset drives B cells in rheumatoid arthritis. Nature 542:110-114 (Tph hint)"
+    url: "https://doi.org/10.1038/nature20810"
+  - kind: literature
+    label: "Sage & Sharpe (2016) T follicular regulatory cells. Immunol Rev 271:246-259"
+    url: "https://doi.org/10.1111/imr.12411"
+  - kind: literature
+    label: "Roncarolo et al. (2018) The biology of T regulatory type 1 cells and their therapeutic application in immune-mediated diseases. Immunity 49:1004-1019"
+    url: "https://doi.org/10.1016/j.immuni.2018.12.001"
+  - kind: literature
+    label: "Kaplan, Hufford & Olson (2015) The development and in vivo function of T helper 9 cells. Nat Rev Immunol 15:295-307"
+    url: "https://doi.org/10.1038/nri3824"
+  - kind: literature
+    label: "Trifari et al. (2009) Identification of a human helper T cell population that has abundant production of interleukin 22 and is distinct from TH-17, TH1 and TH2 cells. Nat Immunol 10:864-871"
+    url: "https://doi.org/10.1038/ni.1770"
+  - kind: literature
+    label: "Victora & Nussenzweig (2022) Germinal centers. Annu Rev Immunol 40:413-442 (dark and light zones, centroblasts and centrocytes, tingible body macrophages)"
+    url: "https://doi.org/10.1146/annurev-immunol-120419-022408"
+  - kind: literature
+    label: "Cancro (2020) Age-associated B cells. Annu Rev Immunol 38:315-340"
+    url: "https://doi.org/10.1146/annurev-immunol-092419-031130"
+  - kind: literature
+    label: "Rosser & Mauri (2015) Regulatory B cells: origin, phenotype, and function. Immunity 42:607-612"
+    url: "https://doi.org/10.1016/j.immuni.2015.04.005"
+  - kind: literature
+    label: "Griffin, Holodick & Rothstein (2011) Human B1 cells in umbilical cord and adult peripheral blood express the novel phenotype CD20+CD27+CD43+CD70-. J Exp Med 208:67-80"
+    url: "https://doi.org/10.1084/jem.20101499"
+  - kind: literature
+    label: "Cooper, Fehniger & Caligiuri (2001) The biology of human natural killer-cell subsets. Trends Immunol 22:633-640 (CD56bright, CD56dim)"
+    url: "https://doi.org/10.1016/S1471-4906(01)02060-9"
+  - kind: literature
+    label: "Moffett & Colucci (2014) Uterine NK cells: active regulators at the maternal-fetal interface. J Clin Invest 124:1872-1879"
+    url: "https://doi.org/10.1172/JCI68107"
+  - kind: literature
+    label: "Cheroutre, Lambolez & Mucida (2011) The light and dark sides of intestinal intraepithelial lymphocytes. Nat Rev Immunol 11:445-456"
+    url: "https://doi.org/10.1038/nri3007"
+  - kind: literature
+    label: "Maier et al. (2020) A conserved dendritic-cell regulatory program limits antitumour immunity. Nature 580:257-262 (mregDC)"
+    url: "https://doi.org/10.1038/s41586-020-2134-y"
+  - kind: literature
+    label: "Villani et al. (2017) Single-cell RNA-seq reveals new types of human blood dendritic cells, monocytes, and progenitors. Science 356:eaah4573 (DC3 hint)"
+    url: "https://doi.org/10.1126/science.aah4573"
+  - kind: literature
+    label: "Krautler et al. (2012) Follicular dendritic cells emerge from ubiquitous perivascular precursors. Cell 150:194-206"
+    url: "https://doi.org/10.1016/j.cell.2012.05.032"
+  - kind: literature
+    label: "Mebius & Kraal (2005) Structure and function of the spleen. Nat Rev Immunol 5:606-616 (red pulp, marginal zone and marginal metallophilic macrophages)"
+    url: "https://doi.org/10.1038/nri1669"
+  - kind: literature
+    label: "Gray & Cyster (2012) Lymph node macrophages. J Innate Immun 4:424-436 (subcapsular sinus and medullary macrophages)"
+    url: "https://doi.org/10.1159/000337007"
+  - kind: literature
+    label: "Kierdorf et al. (2019) Macrophages at CNS interfaces: ontogeny and function in health and disease. Nat Rev Neurosci 20:547-562 (border-associated macrophages)"
+    url: "https://doi.org/10.1038/s41583-019-0201-x"
+  - kind: literature
+    label: "Jaitin et al. (2019) Lipid-associated macrophages control metabolic homeostasis in a Trem2-dependent manner. Cell 178:686-698"
+    url: "https://doi.org/10.1016/j.cell.2019.05.054"
+  - kind: literature
+    label: "Reyes & Golos (2018) Hofbauer cells: their role in healthy and complicated pregnancy. Front Immunol 9:2628"
+    url: "https://doi.org/10.3389/fimmu.2018.02628"
+  - kind: literature
+    label: "Mabbott et al. (2013) Microfold (M) cells: important immunosurveillance posts in the intestinal epithelium. Mucosal Immunol 6:666-677 (M cell hint)"
+    url: "https://doi.org/10.1038/mi.2013.30"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New Expert "name as many" round requested by the domain expert. Selection rule in the header comment;
+    the reveal gives it in short. 84 answers: 14 tier 1, 37 tier 2, 33 tier 3; 19 hint entries under `wrong`.
+    Tiers reflect recall in a 45 s sprint by spatial omics researchers, not only immunologists. Tier 1 = the
+    lineages plus the three T-cell subsets on every panel (T, CD4 T, CD8 T, Treg, B, plasma, NK, monocyte,
+    macrophage, DC, neutrophil, eosinophil, basophil, mast cell). Tier 2 = what someone who annotates immune cells
+    in single-cell or spatial data names: Th1/Th2/Th17/Tfh, γδ T, αβ T, MAIT, NKT, naive/memory/effector T, Tcm,
+    Tem, Trm, exhausted T, naive/memory/GC B, plasmablast, antibody-secreting cell, MZ B, the ILC family,
+    classical/non-classical monocytes, cDC/cDC1/cDC2/pDC, Langerhans cells, Kupffer cells, microglia, alveolar and
+    tissue-resident macrophages, FDCs. Tier 3 = specialist subsets and niche macrophages.
+    Scoring: 45 s with seconds_per_answer 3.5 (par 12.9 tier-1 equivalents). Answers are short and many have
+    abbreviations (NK, DC, Treg, pDC), and the fact-check found par too easy at 4 s. Full score now takes about 13
+    tier-1 equivalents, e.g. 9 tier-1 + 3 tier-2 (13.5) or 10 tier-1 + 2 tier-2 (13); T, B, NK, CD4, CD8, Treg plus
+    Th1, Th2, Th17, Tfh make 12, just short. Typing only the 7 most obvious lineages scores about 54%. Tune after
+    playtesting.
+    Borderline decisions to confirm:
+    (1) Exhausted T cells are accepted (CL:0011025; an epigenetically distinct state, McLane 2019), while M1/M2
+    macrophages and MDSC are hints even though CL has terms for them (CL:0000863, CL:0000890, CL:0000889), because
+    they are polarisation or functional states rather than cell types (Murray 2014; Bronte 2016). Either can flip.
+    (2) Follicular dendritic cells are accepted (tier 2) because CL files them under leukocyte, although they are
+    non-haematopoietic stromal cells (Krautler 2012); the note says so. Alternative: move them to `wrong`.
+    (3) DC3 and Tph cells are hints, not answers: no CL term yet. mregDC, LAMP3+ DC and "mature DC" are aliases of
+    migratory DC (CL:4047054); Maier 2020 describes mregDC as a programme of activated, migrating cDCs.
+    (4) Tissue-resident memory T cells: CL only has lung-specific Trm terms (CL:4033038-40); accepted as one answer.
+    (5) Macrophage niche rule: macrophages with a name or a textbook niche of their own count separately (Kupffer,
+    microglia, alveolar, Langerhans, osteoclast, Hofbauer, red pulp, splenic marginal zone, marginal metallophilic,
+    subcapsular sinus, medullary, tingible body, border-associated, lipid-associated). Organ-qualified ones (kidney,
+    gut, adipose, peritoneal, dermal, thymic...) all score once as "Tissue-resident macrophage" (tier 2), so players
+    can't farm one answer per organ. "Liver macrophage" and "brain macrophage" are CL synonyms of Kupffer cells and
+    microglia, so they map there. Marginal zone and marginal metallophilic macrophages are best defined in rodents.
+    (6) Merged aliases: helper T = CD4 T (CL keeps them apart; Tregs are CD4 but not helpers); cytotoxic T / CTL =
+    CD8 T (CD4 CTLs exist); PMN = neutrophil; band neutrophil = neutrophil (CL's neutrophil, CL:0000775, includes
+    immature forms such as band forms, CL:0000560); histiocyte = macrophage (CL synonym); B-2 = follicular B;
+    monocytoid B = MZ B; double-negative B = memory B, while DN2 / atypical memory B = ABC (overlapping populations,
+    Cancro 2020); dermal, interstitial and thymic DC = conventional DC; germinal centre T cell = Tfh; Hortega cell =
+    microglia; Kolmer cell and perivascular macrophage = border-associated macrophage; dust cell = alveolar
+    macrophage; thymic/peripheral/induced Treg = Treg; hepatic pit cell = NK.
+    (7) Tc1/Tc2/Tc17 have CL terms and count, like the Th subsets.
+    (8) Not accepted and not hinted (no score): odontoclasts, melanophages, Th3, CD8 Tregs, mantle zone B cells.
+    (9) Marker aliases: normalisation strips "+" and "-", so a sign-only alias also matches its opposite. Removed
+    where the opposite sign names another population or a non-match: CD14+CD16+ / CD14++CD16+ (intermediate
+    monocyte), CD16+ monocyte (CD16- monocytes are classical), CD16+ NK cell (CD16- NK cells are mostly CD56bright),
+    CD4+CD25+ and FOXP3+ forms (Treg; FOXP3- Tr1 cells exist), CD45RA+ effector memory (TEMRA vs Tem), CCR7+ DC,
+    CD8α+ DC (mouse cDC1 vs cDC2), CD11c+ and T-bet+ B cell, and the bare CD3+, CD19+, CD20+ and CD45+ cell forms.
+    Kept on purpose: bare "CD4" and "CD8" (everyday shorthand for the subsets); CD14+ monocyte (no standard
+    CD14-negative subset; non-classical monocytes are CD14 dim); lineage-named forms (CD3+ T cell, CD19+ B cell,
+    CD138+ plasma cell, CD103+ Trm); DC subset markers without a meaningful negative (CD141+, XCR1+, CLEC9A+, CD1c+,
+    BDCA1/2/3+, LAMP3+); TREM2+ macrophage (lipid-associated macrophage, requested). Non-classical monocytes also
+    accept CD16hi and CD14dim forms.
+    Fact-check 2026-12-06 applied: thymocyte hint reworded (it also catches transitional B cells, which mature in
+    the spleen); IEL note corrected (human gut IELs are mostly TCRαβ CD8 T cells); ambiguous sign-only marker
+    aliases removed (see 9); lipid-associated macrophage added (tier 3); splenic marginal zone, marginal
+    metallophilic and medullary macrophages promoted to tier 3 answers, for consistency with red pulp and
+    subcapsular sinus macrophages (see 5); dermal/thymic/interstitial DC and "tissue macrophage" aliases, a Tph hint
+    and Langhans giant cell (foam-cell hint) added; αβ T and antibody-secreting cells moved to tier 2; reveal
+    reworded (polarisation states, not activation states) and shortened; Trm listed as a documented exception;
+    B-1, MAIT and FDC notes refined; seconds_per_answer 4 → 3.5; notes cut to one sentence for the feedback line of
+    multi rounds.
+    Translations (draft, 2026-12-06): French and German on every text. Local `names` put the French or German cell
+    type name first so it displays in the player's language ("Lymphocyte T régulateur", "Regulatorische T-Zelle"),
+    with plurals, French clinical abbreviations (LT CD4, PNN) and German ae/oe/ue spellings; abbreviations and CD
+    names work in every language.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }
