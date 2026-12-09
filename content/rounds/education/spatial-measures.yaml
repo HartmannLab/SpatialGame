@@ -7,16 +7,16 @@ topics: [spatial-omics, technologies]
 prompt:
   en: "Which of these can spatial omics measure in a slice of tissue?"
   fr: "Parmi ces propositions, que peut mesurer l’omique spatiale dans une tranche de tissu ?"
-  de: "Was davon kann die räumliche Omik in einer Gewebescheibe messen?"
+  de: "Was davon kann „Spatial Omics“ (räumliche Omik) in einer Gewebescheibe messen?"
 candidates:
   - id: rna
     label: { en: "RNA (active genes)", fr: "ARN (gènes actifs)", de: "RNA (aktive Gene)" }
     valid: true
     tier: 1
     note:
-      en: "The classic readout: which genes are switched on, and exactly where in the tissue."
-      fr: "La mesure classique : quels gènes sont allumés, et où exactement dans le tissu."
-      de: "Der Klassiker: welche Gene angeschaltet sind, und wo genau im Gewebe."
+      en: "The classic readout: which genes are switched on (gene expression), and exactly where in the tissue."
+      fr: "La mesure classique : quels gènes sont allumés (expression génique), et où exactement dans le tissu."
+      de: "Der Klassiker: welche Gene angeschaltet sind (Genexpression), und wo genau im Gewebe."
   - id: proteins
     label: { en: "Proteins", fr: "Protéines", de: "Proteine" }
     valid: true
@@ -32,7 +32,7 @@ candidates:
     note:
       en: "Read enough genes or proteins and you can name every cell, then draw a map of who lives next to whom."
       fr: "Lis assez de gènes ou de protéines, et tu peux nommer chaque cellule, puis dessiner la carte de qui vit à côté de qui."
-      de: "Lies genug Gene oder Proteine, dann kannst du jede Zelle benennen und eine Karte zeichnen, wer neben wem wohnt."
+      de: "Lies genug Gene oder Proteine, dann kannst du jede Zelle benennen und kartieren, wer neben wem wohnt."
   - id: germs
     label: { en: "Germs hiding in the tissue", fr: "Des microbes cachés dans le tissu", de: "Keime, die sich im Gewebe verstecken" }
     valid: true
@@ -40,23 +40,23 @@ candidates:
     note:
       en: "Viruses and bacteria carry their own RNA, so spatial maps can show where they hide: the COVID-19 virus in lungs, or bacteria inside some tumours."
       fr: "Les virus et les bactéries ont leur propre ARN : les cartes spatiales peuvent donc montrer où ils se cachent, comme le virus de la COVID-19 dans les poumons, ou des bactéries dans certaines tumeurs."
-      de: "Viren und Bakterien haben ihre eigene RNA, also können räumliche Karten zeigen, wo sie sich verstecken: das COVID-19-Virus in der Lunge oder Bakterien in manchen Tumoren."
+      de: "Viren und Bakterien haben ihre eigene RNA, also kann die räumliche Kartierung zeigen, wo sie sich verstecken: das COVID-19-Virus in der Lunge oder Bakterien in manchen Tumoren."
   - id: metabolites
-    label: { en: "Sugars and fats", fr: "Sucres et graisses", de: "Zucker und Fette" }
+    label: { en: "Sugars and fats (metabolites)", fr: "Sucres et graisses (métabolites)", de: "Zucker und Fette (Metaboliten)" }
     valid: true
     tier: 2
     note:
       en: "Mass spectrometry imaging (for example MALDI) maps hundreds of small molecules, such as sugars and fats, across a slice. The brain has a very distinctive fat map!"
       fr: "L’imagerie par spectrométrie de masse (par exemple MALDI) cartographie des centaines de petites molécules, comme des sucres et des graisses, sur toute une tranche. Le cerveau a une carte des graisses très particulière !"
-      de: "Bildgebende Massenspektrometrie (zum Beispiel MALDI) kartiert Hunderte kleiner Moleküle wie Zucker und Fette über eine ganze Scheibe. Das Gehirn hat eine ganz besondere Fettkarte!"
+      de: "Bildgebende Massenspektrometrie (zum Beispiel MALDI) kartiert Hunderte kleiner Moleküle wie Zucker und Fette über eine ganze Scheibe. Im Gehirn ergibt das ein ganz besonderes Fettmuster!"
   - id: open-chromatin
-    label: { en: "Which DNA is unpacked, ready to be read", fr: "Quel ADN est déplié, prêt à être lu", de: "Welche DNA ausgepackt und lesebereit ist" }
+    label: { en: "Which DNA is unpacked, ready to be read (open chromatin)", fr: "Quel ADN est déplié, prêt à être lu (chromatine ouverte)", de: "Welche DNA ausgepackt und lesebereit ist (offenes Chromatin)" }
     valid: true
     tier: 3
     note:
-      en: "DNA is tightly packed. Spatial ATAC-seq maps which stretches are unpacked ('open chromatin') and ready to be read."
-      fr: "L’ADN est très compacté. La méthode Spatial ATAC-seq cartographie les portions dépliées (la « chromatine ouverte »), prêtes à être lues."
-      de: "DNA ist dicht verpackt. Die Methode Spatial ATAC-seq kartiert, welche Abschnitte ausgepackt sind („offenes Chromatin“) und gelesen werden können."
+      en: "DNA is tightly packed. Spatial ATAC-seq maps which stretches are unpacked and ready to be read."
+      fr: "L’ADN est très compacté. La méthode Spatial ATAC-seq cartographie les portions dépliées, prêtes à être lues."
+      de: "DNA ist dicht verpackt. Die Methode Spatial ATAC-seq kartiert, welche Abschnitte ausgepackt sind und gelesen werden können."
   - id: dna-mutations
     label: { en: "DNA mutations", fr: "Mutations de l’ADN", de: "DNA-Mutationen" }
     valid: true
@@ -80,7 +80,7 @@ candidates:
       fr: "L’ADN en dit long sur une personne, c’est pourquoi les données de tissus sont traitées avec soin. Mais aucun nom n’y est écrit !"
       de: "DNA verrät viel über einen Menschen, deshalb werden Gewebedaten sorgfältig behandelt. Aber ein Name steht nicht darin!"
   - id: live-video
-    label: { en: "A live video of the cells moving", fr: "Une vidéo en direct des cellules qui bougent", de: "Ein Live-Video der Zellen in Bewegung" }
+    label: { en: "A live video of the cells moving (live-cell imaging)", fr: "Une vidéo en direct des cellules qui bougent (imagerie de cellules vivantes)", de: "Ein Live-Video der Zellen in Bewegung (Live-Cell-Imaging)" }
     valid: false
     note:
       en: "A slice is a snapshot: the tissue is preserved, so nothing moves any more. Other microscopes film living cells."
@@ -105,7 +105,7 @@ reveal:
     text:
       en: "A tissue slice is a treasure map! Researchers used maps like these to see where the COVID-19 virus was hiding in lungs."
       fr: "Une tranche de tissu, c’est une carte au trésor ! Des scientifiques ont utilisé des cartes comme celles-ci pour voir où se cachait le virus de la COVID-19 dans les poumons."
-      de: "Eine Gewebescheibe ist eine Schatzkarte! Forschende haben solche Karten benutzt, um zu sehen, wo sich das COVID-19-Virus in der Lunge versteckte."
+      de: "Eine Gewebescheibe ist eine Schatzkarte! Mit solchen Kartierungen haben Forschende gesehen, wo sich das COVID-19-Virus in der Lunge versteckte."
   - speaker: lumma
     text:
       en: "Spatial omics reads RNA, proteins, fats, sugars and even DNA changes, without losing track of where each one sits."
@@ -160,6 +160,7 @@ review:
     became "Which DNA is unpacked, ready to be read" (clearer; does not reveal validity). Reveal now
     mentions the COVID-19 lung maps. Check: "blood flow" could be argued by a specialist via
     shear-stress genes in endothelium (e.g. KLF2), but those give no flow speed, so the decoy holds.
+    2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): labels "Sugars and fats (metabolites)", "... ready to be read (open chromatin)" (valid) and the decoy "A live video of the cells moving (live-cell imaging)"; RNA note "switched on (gene expression)"; the ATAC note no longer repeats "open chromatin". German (lead's review): the prompt introduces the field as „Spatial Omics“ (räumliche Omik); "Karte" is now "Kartierung" or rephrased for the method and its results ("kartieren, wer neben wem wohnt", "Fettmuster"); "Schatzkarte" stays.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

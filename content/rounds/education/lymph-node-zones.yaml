@@ -7,9 +7,9 @@ type: spot
 status: draft
 topics: [histology, immunology]
 prompt:
-  en: "A real slice of a lymph node, one of the small bean-shaped immune stations of the body, stained pink and purple (H&E). Each purple dot is a cell, most of them immune cells. Tap the meeting points where immune cells team up to learn how to fight a germ: you have 2 taps."
-  fr: "Une vraie tranche de ganglion lymphatique, l’une des petites stations immunitaires du corps en forme de haricot, colorée en rose et violet (coloration HE). Chaque point violet est une cellule, le plus souvent une cellule immunitaire. Touche les points de rendez-vous où les cellules immunitaires font équipe pour apprendre à combattre un microbe : tu as 2 essais."
-  de: "Eine echte Scheibe eines Lymphknotens, einer der kleinen bohnenförmigen Immunstationen des Körpers, rosa und lila gefärbt (HE-Färbung). Jeder lila Punkt ist eine Zelle, meist eine Immunzelle. Tippe auf die Treffpunkte, an denen sich Immunzellen zusammentun, um zu lernen, wie man einen Keim bekämpft: Du hast 2 Versuche."
+  en: "A real slice of a lymph node, one of the small bean-shaped immune stations of the body, stained pink and purple (H&E). Each purple dot is a cell, most of them immune cells. Tap the meeting points (follicles) where immune cells team up to learn how to fight a germ: you have 2 taps."
+  fr: "Une vraie tranche de ganglion lymphatique, l’une des petites stations immunitaires du corps en forme de haricot, colorée en rose et violet (coloration HE). Chaque point violet est une cellule, le plus souvent une cellule immunitaire. Touche les points de rendez-vous (follicules) où les cellules immunitaires font équipe pour apprendre à combattre un microbe : tu as 2 essais."
+  de: "Eine echte Scheibe eines Lymphknotens, einer der kleinen bohnenförmigen Immunstationen des Körpers, rosa und lila gefärbt (HE-Färbung). Jeder lila Punkt ist eine Zelle, meist eine Immunzelle. Tippe auf die Treffpunkte (Follikel), an denen sich Immunzellen zusammentun, um zu lernen, wie man einen Keim bekämpft: Du hast 2 Versuche."
 prompt_note:
   en: "Tip: a meeting point is a round ball of tightly packed dark dots, often with a paler centre."
   fr: "Astuce : un point de rendez-vous est une boule ronde de points sombres très serrés, souvent avec un centre plus pâle."
@@ -60,9 +60,9 @@ targets:
 reveal:
   - speaker: lumma
     text:
-      en: "These balls are follicles. In their pale centres, called germinal centres, B cells multiply and practise making better and better antibodies against a germ."
-      fr: "Ces boules sont des follicules. Dans leur centre pâle, appelé centre germinatif, les lymphocytes B se multiplient et s’entraînent à fabriquer des anticorps de plus en plus efficaces contre un microbe."
-      de: "Diese Kugeln sind Follikel. In ihrer hellen Mitte, dem Keimzentrum, vermehren sich B-Zellen und üben, immer bessere Antikörper gegen einen Keim herzustellen."
+      en: "These balls are follicles. In their pale centres, called germinal centres, B cells multiply and practise making better and better antibodies against a germ (affinity maturation)."
+      fr: "Ces boules sont des follicules. Dans leur centre pâle, appelé centre germinatif, les lymphocytes B se multiplient et s’entraînent à fabriquer des anticorps de plus en plus efficaces contre un microbe (maturation d’affinité)."
+      de: "Diese Kugeln sind Follikel. In ihrer hellen Mitte, dem Keimzentrum, vermehren sich B-Zellen und üben, immer bessere Antikörper gegen einen Keim herzustellen (Affinitätsreifung)."
   - speaker: noly
     text:
       en: "This node sat next to an inflamed gallbladder, so its meeting points were busy. That's why lymph nodes swell when you're ill: immune cells crowd in!"
@@ -100,6 +100,7 @@ review:
     in Crossref); swelling from immune cells gathering in nodes from the Cleveland Clinic page (checked 2026-12-05).
     Noly's "inflamed gallbladder" follows the author's description (cholecystitis). Game copy at 640 px rather than
     800 to stay under 80 KB (the spot canvas is 600 px).
+    2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): prompt "meeting points (follicles)", reveal "better and better antibodies (affinity maturation)" (Victora & Nussenzweig 2022).
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

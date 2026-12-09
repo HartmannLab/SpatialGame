@@ -31,9 +31,9 @@ candidates:
     valid: true
     tier: 1
     note:
-      en: "Leaky blood vessels let fluid seep into the tissue, so it puffs up."
-      fr: "Les vaisseaux sanguins se mettent à fuir et laissent du liquide s’infiltrer dans le tissu, qui gonfle."
-      de: "Undichte Blutgefäße lassen Flüssigkeit ins Gewebe sickern, sodass es anschwillt."
+      en: "Leaky blood vessels let fluid seep into the tissue, so it puffs up (oedema)."
+      fr: "Les vaisseaux sanguins se mettent à fuir et laissent du liquide s’infiltrer dans le tissu, qui gonfle (œdème)."
+      de: "Undichte Blutgefäße lassen Flüssigkeit ins Gewebe sickern, sodass es anschwillt (Ödem)."
   - id: pain
     label: { en: "Pain or tenderness", fr: "Douleur ou sensibilité au toucher", de: "Schmerz oder Druckempfindlichkeit" }
     valid: true
@@ -55,9 +55,9 @@ candidates:
       de: "Unter dem Mikroskop ist entzündetes Gewebe voller frisch eingetroffener Immunzellen: zuerst Neutrophile, dann Makrophagen, die aufräumen."
   - id: leaky-vessels
     label:
-      en: "Blood vessels getting wider and leakier"
-      fr: "Des vaisseaux sanguins qui s’élargissent et fuient"
-      de: "Blutgefäße, die weiter und undichter werden"
+      en: "Blood vessels getting wider (vasodilation) and leakier"
+      fr: "Des vaisseaux sanguins qui s’élargissent (vasodilatation) et fuient"
+      de: "Blutgefäße, die sich weiten (Vasodilatation) und undichter werden"
     valid: true
     tier: 2
     note:
@@ -65,13 +65,13 @@ candidates:
       fr: "C’est ce qui cause la rougeur, la chaleur et le gonflement, et cela permet aux défenseurs et à des protéines utiles d’atteindre le tissu."
       de: "Das steckt hinter Rötung, Wärme und Schwellung, und so gelangen Abwehrzellen und hilfreiche Proteine ins Gewebe."
   - id: loss-of-function
-    label: { en: "Trouble using the sore part", fr: "Du mal à utiliser la partie douloureuse", de: "Mühe, den schmerzenden Körperteil zu benutzen" }
+    label: { en: "Trouble using the sore part (loss of function)", fr: "Du mal à utiliser la partie douloureuse (impotence fonctionnelle)", de: "Mühe, den schmerzenden Körperteil zu benutzen (Functio laesa)" }
     valid: true
     tier: 2
     note:
-      en: "A swollen, painful joint is hard to move. Doctors call this 'loss of function', sometimes counted as a fifth sign."
-      fr: "Une articulation gonflée et douloureuse est difficile à bouger. Les médecins parlent d’« impotence fonctionnelle », parfois comptée comme un cinquième signe."
-      de: "Ein geschwollenes, schmerzendes Gelenk lässt sich schwer bewegen. Ärztinnen und Ärzte nennen das „Functio laesa“ (gestörte Funktion) und zählen es manchmal als fünftes Zeichen."
+      en: "A swollen, painful joint is hard to move. Doctors sometimes count it as a fifth sign."
+      fr: "Une articulation gonflée et douloureuse est difficile à bouger. Les médecins en font parfois un cinquième signe."
+      de: "Ein geschwollenes, schmerzendes Gelenk lässt sich schwer bewegen. Ärztinnen und Ärzte zählen das manchmal als fünftes Zeichen."
   - id: histamine
     label: { en: "Some cells releasing histamine", fr: "Des cellules qui libèrent de l’histamine", de: "Zellen, die Histamin freisetzen" }
     valid: true
@@ -106,9 +106,9 @@ candidates:
       de: "Im Gegenteil! Weiße Blutkörperchen zwängen sich aus Blutgefäßen in der Nähe und eilen herbei."
   - id: red-cells-divide
     label:
-      en: "Red blood cells multiplying on the spot"
-      fr: "Des globules rouges qui se multiplient sur place"
-      de: "Rote Blutkörperchen, die sich vor Ort vermehren"
+      en: "Red blood cells multiplying on the spot (cell division)"
+      fr: "Des globules rouges qui se multiplient sur place (division cellulaire)"
+      de: "Rote Blutkörperchen, die sich vor Ort vermehren (Zellteilung)"
     valid: false
     note:
       en: "Red blood cells have no nucleus and can't divide. New ones are made in the bone marrow."
@@ -124,7 +124,7 @@ reveal:
     text:
       en: "Inflammation usually calms down once healing is done. When it lingers, as in inflammatory bowel disease, spatial maps show which immune cells gather where, to help find better treatments."
       fr: "D’habitude, l’inflammation se calme une fois la guérison terminée. Quand elle s’installe, comme dans les maladies inflammatoires de l’intestin, les cartes spatiales montrent quelles cellules immunitaires se rassemblent où, pour aider à trouver de meilleurs traitements."
-      de: "Meist klingt eine Entzündung ab, sobald die Heilung geschafft ist. Wenn sie bleibt, wie bei chronisch-entzündlichen Darmerkrankungen, zeigen räumliche Karten, welche Immunzellen sich wo sammeln. Das hilft, bessere Behandlungen zu finden."
+      de: "Meist klingt eine Entzündung ab, sobald die Heilung geschafft ist. Wenn sie bleibt, wie bei chronisch-entzündlichen Darmerkrankungen, zeigt die räumliche Kartierung, welche Immunzellen sich wo sammeln. Das hilft, bessere Behandlungen zu finden."
 sources:
   - kind: textbook
     label: "OpenStax Anatomy and Physiology 2e, section 21.2: Barrier defenses and the innate immune response (heat, redness, pain and swelling; loss of function sometimes a fifth sign; mast cells release histamine, which causes vasodilation and leaky capillaries; neutrophils attracted, then macrophages clean up)"
@@ -185,6 +185,7 @@ review:
     (nerve cells rushing in, fat cells arriving, less blood flow) are each arguable for a specialist
     (nerve sprouting, dermal adipocytes in wound healing, early transient vasoconstriction), so the
     round keeps 4 decoys.
+    2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): labels "getting wider (vasodilation) and leakier", "Trouble using the sore part (loss of function)" (the note no longer repeats it) and the decoy "Red blood cells multiplying on the spot (cell division)"; swelling note "(oedema)". German reveal: "räumliche Karten" is now "die räumliche Kartierung".
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

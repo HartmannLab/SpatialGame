@@ -23,9 +23,9 @@ candidates:
     valid: true
     tier: 1
     note:
-      en: "A power station with two membranes that turns food into usable energy. It even has its own tiny genome."
-      fr: "Une centrale électrique à deux membranes qui transforme la nourriture en énergie utilisable. Elle a même son propre petit génome."
-      de: "Ein Kraftwerk mit zwei Membranen, das Nahrung in nutzbare Energie umwandelt. Es hat sogar ein eigenes winziges Genom."
+      en: "A power station with two membranes that turns food into usable energy (ATP). It even has its own tiny genome."
+      fr: "Une centrale électrique à deux membranes qui transforme la nourriture en énergie utilisable (l’ATP). Elle a même son propre petit génome."
+      de: "Ein Kraftwerk mit zwei Membranen, das Nahrung in nutzbare Energie (ATP) umwandelt. Es hat sogar ein eigenes winziges Genom."
   - id: endoplasmic-reticulum
     label: { en: "Endoplasmic reticulum", fr: "Réticulum endoplasmique", de: "Endoplasmatisches Retikulum" }
     valid: true
@@ -47,9 +47,9 @@ candidates:
     valid: true
     tier: 2
     note:
-      en: "A small bag of digestive enzymes: the cell's recycling centre. When one of its enzymes is missing, waste piles up and causes rare 'storage' diseases."
-      fr: "Un petit sac d’enzymes digestives : le centre de recyclage de la cellule. Quand une de ses enzymes manque, les déchets s’accumulent et causent de rares maladies « de surcharge »."
-      de: "Ein kleiner Beutel voller Verdauungsenzyme: das Recyclingzentrum der Zelle. Fehlt eines seiner Enzyme, häuft sich Abfall an und verursacht seltene „Speicherkrankheiten“."
+      en: "A small bag of digestive enzymes: the cell's recycling centre. When one of its enzymes is missing, waste piles up and causes rare diseases (lysosomal storage diseases)."
+      fr: "Un petit sac d’enzymes digestives : le centre de recyclage de la cellule. Quand une de ses enzymes manque, les déchets s’accumulent et causent de rares maladies (maladies de surcharge lysosomale)."
+      de: "Ein kleiner Beutel voller Verdauungsenzyme: das Recyclingzentrum der Zelle. Fehlt eines seiner Enzyme, häuft sich Abfall an und verursacht seltene Krankheiten (lysosomale Speicherkrankheiten)."
   - id: peroxisome
     label: { en: "Peroxisome", fr: "Peroxysome", de: "Peroxisom" }
     valid: true
@@ -62,9 +62,9 @@ candidates:
     label: { en: "Chloroplast", fr: "Chloroplaste", de: "Chloroplast" }
     valid: false
     note:
-      en: "A real organelle, but only in plants and algae, where it captures sunlight. Human cells have none."
-      fr: "Un vrai organite, mais seulement chez les plantes et les algues, où il capte la lumière du soleil. Les cellules humaines n’en ont pas."
-      de: "Eine echte Organelle, aber nur in Pflanzen und Algen, wo sie Sonnenlicht einfängt. Menschliche Zellen haben keine."
+      en: "A real organelle, but only in plants and algae, where it captures sunlight to make sugar (photosynthesis). Human cells have none."
+      fr: "Un vrai organite, mais seulement chez les plantes et les algues, où il capte la lumière du soleil pour fabriquer du sucre (photosynthèse). Les cellules humaines n’en ont pas."
+      de: "Eine echte Organelle, aber nur in Pflanzen und Algen, wo sie Sonnenlicht einfängt, um Zucker herzustellen (Fotosynthese). Menschliche Zellen haben keine."
   - id: cell-wall
     label: { en: "Cell wall", fr: "Paroi cellulaire", de: "Zellwand" }
     valid: false
@@ -108,9 +108,9 @@ reveal:
       de: "Organellen sind kleine Räume in einer Zelle, jeder mit seiner eigenen Aufgabe. Ich liebe es zu wissen, welche Proteine in welchem Raum wohnen!"
   - speaker: noly
     text:
-      en: "And the mitochondria were once free-living bacteria that moved in for good, more than a billion years ago!"
-      fr: "Et les mitochondries étaient autrefois des bactéries libres, qui ont emménagé pour de bon il y a plus d’un milliard d’années !"
-      de: "Und die Mitochondrien waren einst frei lebende Bakterien, die für immer eingezogen sind, vor mehr als einer Milliarde Jahren!"
+      en: "And the mitochondria were once free-living bacteria that moved in for good (endosymbiosis), more than a billion years ago!"
+      fr: "Et les mitochondries étaient autrefois des bactéries libres, qui ont emménagé pour de bon (endosymbiose) il y a plus d’un milliard d’années !"
+      de: "Und die Mitochondrien waren einst frei lebende Bakterien, die für immer eingezogen sind (Endosymbiose), vor mehr als einer Milliarde Jahren!"
 sources:
   - kind: textbook
     label: "OpenStax Anatomy and Physiology 2e, section 3.2: The cytoplasm and cellular organelles"
@@ -155,6 +155,7 @@ review:
     button, heart, red blood cell (player A); chloroplast, cell wall, haemoglobin (player B).
     Disease link added to the lysosome note (lysosomal storage diseases, Platt et al. 2018 review),
     worded gently with "rare". Reveal unchanged. 12 candidates.
+    2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): "usable energy (ATP)", "rare diseases (lysosomal storage diseases)", "captures sunlight to make sugar (photosynthesis)", reveal "moved in for good (endosymbiosis)" (Roger et al. 2017). Labels unchanged, still 2 columns.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

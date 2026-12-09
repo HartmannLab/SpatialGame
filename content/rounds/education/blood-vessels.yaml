@@ -7,8 +7,8 @@ type: spot
 status: draft
 topics: [histology]
 prompt:
-  en: "A real slice of lung, stained pink and purple the way hospital labs do (H&E). Most of it is thin-walled air sacs, where the air you breathe arrives. Tap the blood vessels: you have 3 taps."
-  fr: "Une vraie coupe de poumon, colorée en rose et violet comme le font les laboratoires des hôpitaux (coloration HE). On y voit surtout de petits sacs d'air aux parois fines, là où arrive l'air que tu respires. Touche les vaisseaux sanguins : tu as 3 essais."
+  en: "A real slice of lung, stained pink and purple the way hospital labs do (H&E). Most of it is thin-walled air sacs (alveoli), where the air you breathe arrives. Tap the blood vessels: you have 3 taps."
+  fr: "Une vraie coupe de poumon, colorée en rose et violet comme le font les laboratoires des hôpitaux (coloration HE). On y voit surtout de petits sacs d'air aux parois fines (les alvéoles), là où arrive l'air que tu respires. Touche les vaisseaux sanguins : tu as 3 essais."
   de: "Ein echter Schnitt durch eine Lunge, rosa und violett gefärbt, wie es Krankenhauslabore machen (HE-Färbung). Das meiste sind dünnwandige Lungenbläschen, in denen die Luft ankommt, die du einatmest. Tippe die Blutgefäße an: Du hast 3 Versuche."
 prompt_note:
   en: "Tip: vessels are tubes with a wall of their own, cut across or along, and packed with bright red blood cells."
@@ -56,14 +56,14 @@ targets:
 reveal:
   - speaker: lumma
     text:
-      en: "Blood vessels are tubes with a wall. The big round one is a small artery bringing blood to the air sacs, whose thin walls are a web of tiny vessels where red blood cells pick up oxygen."
-      fr: "Les vaisseaux sanguins sont des tubes avec une paroi. Le gros rond est une petite artère qui apporte le sang aux sacs d'air, dont les fines parois forment un réseau de minuscules vaisseaux où les globules rouges se chargent en oxygène."
-      de: "Blutgefäße sind Röhren mit einer Wand. Das große runde ist eine kleine Arterie, die Blut zu den Lungenbläschen bringt. Deren dünne Wände sind ein Netz aus winzigen Gefäßen, in denen rote Blutkörperchen Sauerstoff aufnehmen."
+      en: "Blood vessels are tubes with a wall. The big round one is a small artery bringing blood to the air sacs, whose thin walls are a web of tiny vessels (capillaries) where red blood cells pick up oxygen."
+      fr: "Les vaisseaux sanguins sont des tubes avec une paroi. Le gros rond est une petite artère qui apporte le sang aux sacs d'air, dont les fines parois forment un réseau de minuscules vaisseaux (les capillaires) où les globules rouges se chargent en oxygène."
+      de: "Blutgefäße sind Röhren mit einer Wand. Das große runde ist eine kleine Arterie, die Blut zu den Lungenbläschen bringt. Deren dünne Wände sind ein Netz aus winzigen Gefäßen (Kapillaren), in denen rote Blutkörperchen Sauerstoff aufnehmen."
   - speaker: noly
     text:
-      en: "And that loose red clump in an air sac? No wall around it, so not a vessel: just a few spilled blood cells. Tumours, by the way, send signals to grow new vessels, and some cancer medicines block that!"
-      fr: "Et ce petit amas rouge, tout seul dans un sac d'air ? Pas de paroi autour, donc pas un vaisseau : juste quelques globules échappés. Au fait, les tumeurs envoient des signaux pour faire pousser de nouveaux vaisseaux, et certains médicaments contre le cancer bloquent ça !"
-      de: "Und der lose rote Klumpen in einem Lungenbläschen? Keine Wand drumherum, also kein Gefäß: nur ein paar ausgetretene Blutkörperchen. Tumoren senden übrigens Signale, damit neue Gefäße wachsen, und manche Krebsmedikamente blockieren das!"
+      en: "And that loose red clump in an air sac? No wall around it, so not a vessel: just a few spilled blood cells. Tumours, by the way, send signals to grow new vessels (angiogenesis), and some cancer medicines block that!"
+      fr: "Et ce petit amas rouge, tout seul dans un sac d'air ? Pas de paroi autour, donc pas un vaisseau : juste quelques globules échappés. Au fait, les tumeurs envoient des signaux pour faire pousser de nouveaux vaisseaux (angiogenèse), et certains médicaments contre le cancer bloquent ça !"
+      de: "Und der lose rote Klumpen in einem Lungenbläschen? Keine Wand drumherum, also kein Gefäß: nur ein paar ausgetretene Blutkörperchen. Tumoren senden übrigens Signale, damit neue Gefäße wachsen (Angiogenese), und manche Krebsmedikamente blockieren das!"
 sources:
   - kind: website
     label: "Yale Rosen, \"Normal lung\" (terminal bronchiole with adjacent pulmonary arteriole and normal alveoli, H&E), CC BY-SA 2.0, Wikimedia Commons file page (Flickr review passed)"
@@ -100,6 +100,7 @@ review:
     their own wall, packed with red cells, which rules out the loose clump and the empty air sacs. Lumma's line is
     standard lung anatomy (NHLBI page checked 2026-12-05); Noly keeps the angiogenesis link from the earlier version
     (NCI fact sheet).
+    2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): prompt "air sacs (alveoli)" (FR alvéoles; German keeps Lungenbläschen, itself the standard term), reveal "web of tiny vessels (capillaries)" and "grow new vessels (angiogenesis)".
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

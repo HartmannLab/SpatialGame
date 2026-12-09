@@ -8,7 +8,6 @@
   "mode.education.desc": "Tu découvres l'omique spatiale ? Commence ici.",
   "mode.expert.desc": "Pour qui distingue Visium et Xenium les yeux fermés.",
   "play.daily": "Observation du jour",
-  "play.dailyDone": "Voir l'observation du jour",
   "play.quick": "Partie rapide",
   "play.intro": "voir l'intro",
   "round.counter": "Observation {i} / {n}",
@@ -51,7 +50,7 @@
   "summary.copied": "Copié !",
   "summary.again": "Rejouer",
   "summary.home": "Accueil",
-  "summary.dailyDone": "Reviens demain pour une nouvelle observation.",
+  "summary.dailyDone": "Rejoue-la pour battre ton score, ou reviens demain pour une nouvelle observation.",
   "summary.legend": "🧬 super · 🔬 bien · 🫁 un début · 🌍 raté · 💥 piège",
   "share.header": "👽 Spatial Visitors · Observation du jour n° {n} · {mode}",
   "share.observed": "🔬 J'ai observé {name} ({size})",
@@ -96,5 +95,13 @@
   "credits.source": "source {n}",
   "punct.colon": " : ",
   "credits.adapted": "adapté",
-  "credits.fontList": "Pixelify Sans et Nunito (SIL Open Font License 1.1)"
+  "credits.fontList": "Pixelify Sans et Nunito (SIL Open Font License 1.1)",
+  "play.dailyAgain": "Rejouer l'observation du jour",
+  "daily.best": "Meilleur score du jour : {points} · {level}",
+  "daily.attempts": "{n} essais",
+  "daily.see": "Voir le meilleur résultat",
+  "share.attempt": "essai {n}",
+  "lang.current": "Langue : {name}",
+  "credits.testers": "Testeuses et testeurs",
+  "credits.testersInvite": "Ton nom pourrait être ici : demande-nous une version de test !"
 }

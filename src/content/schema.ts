@@ -197,8 +197,11 @@ export const Credits = z.object({
   design: z.array(z.string().min(1)).min(1),
   reviewers: z.array(z.string().min(1)).default([]),
   translation: z.array(z.string().min(1)).default([]),
+  citizen_testers: z.array(z.string().min(1)).default([]),
   inspired_by: z.array(z.string().min(1)).default([]),
   implemented_with: z.string().min(1),
+  /** Copyright line for the code and original content, shown under the licence note. */
+  copyright: z.string().min(1).optional(),
 });
 
 /** True for licences that also allow commercial use (everything except NonCommercial and "all rights reserved"). */

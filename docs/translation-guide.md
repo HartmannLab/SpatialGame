@@ -43,7 +43,8 @@ The game is written in English and translated into French (France) and German (G
   - Expert notes are neutral and precise.
 - **Audience:**
   - Education text must stay understandable for the reference players A/B/C in `content-guidelines.md`: everyday words, with jargon explained.
-  - Expert text uses the terms researchers in France and Germany actually use. English loanwords are fine where labs use them (e.g. "Spatial Transcriptomics", "Cluster", "Pipeline" in German).
+  - Expert text uses the terms researchers in France and Germany actually use. English loanwords are fine where labs use them (e.g. "Spatial Transcriptomics", "Single-Cell", "Cluster", "Pipeline" in German).
+  - German field names: where a text first introduces the field, the English term leads and the German one defines it („Spatial Biology“, die räumliche Biologie; „Spatial Omics“ (räumliche Omik)). Expert texts use the English term alone. The adjective "räumlich" stays for plain descriptions ("räumliche Daten", "räumlich variable Gene").
 - **Untranslated:**
   - gene and protein symbols
   - technology, product and tool names
@@ -60,16 +61,21 @@ The game is written in English and translated into French (France) and German (G
 
 ## Glossary
 
+The German mode names and the German entries on single-cell, spatial maps and the field names (spatial biology, spatial omics, spatial transcriptomics) come from the lead's review of the German translation on 2026-12-09. The French column of those rows still needs a French review.
+
 | English | French | German |
 |---|---|---|
 | Earthlings | Terriens | Erdlinge |
 | observation (a round) | observation | Beobachtung |
 | Daily observation | Observation du jour | Beobachtung des Tages |
 | Quick play | Partie rapide | Schnelles Spiel |
-| Education / Expert (modes) | Découverte / Expert | Entdecken / Expertise |
+| Education / Expert (modes) | Découverte / Expert | Entdecken / Experte |
 | common / uncommon / rare! (tiers) | courant / peu courant / rare ! | häufig / seltener / selten! |
-| spatial omics | omique spatiale | räumliche Omik (Expert: Spatial Omics) |
-| spatial transcriptomics | transcriptomique spatiale | räumliche Transkriptomik (Expert: Spatial Transcriptomics) |
+| spatial biology | biologie spatiale | first mention: „Spatial Biology“, die räumliche Biologie (Expert: Spatial Biology) |
+| spatial omics | omique spatiale | first mention: „Spatial Omics“ (räumliche Omik) (Expert: Spatial Omics; likewise Spatial Proteomics, Spatial Metabolomics) |
+| spatial transcriptomics | transcriptomique spatiale | first mention: „Spatial Transcriptomics“ (räumliche Transkriptomik) (Expert: Spatial Transcriptomics) |
+| single-cell | current texts: unicellulaire, cellule unique (to settle in the French review; labs also say "single-cell") | Single-Cell (Single-Cell-Auflösung, Single-Cell-Daten, Single-Cell-RNA-Sequenzierung / scRNA-seq), never "Einzelzell-"; everyday "einzelne Zellen" stays |
+| spatial map / mapping | current texts: carte, cartographie (to settle in the French review) | Kartierung, räumliche Kartierung, or rephrase ("räumliche Daten"); "Karte" only for a literal, picture-like map or an explicit metaphor (Expert: "räumliche Expressionskarte" is fine) |
 | citizen scientist | scientifique citoyen·ne | Bürgerforscher·in |
 | H&E stain | coloration HE (hématoxyline-éosine) | HE-Färbung (Hämatoxylin-Eosin) |
 | tissue section / slide | coupe de tissu / lame | Gewebeschnitt / Objektträger |

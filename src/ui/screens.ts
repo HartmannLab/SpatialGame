@@ -2,7 +2,7 @@
 import { sprite } from "../art/sprites";
 import { allRounds, ladder, roundsFor } from "../content";
 import type { RoundT } from "../content/schema";
-import { dailyNumber, dailyPick, dateKey, loadDaily, quickPick, saveDaily, type Mode } from "../game/daily";
+import { dailyNumber, dailyPick, dateKey, loadDaily, quickPick, recordDailyRun, saveDaily, type DailyRecord, type Mode } from "../game/daily";
 import { ladderIndex, resultTile, sessionFraction, type RoundResult } from "../game/scoring";
 import { LANGUAGES, LANGUAGE_NAMES, answerName, language, localNumber, lt, setLanguage, t } from "../i18n";
 import type { RoundOutcome } from "../rounds/common";
@@ -94,21 +94,8 @@ export function showTitle(): void {
   });
   const scene = h("div", { class: "title-scene", "aria-hidden": "true" }, ufo, sprite("earth", 6, "earth"));
   const reviewed = allRounds.filter((r) => r.status === "reviewed").length;
-  // Language: one pixel flag per offered language (release builds only offer reviewed translations).
-  const flags =
-    LANGUAGES.length > 1
-      ? h(
-          "div",
-          { class: "langs", role: "group", "aria-label": t("lang.choose") },
-          ...LANGUAGES.map((l) =>
-            h(
-              "button",
-              { class: `flag ${l === language() ? "on" : ""}`, type: "button", title: LANGUAGE_NAMES[l], "aria-label": LANGUAGE_NAMES[l], "aria-pressed": String(l === language()), onclick: () => (setLanguage(l), showTitle()) },
-              sprite(`flag-${l}`, 2),
-            ),
-          ),
-        )
-      : null;
+  // Language: the current flag; tapping it opens the offered languages (release builds only offer reviewed translations).
+  const flags = LANGUAGES.length > 1 ? languageMenu() : null;
   root.append(
     h("header", { class: "title title-main" }, h("h1", {}, t("title")), h("div", { class: "title-meta" }, h("span", { class: "working" }, t("version", { version: __APP_VERSION__ })), flags)),
     scene,
@@ -118,11 +105,8 @@ export function showTitle(): void {
       { class: "card menu" },
       h("div", { class: "segmented", role: "group" }, modeBtn("education"), modeBtn("expert")),
       h("p", { class: "mode-desc" }, t(`mode.${mode}.desc`)),
-      h(
-        "button",
-        { class: "btn primary big", type: "button", onclick: () => (daily ? showSummary(daily.results, "daily", false) : runSession("daily")) },
-        daily ? t("play.dailyDone") : t("play.daily"),
-      ),
+      h("button", { class: "btn primary big", type: "button", onclick: () => runSession("daily") }, daily ? t("play.dailyAgain") : t("play.daily")),
+      daily ? dailyBest(daily) : null,
       h("button", { class: "btn big", type: "button", onclick: () => runSession("quick") }, t("play.quick")),
       h("button", { class: "btn credits-btn", type: "button", onclick: () => showCredits(showTitle) }, t("play.credits")),
     ),
@@ -155,6 +139,56 @@ function sourcesEl(round: RoundT): HTMLElement {
 
 const isMulti = (r: RoundT) => r.type === "name" && r.multi;
 const pts = (points: number) => t("score.pts", { points });
+
+function languageMenu(): HTMLElement {
+  const current = language();
+  const menu = h(
+    "div",
+    { class: "lang-menu", role: "menu", "aria-label": t("lang.choose"), hidden: true },
+    ...LANGUAGES.map((l) =>
+      h(
+        "button",
+        { class: `lang-option ${l === current ? "on" : ""}`, type: "button", role: "menuitemradio", "aria-checked": String(l === current), onclick: () => (setLanguage(l), showTitle()) },
+        sprite(`flag-${l}`, 2),
+        h("span", {}, LANGUAGE_NAMES[l]),
+      ),
+    ),
+  );
+  const toggle = h(
+    "button",
+    { class: "flag on", type: "button", "aria-haspopup": "menu", "aria-expanded": "false", title: t("lang.current", { name: LANGUAGE_NAMES[current] }), "aria-label": t("lang.current", { name: LANGUAGE_NAMES[current] }) },
+    sprite(`flag-${current}`, 2),
+    h("span", { class: "caret", "aria-hidden": "true" }, "▾"),
+  );
+  const wrap = h("div", { class: "langs" }, toggle, menu);
+  const close = (e: Event) => {
+    if (!wrap.contains(e.target as Node)) setOpen(false);
+  };
+  const setOpen = (open: boolean) => {
+    menu.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    if (open) document.addEventListener("pointerdown", close);
+    else document.removeEventListener("pointerdown", close);
+  };
+  toggle.addEventListener("click", () => setOpen(Boolean(menu.hidden)));
+  return wrap;
+}
+
+/** Today's best Daily in this mode, with the number of attempts when there was more than one. */
+function dailyBest(daily: DailyRecord): HTMLElement {
+  const level = ladder.levels.find((l) => l.id === daily.levelId);
+  const points = daily.results.reduce((sum, r) => sum + r.points, 0);
+  const attempts = daily.attempts ?? 1;
+  return h(
+    "p",
+    { class: "daily-best" },
+    t("daily.best", { points: pts(points), level: level ? lt(level.name) : "" }),
+    attempts > 1 ? " " : "",
+    attempts > 1 ? h("span", { class: "nowrap" }, `(${t("daily.attempts", { n: attempts })})`) : "",
+    h("br", {}),
+    h("a", { href: "#", onclick: (e: Event) => (e.preventDefault(), showSummary(daily.results, "daily", false, daily.bestAttempt ?? 1)) }, t("daily.see")),
+  );
+}
 
 async function runSession(kind: Kind): Promise<void> {
   const pool = roundsFor(mode);
@@ -219,18 +253,22 @@ async function runSession(kind: Kind): Promise<void> {
     levelIdx = newIdx;
     await clicked(next);
   }
+  let attempt = 1;
   if (kind === "daily") {
     const fraction = sessionFraction(results);
-    saveDaily({ key: dateKey(), mode, results, fraction, levelId: levels[ladderIndex(fraction, levels.length)].id });
+    const record = recordDailyRun(loadDaily(dateKey(), mode), { key: dateKey(), mode, results, fraction, levelId: levels[ladderIndex(fraction, levels.length)].id });
+    saveDaily(record);
+    attempt = record.attempts ?? 1;
   }
-  await showSummary(results, kind, true);
+  await showSummary(results, kind, true, attempt);
 }
 
-function shareText(results: RoundResult[], kind: Kind): string {
+function shareText(results: RoundResult[], kind: Kind, attempt = 1): string {
   const level = ladder.levels[ladderIndex(sessionFraction(results), ladder.levels.length)];
+  // A replayed Daily says which attempt it was, so it is never passed off as a first try.
   const header =
     kind === "daily"
-      ? t("share.header", { n: dailyNumber(dateKey()), mode: t(`mode.${mode}`) })
+      ? `${t("share.header", { n: dailyNumber(dateKey()), mode: t(`mode.${mode}`) })}${attempt > 1 ? ` · ${t("share.attempt", { n: attempt })}` : ""}`
       : `👽 ${t("title")} · ${t("play.quick")} · ${t(`mode.${mode}`)}`;
   return [header, t("share.observed", { name: lt(level.name), size: localNumber(level.size_label) }), results.map(resultTile).join("")].join("\n");
 }
@@ -249,7 +287,7 @@ async function copy(text: string): Promise<boolean> {
   }
 }
 
-async function showSummary(results: RoundResult[], kind: Kind, animate: boolean): Promise<void> {
+async function showSummary(results: RoundResult[], kind: Kind, animate: boolean, attempt = 1): Promise<void> {
   const root = app();
   clear(root);
   window.scrollTo(0, 0);
@@ -277,7 +315,7 @@ async function showSummary(results: RoundResult[], kind: Kind, animate: boolean)
   heading.textContent = t("summary.observed", { name: lt(level.name) });
   const shareBtn = h("button", { class: "btn primary", type: "button" }, t("summary.share"));
   shareBtn.addEventListener("click", async () => {
-    if (await copy(shareText(results, kind))) shareBtn.textContent = t("summary.copied");
+    if (await copy(shareText(results, kind, attempt))) shareBtn.textContent = t("summary.copied");
   });
   root.append(
     mode === "education" ? say("noly", lt(level.fact), idx >= levels.length / 2 ? "wow" : "happy") : note(lt(level.fact)),
@@ -287,14 +325,14 @@ async function showSummary(results: RoundResult[], kind: Kind, animate: boolean)
       h("p", { class: "tiles" }, results.map(resultTile).join(" ")),
       h("p", { class: "legend-line muted" }, t("summary.legend")),
       h("p", { class: "total" }, pts(results.reduce((s, r) => s + r.points, 0))),
-      h("pre", { class: "share-preview" }, shareText(results, kind)),
+      h("pre", { class: "share-preview" }, shareText(results, kind, attempt)),
       shareBtn,
       kind === "daily" ? h("p", { class: "muted" }, t("summary.dailyDone")) : null,
     ),
     h(
       "div",
       { class: "actions" },
-      kind === "quick" ? h("button", { class: "btn big", type: "button", onclick: () => runSession("quick") }, t("summary.again")) : null,
+      h("button", { class: "btn big", type: "button", onclick: () => runSession(kind) }, kind === "daily" ? t("play.dailyAgain") : t("summary.again")),
       h("button", { class: "btn big secondary", type: "button", onclick: showTitle }, t("summary.home")),
     ),
     recap(results) ?? "",
@@ -339,9 +377,15 @@ function recap(results: RoundResult[]): HTMLElement | null {
       h(
         "li",
         { class: "recap-item" },
-        h("p", { class: "recap-head" }, h("span", { class: "recap-tile" }, resultTile(r)), h("strong", {}, lt(round.prompt)), h("span", { class: "recap-pts" }, `${r.points} / ${r.maxPoints}`)),
-        ...recapLines(round, r),
-        h("p", { class: "recap-note" }, revealSummary(round.reveal)),
+        // Folded by default: the question and score show; a tap opens what was found or missed and the take-home message.
+        h(
+          "details",
+          {},
+          h("summary", { class: "recap-head" }, h("span", { class: "recap-tile" }, resultTile(r)), h("strong", {}, lt(round.prompt)), h("span", { class: "recap-pts" }, `${r.points} / ${r.maxPoints}`)),
+          ...recapLines(round, r),
+          h("p", { class: "recap-note" }, revealSummary(round.reveal)),
+          sourcesEl(round),
+        ),
       ),
     ];
   });

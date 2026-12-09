@@ -85,11 +85,11 @@ candidates:
     note:
       en: "MALDI is a soft ionisation method: it ionises molecules and does not atomise tissue. Total element maps are the job of LA-ICP-MS (or SIMS)."
       fr: "Le MALDI est une méthode d'ionisation douce : il ionise des molécules et n'atomise pas le tissu. Les cartes de teneur élémentaire totale relèvent de la LA-ICP-MS (ou de la SIMS)."
-      de: "MALDI ist eine weiche Ionisierungsmethode: Sie ionisiert Moleküle und atomisiert das Gewebe nicht. Karten des Gesamtelementgehalts sind Sache von LA-ICP-MS (oder SIMS)."
+      de: "MALDI ist eine weiche Ionisierungsmethode: Sie ionisiert Moleküle und atomisiert das Gewebe nicht. Die Kartierung des Gesamtelementgehalts ist Sache von LA-ICP-MS (oder SIMS)."
 reveal:
   en: "MALDI imaging needs no stains and is untargeted: a laser desorbs molecules from a matrix-coated section, and each pixel gets a mass spectrum. It shines for lipids, metabolites, drugs, glycans and small proteins, and with isotope tracers it maps metabolic activity. It does not read nucleic-acid sequences, and total element maps need LA-ICP-MS."
   fr: "L'imagerie MALDI ne nécessite aucune coloration et n'est pas ciblée : un laser désorbe les molécules d'une coupe recouverte de matrice, et chaque pixel reçoit un spectre de masse. Elle excelle pour les lipides, les métabolites, les médicaments, les glycanes et les petites protéines, et avec des traceurs isotopiques elle cartographie l'activité métabolique. Elle ne lit pas les séquences d'acides nucléiques, et les cartes de teneur élémentaire totale demandent la LA-ICP-MS."
-  de: "MALDI-Imaging braucht keine Färbung und ist ungezielt: Ein Laser desorbiert Moleküle aus einem matrixbeschichteten Schnitt, und jedes Pixel erhält ein Massenspektrum. Stark ist es bei Lipiden, Metaboliten, Wirkstoffen, Glykanen und kleinen Proteinen, und mit Isotopen-Tracern kartiert es Stoffwechselaktivität. Nukleinsäuresequenzen liest es nicht, und Karten des Gesamtelementgehalts erfordern LA-ICP-MS."
+  de: "MALDI-Imaging braucht keine Färbung und ist ungezielt: Ein Laser desorbiert Moleküle aus einem matrixbeschichteten Schnitt, und jedes Pixel erhält ein Massenspektrum. Stark ist es bei Lipiden, Metaboliten, Wirkstoffen, Glykanen und kleinen Proteinen, und mit Isotopen-Tracern kartiert es Stoffwechselaktivität. Nukleinsäuresequenzen liest es nicht, und für die Kartierung des Gesamtelementgehalts braucht es LA-ICP-MS."
 sources:
   - kind: literature
     label: "Caprioli, Farmer & Gile (1997) Molecular imaging of biological samples: localization of peptides and proteins using MALDI-TOF MS. Anal Chem 69:4751-4760"
@@ -152,6 +152,7 @@ review:
     peptides); the elements note says MALDI is soft ionisation and does not atomise tissue,
     and names LA-ICP-MS. The label is now "Stable-isotope-labelled metabolites from tracers"
     (Louie et al. used deuterium, the others 13C). New DOIs checked on Crossref.
+    2026-12-09: German wording per the lead's review: "Karten des Gesamtelementgehalts" is now "Kartierung des Gesamtelementgehalts" (note and reveal; "Karte" only for literal maps).
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

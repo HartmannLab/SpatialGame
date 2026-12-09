@@ -41,7 +41,7 @@ candidates:
     note:
       en: "Conditional autoregressive deconvolution: borrows information from neighbouring spots, and can impute a refined map (Ma & Zhou 2022)."
       fr: "Déconvolution autorégressive conditionnelle : emprunte de l'information aux spots voisins et peut imputer une carte plus fine (Ma & Zhou 2022)."
-      de: "Bedingt autoregressive Dekonvolution: nutzt Information benachbarter Spots und kann eine verfeinerte Karte imputieren (Ma & Zhou 2022)."
+      de: "Bedingt autoregressive Dekonvolution: nutzt Information benachbarter Spots und kann die Zelltyp-Zusammensetzung in höherer Auflösung imputieren (Ma & Zhou 2022)."
   - id: tangram
     label: { en: "Tangram", fr: "Tangram", de: "Tangram" }
     valid: true
@@ -178,6 +178,7 @@ review:
     and MuSiC avoided as suggested (GraphST has a deconvolution mode; MuSiC is bulk
     deconvolution sometimes applied to spots). Tangram note shortened. New DOIs checked on
     Crossref.
+    2026-12-09: German wording per the lead's review: CARD note: "eine verfeinerte Karte" is now "die Zelltyp-Zusammensetzung in höherer Auflösung" ("Karte" only for literal maps).
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

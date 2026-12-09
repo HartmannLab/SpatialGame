@@ -19,7 +19,7 @@ candidates:
       fr: "Ce sont les signes de l'inflammation : les vaisseaux sanguins voisins s'élargissent et fuient un peu, ce qui amène plus de sang et plus de défenseurs sur place."
       de: "Zeichen einer Entzündung: Blutgefäße in der Nähe weiten sich und werden ein wenig undicht, so kommen mehr Blut und mehr Verteidiger an die Stelle."
   - id: white-cells-exit
-    label: { en: "White blood cells squeezing out of blood vessels", fr: "Des globules blancs qui se faufilent hors des vaisseaux", de: "Weiße Blutkörperchen zwängen sich aus den Gefäßen" }
+    label: { en: "White blood cells squeezing out of blood vessels (diapedesis)", fr: "Des globules blancs qui se faufilent hors des vaisseaux (diapédèse)", de: "Weiße Blutkörperchen zwängen sich aus den Gefäßen (Diapedese)" }
     valid: true
     tier: 1
     note:
@@ -27,21 +27,21 @@ candidates:
       fr: "Ils se glissent entre les cellules de la paroi du vaisseau pour atteindre l'écharde."
       de: "Sie schlüpfen zwischen den Zellen der Gefäßwand hindurch, um zum Splitter zu gelangen."
   - id: germ-eaters
-    label: { en: "Cells that swallow and digest bacteria", fr: "Des cellules qui avalent et digèrent les bactéries", de: "Zellen, die Bakterien verschlucken und verdauen" }
+    label: { en: "Cells that swallow and digest bacteria (phagocytes)", fr: "Des cellules qui avalent et digèrent les bactéries (phagocytes)", de: "Zellen, die Bakterien verschlucken und verdauen (Phagozyten)" }
     valid: true
     tier: 2
     note:
-      en: "Phagocytes such as neutrophils and macrophages gulp bacteria down and break them apart."
-      fr: "Des phagocytes comme les neutrophiles et les macrophages engloutissent les bactéries et les mettent en pièces."
-      de: "Fresszellen (Phagozyten) wie Neutrophile und Makrophagen verschlingen Bakterien und zerlegen sie."
+      en: "Neutrophils and macrophages, for example, gulp bacteria down and break them apart."
+      fr: "Les neutrophiles et les macrophages, par exemple, engloutissent les bactéries et les mettent en pièces."
+      de: "Fresszellen wie Neutrophile und Makrophagen verschlingen Bakterien und zerlegen sie."
   - id: alarm-signals
-    label: { en: "Chemical 'come here' signals", fr: "Des signaux chimiques « viens par ici »", de: "Chemische „Komm her“-Signale" }
+    label: { en: "Chemical 'come here' signals (chemokines)", fr: "Des signaux chimiques « viens par ici » (chimiokines)", de: "Chemische „Komm her“-Signale (Chemokine)" }
     valid: true
     tier: 2
     note:
-      en: "Cells at the scene release messengers (chemokines) that call more defenders from further away."
-      fr: "Les cellules sur place libèrent des messagers (les chimiokines) qui appellent d'autres défenseurs venus de plus loin."
-      de: "Zellen vor Ort setzen Botenstoffe (Chemokine) frei, die weitere Verteidiger von weiter weg herbeirufen."
+      en: "Cells at the scene release these messengers to call more defenders from further away."
+      fr: "Les cellules sur place libèrent ces messagers pour appeler d'autres défenseurs venus de plus loin."
+      de: "Zellen vor Ort setzen diese Botenstoffe frei, um weitere Verteidiger von weiter weg herbeizurufen."
   - id: antibodies
     label: { en: "Antibodies that stick to the bacteria", fr: "Des anticorps qui collent aux bactéries", de: "Antikörper, die an den Bakterien kleben" }
     valid: true
@@ -59,7 +59,7 @@ candidates:
       fr: "Le liquide du doigt s'écoule vers les ganglions lymphatiques, où les lymphocytes T et B rencontrent l'envahisseur et se préparent au combat. C'est pour ça qu'on peut « avoir des ganglions » quand on est malade."
       de: "Flüssigkeit aus dem Finger fließt zu den Lymphknoten, wo T- und B-Zellen auf den Eindringling treffen und sich auf den Kampf vorbereiten. Deshalb hat man manchmal „dicke Drüsen“, wenn man krank ist."
   - id: hole-punchers
-    label: { en: "Blood proteins that punch holes in bacteria", fr: "Des protéines du sang qui percent des trous dans les bactéries", de: "Bluteiweiße, die Löcher in Bakterien stanzen" }
+    label: { en: "Blood proteins that punch holes in bacteria (complement)", fr: "Des protéines du sang qui percent des trous dans les bactéries (complément)", de: "Bluteiweiße, die Löcher in Bakterien stanzen (Komplement)" }
     valid: true
     tier: 3
     note:
@@ -78,7 +78,7 @@ candidates:
     valid: false
     note: { en: "Bacteria don't listen. Lumma tried.", fr: "Les bactéries n'écoutent pas. Lumma a essayé.", de: "Bakterien hören nicht zu. Lumma hat es versucht." }
   - id: red-cells-eat
-    label: { en: "Red blood cells gobbling up the bacteria", fr: "Des globules rouges qui dévorent les bactéries", de: "Rote Blutkörperchen fressen die Bakterien auf" }
+    label: { en: "Red blood cells gobbling up the bacteria (phagocytosis)", fr: "Des globules rouges qui dévorent les bactéries (phagocytose)", de: "Rote Blutkörperchen fressen die Bakterien auf (Phagozytose)" }
     valid: false
     note:
       en: "Red blood cells carry oxygen. They have no nucleus and can't swallow anything."
@@ -101,7 +101,7 @@ reveal:
     text:
       en: "Where each defender sits matters, and spatial omics can map them. Vaccines train this same team before a germ ever shows up!"
       fr: "L'endroit où se trouve chaque défenseur compte, et l'omique spatiale peut les cartographier. Les vaccins entraînent cette même équipe avant même qu'un microbe se montre !"
-      de: "Wo jeder Verteidiger sitzt, ist wichtig, und die räumliche Omik kann sie kartieren. Impfungen trainieren genau dieses Team, bevor sich überhaupt ein Keim zeigt!"
+      de: "Wo jeder Verteidiger sitzt, ist wichtig, und „Spatial Omics“ (räumliche Omik) kann sie kartieren. Impfungen trainieren genau dieses Team, bevor sich überhaupt ein Keim zeigt!"
 sources:
   - kind: textbook
     label: "OpenStax Anatomy and Physiology 2e, section 21.2: Barrier defenses and the innate immune response (heat, redness, pain and swelling; phagocytes; chemokines attract cells from longer distances; complement membrane attack complex kills certain pathogens)"
@@ -140,6 +140,7 @@ review:
     a broad range of bacteria"); (4) the body makes antimicrobial peptides, so I avoided any decoy
     like "your own antibiotics". The NCBI InformedHealth page on inflammation (NBK279298) would be a
     good extra source but showed a browser check when I tried to open it.
+    2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1). Labels: diapedesis (OpenStax 18.4's term for leukocytes squeezing through the vessel wall), phagocytes, chemokines, complement (valid) and the decoy "Red blood cells gobbling up the bacteria (phagocytosis)", so a bracket does not mark validity. The phagocyte and chemokine notes no longer repeat the label's term. "Redness, warmth and swelling" stays plain (everyday words; the note says inflammation). German reveal introduces the field as „Spatial Omics“ (räumliche Omik).
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

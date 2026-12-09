@@ -114,7 +114,7 @@ reveal:
     text:
       en: "That's why doctors look at blood and tissue under microscopes to spot infections and sick cells. Spatial omics zooms further still, down to molecules, and keeps track of where each one sits."
       fr: "C’est pour ça que les médecins observent le sang et les tissus au microscope, pour repérer les infections et les cellules malades. L’omique spatiale zoome encore plus loin, jusqu’aux molécules, et retient où chacune se trouve."
-      de: "Deshalb untersuchen Ärztinnen und Ärzte Blut und Gewebe unter dem Mikroskop, um Infektionen und kranke Zellen zu finden. Räumliche Omik zoomt noch weiter hinein, bis zu den Molekülen, und merkt sich, wo jedes einzelne sitzt."
+      de: "Deshalb untersuchen Ärztinnen und Ärzte Blut und Gewebe unter dem Mikroskop, um Infektionen und kranke Zellen zu finden. „Spatial Omics“ (räumliche Omik) zoomt noch weiter hinein, bis zu den Molekülen, und merkt sich, wo jedes einzelne sitzt."
 sources:
   - kind: textbook
     label: "OpenStax Biology 2e, section 4.2: Prokaryotic cells, Figure 4.6 (relative sizes: the naked eye is used for things 100 µm and up; bacteria and mitochondria are about 1 µm; a flu virus is just under 100 nm; light microscopes from about 100 nm)"
@@ -193,6 +193,7 @@ review:
     uses the SEER figure only ("usually up to 2.5 cm"); (4) nits: "A typical bacterium", with the
     rare giants mentioned (Volland et al. 2022); ribosome note "An ordinary light microscope can't
     make one out"; reveal "the biggest human cell by volume". Tiers now: T1 3, T2 3, T3 1.
+    2026-12-09: German reveal introduces the field as „Spatial Omics“ (räumliche Omik) (lead's German review). No paraphrased terms needed brackets here (labels and notes already name them).
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

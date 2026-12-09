@@ -1,6 +1,6 @@
 # Game plan (living document)
 
-Status: **v0.6.1** (2026-12-07): 7 new "name as many" rounds on top of v0.6. Planning rounds 1–9 are answered (see `decisions.md`). The APK runs on Android. Audience rules are in `content-guidelines.md`, translation rules in `translation-guide.md`. Items marked _TBD_ are listed under Open questions.
+Status: **v0.7.0** (2026-12-09): replayable Daily with today's high score, language menu, folded recap, real terms in Education, German wording fixes. Planning rounds 1–10 are answered (see `decisions.md`). The APK runs on Android. Audience rules are in `content-guidelines.md`, translation rules in `translation-guide.md`. Items marked _TBD_ are listed under Open questions.
 
 ## Pitch
 
@@ -133,7 +133,7 @@ The data tool `tools/hpa_mito_round.py` (uv) regenerates the HPA mitochondrial-p
 ## Open questions
 
 - **Name:** "Spatial Visitors" is a working title. Alternatives: Lost in Spatial, Spatial Odyssey, Close Encounters of the Cellular Kind…
-- **Copyright holder:** the author personally, or the research centre if the lab becomes officially involved.
+- **Copyright holder:** Loan Vulliard and the Hartmann Lab (decided 2026-12-09). Points to check before the repository goes public are listed in `LICENSING.md`.
 - **Licence details:**
   - AGPL-3.0-or-later plus a commercial licence is decided.
   - Still open: the copyright holder's name, a contact for commercial licensing, a contributor licence agreement, and sign-off from the institute's tech transfer office.

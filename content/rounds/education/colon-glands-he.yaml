@@ -113,14 +113,14 @@ targets:
 reveal:
   - speaker: lumma
     text:
-      en: "Each ring is a crypt, a tiny tube in the gut lining. Its pale, bubbly cells make mucus, and stem cells at the bottom of each crypt renew the whole lining every few days."
-      fr: "Chaque anneau est une crypte, un minuscule tube dans la paroi de l'intestin. Ses cellules pâles, pleines de bulles, fabriquent le mucus, et des cellules souches au fond de chaque crypte renouvellent toute la paroi en quelques jours à peine."
-      de: "Jeder Ring ist eine Krypte, eine winzige Röhre in der Darmschleimhaut. Ihre blassen Zellen voller Bläschen machen Schleim, und Stammzellen am Boden jeder Krypte erneuern die ganze Schleimhaut alle paar Tage."
+      en: "Each ring is a crypt, a tiny tube in the gut lining. Its pale, bubbly cells (goblet cells) make mucus, and stem cells at the bottom of each crypt renew the whole lining every few days."
+      fr: "Chaque anneau est une crypte, un minuscule tube dans la paroi de l'intestin. Ses cellules pâles, pleines de bulles (les cellules caliciformes), fabriquent le mucus, et des cellules souches au fond de chaque crypte renouvellent toute la paroi en quelques jours à peine."
+      de: "Jeder Ring ist eine Krypte, eine winzige Röhre in der Darmschleimhaut. Ihre blassen Zellen voller Bläschen (Becherzellen) machen Schleim, und Stammzellen am Boden jeder Krypte erneuern die ganze Schleimhaut alle paar Tage."
   - speaker: noly
     text:
-      en: "And the dense purple crowd at the bottom left? Immune cells standing guard just under the lining, right next to all the microbes that live in your gut!"
-      fr: "Et la foule violette bien serrée en bas à gauche ? Des cellules immunitaires qui montent la garde juste sous la paroi, tout près de tous les microbes qui vivent dans ton intestin !"
-      de: "Und die dichte violette Menge unten links? Immunzellen, die direkt unter der Schleimhaut Wache halten, gleich neben all den Mikroben, die in deinem Darm leben!"
+      en: "And the dense purple crowd at the bottom left? Immune cells (a lymphoid aggregate) standing guard just under the lining, right next to all the microbes that live in your gut!"
+      fr: "Et la foule violette bien serrée en bas à gauche ? Des cellules immunitaires (un agrégat lymphoïde) qui montent la garde juste sous la paroi, tout près de tous les microbes qui vivent dans ton intestin !"
+      de: "Und die dichte violette Menge unten links? Immunzellen (ein lymphoides Aggregat), die direkt unter der Schleimhaut Wache halten, gleich neben all den Mikroben, die in deinem Darm leben!"
 sources:
   - kind: website
     label: "Mikael Häggström, \"Histology of subepithelial lymphoid aggregate of the colon\" (H&E), CC0, Wikimedia Commons file page"
@@ -153,6 +153,7 @@ review:
     the intestinal epithelium); immune aggregates in the colon wall next to the microbiota (Mowat and Agace 2014).
     DOIs checked in Crossref on 2026-12-05. Game copy at 640 px rather than 800 to stay under 80 KB (the spot canvas
     is 600 px).
+    2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): reveal "pale, bubbly cells (goblet cells)" and "Immune cells (a lymphoid aggregate)" (the image's own title on Commons).
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

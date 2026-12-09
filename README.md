@@ -11,6 +11,8 @@ Rounds come in three types:
 
 It plays on phones and needs no server or account.
 
+![How Spatial Visitors is made: ideas from the lab, Claude as managing agent, the game engine, and two audiences (Education for outreach, Expert for exchange in the field), with expert reviewers and citizen testers closing the feedback loop](docs/img/overview.png)
+
 Status: early prototype. All content is a **draft** and not yet reviewed.
 
 ## Play a build (testers)
@@ -43,6 +45,7 @@ For a shared review sheet, run `npm run review-sheet` and import `review/review-
 - Planning: [docs/plan.md](docs/plan.md) and [docs/decisions.md](docs/decisions.md).
 - Rounds are YAML files in `content/rounds/`. Their format is defined in `src/content/schema.ts`.
 - `npm run check` runs the type check, tests and build.
+- The overview figure above is drawn by `src/dev/overview.ts`. To update it, edit the texts there, run `npm run dev`, open `/overview.html` at 1600×900 and save a 2× screenshot (browser dev tools, device scale factor 2) as `docs/img/overview.png`.
 
 ## Licence
 

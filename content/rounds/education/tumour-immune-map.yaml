@@ -40,31 +40,31 @@ candidates:
     valid: true
     tier: 2
     note:
-      en: "In some tumours, immune cells gather around the border but can't get in. Maps show exactly where they stop."
-      fr: "Dans certaines tumeurs, les cellules immunitaires se massent autour de la bordure sans pouvoir entrer. Les cartes montrent exactement où elles s’arrêtent."
-      de: "In manchen Tumoren sammeln sich Immunzellen am Rand, kommen aber nicht hinein. Karten zeigen genau, wo sie haltmachen."
+      en: "In some tumours, immune cells gather around the border but can't get in ('immune-excluded' tumours). Maps show exactly where they stop."
+      fr: "Dans certaines tumeurs, les cellules immunitaires se massent autour de la bordure sans pouvoir entrer (tumeurs « immuno-exclues »). Les cartes montrent exactement où elles s’arrêtent."
+      de: "In manchen Tumoren sammeln sich Immunzellen am Rand, kommen aber nicht hinein („immunexkludierte“ Tumoren). Die räumliche Kartierung zeigt genau, wo sie haltmachen."
   - id: tcells-colon
     label:
-      en: "Lots of T cells in a colon tumour: often a good sign"
-      fr: "Beaucoup de lymphocytes T dans une tumeur du côlon : souvent bon signe"
-      de: "Viele T-Zellen in einem Dickdarmtumor: oft ein gutes Zeichen"
+      en: "Lots of T cells in a colon tumour: often a better outlook for the patient"
+      fr: "Beaucoup de lymphocytes T dans une tumeur du côlon : souvent un meilleur pronostic"
+      de: "Viele T-Zellen in einem Dickdarmtumor: oft eine bessere Prognose"
     valid: true
     tier: 2
     note:
-      en: "In colon cancer, many T cells in the tumour and at its edge are linked to a lower chance of the cancer coming back."
-      fr: "Dans le cancer du côlon, beaucoup de lymphocytes T dans la tumeur et à sa bordure sont associés à un risque plus faible que le cancer revienne."
-      de: "Bei Dickdarmkrebs gehen viele T-Zellen im Tumor und an seinem Rand mit einer geringeren Wahrscheinlichkeit einher, dass der Krebs zurückkommt."
+      en: "In colon cancer, many T cells in the tumour and at its edge are linked to a lower chance of the cancer coming back (recurrence)."
+      fr: "Dans le cancer du côlon, beaucoup de lymphocytes T dans la tumeur et à sa bordure sont associés à un risque plus faible que le cancer revienne (récidive)."
+      de: "Bei Dickdarmkrebs gehen viele T-Zellen im Tumor und an seinem Rand mit einer geringeren Wahrscheinlichkeit einher, dass der Krebs zurückkommt (Rezidiv)."
   - id: immunotherapy
     label:
-      en: "Some medicines help immune cells attack cancer"
-      fr: "Certains médicaments aident les cellules immunitaires à attaquer le cancer"
-      de: "Manche Medikamente helfen Immunzellen, Krebs anzugreifen"
+      en: "Some medicines help immune cells attack cancer (immunotherapy)"
+      fr: "Certains médicaments aident les cellules immunitaires à attaquer le cancer (immunothérapie)"
+      de: "Manche Medikamente helfen Immunzellen, Krebs anzugreifen (Immuntherapie)"
     valid: true
     tier: 2
     note:
-      en: "That's immunotherapy. It helps some people a lot, and maps like these help researchers learn why it works for some and not others."
-      fr: "C’est l’immunothérapie. Elle aide beaucoup certaines personnes, et des cartes comme celles-ci aident les scientifiques à comprendre pourquoi elle marche chez certains et pas chez d’autres."
-      de: "Das ist die Immuntherapie. Sie hilft manchen Menschen sehr, und solche Karten helfen Forschenden zu verstehen, warum sie bei manchen wirkt und bei anderen nicht."
+      en: "It helps some people a lot, and maps like these help researchers learn why it works for some and not others."
+      fr: "Elle aide beaucoup certaines personnes, et des cartes comme celles-ci aident les scientifiques à comprendre pourquoi elle marche chez certains et pas chez d’autres."
+      de: "Sie hilft manchen Menschen sehr, und solche Kartierungen helfen Forschenden zu verstehen, warum sie bei manchen wirkt und bei anderen nicht."
   - id: helping-grow
     label:
       en: "Some immune cells in a tumour end up helping it grow"
@@ -85,7 +85,7 @@ candidates:
     note:
       en: "Cells can't read, so no queues! But they do gather in patterns that maps can reveal."
       fr: "Les cellules ne savent pas lire, donc pas de file d’attente ! Mais elles se rassemblent bel et bien selon des motifs que les cartes peuvent révéler."
-      de: "Zellen können nicht lesen, also keine Warteschlangen! Aber sie sammeln sich tatsächlich in Mustern, die Karten sichtbar machen können."
+      de: "Zellen können nicht lesen, also keine Warteschlangen! Aber sie sammeln sich tatsächlich in Mustern, die eine räumliche Kartierung sichtbar machen kann."
   - id: weekends-off
     label:
       en: "Immune cells take the weekends off"
@@ -115,12 +115,12 @@ candidates:
     note:
       en: "Far from it: they can crowd in, gather at the edge or be almost absent, and there are many kinds (T cells, B cells, macrophages...). That's why maps matter!"
       fr: "Loin de là : elles peuvent s’entasser, se masser au bord ou être presque absentes, et il en existe de nombreux types (lymphocytes T, lymphocytes B, macrophages…). Voilà pourquoi les cartes comptent !"
-      de: "Ganz und gar nicht: Sie können sich drängen, am Rand sammeln oder fast fehlen, und es gibt viele Arten (T-Zellen, B-Zellen, Makrophagen und mehr). Darum sind Karten so wichtig!"
+      de: "Ganz und gar nicht: Sie können sich drängen, am Rand sammeln oder fast fehlen, und es gibt viele Arten (T-Zellen, B-Zellen, Makrophagen und mehr). Darum ist die räumliche Kartierung so wichtig!"
   - id: never-hide
     label:
-      en: "Cancer cells can never hide from the immune system"
-      fr: "Les cellules cancéreuses ne peuvent jamais se cacher du système immunitaire"
-      de: "Krebszellen können sich nie vor dem Immunsystem verstecken"
+      en: "Cancer cells can never hide from the immune system (immune evasion)"
+      fr: "Les cellules cancéreuses ne peuvent jamais se cacher du système immunitaire (échappement immunitaire)"
+      de: "Krebszellen können sich nie vor dem Immunsystem verstecken (Immunevasion)"
     valid: false
     note:
       en: "They can: some cancer cells hide from immune cells. Immunotherapy helps the immune system see through some of these tricks."
@@ -131,12 +131,12 @@ reveal:
     text:
       en: "Hot, cold or stuck at the edge: a tumour's immune map tells a story that a simple cell count would miss!"
       fr: "Tumeur chaude, froide, ou défenseurs bloqués au bord : la carte immunitaire d’une tumeur raconte une histoire qu’un simple comptage de cellules raterait !"
-      de: "Heiß, kalt oder am Rand ausgebremst: Die Immunkarte eines Tumors erzählt eine Geschichte, die eine bloße Zellzählung übersehen würde!"
+      de: "Heiß, kalt oder am Rand ausgebremst: Die räumliche Kartierung der Immunzellen eines Tumors erzählt eine Geschichte, die eine bloße Zellzählung übersehen würde!"
   - speaker: lumma
     text:
       en: "Researchers use these maps to understand why immunotherapy helps some people more than others, and how to help more of them."
       fr: "Les scientifiques utilisent ces cartes pour comprendre pourquoi l’immunothérapie aide certaines personnes plus que d’autres, et comment en aider davantage."
-      de: "Forschende nutzen diese Karten, um zu verstehen, warum die Immuntherapie manchen Menschen mehr hilft als anderen, und wie sie noch mehr Menschen helfen kann."
+      de: "Forschende nutzen solche Kartierungen, um zu verstehen, warum die Immuntherapie manchen Menschen mehr hilft als anderen, und wie sie noch mehr Menschen helfen kann."
 sources:
   - kind: website
     label: "National Cancer Institute: What is cancer? (tumour microenvironment: immune cells, fibroblasts, molecules and blood vessels; cancer cells hide from the immune system, and some convince immune cells to protect the tumour instead of attacking it). Updated 2026-08-28"
@@ -210,6 +210,7 @@ review:
     tumour are all one kind" became "Immune cells spread out evenly in tumours" (false: inflamed,
     excluded and desert patterns, Chen & Mellman 2017; the note also keeps the "many kinds" point).
     The "only" and "never" decoys stay. 11 candidates: 6 valid (T1 2, T2 3, T3 1), 5 decoys.
+    2026-12-09: per the lead's review of v0.6.1, the label "Lots of T cells in a colon tumour: often a good sign" did not say a good sign of what: now "often a better outlook for the patient" (FR "souvent un meilleur pronostic", DE "oft eine bessere Prognose"); point (1) above still applies. Real terms in brackets (new Education rule): "coming back (recurrence)", label "(immunotherapy)" (the note no longer opens with "That's immunotherapy"), the decoy "Cancer cells can never hide from the immune system (immune evasion)" so brackets do not mark true statements, and "can't get in ('immune-excluded' tumours)", matching the hot and cold notes. German: "Karte(n)" and "Immunkarte" are now "(räumliche) Kartierung" (lead's review). No other unclear good/bad-sign phrasing in Education rounds.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

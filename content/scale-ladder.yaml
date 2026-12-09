@@ -3,6 +3,7 @@
 # name.en must read naturally after "Today I observed ...".
 # name.fr must read naturally after "Aujourd'hui, j'ai observé ..."; name.de is nominative, shown after "Heute beobachtet: ...".
 # fr/de drafted by Claude (2026-12-06); their review status is in content/translations.yaml.
+# 2026-12-09: German antibody fact reworded per the lead's review ("Spatial Proteomics" first, the German term in brackets).
 # Reviewer flags: "a city" (10 km) is an order-of-magnitude example, not a measured value;
 # the hepatocyte size uses a histology atlas (20-30 µm) plus a rat volume from BioNumbers;
 # the ribosome is set to ~25 nm although BioNumbers' generic value is ~30 nm.
@@ -213,7 +214,7 @@ levels:
     fact:
       en: "A Y-shaped molecule that grabs one specific target. Spatial proteomics uses them as tiny flags."
       fr: "Une molécule en forme de Y qui attrape une cible bien précise. La protéomique spatiale s'en sert comme de petits drapeaux."
-      de: "Ein Y-förmiges Molekül, das ein ganz bestimmtes Ziel packt. Die räumliche Proteomik nutzt Antikörper als winzige Fähnchen."
+      de: "Ein Y-förmiges Molekül, das ein ganz bestimmtes Ziel packt. „Spatial Proteomics“ (räumliche Proteomik) nutzt Antikörper als winzige Fähnchen."
     sources:
       - kind: literature
         label: "Nicholson (2016) The immune system. Essays Biochem 60:275-301 (IgG crystal structure ~10 nm from bottom to top)"

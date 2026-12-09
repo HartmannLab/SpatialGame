@@ -12,9 +12,9 @@ prompt:
   fr: "De vraies tranches de gros intestin (côlon), colorées en rose et violet (coloration HE). Quelles images montrent un cancer ?"
   de: "Echte Scheiben vom Dickdarm (Kolon), rosa und lila gefärbt (HE-Färbung). Welche Bilder zeigen Krebs?"
 prompt_note:
-  en: "Tip: healthy colon lining has tidy, evenly spaced tube-shaped glands (round rings when cut across), dotted with pale, bubbly mucus cells."
-  fr: "Astuce : la paroi saine du côlon a des glandes en forme de tube, bien rangées et régulièrement espacées (des anneaux ronds quand elles sont coupées en travers), parsemées de cellules à mucus pâles pleines de bulles."
-  de: "Tipp: Gesunde Dickdarmschleimhaut hat ordentliche, gleichmäßig verteilte röhrenförmige Drüsen (runde Ringe, wenn sie quer geschnitten sind), durchsetzt mit blassen, blasigen Schleimzellen."
+  en: "Tip: healthy colon lining has tidy, evenly spaced tube-shaped glands (round rings when cut across), dotted with pale, bubbly mucus cells (goblet cells)."
+  fr: "Astuce : la paroi saine du côlon a des glandes en forme de tube, bien rangées et régulièrement espacées (des anneaux ronds quand elles sont coupées en travers), parsemées de cellules à mucus pâles pleines de bulles (cellules caliciformes)."
+  de: "Tipp: Gesunde Dickdarmschleimhaut hat ordentliche, gleichmäßig verteilte röhrenförmige Drüsen (runde Ringe, wenn sie quer geschnitten sind), durchsetzt mit blassen, blasigen Schleimzellen (Becherzellen)."
 candidates:
   # --- valid: colorectal adenocarcinoma ---
   - id: tumour-fat
@@ -158,9 +158,9 @@ reveal:
       de: "Gesunde Dickdarmdrüsen stehen in Reih und Glied wie Reagenzgläser, voller blasser Becherzellen, die Schleim bilden."
   - speaker: noly
     text:
-      en: "Cancer glands lose that order: crowded, oddly shaped, with dark nuclei, and they push into places they don't belong, like muscle and fat!"
-      fr: "Les glandes cancéreuses perdent cet ordre : entassées, de forme bizarre, avec des noyaux sombres, et elles s’enfoncent là où elles n’ont rien à faire, comme dans le muscle et la graisse !"
-      de: "Krebsdrüsen verlieren diese Ordnung: gedrängt, seltsam geformt, mit dunklen Zellkernen, und sie dringen dorthin vor, wo sie nicht hingehören, etwa in Muskel und Fett!"
+      en: "Cancer glands lose that order: crowded, oddly shaped, with dark nuclei, and they push into places they don't belong (invasion), like muscle and fat!"
+      fr: "Les glandes cancéreuses perdent cet ordre : entassées, de forme bizarre, avec des noyaux sombres, et elles s’enfoncent là où elles n’ont rien à faire (invasion), comme dans le muscle et la graisse !"
+      de: "Krebsdrüsen verlieren diese Ordnung: gedrängt, seltsam geformt, mit dunklen Zellkernen, und sie dringen dorthin vor, wo sie nicht hingehören (Invasion), etwa in Muskel und Fett!"
 sources:
   - kind: website
     label: "CoRus13, \"Colorectal adenocarcinoma - pT3, high mag.1\" (own work, CC BY-SA 4.0), Wikimedia Commons"
@@ -214,6 +214,7 @@ review:
     the tip (no pale mucus cells, crowded dark nuclei), so it stays within a BSc-level player C.
     No fun decoy is possible in an all-image round without new images (content/images was out of
     scope for this audit). Reveal unchanged (already disease-focused).
+    2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): tip "mucus cells (goblet cells)", reveal "push into places they don't belong (invasion)".
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

@@ -108,7 +108,7 @@ candidates:
 reveal:
   en: "Tissue architecture is the original spatial biology. Stem cells live in niches that hold and instruct them (crypt base, hair follicle bulge, under the muscle basal lamina, next to marrow vessels), and immune tissues split tasks by place (germinal centre dark and light zones, thymic cortex and medulla, granulomas walling off mycobacteria). These textbook structures make good positive controls for any new spatial method."
   fr: "L'architecture tissulaire est la biologie spatiale originelle. Les cellules souches vivent dans des niches qui les retiennent et les instruisent (fond des cryptes, bulge du follicule pileux, sous la lame basale du muscle, près des vaisseaux de la moelle), et les tissus immunitaires se répartissent les tâches selon le lieu (zones sombre et claire du centre germinatif, cortex et médullaire du thymus, granulomes qui emmurent les mycobactéries). Ces structures de manuel font de bons contrôles positifs pour toute nouvelle méthode spatiale."
-  de: "Gewebearchitektur ist die Urform der räumlichen Biologie. Stammzellen leben in Nischen, die sie halten und steuern (Kryptengrund, Bulge des Haarfollikels, unter der Basallamina der Muskelfaser, an Gefäßen des Knochenmarks), und Immungewebe verteilen Aufgaben nach Ort (dunkle und helle Zone des Keimzentrums, Thymusrinde und -mark, Granulome, die Mykobakterien abschotten). Diese Lehrbuchstrukturen eignen sich gut als Positivkontrollen für jede neue räumliche Methode."
+  de: "Gewebearchitektur ist die Urform der Spatial Biology. Stammzellen leben in Nischen, die sie halten und steuern (Kryptengrund, Bulge des Haarfollikels, unter der Basallamina der Muskelfaser, an Gefäßen des Knochenmarks), und Immungewebe verteilen Aufgaben nach Ort (dunkle und helle Zone des Keimzentrums, Thymusrinde und -mark, Granulome, die Mykobakterien abschotten). Diese Lehrbuchstrukturen eignen sich gut als Positivkontrollen für jede neue räumliche Methode."
 sources:
   - kind: literature
     label: "Sato T et al. (2011) Paneth cells constitute the niche for Lgr5 stem cells in intestinal crypts. Nature 469:415-418"
@@ -186,6 +186,7 @@ review:
     2017 for perivascular HSCs and Watanabe 2005 for Hassall's corpuscles (DOIs checked on Crossref);
     OpenStax kidney and duodenum statements checked on 2026-12-05. Typical experts are now more likely
     to bust on a histology decoy, so expected scores drop to roughly 35-50%.
+    2026-12-09: German wording per the lead's review: reveal: "räumliche Biologie" is now "Spatial Biology" (Expert texts use the English field name).
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

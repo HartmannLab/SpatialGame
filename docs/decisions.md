@@ -267,3 +267,14 @@ Append-only. Each entry gives a date, the decision, and why. If a decision chang
   - disease ambassadors 8 s (full names, fewer people)
   - skin diseases and eponymous cell types keep 5 s
 - **Disease ambassadors** includes people from outside the English-speaking world, and counts injuries (Christopher Reeve, Phineas Gage) as "medical conditions".
+
+## 2026-12-09: Round 10: feedback on v0.6.1 (v0.7.0)
+
+- **Language menu:** the title screen shows only the current language's flag. Tapping it opens a small menu with every offered language (flag and name).
+- **Recap:** each round in the end-of-game recap is folded: its tile, question and points show, and a tap opens the details (found, missed, take-home message). Its sources fold open separately, as on the reveal screen.
+- **Daily replays (user's choice):** the Daily can be played more than once a day. The same 7 rounds come back, so the title screen shows **today's high score** per mode (points and the zoom level), and says how many attempts it took when there was more than one. Shared Daily results name the attempt when it wasn't the first ("attempt 3"), so a replayed score is never passed off as a first try. Opening the result from the title screen shows the best attempt.
+- **Real terms in Education (user's choice: in brackets):** when Education text paraphrases a scientific term, it also names the term in brackets, e.g. "Copying the gene into RNA (transcription)". Decoys that paraphrase something get their term too, so brackets never give validity away. Rule in `content-guidelines.md`. `gene-to-protein` is reworded so its scope is clearly the whole path from gene to protein, not only translation.
+- **German wording** (from the lead's review): the field is introduced as „Spatial Biology“, die räumliche Biologie; "Single-Cell" instead of "Einzelzell-" compounds; "Kartierung" rather than "Karte" for the method; the Expert mode is "Experte" (was "Expertise"). Glossary in `translation-guide.md`.
+- **Credits:** Mathilde J. Friedrich joins the reviewers. A new "Citizen testers" category shows an invitation line until names are added (user's choice).
+- **Copyright holders:** Loan Vulliard and the Hartmann Lab (the lab contributes and pays for the Claude subscription). Replaces the open point from round 6. What still needs checking before the repository goes public is listed in `LICENSING.md`.
+- **Version:** 0.7.0, because the Daily rules and the title screen flow change.

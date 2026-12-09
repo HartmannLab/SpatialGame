@@ -90,7 +90,7 @@ answers:
     note:
       en: "Sequencing-based, whole-transcriptome spatial solution with a large capture area, launched in June 2026."
       fr: "Solution spatiale fondée sur le séquençage, couvrant tout le transcriptome, avec une grande zone de capture, lancée en juin 2026."
-      de: "Sequenzierbasierte räumliche Lösung für das gesamte Transkriptom mit großer Capture Area, eingeführt im Juni 2026."
+      de: "Sequenzierbasierte Spatial-Lösung für das gesamte Transkriptom mit großer Capture Area, eingeführt im Juni 2026."
   - canonical: "RNAscope"
     aliases: ["RNAscope HiPlex", "BaseScope"]
     tier: 2
@@ -140,7 +140,7 @@ answers:
   - canonical: "G4X"
     aliases: ["Singular G4X", "G4X Spatial Sequencer"]
     tier: 3
-    note: { en: "Spatial sequencer: in situ RNA and protein, plus a fluorescent H&E.", fr: "Séquenceur spatial : ARN et protéines in situ, plus une HE fluorescente.", de: "Räumlicher Sequenzierer: RNA und Protein in situ, dazu eine fluoreszente HE-Färbung." }
+    note: { en: "Spatial sequencer: in situ RNA and protein, plus a fluorescent H&E.", fr: "Séquenceur spatial : ARN et protéines in situ, plus une HE fluorescente.", de: "Spatial-Sequenzierer: RNA und Protein in situ, dazu eine fluoreszente HE-Färbung." }
   - canonical: "GenePS"
     aliases: ["Gene Positioning System"]
     tier: 3
@@ -156,7 +156,7 @@ answers:
   - canonical: "timsTOF fleX"
     aliases: ["timsTOF fleX MALDI-2"]
     tier: 3
-    note: { en: "MALDI imaging mass spectrometer: spatial metabolomics, lipidomics and more.", fr: "Spectromètre de masse pour l'imagerie MALDI : métabolomique spatiale, lipidomique et plus encore.", de: "MALDI-Imaging-Massenspektrometer: räumliche Metabolomik, Lipidomik und mehr." }
+    note: { en: "MALDI imaging mass spectrometer: spatial metabolomics, lipidomics and more.", fr: "Spectromètre de masse pour l'imagerie MALDI : métabolomique spatiale, lipidomique et plus encore.", de: "MALDI-Imaging-Massenspektrometer: Spatial Metabolomics, Lipidomics und mehr." }
   - canonical: "rapifleX"
     aliases: ["rapifleX MALDI Tissuetyper", "rapiflex Tissuetyper"]
     tier: 3
@@ -188,7 +188,7 @@ answers:
     note:
       en: "Antibodies carrying photocleavable mass tags, read by MALDI imaging: targeted spatial proteomics on a mass spectrometer."
       fr: "Anticorps portant des étiquettes de masse photoclivables, lus par imagerie MALDI : protéomique spatiale ciblée sur un spectromètre de masse."
-      de: "Antikörper mit photospaltbaren Massentags, ausgelesen per MALDI-Imaging: gezielte räumliche Proteomik auf einem Massenspektrometer."
+      de: "Antikörper mit photospaltbaren Massentags, ausgelesen per MALDI-Imaging: gezielte Spatial Proteomics auf einem Massenspektrometer."
   - canonical: "Pyxa"
     aliases: []
     tier: 3
@@ -245,7 +245,7 @@ wrong:
 reveal:
   en: "Commercial spatial technologies multiply fast, and their names change with new versions (CODEX became PhenoCycler, Vectra Polaris became PhenoImager). Low-plex assays count here too, as long as they are sold as spatial products. The rarest answers are niche imagers and kits, mass spectrometry imaging instruments and the newest 3D platforms."
   fr: "Les technologies spatiales commerciales se multiplient vite, et leurs noms changent avec les nouvelles versions (CODEX est devenu PhenoCycler, Vectra Polaris est devenu PhenoImager). Les tests faiblement multiplexés comptent aussi, du moment qu'ils sont vendus comme produits spatiaux. Les réponses les plus rares sont les imageurs et kits de niche, les instruments d'imagerie par spectrométrie de masse et les toutes dernières plateformes 3D."
-  de: "Kommerzielle räumliche Technologien vermehren sich schnell, und ihre Namen ändern sich mit neuen Versionen (aus CODEX wurde PhenoCycler, aus Vectra Polaris wurde PhenoImager). Low-Plex-Assays zählen hier auch, solange sie als räumliche Produkte verkauft werden. Die seltensten Antworten sind Nischen-Imager und -Kits, Geräte für bildgebende Massenspektrometrie und die neuesten 3D-Plattformen."
+  de: "Kommerzielle Spatial-Omics-Technologien vermehren sich schnell, und ihre Namen ändern sich mit neuen Versionen (aus CODEX wurde PhenoCycler, aus Vectra Polaris wurde PhenoImager). Low-Plex-Assays zählen hier auch, solange sie als Spatial-Produkte verkauft werden. Die seltensten Antworten sind Nischen-Imager und -Kits, Geräte für bildgebende Massenspektrometrie und die neuesten 3D-Plattformen."
 sources:
   - kind: website
     label: "Atera launch announcement (press release, 2026-04-18)"
@@ -383,6 +383,7 @@ review:
     6K, GeoMx WTA, MIBIscope 3.0, CellScape XR, StrataMap Spatial Transcriptome, Illumina
     Spatial Solution. Notes: Atera now just "announced in April 2026"; CyTOF hint "named after
     Helios's father"; MALDI imaging hint "name one".
+    2026-12-09: German wording per the lead's review: field and product terms now in English, as German labs say them: Spatial Proteomics, Spatial Metabolomics/Lipidomics, Spatial-Omics-Technologien and Spatial-Produkte (reveal, as in the prompt), Spatial-Lösung, Spatial-Sequenzierer (were "räumliche ..."). The German local names of the wrong answer "Spatial transcriptomics" stay, so typed German forms still match.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

@@ -102,7 +102,7 @@ candidates:
 reveal:
   en: "Spatial QC borrows the single-cell basics (counts, detected genes, mitochondrial fraction, rare genes), adds off-tissue spots for arrays, and adds decoding quality, negative controls and segmentation sanity checks for imaging. Thresholds should be tissue-aware, since low counts or high mitochondrial fractions can be real biology in some regions."
   fr: "Le contrôle qualité spatial reprend les bases du single-cell (comptages, gènes détectés, fraction mitochondriale, gènes rares), y ajoute les spots hors tissu pour les arrays, et la qualité de décodage, les contrôles négatifs et des vérifications de cohérence de la segmentation pour l'imagerie. Les seuils doivent tenir compte du tissu, car peu de comptages ou une forte fraction mitochondriale peuvent refléter une vraie biologie dans certaines régions."
-  de: "Räumliche QC übernimmt die Single-Cell-Grundlagen (Counts, detektierte Gene, mitochondrialer Anteil, seltene Gene), ergänzt für Arrays die Spots außerhalb des Gewebes und für Imaging Decodierqualität, Negativkontrollen und Plausibilitätsprüfungen der Segmentierung. Schwellenwerte sollten gewebeabhängig sein, da wenige Counts oder hohe mitochondriale Anteile in manchen Regionen echte Biologie sein können."
+  de: "Spatial-QC übernimmt die Single-Cell-Grundlagen (Counts, detektierte Gene, mitochondrialer Anteil, seltene Gene), ergänzt für Arrays die Spots außerhalb des Gewebes und für Imaging Decodierqualität, Negativkontrollen und Plausibilitätsprüfungen der Segmentierung. Schwellenwerte sollten gewebeabhängig sein, da wenige Counts oder hohe mitochondriale Anteile in manchen Regionen echte Biologie sein können."
 sources:
   - kind: literature
     label: "Luecken & Theis (2019) Current best practices in single-cell RNA-seq analysis: a tutorial. Mol Syst Biol 15:e8746"
@@ -166,6 +166,7 @@ review:
     counts per area at 3 MADs); this resolves my earlier doubt about area filters. Rare-genes
     note softened to "mostly add noise". Now 12 candidates: 8 valid, 4 decoys.
     2026-12-06: labels reworded so every candidate starts with "Drop" or "Flag"; the decoys used other verbs ("Remove", "Discard", "Use"), which gave them away (spotted while translating).
+    2026-12-09: German wording per the lead's review: reveal: "Räumliche QC" is now "Spatial-QC", as in mito-genome-genes.
 
 translations:
   fr: { status: draft, translated_by: Claude }

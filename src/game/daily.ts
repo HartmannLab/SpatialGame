@@ -48,9 +48,24 @@ export function quickPick<T>(pool: readonly T[], isMulti: (r: T) => boolean = ne
 export interface DailyRecord {
   key: string;
   mode: Mode;
+  /** The best attempt of the day (highest share of points; the earlier one on a tie). */
   results: RoundResult[];
   fraction: number;
   levelId: string;
+  /** How many times the Daily was played that day (records saved before v0.7 count as 1). */
+  attempts?: number;
+  /** Which attempt the best result came from (1 = first try). */
+  bestAttempt?: number;
+}
+
+/** One finished Daily run, before it is merged into the day's record. */
+export type DailyRun = Omit<DailyRecord, "attempts" | "bestAttempt">;
+
+/** Adds a finished run to the day's record: counts the attempt and keeps the best result. */
+export function recordDailyRun(prev: DailyRecord | null, run: DailyRun): DailyRecord {
+  const attempts = (prev ? (prev.attempts ?? 1) : 0) + 1;
+  if (prev && prev.fraction >= run.fraction) return { ...prev, attempts, bestAttempt: prev.bestAttempt ?? 1 };
+  return { ...run, attempts, bestAttempt: attempts };
 }
 
 const storageKey = (key: string, mode: Mode) => `labgame:daily:${key}:${mode}`;

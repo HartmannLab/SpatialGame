@@ -14,9 +14,9 @@ candidates:
     valid: true
     tier: 1
     note:
-      en: "Every cell is wrapped in a thin, oily skin, only two molecules thick."
-      fr: "Chaque cellule est emballée dans une fine peau huileuse, épaisse de seulement deux molécules."
-      de: "Jede Zelle ist in eine dünne, ölige Haut gehüllt, nur zwei Moleküle dick."
+      en: "Every cell is wrapped in a thin, oily skin (a lipid bilayer), only two molecules thick."
+      fr: "Chaque cellule est emballée dans une fine peau huileuse (une bicouche lipidique), épaisse de seulement deux molécules."
+      de: "Jede Zelle ist in eine dünne, ölige Haut (eine Lipiddoppelschicht) gehüllt, nur zwei Moleküle dick."
   - id: nucleus
     label: { en: "A nucleus", fr: "Un noyau", de: "Ein Zellkern" }
     valid: true
@@ -38,9 +38,9 @@ candidates:
     valid: true
     tier: 2
     note:
-      en: "Power stations that turn food into usable energy. They even carry their own small genome."
-      fr: "Des centrales électriques qui transforment la nourriture en énergie utilisable. Elles ont même leur propre petit génome."
-      de: "Kraftwerke, die Nahrung in nutzbare Energie umwandeln. Sie haben sogar ihr eigenes kleines Genom."
+      en: "Power stations that turn food into usable energy (ATP). They even carry their own small genome."
+      fr: "Des centrales électriques qui transforment la nourriture en énergie utilisable (l'ATP). Elles ont même leur propre petit génome."
+      de: "Kraftwerke, die Nahrung in nutzbare Energie (ATP) umwandeln. Sie haben sogar ihr eigenes kleines Genom."
   - id: mrna
     label: { en: "mRNAs", fr: "Des ARN messagers", de: "mRNAs" }
     valid: true
@@ -48,7 +48,7 @@ candidates:
     note:
       en: "Working copies of genes. Spatial transcriptomics maps where each one sits in a tissue."
       fr: "Des copies de travail des gènes. La transcriptomique spatiale cartographie l'endroit où chacune se trouve dans un tissu."
-      de: "Arbeitskopien von Genen. Die räumliche Transkriptomik kartiert, wo jede davon in einem Gewebe sitzt."
+      de: "Arbeitskopien von Genen. „Spatial Transcriptomics“ (räumliche Transkriptomik) kartiert, wo jede davon in einem Gewebe sitzt."
   - id: metabolites
     label: { en: "Metabolites", fr: "Des métabolites", de: "Metaboliten" }
     valid: true
@@ -141,6 +141,7 @@ review:
     user's fun decoys. Decoy mix now: 2 fun (docking station, tiny brain), 1 for player A
     (sulfuric acid), 3 for player B (starch, chlorophyll, cell wall). Check: three of the six
     decoys are now plant-related; swap one if that pattern feels too guessable.
+    2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): membrane note "oily skin (a lipid bilayer)", mitochondria note "usable energy (ATP)". German mRNA note introduces the field as „Spatial Transcriptomics“ (räumliche Transkriptomik) (lead's German review). Labels unchanged, still 2 columns.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

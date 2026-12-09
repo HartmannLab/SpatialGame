@@ -23,25 +23,25 @@ candidates:
     valid: true
     tier: 1
     note:
-      en: "The virus infects the airways and can reach the tiny air sacs deep in the lungs."
-      fr: "Le virus infecte les voies respiratoires et peut atteindre les minuscules sacs d'air tout au fond des poumons."
+      en: "The virus infects the airways and can reach the tiny air sacs (alveoli) deep in the lungs."
+      fr: "Le virus infecte les voies respiratoires et peut atteindre les minuscules sacs d'air (les alvéoles) tout au fond des poumons."
       de: "Das Virus infiziert die Atemwege und kann die winzigen Lungenbläschen tief in der Lunge erreichen."
   - id: heart-attack-heart
     label: { en: "Heart attack: heart", fr: "Crise cardiaque : cœur", de: "Herzinfarkt: Herz" }
     valid: true
     tier: 1
     note:
-      en: "A blocked blood vessel cuts off oxygen to part of the heart muscle. Quick treatment limits the damage."
-      fr: "Un vaisseau sanguin bouché coupe l'arrivée d'oxygène à une partie du muscle du cœur. Un traitement rapide limite les dégâts."
-      de: "Ein verstopftes Blutgefäß schneidet einen Teil des Herzmuskels vom Sauerstoff ab. Schnelle Behandlung begrenzt den Schaden."
+      en: "A blocked heart artery (coronary artery) cuts off oxygen to part of the heart muscle. Quick treatment limits the damage."
+      fr: "Une artère du cœur bouchée (artère coronaire) coupe l'arrivée d'oxygène à une partie du muscle du cœur. Un traitement rapide limite les dégâts."
+      de: "Ein verstopftes Herzkranzgefäß schneidet einen Teil des Herzmuskels vom Sauerstoff ab. Schnelle Behandlung begrenzt den Schaden."
   - id: t1d-pancreas
     label: { en: "Type 1 diabetes: pancreas", fr: "Diabète de type 1 : pancréas", de: "Typ-1-Diabetes: Bauchspeicheldrüse" }
     valid: true
     tier: 2
     note:
-      en: "The immune system destroys the insulin-making cells, which sit in tiny clusters (islets) in the pancreas."
-      fr: "Le système immunitaire détruit les cellules qui fabriquent l'insuline, regroupées en minuscules amas (les îlots) dans le pancréas."
-      de: "Das Immunsystem zerstört die insulinbildenden Zellen, die in winzigen Grüppchen (Inseln) in der Bauchspeicheldrüse sitzen."
+      en: "The immune system destroys the insulin-making cells (beta cells), which sit in tiny clusters (islets) in the pancreas."
+      fr: "Le système immunitaire détruit les cellules qui fabriquent l'insuline (les cellules bêta), regroupées en minuscules amas (les îlots) dans le pancréas."
+      de: "Das Immunsystem zerstört die insulinbildenden Zellen (Betazellen), die in winzigen Grüppchen (Inseln) in der Bauchspeicheldrüse sitzen."
   - id: tb-lungs
     label: { en: "Tuberculosis: lungs", fr: "Tuberculose : poumons", de: "Tuberkulose: Lunge" }
     valid: true
@@ -91,9 +91,9 @@ candidates:
     label: { en: "Meningitis: stomach", fr: "Méningite : estomac", de: "Meningitis: Magen" }
     valid: false
     note:
-      en: "Meningitis inflames the thin layers that wrap the brain and spinal cord. The stomach isn't involved."
-      fr: "La méningite enflamme les fines couches qui enveloppent le cerveau et la moelle épinière. L'estomac n'a rien à voir là-dedans."
-      de: "Eine Meningitis entzündet die dünnen Häute, die Gehirn und Rückenmark umhüllen. Der Magen ist nicht beteiligt."
+      en: "Meningitis inflames the thin layers (meninges) that wrap the brain and spinal cord. The stomach isn't involved."
+      fr: "La méningite enflamme les fines couches (les méninges) qui enveloppent le cerveau et la moelle épinière. L'estomac n'a rien à voir là-dedans."
+      de: "Eine Meningitis entzündet die dünnen Häute (Meningen), die Gehirn und Rückenmark umhüllen. Der Magen ist nicht beteiligt."
   - id: osteoporosis-blood
     label: { en: "Osteoporosis: blood", fr: "Ostéoporose : sang", de: "Osteoporose: Blut" }
     valid: false
@@ -106,7 +106,7 @@ reveal:
     text:
       en: "The organ in each right pair has been mapped cell by cell with spatial omics, to see which cells change in the disease, and where."
       fr: "L'organe de chaque bonne paire a été cartographié cellule par cellule grâce à l'omique spatiale, pour voir quelles cellules changent avec la maladie, et où."
-      de: "Das Organ jedes richtigen Paars wurde mit räumlicher Omik Zelle für Zelle kartiert, um zu sehen, welche Zellen sich bei der Krankheit verändern, und wo."
+      de: "Das Organ jedes richtigen Paars wurde mit „Spatial Omics“ (räumlicher Omik) Zelle für Zelle kartiert, um zu sehen, welche Zellen sich bei der Krankheit verändern, und wo."
   - speaker: noly
     text:
       en: "Earthlings are so robust, yet so many things can go wrong! Knowing where a disease does its damage helps researchers look for new ways to treat it."
@@ -215,6 +215,7 @@ review:
     attacks" (plainer than "where it does most of its damage", same meaning), and the reveal says
     "the organ in each right pair has been mapped", so it no longer seems to cover the decoy
     organs. Now 7 valid, 5 decoys (2 fun for A, 3 for B), 12 candidates.
+    2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): "air sacs (alveoli)", "blocked heart artery (coronary artery)" (German: Herzkranzgefäß, the standard word), "insulin-making cells (beta cells)", decoy note "thin layers (meninges)". German reveal introduces the field as „Spatial Omics“ (räumliche Omik). Labels unchanged.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

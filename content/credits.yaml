@@ -1,9 +1,13 @@
 # Shown on the credits screen (main menu). Reviewers named in round files (review.reviewed_by) are added automatically.
 design:
   - "Loan Vulliard (labs of Felix Hartmann and Julio Saez-Rodriguez)"
-reviewers: []
+reviewers:
+  - "Mathilde J. Friedrich"
 translation: []
+# Citizen testers: people outside the lab who play-test builds. Until names are added, the credits show an invitation.
+citizen_testers: []
 inspired_by:
   - "Krillion"
   - "CyteSeeing"
 implemented_with: "Claude Code"
+copyright: "© 2026 Loan Vulliard and the Hartmann Lab"

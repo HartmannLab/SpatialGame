@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PALETTE, TEXT_SPRITES } from "../src/art/sprites";
-import { composeSession, dailyPick, dateKey, quickPick } from "../src/game/daily";
+import { composeSession, dailyPick, dateKey, quickPick, recordDailyRun } from "../src/game/daily";
 import { matchAnswer, normalizeAnswer } from "../src/game/match";
 import { ladderIndex, multiPar, resultTile, scoreName, scoreNameMulti, scorePick, scoreSpot, sessionFraction } from "../src/game/scoring";
 import { hitTarget, pointInPolygon } from "../src/images/geometry";
@@ -126,6 +126,23 @@ describe("daily selection", () => {
   });
   it("formats local dates", () => {
     expect(dateKey(new Date(2026, 0, 5))).toBe("2026-01-05");
+  });
+});
+
+describe("daily replays", () => {
+  const run = (fraction: number) => ({ key: "2026-12-09", mode: "expert" as const, results: [], fraction, levelId: `l${fraction}` });
+  it("counts attempts and keeps the best one", () => {
+    const first = recordDailyRun(null, run(0.4));
+    expect(first).toMatchObject({ attempts: 1, bestAttempt: 1, fraction: 0.4 });
+    const second = recordDailyRun(first, run(0.7));
+    expect(second).toMatchObject({ attempts: 2, bestAttempt: 2, fraction: 0.7, levelId: "l0.7" });
+    const third = recordDailyRun(second, run(0.5));
+    expect(third).toMatchObject({ attempts: 3, bestAttempt: 2, fraction: 0.7 });
+    expect(recordDailyRun(third, run(0.7))).toMatchObject({ attempts: 4, bestAttempt: 2 }); // a tie keeps the earlier attempt
+  });
+  it("reads records saved before replays as one attempt", () => {
+    const old = { ...run(0.6) };
+    expect(recordDailyRun(old, run(0.3))).toMatchObject({ attempts: 2, bestAttempt: 1, fraction: 0.6 });
   });
 });
 

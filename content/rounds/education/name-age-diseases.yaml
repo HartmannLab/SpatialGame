@@ -371,9 +371,9 @@ wrong:
   - text: "chickenpox"
     aliases: ["chicken pox", "varicella"]
     note:
-      en: "Chickenpox mostly affects children. But its virus can wake up decades later as shingles, which does count!"
-      fr: "La varicelle touche surtout les enfants. Mais son virus peut se réveiller des dizaines d’années plus tard sous forme de zona, et ça, ça compte !"
-      de: "Windpocken treffen vor allem Kinder. Ihr Virus kann aber Jahrzehnte später als Gürtelrose wieder aufwachen, und die zählt!"
+      en: "Chickenpox mostly affects children. But its virus can wake up (reactivation) decades later as shingles, which does count!"
+      fr: "La varicelle touche surtout les enfants. Mais son virus peut se réveiller (réactivation) des dizaines d’années plus tard sous forme de zona, et ça, ça compte !"
+      de: "Windpocken treffen vor allem Kinder. Ihr Virus kann aber Jahrzehnte später als Gürtelrose wieder aufwachen (Reaktivierung), und die zählt!"
     names:
       fr: ["Varicelle"]
       de: ["Windpocken", "Varizellen"]
@@ -726,6 +726,7 @@ review:
     added; misspellings alzhiemers/alzeimers; atherosclerosis moved to tier 2; prompt reordered;
     reveal says "whose cases climb steeply". French and German translations and local names added
     (draft).
+    2026-12-09: real term named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): chickenpox wrong-answer note "wake up (reactivation)". Answers unchanged.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

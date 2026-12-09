@@ -8,7 +8,6 @@
   "mode.education.desc": "New to spatial omics? Start here.",
   "mode.expert.desc": "For people who know their Visium from their Xenium.",
   "play.daily": "Daily observation",
-  "play.dailyDone": "See today's observation",
   "play.quick": "Quick play",
   "play.intro": "watch the intro",
   "round.counter": "Observation {i} / {n}",
@@ -51,7 +50,7 @@
   "summary.copied": "Copied!",
   "summary.again": "Play again",
   "summary.home": "Home",
-  "summary.dailyDone": "Come back tomorrow for a new observation.",
+  "summary.dailyDone": "Play it again to beat your score, or come back tomorrow for a new observation.",
   "summary.legend": "🧬 great · 🔬 good · 🫁 a start · 🌍 missed · 💥 bust",
   "share.header": "👽 Spatial Visitors · Daily #{n} · {mode}",
   "share.observed": "🔬 I observed {name} ({size})",
@@ -96,5 +95,13 @@
   "credits.source": "source {n}",
   "punct.colon": ": ",
   "credits.adapted": "adapted",
-  "credits.fontList": "Pixelify Sans and Nunito (SIL Open Font License 1.1)"
+  "credits.fontList": "Pixelify Sans and Nunito (SIL Open Font License 1.1)",
+  "play.dailyAgain": "Play the Daily again",
+  "daily.best": "Today's high score: {points} · {level}",
+  "daily.attempts": "{n} attempts",
+  "daily.see": "See best result",
+  "share.attempt": "attempt {n}",
+  "lang.current": "Language: {name}",
+  "credits.testers": "Citizen testers",
+  "credits.testersInvite": "Your name could be here: ask us for a test build!"
 }

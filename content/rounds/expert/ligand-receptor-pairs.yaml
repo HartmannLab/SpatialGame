@@ -105,7 +105,7 @@ candidates:
 reveal:
   en: "Ligand–receptor inference (CellPhoneDB, CellChat and the like) is only as good as its curated pairs. The well-known axes in tissue maps include checkpoints (PD-L1–PD-1, CD80/86–CD28), homing chemokines (CXCL12–CXCR4, CCL19/21–CCR7, CXCL13–CXCR5) and myeloid signals (CD47–SIRPα, MIF–CD74, SPP1–CD44). Look-alike names do not imply binding."
   fr: "L'inférence ligand–récepteur (CellPhoneDB, CellChat, etc.) ne vaut que ce que valent ses paires curées. Parmi les axes bien connus des cartes tissulaires : les checkpoints (PD-L1–PD-1, CD80/86–CD28), les chimiokines de homing (CXCL12–CXCR4, CCL19/21–CCR7, CXCL13–CXCR5) et les signaux myéloïdes (CD47–SIRPα, MIF–CD74, SPP1–CD44). Des noms qui se ressemblent n'impliquent pas une liaison."
-  de: "Ligand-Rezeptor-Inferenz (CellPhoneDB, CellChat und Co.) ist nur so gut wie ihre kuratierten Paare. Zu den bekannten Achsen in Gewebekarten gehören Checkpoints (PD-L1–PD-1, CD80/86–CD28), Homing-Chemokine (CXCL12–CXCR4, CCL19/21–CCR7, CXCL13–CXCR5) und myeloische Signale (CD47–SIRPα, MIF–CD74, SPP1–CD44). Ähnliche Namen bedeuten keine Bindung."
+  de: "Ligand-Rezeptor-Inferenz (CellPhoneDB, CellChat und Co.) ist nur so gut wie ihre kuratierten Paare. Zu den bekannten Achsen in räumlichen Gewebedaten gehören Checkpoints (PD-L1–PD-1, CD80/86–CD28), Homing-Chemokine (CXCL12–CXCR4, CCL19/21–CCR7, CXCL13–CXCR5) und myeloische Signale (CD47–SIRPα, MIF–CD74, SPP1–CD44). Ähnliche Namen bedeuten keine Bindung."
 sources:
   - kind: literature
     label: "Freeman et al. (2000) Engagement of the PD-1 immunoinhibitory receptor by a novel B7 family member leads to negative regulation of lymphocyte activation. J Exp Med 192:1027-1034"
@@ -181,6 +181,7 @@ review:
     2003) from signalling (CD74 with CD44, Shi et al. 2006, added to sources and checked on
     Crossref). CD86–CD28 moved to tier 2 (nit: co-stimulation is textbook immunology but less
     present in spatial papers than PD-L1–PD-1 or CXCL12–CXCR4). Tiers now 2×1, 4×2, 2×3.
+    2026-12-09: German wording per the lead's review: reveal: "Gewebekarten" is now "räumliche Gewebedaten" ("Karte" only for literal maps).
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

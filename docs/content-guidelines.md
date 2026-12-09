@@ -29,6 +29,15 @@ What that means for each round:
   - No unexplained jargon in prompts.
   - A candidate label may carry a short plain-language gloss, but only if the gloss doesn't reveal whether the candidate is valid.
   - If a whole round depends on B- or C-level words (e.g. eosinophils, basophils), rethink the round rather than gloss every label.
+- **Real terms in brackets** (2026-12-09): when Education text paraphrases a scientific term, it also names the real term in brackets, so nobody has to guess what is meant.
+  - This applies to prompts, prompt notes, pick labels, answer notes and reveal lines, in every language, each with its own standard term.
+  - Examples:
+    - "Copying the gene into RNA (transcription)": FR "(transcription)", DE "(Transkription)".
+    - "a web of tiny vessels (capillaries)"; "the tiny air sacs (alveoli)", but German needs no bracket there, because "Lungenbläschen" is itself the standard term.
+    - Decoys too: in a round about the nucleus, "Building most of the cell's proteins (translation)" is a decoy. Decoys that paraphrase something get their term wherever one exists, so a bracket never signals a valid answer.
+  - Only where a real term exists and the plain words stand in for it. No brackets for everyday words (blood, germs, redness, outlook) or for descriptions of what something looks like.
+  - Once per round: don't double up when the same text already names the term, and a later text in the round (a note, the reveal) may use the plain words once the prompt or a label has named it.
+  - A term can push a label over 34 characters; the round then uses one column, which is fine.
 - **Reveals:** a two-line Lumma/Noly dialogue that explains *why*, in everyday words, and where possible links to health or disease.
 - **Images:** the prompt explains what the picture is and what to look for. Player A should understand what is being asked.
 

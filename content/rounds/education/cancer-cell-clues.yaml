@@ -19,13 +19,13 @@ candidates:
       fr: "Les cellules saines ne se divisent que lorsqu'elles en reçoivent le signal, et s'arrêtent quand on le leur dit. Les cellules cancéreuses ignorent ces signaux."
       de: "Gesunde Zellen teilen sich nur, wenn sie das Signal dazu bekommen, und hören auf, wenn man es ihnen sagt. Krebszellen ignorieren diese Signale."
   - id: invade
-    label: { en: "They push into places they don't belong", fr: "Elles s'incrustent là où elles n'ont rien à faire", de: "Sie dringen ein, wo sie nicht hingehören" }
+    label: { en: "They push into places they don't belong (invasion)", fr: "Elles s'incrustent là où elles n'ont rien à faire (invasion)", de: "Sie dringen ein, wo sie nicht hingehören (Invasion)" }
     valid: true
     tier: 1
     note:
-      en: "Cancer cells can invade nearby tissue and spread, while most healthy cells stay put."
-      fr: "Les cellules cancéreuses peuvent envahir les tissus voisins et se propager, alors que la plupart des cellules saines restent à leur place."
-      de: "Krebszellen können in benachbartes Gewebe eindringen und sich ausbreiten, während die meisten gesunden Zellen an ihrem Platz bleiben."
+      en: "Cancer cells can invade nearby tissue and spread to other parts of the body (metastasis), while most healthy cells stay put."
+      fr: "Les cellules cancéreuses peuvent envahir les tissus voisins et se propager à d'autres parties du corps (métastases), alors que la plupart des cellules saines restent à leur place."
+      de: "Krebszellen können in benachbartes Gewebe eindringen und sich im Körper ausbreiten (Metastasierung), während die meisten gesunden Zellen an ihrem Platz bleiben."
   - id: messy-nuclei
     label: { en: "Big, dark, oddly shaped nuclei", fr: "Des noyaux gros, foncés et de forme bizarre", de: "Große, dunkle, seltsam geformte Zellkerne" }
     valid: true
@@ -43,7 +43,7 @@ candidates:
       fr: "Les cellules saines d'un même type se ressemblent. Dans beaucoup de cancers, elles ont toutes les tailles et toutes les formes, et sont rangées en désordre."
       de: "Gesunde Zellen einer Sorte sehen gleich aus. Bei vielen Krebsarten gibt es sie in allen Größen und Formen, ungeordnet durcheinander."
   - id: new-vessels
-    label: { en: "They make new blood vessels grow towards them", fr: "Elles font pousser de nouveaux vaisseaux sanguins vers elles", de: "Sie lassen neue Blutgefäße zu sich wachsen" }
+    label: { en: "They make new blood vessels grow towards them (angiogenesis)", fr: "Elles font pousser de nouveaux vaisseaux sanguins vers elles (angiogenèse)", de: "Sie lassen neue Blutgefäße zu sich wachsen (Angiogenese)" }
     valid: true
     tier: 2
     note:
@@ -51,15 +51,15 @@ candidates:
       fr: "Les tumeurs envoient des signaux chimiques qui font pousser de nouveaux vaisseaux sanguins pour les nourrir. Certains médicaments contre le cancer bloquent cela."
       de: "Tumoren senden chemische Signale aus, die neue Blutgefäße wachsen lassen, und diese versorgen sie dann. Manche Krebsmedikamente blockieren das."
   - id: hide-immune
-    label: { en: "They hide from the immune system", fr: "Elles se cachent du système immunitaire", de: "Sie verstecken sich vor dem Immunsystem" }
+    label: { en: "They hide from the immune system (immune evasion)", fr: "Elles se cachent du système immunitaire (échappement immunitaire)", de: "Sie verstecken sich vor dem Immunsystem (Immunevasion)" }
     valid: true
     tier: 3
     note:
-      en: "The immune system normally removes faulty cells. Cancer cells find tricks to hide, and some newer medicines help the immune system spot them again."
-      fr: "Normalement, le système immunitaire élimine les cellules défectueuses. Les cellules cancéreuses trouvent des astuces pour se cacher, et certains médicaments récents aident le système immunitaire à les repérer de nouveau."
-      de: "Normalerweise beseitigt das Immunsystem fehlerhafte Zellen. Krebszellen finden Tricks, um sich zu verstecken, und einige neuere Medikamente helfen dem Immunsystem, sie wieder zu erkennen."
+      en: "The immune system normally removes faulty cells. Cancer cells find tricks to hide, and some newer medicines (immunotherapy) help the immune system spot them again."
+      fr: "Normalement, le système immunitaire élimine les cellules défectueuses. Les cellules cancéreuses trouvent des astuces pour se cacher, et certains médicaments récents (l'immunothérapie) aident le système immunitaire à les repérer de nouveau."
+      de: "Normalerweise beseitigt das Immunsystem fehlerhafte Zellen. Krebszellen finden Tricks, um sich zu verstecken, und einige neuere Medikamente (Immuntherapie) helfen dem Immunsystem, sie wieder zu erkennen."
   - id: chromosomes
-    label: { en: "The wrong number of chromosomes", fr: "Un nombre anormal de chromosomes", de: "Die falsche Anzahl an Chromosomen" }
+    label: { en: "The wrong number of chromosomes (aneuploidy)", fr: "Un nombre anormal de chromosomes (aneuploïdie)", de: "Die falsche Anzahl an Chromosomen (Aneuploidie)" }
     valid: true
     tier: 3
     note:
@@ -84,9 +84,9 @@ candidates:
     label: { en: "One neat row of look-alike cells", fr: "Une rangée bien nette de cellules toutes pareilles", de: "Eine ordentliche Reihe gleich aussehender Zellen" }
     valid: false
     note:
-      en: "That's what healthy lining tissue looks like: tidy rows of matching cells."
-      fr: "C'est à ça que ressemble un tissu de revêtement en bonne santé : des rangées bien ordonnées de cellules assorties."
-      de: "So sieht gesundes Deckgewebe aus: ordentliche Reihen gleicher Zellen."
+      en: "That's what healthy lining tissue (epithelium) looks like: tidy rows of matching cells."
+      fr: "C'est à ça que ressemble un tissu de revêtement (épithélium) en bonne santé : des rangées bien ordonnées de cellules assorties."
+      de: "So sieht gesundes Deckgewebe (Epithel) aus: ordentliche Reihen gleicher Zellen."
   - id: small-pale-nuclei
     label: { en: "Small, pale nuclei that all look the same", fr: "De petits noyaux pâles, tous pareils", de: "Kleine, blasse Zellkerne, die alle gleich aussehen" }
     valid: false
@@ -96,9 +96,9 @@ candidates:
       de: "So ruhig sehen gesunde Zellen aus. Die Kerne von Krebszellen sind meist größer, dunkler und unterschiedlicher."
   - id: stop-when-touching
     label:
-      en: "They stop growing when they touch their neighbours"
-      fr: "Elles arrêtent de pousser quand elles touchent leurs voisines"
-      de: "Sie hören auf zu wachsen, wenn sie ihre Nachbarn berühren"
+      en: "They stop growing when they touch their neighbours (contact inhibition)"
+      fr: "Elles arrêtent de pousser quand elles touchent leurs voisines (inhibition de contact)"
+      de: "Sie hören auf zu wachsen, wenn sie ihre Nachbarn berühren (Kontakthemmung)"
     valid: false
     note:
       en: "That's what healthy cells do. Cancer cells lose this good manner and keep piling up."
@@ -107,9 +107,9 @@ candidates:
 reveal:
   - speaker: lumma
     text:
-      en: "Pathologists spot many of these clues in tissue slices. Spatial omics adds a map of which genes are switched on in each cell, right where it sits."
-      fr: "Les pathologistes repèrent beaucoup de ces indices dans des coupes de tissu. L'omique spatiale y ajoute une carte des gènes allumés dans chaque cellule, là où elle se trouve."
-      de: "In der Pathologie erkennt man viele dieser Hinweise in Gewebeschnitten. Die räumliche Omik fügt eine Karte hinzu, welche Gene in jeder Zelle eingeschaltet sind, genau dort, wo sie sitzt."
+      en: "Pathologists spot many of these clues in tissue slices. Spatial omics adds a map of which genes are switched on (expressed) in each cell, right where it sits."
+      fr: "Les pathologistes repèrent beaucoup de ces indices dans des coupes de tissu. L'omique spatiale y ajoute une carte des gènes allumés (exprimés) dans chaque cellule, là où elle se trouve."
+      de: "In der Pathologie erkennt man viele dieser Hinweise in Gewebeschnitten. „Spatial Omics“ (räumliche Omik) kartiert zusätzlich, welche Gene in jeder Zelle eingeschaltet (exprimiert) sind, genau dort, wo sie sitzt."
   - speaker: noly
     text:
       en: "And cancer found early is often easier to treat, so these clues really matter. Go, Earthling detectives!"
@@ -157,6 +157,7 @@ review:
     not advice to any player, but reviewers may prefer to drop it; (3) "some newer medicines help
     the immune system spot them again" paraphrases NCI ("some treatments help the immune system
     better detect and kill cancer cells"). Tone kept curious and hopeful; nothing graphic.
+    2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1). Labels: invasion, angiogenesis, immune evasion, aneuploidy (valid) and contact inhibition (decoy, so brackets do not mark valid answers; 4 of 7 valid and 1 of 5 decoys now carry a term). Notes: "spread to other parts of the body (metastasis)", "newer medicines (immunotherapy)", "lining tissue (epithelium)". Reveal: "switched on (expressed)"; German reveal now "„Spatial Omics“ (räumliche Omik) kartiert zusätzlich ..." instead of "fügt eine Karte hinzu" (lead's German review: Kartierung, not Karte, for the method).
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

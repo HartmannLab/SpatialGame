@@ -11,9 +11,9 @@ prompt:
   fr: "Les pathologistes, des médecins qui étudient les tissus au microscope, traquent les cellules qui ont l’air anormales. Cette vraie tranche de gros intestin (côlon), colorée en rose et violet (coloration HE), montre côte à côte une paroi interne saine et un cancer. Touche le cancer."
   de: "In der Pathologie untersuchen Ärztinnen und Ärzte Gewebe unter dem Mikroskop und suchen nach Zellen, die nicht richtig aussehen. Diese echte Scheibe vom Dickdarm (Kolon), rosa und lila gefärbt (HE-Färbung), zeigt gesunde Schleimhaut und einen Krebs nebeneinander. Tippe auf den Krebs."
 prompt_note:
-  en: "Tip: each purple dot is a cell's nucleus. Healthy lining here is tidy, with neat ring-shaped glands full of pale, bubbly cells. Cancer looks crowded, darker and messy."
-  fr: "Astuce : chaque point violet est le noyau d’une cellule. Ici, la paroi saine est bien rangée, avec de jolies glandes en forme d’anneau remplies de cellules pâles pleines de bulles. Le cancer a l’air entassé, plus sombre et en désordre."
-  de: "Tipp: Jeder lila Punkt ist ein Zellkern. Gesunde Schleimhaut ist hier ordentlich, mit sauberen ringförmigen Drüsen voller blasser, blasiger Zellen. Krebs sieht gedrängt, dunkler und unordentlich aus."
+  en: "Tip: each purple dot is a cell's nucleus. Healthy lining here is tidy, with neat ring-shaped glands full of pale, bubbly cells (goblet cells). Cancer looks crowded, darker and messy."
+  fr: "Astuce : chaque point violet est le noyau d’une cellule. Ici, la paroi saine est bien rangée, avec de jolies glandes en forme d’anneau remplies de cellules pâles pleines de bulles (cellules caliciformes). Le cancer a l’air entassé, plus sombre et en désordre."
+  de: "Tipp: Jeder lila Punkt ist ein Zellkern. Gesunde Schleimhaut ist hier ordentlich, mit sauberen ringförmigen Drüsen voller blasser, blasiger Zellen (Becherzellen). Krebs sieht gedrängt, dunkler und unordentlich aus."
 image:
   src: spot-tumour/colorectal-adenocarcinoma-nephron.jpg
   alt:
@@ -75,6 +75,7 @@ review:
     synthetic tumour edge; in this image I could not say confidently which dark cells are tumour-associated, so
     Noly's line now uses the goblet cells (healthy side) instead. Game copy at 640 px rather than 800: dense H&E
     texture compresses poorly, and the spot canvas is 600 px.
+    2026-12-09: real term named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): tip "pale, bubbly cells (goblet cells)".
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

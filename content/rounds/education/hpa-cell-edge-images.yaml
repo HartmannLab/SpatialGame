@@ -48,9 +48,9 @@ candidates:
     valid: true
     tier: 1
     note:
-      en: "Beta-catenin helps neighbouring cells hold on to each other at their edges, so the borders between cells light up (HPA: plasma membrane and cell junctions, A-431 skin cancer cells)."
-      fr: "La bêta-caténine aide les cellules voisines à s'accrocher les unes aux autres par leurs bords : les frontières entre cellules s'illuminent (HPA : membrane plasmique et jonctions cellulaires, cellules de cancer de la peau A-431)."
-      de: "Beta-Catenin hilft benachbarten Zellen, sich an ihren Rändern aneinander festzuhalten, deshalb leuchten die Grenzen zwischen den Zellen (HPA: Plasmamembran und Zellverbindungen, A-431-Hautkrebszellen)."
+      en: "Beta-catenin helps neighbouring cells hold on to each other at their edges (cell adhesion), so the borders between cells light up (HPA: plasma membrane and cell junctions, A-431 skin cancer cells)."
+      fr: "La bêta-caténine aide les cellules voisines à s'accrocher les unes aux autres par leurs bords (adhérence cellulaire) : les frontières entre cellules s'illuminent (HPA : membrane plasmique et jonctions cellulaires, cellules de cancer de la peau A-431)."
+      de: "Beta-Catenin hilft benachbarten Zellen, sich an ihren Rändern aneinander festzuhalten (Zelladhäsion), deshalb leuchten die Grenzen zwischen den Zellen (HPA: Plasmamembran und Zellverbindungen, A-431-Hautkrebszellen)."
   - id: slc2a1
     image:
       src: hpa-cell-edge-images/slc2a1-hepg2.jpg
@@ -65,9 +65,9 @@ candidates:
     valid: true
     tier: 2
     note:
-      en: "GLUT1 is a door in the cell's outer skin that lets sugar in. Some cells here have more of it than others (HPA: plasma membrane, Hep-G2 liver cancer cells)."
-      fr: "GLUT1 est une porte dans la peau extérieure de la cellule, qui laisse entrer le sucre. Ici, certaines cellules en ont plus que d'autres (HPA : membrane plasmique, cellules de cancer du foie Hep-G2)."
-      de: "GLUT1 ist eine Tür in der äußeren Haut der Zelle, die Zucker hereinlässt. Manche Zellen hier haben mehr davon als andere (HPA: Plasmamembran, Hep-G2-Leberkrebszellen)."
+      en: "GLUT1 is a door (a transporter) in the cell's outer skin that lets sugar in. Some cells here have more of it than others (HPA: plasma membrane, Hep-G2 liver cancer cells)."
+      fr: "GLUT1 est une porte (un transporteur) dans la peau extérieure de la cellule, qui laisse entrer le sucre. Ici, certaines cellules en ont plus que d'autres (HPA : membrane plasmique, cellules de cancer du foie Hep-G2)."
+      de: "GLUT1 ist eine Tür (ein Transporter) in der äußeren Haut der Zelle, die Zucker hereinlässt. Manche Zellen hier haben mehr davon als andere (HPA: Plasmamembran, Hep-G2-Leberkrebszellen)."
   - id: erbb2
     image:
       src: hpa-cell-edge-images/erbb2-rt4.jpg
@@ -82,9 +82,9 @@ candidates:
     valid: true
     tier: 3
     note:
-      en: "HER2 is an antenna in the membrane that picks up growth signals. The faint outlines are easy to miss (HPA: plasma membrane, RT-4 bladder cancer cells)."
-      fr: "HER2 est une antenne dans la membrane qui capte des signaux de croissance. Ses contours pâles passent facilement inaperçus (HPA : membrane plasmique, cellules de cancer de la vessie RT-4)."
-      de: "HER2 ist eine Antenne in der Membran, die Wachstumssignale empfängt. Die schwachen Umrisse übersieht man leicht (HPA: Plasmamembran, RT-4-Blasenkrebszellen)."
+      en: "HER2 is an antenna (a receptor) in the membrane that picks up growth signals. The faint outlines are easy to miss (HPA: plasma membrane, RT-4 bladder cancer cells)."
+      fr: "HER2 est une antenne (un récepteur) dans la membrane qui capte des signaux de croissance. Ses contours pâles passent facilement inaperçus (HPA : membrane plasmique, cellules de cancer de la vessie RT-4)."
+      de: "HER2 ist eine Antenne (ein Rezeptor) in der Membran, die Wachstumssignale empfängt. Die schwachen Umrisse übersieht man leicht (HPA: Plasmamembran, RT-4-Blasenkrebszellen)."
   # --- decoys: inside the cell ---
   - id: hdac1
     image:
@@ -131,9 +131,9 @@ candidates:
       modified: true
     valid: false
     note:
-      en: "B4GALT1 adds sugar tags to proteins in the Golgi apparatus, the cell's packing centre, which sits right next to the nucleus (HPA: Golgi apparatus, U2OS cells)."
-      fr: "B4GALT1 ajoute des étiquettes en sucre aux protéines dans l'appareil de Golgi, le centre d'emballage de la cellule, situé juste à côté du noyau (HPA : appareil de Golgi, cellules U2OS)."
-      de: "B4GALT1 hängt im Golgi-Apparat, dem Packzentrum der Zelle direkt neben dem Zellkern, Zuckeranhänger an Proteine (HPA: Golgi-Apparat, U2OS-Zellen)."
+      en: "B4GALT1 adds sugar tags to proteins (glycosylation) in the Golgi apparatus, the cell's packing centre, which sits right next to the nucleus (HPA: Golgi apparatus, U2OS cells)."
+      fr: "B4GALT1 ajoute des étiquettes en sucre aux protéines (glycosylation) dans l'appareil de Golgi, le centre d'emballage de la cellule, situé juste à côté du noyau (HPA : appareil de Golgi, cellules U2OS)."
+      de: "B4GALT1 hängt Zuckeranhänger an Proteine (Glykosylierung), und zwar im Golgi-Apparat, dem Packzentrum der Zelle direkt neben dem Zellkern (HPA: Golgi-Apparat, U2OS-Zellen)."
   - id: stau1
     image:
       src: hpa-cell-edge-images/stau1-a431.jpg
@@ -153,9 +153,9 @@ candidates:
 reveal:
   - speaker: lumma
     text:
-      en: "Proteins in the outer skin glue cells together, let sugar in or catch signals from outside. The others work inside: in the nucleus, the power plants, the packing centre or the jelly."
-      fr: "Les protéines de la peau extérieure collent les cellules entre elles, laissent entrer le sucre ou captent des signaux venus du dehors. Les autres travaillent à l'intérieur : dans le noyau, les centrales électriques, le centre d'emballage ou la gelée."
-      de: "Proteine in der äußeren Haut kleben Zellen zusammen, lassen Zucker herein oder fangen Signale von außen auf. Die anderen arbeiten innen: im Zellkern, in den Kraftwerken, im Packzentrum oder im Gelee."
+      en: "Proteins in the outer skin glue cells together, let sugar in or catch signals from outside. The others work inside: in the nucleus, the power plants (mitochondria), the packing centre (Golgi apparatus) or the jelly (cytoplasm)."
+      fr: "Les protéines de la peau extérieure collent les cellules entre elles, laissent entrer le sucre ou captent des signaux venus du dehors. Les autres travaillent à l'intérieur : dans le noyau, les centrales électriques (mitochondries), le centre d'emballage (appareil de Golgi) ou la gelée (cytoplasme)."
+      de: "Proteine in der äußeren Haut kleben Zellen zusammen, lassen Zucker herein oder fangen Signale von außen auf. Die anderen arbeiten innen: im Zellkern, in den Kraftwerken (Mitochondrien), im Packzentrum (Golgi-Apparat) oder im Gelee (Zytoplasma)."
   - speaker: noly
     text:
       en: "And proteins on the surface are easy for medicines to reach! Some breast cancers carry extra HER2 on their cells, and antibody medicines can latch onto it from outside."
@@ -242,6 +242,7 @@ review:
     cancer (Cellosaurus); I only named the cell type where it helps. (5) Reveal: HER2 overexpression in some
     breast cancers and antibody medicines that bind it from outside (trastuzumab) are textbook oncology, sourced
     to the Swain et al. 2023 review.
+    2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): "hold on to each other (cell adhesion)", "a door (a transporter)", "an antenna (a receptor)", "sugar tags (glycosylation)", and the reveal's power plants, packing centre and jelly now name mitochondria, Golgi apparatus and cytoplasm. German B4GALT1 note reordered so the brackets don't collide.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

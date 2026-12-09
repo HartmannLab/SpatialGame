@@ -8,7 +8,7 @@ topics: [spatial-omics, cancer, tissue-architecture]
 prompt:
   en: "Some questions can be answered just by counting the cells in a sample. Others need to know where each cell sits. Which of these questions need a map?"
   fr: "Certaines questions se règlent simplement en comptant les cellules d’un échantillon. Pour d’autres, il faut savoir où se trouve chaque cellule. Lesquelles de ces questions ont besoin d’une carte ?"
-  de: "Manche Fragen lassen sich schon durch Zählen der Zellen in einer Probe beantworten. Für andere muss man wissen, wo jede Zelle sitzt. Welche dieser Fragen brauchen eine Karte?"
+  de: "Manche Fragen lassen sich schon durch Zählen der Zellen in einer Probe beantworten. Für andere muss man wissen, wo jede Zelle sitzt. Für welche dieser Fragen braucht man eine räumliche Kartierung?"
 candidates:
   - id: inside-or-edge
     label:
@@ -18,9 +18,9 @@ candidates:
     valid: true
     tier: 1
     note:
-      en: "Only a map can tell 'inside' from 'at the edge'. In colon cancer, many T cells (a kind of immune cell) in both places are linked to a lower chance of the cancer coming back."
-      fr: "Seule une carte peut distinguer « dedans » et « au bord ». Dans le cancer du côlon, beaucoup de lymphocytes T (un type de cellule immunitaire) aux deux endroits sont associés à un risque plus faible que le cancer revienne."
-      de: "Nur eine Karte kann „drinnen“ von „am Rand“ unterscheiden. Bei Dickdarmkrebs gehen viele T-Zellen (eine Art Immunzelle) an beiden Orten mit einer geringeren Wahrscheinlichkeit einher, dass der Krebs zurückkommt."
+      en: "Only a map can tell 'inside' from 'at the edge'. In colon cancer, many T cells (a kind of immune cell) in both places are linked to a lower chance of the cancer coming back (recurrence)."
+      fr: "Seule une carte peut distinguer « dedans » et « au bord ». Dans le cancer du côlon, beaucoup de lymphocytes T (un type de cellule immunitaire) aux deux endroits sont associés à un risque plus faible que le cancer revienne (récidive)."
+      de: "Nur eine räumliche Kartierung kann „drinnen“ von „am Rand“ unterscheiden. Bei Dickdarmkrebs gehen viele T-Zellen (eine Art Immunzelle) an beiden Orten mit einer geringeren Wahrscheinlichkeit einher, dass der Krebs zurückkommt (Rezidiv)."
   - id: neighbours
     label: { en: "Which cells sit next to each other?", fr: "Quelles cellules sont voisines ?", de: "Welche Zellen sitzen nebeneinander?" }
     valid: true
@@ -31,9 +31,9 @@ candidates:
       de: "Bei Nachbarn geht es nur um die Lage. Eine Zählung kann dir nicht sagen, wer nebenan wohnt."
   - id: invading
     label:
-      en: "Has a tumour started pushing into the tissue around it?"
-      fr: "Une tumeur a-t-elle commencé à s’enfoncer dans le tissu autour d’elle ?"
-      de: "Dringt ein Tumor schon in das Gewebe um ihn herum ein?"
+      en: "Has a tumour started pushing into the tissue around it (invasion)?"
+      fr: "Une tumeur a-t-elle commencé à s’enfoncer dans le tissu autour d’elle (invasion) ?"
+      de: "Dringt ein Tumor schon in das Gewebe um ihn herum ein (Invasion)?"
     valid: true
     tier: 2
     note:
@@ -42,9 +42,9 @@ candidates:
       de: "Invasion heißt, dass Krebszellen jenseits der Tumorgrenze zu finden sind, wo sie nicht hingehören. Das ist eine Frage des Ortes."
   - id: low-oxygen
     label:
-      en: "Which cells are likely to be short of oxygen?"
-      fr: "Quelles cellules risquent de manquer d’oxygène ?"
-      de: "Welche Zellen haben wahrscheinlich zu wenig Sauerstoff?"
+      en: "Which cells are likely to be short of oxygen (hypoxia)?"
+      fr: "Quelles cellules risquent de manquer d’oxygène (hypoxie) ?"
+      de: "Welche Zellen haben wahrscheinlich zu wenig Sauerstoff (Hypoxie)?"
     valid: true
     tier: 2
     note:
@@ -61,7 +61,7 @@ candidates:
     note:
       en: "Skin is built in layers, from young dividing cells at the bottom to tough dead cells on top. Layers only show up on a map."
       fr: "La peau est construite en couches, des jeunes cellules qui se divisent en bas jusqu’aux cellules mortes et résistantes en haut. Les couches n’apparaissent que sur une carte."
-      de: "Die Haut ist in Schichten aufgebaut, von jungen, sich teilenden Zellen unten bis zu zähen, abgestorbenen Zellen oben. Schichten zeigen sich nur auf einer Karte."
+      de: "Die Haut ist in Schichten aufgebaut, von jungen, sich teilenden Zellen unten bis zu zähen, abgestorbenen Zellen oben. Schichten zeigen sich nur in einer räumlichen Kartierung."
   - id: short-signals
     label:
       en: "Which cells could a short-lived signal molecule reach?"
@@ -70,9 +70,9 @@ candidates:
     valid: true
     tier: 3
     note:
-      en: "Many signal molecules fade within a short distance, and some only work by direct touch. Who they can reach depends on who sits close by."
-      fr: "Beaucoup de molécules messagères s’estompent en peu de distance, et certaines n’agissent que par contact direct. Qui elles peuvent atteindre dépend de qui se trouve tout près."
-      de: "Viele Signalmoleküle verlieren sich schon nach kurzer Strecke, und manche wirken nur bei direkter Berührung. Wen sie erreichen, hängt davon ab, wer in der Nähe sitzt."
+      en: "Many signal molecules fade within a short distance (paracrine signalling), and some only work by direct touch. Who they can reach depends on who sits close by."
+      fr: "Beaucoup de molécules messagères s’estompent en peu de distance (signalisation paracrine), et certaines n’agissent que par contact direct. Qui elles peuvent atteindre dépend de qui se trouve tout près."
+      de: "Viele Signalmoleküle verlieren sich schon nach kurzer Strecke (parakrine Signale), und manche wirken nur bei direkter Berührung. Wen sie erreichen, hängt davon ab, wer in der Nähe sitzt."
   - id: gradients
     label:
       en: "Do cells change gradually across a tissue, from one spot to the next?"
@@ -81,33 +81,33 @@ candidates:
     valid: true
     tier: 3
     note:
-      en: "In each of the liver's tiny repeating units, cells near where blood flows in do different jobs from cells near where it flows out. This 'zonation' only shows up when you know where each cell sits."
-      fr: "Dans chacune des minuscules unités qui se répètent dans le foie, les cellules proches de l’arrivée du sang n’ont pas le même travail que celles proches de sa sortie. Cette « zonation » n’apparaît que si l’on sait où se trouve chaque cellule."
-      de: "In jeder der winzigen, sich wiederholenden Einheiten der Leber haben die Zellen dort, wo das Blut hineinfließt, andere Aufgaben als die Zellen dort, wo es abfließt. Diese „Zonierung“ zeigt sich nur, wenn man weiß, wo jede Zelle sitzt."
+      en: "In each of the liver's tiny repeating units (lobules), cells near where blood flows in do different jobs from cells near where it flows out. This 'zonation' only shows up when you know where each cell sits."
+      fr: "Dans chacune des minuscules unités qui se répètent dans le foie (les lobules), les cellules proches de l’arrivée du sang n’ont pas le même travail que celles proches de sa sortie. Cette « zonation » n’apparaît que si l’on sait où se trouve chaque cellule."
+      de: "In jeder der winzigen, sich wiederholenden Einheiten der Leber (Leberläppchen) haben die Zellen dort, wo das Blut hineinfließt, andere Aufgaben als die Zellen dort, wo es abfließt. Diese „Zonierung“ zeigt sich nur, wenn man weiß, wo jede Zelle sitzt."
   - id: race
     label: { en: "Which cell would win a running race?", fr: "Quelle cellule gagnerait une course à pied ?", de: "Welche Zelle würde ein Wettrennen gewinnen?" }
     valid: false
     note:
       en: "Cells don't hold races, and neither a map nor a count could name the winner!"
       fr: "Les cellules ne font pas de courses, et ni une carte ni un comptage ne pourraient désigner le vainqueur !"
-      de: "Zellen veranstalten keine Wettrennen, und weder eine Karte noch eine Zählung könnte den Sieger nennen!"
+      de: "Zellen veranstalten keine Wettrennen, und weder eine Kartierung noch eine Zählung könnte den Sieger nennen!"
   - id: dream
     label: { en: "What does the tumour dream about?", fr: "À quoi rêve la tumeur ?", de: "Wovon träumt der Tumor?" }
     valid: false
     note:
       en: "Tumours don't sleep or dream. A map shows where cells are, not what they imagine."
       fr: "Les tumeurs ne dorment pas et ne rêvent pas. Une carte montre où sont les cellules, pas ce qu’elles imaginent."
-      de: "Tumoren schlafen und träumen nicht. Eine Karte zeigt, wo Zellen sind, nicht was sie sich vorstellen."
+      de: "Tumoren schlafen und träumen nicht. Eine Kartierung zeigt, wo Zellen sind, nicht was sie sich vorstellen."
   - id: blood-count
     label:
-      en: "How many white blood cells are in a blood sample?"
-      fr: "Combien de globules blancs y a-t-il dans une prise de sang ?"
-      de: "Wie viele weiße Blutkörperchen sind in einer Blutprobe?"
+      en: "How many white blood cells are in a blood sample (blood count)?"
+      fr: "Combien de globules blancs y a-t-il dans une prise de sang (numération sanguine) ?"
+      de: "Wie viele weiße Blutkörperchen sind in einer Blutprobe (Blutbild)?"
     valid: false
     note:
       en: "A blood test simply counts them: no map needed. A high count can mean the body is fighting an infection."
       fr: "Une prise de sang les compte, tout simplement : pas besoin de carte. Un nombre élevé peut vouloir dire que le corps combat une infection."
-      de: "Ein Bluttest zählt sie einfach: keine Karte nötig. Ein hoher Wert kann bedeuten, dass der Körper eine Infektion bekämpft."
+      de: "Ein Bluttest zählt sie einfach: keine Kartierung nötig. Ein hoher Wert kann bedeuten, dass der Körper eine Infektion bekämpft."
   - id: skin-cell-kinds
     label:
       en: "How many kinds of cells live in the skin?"
@@ -125,20 +125,20 @@ candidates:
       de: "Welcher Anteil der Zellen eines Tumors sind Immunzellen?"
     valid: false
     note:
-      en: "A share is still a count: researchers can split a tissue into single cells and count them, even though the cells lose their places."
-      fr: "Une part reste un comptage : les scientifiques peuvent séparer un tissu en cellules isolées et les compter, même si les cellules perdent alors leur place."
-      de: "Ein Anteil ist immer noch eine Zählung: Forschende können ein Gewebe in einzelne Zellen zerlegen und sie zählen, auch wenn die Zellen dabei ihren Platz verlieren."
+      en: "A share is still a count: researchers can split a tissue into single cells and count them (single-cell analysis), even though the cells lose their places."
+      fr: "Une part reste un comptage : les scientifiques peuvent séparer un tissu en cellules isolées et les compter (analyse single-cell), même si les cellules perdent alors leur place."
+      de: "Ein Anteil ist immer noch eine Zählung: Forschende können ein Gewebe in einzelne Zellen zerlegen und sie zählen (Single-Cell-Analyse), auch wenn die Zellen dabei ihren Platz verlieren."
 reveal:
   - speaker: noly
     text:
       en: "Counting cells is like listing the guests at a party. A map shows who's chatting with whom, and who's stuck by the door!"
       fr: "Compter les cellules, c’est comme faire la liste des invités d’une fête. Une carte montre qui discute avec qui, et qui reste coincé près de la porte !"
-      de: "Zellen zählen ist wie die Gästeliste einer Party. Eine Karte zeigt, wer mit wem plaudert und wer an der Tür festhängt!"
+      de: "Zellen zählen ist wie die Gästeliste einer Party. Eine räumliche Kartierung zeigt, wer mit wem plaudert und wer an der Tür festhängt!"
   - speaker: lumma
     text:
       en: "That's why spatial omics matters for health: in colon cancer, for example, where the T cells sit is linked to how likely the cancer is to come back."
       fr: "Voilà pourquoi l’omique spatiale compte pour la santé : dans le cancer du côlon, par exemple, l’endroit où se trouvent les lymphocytes T est lié au risque que le cancer revienne."
-      de: "Darum ist räumliche Omik wichtig für die Gesundheit: Bei Dickdarmkrebs zum Beispiel hängt der Ort der T-Zellen damit zusammen, wie wahrscheinlich der Krebs zurückkommt."
+      de: "Darum ist „Spatial Omics“ (räumliche Omik) wichtig für die Gesundheit: Bei Dickdarmkrebs zum Beispiel hängt der Ort der T-Zellen damit zusammen, wie wahrscheinlich der Krebs zurückkommt."
 sources:
   - kind: literature
     label: "Bressan D, Battistoni G & Hannon GJ (2023) The dawn of spatial omics. Science 381:eabq4964 (review)"
@@ -205,6 +205,7 @@ review:
     all" decoy was replaced by a count with spatial-sounding words ("How many kinds of cells live in
     the skin?", player B). Decoys: race and dreams (A), white cell count and skin cell kinds (B),
     immune share (C).
+    2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): labels "(invasion)", "(hypoxia)" (valid) and the decoy "How many white blood cells are in a blood sample (blood count)?" (DE Blutbild); notes "(recurrence)", "(paracrine signalling)", "(lobules)", "(single-cell analysis)" (DE Single-Cell-Analyse). German (lead's review): "Karte" is now "(räumliche) Kartierung" throughout, and the reveal introduces the field as „Spatial Omics“ (räumliche Omik).
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

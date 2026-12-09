@@ -6,73 +6,73 @@ type: pick
 status: draft
 topics: [genes, dna, cell-biology]
 prompt:
-  en: "A gene is a recipe written in DNA. Which of these steps help your cells turn that recipe into a working protein?"
-  fr: "Un gène est une recette écrite dans l'ADN. Parmi ces étapes, lesquelles aident tes cellules à transformer cette recette en une protéine qui fonctionne ?"
-  de: "Ein Gen ist ein Rezept, geschrieben in DNA. Welche dieser Schritte helfen deinen Zellen, aus dem Rezept ein funktionierendes Protein zu machen?"
+  en: "A gene is a recipe written in DNA. Turning it into a working protein is a whole journey, from DNA to RNA to protein (gene expression). Which of these steps are part of that journey in your cells?"
+  fr: "Un gène est une recette écrite dans l'ADN. Pour en faire une protéine qui fonctionne, il y a tout un chemin, de l'ADN à l'ARN puis à la protéine (l'expression génique). Parmi ces étapes, lesquelles font partie de ce chemin dans tes cellules ?"
+  de: "Ein Gen ist ein Rezept, geschrieben in DNA. Bis daraus ein funktionierendes Protein wird, ist es ein ganzer Weg: von der DNA über die RNA zum Protein (Genexpression). Welche dieser Schritte gehören in deinen Zellen zu diesem Weg?"
 candidates:
   - id: working-copy
-    label: { en: "Making a working copy of the gene", fr: "Faire une copie de travail du gène", de: "Eine Arbeitskopie des Gens anfertigen" }
+    label: { en: "Copying the gene into RNA (transcription)", fr: "Copier le gène en ARN (transcription)", de: "Das Gen in RNA kopieren (Transkription)" }
     valid: true
     tier: 1
     note:
-      en: "The copy is made of RNA, DNA's close cousin. The original gene stays safe in the nucleus, like a precious cookbook that never leaves the library."
-      fr: "La copie est faite d'ARN, le proche cousin de l'ADN. Le gène original reste à l'abri dans le noyau, comme un précieux livre de recettes qui ne quitte jamais la bibliothèque."
-      de: "Die Kopie besteht aus RNA, einer nahen Verwandten der DNA. Das Original-Gen bleibt sicher im Zellkern, wie ein kostbares Kochbuch, das nie die Bibliothek verlässt."
+      en: "RNA is DNA's close cousin. The original gene stays safe in the nucleus, like a precious cookbook that never leaves the library."
+      fr: "L'ARN est le proche cousin de l'ADN. Le gène original reste à l'abri dans le noyau, comme un précieux livre de recettes qui ne quitte jamais la bibliothèque."
+      de: "RNA ist eine nahe Verwandte der DNA. Das Original-Gen bleibt sicher im Zellkern, wie ein kostbares Kochbuch, das nie die Bibliothek verlässt."
   - id: building-blocks
-    label: { en: "Joining building blocks into a long chain", fr: "Assembler des briques en une longue chaîne", de: "Bausteine zu einer langen Kette verbinden" }
+    label: { en: "Joining building blocks (amino acids) into a long chain", fr: "Assembler des briques (acides aminés) en une longue chaîne", de: "Bausteine (Aminosäuren) zu einer langen Kette verbinden" }
     valid: true
     tier: 1
     note:
-      en: "A protein is a chain of building blocks called amino acids. The gene's recipe says which one comes next."
-      fr: "Une protéine est une chaîne de briques appelées acides aminés. La recette du gène dit laquelle vient ensuite."
-      de: "Ein Protein ist eine Kette aus Bausteinen, den Aminosäuren. Das Rezept des Gens sagt, welche als Nächste kommt."
+      en: "A protein is a long chain of amino acids. The gene's recipe says which one comes next."
+      fr: "Une protéine est une longue chaîne d'acides aminés. La recette du gène dit lequel vient ensuite."
+      de: "Ein Protein ist eine lange Kette aus Aminosäuren. Das Rezept des Gens sagt, welche als Nächste kommt."
   - id: leave-nucleus
-    label: { en: "Sending the copy out of the nucleus", fr: "Envoyer la copie hors du noyau", de: "Die Kopie aus dem Zellkern schicken" }
+    label: { en: "Sending the RNA copy out of the nucleus (mRNA export)", fr: "Envoyer la copie d'ARN hors du noyau (export de l'ARNm)", de: "Die RNA-Kopie aus dem Zellkern schicken (mRNA-Export)" }
     valid: true
     tier: 2
     note:
-      en: "The RNA copy (messenger RNA) leaves the nucleus through tiny pores and travels to where proteins are built."
-      fr: "La copie d'ARN (l'ARN messager) sort du noyau par de minuscules pores et voyage jusqu'à l'endroit où les protéines sont fabriquées."
-      de: "Die RNA-Kopie (Boten-RNA) verlässt den Zellkern durch winzige Poren und reist dorthin, wo Proteine gebaut werden."
+      en: "This copy, the messenger RNA (mRNA), leaves the nucleus through tiny pores (nuclear pores) and travels to where proteins are built."
+      fr: "Cette copie, l'ARN messager (ARNm), sort du noyau par de minuscules pores (les pores nucléaires) et voyage jusqu'à l'endroit où les protéines sont fabriquées."
+      de: "Diese Kopie, die Boten-RNA (mRNA), verlässt den Zellkern durch winzige Poren (Kernporen) und reist dorthin, wo Proteine gebaut werden."
   - id: ribosomes
-    label: { en: "Tiny machines called ribosomes reading the copy", fr: "De minuscules machines, les ribosomes, qui lisent la copie", de: "Winzige Maschinen namens Ribosomen lesen die Kopie" }
+    label: { en: "Ribosomes, tiny machines, reading the copy (translation)", fr: "Les ribosomes, de minuscules machines, lisent la copie (traduction)", de: "Ribosomen, winzige Maschinen, lesen die Kopie (Translation)" }
     valid: true
     tier: 2
     note:
-      en: "Ribosomes read the RNA copy three letters at a time. Most three-letter 'words' stand for one building block, and a few mean 'stop'."
-      fr: "Les ribosomes lisent la copie d'ARN trois lettres à la fois. La plupart des « mots » de trois lettres désignent une brique, et quelques-uns veulent dire « stop »."
-      de: "Ribosomen lesen die RNA-Kopie drei Buchstaben auf einmal. Die meisten „Wörter“ aus drei Buchstaben stehen für einen Baustein, und ein paar bedeuten „Stopp“."
+      en: "Ribosomes read the RNA copy three letters at a time. Most three-letter 'words' (codons) stand for one amino acid, and a few mean 'stop'."
+      fr: "Les ribosomes lisent la copie d'ARN trois lettres à la fois. La plupart des « mots » de trois lettres (les codons) désignent un acide aminé, et quelques-uns veulent dire « stop »."
+      de: "Ribosomen lesen die RNA-Kopie drei Buchstaben auf einmal. Die meisten „Wörter“ aus drei Buchstaben (Codons) stehen für eine Aminosäure, und ein paar bedeuten „Stopp“."
   - id: folding
-    label: { en: "Folding the chain into its working shape", fr: "Replier la chaîne dans sa forme active", de: "Die Kette in ihre funktionierende Form falten" }
+    label: { en: "Folding the chain into its working shape (protein folding)", fr: "Replier la chaîne dans sa forme active (repliement des protéines)", de: "Die Kette in ihre funktionierende Form falten (Proteinfaltung)" }
     valid: true
     tier: 2
     note:
       en: "A protein's job depends on its 3D shape. Some proteins get help from 'chaperone' proteins to fold just right."
-      fr: "Le travail d'une protéine dépend de sa forme en 3D. Certaines protéines se font aider par des protéines « chaperons » pour se plier juste comme il faut."
+      fr: "Le travail d'une protéine dépend de sa forme en 3D. Certaines protéines se font aider par des protéines « chaperons » pour se replier juste comme il faut."
       de: "Die Aufgabe eines Proteins hängt von seiner 3D-Form ab. Manche Proteine bekommen Hilfe von „Chaperon“-Proteinen, um sich genau richtig zu falten."
   - id: splicing
-    label: { en: "Snipping out bits of the copy that aren't needed", fr: "Couper les morceaux inutiles de la copie", de: "Unnötige Stücke aus der Kopie herausschneiden" }
+    label: { en: "Snipping out bits of the copy that aren't needed (splicing)", fr: "Couper les morceaux inutiles de la copie (épissage)", de: "Unnötige Stücke aus der Kopie herausschneiden (Spleißen)" }
     valid: true
     tier: 3
     note:
-      en: "Most of your genes contain stretches (introns) that are cut out of the RNA copy while it is still in the nucleus. This is called splicing."
-      fr: "La plupart de tes gènes contiennent des passages (les introns) qui sont coupés de la copie d'ARN pendant qu'elle est encore dans le noyau. C'est ce qu'on appelle l'épissage."
-      de: "Die meisten deiner Gene enthalten Abschnitte (Introns), die aus der RNA-Kopie herausgeschnitten werden, solange sie noch im Zellkern ist. Das nennt man Spleißen."
+      en: "Most of your genes contain stretches (introns) that are cut out of the RNA copy while it is still in the nucleus."
+      fr: "La plupart de tes gènes contiennent des passages (les introns) qui sont coupés de la copie d'ARN pendant qu'elle est encore dans le noyau."
+      de: "Die meisten deiner Gene enthalten Abschnitte (Introns), die aus der RNA-Kopie herausgeschnitten werden, solange sie noch im Zellkern ist."
   - id: adapters
-    label: { en: "Adapter molecules bringing each building block", fr: "Des molécules adaptatrices qui apportent chaque brique", de: "Adapter-Moleküle bringen jeden Baustein" }
+    label: { en: "Adapter molecules (transfer RNAs) bringing each building block", fr: "Des molécules adaptatrices (ARN de transfert) qui apportent chaque brique", de: "Adapter-Moleküle (Transfer-RNAs) bringen jeden Baustein" }
     valid: true
     tier: 3
     note:
-      en: "Transfer RNAs match each three-letter word of the copy to the right amino acid and carry it to the ribosome."
-      fr: "Les ARN de transfert associent chaque mot de trois lettres de la copie au bon acide aminé et l'apportent au ribosome."
-      de: "Transfer-RNAs ordnen jedem Drei-Buchstaben-Wort der Kopie die richtige Aminosäure zu und bringen sie zum Ribosom."
+      en: "They match each three-letter word of the copy to the right amino acid and carry it to the ribosome."
+      fr: "Ils associent chaque mot de trois lettres de la copie au bon acide aminé et l'apportent au ribosome."
+      de: "Sie ordnen jedem Drei-Buchstaben-Wort der Kopie die richtige Aminosäure zu und bringen sie zum Ribosom."
   - id: french
     label: { en: "Translating it into French", fr: "La traduire en français", de: "Das Rezept ins Französische übersetzen" }
     valid: false
     note:
-      en: "Ha! The real step is called 'translation', but it turns RNA language into protein language, not English into French."
-      fr: "Ha ! La vraie étape s'appelle bien la « traduction », mais elle fait passer de la langue de l'ARN à celle des protéines, pas de l'anglais au français."
-      de: "Ha! Der echte Schritt heißt „Translation“, also Übersetzung, aber er übersetzt die Sprache der RNA in die Sprache der Proteine, nicht Deutsch ins Französische."
+      en: "Ha! Translation is the ribosomes' step, and it turns RNA language into protein language, not English into French."
+      fr: "Ha ! La traduction, c'est l'étape des ribosomes, et elle fait passer de la langue de l'ARN à celle des protéines, pas de l'anglais au français."
+      de: "Ha! Die Translation, also Übersetzung, ist der Schritt der Ribosomen, und sie übersetzt die Sprache der RNA in die Sprache der Proteine, nicht Deutsch ins Französische."
   - id: full-moon
     label: { en: "Waiting for a full moon", fr: "Attendre la pleine lune", de: "Auf Vollmond warten" }
     valid: false
@@ -80,13 +80,13 @@ candidates:
       en: "Your cells make proteins day and night, whatever the Moon is doing."
       fr: "Tes cellules fabriquent des protéines jour et nuit, quoi que fasse la Lune."
       de: "Deine Zellen bauen Tag und Nacht Proteine, ganz egal, was der Mond gerade macht."
-  - id: dna-itself
-    label: { en: "Turning the gene's DNA itself into protein", fr: "Transformer l'ADN du gène lui-même en protéine", de: "Die DNA des Gens selbst in Protein verwandeln" }
+  - id: replication
+    label: { en: "Copying all the DNA before the cell divides (replication)", fr: "Copier tout l'ADN avant que la cellule se divise (réplication)", de: "Die ganze DNA vor der Zellteilung kopieren (Replikation)" }
     valid: false
     note:
-      en: "The DNA is never used up. The cell works from copies, so one gene can be used again and again."
-      fr: "L'ADN n'est jamais consommé. La cellule travaille à partir de copies, alors un même gène peut servir encore et encore."
-      de: "Die DNA wird nie verbraucht. Die Zelle arbeitet mit Kopien, deshalb kann ein Gen immer wieder benutzt werden."
+      en: "That copy is for making a new cell. To build a protein, the cell copies just one gene, into RNA. Mature nerve cells no longer divide, yet they make proteins all the time."
+      fr: "Cette copie sert à fabriquer une nouvelle cellule. Pour construire une protéine, la cellule ne copie qu'un seul gène, en ARN. Les cellules nerveuses adultes ne se divisent plus, et pourtant elles fabriquent des protéines en permanence."
+      de: "Diese Kopie dient dazu, eine neue Zelle zu bilden. Für ein Protein kopiert die Zelle nur ein einziges Gen, und zwar in RNA. Ausgereifte Nervenzellen teilen sich nicht mehr und bauen trotzdem ständig Proteine."
   - id: food-proteins
     label: { en: "Using proteins from food as they are", fr: "Utiliser telles quelles les protéines des aliments", de: "Proteine aus der Nahrung unverändert verwenden" }
     valid: false
@@ -95,7 +95,7 @@ candidates:
       fr: "Ton intestin découpe d'abord les protéines des aliments en briques individuelles. Tes cellules s'en servent ensuite pour construire leurs propres protéines."
       de: "Dein Darm zerlegt die Proteine aus der Nahrung zuerst in einzelne Bausteine. Daraus bauen deine Zellen dann ihre eigenen Proteine."
   - id: sunlight
-    label: { en: "Catching sunlight to power the copying", fr: "Capter la lumière du soleil pour faire tourner la copie", de: "Sonnenlicht einfangen, um das Kopieren anzutreiben" }
+    label: { en: "Catching sunlight to power the copying (photosynthesis)", fr: "Capter la lumière du soleil pour faire tourner la copie (photosynthèse)", de: "Sonnenlicht einfangen, um das Kopieren anzutreiben (Fotosynthese)" }
     valid: false
     note:
       en: "That's how plants make their sugar. Your cells power protein-making with energy from food."
@@ -104,9 +104,9 @@ candidates:
 reveal:
   - speaker: noly
     text:
-      en: "DNA to RNA to protein: Earthling cells never cook straight from the cookbook, they work from copies! Spatial omics reads those RNA copies right where they sit, to see which recipes each cell is cooking."
-      fr: "De l'ADN à l'ARN, puis à la protéine : les cellules terriennes ne cuisinent jamais directement dans le livre de recettes, elles travaillent avec des copies ! L'omique spatiale lit ces copies d'ARN là où elles se trouvent, pour voir quelles recettes chaque cellule est en train de cuisiner."
-      de: "Von DNA zu RNA zu Protein: Erdlingszellen kochen nie direkt aus dem Kochbuch, sie arbeiten mit Kopien! Die räumliche Omik liest diese RNA-Kopien genau dort, wo sie liegen, um zu sehen, welche Rezepte jede Zelle gerade kocht."
+      en: "DNA to RNA to protein (the central dogma of biology): Earthling cells never cook straight from the cookbook, they work from copies! Spatial omics reads those RNA copies right where they sit, to see which recipes each cell is cooking."
+      fr: "De l'ADN à l'ARN, puis à la protéine (le dogme central de la biologie) : les cellules terriennes ne cuisinent jamais directement dans le livre de recettes, elles travaillent avec des copies ! L'omique spatiale lit ces copies d'ARN là où elles se trouvent, pour voir quelles recettes chaque cellule est en train de cuisiner."
+      de: "Von DNA zu RNA zu Protein (das zentrale Dogma der Biologie): Erdlingszellen kochen nie direkt aus dem Kochbuch, sie arbeiten mit Kopien! „Spatial Omics“ (räumliche Omik) liest diese RNA-Kopien genau dort, wo sie liegen, um zu sehen, welche Rezepte jede Zelle gerade kocht."
   - speaker: lumma
     text:
       en: "mRNA vaccines borrow this very kitchen: they hand cells a copy of the recipe for a harmless piece of a virus, so the immune system can practise on it."
@@ -128,6 +128,9 @@ sources:
   - kind: textbook
     label: "OpenStax Anatomy and Physiology 2e, section 23.7: Chemical digestion and absorption (digestion reduces food proteins to amino acids; small peptides absorbed intact are broken into amino acids inside the gut cells)"
     url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-7-chemical-digestion-and-absorption-a-closer-look"
+  - kind: textbook
+    label: "OpenStax Biology 2e, section 10.2: The cell cycle (DNA replication in S phase, before the cell divides; cells that never or rarely divide, such as mature cardiac muscle and nerve cells, remain in G0 permanently)"
+    url: "https://openstax.org/books/biology-2e/pages/10-2-the-cell-cycle"
   - kind: website
     label: "CDC: COVID-19 vaccine basics (mRNA vaccines use the cells' machinery to make a harmless piece of the spike protein; they do not enter the nucleus or change genes; the body learns to protect against the virus). Dated 2024-09-03"
     url: "https://www.cdc.gov/covid/vaccines/how-they-work.html"
@@ -156,6 +159,7 @@ review:
     Round 8 fact-check (2026-12-05): nits only. The splicing note now says "Most of your genes
     contain stretches (introns)" (nearly all human protein-coding genes have introns), and the
     food decoy label is now "Using proteins from food as they are" (clearer than "ready-made").
+    2026-12-09: rewritten per the lead's review (ambiguous scope). The prompt now names the whole path, "from DNA to RNA to protein (gene expression)", so it no longer reads as translation only; "working copy" (transcription without naming it) is now "Copying the gene into RNA (transcription)", and every step carries its real term in brackets (amino acids, mRNA export, translation, protein folding, splicing, transfer RNAs), per the new "real terms in brackets" rule. Notes no longer repeat the term the label now gives (splicing, tRNA); codons and nuclear pores are named. Decoy "Turning the gene's DNA itself into protein" is replaced by "Copying all the DNA before the cell divides (replication)" (B-level; contrasts the two kinds of copy, and gives a plausible decoy a bracketed term too, so brackets do not mark valid answers; OpenStax 10.2 added as source: mature nerve cells stay in G0 yet make proteins); the sunlight decoy gets "(photosynthesis)". The reveal names the central dogma; German introduces the field as „Spatial Omics“ (räumliche Omik), per the lead's German review. Tiers unchanged; splicing may now be easier for player B since the word is shown, still tier 3.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

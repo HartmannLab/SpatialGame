@@ -20,9 +20,9 @@ candidates:
       de: "Fast die ganze DNA einer Zelle liegt im Zellkern. Nur die Mitochondrien haben ein winziges eigenes Genom."
   - id: copy-dna
     label:
-      en: "Copying the DNA before the cell divides"
-      fr: "Copier l’ADN avant que la cellule se divise"
-      de: "Die DNA kopieren, bevor sich die Zelle teilt"
+      en: "Copying the DNA before the cell divides (replication)"
+      fr: "Copier l’ADN avant que la cellule se divise (réplication)"
+      de: "Die DNA kopieren, bevor sich die Zelle teilt (Replikation)"
     valid: true
     tier: 1
     note:
@@ -30,7 +30,7 @@ candidates:
       fr: "Chaque nouvelle cellule a besoin d’un jeu complet d’instructions : l’ADN est donc d’abord copié, directement dans le noyau."
       de: "Jede neue Zelle braucht einen kompletten Satz Anleitungen. Deshalb wird die DNA zuerst kopiert, direkt im Zellkern."
   - id: rna-copies
-    label: { en: "Making RNA copies of genes", fr: "Faire des copies des gènes en ARN", de: "RNA-Kopien von Genen herstellen" }
+    label: { en: "Making RNA copies of genes (transcription)", fr: "Faire des copies des gènes en ARN (transcription)", de: "RNA-Kopien von Genen herstellen (Transkription)" }
     valid: true
     tier: 2
     note:
@@ -38,13 +38,13 @@ candidates:
       fr: "Les gènes sont copiés en ARN messager, qui sort ensuite du noyau pour être lu."
       de: "Gene werden in Boten-RNA kopiert, die dann den Zellkern verlässt, um gelesen zu werden."
   - id: switch-genes
-    label: { en: "Switching genes on and off", fr: "Allumer et éteindre des gènes", de: "Gene an- und ausschalten" }
+    label: { en: "Switching genes on and off (gene regulation)", fr: "Allumer et éteindre des gènes (régulation des gènes)", de: "Gene an- und ausschalten (Genregulation)" }
     valid: true
     tier: 2
     note:
-      en: "Proteins land on the DNA and decide which genes get copied. That's how a skin cell and a nerve cell, with the same DNA, end up so different."
-      fr: "Des protéines se posent sur l’ADN et décident quels gènes sont copiés. C’est ainsi qu’une cellule de la peau et une cellule nerveuse, avec le même ADN, deviennent si différentes."
-      de: "Proteine setzen sich auf die DNA und entscheiden, welche Gene kopiert werden. So werden eine Hautzelle und eine Nervenzelle mit derselben DNA so verschieden."
+      en: "Proteins (transcription factors) land on the DNA and decide which genes get copied. That's how a skin cell and a nerve cell, with the same DNA, end up so different."
+      fr: "Des protéines (les facteurs de transcription) se posent sur l’ADN et décident quels gènes sont copiés. C’est ainsi qu’une cellule de la peau et une cellule nerveuse, avec le même ADN, deviennent si différentes."
+      de: "Proteine (Transkriptionsfaktoren) setzen sich auf die DNA und entscheiden, welche Gene kopiert werden. So werden eine Hautzelle und eine Nervenzelle mit derselben DNA so verschieden."
   - id: repair-dna
     label: { en: "Fixing damaged DNA", fr: "Réparer l’ADN abîmé", de: "Beschädigte DNA reparieren" }
     valid: true
@@ -65,7 +65,7 @@ candidates:
       fr: "Une zone dense du noyau, le nucléole, fabrique l’ARN des ribosomes et assemble les deux moitiés, puis les expédie dehors par des pores."
       de: "Ein dichter Fleck im Zellkern, das Kernkörperchen (Nukleolus), stellt Ribosomen-RNA her, baut die zwei Hälften zusammen und schickt sie durch Poren nach draußen."
   - id: dna-spools
-    label: { en: "Winding DNA around protein spools", fr: "Enrouler l’ADN autour de bobines de protéines", de: "DNA um Spulen aus Protein wickeln" }
+    label: { en: "Winding DNA around protein spools (histones)", fr: "Enrouler l’ADN autour de bobines de protéines (histones)", de: "DNA um Spulen aus Protein wickeln (Histone)" }
     valid: true
     tier: 3
     note:
@@ -88,9 +88,9 @@ candidates:
       de: "Das ist ein Job für deinen Magen und Darm, ein Team aus Milliarden von Zellen."
   - id: energy
     label:
-      en: "Making most of the cell's energy"
-      fr: "Produire l’essentiel de l’énergie de la cellule"
-      de: "Den Großteil der Energie der Zelle herstellen"
+      en: "Making most of the cell's energy (cellular respiration)"
+      fr: "Produire l’essentiel de l’énergie de la cellule (respiration cellulaire)"
+      de: "Den Großteil der Energie der Zelle herstellen (Zellatmung)"
     valid: false
     note:
       en: "That's the mitochondria's job: they are the cell's power stations."
@@ -98,16 +98,16 @@ candidates:
       de: "Das ist die Aufgabe der Mitochondrien: Sie sind die Kraftwerke der Zelle."
   - id: ship-out
     label:
-      en: "Packing proteins into bubbles to send out of the cell"
-      fr: "Emballer des protéines dans des bulles pour les envoyer hors de la cellule"
-      de: "Proteine in Bläschen verpacken, um sie aus der Zelle zu schicken"
+      en: "Packing proteins into bubbles to send out of the cell (secretion)"
+      fr: "Emballer des protéines dans des bulles pour les envoyer hors de la cellule (sécrétion)"
+      de: "Proteine in Bläschen verpacken, um sie aus der Zelle zu schicken (Sekretion)"
     valid: false
     note:
       en: "That's the Golgi apparatus, the cell's post office, out in the cytoplasm."
       fr: "Ça, c’est l’appareil de Golgi, la poste de la cellule, dehors dans le cytoplasme."
       de: "Das macht der Golgi-Apparat, die Poststelle der Zelle, draußen im Zytoplasma."
   - id: most-proteins
-    label: { en: "Building most of the cell's proteins", fr: "Fabriquer la plupart des protéines de la cellule", de: "Die meisten Proteine der Zelle bauen" }
+    label: { en: "Building most of the cell's proteins (translation)", fr: "Fabriquer la plupart des protéines de la cellule (traduction)", de: "Die meisten Proteine der Zelle bauen (Translation)" }
     valid: false
     note:
       en: "Ribosomes build proteins outside the nucleus, in the cytoplasm. That's why RNA copies have to leave the nucleus first, and proteins needed inside are carried back in."
@@ -175,6 +175,7 @@ review:
     ribosomes", and the note says the nucleolus makes ribosome RNA and assembles the two halves
     (subunits) before shipping them out (OpenStax Biology 2e 4.3: the nucleolus "aggregates the
     ribosomal RNA with associated proteins to assemble the ribosomal subunits").
+    2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1). Valid labels: replication, transcription, gene regulation, histones; decoys: cellular respiration, secretion, translation (3 of 5 decoys carry a term, so brackets do not mark valid answers). Note "Proteins (transcription factors) land on the DNA". "(gene regulation)" is the broad term; point (2) above still applies (the job also happens in the nucleus).
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

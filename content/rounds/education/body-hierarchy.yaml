@@ -40,9 +40,9 @@ candidates:
     valid: true
     tier: 2
     note:
-      en: "Makes digestive juices and the hormone insulin. In type 1 diabetes, the immune system destroys its insulin-making cells."
-      fr: "Il fabrique des sucs digestifs et une hormone, l'insuline. Dans le diabète de type 1, le système immunitaire détruit ses cellules qui fabriquent l'insuline."
-      de: "Stellt Verdauungssäfte und das Hormon Insulin her. Bei Typ-1-Diabetes zerstört das Immunsystem ihre insulinbildenden Zellen."
+      en: "Makes digestive juices and the hormone insulin. In type 1 diabetes, the immune system destroys its insulin-making cells (beta cells)."
+      fr: "Il fabrique des sucs digestifs et une hormone, l'insuline. Dans le diabète de type 1, le système immunitaire détruit ses cellules qui fabriquent l'insuline (les cellules bêta)."
+      de: "Stellt Verdauungssäfte und das Hormon Insulin her. Bei Typ-1-Diabetes zerstört das Immunsystem ihre insulinbildenden Zellen (Betazellen)."
   - id: thymus
     label: { en: "Thymus", fr: "Thymus", de: "Thymus" }
     valid: true
@@ -104,7 +104,7 @@ reveal:
     text:
       en: "Spatial omics reads the molecules while keeping track of which cell and which organ they sit in. That's how researchers see which cells change when an organ gets sick."
       fr: "L'omique spatiale lit les molécules tout en notant dans quelle cellule et quel organe elles se trouvent. C'est comme ça que les scientifiques voient quelles cellules changent quand un organe tombe malade."
-      de: "Die räumliche Omik liest die Moleküle und merkt sich dabei, in welcher Zelle und in welchem Organ sie sitzen. So sehen Forschende, welche Zellen sich verändern, wenn ein Organ krank wird."
+      de: "„Spatial Omics“ (räumliche Omik) liest die Moleküle und merkt sich dabei, in welcher Zelle und in welchem Organ sie sitzen. So sehen Forschende, welche Zellen sich verändern, wenn ein Organ krank wird."
 sources:
   - kind: textbook
     label: "OpenStax Anatomy and Physiology 2e, section 1.2: Structural organization of the human body"
@@ -137,6 +137,7 @@ review:
     gene (player A) and mitochondrion (player B). Disease links: the pancreas note mentions type 1
     diabetes (NIDDK), and Lumma's reveal line adds that spatial omics shows which cells change when
     an organ gets sick. 12 candidates, 3 tier-1 valid answers.
+    2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): pancreas note "insulin-making cells (beta cells)". German reveal introduces the field as „Spatial Omics“ (räumliche Omik) (lead's German review). Labels unchanged, still 2 columns.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

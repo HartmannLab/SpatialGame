@@ -6,9 +6,9 @@ type: pick
 status: draft
 topics: [infection, immunology, spatial-omics, disease]
 prompt:
-  en: "Researchers make a map of a thin slice of infected tissue, showing which cells and molecules sit where: for example a lung with COVID-19 or tuberculosis. Which of these could the map show?"
-  fr: "Des scientifiques dressent la carte d’une fine tranche de tissu infecté, qui montre quelles cellules et quelles molécules se trouvent où : par exemple un poumon atteint de COVID-19 ou de tuberculose. Parmi ces propositions, lesquelles la carte pourrait-elle montrer ?"
-  de: "Forschende erstellen eine Karte einer dünnen Scheibe aus infiziertem Gewebe, die zeigt, welche Zellen und Moleküle wo sitzen: zum Beispiel eine Lunge mit COVID-19 oder Tuberkulose. Was davon könnte die Karte zeigen?"
+  en: "Researchers make a map of a thin slice of infected tissue, showing which cells and molecules sit where (spatial omics): for example a lung with COVID-19 or tuberculosis. Which of these could the map show?"
+  fr: "Des scientifiques dressent la carte d’une fine tranche de tissu infecté, qui montre quelles cellules et quelles molécules se trouvent où (omique spatiale) : par exemple un poumon atteint de COVID-19 ou de tuberculose. Parmi ces propositions, lesquelles la carte pourrait-elle montrer ?"
+  de: "Forschende kartieren mit „Spatial Omics“ (räumlicher Omik) eine dünne Scheibe aus infiziertem Gewebe: Sie erfassen, welche Zellen und Moleküle wo sitzen, zum Beispiel in einer Lunge mit COVID-19 oder Tuberkulose. Was davon könnte diese Kartierung zeigen?"
 candidates:
   - id: where-germs
     label: { en: "Where the germs are", fr: "Où se trouvent les microbes", de: "Wo die Keime sind" }
@@ -17,7 +17,7 @@ candidates:
     note:
       en: "Germs carry their own RNA and proteins, so a map can show where they sit. In COVID-19 lungs, the virus showed up in some patches and not in others."
       fr: "Les microbes ont leur propre ARN et leurs propres protéines : une carte peut donc montrer où ils se trouvent. Dans les poumons atteints de COVID-19, le virus apparaissait dans certaines zones et pas dans d’autres."
-      de: "Keime haben ihre eigene RNA und eigene Proteine, also kann eine Karte zeigen, wo sie sitzen. In Lungen mit COVID-19 tauchte das Virus in manchen Bereichen auf, in anderen nicht."
+      de: "Keime haben ihre eigene RNA und eigene Proteine, also kann die Kartierung zeigen, wo sie sitzen. In Lungen mit COVID-19 tauchte das Virus in manchen Bereichen auf, in anderen nicht."
   - id: immune-crowds
     label: { en: "Where immune cells have gathered", fr: "Où les cellules immunitaires se sont rassemblées", de: "Wo sich Immunzellen versammelt haben" }
     valid: true
@@ -25,7 +25,7 @@ candidates:
     note:
       en: "Maps of COVID-19 lungs showed crowds of immune cells, many of them macrophages, in the damaged areas."
       fr: "Les cartes de poumons atteints de COVID-19 montraient, dans les zones abîmées, des foules de cellules immunitaires, dont beaucoup de macrophages."
-      de: "Karten von Lungen mit COVID-19 zeigten Massen von Immunzellen in den geschädigten Bereichen, darunter viele Makrophagen."
+      de: "Die Kartierung von Lungen mit COVID-19 zeigte Massen von Immunzellen in den geschädigten Bereichen, darunter viele Makrophagen."
   - id: infected-cells
     label:
       en: "Which kinds of cells the germ got into"
@@ -34,9 +34,9 @@ candidates:
     valid: true
     tier: 2
     note:
-      en: "In COVID-19 lungs, maps found the virus in the cells lining the tiny air sacs, among others."
-      fr: "Dans les poumons atteints de COVID-19, les cartes ont trouvé le virus entre autres dans les cellules qui tapissent les minuscules sacs d’air."
-      de: "In Lungen mit COVID-19 fanden die Karten das Virus unter anderem in den Zellen, die die winzigen Lungenbläschen auskleiden."
+      en: "In COVID-19 lungs, maps found the virus in the cells lining the tiny air sacs (alveoli), among others."
+      fr: "Dans les poumons atteints de COVID-19, les cartes ont trouvé le virus entre autres dans les cellules qui tapissent les minuscules sacs d’air (les alvéoles)."
+      de: "In Lungen mit COVID-19 zeigte die Kartierung das Virus unter anderem in den Zellen, die die winzigen Lungenbläschen auskleiden."
   - id: alarm-genes
     label:
       en: "Which genes nearby cells switch on to fight back"
@@ -53,20 +53,20 @@ candidates:
     valid: true
     tier: 2
     note:
-      en: "Maps showed where the lung's delicate structure was disrupted, and where repair cells built up."
-      fr: "Les cartes ont montré où la structure délicate du poumon était désorganisée, et où des cellules réparatrices s’accumulaient."
-      de: "Die Karten zeigten, wo der feine Aufbau der Lunge gestört war und wo sich Reparaturzellen ansammelten."
+      en: "Maps showed where the lung's delicate structure was disrupted, and where repair cells (fibroblasts) built up."
+      fr: "Les cartes ont montré où la structure délicate du poumon était désorganisée, et où des cellules réparatrices (fibroblastes) s’accumulaient."
+      de: "Die Kartierung zeigte, wo der feine Aufbau der Lunge gestört war und wo sich Reparaturzellen (Fibroblasten) ansammelten."
   - id: granulomas
     label:
-      en: "Little balls of immune cells built around germs"
-      fr: "De petites boules de cellules immunitaires autour de microbes"
-      de: "Kleine Kugeln aus Immunzellen rund um Keime"
+      en: "Little balls of immune cells built around germs (granulomas)"
+      fr: "De petites boules de cellules immunitaires autour de microbes (granulomes)"
+      de: "Kleine Kugeln aus Immunzellen rund um Keime (Granulome)"
     valid: true
     tier: 3
     note:
       en: "In tuberculosis, immune cells gather around the bacteria in balls called granulomas. They can hold germs in, though some bacteria survive inside. Maps show who sits where in each one."
       fr: "Dans la tuberculose, les cellules immunitaires se regroupent autour des bactéries en boules appelées granulomes. Elles peuvent retenir les microbes, même si certaines bactéries survivent à l’intérieur. Les cartes montrent qui se trouve où dans chacune."
-      de: "Bei Tuberkulose sammeln sich Immunzellen in Kugeln um die Bakterien, den sogenannten Granulomen. Sie können Keime festhalten, doch manche Bakterien überleben darin. Karten zeigen, wer in jeder Kugel wo sitzt."
+      de: "Bei Tuberkulose sammeln sich Immunzellen in Kugeln um die Bakterien, den sogenannten Granulomen. Sie können Keime festhalten, doch manche Bakterien überleben darin. Die räumliche Kartierung zeigt, wer in jeder Kugel wo sitzt."
   - id: hiding-in-immune
     label: { en: "Germs hiding inside immune cells", fr: "Des microbes cachés dans des cellules immunitaires", de: "Keime, die sich in Immunzellen verstecken" }
     valid: true
@@ -105,13 +105,13 @@ candidates:
     note:
       en: "Maps help researchers understand a disease and look for better treatments, but no map can promise a cure."
       fr: "Les cartes aident les scientifiques à comprendre une maladie et à chercher de meilleurs traitements, mais aucune carte ne peut promettre une guérison."
-      de: "Karten helfen Forschenden, eine Krankheit zu verstehen und nach besseren Behandlungen zu suchen, aber keine Karte kann eine Heilung versprechen."
+      de: "Kartierungen helfen Forschenden, eine Krankheit zu verstehen und nach besseren Behandlungen zu suchen, aber keine Kartierung kann eine Heilung versprechen."
 reveal:
   - speaker: noly
     text:
       en: "Germs, defenders and damage, all on one map! Maps like these showed how COVID-19 harms the lungs, patch by patch."
       fr: "Microbes, défenseurs et dégâts, tout sur une seule carte ! Des cartes comme celles-ci ont montré comment la COVID-19 abîme les poumons, zone par zone."
-      de: "Keime, Verteidiger und Schäden, alles auf einer Karte! Solche Karten haben gezeigt, wie COVID-19 die Lunge schädigt, Fleck für Fleck."
+      de: "Keime, Verteidiger und Schäden, alles auf einen Blick! Solche Kartierungen haben gezeigt, wie COVID-19 die Lunge schädigt, Fleck für Fleck."
   - speaker: lumma
     text:
       en: "In tuberculosis, they show how immune cells gather around bacteria in little balls. TB is preventable and curable, and knowing who sits where helps researchers look for even better treatments."
@@ -175,6 +175,7 @@ review:
     (3) nits: "interferon response genes" (Desai 2020's wording); "where repair cells built up"
     (Rendeiro reports more fibroblasts, possibly from repair attempts); the prompt explains the map
     in plain words ("showing which cells and molecules sit where") instead of "spatial map".
+    2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): prompt "(spatial omics)", "air sacs (alveoli)", "repair cells (fibroblasts)" (Rendeiro 2021), label "(granulomas)", and briefly a "(place of infection)" bracket on the shop decoy, removed again by Claude the same day because it is not a real term, so "(granulomas)" is now the only bracketed label (a valid one). German (lead's review): "Karte" is now "Kartierung" wherever it meant the method or its result (prompt rephrased: "Forschende kartieren mit „Spatial Omics“ (räumlicher Omik) ..."); the Speisekarte joke keeps "Karte"; "alles auf einer Karte" is now "alles auf einen Blick".
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

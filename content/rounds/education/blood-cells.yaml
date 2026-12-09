@@ -55,9 +55,9 @@ candidates:
     valid: true
     tier: 3
     note:
-      en: "The most common white blood cells (about half to two-thirds of them): fast first responders that rush out to swallow bacteria."
-      fr: "Les globules blancs les plus courants (de la moitié aux deux tiers environ) : des premiers secours rapides, qui foncent avaler les bactéries."
-      de: "Die häufigsten weißen Blutkörperchen (etwa die Hälfte bis zwei Drittel): schnelle Ersthelfer, die losstürmen, um Bakterien zu verschlucken."
+      en: "The most common white blood cells (about half to two-thirds of them): fast first responders that rush out to swallow bacteria (phagocytosis)."
+      fr: "Les globules blancs les plus courants (de la moitié aux deux tiers environ) : des premiers secours rapides, qui foncent avaler les bactéries (phagocytose)."
+      de: "Die häufigsten weißen Blutkörperchen (etwa die Hälfte bis zwei Drittel): schnelle Ersthelfer, die losstürmen, um Bakterien zu verschlucken (Phagozytose)."
   - id: alien-spaceship
     label: { en: "A tiny alien spaceship", fr: "Un mini vaisseau extraterrestre", de: "Ein winziges Alien-Raumschiff" }
     valid: false
@@ -90,9 +90,9 @@ candidates:
     label: { en: "Fat cells", fr: "Cellules graisseuses", de: "Fettzellen" }
     valid: false
     note:
-      en: "They stay in your fat tissue. The fats measured in a blood test travel as tiny packages of fat and protein, not as cells."
-      fr: "Elles restent dans ton tissu graisseux. Les graisses mesurées lors d'une prise de sang voyagent dans de minuscules paquets de graisse et de protéines, pas sous forme de cellules."
-      de: "Sie bleiben in deinem Fettgewebe. Die Blutfette, die bei einer Blutuntersuchung gemessen werden, reisen als winzige Päckchen aus Fett und Eiweiß, nicht als Zellen."
+      en: "They stay in your fat tissue. The fats measured in a blood test travel as tiny packages of fat and protein (lipoproteins), not as cells."
+      fr: "Elles restent dans ton tissu graisseux. Les graisses mesurées lors d'une prise de sang voyagent dans de minuscules paquets de graisse et de protéines (des lipoprotéines), pas sous forme de cellules."
+      de: "Sie bleiben in deinem Fettgewebe. Die Blutfette, die bei einer Blutuntersuchung gemessen werden, reisen als winzige Päckchen aus Fett und Eiweiß (Lipoproteine), nicht als Zellen."
   - id: air-bubbles
     label: { en: "Air bubbles", fr: "Bulles d'air", de: "Luftblasen" }
     valid: false
@@ -110,7 +110,7 @@ reveal:
     text:
       en: "But most of their cells stay at home in their tissue. That's why spatial omics maps cells right where they live."
       fr: "Mais la plupart de leurs cellules restent chez elles, dans leur tissu. C'est pour ça que l'omique spatiale cartographie les cellules là où elles vivent."
-      de: "Aber die meisten ihrer Zellen bleiben zu Hause in ihrem Gewebe. Deshalb kartiert die räumliche Omik Zellen genau dort, wo sie leben."
+      de: "Aber die meisten ihrer Zellen bleiben zu Hause in ihrem Gewebe. Deshalb kartiert „Spatial Omics“ (räumliche Omik) Zellen genau dort, wo sie leben."
 sources:
   - kind: textbook
     label: "Dean L. (2005) Blood Groups and Red Cell Antigens, chapter 1: Blood and the cells it contains. NCBI Bookshelf NBK2263"
@@ -162,6 +162,7 @@ review:
     keeps the bust risk (6 valid, 6 decoys) and all three tiers. Decoy mix now: 1 fun (alien
     spaceship), 2 for player A (nerve, muscle cells), 3 for player B (liver cells, fat cells, air
     bubbles). A fish or boat decoy was avoided as too close to an ocean theme.
+    2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): neutrophil note "swallow bacteria (phagocytosis)", fat-cell note "packages of fat and protein (lipoproteins)". German reveal introduces the field as „Spatial Omics“ (räumliche Omik) (lead's German review). Labels unchanged, still 2 columns.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }
