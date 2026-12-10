@@ -118,8 +118,10 @@ Append-only. Each entry gives a date, the decision, and why. If a decision chang
 ## 2026-12-04: Round 5 feedback on prototype v0.1
 
 - **Characters:** Zib is replaced by a pair of aliens who talk to each other. They are fictionalised, playful easter eggs, never caricatures, and must not imply endorsement:
-  - one is inspired by Garry Nolan (spatial biology and UFOs)
-  - one is inspired by Emma Lundberg (spatial proteomics; citizen science through a character in a sci-fi video game)
+  - one is inspired by a pioneer of multiplexed and spatial biology (and of taking UFOs seriously)
+  - one is inspired by a pioneer of spatial proteomics (and of citizen science through a character in a sci-fi video game)
+
+  The real names were removed from this log on 2026-12-10, before the repository went public (`characters.md` describes both hosts).
 
   Key visual features may be borrowed for humanoid sprites, but photos must not be reproduced and the sprites must not aim at realism. Both researchers will be told as a courtesy once there is a working draft.
 - **Expert mode** reveals are neutral notes, not alien narration.
