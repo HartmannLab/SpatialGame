@@ -278,3 +278,9 @@ Append-only. Each entry gives a date, the decision, and why. If a decision chang
 - **Credits:** Mathilde J. Friedrich joins the reviewers. A new "Citizen testers" category shows an invitation line until names are added (user's choice).
 - **Copyright holders:** Loan Vulliard and the Hartmann Lab (the lab contributes and pays for the Claude subscription). Replaces the open point from round 6. What still needs checking before the repository goes public is listed in `LICENSING.md`.
 - **Version:** 0.7.0, because the Daily rules and the title screen flow change.
+
+## 2026-12-10: Licence contact and web build
+
+- **Commercial licence contact:** Loan Vulliard, who forwards each request to the right office (user's choice). `LICENSING.md` names them; a contact route that is fine to publish is still to be added before the repository goes public.
+- **Web build in CI:** the "Web build" workflow (`.github/workflows/web-build.yml`) runs the typecheck, the tests and `npm run build` on every push to `main`, on version tags, on pull requests and on demand, and uploads the single HTML file (drafts included) as the `spatial-visitors-html` artifact. No version bump: the game does not change.
+- **GitHub Pages (user's choice: now, the repository is going public anyway):** the same workflow publishes the test build (drafts included) at https://hartmannlab.github.io/SpatialGame/ on every push to `main`. Switch it to `npm run build:release` once enough rounds are reviewed.

@@ -25,7 +25,7 @@ npm install            # once
 npm run dev            # local dev server with hot reload
 npm test               # Vitest: game logic + content validation
 npm run typecheck      # tsc (TypeScript 7)
-npm run build          # dist/index.html: one self-contained file, works from disk, drafts included
+npm run build          # dist/index.html: one self-contained file, works from disk, drafts included (CI: .github/workflows/web-build.yml)
 npm run build:release  # same, but only reviewed rounds
 npm run check          # typecheck + test + build
 npm run review-sheet   # review/review-sheet.csv for the reviewers' Google Sheet

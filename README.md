@@ -32,6 +32,8 @@ npm run build      # writes dist/index.html
 ## Try it on a phone
 
 - **Same Wi-Fi:** run `npm run dev -- --host` and open the printed network URL on the phone.
+- **Online:** https://hartmannlab.github.io/SpatialGame/ (the latest test build of `main`, drafts included).
+- **HTML file:** the GitHub Actions workflow "Web build" runs on every push to `main`. Download the `spatial-visitors-html` artifact: it holds one HTML file (drafts included) that works when opened from disk, on a phone too.
 - **Android APK:** the GitHub Actions workflow "Android APK" builds a debug APK. Download the `spatial-visitors-apk` artifact and install it (allow installs from unknown sources). Locally, `npm run android:apk` does the same if JDK 21 and the Android SDK are installed.
 
 ## Review content

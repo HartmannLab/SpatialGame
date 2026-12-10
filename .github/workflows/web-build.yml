@@ -1,0 +1,67 @@
+# Builds the game as one HTML file (npm run build: draft rounds included, as in test builds).
+# It runs on every push to main, on version tags, on pull requests and from the Actions tab
+# ("Run workflow"), after the typecheck and the tests.
+# - Download the "spatial-visitors-html" artifact: the file inside works when opened from disk,
+#   so it can be sent to testers as it is.
+# - On main (push or "Run workflow"), the same file is also published on GitHub Pages.
+#   Pages must be set to "GitHub Actions" in the repository settings (Settings → Pages → Source).
+name: Web build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  html:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - name: Name the file after the version
+        run: |
+          version=$(node -p "require('./package.json').version")
+          cp dist/index.html "spatial-visitors-${version}.html"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: spatial-visitors-html
+          path: spatial-visitors-*.html
+          if-no-files-found: error
+      - name: Prepare the Pages site
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          mkdir site
+          cp dist/index.html site/index.html
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: site
+
+  pages:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: html
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
