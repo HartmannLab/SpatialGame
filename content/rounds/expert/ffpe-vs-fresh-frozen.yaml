@@ -34,14 +34,6 @@ candidates:
       en: "Paraffin sections are thin and free of freezing artefacts, which is why diagnosis relies on them and frozen sections are reserved for speed."
       fr: "Les coupes en paraffine sont fines et exemptes d'artefacts de congélation : c'est pourquoi le diagnostic repose sur elles, les coupes congelées étant réservées à l'examen extemporané, quand il faut aller vite."
       de: "Paraffinschnitte sind dünn und frei von Gefrierartefakten; deshalb stützt sich die Diagnostik auf sie, und Gefrierschnitte bleiben dem eiligen Schnellschnitt vorbehalten."
-  - id: probes
-    label: { en: "Most FFPE spatial kits use targeted probes", fr: "La plupart des kits spatiaux FFPE utilisent des sondes ciblées", de: "Die meisten FFPE-Spatial-Kits nutzen gezielte Sonden" }
-    valid: true
-    tier: 2
-    note:
-      en: "Short probes (often ligated pairs) work on fragmented RNA, so FFPE assays (Visium FFPE, Visium HD FFPE, GeoMx, and all imaging panels) are probe-based rather than poly(A) capture."
-      fr: "De courtes sondes (souvent des paires ligaturées) fonctionnent sur de l'ARN fragmenté : les tests FFPE (Visium FFPE, Visium HD FFPE, GeoMx et tous les panels d'imagerie) reposent donc sur des sondes plutôt que sur la capture poly(A)."
-      de: "Kurze Sonden (oft ligierte Paare) funktionieren auch an fragmentierter RNA, daher sind FFPE-Assays (Visium FFPE, Visium HD FFPE, GeoMx und alle Imaging-Panels) sondenbasiert statt auf Poly(A)-Capture gestützt."
   - id: antigen-retrieval
     label: { en: "Fixation can mask epitopes; antigen retrieval helps", fr: "La fixation peut masquer des épitopes ; le démasquage antigénique aide", de: "Fixierung kann Epitope maskieren; Antigendemaskierung hilft" }
     valid: true
@@ -73,13 +65,6 @@ candidates:
       en: "The other way round: ice crystals form when tissue freezes slowly, a classic artefact of frozen sections."
       fr: "C'est l'inverse : les cristaux de glace se forment quand le tissu congèle lentement, un artefact classique des coupes congelées."
       de: "Umgekehrt: Eiskristalle entstehen, wenn Gewebe langsam gefriert, ein klassisches Artefakt von Gefrierschnitten."
-  - id: thinner-cryo
-    label: { en: "Cryosections are usually cut thinner than FFPE ones", fr: "Les cryocoupes sont en général plus fines que les coupes FFPE", de: "Kryoschnitte werden meist dünner geschnitten als FFPE-Schnitte" }
-    valid: false
-    note:
-      en: "Paraffin supports thin sections (about 3–5 µm); frozen sections are typically 10 µm or so, as in most spatial protocols."
-      fr: "La paraffine permet des coupes fines (environ 3–5 µm) ; les coupes congelées font en général une dizaine de µm, comme dans la plupart des protocoles spatiaux."
-      de: "Paraffin erlaubt dünne Schnitte (etwa 3–5 µm); Gefrierschnitte sind typischerweise um die 10 µm dick, wie in den meisten Spatial-Protokollen."
   - id: imaging-incompatible
     label: { en: "FFPE is incompatible with imaging-based ST", fr: "Le FFPE est incompatible avec la transcriptomique spatiale par imagerie", de: "FFPE ist nicht mit bildbasierter Spatial Transcriptomics kompatibel" }
     valid: false
@@ -102,9 +87,9 @@ candidates:
       fr: "L'ADN FFPE est fragmenté et porte des artefacts dus au formol (p. ex. des changements C>T liés à la désamination des cytosines), mais panels ciblés et exomes sur ADN FFPE sont de routine en oncologie clinique."
       de: "FFPE-DNA ist fragmentiert und trägt Formalinartefakte (z. B. C>T-Veränderungen durch Cytosin-Desaminierung), doch Genpanels und Exome aus FFPE-DNA sind in der klinischen Onkologie Routine."
 reveal:
-  en: "FFPE trades molecular quality for morphology and availability: formalin crosslinks and fragments RNA and masks epitopes, and processing washes out lipids, but archives are huge and morphology is excellent. Fresh-frozen keeps longer RNA, lipids and metabolites, at the cost of freezing artefacts and thicker sections."
-  fr: "Le FFPE sacrifie la qualité moléculaire au profit de la morphologie et de la disponibilité : le formol ponte et fragmente l'ARN et masque des épitopes, et l'inclusion élimine les lipides, mais les archives sont immenses et la morphologie excellente. Le tissu congelé conserve un ARN plus long, les lipides et les métabolites, au prix d'artefacts de congélation et de coupes plus épaisses."
-  de: "FFPE tauscht molekulare Qualität gegen Morphologie und Verfügbarkeit: Formalin vernetzt und fragmentiert RNA und maskiert Epitope, die Verarbeitung wäscht Lipide aus, aber die Archive sind riesig und die Morphologie ist exzellent. Frisch gefrorenes Gewebe bewahrt längere RNA, Lipide und Metabolite, um den Preis von Gefrierartefakten und dickeren Schnitten."
+  en: "FFPE trades molecular quality for morphology and availability: formalin crosslinks and fragments RNA and masks epitopes, and processing washes out lipids, but archives are huge and morphology is excellent. Fresh-frozen keeps longer RNA, lipids and metabolites, at the cost of freezing artefacts."
+  fr: "Le FFPE sacrifie la qualité moléculaire au profit de la morphologie et de la disponibilité : le formol ponte et fragmente l'ARN et masque des épitopes, et l'inclusion élimine les lipides, mais les archives sont immenses et la morphologie excellente. Le tissu congelé conserve un ARN plus long, les lipides et les métabolites, au prix d'artefacts de congélation."
+  de: "FFPE tauscht molekulare Qualität gegen Morphologie und Verfügbarkeit: Formalin vernetzt und fragmentiert RNA und maskiert Epitope, die Verarbeitung wäscht Lipide aus, aber die Archive sind riesig und die Morphologie ist exzellent. Frisch gefrorenes Gewebe bewahrt längere RNA, Lipide und Metabolite, um den Preis von Gefrierartefakten."
 sources:
   - kind: literature
     label: "Srinivasan, Sedmak & Jewell (2002) Effect of fixatives and tissue processing on the content and integrity of nucleic acids. Am J Pathol 161:1961-1971"
@@ -118,9 +103,6 @@ sources:
   - kind: literature
     label: "Matsubara et al. (2020) DV200 index for assessing RNA integrity in next-generation sequencing. Biomed Res Int 2020:9349132"
     url: "https://doi.org/10.1155/2020/9349132"
-  - kind: literature
-    label: "Gracia Villacampa et al. (2021) Genome-wide spatial expression profiling in formalin-fixed tissues. Cell Genomics 1:100065"
-    url: "https://doi.org/10.1016/j.xgen.2021.100065"
   - kind: literature
     label: "Janesick et al. (2023) High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis (Xenium, FFPE breast cancer). Nat Commun 14:8353"
     url: "https://doi.org/10.1038/s41467-023-43458-x"
@@ -145,17 +127,12 @@ review:
     New expert round (round-plan Expert #5). Statement-style candidates; I avoided mirror pairs
     (a true statement and its exact opposite) so that each button needs its own knowledge.
     Tiers: crosslinking, FFPE archives and FFPE morphology are what most of the field would say
-    (1); probe-based FFPE chemistry, antigen retrieval and lipid loss in paraffin processing
-    need solid working knowledge (2); DV200 is specialist (3). Points to check: (1) "most FFPE
-    spatial kits use targeted probes": true of the main sequencing-based FFPE kits and of all
-    imaging panels, but poly(A)-based FFPE workflows exist (Gracia Villacampa et al. 2021, and
-    in situ polyadenylation methods), hence "most"; (2) the Bancroft textbook citation and the
-    vendor page are general references, not checked page by page; (3) I dropped a planned decoy
-    ("longer formalin fixation improves RNA quality") because Chung et al. 2008 report an
-    optimum around 12–24 h, so very short fixation can also be worse: not firmly false in all
-    ranges. Section thicknesses: routine paraffin sections are 3–5 µm and most spatial
-    fresh-frozen protocols use about 10 µm (Visium and Xenium guides); expert cryostat users can
-    cut thinner, but "usually" keeps the decoy firm. 11 candidates: 7 valid (weights
+    (1); antigen retrieval and lipid loss in paraffin processing
+    need solid working knowledge (2); DV200 is specialist (3). Points to check: (1) the Bancroft
+    textbook citation and the vendor page are general references, not checked page by page; (2)
+    I dropped a planned decoy ("longer formalin fixation improves RNA quality") because Chung et
+    al. 2008 report an optimum around 12–24 h, so very short fixation can also be worse: not
+    firmly false in all ranges. 11 candidates: 7 valid (weights
     10+10+10+25+25+25+50), 4 decoys. Journal DOIs checked on Crossref (2026-12-05); the vendor
     protocol URL was found by web search (2026-12-05; the newer Visium HD FFPE handbook allows
     3–10 µm, mostly validated at 5 µm; core facilities cite a DV200 threshold of about 30%).
@@ -167,7 +144,8 @@ review:
     cultured cells; only the Xenium and CosMx launch papers used FFPE tumours). Nits: label
     "FFPE processing crosslinks and fragments RNA"; probes note says "short probes (often
     ligated pairs)" and "Visium HD FFPE"; OCT described as polyvinyl alcohol and polyethylene
-    glycol. Now 12 candidates: 7 valid, 5 decoys. New DOI checked on Crossref.
+    glycol. Now 10 candidates: 6 valid (weights 10+10+10+25+25+50), 4 decoys. New DOI checked on Crossref.
+    2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed probes, thinner-cryo (poly(A)-based FFPE workflows exist, so "most FFPE spatial kits use targeted probes" rested on "most" and was contestable; section thickness depends on the protocol, e.g. thin cryosections and up to 10 µm FFPE sections for Visium HD, and it overlapped the morphology answer's note on thin paraffin sections).
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

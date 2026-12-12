@@ -96,6 +96,8 @@ No single round has to sit at the centre of every axis below. The **pool** must 
 
 ## Both modes
 
+- **At most 10 options** in a pick round (2026-12-12): more makes players spend too long on one question. The schema enforces it.
+- **No giveaway in the form of the options:** valid answers and decoys share one style (articles, length, how specific they are), so that no surface cue tells them apart. Example: in an organ round, "Heart", "Liver"… next to "A red blood cell", "A gene" let players spot every decoy by its article.
 - No company names in player-facing text. Technology and product names are fine.
 - Everything is sourced. Claude drafts with `status: draft`, and a group member reviews.
 - "Name it" rounds only for closed answer sets. In "name as many as you can" rounds, put the data source in `prompt_note` (e.g. "(source: Human Protein Atlas)"), not the duration (the timer shows it), and explain the selection rule in the reveal.

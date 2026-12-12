@@ -30,11 +30,6 @@ candidates:
       en: "The body's chemical factory, built from tiny repeating units called lobules."
       fr: "L'usine chimique du corps, faite de minuscules unités répétées, les lobules."
       de: "Die Chemiefabrik des Körpers, aufgebaut aus winzigen, sich wiederholenden Einheiten, den Leberläppchen."
-  - id: spleen
-    label: { en: "Spleen", fr: "Rate", de: "Milz" }
-    valid: true
-    tier: 2
-    note: { en: "Filters the blood and recycles old red blood cells.", fr: "Elle filtre le sang et recycle les vieux globules rouges.", de: "Filtert das Blut und recycelt alte rote Blutkörperchen." }
   - id: pancreas
     label: { en: "Pancreas", fr: "Pancréas", de: "Bauchspeicheldrüse" }
     valid: true
@@ -44,7 +39,7 @@ candidates:
       fr: "Il fabrique des sucs digestifs et une hormone, l'insuline. Dans le diabète de type 1, le système immunitaire détruit ses cellules qui fabriquent l'insuline (les cellules bêta)."
       de: "Stellt Verdauungssäfte und das Hormon Insulin her. Bei Typ-1-Diabetes zerstört das Immunsystem ihre insulinbildenden Zellen (Betazellen)."
   - id: thymus
-    label: { en: "Thymus", fr: "Thymus", de: "Thymus" }
+    label: { en: "Thymus gland", fr: "Thymus", de: "Thymus" }
     valid: true
     tier: 3
     note:
@@ -60,40 +55,33 @@ candidates:
       fr: "Ton plus grand organe : environ 2 mètres carrés chez un adulte, fait de plusieurs couches de tissu."
       de: "Dein größtes Organ: etwa 2 Quadratmeter bei Erwachsenen, aus mehreren Gewebeschichten aufgebaut."
   - id: red-blood-cell
-    label: { en: "A red blood cell", fr: "Un globule rouge", de: "Ein rotes Blutkörperchen" }
+    label: { en: "Red blood cell", fr: "Globule rouge", de: "Rotes Blutkörperchen" }
     valid: false
     note:
       en: "One single cell, carrying oxygen. Organs are built from billions of cells working together."
       fr: "Une seule cellule, qui transporte l'oxygène. Les organes sont faits de milliards de cellules qui travaillent ensemble."
       de: "Eine einzige Zelle, die Sauerstoff transportiert. Organe bestehen aus Milliarden Zellen, die zusammenarbeiten."
-  - id: neuron
-    label: { en: "A nerve cell", fr: "Une cellule nerveuse", de: "Eine Nervenzelle" }
-    valid: false
-    note:
-      en: "One single cell (a neuron). Billions of them, plus other cells, build the brain."
-      fr: "Une seule cellule (un neurone). Des milliards d'entre elles, avec d'autres cellules, forment le cerveau."
-      de: "Eine einzige Zelle (ein Neuron). Milliarden davon bilden zusammen mit anderen Zellen das Gehirn."
   - id: mitochondrion
-    label: { en: "A mitochondrion", fr: "Une mitochondrie", de: "Ein Mitochondrium" }
+    label: { en: "Mitochondrion", fr: "Mitochondrie", de: "Mitochondrium" }
     valid: false
     note:
       en: "An organelle: a tiny 'organ' inside a cell, about a micrometre long, that makes energy."
       fr: "Un organite : un minuscule « organe » à l'intérieur d'une cellule, long d'environ un micromètre, qui produit de l'énergie."
       de: "Ein Organell: ein winziges „Organ“ in einer Zelle, etwa einen Mikrometer lang, das Energie liefert."
   - id: butterflies
-    label: { en: "Butterflies in your stomach", fr: "Des papillons dans le ventre", de: "Schmetterlinge im Bauch" }
+    label: { en: "Butterflies in your stomach", fr: "Papillons dans le ventre", de: "Schmetterlinge im Bauch" }
     valid: false
     note:
       en: "Just a fluttery feeling when you're nervous. Your stomach itself is a real organ, though!"
       fr: "Juste une sensation de chatouillis quand tu as le trac. Ton estomac, lui, est un vrai organe !"
       de: "Nur ein flatterndes Gefühl, wenn du aufgeregt bist. Dein Magen selbst ist aber ein echtes Organ!"
-  - id: gene
-    label: { en: "A gene", fr: "Un gène", de: "Ein Gen" }
+  - id: dna
+    label: { en: "DNA", fr: "ADN", de: "DNA" }
     valid: false
     note:
-      en: "A stretch of a DNA molecule holding the recipe for one product. That's the molecular level, the smallest of all here."
-      fr: "Un morceau de molécule d'ADN qui contient la recette d'un produit. C'est le niveau des molécules, le plus petit de tous ici."
-      de: "Ein Abschnitt eines DNA-Moleküls mit dem Rezept für ein Produkt. Das ist die Ebene der Moleküle, die kleinste von allen hier."
+      en: "The molecule that stores your genes, in almost every cell. That's the molecular level, the smallest of all here."
+      fr: "La molécule qui garde tes gènes, dans presque chaque cellule. C'est le niveau des molécules, le plus petit de tous ici."
+      de: "Das Molekül, in dem deine Gene gespeichert sind, in fast jeder Zelle. Das ist die Ebene der Moleküle, die kleinste von allen hier."
 reveal:
   - speaker: noly
     text:
@@ -138,6 +126,7 @@ review:
     diabetes (NIDDK), and Lumma's reveal line adds that spatial omics shows which cells change when
     an organ gets sick. 12 candidates, 3 tier-1 valid answers.
     2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): pancreas note "insulin-making cells (beta cells)". German reveal introduces the field as „Spatial Omics“ (räumliche Omik) (lead's German review). Labels unchanged, still 2 columns.
+    2026-12-12 (lead's review of v0.7.0): trimmed to 10 options (spleen and nerve cell removed; the nerve cell overlapped with the red blood cell as a "single cell" decoy). The lead noted that every decoy started with "A"/"An" and was vaguer than the organ names, which gave them away. Labels now share one form: bare names, no articles. "A gene" became "DNA" (a specific molecule, like the specific organs), and the English "Thymus" became "Thymus gland" so that two-word labels are not all decoys. 6 valid (tiers 1, 1, 1, 2, 2, 3), 4 decoys: butterflies (fun), red blood cell, DNA (player A), mitochondrion (player B). Still 2 columns.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

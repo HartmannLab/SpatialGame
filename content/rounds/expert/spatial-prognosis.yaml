@@ -66,13 +66,6 @@ candidates:
       en: "Immune deserts are the phenotype least likely to respond to checkpoint blockade, and carry a poor prognosis in immunoscore-type analyses."
       fr: "Les déserts immuns sont le phénotype qui a le moins de chances de répondre aux inhibiteurs de checkpoint, et sont de mauvais pronostic dans les analyses de type immunoscore."
       de: "Immunwüsten sind der Phänotyp, der am seltensten auf Checkpoint-Blockade anspricht, und haben in Immunoscore-artigen Analysen eine schlechte Prognose."
-  - id: emvi
-    label: { en: "Colorectal cancer: extramural venous invasion", fr: "Cancer colorectal : invasion veineuse extramurale", de: "Kolorektales Karzinom: extramurale Veneninvasion" }
-    valid: false
-    note:
-      en: "Tumour inside veins beyond the bowel wall: a strong, independent predictor of metastasis and death, and a guideline high-risk feature (vascular invasion)."
-      fr: "Tumeur dans les veines au-delà de la paroi intestinale : un facteur prédictif fort et indépendant de métastases et de décès, et un critère de haut risque des recommandations (invasion vasculaire)."
-      de: "Tumor in Venen jenseits der Darmwand: ein starker, unabhängiger Prädiktor für Metastasierung und Tod und ein Hochrisikomerkmal der Leitlinien (Gefäßinvasion)."
   - id: budding
     label: { en: "Colorectal cancer: high-grade tumour budding at the front", fr: "Cancer colorectal : bourgeonnement tumoral de haut grade au front d'invasion", de: "Kolorektales Karzinom: hochgradiges Tumor-Budding an der Invasionsfront" }
     valid: false
@@ -95,9 +88,9 @@ candidates:
       fr: "Des cellules tumorales qui cheminent le long des nerfs : un critère de haut risque des recommandations dans le cancer du côlon de stade II, associé à la récidive."
       de: "Tumorzellen, die entlang von Nerven wachsen: ein Hochrisikomerkmal der Leitlinien beim Kolonkarzinom im Stadium II, verbunden mit Rezidiven."
 reveal:
-  en: "Where immune and tumour cells sit can carry more information than how many there are. T cells in the tumour core and invasive margin, mature TLS, stromal TILs in breast cancer and intraepithelial T cells in ovarian cancer track with better outcomes, and inflamed tumours respond best to checkpoint blockade. Immune deserts, tumour budding, venous and perineural invasion and stroma-rich tumours track with worse ones. Immunoscore, stromal TILs and tumour budding are the most standardised, with consensus scoring methods."
-  fr: "L'emplacement des cellules immunitaires et tumorales peut en dire plus que leur nombre. Les lymphocytes T au centre de la tumeur et à la marge invasive, les TLS matures, les TIL stromaux dans le cancer du sein et les lymphocytes T intraépithéliaux dans le cancer de l'ovaire vont de pair avec une évolution plus favorable, et les tumeurs inflammées répondent le mieux aux inhibiteurs de checkpoint. Les déserts immuns, le bourgeonnement tumoral, l'invasion veineuse et périnerveuse et les tumeurs riches en stroma vont de pair avec une évolution défavorable. L'Immunoscore, les TIL stromaux et le bourgeonnement tumoral sont les plus standardisés, avec des méthodes d'évaluation consensuelles."
-  de: "Wo Immun- und Tumorzellen sitzen, kann mehr verraten als ihre Anzahl. T-Zellen im Tumorzentrum und am invasiven Rand, reife TLS, stromale TILs beim Mammakarzinom und intraepitheliale T-Zellen beim Ovarialkarzinom gehen mit einem besseren Outcome einher, und „inflamed“ Tumoren sprechen am besten auf Checkpoint-Blockade an. Immunwüsten, Tumor-Budding, Venen- und perineurale Invasion sowie stromareiche Tumoren gehen mit einem schlechteren einher. Immunoscore, stromale TILs und Tumor-Budding sind am stärksten standardisiert, mit Konsens-Bewertungsmethoden."
+  en: "Where immune and tumour cells sit can carry more information than how many there are. T cells in the tumour core and invasive margin, mature TLS, stromal TILs in breast cancer and intraepithelial T cells in ovarian cancer track with better outcomes, and inflamed tumours respond best to checkpoint blockade. Immune deserts, tumour budding, perineural invasion and stroma-rich tumours track with worse ones. Immunoscore, stromal TILs and tumour budding are the most standardised, with consensus scoring methods."
+  fr: "L'emplacement des cellules immunitaires et tumorales peut en dire plus que leur nombre. Les lymphocytes T au centre de la tumeur et à la marge invasive, les TLS matures, les TIL stromaux dans le cancer du sein et les lymphocytes T intraépithéliaux dans le cancer de l'ovaire vont de pair avec une évolution plus favorable, et les tumeurs inflammées répondent le mieux aux inhibiteurs de checkpoint. Les déserts immuns, le bourgeonnement tumoral, l'invasion périnerveuse et les tumeurs riches en stroma vont de pair avec une évolution défavorable. L'Immunoscore, les TIL stromaux et le bourgeonnement tumoral sont les plus standardisés, avec des méthodes d'évaluation consensuelles."
+  de: "Wo Immun- und Tumorzellen sitzen, kann mehr verraten als ihre Anzahl. T-Zellen im Tumorzentrum und am invasiven Rand, reife TLS, stromale TILs beim Mammakarzinom und intraepitheliale T-Zellen beim Ovarialkarzinom gehen mit einem besseren Outcome einher, und „inflamed“ Tumoren sprechen am besten auf Checkpoint-Blockade an. Immunwüsten, Tumor-Budding, perineurale Invasion sowie stromareiche Tumoren gehen mit einem schlechteren einher. Immunoscore, stromale TILs und Tumor-Budding sind am stärksten standardisiert, mit Konsens-Bewertungsmethoden."
 sources:
   - kind: literature
     label: "Galon J et al. (2006) Type, density, and location of immune cells within human colorectal tumors predict clinical outcome. Science 313:1960-1964"
@@ -166,12 +159,6 @@ sources:
     label: "Lugli A et al. (2017) Recommendations for reporting tumor budding in colorectal cancer based on the International Tumor Budding Consensus Conference (ITBCC) 2016. Mod Pathol 30:1299-1311"
     url: "https://doi.org/10.1038/modpathol.2017.46"
   - kind: literature
-    label: "Betge J et al. (2012) Intramural and extramural vascular invasion in colorectal cancer: prognostic significance and quality of pathology reporting. Cancer 118:628-638"
-    url: "https://doi.org/10.1002/cncr.26310"
-  - kind: literature
-    label: "Siddiqui MRS et al. (2017) A meta-analysis comparing the risk of metastases in patients with rectal cancer and MRI-detected extramural vascular invasion (mrEMVI) vs mrEMVI-negative cases. Br J Cancer 116:1513-1519"
-    url: "https://doi.org/10.1038/bjc.2017.99"
-  - kind: literature
     label: "Huijbers A et al. (2013) The proportion of tumor-stroma as a strong prognosticator for stage II and III colon cancer patients: validation in the VICTOR trial. Ann Oncol 24:179-185"
     url: "https://doi.org/10.1093/annonc/mds246"
   - kind: literature
@@ -213,6 +200,7 @@ review:
     "more frequent in MSI-high tumours". New DOIs checked on Crossref. The earlier remark about
     framing the excluded decoy "before checkpoint blockade" no longer applies; the desert decoy keeps
     that framing.
+    2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed emvi (it overlapped perineural invasion, both invasion items from the same ESMO high-risk list, and its histological label rested on one cohort plus a meta-analysis of MRI-detected EMVI in rectal cancer).
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

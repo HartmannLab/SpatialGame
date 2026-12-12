@@ -42,14 +42,6 @@ candidates:
       en: "The immune system destroys the insulin-making cells (beta cells), which sit in tiny clusters (islets) in the pancreas."
       fr: "Le système immunitaire détruit les cellules qui fabriquent l'insuline (les cellules bêta), regroupées en minuscules amas (les îlots) dans le pancréas."
       de: "Das Immunsystem zerstört die insulinbildenden Zellen (Betazellen), die in winzigen Grüppchen (Inseln) in der Bauchspeicheldrüse sitzen."
-  - id: tb-lungs
-    label: { en: "Tuberculosis: lungs", fr: "Tuberculose : poumons", de: "Tuberkulose: Lunge" }
-    valid: true
-    tier: 2
-    note:
-      en: "TB bacteria most often attack the lungs, where immune cells wall them off in little balls called granulomas. TB is preventable and curable."
-      fr: "Les bactéries de la tuberculose attaquent le plus souvent les poumons, où des cellules immunitaires les enferment dans de petites boules appelées granulomes. La tuberculose peut être évitée et guérie."
-      de: "Tuberkulose-Bakterien befallen meist die Lunge, wo Immunzellen sie in kleinen Kügelchen einmauern, den Granulomen. Tuberkulose ist vermeidbar und heilbar."
   - id: crohns-gut
     label: { en: "Crohn's disease: gut", fr: "Maladie de Crohn : intestin", de: "Morbus Crohn: Darm" }
     valid: true
@@ -73,13 +65,6 @@ candidates:
       en: "Tooth decay happens in teeth, when mouth bacteria make acids that eat into them. Your toes are safe!"
       fr: "Les caries touchent les dents, quand les bactéries de la bouche fabriquent des acides qui les rongent. Tes orteils ne risquent rien !"
       de: "Karies entsteht in den Zähnen, wenn Bakterien im Mund Säuren bilden, die sich hineinfressen. Deine Zehen sind sicher!"
-  - id: asthma-kneecaps
-    label: { en: "Asthma: kneecaps", fr: "Asthme : rotules", de: "Asthma: Kniescheiben" }
-    valid: false
-    note:
-      en: "Asthma narrows the airways in the lungs. Kneecaps have nothing to do with it."
-      fr: "L'asthme rétrécit les voies respiratoires dans les poumons. Les rotules n'y sont pour rien."
-      de: "Asthma verengt die Atemwege in der Lunge. Die Kniescheiben haben damit nichts zu tun."
   - id: pneumonia-kidneys
     label: { en: "Pneumonia: kidneys", fr: "Pneumonie : reins", de: "Pneumonie: Nieren" }
     valid: false
@@ -141,12 +126,6 @@ sources:
     label: "Damond N et al. (2019) A map of human type 1 diabetes progression by imaging mass cytometry. Cell Metab 29:755-768"
     url: "https://doi.org/10.1016/j.cmet.2018.11.014"
   - kind: website
-    label: "WHO fact sheet: Tuberculosis (caused by bacteria, most often affects the lungs; preventable and curable)"
-    url: "https://www.who.int/news-room/fact-sheets/detail/tuberculosis"
-  - kind: literature
-    label: "McCaffrey EF et al. (2022) The immunoregulatory landscape of human tuberculosis granulomas. Nat Immunol 23:318-329"
-    url: "https://doi.org/10.1038/s41590-021-01121-x"
-  - kind: website
     label: "NIDDK (NIH): Crohn's disease, definition and facts (chronic inflammation in the digestive tract, most commonly the small intestine and the beginning of the large intestine)"
     url: "https://www.niddk.nih.gov/health-information/digestive-diseases/crohns-disease/definition-facts"
   - kind: literature
@@ -161,9 +140,6 @@ sources:
   - kind: website
     label: "MedlinePlus (NIH): Tooth decay"
     url: "https://medlineplus.gov/toothdecay.html"
-  - kind: website
-    label: "MedlinePlus (NIH): Asthma"
-    url: "https://medlineplus.gov/asthma.html"
   - kind: website
     label: "MedlinePlus (NIH): Pneumonia"
     url: "https://medlineplus.gov/pneumonia.html"
@@ -181,10 +157,9 @@ review:
     organ where it mainly does its damage (per an NIH or WHO page), and at least one peer-reviewed
     spatial omics study of that organ in that disease (cited; this backs the reveal line "each of
     these organs has been mapped cell by cell"). Tiers: A knows Alzheimer's (brain), COVID-19 (lungs)
-    and heart attack (heart); B knows type 1 diabetes (pancreas), TB (lungs) and Crohn's (gut); C
+    and heart attack (heart); B knows type 1 diabetes (pancreas) and Crohn's (gut); C
     knows multiple sclerosis affects the brain and spinal cord (A and B often think of muscles or
-    "nerves" in general). Decoys: two fun ones for player A (tooth decay in the big toe, asthma in
-    the kneecaps) and two plausible ones for player B (pneumonia in the kidneys, osteoporosis in the
+    "nerves" in general). Decoys: one fun one for player A (tooth decay in the big toe) and two plausible ones for player B (pneumonia in the kidneys, osteoporosis in the
     blood). No C-level decoy. Decoys were chosen so that no "secondary" involvement makes them
     arguable (e.g. I avoided "Crohn's: eyes", "COVID-19: hair", "TB: bones", which all have real
     links). Each disease appears only once, so no pair gives another away. All DOIs and the
@@ -214,8 +189,9 @@ review:
     since leukaemia can occasionally involve the lungs. The prompt now says "the organ it mainly
     attacks" (plainer than "where it does most of its damage", same meaning), and the reveal says
     "the organ in each right pair has been mapped", so it no longer seems to cover the decoy
-    organs. Now 7 valid, 5 decoys (2 fun for A, 3 for B), 12 candidates.
+    organs. Now 7 valid, 5 decoys (2 fun for A, 3 for B), 12 candidates (10 since 2026-12-12).
     2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): "air sacs (alveoli)", "blocked heart artery (coronary artery)" (German: Herzkranzgefäß, the standard word), "insulin-making cells (beta cells)", decoy note "thin layers (meninges)". German reveal introduces the field as „Spatial Omics“ (räumliche Omik). Labels unchanged.
+    2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed tb-lungs, asthma-kneecaps (TB: lungs repeated the organ of COVID-19: lungs, and TB is covered in depth by infection-in-tissue; asthma: kneecaps was the second fun decoy, redundant with the big-toe one, and one of four lung diseases in the round). Their sources (WHO TB fact sheet, McCaffrey et al. 2022, MedlinePlus asthma) went with them. Now 6 valid (T1 3, T2 2, T3 1) and 4 decoys (1 fun for A, 3 for B).
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

@@ -1,6 +1,6 @@
 # Game plan (living document)
 
-Status: **v0.7.0** (2026-12-09): replayable Daily with today's high score, language menu, folded recap, real terms in Education, German wording fixes. Planning rounds 1–10 are answered (see `decisions.md`). The APK runs on Android. Audience rules are in `content-guidelines.md`, translation rules in `translation-guide.md`. Items marked _TBD_ are listed under Open questions.
+Status: **v0.7.1** (2026-12-12): at most 10 options per pick round, content fixes from the lead's review of v0.7.0. Planning rounds 1–11 are answered (see `decisions.md`). The APK runs on Android. Audience rules are in `content-guidelines.md`, translation rules in `translation-guide.md`. Items marked _TBD_ are listed under Open questions.
 
 ## Pitch
 
@@ -22,7 +22,7 @@ These are settled; see `decisions.md`.
 
 | Type | Mechanic | Used in |
 |---|---|---|
-| **Pick until you bust** | A grid of text or image candidates. Tap valid ones one by one: tier 1 = 10 pts, tier 2 = 25, tier 3 = 50. **Stop** banks the points. A wrong pick ends the round and halves its points. | Education (main), Expert |
+| **Pick until you bust** | A grid of up to 10 text or image candidates. Tap valid ones one by one: tier 1 = 10 pts, tier 2 = 25, tier 3 = 50. **Stop** banks the points. A wrong pick ends the round and halves its points. | Education (main), Expert |
 | **Name it** | Single mode: type one answer before the timer ends. Multi mode: name as many as you can (e.g. 45 s); distinct answers add up towards a par score. Retries are allowed until time's up. The answer scores by tier, so obvious answers float. Only for closed answer sets. Matching is exact on canonical names and aliases after normalisation. One typo is forgiven only for answers of 8 characters or more. | Mostly Expert |
 | **Spot the region** | Tap on a tissue image or spatial map. Each distinct target found counts, up to the number of taps. Give up / Stop banks what was found. | Both |
 
@@ -130,12 +130,19 @@ The data tool `tools/hpa_mito_round.py` (uv) regenerates the HPA mitochondrial-p
    - Later, maybe the Play Store (developer account, privacy statement: no data collected), and iOS or a PWA.
 6. **Courtesy notes** to the two researchers behind Lumma and Noly once the draft is stable.
 
+## Future ideas (from the lead, 2026-12-12: tracked, not scheduled)
+
+1. **Timed rounds everywhere** (to test against the current untimed pick rounds): for example 10 s plus 5 s per answer, enough to read everything while keeping the pressure on. Try it in a playtest before deciding.
+2. **Event edition:** a clone of the repository for local events (open days, conferences) with a shared leaderboard on GitHub. A leaderboard stores nicknames and scores, so it goes against two hard constraints (no backend, no collected player data): the event clone would need its own rules, e.g. opt-in nicknames only.
+3. **Question platform:** scientists, including external ones, submit questions in several formulations. Once the lead approves a question, Claude adds its own best phrasing, the game shuffles the variants, and we compare them by how well players say they understood and by the share of correct answers. This needs player data, so it reopens the hard constraints (static, no backend, no data collection): it would need a backend or service, consent and a privacy statement, and possibly an ethics check if the results are published.
+
 ## Open questions
 
 - **Name:** "Spatial Visitors" is a working title. Alternatives: Lost in Spatial, Spatial Odyssey, Close Encounters of the Cellular Kind…
 - **Copyright holder:** Loan Vulliard and the Hartmann Lab (decided 2026-12-09). Points to check before the repository goes public are listed in `LICENSING.md`.
 - **Licence details:**
   - AGPL-3.0-or-later plus a commercial licence is decided.
-  - Still open: the copyright holder's name, a contact for commercial licensing, a contributor licence agreement, and sign-off from the institute's tech transfer office.
+  - Commercial licence contact: Loan Vulliard, who forwards requests (decided 2026-12-10).
+  - Still open: a contact route that is fine to publish, a contributor licence agreement, and sign-off from the institute's tech transfer office.
 - **Scoring feel:** are tier points (10/25/50) and the linear ladder mapping right?
 - **Player-facing sources:** reveal cards currently show them in a collapsible list.

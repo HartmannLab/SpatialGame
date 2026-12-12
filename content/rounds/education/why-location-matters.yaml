@@ -40,17 +40,6 @@ candidates:
       en: "Invasion means cancer cells are found beyond the tumour's border, where they don't belong. That's a question about place."
       fr: "On parle d’invasion quand on trouve des cellules cancéreuses au-delà de la bordure de la tumeur, là où elles n’ont rien à faire. C’est une question d’emplacement."
       de: "Invasion heißt, dass Krebszellen jenseits der Tumorgrenze zu finden sind, wo sie nicht hingehören. Das ist eine Frage des Ortes."
-  - id: low-oxygen
-    label:
-      en: "Which cells are likely to be short of oxygen (hypoxia)?"
-      fr: "Quelles cellules risquent de manquer d’oxygène (hypoxie) ?"
-      de: "Welche Zellen haben wahrscheinlich zu wenig Sauerstoff (Hypoxie)?"
-    valid: true
-    tier: 2
-    note:
-      en: "Oxygen only travels a short way out of a blood vessel (about a tenth to a fifth of a millimetre), so the answer depends on how far each cell sits from the nearest vessel."
-      fr: "L’oxygène ne va pas bien loin hors d’un vaisseau sanguin (environ un dixième à un cinquième de millimètre) : la réponse dépend donc de la distance entre chaque cellule et le vaisseau le plus proche."
-      de: "Sauerstoff kommt aus einem Blutgefäß nur ein kurzes Stück weit (etwa ein Zehntel bis ein Fünftel Millimeter). Die Antwort hängt also davon ab, wie weit jede Zelle vom nächsten Gefäß entfernt sitzt."
   - id: layers
     label:
       en: "Are the cells arranged in neat layers, like in the skin?"
@@ -91,13 +80,6 @@ candidates:
       en: "Cells don't hold races, and neither a map nor a count could name the winner!"
       fr: "Les cellules ne font pas de courses, et ni une carte ni un comptage ne pourraient désigner le vainqueur !"
       de: "Zellen veranstalten keine Wettrennen, und weder eine Kartierung noch eine Zählung könnte den Sieger nennen!"
-  - id: dream
-    label: { en: "What does the tumour dream about?", fr: "À quoi rêve la tumeur ?", de: "Wovon träumt der Tumor?" }
-    valid: false
-    note:
-      en: "Tumours don't sleep or dream. A map shows where cells are, not what they imagine."
-      fr: "Les tumeurs ne dorment pas et ne rêvent pas. Une carte montre où sont les cellules, pas ce qu’elles imaginent."
-      de: "Tumoren schlafen und träumen nicht. Eine Kartierung zeigt, wo Zellen sind, nicht was sie sich vorstellen."
   - id: blood-count
     label:
       en: "How many white blood cells are in a blood sample (blood count)?"
@@ -158,9 +140,6 @@ sources:
   - kind: website
     label: "National Cancer Institute: What is cancer? (cancer cells invade nearby tissue)"
     url: "https://www.cancer.gov/about-cancer/understanding/what-is-cancer"
-  - kind: literature
-    label: "Carmeliet P & Jain RK (2000) Angiogenesis in cancer and other diseases. Nature 407:249-257 (cells lie within the 100-200 µm diffusion limit of oxygen from a blood vessel)"
-    url: "https://doi.org/10.1038/35025220"
   - kind: textbook
     label: "OpenStax Anatomy and Physiology 2e, section 5.1: Layers of the skin (dividing basal cells at the bottom; dead keratinocytes in the stratum corneum on top)"
     url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin"
@@ -206,6 +185,7 @@ review:
     the skin?", player B). Decoys: race and dreams (A), white cell count and skin cell kinds (B),
     immune share (C).
     2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): labels "(invasion)", "(hypoxia)" (valid) and the decoy "How many white blood cells are in a blood sample (blood count)?" (DE Blutbild); notes "(recurrence)", "(paracrine signalling)", "(lobules)", "(single-cell analysis)" (DE Single-Cell-Analyse). German (lead's review): "Karte" is now "(räumliche) Kartierung" throughout, and the reveal introduces the field as „Spatial Omics“ (räumliche Omik).
+    2026-12-12 (lead's review of v0.7.0): removed the hypoxia option ("Which cells are likely to be short of oxygen?"): ambiguous at best, because hypoxia has more direct readouts (hypoxia-response genes and markers) than the distance to the nearest vessel; its source (Carmeliet & Jain 2000) went with it. To reach the 10-option cap, the second fun decoy (tumour dreams) was also removed; the running race stays as the fun decoy. 6 valid (tiers 1, 1, 2, 2, 3, 3), 4 decoys: race (A), blood count, skin cell kinds, immune share (B).
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

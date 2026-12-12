@@ -50,14 +50,6 @@ candidates:
       en: "Capillaries are only 5 to 10 thousandths of a millimetre wide, just wide enough for a red blood cell to squeeze through. The veins you can see are much bigger."
       fr: "Les capillaires ne font que 5 à 10 millièmes de millimètre de large, juste assez pour qu’un globule rouge s’y faufile. Les veines que tu peux voir sont bien plus grosses."
       de: "Kapillaren sind nur 5 bis 10 tausendstel Millimeter breit, gerade breit genug, dass sich ein rotes Blutkörperchen hindurchzwängen kann. Die Venen, die du sehen kannst, sind viel größer."
-  - id: ribosome
-    label: { en: "A ribosome", fr: "Un ribosome", de: "Ein Ribosom" }
-    valid: true
-    tier: 2
-    note:
-      en: "The cell's protein-making machine is about 20 to 30 millionths of a millimetre across. An ordinary light microscope can't make one out."
-      fr: "La machine à fabriquer les protéines de la cellule mesure environ 20 à 30 millionièmes de millimètre. Un microscope optique ordinaire ne peut pas la distinguer."
-      de: "Die Proteinmaschine der Zelle ist etwa 20 bis 30 millionstel Millimeter groß. Ein normales Lichtmikroskop kann sie nicht erkennen."
   - id: nerve-fibre
     label:
       en: "A single nerve fibre running from your spine to your toe"
@@ -76,13 +68,6 @@ candidates:
       en: "It looks small, but it's gigantic and easy to see on a clear night. We sometimes park our ship behind it!"
       fr: "Elle a l’air petite, mais elle est gigantesque et facile à voir par une nuit claire. Nous garons parfois notre vaisseau derrière !"
       de: "Er sieht klein aus, ist aber riesig und in einer klaren Nacht leicht zu sehen. Manchmal parken wir unser Raumschiff dahinter!"
-  - id: ant
-    label: { en: "An ant", fr: "Une fourmi", de: "Eine Ameise" }
-    valid: false
-    note:
-      en: "Even small ants are easy to spot marching across the kitchen floor."
-      fr: "Même les petites fourmis se repèrent facilement quand elles défilent sur le sol de la cuisine."
-      de: "Selbst kleine Ameisen sieht man leicht, wenn sie über den Küchenboden marschieren."
   - id: salt-grain
     label: { en: "A grain of table salt", fr: "Un grain de sel de table", de: "Ein Körnchen Speisesalz" }
     valid: false
@@ -94,9 +79,9 @@ candidates:
     label: { en: "A lymph node", fr: "Un ganglion lymphatique", de: "Ein Lymphknoten" }
     valid: false
     note:
-      en: "Lymph nodes are small, bean-shaped and usually up to 2.5 cm long: easy to see. Doctors can feel swollen ones in your neck when you're ill."
-      fr: "Les ganglions lymphatiques sont petits, en forme de haricot, et mesurent en général jusqu’à 2,5 cm : faciles à voir. Les médecins peuvent sentir ceux qui ont gonflé dans ton cou quand tu es malade."
-      de: "Lymphknoten sind klein, bohnenförmig und meist bis zu 2,5 cm lang: leicht zu sehen. Wenn du krank bist, können Ärztinnen und Ärzte geschwollene Lymphknoten an deinem Hals ertasten."
+      en: "Lymph nodes are bean-shaped and usually up to about 2.5 cm long: bigger than many people think, and easy to see. Doctors can feel swollen ones in your neck when you're ill."
+      fr: "Les ganglions lymphatiques ont une forme de haricot et mesurent en général jusqu’à 2,5 cm environ : plus gros qu’on ne le croit, et faciles à voir. Les médecins peuvent sentir ceux qui ont gonflé dans ton cou quand tu es malade."
+      de: "Lymphknoten sind bohnenförmig und meist bis zu etwa 2,5 cm lang: größer, als viele denken, und leicht zu sehen. Wenn du krank bist, können Ärztinnen und Ärzte geschwollene Lymphknoten an deinem Hals ertasten."
   - id: dna-clump
     label: { en: "A clump of DNA pulled out of strawberries", fr: "Un amas d’ADN extrait de fraises", de: "Ein DNA-Klumpen aus Erdbeeren" }
     valid: false
@@ -140,9 +125,6 @@ sources:
   - kind: textbook
     label: "OpenStax Anatomy and Physiology 2e, section 20.1: Structure and function of blood vessels (capillary lumen 5-10 µm; the smallest are just wide enough for an erythrocyte to squeeze through)"
     url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels"
-  - kind: website
-    label: "Encyclopaedia Britannica: Ribosome (the E. coli ribosome is about 200 Å, i.e. 20 nm, in diameter; eukaryotic ribosomes are somewhat larger)"
-    url: "https://www.britannica.com/science/ribosome"
   - kind: website
     label: "NCI SEER Training Modules: Lymph nodes (small bean-shaped structures, usually less than 2.5 cm long)"
     url: "https://training.seer.cancer.gov/anatomy/lymphatic/components/nodes.html"
@@ -194,6 +176,7 @@ review:
     rare giants mentioned (Volland et al. 2022); ribosome note "An ordinary light microscope can't
     make one out"; reveal "the biggest human cell by volume". Tiers now: T1 3, T2 3, T3 1.
     2026-12-09: German reveal introduces the field as „Spatial Omics“ (räumliche Omik) (lead's German review). No paraphrased terms needed brackets here (labels and notes already name them).
+    2026-12-12 (lead's review of v0.7.0): the lymph-node note no longer calls lymph nodes small: the point is that they are bigger than people think (up to about 2.5 cm). Trimmed to 10 options: removed the ribosome (a third molecular-scale valid answer, after the virus and the DNA molecule, and less familiar to players A and B) and the ant (a second "small but visible" decoy for player A, after the salt grain). 6 valid (tiers 1, 1, 1, 2, 2, 3), 4 decoys: Moon (fun), salt grain (A), lymph node (B), DNA clump (B/C).
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

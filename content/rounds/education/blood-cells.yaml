@@ -58,13 +58,6 @@ candidates:
       en: "The most common white blood cells (about half to two-thirds of them): fast first responders that rush out to swallow bacteria (phagocytosis)."
       fr: "Les globules blancs les plus courants (de la moitié aux deux tiers environ) : des premiers secours rapides, qui foncent avaler les bactéries (phagocytose)."
       de: "Die häufigsten weißen Blutkörperchen (etwa die Hälfte bis zwei Drittel): schnelle Ersthelfer, die losstürmen, um Bakterien zu verschlucken (Phagozytose)."
-  - id: alien-spaceship
-    label: { en: "A tiny alien spaceship", fr: "Un mini vaisseau extraterrestre", de: "Ein winziges Alien-Raumschiff" }
-    valid: false
-    note:
-      en: "Not even ours! We study Earthlings from orbit, and our ship is far too big for a blood vessel."
-      fr: "Même pas le nôtre ! Nous étudions les Terriens depuis notre orbite, et notre vaisseau est bien trop gros pour un vaisseau sanguin."
-      de: "Nicht mal unseres! Wir erforschen die Erdlinge aus dem Orbit, und unser Raumschiff ist viel zu groß für ein Blutgefäß."
   - id: nerve-cells
     label: { en: "Nerve cells", fr: "Cellules nerveuses", de: "Nervenzellen" }
     valid: false
@@ -79,13 +72,6 @@ candidates:
       en: "They stay anchored in your muscles (and in the walls of your blood vessels!). Arm and leg muscle cells can be centimetres long: far too big to ride along."
       fr: "Elles restent ancrées dans tes muscles (et dans la paroi de tes vaisseaux sanguins !). Celles des bras et des jambes peuvent mesurer plusieurs centimètres : bien trop grandes pour se laisser emporter."
       de: "Sie bleiben in deinen Muskeln verankert (und in den Wänden deiner Blutgefäße!). Muskelzellen in Armen und Beinen können zentimeterlang sein: viel zu groß zum Mitreisen."
-  - id: liver-cells
-    label: { en: "Liver cells", fr: "Cellules du foie", de: "Leberzellen" }
-    valid: false
-    note:
-      en: "They stay in the liver, cleaning and processing the blood that flows past them."
-      fr: "Elles restent dans le foie, où elles nettoient et traitent le sang qui passe devant elles."
-      de: "Sie bleiben in der Leber und reinigen und verarbeiten das Blut, das an ihnen vorbeifließt."
   - id: fat-cells
     label: { en: "Fat cells", fr: "Cellules graisseuses", de: "Fettzellen" }
     valid: false
@@ -163,6 +149,7 @@ review:
     spaceship), 2 for player A (nerve, muscle cells), 3 for player B (liver cells, fat cells, air
     bubbles). A fish or boat decoy was avoided as too close to an ocean theme.
     2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): neutrophil note "swallow bacteria (phagocytosis)", fat-cell note "packages of fat and protein (lipoproteins)". German reveal introduces the field as „Spatial Omics“ (räumliche Omik) (lead's German review). Labels unchanged, still 2 columns.
+    2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): the lead removed the alien spaceship and liver cells. 6 valid (tiers 1, 1, 2, 2, 2, 3), 4 decoys: nerve and muscle cells (player A), fat cells and air bubbles (player B). No fun decoy left, by the lead's choice. Still 2 columns, even count.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

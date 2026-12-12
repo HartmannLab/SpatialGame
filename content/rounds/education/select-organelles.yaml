@@ -65,20 +65,6 @@ candidates:
       en: "A real organelle, but only in plants and algae, where it captures sunlight to make sugar (photosynthesis). Human cells have none."
       fr: "Un vrai organite, mais seulement chez les plantes et les algues, où il capte la lumière du soleil pour fabriquer du sucre (photosynthèse). Les cellules humaines n’en ont pas."
       de: "Eine echte Organelle, aber nur in Pflanzen und Algen, wo sie Sonnenlicht einfängt, um Zucker herzustellen (Fotosynthese). Menschliche Zellen haben keine."
-  - id: cell-wall
-    label: { en: "Cell wall", fr: "Paroi cellulaire", de: "Zellwand" }
-    valid: false
-    note:
-      en: "Plants, fungi and bacteria build a stiff wall around their cells. Human cells only have a soft, flexible membrane."
-      fr: "Les plantes, les champignons et les bactéries construisent une paroi rigide autour de leurs cellules. Les cellules humaines n’ont qu’une membrane douce et souple."
-      de: "Pflanzen, Pilze und Bakterien bauen eine steife Wand um ihre Zellen. Menschliche Zellen haben nur eine weiche, biegsame Membran."
-  - id: heart
-    label: { en: "Heart", fr: "Cœur", de: "Herz" }
-    valid: false
-    note:
-      en: "That's an organ, built from billions of cells. Organelles are the tiny 'organs' inside a single cell."
-      fr: "Ça, c’est un organe, fait de milliards de cellules. Les organites sont les minuscules « organes » à l’intérieur d’une seule cellule."
-      de: "Das ist ein Organ, gebaut aus Milliarden von Zellen. Organellen sind die winzigen „Organe“ in einer einzelnen Zelle."
   - id: red-blood-cell
     label: { en: "A red blood cell", fr: "Un globule rouge", de: "Ein rotes Blutkörperchen" }
     valid: false
@@ -140,8 +126,7 @@ review:
     machine), centrosome/centrioles, nucleolus and other membraneless condensates,
     vesicles/endosomes (borderline "organelles"), vacuoles (small vacuoles exist in some
     animal cells), cilia and the sperm flagellum (human sperm do have one). Decoys: a
-    plant-only organelle (chloroplast), a plant/fungal/bacterial structure (cell wall), an
-    organ (heart), a whole cell (red blood cell) and a molecule (haemoglobin). The
+    plant-only organelle (chloroplast), a whole cell (red blood cell) and a molecule (haemoglobin). The
     red-blood-cell note says it ejects its nucleus and mitochondria as it matures (true for
     mammalian erythrocytes). Haemoglobin is ~5-6 nm across vs ~0.1-1 µm for the smallest
     organelles (lysosomes, peroxisomes), hence the deliberately vague "far, far smaller".
@@ -154,8 +139,9 @@ review:
     umbilical-cord round; the navel is the scar where the cord was attached). Decoys now: belly
     button, heart, red blood cell (player A); chloroplast, cell wall, haemoglobin (player B).
     Disease link added to the lysosome note (lysosomal storage diseases, Platt et al. 2018 review),
-    worded gently with "rare". Reveal unchanged. 12 candidates.
+    worded gently with "rare". Reveal unchanged. 12 candidates (10 since 2026-12-12).
     2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): "usable energy (ATP)", "rare diseases (lysosomal storage diseases)", "captures sunlight to make sugar (photosynthesis)", reveal "moved in for good (endosymbiosis)" (Roger et al. 2017). Labels unchanged, still 2 columns.
+    2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed cell-wall, heart (the cell wall repeated the chloroplast's "plants only" reasoning and is not an organelle in plants either; the heart repeated the belly button's "made of many cells" reasoning). Chloroplast stays as the plant decoy (a real organelle, so the better test for player B); cell-contents keeps a cell-wall decoy. Now 6 valid (T1 2, T2 3, T3 1) and 4 decoys (belly button fun and red blood cell for A, chloroplast and haemoglobin for B).
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

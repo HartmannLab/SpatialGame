@@ -25,14 +25,6 @@ candidates:
       en: "Antibodies tagged with dyes, metals or DNA barcodes can light up dozens of proteins on one slice."
       fr: "Des anticorps marqués avec des colorants, des métaux ou des codes-barres d’ADN peuvent faire ressortir des dizaines de protéines sur une seule tranche."
       de: "Antikörper, die mit Farbstoffen, Metallen oder DNA-Barcodes markiert sind, können Dutzende Proteine auf einer einzigen Scheibe sichtbar machen."
-  - id: cell-types
-    label: { en: "Which cell sits where", fr: "Quelle cellule se trouve où", de: "Welche Zelle wo sitzt" }
-    valid: true
-    tier: 1
-    note:
-      en: "Read enough genes or proteins and you can name every cell, then draw a map of who lives next to whom."
-      fr: "Lis assez de gènes ou de protéines, et tu peux nommer chaque cellule, puis dessiner la carte de qui vit à côté de qui."
-      de: "Lies genug Gene oder Proteine, dann kannst du jede Zelle benennen und kartieren, wer neben wem wohnt."
   - id: germs
     label: { en: "Germs hiding in the tissue", fr: "Des microbes cachés dans le tissu", de: "Keime, die sich im Gewebe verstecken" }
     valid: true
@@ -72,13 +64,6 @@ candidates:
       en: "Cells don't know their owner's birthday, and the stars have no say in biology."
       fr: "Les cellules ne connaissent pas l’anniversaire de leur propriétaire, et les étoiles n’ont pas leur mot à dire en biologie."
       de: "Zellen kennen den Geburtstag ihres Besitzers nicht, und die Sterne haben in der Biologie nichts zu melden."
-  - id: owner-name
-    label: { en: "The owner's name", fr: "Le nom de son propriétaire", de: "Der Name des Besitzers" }
-    valid: false
-    note:
-      en: "DNA says a lot about a person, which is why tissue data is handled with care. But no name is written in it!"
-      fr: "L’ADN en dit long sur une personne, c’est pourquoi les données de tissus sont traitées avec soin. Mais aucun nom n’y est écrit !"
-      de: "DNA verrät viel über einen Menschen, deshalb werden Gewebedaten sorgfältig behandelt. Aber ein Name steht nicht darin!"
   - id: live-video
     label: { en: "A live video of the cells moving (live-cell imaging)", fr: "Une vidéo en direct des cellules qui bougent (imagerie de cellules vivantes)", de: "Ein Live-Video der Zellen in Bewegung (Live-Cell-Imaging)" }
     valid: false
@@ -141,11 +126,8 @@ review:
   reviewed_by: []
   notes: >-
     Decoys were chosen to be clearly impossible rather than merely hard (no temperature,
-    blood type, age or eye colour, which are arguable). "The owner's name": DNA can identify
-    a person, which the note says, but a name is not encoded; confirm the note's tone is
-    right for outreach. "Unpacked DNA" is a lay rewording of open chromatin; check it is
-    not misleading. "Which cell sits where" is inferred from the molecular readout rather
-    than measured directly; fine for laypeople, but flag if you prefer stricter wording.
+    blood type, age or eye colour, which are arguable). "Unpacked DNA" is a lay rewording of open chromatin; check it is
+    not misleading.
     Round 5: "Where a medicine went" was removed; reinstate only with an unambiguous
     example of a drug mapped (e.g. by MALDI-MSI) in human tissue harvested after dosing.
     Round 7 audience audit (2026-12-04): all four decoys were fun ones, so player A could rule
@@ -156,11 +138,12 @@ review:
     valid answer with a disease link, "Germs hiding in the tissue" (tier 2), sourced to Delorey et al.
     2021 (viral RNA mapped in COVID-19 lung) and Galeano Niño et al. 2022 (bacteria located in
     tumours with spatial transcriptomics). "Sugars and metabolites" and "Fats (lipids)" merged into
-    "Sugars and fats" (one tier-2 answer; same technology) to keep 12 candidates. "Unpacked DNA"
+    "Sugars and fats" (one tier-2 answer; same technology) to keep 12 candidates (10 since 2026-12-12). "Unpacked DNA"
     became "Which DNA is unpacked, ready to be read" (clearer; does not reveal validity). Reveal now
     mentions the COVID-19 lung maps. Check: "blood flow" could be argued by a specialist via
     shear-stress genes in endothelium (e.g. KLF2), but those give no flow speed, so the decoy holds.
     2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): labels "Sugars and fats (metabolites)", "... ready to be read (open chromatin)" (valid) and the decoy "A live video of the cells moving (live-cell imaging)"; RNA note "switched on (gene expression)"; the ATAC note no longer repeats "open chromatin". German (lead's review): the prompt introduces the field as „Spatial Omics“ (räumliche Omik); "Karte" is now "Kartierung" or rephrased for the method and its results ("kartieren, wer neben wem wohnt", "Fettmuster"); "Schatzkarte" stays.
+    2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed cell-types, owner-name ("Which cell sits where" is inferred from the RNA and protein readouts rather than measured directly, a wording point flagged since the first draft; "The owner's name" was the third whimsical personal-trait decoy and arguable, since DNA data can re-identify a person). Now 6 valid (T1 2, T2 2, T3 2) and 4 decoys (star sign and favourite song fun, live video and blood flow for B); brackets on 3 valid labels (one is the gloss "(active genes)") and 1 decoy.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

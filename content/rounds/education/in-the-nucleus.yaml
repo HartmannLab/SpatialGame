@@ -37,14 +37,6 @@ candidates:
       en: "Genes are copied into messenger RNA, which then travels out of the nucleus to be read."
       fr: "Les gènes sont copiés en ARN messager, qui sort ensuite du noyau pour être lu."
       de: "Gene werden in Boten-RNA kopiert, die dann den Zellkern verlässt, um gelesen zu werden."
-  - id: switch-genes
-    label: { en: "Switching genes on and off (gene regulation)", fr: "Allumer et éteindre des gènes (régulation des gènes)", de: "Gene an- und ausschalten (Genregulation)" }
-    valid: true
-    tier: 2
-    note:
-      en: "Proteins (transcription factors) land on the DNA and decide which genes get copied. That's how a skin cell and a nerve cell, with the same DNA, end up so different."
-      fr: "Des protéines (les facteurs de transcription) se posent sur l’ADN et décident quels gènes sont copiés. C’est ainsi qu’une cellule de la peau et une cellule nerveuse, avec le même ADN, deviennent si différentes."
-      de: "Proteine (Transkriptionsfaktoren) setzen sich auf die DNA und entscheiden, welche Gene kopiert werden. So werden eine Hautzelle und eine Nervenzelle mit derselben DNA so verschieden."
   - id: repair-dna
     label: { en: "Fixing damaged DNA", fr: "Réparer l’ADN abîmé", de: "Beschädigte DNA reparieren" }
     valid: true
@@ -53,17 +45,6 @@ candidates:
       en: "Repair crews patch up DNA damage, for example from the sun's UV light, every day."
       fr: "Des équipes de réparation rafistolent chaque jour les dégâts de l’ADN, par exemple ceux causés par les UV du soleil."
       de: "Reparaturtrupps flicken jeden Tag Schäden an der DNA, zum Beispiel durch das UV-Licht der Sonne."
-  - id: ribosome-parts
-    label:
-      en: "Putting together the two halves of ribosomes, the protein-making machines"
-      fr: "Assembler les deux moitiés des ribosomes, les machines qui fabriquent les protéines"
-      de: "Die zwei Hälften der Ribosomen zusammenbauen, der Maschinen, die Proteine herstellen"
-    valid: true
-    tier: 3
-    note:
-      en: "A dense spot in the nucleus, the nucleolus, makes ribosome RNA and assembles the two halves, then ships them out through pores."
-      fr: "Une zone dense du noyau, le nucléole, fabrique l’ARN des ribosomes et assemble les deux moitiés, puis les expédie dehors par des pores."
-      de: "Ein dichter Fleck im Zellkern, das Kernkörperchen (Nukleolus), stellt Ribosomen-RNA her, baut die zwei Hälften zusammen und schickt sie durch Poren nach draußen."
   - id: dna-spools
     label: { en: "Winding DNA around protein spools (histones)", fr: "Enrouler l’ADN autour de bobines de protéines (histones)", de: "DNA um Spulen aus Protein wickeln (Histone)" }
     valid: true
@@ -116,9 +97,9 @@ candidates:
 reveal:
   - speaker: lumma
     text:
-      en: "The nucleus keeps the DNA, copies it, fixes it and decides which genes to use. But the proteins are built outside, so many of them have to be shipped back in. I love knowing who works where!"
-      fr: "Le noyau garde l’ADN, le copie, le répare et décide quels gènes utiliser. Mais les protéines sont fabriquées dehors, alors beaucoup doivent y être renvoyées. J’adore savoir qui travaille où !"
-      de: "Der Zellkern bewahrt die DNA auf, kopiert sie, repariert sie und entscheidet, welche Gene benutzt werden. Aber die Proteine werden draußen gebaut, also müssen viele zurück hineingeschickt werden. Ich liebe es zu wissen, wer wo arbeitet!"
+      en: "The nucleus keeps the DNA, copies it, fixes it and sends out RNA copies of genes. But the proteins are built outside, so many of them have to be shipped back in. I love knowing who works where!"
+      fr: "Le noyau garde l’ADN, le copie, le répare et fait sortir des copies des gènes en ARN. Mais les protéines sont fabriquées dehors, alors beaucoup doivent y être renvoyées. J’adore savoir qui travaille où !"
+      de: "Der Zellkern bewahrt die DNA auf, kopiert sie, repariert sie und schickt RNA-Kopien von Genen hinaus. Aber die Proteine werden draußen gebaut, also müssen viele zurück hineingeschickt werden. Ich liebe es zu wissen, wer wo arbeitet!"
   - speaker: noly
     text:
       en: "And pathologists check the size and shape of nuclei to spot sick cells, such as cancer cells. A good look at the control room tells you a lot!"
@@ -138,9 +119,6 @@ sources:
     label: "OpenStax Biology 2e, section 14.6: DNA repair (e.g. UV light causes thymine dimers, which repair enzymes fix)"
     url: "https://openstax.org/books/biology-2e/pages/14-6-dna-repair"
   - kind: website
-    label: "MedlinePlus Genetics (NIH): How are genes turned on and off? (transcription factors; cells with the same DNA use different genes)"
-    url: "https://medlineplus.gov/genetics/understanding/howgeneswork/geneonoff/"
-  - kind: website
     label: "MedlinePlus Genetics (NIH): How do genes direct the production of proteins? (mRNA carries the message out of the nucleus; translation in the cytoplasm)"
     url: "https://medlineplus.gov/genetics/understanding/howgeneswork/makingprotein/"
   - kind: website
@@ -153,8 +131,8 @@ review:
     New round for the round 8 starting set (Education plan #6): which jobs happen inside the nucleus,
     and which elsewhere in the cell. The prompt deliberately does not say "where the DNA is kept",
     which would give away the first answer. Tiers: A knows the DNA lives in the nucleus and can reason
-    that it is copied there (tier 1); B knows transcription, gene regulation and DNA repair in broad
-    strokes (tier 2); C knows the nucleolus makes ribosome subunits and that DNA wraps around histones
+    that it is copied there (tier 1); B knows transcription and DNA repair in broad
+    strokes (tier 2); C knows that DNA wraps around histones
     (tier 3). Decoys: two fun ones for player A (holiday photos; digesting your lunch), two for player
     B (most of the energy: mitochondria; packing proteins to send out: Golgi), and one that may need
     player C ("building most of the cell's proteins": translation is cytoplasmic). Points to check:
@@ -176,6 +154,7 @@ review:
     (subunits) before shipping them out (OpenStax Biology 2e 4.3: the nucleolus "aggregates the
     ribosomal RNA with associated proteins to assemble the ribosomal subunits").
     2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1). Valid labels: replication, transcription, gene regulation, histones; decoys: cellular respiration, secretion, translation (3 of 5 decoys carry a term, so brackets do not mark valid answers). Note "Proteins (transcription factors) land on the DNA". "(gene regulation)" is the broad term; point (2) above still applies (the job also happens in the nucleus).
+    2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed switch-genes, ribosome-parts (gene regulation overlapped transcription and also happens outside the nucleus, point (2); "Putting together the two halves of ribosomes" could be read as joining the two halves, which happens in the cytoplasm). Points (2) and (3) above now concern removed items. The reveal's "decides which genes to use" is now "sends out RNA copies of genes" (FR "fait sortir des copies des gènes en ARN", DE "schickt RNA-Kopien von Genen hinaus"); the MedlinePlus "genes turned on and off" source went with switch-genes. Now 5 valid (T1 2, T2 2, T3 1) and 5 decoys; brackets on 3 valid labels and 3 decoys.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

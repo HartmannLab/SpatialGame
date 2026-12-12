@@ -18,11 +18,6 @@ candidates:
       en: "Low library size flags damaged cells, poor capture or empty areas. Thresholds should respect the tissue: some regions are naturally sparse."
       fr: "Une faible taille de librairie signale des cellules abîmées, une mauvaise capture ou des zones vides. Les seuils doivent tenir compte du tissu : certaines régions sont naturellement peu denses."
       de: "Eine geringe Library Size weist auf beschädigte Zellen, schlechte Erfassung oder leere Bereiche hin. Schwellenwerte sollten das Gewebe berücksichtigen: Manche Regionen sind von Natur aus spärlich besetzt."
-  - id: low-genes
-    label: { en: "Drop spots or cells with very few detected genes", fr: "Exclure les spots ou cellules avec très peu de gènes détectés", de: "Spots oder Zellen mit sehr wenigen detektierten Genen entfernen" }
-    valid: true
-    tier: 1
-    note: { en: "The companion of the count filter, inherited from single-cell best practice.", fr: "Le pendant du filtre sur les comptages, hérité des bonnes pratiques du single-cell.", de: "Das Gegenstück zum Count-Filter, übernommen aus der Single-Cell-Best-Practice." }
   - id: high-mito
     label: { en: "Flag a high mitochondrial read fraction", fr: "Signaler une forte fraction de reads mitochondriaux", de: "Hohen Anteil mitochondrialer Reads markieren" }
     valid: true
@@ -63,14 +58,6 @@ candidates:
       en: "Imaging-based platforms give each decoded transcript a quality score (e.g. Xenium's Q-score, with a default cut-off of 20) and drop low-confidence calls before counting."
       fr: "Les plateformes d'imagerie attribuent à chaque transcrit décodé un score de qualité (p. ex. le Q-score de Xenium, avec un seuil par défaut de 20) et écartent les détections peu fiables avant le comptage."
       de: "Imaging-basierte Plattformen vergeben für jedes decodierte Transkript einen Qualitätsscore (z. B. den Q-Score von Xenium, mit einem Standard-Cut-off von 20) und verwerfen unsichere Calls vor dem Zählen."
-  - id: cell-area
-    label: { en: "Drop cells with too few counts for their area", fr: "Exclure les cellules avec trop peu de comptages pour leur surface", de: "Zellen mit zu wenigen Counts für ihre Fläche entfernen" }
-    valid: true
-    tier: 3
-    note:
-      en: "Each cell is a slice through a 3D tissue, so counts should scale with segmented area; cells far below that trend (e.g. 3 MADs) are flagged, along with implausibly tiny or huge masks."
-      fr: "Chaque cellule est une tranche d'un tissu en 3D, donc les comptages devraient suivre la surface segmentée ; les cellules très en dessous de cette tendance (p. ex. à 3 MAD) sont signalées, de même que les masques invraisemblablement minuscules ou énormes."
-      de: "Jede Zelle ist ein Anschnitt eines 3D-Gewebes, daher sollten die Counts mit der segmentierten Fläche skalieren; Zellen weit unter diesem Trend (z. B. 3 MADs) werden markiert, ebenso unplausibel winzige oder riesige Masken."
   - id: mixed-spots
     label: { en: "Drop spots that contain more than one cell type", fr: "Exclure les spots qui contiennent plus d'un type cellulaire", de: "Spots mit mehr als einem Zelltyp entfernen" }
     valid: false
@@ -100,9 +87,9 @@ candidates:
       fr: "Les bonnes pratiques disent l'inverse : les seuils sont fixés pour chaque jeu de données (souvent en écarts absolus médians), et le contrôle qualité spatialement informé existe parce que les régions diffèrent en comptages."
       de: "Best Practice ist das Gegenteil: Schwellenwerte werden pro Datensatz festgelegt (oft in medianen absoluten Abweichungen), und räumlich informierte QC gibt es gerade, weil sich Regionen in ihren Counts unterscheiden."
 reveal:
-  en: "Spatial QC borrows the single-cell basics (counts, detected genes, mitochondrial fraction, rare genes), adds off-tissue spots for arrays, and adds decoding quality, negative controls and segmentation sanity checks for imaging. Thresholds should be tissue-aware, since low counts or high mitochondrial fractions can be real biology in some regions."
-  fr: "Le contrôle qualité spatial reprend les bases du single-cell (comptages, gènes détectés, fraction mitochondriale, gènes rares), y ajoute les spots hors tissu pour les arrays, et la qualité de décodage, les contrôles négatifs et des vérifications de cohérence de la segmentation pour l'imagerie. Les seuils doivent tenir compte du tissu, car peu de comptages ou une forte fraction mitochondriale peuvent refléter une vraie biologie dans certaines régions."
-  de: "Spatial-QC übernimmt die Single-Cell-Grundlagen (Counts, detektierte Gene, mitochondrialer Anteil, seltene Gene), ergänzt für Arrays die Spots außerhalb des Gewebes und für Imaging Decodierqualität, Negativkontrollen und Plausibilitätsprüfungen der Segmentierung. Schwellenwerte sollten gewebeabhängig sein, da wenige Counts oder hohe mitochondriale Anteile in manchen Regionen echte Biologie sein können."
+  en: "Spatial QC borrows the single-cell basics (counts, detected genes, mitochondrial fraction, rare genes), adds off-tissue spots for arrays, and adds decoding quality and negative controls for imaging. Thresholds should be tissue-aware, since low counts or high mitochondrial fractions can be real biology in some regions."
+  fr: "Le contrôle qualité spatial reprend les bases du single-cell (comptages, gènes détectés, fraction mitochondriale, gènes rares), y ajoute les spots hors tissu pour les arrays, et la qualité de décodage et les contrôles négatifs pour l'imagerie. Les seuils doivent tenir compte du tissu, car peu de comptages ou une forte fraction mitochondriale peuvent refléter une vraie biologie dans certaines régions."
+  de: "Spatial-QC übernimmt die Single-Cell-Grundlagen (Counts, detektierte Gene, mitochondrialer Anteil, seltene Gene), ergänzt für Arrays die Spots außerhalb des Gewebes und für Imaging Decodierqualität und Negativkontrollen. Schwellenwerte sollten gewebeabhängig sein, da wenige Counts oder hohe mitochondriale Anteile in manchen Regionen echte Biologie sein können."
 sources:
   - kind: literature
     label: "Luecken & Theis (2019) Current best practices in single-cell RNA-seq analysis: a tutorial. Mol Syst Biol 15:e8746"
@@ -139,11 +126,11 @@ review:
   reviewed_by: []
   notes: >-
     New expert round (round-plan Expert #7). Valid answers cover both data types: sequencing
-    spot arrays (counts, genes, mito fraction, off-tissue spots, rare genes) and imaging-based
-    cell data (negative controls, decoding quality, segmented area). Tiers: the four filters
-    everyone applies (1); gene-level filtering and negative controls (2); transcript quality
-    scores and cell-area filters, which only people who process imaging-based data themselves
-    meet (3). Decoys are filters that look plausible but contradict how spatial data work:
+    spot arrays (counts, mito fraction, off-tissue spots, rare genes) and imaging-based
+    cell data (negative controls, decoding quality). Tiers: the three filters everyone applies
+    (1); gene-level filtering and negative controls (2); transcript quality scores, which only
+    people who process imaging-based data themselves meet (3). Decoys are filters that look
+    plausible but contradict how spatial data work:
     doublet-style removal of mixed spots (spots are mixtures by design), discarding spatially
     variable genes, and removing any spot with mitochondrial reads (presence, not fraction).
     Points to check: (1) the cell-area filter is common practice in MERFISH and Xenium
@@ -164,9 +151,10 @@ review:
     too few counts for their area", which is what the OSTA imaging QC chapter does (it states
     that cells are slices through a 3D system, so counts should track area, and thresholds on
     counts per area at 3 MADs); this resolves my earlier doubt about area filters. Rare-genes
-    note softened to "mostly add noise". Now 12 candidates: 8 valid, 4 decoys.
+    note softened to "mostly add noise". Now 10 candidates: 6 valid (weights 3×10+2×25+50), 4 decoys.
     2026-12-06: labels reworded so every candidate starts with "Drop" or "Flag"; the decoys used other verbs ("Remove", "Discard", "Use"), which gave them away (spotted while translating).
     2026-12-09: German wording per the lead's review: reveal: "Räumliche QC" is now "Spatial-QC", as in mito-genome-genes.
+    2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed low-genes, cell-area (the detected-genes filter overlapped the count filter, its own note called it the count filter's companion; the counts-per-area filter was the item least established as "standard", backed only by the OSTA imaging chapter, with no consensus paper).
 
 translations:
   fr: { status: draft, translated_by: Claude }

@@ -286,3 +286,13 @@ Append-only. Each entry gives a date, the decision, and why. If a decision chang
 - **Commercial licence contact:** Loan Vulliard, who forwards each request to the right office (user's choice). `LICENSING.md` names them; a contact route that is fine to publish is still to be added before the repository goes public.
 - **Web build in CI:** the "Web build" workflow (`.github/workflows/web-build.yml`) runs the typecheck, the tests and `npm run build` on every push to `main`, on version tags, on pull requests and on demand, and uploads the single HTML file (drafts included) as the `spatial-visitors-html` artifact. No version bump: the game does not change.
 - **GitHub Pages (user's choice: now, the repository is going public anyway):** the same workflow publishes the test build (drafts included) at https://hartmannlab.github.io/SpatialGame/ on every push to `main`. Switch it to `npm run build:release` once enough rounds are reviewed.
+
+## 2026-12-12: Round 11: feedback on v0.7.0 (v0.7.1)
+
+- **At most 10 options per pick round** (players spent too long on single questions). The schema enforces it. The 25 rounds above 10 were trimmed by removing options only, preferring overlapping, ambiguous or weak ones and keeping the tier spread and the decoy mix of the guidelines. Each round's `review.notes` says what went and why.
+- **blood-cells:** the liver cells and the alien spaceship are gone (lead's choice), which leaves 10.
+- **body-hierarchy:** every decoy started with "A"/"An" and was vaguer than the organ names, so decoys were easy to spot by form. Labels now share one form (bare names), "A gene" became "DNA", and the English "Thymus" became "Thymus gland" so that two-word labels aren't all decoys. Spleen and nerve cell removed for the cap. New guideline: options must not differ in form between valid answers and decoys.
+- **why-location-matters:** the hypoxia option is removed. It was ambiguous at best, since hypoxia has more direct readouts than the distance to a vessel. The second fun decoy (tumour dreams) went for the cap.
+- **Lymph nodes** are no longer called small (too-small-to-see, lymph-node-zones): the point is that they are bigger than people think, up to about 2.5 cm.
+- **Future ideas** (timed rounds everywhere, an event edition with a shared leaderboard, a question platform comparing formulations with player feedback) are tracked in `plan.md`, not implemented. The leaderboard and the platform would reopen the hard constraints on backends and player data.
+- **Version:** 0.7.1 (content and a content rule; the game mechanics don't change).

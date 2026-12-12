@@ -116,16 +116,6 @@ candidates:
       en: "Far from it: they can crowd in, gather at the edge or be almost absent, and there are many kinds (T cells, B cells, macrophages...). That's why maps matter!"
       fr: "Loin de là : elles peuvent s’entasser, se masser au bord ou être presque absentes, et il en existe de nombreux types (lymphocytes T, lymphocytes B, macrophages…). Voilà pourquoi les cartes comptent !"
       de: "Ganz und gar nicht: Sie können sich drängen, am Rand sammeln oder fast fehlen, und es gibt viele Arten (T-Zellen, B-Zellen, Makrophagen und mehr). Darum ist die räumliche Kartierung so wichtig!"
-  - id: never-hide
-    label:
-      en: "Cancer cells can never hide from the immune system (immune evasion)"
-      fr: "Les cellules cancéreuses ne peuvent jamais se cacher du système immunitaire (échappement immunitaire)"
-      de: "Krebszellen können sich nie vor dem Immunsystem verstecken (Immunevasion)"
-    valid: false
-    note:
-      en: "They can: some cancer cells hide from immune cells. Immunotherapy helps the immune system see through some of these tricks."
-      fr: "Si, elles le peuvent : certaines cellules cancéreuses se cachent des cellules immunitaires. L’immunothérapie aide le système immunitaire à déjouer certaines de ces ruses."
-      de: "Doch, das können sie: Manche Krebszellen verstecken sich vor Immunzellen. Die Immuntherapie hilft dem Immunsystem, einige dieser Tricks zu durchschauen."
 reveal:
   - speaker: noly
     text:
@@ -157,7 +147,7 @@ sources:
     label: "Galon J et al. (2006) Type, density, and location of immune cells within human colorectal tumors predict clinical outcome. Science 313:1960-1964"
     url: "https://doi.org/10.1126/science.1129139"
   - kind: literature
-    label: "Hanahan D (2022) Hallmarks of cancer: new dimensions. Cancer Discov 12:31-46 (avoiding immune destruction is a hallmark of cancer)"
+    label: "Hanahan D (2022) Hallmarks of cancer: new dimensions. Cancer Discov 12:31-46 (tumour-promoting inflammation; avoiding immune destruction is a hallmark of cancer)"
     url: "https://doi.org/10.1158/2159-8290.CD-21-1059"
 review:
   drafted_by: "Claude (draft)"
@@ -169,15 +159,13 @@ review:
     finding and immunotherapy (tier 2); tertiary lymphoid structures are C-level, arguably beyond a
     BSc, but the label explains them in plain words without giving validity away (tier 3). Decoys:
     one fun for player A (alphabetical queue), two plausible for player B (cancer cells only; all
-    one kind of immune cell), one that needs player C ("can never hide": immune evasion). Points to
+    one kind of immune cell). Points to
     check: (1) the colon cancer label says "often a good sign"; the evidence is the consensus
     Immunoscore (CD3+ and CD8+ densities in the tumour and at the invasive margin predict lower
     recurrence risk in stage I-III colon cancer, Pagès et al. 2018) plus the NCI statement that
     people with TILs often do better; it is a population-level association, not a promise to anyone;
     (2) "Researchers are testing ways to warm them up" summarises Galon & Bruni 2019 (combination
-    approaches for cold tumours) without claiming success; (3) the "never hide" note says
-    immunotherapy helps "see through some of these tricks", paraphrasing NCI (checkpoint inhibitors
-    release brakes so immune cells respond more strongly); (4) "hot/cold" is jargon used only in the
+    approaches for cold tumours) without claiming success; (3) "hot/cold" is jargon used only in the
     notes, never as a label. No cure claims; tone hopeful. Overlaps in theme with the expert round
     tls-panels, which is fine across modes.
     Round 8 retier (2026-12-05), plan row #16 ("keep only well-established statements"): every
@@ -198,7 +186,7 @@ review:
     tumour immune cells are many kinds; immune evasion is a cancer hallmark, Hanahan 2022). Added a
     second fun decoy for player A ("Immune cells take the weekends off"), as the round had only one;
     the note avoids claiming immune cells never change over the day (they follow daily body-clock
-    rhythms), and says only that they don't know weekdays and work every day. 11 candidates.
+    rhythms), and says only that they don't know weekdays and work every day. 11 candidates (10 since 2026-12-12).
     Round 8 fact-check (2026-12-05): (1) the tier-3 TLS item ("little immune meeting points") was
     beyond a BSc and was a phrase rather than a statement; it is replaced by a BSc-level statement,
     "Some immune cells in a tumour end up helping it grow" (NCI: some cancer cells convince immune
@@ -209,8 +197,9 @@ review:
     which is now a valid answer; (3) one decoy now has no absolute word: "The immune cells in a
     tumour are all one kind" became "Immune cells spread out evenly in tumours" (false: inflamed,
     excluded and desert patterns, Chen & Mellman 2017; the note also keeps the "many kinds" point).
-    The "only" and "never" decoys stay. 11 candidates: 6 valid (T1 2, T2 3, T3 1), 5 decoys.
+    The "only" and "never" decoys stay. 11 candidates: 6 valid (T1 2, T2 3, T3 1), 5 decoys (10 and 4 since 2026-12-12).
     2026-12-09: per the lead's review of v0.6.1, the label "Lots of T cells in a colon tumour: often a good sign" did not say a good sign of what: now "often a better outlook for the patient" (FR "souvent un meilleur pronostic", DE "oft eine bessere Prognose"); point (1) above still applies. Real terms in brackets (new Education rule): "coming back (recurrence)", label "(immunotherapy)" (the note no longer opens with "That's immunotherapy"), the decoy "Cancer cells can never hide from the immune system (immune evasion)" so brackets do not mark true statements, and "can't get in ('immune-excluded' tumours)", matching the hot and cold notes. German: "Karte(n)" and "Immunkarte" are now "(räumliche) Kartierung" (lead's review). No other unclear good/bad-sign phrasing in Education rounds.
+    2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed never-hide (its "(immune evasion)" bracket was forced: added only so brackets would not mark true statements, it named the very concept the label denies). Hanahan 2022 stays as the source for tumour-promoting inflammation (helping-grow). Now 6 valid (T1 2, T2 3, T3 1) and 4 decoys (alphabetical queue and weekends off for A, cancer cells only and spread evenly for B), no C-level decoy; "(immunotherapy)" is now the only bracketed label, on a valid answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

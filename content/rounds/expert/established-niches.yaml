@@ -27,17 +27,6 @@ candidates:
       en: "Dividing, hypermutating centroblasts fill the dark zone; centrocytes are selected on follicular dendritic cells with T follicular helper cells in the light zone."
       fr: "Les centroblastes, qui prolifèrent et subissent l'hypermutation, remplissent la zone sombre ; les centrocytes sont sélectionnés dans la zone claire, sur les cellules dendritiques folliculaires, avec les lymphocytes T auxiliaires folliculaires."
       de: "Sich teilende, hypermutierende Zentroblasten füllen die dunkle Zone; Zentrozyten werden in der hellen Zone an follikulären dendritischen Zellen mit follikulären T-Helferzellen selektiert."
-  - id: granuloma
-    label:
-      en: "TB granuloma: macrophage core inside a lymphocyte cuff"
-      fr: "Granulome tuberculeux : cœur de macrophages dans une couronne de lymphocytes"
-      de: "TB-Granulom: Makrophagen-Zentrum in einem Lymphozytensaum"
-    valid: true
-    tier: 1
-    note:
-      en: "Epithelioid and foamy macrophages and multinucleated giant cells surround the centre, often caseous necrosis, ringed by T and B lymphocytes and, in older lesions, a fibrous capsule."
-      fr: "Macrophages épithélioïdes et spumeux et cellules géantes multinucléées entourent le centre, souvent une nécrose caséeuse, le tout cerné de lymphocytes T et B et, dans les lésions anciennes, d'une capsule fibreuse."
-      de: "Epitheloidzellige und schaumige Makrophagen sowie mehrkernige Riesenzellen umgeben das Zentrum, oft eine verkäsende Nekrose, umringt von T- und B-Lymphozyten und in älteren Läsionen von einer fibrösen Kapsel."
   - id: bulge
     label: { en: "Hair follicle: epithelial stem cells in the bulge", fr: "Follicule pileux : cellules souches épithéliales dans le bulge", de: "Haarfollikel: epitheliale Stammzellen in der Bulge-Region" }
     valid: true
@@ -98,17 +87,10 @@ candidates:
       en: "The macula densa is a patch of the distal tubule wall where it touches its own glomerulus's arterioles, part of the juxtaglomerular apparatus that senses salt."
       fr: "La macula densa est une plage de la paroi du tubule distal, là où il touche les artérioles de son propre glomérule : elle fait partie de l'appareil juxtaglomérulaire, qui détecte le sel."
       de: "Die Macula densa ist ein Abschnitt der Wand des distalen Tubulus, wo er die Arteriolen seines eigenen Glomerulus berührt, Teil des juxtaglomerulären Apparats, der den Salzgehalt misst."
-  - id: hassall-cortex
-    label: { en: "Thymus: Hassall's corpuscles in the cortex", fr: "Thymus : corpuscules de Hassall dans le cortex", de: "Thymus: Hassall-Körperchen in der Rinde" }
-    valid: false
-    note:
-      en: "Hassall's corpuscles, whorls of keratinised epithelial cells, are a hallmark of the thymic medulla."
-      fr: "Les corpuscules de Hassall, des tourbillons de cellules épithéliales kératinisées, sont une marque distinctive de la médullaire thymique."
-      de: "Hassall-Körperchen, Wirbel aus verhornten Epithelzellen, sind ein Kennzeichen des Thymusmarks."
 reveal:
-  en: "Tissue architecture is the original spatial biology. Stem cells live in niches that hold and instruct them (crypt base, hair follicle bulge, under the muscle basal lamina, next to marrow vessels), and immune tissues split tasks by place (germinal centre dark and light zones, thymic cortex and medulla, granulomas walling off mycobacteria). These textbook structures make good positive controls for any new spatial method."
-  fr: "L'architecture tissulaire est la biologie spatiale originelle. Les cellules souches vivent dans des niches qui les retiennent et les instruisent (fond des cryptes, bulge du follicule pileux, sous la lame basale du muscle, près des vaisseaux de la moelle), et les tissus immunitaires se répartissent les tâches selon le lieu (zones sombre et claire du centre germinatif, cortex et médullaire du thymus, granulomes qui emmurent les mycobactéries). Ces structures de manuel font de bons contrôles positifs pour toute nouvelle méthode spatiale."
-  de: "Gewebearchitektur ist die Urform der Spatial Biology. Stammzellen leben in Nischen, die sie halten und steuern (Kryptengrund, Bulge des Haarfollikels, unter der Basallamina der Muskelfaser, an Gefäßen des Knochenmarks), und Immungewebe verteilen Aufgaben nach Ort (dunkle und helle Zone des Keimzentrums, Thymusrinde und -mark, Granulome, die Mykobakterien abschotten). Diese Lehrbuchstrukturen eignen sich gut als Positivkontrollen für jede neue räumliche Methode."
+  en: "Tissue architecture is the original spatial biology. Stem cells live in niches that hold and instruct them (crypt base, hair follicle bulge, under the muscle basal lamina, next to marrow vessels), and immune tissues split tasks by place (germinal centre dark and light zones, thymic cortex and medulla). These textbook structures make good positive controls for any new spatial method."
+  fr: "L'architecture tissulaire est la biologie spatiale originelle. Les cellules souches vivent dans des niches qui les retiennent et les instruisent (fond des cryptes, bulge du follicule pileux, sous la lame basale du muscle, près des vaisseaux de la moelle), et les tissus immunitaires se répartissent les tâches selon le lieu (zones sombre et claire du centre germinatif, cortex et médullaire du thymus). Ces structures de manuel font de bons contrôles positifs pour toute nouvelle méthode spatiale."
+  de: "Gewebearchitektur ist die Urform der Spatial Biology. Stammzellen leben in Nischen, die sie halten und steuern (Kryptengrund, Bulge des Haarfollikels, unter der Basallamina der Muskelfaser, an Gefäßen des Knochenmarks), und Immungewebe verteilen Aufgaben nach Ort (dunkle und helle Zone des Keimzentrums, Thymusrinde und -mark). Diese Lehrbuchstrukturen eignen sich gut als Positivkontrollen für jede neue räumliche Methode."
 sources:
   - kind: literature
     label: "Sato T et al. (2011) Paneth cells constitute the niche for Lgr5 stem cells in intestinal crypts. Nature 469:415-418"
@@ -119,12 +101,6 @@ sources:
   - kind: literature
     label: "Victora GD & Nussenzweig MC (2022) Germinal centers. Annu Rev Immunol 40:413-442"
     url: "https://doi.org/10.1146/annurev-immunol-120419-022408"
-  - kind: literature
-    label: "Ramakrishnan L (2012) Revisiting the role of the granuloma in tuberculosis. Nat Rev Immunol 12:352-366"
-    url: "https://doi.org/10.1038/nri3211"
-  - kind: literature
-    label: "Cadena AM, Fortune SM & Flynn JL (2017) Heterogeneity in tuberculosis. Nat Rev Immunol 17:691-702"
-    url: "https://doi.org/10.1038/nri.2017.69"
   - kind: literature
     label: "Blanpain C & Fuchs E (2009) Epidermal homeostasis: a balancing act of stem cells in the skin. Nat Rev Mol Cell Biol 10:207-217"
     url: "https://doi.org/10.1038/nrm2636"
@@ -143,9 +119,6 @@ sources:
   - kind: literature
     label: "Crane GM, Jeffery E & Morrison SJ (2017) Adult haematopoietic stem cell niches. Nat Rev Immunol 17:573-590"
     url: "https://doi.org/10.1038/nri.2017.53"
-  - kind: literature
-    label: "Watanabe N et al. (2005) Hassall's corpuscles instruct dendritic cells to induce CD4+CD25+ regulatory T cells in human thymus. Nature 436:1181-1185 (Hassall's corpuscles in the thymic medulla)"
-    url: "https://doi.org/10.1038/nature03886"
   - kind: textbook
     label: "OpenStax Anatomy and Physiology 2e, 21.1: splenic white pulp with germinal centres; red pulp filters the blood (CC BY 4.0)"
     url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/21-1-anatomy-of-the-lymphatic-and-immune-systems"
@@ -163,18 +136,16 @@ review:
     on single defining papers (DAM, myCAF/iCAF, aberrant basaloid cells, SAMacs, LAMs, MIMS, IDO1+
     granuloma myeloid cells). Here every valid answer is textbook or review-level tissue
     architecture, and every decoy contradicts a histology-textbook fact (OpenStax pages checked on
-    2026-12-05; DOIs checked on Crossref). Disease angle kept through the TB granuloma. Tiers: crypt
-    base, germinal-centre zones and granuloma organisation are what most of the field would say (1);
+    2026-12-05; DOIs checked on Crossref). Tiers: crypt
+    base and germinal-centre zones are what most of the field would say (1);
     bulge stem cells, AIRE+ medullary epithelium and satellite cells need solid working knowledge (2);
     the perivascular HSC niche is tier 3 because the older endosteal model still circulates (the label
     says "most HSCs right next to blood vessels" to match Morrison & Scadden 2014 without taking sides
-    on sinusoidal vs arteriolar niches). Weights 10+10+10+25+25+25+50: a typical expert banks about half
+    on sinusoidal vs arteriolar niches). Weights 10+10+25+25+25+50: a typical expert banks about half
     by taking the tier-1 answers and two tier-2 ones. Decoys avoid pairing with a valid label (the crypt
     label does not mention Paneth cells, so the Paneth decoy still needs knowledge). Lymph node
     architecture was left out on purpose: it is the subject of the separate lymph-node-architecture
-    spot round. Granuloma wording: human TB granulomas are heterogeneous (Cadena et al. 2017), but the
-    macrophage core with a lymphocyte cuff is the consensus organisation; B-cell aggregates sit in
-    the cuff.
+    spot round.
     Round 8 fact-check (2026-12-05): prompt changed to "which of these placements are correct?" (the
     old "where textbooks place them" fitted the perivascular HSC item poorly, as older textbooks
     describe an endosteal niche). The round was too easy, so three decoys a non-histologist could
@@ -187,6 +158,7 @@ review:
     OpenStax kidney and duodenum statements checked on 2026-12-05. Typical experts are now more likely
     to bust on a histology decoy, so expected scores drop to roughly 35-50%.
     2026-12-09: German wording per the lead's review: reveal: "räumliche Biologie" is now "Spatial Biology" (Expert texts use the English field name).
+    2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed granuloma, hassall-cortex (human TB granulomas are heterogeneous, so an expert could contest a fixed "macrophage core inside a lymphocyte cuff"; the Hassall's corpuscle decoy tested the same thymic cortex/medulla split as the AIRE+ medulla answer). The round no longer has a disease angle.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

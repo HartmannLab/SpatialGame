@@ -67,14 +67,6 @@ candidates:
       en: "In tuberculosis, immune cells gather around the bacteria in balls called granulomas. They can hold germs in, though some bacteria survive inside. Maps show who sits where in each one."
       fr: "Dans la tuberculose, les cellules immunitaires se regroupent autour des bactéries en boules appelées granulomes. Elles peuvent retenir les microbes, même si certaines bactéries survivent à l’intérieur. Les cartes montrent qui se trouve où dans chacune."
       de: "Bei Tuberkulose sammeln sich Immunzellen in Kugeln um die Bakterien, den sogenannten Granulomen. Sie können Keime festhalten, doch manche Bakterien überleben darin. Die räumliche Kartierung zeigt, wer in jeder Kugel wo sitzt."
-  - id: hiding-in-immune
-    label: { en: "Germs hiding inside immune cells", fr: "Des microbes cachés dans des cellules immunitaires", de: "Keime, die sich in Immunzellen verstecken" }
-    valid: true
-    tier: 3
-    note:
-      en: "TB bacteria can survive inside macrophages, the very cells meant to eat them. In COVID-19 lungs, viral RNA also turned up inside some immune cells."
-      fr: "Les bactéries de la tuberculose peuvent survivre dans les macrophages, les cellules mêmes qui devraient les manger. Dans les poumons atteints de COVID-19, de l’ARN du virus est aussi apparu dans certaines cellules immunitaires."
-      de: "Tuberkulose-Bakterien können in Makrophagen überleben, ausgerechnet in den Zellen, die sie fressen sollen. In Lungen mit COVID-19 tauchte auch Virus-RNA in manchen Immunzellen auf."
   - id: breakfast
     label: { en: "What the germs had for breakfast", fr: "Ce que les microbes ont mangé au petit-déjeuner", de: "Was die Keime zum Frühstück hatten" }
     valid: false
@@ -150,15 +142,15 @@ review:
     of an infected tissue can show. Examples are COVID-19 lung and tuberculosis, both named plainly
     and without graphic detail. Tiers: A can reason that a map shows where germs and defenders are
     (tier 1); B can follow infected cell types, response genes and tissue damage (tier 2); C knows
-    granulomas and that some germs live inside immune cells (tier 3). Decoys: one fun decoy for player
+    granulomas (tier 3). Decoys: one fun decoy for player
     A (breakfast), one A/B decoy (which shop: tissue keeps no record of where a germ was caught), and
     two for player B (germ count in the whole body: a slice is a tiny sample; a medicine sure to cure
-    it: no map promises a cure). No C-level decoy. 11 candidates. Points to check: (1) the COVID-19
+    it: no map promises a cure). No C-level decoy. 10 candidates. Points to check: (1) the COVID-19
     notes combine Rendeiro et al. 2021 (virus predominantly in alveolar epithelial cells; macrophage
     infiltration; disordered lung structure; fibroblasts increasing, "possibly as a result of attempts
     to repair") and Delorey et al. 2021 (viral RNA enriched in phagocytes and endothelial cells), which
     disagree on the main infected cell type; the infected-cells note names the air-sac lining cells
-    "among others", and the immune-cell finding goes to the hiding-in-immune note; (2) "patches with the virus switched on
+    "among others"; (2) "patches with the virus switched on
     different alarm genes" paraphrases Desai et al. 2020 (interferon response genes track viral
     presence) and Delorey et al. 2021 (responses in regions with and without viral RNA); (3) "Maps
     show who sits where in each one" for granulomas is McCaffrey et al. 2022 (MIBI), supported by the
@@ -176,6 +168,7 @@ review:
     (Rendeiro reports more fibroblasts, possibly from repair attempts); the prompt explains the map
     in plain words ("showing which cells and molecules sit where") instead of "spatial map".
     2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): prompt "(spatial omics)", "air sacs (alveoli)", "repair cells (fibroblasts)" (Rendeiro 2021), label "(granulomas)", and briefly a "(place of infection)" bracket on the shop decoy, removed again by Claude the same day because it is not a real term, so "(granulomas)" is now the only bracketed label (a valid one). German (lead's review): "Karte" is now "Kartierung" wherever it meant the method or its result (prompt rephrased: "Forschende kartieren mit „Spatial Omics“ (räumlicher Omik) ..."); the Speisekarte joke keeps "Karte"; "alles auf einer Karte" is now "alles auf einen Blick".
+    2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed hiding-in-immune (germs inside immune cells is a case of "which kinds of cells the germ got into", and its TB example repeated the granuloma answer). Now 6 valid (T1 2, T2 3, T3 1) and 4 decoys; "(granulomas)" is still the only bracketed label.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

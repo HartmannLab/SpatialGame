@@ -48,14 +48,6 @@ candidates:
       en: "A transcription factor, but for mtDNA: it packages the mitochondrial genome into nucleoids and switches on its transcription (HPA: mitochondria, Enhanced)."
       fr: "Un facteur de transcription, mais pour l'ADNmt : il compacte le génome mitochondrial en nucléoïdes et active sa transcription (HPA : mitochondries, Enhanced)."
       de: "Ein Transkriptionsfaktor, aber für die mtDNA: Er verpackt das mitochondriale Genom in Nukleoide und schaltet seine Transkription an (HPA: Mitochondrien, Enhanced)."
-  - id: mki67
-    label: { en: "Ki-67 (MKI67) → nucleoli", fr: "Ki-67 (MKI67) → nucléoles", de: "Ki-67 (MKI67) → Nukleoli" }
-    valid: true
-    tier: 2
-    note:
-      en: "The proliferation marker coats the nucleolar rim in interphase, and the chromosomes in mitosis (HPA: nucleoli rim, Supported)."
-      fr: "Ce marqueur de prolifération tapisse le pourtour nucléolaire en interphase, et les chromosomes en mitose (HPA : pourtour nucléolaire, Supported)."
-      de: "Der Proliferationsmarker überzieht in der Interphase den Nukleolusrand und in der Mitose die Chromosomen (HPA: Nukleolusrand, Supported)."
   - id: idh2
     label: { en: "IDH2 → mitochondria", fr: "IDH2 → mitochondries", de: "IDH2 → Mitochondrien" }
     valid: true
@@ -100,17 +92,10 @@ candidates:
       en: "NPM1 is a nucleolar chaperone of ribosome assembly, mutated in many acute myeloid leukaemias (HPA: nucleoli rim, plus nucleoplasm and nucleoli)."
       fr: "NPM1 est un chaperon nucléolaire de l'assemblage des ribosomes, muté dans de nombreuses leucémies aiguës myéloïdes (HPA : pourtour nucléolaire, plus nucléoplasme et nucléoles)."
       de: "NPM1 ist ein nukleoläres Chaperon der Ribosomenassemblierung, mutiert in vielen akuten myeloischen Leukämien (HPA: Nukleolusrand, dazu Nukleoplasma und Nukleoli)."
-  - id: hspd1
-    label: { en: "HSP60 (HSPD1) → endoplasmic reticulum", fr: "HSP60 (HSPD1) → réticulum endoplasmique", de: "HSP60 (HSPD1) → endoplasmatisches Retikulum" }
-    valid: false
-    note:
-      en: "HSP60 is the chaperonin of the mitochondrial matrix (HPA: mitochondria, Enhanced). The ER's own chaperones include BiP, calnexin and calreticulin."
-      fr: "HSP60 est la chaperonine de la matrice mitochondriale (HPA : mitochondries, Enhanced). Les chaperons propres au RE comprennent BiP, la calnexine et la calréticuline."
-      de: "HSP60 ist das Chaperonin der mitochondrialen Matrix (HPA: Mitochondrien, Enhanced). Zu den eigenen Chaperonen des ER gehören BiP, Calnexin und Calreticulin."
 reveal:
-  en: "The Human Protein Atlas maps protein locations by antibody immunofluorescence in human cell lines. Classic traps: isozymes (IDH2 and SOD2 work in mitochondria, IDH1 in the cytosol and peroxisomes), chaperones in different compartments (HSP60 in mitochondria; calnexin and calreticulin in the ER), and nuclear compartments (fibrillarin, nucleophosmin and Ki-67 at nucleoli; SRRM2, the main target of the classic SC35 antibody, in speckles). TFAM, a transcription factor, works on mtDNA inside mitochondria."
-  fr: "Le Human Protein Atlas cartographie la localisation des protéines par immunofluorescence dans des lignées cellulaires humaines. Pièges classiques : les isoenzymes (IDH2 et SOD2 agissent dans les mitochondries, IDH1 dans le cytosol et les peroxysomes), les chaperons de compartiments différents (HSP60 dans les mitochondries ; calnexine et calréticuline dans le RE) et les compartiments nucléaires (fibrillarine, nucléophosmine et Ki-67 aux nucléoles ; SRRM2, principale cible de l'anticorps classique SC35, dans les speckles). TFAM, un facteur de transcription, agit sur l'ADNmt à l'intérieur des mitochondries."
-  de: "Der Human Protein Atlas kartiert Proteinlokalisationen per Antikörper-Immunfluoreszenz in menschlichen Zelllinien. Klassische Fallen: Isoenzyme (IDH2 und SOD2 arbeiten in Mitochondrien, IDH1 im Zytosol und in Peroxisomen), Chaperone in verschiedenen Kompartimenten (HSP60 in Mitochondrien; Calnexin und Calreticulin im ER) und Kernkompartimente (Fibrillarin, Nucleophosmin und Ki-67 an den Nukleoli; SRRM2, das Hauptziel des klassischen SC35-Antikörpers, in den Speckles). TFAM, ein Transkriptionsfaktor, wirkt auf die mtDNA in den Mitochondrien."
+  en: "The Human Protein Atlas maps protein locations by antibody immunofluorescence in human cell lines. Classic traps: isozymes (IDH2 and SOD2 work in mitochondria, IDH1 in the cytosol and peroxisomes), chaperones (calnexin and calreticulin in the ER), and nuclear compartments (fibrillarin and nucleophosmin at nucleoli; SRRM2, the main target of the classic SC35 antibody, in speckles). TFAM, a transcription factor, works on mtDNA inside mitochondria."
+  fr: "Le Human Protein Atlas cartographie la localisation des protéines par immunofluorescence dans des lignées cellulaires humaines. Pièges classiques : les isoenzymes (IDH2 et SOD2 agissent dans les mitochondries, IDH1 dans le cytosol et les peroxysomes), les chaperons (calnexine et calréticuline dans le RE) et les compartiments nucléaires (fibrillarine et nucléophosmine aux nucléoles ; SRRM2, principale cible de l'anticorps classique SC35, dans les speckles). TFAM, un facteur de transcription, agit sur l'ADNmt à l'intérieur des mitochondries."
+  de: "Der Human Protein Atlas kartiert Proteinlokalisationen per Antikörper-Immunfluoreszenz in menschlichen Zelllinien. Klassische Fallen: Isoenzyme (IDH2 und SOD2 arbeiten in Mitochondrien, IDH1 im Zytosol und in Peroxisomen), Chaperone (Calnexin und Calreticulin im ER) und Kernkompartimente (Fibrillarin und Nucleophosmin an den Nukleoli; SRRM2, das Hauptziel des klassischen SC35-Antikörpers, in den Speckles). TFAM, ein Transkriptionsfaktor, wirkt auf die mtDNA in den Mitochondrien."
 sources:
   - kind: database
     label: "Human Protein Atlas v26, subcellular: TOMM20 (mitochondria, Enhanced)"
@@ -124,9 +109,6 @@ sources:
   - kind: database
     label: "Human Protein Atlas v26, subcellular: TFAM (mitochondria, Enhanced)"
     url: "https://www.proteinatlas.org/ENSG00000108064-TFAM/subcellular"
-  - kind: database
-    label: "Human Protein Atlas v26, subcellular: MKI67 (nucleoli rim; additional: nucleoplasm, mitotic chromosome; Supported)"
-    url: "https://www.proteinatlas.org/ENSG00000148773-MKI67/subcellular"
   - kind: database
     label: "Human Protein Atlas v26, subcellular: IDH2 (mitochondria, Supported)"
     url: "https://www.proteinatlas.org/ENSG00000182054-IDH2/subcellular"
@@ -146,9 +128,6 @@ sources:
     label: "Human Protein Atlas v26, subcellular: NPM1 (nucleoli rim; additional: nucleoplasm, nucleoli; Supported)"
     url: "https://www.proteinatlas.org/ENSG00000181163-NPM1/subcellular"
   - kind: database
-    label: "Human Protein Atlas v26, subcellular: HSPD1 (mitochondria, Enhanced)"
-    url: "https://www.proteinatlas.org/ENSG00000144381-HSPD1/subcellular"
-  - kind: database
     label: "Human Protein Atlas v26: the nucleoli (substructures: nucleoli, fibrillar center, nucleoli rim)"
     url: "https://www.proteinatlas.org/humanproteome/subcellular/nucleoli"
   - kind: literature
@@ -157,9 +136,6 @@ sources:
   - kind: literature
     label: "Ilık İA et al. (2020) SON and SRRM2 are essential for nuclear speckle formation (the SC35 mAb mainly recognises SRRM2). eLife 9:e60579"
     url: "https://doi.org/10.7554/eLife.60579"
-  - kind: literature
-    label: "Cuylen S et al. (2016) Ki-67 acts as a biological surfactant to disperse mitotic chromosomes. Nature 535:308-312"
-    url: "https://doi.org/10.1038/nature18610"
 review:
   drafted_by: "Claude (draft)"
   reviewed_by: []
@@ -177,16 +153,17 @@ review:
     textbook: IDH1 (cytosol and peroxisomes) vs IDH2 (mitochondria), and SOD2 is used as "→ cytosol"
     so the round no longer depends on SOD1. Main locations and reliability re-checked with the HPA
     API (search_download, columns scml/scal/relce) on 2026-12-05; all are Enhanced or Supported.
-    Ki-67's HPA main location is the nucleolar rim; the label says "→ nucleoli" and the prompt note
-    says the rim counts. Tiers: TOMM20, fibrillarin and calreticulin are what most of the field
-    would say (1); TFAM (a transcription factor in mitochondria), Ki-67 at nucleoli and IDH2 need
-    solid working knowledge (2); SRRM2 in speckles is nuclear-biology knowledge (3). Weights
-    10+10+10+25+25+25+50: a typical expert banks about half. Labels use "→", which renders on
-    phones; long labels (calreticulin, HSP60) switch the grid to one chip per row. Possible overlap
+    The prompt note counts the nucleolar rim as nucleoli (NPM1's HPA main location is the rim, and
+    the reveal places nucleophosmin at nucleoli). Tiers: TOMM20, fibrillarin and calreticulin
+    are what most of the field would say (1); TFAM (a transcription factor in mitochondria) and
+    IDH2 need solid working knowledge (2); SRRM2 in speckles is nuclear-biology knowledge (3). Weights
+    10+10+10+25+25+50: a typical expert banks about half. Labels use "→", which renders on
+    phones; long labels (e.g. calreticulin) switch the grid to one chip per row. Possible overlap
     with hpa-mito-images and hpa-nucleoli-images (TOMM20, TFAM, SRRM2 appear there as images): make
     sure a session does not serve them back to back.
     Round 8 fact-check (2026-12-05): fibrillarin note now flags "nucleoli fibrillar center" as an HPA
     class name. No other change.
+    2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed mki67, hspd1 (Ki-67's HPA main location is the nucleolar rim, it coats chromosomes in mitosis and needed a prompt-note caveat, so an expert could argue the pair; HSP60 → ER was a second "mitochondrial-matrix protein in the wrong compartment" decoy, overlapping SOD2 → cytosol, and the ER-chaperone trap is kept by calnexin and calreticulin).
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

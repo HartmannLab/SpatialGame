@@ -78,20 +78,6 @@ candidates:
       en: "Cells have no brain! Yet they make clever decisions with networks of signalling proteins."
       fr: "Les cellules n'ont pas de cerveau ! Pourtant, elles prennent des décisions astucieuses grâce à des réseaux de protéines messagères."
       de: "Zellen haben kein Gehirn! Trotzdem treffen sie kluge Entscheidungen, mit Netzwerken aus Signalproteinen."
-  - id: starch
-    label: { en: "Starch", fr: "De l'amidon", de: "Stärke" }
-    valid: false
-    note:
-      en: "That's how plants store sugar, in potatoes or rice. Your cells store theirs as glycogen instead."
-      fr: "C'est ainsi que les plantes stockent le sucre, dans les pommes de terre ou le riz. Tes cellules, elles, stockent le leur sous forme de glycogène."
-      de: "So speichern Pflanzen Zucker, etwa in Kartoffeln oder Reis. Deine Zellen speichern ihren stattdessen als Glykogen."
-  - id: chlorophyll
-    label: { en: "Chlorophyll", fr: "De la chlorophylle", de: "Chlorophyll" }
-    valid: false
-    note:
-      en: "That's how plants capture sunlight. Humans can't photosynthesise, sadly."
-      fr: "C'est ce qui permet aux plantes de capter la lumière du soleil. Les humains ne savent pas faire la photosynthèse, hélas."
-      de: "Damit fangen Pflanzen Sonnenlicht ein. Menschen können leider keine Fotosynthese betreiben."
   - id: cell-wall
     label: { en: "A cell wall", fr: "Une paroi cellulaire", de: "Eine Zellwand" }
     valid: false
@@ -142,6 +128,7 @@ review:
     (sulfuric acid), 3 for player B (starch, chlorophyll, cell wall). Check: three of the six
     decoys are now plant-related; swap one if that pattern feels too guessable.
     2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): membrane note "oily skin (a lipid bilayer)", mitochondria note "usable energy (ATP)". German mRNA note introduces the field as „Spatial Transcriptomics“ (räumliche Transkriptomik) (lead's German review). Labels unchanged, still 2 columns.
+    2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed starch, chlorophyll (two of the three plant-only decoys, the guessable pattern flagged above; starch was also arguable, as glycogen is often called "animal starch"). Cell wall stays as the plant-versus-animal decoy for player B. Now 6 valid (T1 3, T2 2, T3 1) and 4 decoys (docking station and tiny brain fun, sulfuric acid for A, cell wall for B).
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

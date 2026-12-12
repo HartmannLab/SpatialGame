@@ -144,7 +144,8 @@ const base = {
 export const PickRound = z.object({
   ...base,
   type: z.literal("pick"),
-  candidates: z.array(PickCandidate).min(3),
+  /** At most 10 options (round 11): more makes players spend too long on one question. */
+  candidates: z.array(PickCandidate).min(3).max(10),
 });
 
 export const NameRound = z.object({

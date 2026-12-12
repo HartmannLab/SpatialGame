@@ -15,9 +15,9 @@ candidates:
     valid: true
     tier: 1
     note:
-      en: "Nearby blood vessels widen and bring extra blood to the spot. On brown or black skin, the redness can be harder to see."
-      fr: "Les vaisseaux sanguins voisins s’élargissent et apportent plus de sang à cet endroit. Sur une peau brune ou noire, la rougeur peut être plus difficile à voir."
-      de: "Blutgefäße in der Nähe weiten sich und bringen zusätzliches Blut an die Stelle. Auf brauner oder schwarzer Haut ist die Rötung manchmal schwerer zu sehen."
+      en: "Nearby blood vessels widen (vasodilation) and bring extra blood to the spot. On brown or black skin, the redness can be harder to see."
+      fr: "Les vaisseaux sanguins voisins s’élargissent (vasodilatation) et apportent plus de sang à cet endroit. Sur une peau brune ou noire, la rougeur peut être plus difficile à voir."
+      de: "Blutgefäße in der Nähe weiten sich (Vasodilatation) und bringen zusätzliches Blut an die Stelle. Auf brauner oder schwarzer Haut ist die Rötung manchmal schwerer zu sehen."
   - id: warmth
     label: { en: "Warmth", fr: "Chaleur", de: "Wärme" }
     valid: true
@@ -53,17 +53,6 @@ candidates:
       en: "Under the microscope, an inflamed tissue is full of newly arrived immune cells: neutrophils first, then macrophages that clean up."
       fr: "Au microscope, un tissu enflammé est plein de cellules immunitaires tout juste arrivées : d’abord des neutrophiles, puis des macrophages qui font le ménage."
       de: "Unter dem Mikroskop ist entzündetes Gewebe voller frisch eingetroffener Immunzellen: zuerst Neutrophile, dann Makrophagen, die aufräumen."
-  - id: leaky-vessels
-    label:
-      en: "Blood vessels getting wider (vasodilation) and leakier"
-      fr: "Des vaisseaux sanguins qui s’élargissent (vasodilatation) et fuient"
-      de: "Blutgefäße, die sich weiten (Vasodilatation) und undichter werden"
-    valid: true
-    tier: 2
-    note:
-      en: "That's what's behind the redness, warmth and swelling, and it lets defenders and helpful proteins reach the tissue."
-      fr: "C’est ce qui cause la rougeur, la chaleur et le gonflement, et cela permet aux défenseurs et à des protéines utiles d’atteindre le tissu."
-      de: "Das steckt hinter Rötung, Wärme und Schwellung, und so gelangen Abwehrzellen und hilfreiche Proteine ins Gewebe."
   - id: loss-of-function
     label: { en: "Trouble using the sore part (loss of function)", fr: "Du mal à utiliser la partie douloureuse (impotence fonctionnelle)", de: "Mühe, den schmerzenden Körperteil zu benutzen (Functio laesa)" }
     valid: true
@@ -104,16 +93,6 @@ candidates:
       en: "The opposite! White blood cells squeeze out of nearby blood vessels and rush in."
       fr: "Au contraire ! Les globules blancs se faufilent hors des vaisseaux sanguins voisins et accourent."
       de: "Im Gegenteil! Weiße Blutkörperchen zwängen sich aus Blutgefäßen in der Nähe und eilen herbei."
-  - id: red-cells-divide
-    label:
-      en: "Red blood cells multiplying on the spot (cell division)"
-      fr: "Des globules rouges qui se multiplient sur place (division cellulaire)"
-      de: "Rote Blutkörperchen, die sich vor Ort vermehren (Zellteilung)"
-    valid: false
-    note:
-      en: "Red blood cells have no nucleus and can't divide. New ones are made in the bone marrow."
-      fr: "Les globules rouges n’ont pas de noyau et ne peuvent pas se diviser. Les nouveaux sont fabriqués dans la moelle osseuse."
-      de: "Rote Blutkörperchen haben keinen Zellkern und können sich nicht teilen. Neue entstehen im Knochenmark."
 reveal:
   - speaker: lumma
     text:
@@ -135,12 +114,6 @@ sources:
   - kind: website
     label: "NHS: Cellulitis (on brown and black skin, redness may be less obvious)"
     url: "https://www.nhs.uk/conditions/cellulitis/"
-  - kind: textbook
-    label: "OpenStax Anatomy and Physiology 2e, section 18.3: Erythrocytes (mature red blood cells lack a nucleus)"
-    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-3-erythrocytes"
-  - kind: textbook
-    label: "OpenStax Anatomy and Physiology 2e, section 18.2: Production of the formed elements (blood cells are made in the red bone marrow)"
-    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-2-production-of-the-formed-elements"
   - kind: literature
     label: "Cavaillon J-M (2021) Once upon a time, inflammation. J Venom Anim Toxins Incl Trop Dis 27:e20200147 (Celsus, 1st century, listed the four classic signs)"
     url: "https://doi.org/10.1590/1678-9199-jvatitd-2020-0147"
@@ -162,11 +135,10 @@ review:
     has "redness, warmth and swelling" as one candidate), but that round asks how the body fights
     germs, and this one asks how to recognise inflammation; the four classic signs are separate
     candidates here. Tiers: A knows the visible signs (tier 1: redness, warmth, swelling, pain); B
-    knows white blood cells rush in, vessels widen and leak, and that an inflamed joint is hard to use
+    knows white blood cells rush in and that an inflamed joint is hard to use
     (tier 2); C knows histamine and mast cells (tier 3). Decoys: one fun decoy for player A (glowing),
-    one that A or B rules out (cold and pale: the opposite of warmth and redness), one for B (white
-    blood cells staying away), and one that may need C (red blood cells multiplying: no nucleus, made in the
-    bone marrow). Points to check: (1) the redness note mentions darker skin, sourced to the NHS
+    one that A or B rules out (cold and pale: the opposite of warmth and redness), and one for B (white
+    blood cells staying away). Points to check: (1) the redness note mentions darker skin, sourced to the NHS
     cellulitis page; reviewers may prefer a general source; (2) acute inflammation can start with a
     brief narrowing of vessels before they widen, so I avoided any "vessels narrow" decoy; "cold and
     pale" describes the result (less blood), which is clearly not a sign of inflammation;
@@ -186,6 +158,7 @@ review:
     (nerve sprouting, dermal adipocytes in wound healing, early transient vasoconstriction), so the
     round keeps 4 decoys.
     2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): labels "getting wider (vasodilation) and leakier", "Trouble using the sore part (loss of function)" (the note no longer repeats it) and the decoy "Red blood cells multiplying on the spot (cell division)"; swelling note "(oedema)". German reveal: "räumliche Karten" is now "die räumliche Kartierung".
+    2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed leaky-vessels, red-cells-divide (wider, leakier vessels are the cause behind the redness, warmth and swelling answers, as its own note said; the red-blood-cell decoy's "(cell division)" bracket was forced, added only so brackets would not mark valid answers). With the vasodilation label gone, the redness note now names the term: "widen (vasodilation)". The OpenStax A&P 18.3 and 18.2 sources (red blood cells, bone marrow) went with the decoy. Now 7 valid (T1 4, T2 2, T3 1) and 3 decoys (glowing for A, cold and pale for A or B, white blood cells staying away for B), no C-level decoy; "(loss of function)" is now the only bracketed label, on a valid answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

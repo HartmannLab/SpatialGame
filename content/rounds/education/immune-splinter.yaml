@@ -26,14 +26,6 @@ candidates:
       en: "They slip between the cells of the vessel wall to reach the splinter."
       fr: "Ils se glissent entre les cellules de la paroi du vaisseau pour atteindre l'écharde."
       de: "Sie schlüpfen zwischen den Zellen der Gefäßwand hindurch, um zum Splitter zu gelangen."
-  - id: germ-eaters
-    label: { en: "Cells that swallow and digest bacteria (phagocytes)", fr: "Des cellules qui avalent et digèrent les bactéries (phagocytes)", de: "Zellen, die Bakterien verschlucken und verdauen (Phagozyten)" }
-    valid: true
-    tier: 2
-    note:
-      en: "Neutrophils and macrophages, for example, gulp bacteria down and break them apart."
-      fr: "Les neutrophiles et les macrophages, par exemple, engloutissent les bactéries et les mettent en pièces."
-      de: "Fresszellen wie Neutrophile und Makrophagen verschlingen Bakterien und zerlegen sie."
   - id: alarm-signals
     label: { en: "Chemical 'come here' signals (chemokines)", fr: "Des signaux chimiques « viens par ici » (chimiokines)", de: "Chemische „Komm her“-Signale (Chemokine)" }
     valid: true
@@ -94,9 +86,9 @@ candidates:
 reveal:
   - speaker: noly
     text:
-      en: "What a team! Alarm signals call white blood cells out of the vessels, and the germ-eaters clean up the splinter site."
-      fr: "Quelle équipe ! Les signaux d'alarme font sortir les globules blancs des vaisseaux, et les mangeurs de microbes nettoient le coin de l'écharde."
-      de: "Was für ein Team! Alarmsignale rufen weiße Blutkörperchen aus den Gefäßen, und die Fresszellen räumen rund um den Splitter auf."
+      en: "What a team! Alarm signals call white blood cells out of the vessels, and the germ-eaters (phagocytes) clean up the splinter site."
+      fr: "Quelle équipe ! Les signaux d'alarme font sortir les globules blancs des vaisseaux, et les mangeurs de microbes (phagocytes) nettoient le coin de l'écharde."
+      de: "Was für ein Team! Alarmsignale rufen weiße Blutkörperchen aus den Gefäßen, und die Fresszellen (Phagozyten) räumen rund um den Splitter auf."
   - speaker: lumma
     text:
       en: "Where each defender sits matters, and spatial omics can map them. Vaccines train this same team before a germ ever shows up!"
@@ -128,7 +120,7 @@ review:
     New disease-relevance round (round 7): how the immune system finds and fights invaders in a
     tissue, framed as an everyday infection (a splinter) so it stays light and non-graphic (pus is
     left out on purpose). Tiers: A knows the signs of inflammation and that white blood cells fight
-    germs (tier 1); B knows phagocytes, signalling, antibodies and lymph nodes from school immunology
+    germs (tier 1); B knows signalling, antibodies and lymph nodes from school immunology
     (tier 2); complement is C-level (tier 3). Decoys: two fun ones for player A (knights, asking
     nicely) and two plausible ones that player B rules out (red blood cells eating bacteria;
     insulin as a germ killer). No C-level decoy. Points to check: (1) antibodies against a first-time
@@ -141,6 +133,7 @@ review:
     like "your own antibiotics". The NCBI InformedHealth page on inflammation (NBK279298) would be a
     good extra source but showed a browser check when I tried to open it.
     2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1). Labels: diapedesis (OpenStax 18.4's term for leukocytes squeezing through the vessel wall), phagocytes, chemokines, complement (valid) and the decoy "Red blood cells gobbling up the bacteria (phagocytosis)", so a bracket does not mark validity. The phagocyte and chemokine notes no longer repeat the label's term. "Redness, warmth and swelling" stays plain (everyday words; the note says inflammation). German reveal introduces the field as „Spatial Omics“ (räumliche Omik).
+    2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed germ-eaters (its phagocytes are the white blood cells of the diapedesis answer, it made the red-blood-cell decoy an obvious mirror, and it was one of four bracketed valid labels against one bracketed decoy). The reveal now names the term itself: "germ-eaters (phagocytes)", DE "Fresszellen (Phagozyten)". Now 6 valid (T1 2, T2 3, T3 1) and 4 decoys; brackets on 3 valid labels and 1 decoy.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

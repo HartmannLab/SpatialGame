@@ -19,13 +19,13 @@ candidates:
       fr: "L'ARN est le proche cousin de l'ADN. Le gène original reste à l'abri dans le noyau, comme un précieux livre de recettes qui ne quitte jamais la bibliothèque."
       de: "RNA ist eine nahe Verwandte der DNA. Das Original-Gen bleibt sicher im Zellkern, wie ein kostbares Kochbuch, das nie die Bibliothek verlässt."
   - id: building-blocks
-    label: { en: "Joining building blocks (amino acids) into a long chain", fr: "Assembler des briques (acides aminés) en une longue chaîne", de: "Bausteine (Aminosäuren) zu einer langen Kette verbinden" }
+    label: { en: "Reading the RNA copy to join building blocks into a chain (translation)", fr: "Lire la copie d'ARN pour assembler des briques en une chaîne (traduction)", de: "Die RNA-Kopie lesen und Bausteine zu einer Kette verbinden (Translation)" }
     valid: true
     tier: 1
     note:
-      en: "A protein is a long chain of amino acids. The gene's recipe says which one comes next."
-      fr: "Une protéine est une longue chaîne d'acides aminés. La recette du gène dit lequel vient ensuite."
-      de: "Ein Protein ist eine lange Kette aus Aminosäuren. Das Rezept des Gens sagt, welche als Nächste kommt."
+      en: "Tiny machines (ribosomes) read the RNA copy three letters at a time (codons) and join the matching building blocks (amino acids) into a long chain: a protein."
+      fr: "De minuscules machines (les ribosomes) lisent la copie d'ARN trois lettres à la fois (les codons) et assemblent les briques correspondantes (les acides aminés) en une longue chaîne : une protéine."
+      de: "Winzige Maschinen (Ribosomen) lesen die RNA-Kopie in Dreierschritten (Codons) und verbinden die passenden Bausteine (Aminosäuren) zu einer langen Kette: einem Protein."
   - id: leave-nucleus
     label: { en: "Sending the RNA copy out of the nucleus (mRNA export)", fr: "Envoyer la copie d'ARN hors du noyau (export de l'ARNm)", de: "Die RNA-Kopie aus dem Zellkern schicken (mRNA-Export)" }
     valid: true
@@ -34,16 +34,8 @@ candidates:
       en: "This copy, the messenger RNA (mRNA), leaves the nucleus through tiny pores (nuclear pores) and travels to where proteins are built."
       fr: "Cette copie, l'ARN messager (ARNm), sort du noyau par de minuscules pores (les pores nucléaires) et voyage jusqu'à l'endroit où les protéines sont fabriquées."
       de: "Diese Kopie, die Boten-RNA (mRNA), verlässt den Zellkern durch winzige Poren (Kernporen) und reist dorthin, wo Proteine gebaut werden."
-  - id: ribosomes
-    label: { en: "Ribosomes, tiny machines, reading the copy (translation)", fr: "Les ribosomes, de minuscules machines, lisent la copie (traduction)", de: "Ribosomen, winzige Maschinen, lesen die Kopie (Translation)" }
-    valid: true
-    tier: 2
-    note:
-      en: "Ribosomes read the RNA copy three letters at a time. Most three-letter 'words' (codons) stand for one amino acid, and a few mean 'stop'."
-      fr: "Les ribosomes lisent la copie d'ARN trois lettres à la fois. La plupart des « mots » de trois lettres (les codons) désignent un acide aminé, et quelques-uns veulent dire « stop »."
-      de: "Ribosomen lesen die RNA-Kopie drei Buchstaben auf einmal. Die meisten „Wörter“ aus drei Buchstaben (Codons) stehen für eine Aminosäure, und ein paar bedeuten „Stopp“."
   - id: folding
-    label: { en: "Folding the chain into its working shape (protein folding)", fr: "Replier la chaîne dans sa forme active (repliement des protéines)", de: "Die Kette in ihre funktionierende Form falten (Proteinfaltung)" }
+    label: { en: "Folding the chain into its working shape", fr: "Replier la chaîne dans sa forme active", de: "Die Kette in ihre funktionierende Form falten" }
     valid: true
     tier: 2
     note:
@@ -58,21 +50,13 @@ candidates:
       en: "Most of your genes contain stretches (introns) that are cut out of the RNA copy while it is still in the nucleus."
       fr: "La plupart de tes gènes contiennent des passages (les introns) qui sont coupés de la copie d'ARN pendant qu'elle est encore dans le noyau."
       de: "Die meisten deiner Gene enthalten Abschnitte (Introns), die aus der RNA-Kopie herausgeschnitten werden, solange sie noch im Zellkern ist."
-  - id: adapters
-    label: { en: "Adapter molecules (transfer RNAs) bringing each building block", fr: "Des molécules adaptatrices (ARN de transfert) qui apportent chaque brique", de: "Adapter-Moleküle (Transfer-RNAs) bringen jeden Baustein" }
-    valid: true
-    tier: 3
-    note:
-      en: "They match each three-letter word of the copy to the right amino acid and carry it to the ribosome."
-      fr: "Ils associent chaque mot de trois lettres de la copie au bon acide aminé et l'apportent au ribosome."
-      de: "Sie ordnen jedem Drei-Buchstaben-Wort der Kopie die richtige Aminosäure zu und bringen sie zum Ribosom."
   - id: french
     label: { en: "Translating it into French", fr: "La traduire en français", de: "Das Rezept ins Französische übersetzen" }
     valid: false
     note:
-      en: "Ha! Translation is the ribosomes' step, and it turns RNA language into protein language, not English into French."
-      fr: "Ha ! La traduction, c'est l'étape des ribosomes, et elle fait passer de la langue de l'ARN à celle des protéines, pas de l'anglais au français."
-      de: "Ha! Die Translation, also Übersetzung, ist der Schritt der Ribosomen, und sie übersetzt die Sprache der RNA in die Sprache der Proteine, nicht Deutsch ins Französische."
+      en: "Ha! Translation reads the RNA copy and turns RNA language into protein language, not English into French."
+      fr: "Ha ! La traduction, lit la copie d'ARN et fait passer de la langue de l'ARN à celle des protéines, pas de l'anglais au français."
+      de: "Ha! Die Translation, also Übersetzung, liest die RNA-Kopie und übersetzt die Sprache der RNA in die Sprache der Proteine, nicht Deutsch ins Französische."
   - id: full-moon
     label: { en: "Waiting for a full moon", fr: "Attendre la pleine lune", de: "Auf Vollmond warten" }
     valid: false
@@ -142,8 +126,8 @@ review:
     to protein) in plain words. The prompt says "your cells" so that eukaryote-only steps (export
     from the nucleus, splicing) are fair; bacteria have no nucleus. Tiers: A can reason that a recipe
     is copied and that a protein is built from pieces (tier 1: working copy, building blocks); B knows
-    mRNA leaves the nucleus, ribosomes make proteins and shape matters for proteins (tier 2); C knows
-    splicing and tRNA (tier 3). Codons are folded into the ribosome note rather than made a candidate
+    mRNA leaves the nucleus and shape matters for proteins (tier 2); C knows
+    splicing (tier 3). Codons are not a candidate
     (B-level in most curricula, and it kept the round from becoming a vocabulary list). Decoys: two
     fun ones for player A (translating into French, a pun on "translation"; waiting for a full moon),
     two plausible ones for player B (turning the DNA itself into protein; using ready-made food
@@ -151,8 +135,7 @@ review:
     check: (1) small di- and tripeptides from food are absorbed intact but split into amino acids
     inside the gut cells (OpenStax 23.7), so "ready-made proteins from food" stays clearly false;
     (2) mitochondria have their own few genes and ribosomes, which no candidate depends on;
-    (3) "Most three-letter words stand for one building block, and a few mean stop" follows
-    MedlinePlus ("usually codes for one particular amino acid"; stop codons); (4) the vaccine line
+    (3) the vaccine line
     paraphrases the CDC page ("a harmless piece of the spike protein"; "harmless piece of a virus" is
     the plain-word version). It is general information, not advice. Overlaps lightly with
     in-the-nucleus (RNA copies leave the nucleus); the two rounds ask different questions.
@@ -160,6 +143,8 @@ review:
     contain stretches (introns)" (nearly all human protein-coding genes have introns), and the
     food decoy label is now "Using proteins from food as they are" (clearer than "ready-made").
     2026-12-09: rewritten per the lead's review (ambiguous scope). The prompt now names the whole path, "from DNA to RNA to protein (gene expression)", so it no longer reads as translation only; "working copy" (transcription without naming it) is now "Copying the gene into RNA (transcription)", and every step carries its real term in brackets (amino acids, mRNA export, translation, protein folding, splicing, transfer RNAs), per the new "real terms in brackets" rule. Notes no longer repeat the term the label now gives (splicing, tRNA); codons and nuclear pores are named. Decoy "Turning the gene's DNA itself into protein" is replaced by "Copying all the DNA before the cell divides (replication)" (B-level; contrasts the two kinds of copy, and gives a plausible decoy a bracketed term too, so brackets do not mark valid answers; OpenStax 10.2 added as source: mature nerve cells stay in G0 yet make proteins); the sunlight decoy gets "(photosynthesis)". The reveal names the central dogma; German introduces the field as „Spatial Omics“ (räumliche Omik), per the lead's German review. Tiers unchanged; splicing may now be easier for player B since the word is shown, still tier 3.
+    2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed ribosomes, adapters (both restated the chain-building step that "Joining building blocks (amino acids) into a long chain" already covers, and both were bracketed valid labels, 7 against 2 decoys). The note of the "Translating it into French" decoy now calls translation "the step that joins the building blocks" instead of "the ribosomes' step", since no label introduces ribosomes any more. Now 5 valid (T1 2, T2 2, T3 1) and 5 decoys; brackets on 5 valid labels and 2 decoys.
+    2026-12-12 (Claude, after the trim): translation is the central step of the journey and the anchor of the "Translating it into French" joke, so it is back: the chain-building answer now reads "Reading the RNA copy to join building blocks into a chain (translation)" (tier 1 kept; its note names ribosomes, codons and amino acids), and the French decoy's note points to it again. The folding label drops "(protein folding)", which only repeated the label's own word, so fewer valid labels carry a bracket (4 of 5, decoys 2 of 5).
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }
