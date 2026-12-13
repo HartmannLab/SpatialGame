@@ -1,0 +1,279 @@
+# Drafted by Claude (2026-12-13). Real Cell Painting fluorescence images of human U2OS cells from the Image Data
+# Resource (IDR): nine from idr0016 (Bray et al. 2017) and one from idr0036 (Gustafsdottir et al. 2013), both CC0 1.0.
+# Same lab, assay, dyes, microscope pixel size (0.645 µm) and IDR default rendering (red ER/RNA dye, green ER/RNA
+# bleed-through channel, blue Hoechst DNA), so style and magnification match across tiles.
+# Originals (IDR default renders, 696x520) in data/raw/image-fixes/ (gitignored); game copies are 520x520 crops
+# downscaled to 400 px (JPEG quality 80). Needs review by a group member before it ships.
+id: image-fixes
+mode: education
+type: pick
+status: draft
+topics: [cells, imaging, quality-control]
+prompt:
+  en: "Real microscope photos of human cells in a dish, lit up with glowing dyes (fluorescence). Before a computer measures the cells, it repairs flawed photos or leaves them out. Which photos have a visible flaw (an artefact)?"
+  fr: "De vraies photos au microscope de cellules humaines cultivées dans une boîte, révélées par des colorants lumineux (fluorescence). Avant qu’un ordinateur mesure les cellules, il répare les photos ratées ou les met de côté. Quelles photos ont un défaut visible (un artefact) ?"
+  de: "Echte Mikroskopfotos von menschlichen Zellen in einer Schale, sichtbar gemacht mit leuchtenden Farbstoffen (Fluoreszenz). Bevor ein Computer die Zellen vermisst, repariert er fehlerhafte Fotos oder sortiert sie aus. Welche Fotos haben einen sichtbaren Fehler (ein Artefakt)?"
+prompt_note:
+  en: "Tip: a good photo is sharp and evenly lit, with nothing lying on top of the cells."
+  fr: "Astuce : une bonne photo est nette et éclairée de façon régulière, sans rien posé sur les cellules."
+  de: "Tipp: Ein gutes Foto ist scharf und gleichmäßig ausgeleuchtet, und nichts liegt auf den Zellen."
+candidates:
+  # --- valid: visible artefacts ---
+  - id: glare
+    image:
+      src: image-fixes/glare.jpg
+      alt:
+        en: "Fluorescence micrograph of crowded cells with blue nuclei and red edges; a large white glowing patch covers the right half."
+        fr: "Image de microscopie à fluorescence de cellules serrées, aux noyaux bleus et aux bords rouges ; une grande tache blanche lumineuse couvre la moitié droite."
+        de: "Fluoreszenzmikroskopische Aufnahme dicht gedrängter Zellen mit blauen Zellkernen und roten Rändern; ein großer weiß leuchtender Fleck bedeckt die rechte Hälfte."
+      credit: "Bray MA et al. (2017) GigaScience, Cell Painting dataset, via the Image Data Resource (idr0016)"
+      license: CC0-1.0
+      source_url: "https://idr.openmicroscopy.org/webclient/img_detail/2815694/"
+      modified: true
+    valid: true
+    tier: 1
+    note:
+      en: "A patch so bright it turns white (saturation): the camera can't tell how much dye is there any more, so this part can't be measured."
+      fr: "Une zone si lumineuse qu’elle devient blanche (saturation) : la caméra ne peut plus dire combien de colorant il y a, alors cette partie ne peut pas être mesurée."
+      de: "Eine so helle Stelle, dass sie weiß wird (Sättigung): Die Kamera kann nicht mehr erkennen, wie viel Farbstoff dort ist, also lässt sich dieser Teil nicht messen."
+  - id: fibre-tangle
+    image:
+      src: image-fixes/fibre-tangle.jpg
+      alt:
+        en: "Fluorescence micrograph of cells with blue nuclei; a tangle of bright orange threads lies across the lower half."
+        fr: "Image de microscopie à fluorescence de cellules aux noyaux bleus ; un enchevêtrement de fils orange vif traverse la moitié inférieure."
+        de: "Fluoreszenzmikroskopische Aufnahme von Zellen mit blauen Zellkernen; ein Gewirr leuchtend oranger Fäden liegt über der unteren Hälfte."
+      credit: "Bray MA et al. (2017) GigaScience, Cell Painting dataset, via the Image Data Resource (idr0016)"
+      license: CC0-1.0
+      source_url: "https://idr.openmicroscopy.org/webclient/img_detail/2277035/"
+      modified: true
+    valid: true
+    tier: 1
+    note:
+      en: "Glowing fibres, like dust or fluff, lying on top of the cells (debris): a computer could mistake their glow for cells."
+      fr: "Des fibres lumineuses, comme de la poussière ou des peluches, posées sur les cellules (débris) : un ordinateur pourrait prendre leur lueur pour des cellules."
+      de: "Leuchtende Fasern, wie Staub oder Flusen, die auf den Zellen liegen (Verunreinigungen): Ein Computer könnte ihr Leuchten für Zellen halten."
+  - id: out-of-focus
+    image:
+      src: image-fixes/out-of-focus.jpg
+      alt:
+        en: "Fluorescence micrograph of crowded cells, fuzzy all over: nuclei and cell edges are soft smudges, with a pale smear at the bottom."
+        fr: "Image de microscopie à fluorescence de cellules serrées, floue partout : les noyaux et les bords des cellules sont des taches douces, avec une traînée pâle en bas."
+        de: "Fluoreszenzmikroskopische Aufnahme dicht gedrängter Zellen, überall verschwommen: Zellkerne und Zellränder sind weiche Flecken, unten ein blasser Schleier."
+      credit: "Bray MA et al. (2017) GigaScience, Cell Painting dataset, via the Image Data Resource (idr0016)"
+      license: CC0-1.0
+      source_url: "https://idr.openmicroscopy.org/webclient/img_detail/3407980/"
+      modified: true
+    valid: true
+    tier: 2
+    note:
+      en: "Blurry (out of focus): the edges are fuzzy, so a computer can't tell where one cell ends and the next begins."
+      fr: "Floue (mise au point ratée) : les bords sont flous, alors un ordinateur ne peut pas dire où une cellule finit et où la suivante commence."
+      de: "Unscharf (nicht fokussiert): Die Ränder sind verschwommen, also kann ein Computer nicht erkennen, wo eine Zelle endet und die nächste beginnt."
+  - id: lint-fibre
+    image:
+      src: image-fixes/lint-fibre.jpg
+      alt:
+        en: "Fluorescence micrograph of crowded cells with blue nuclei; a long blue thread curves across the upper half."
+        fr: "Image de microscopie à fluorescence de cellules serrées aux noyaux bleus ; un long fil bleu traverse la moitié supérieure en formant une courbe."
+        de: "Fluoreszenzmikroskopische Aufnahme dicht gedrängter Zellen mit blauen Zellkernen; ein langer blauer Faden zieht sich in einem Bogen über die obere Hälfte."
+      credit: "Bray MA et al. (2017) GigaScience, Cell Painting dataset, via the Image Data Resource (idr0016)"
+      license: CC0-1.0
+      source_url: "https://idr.openmicroscopy.org/webclient/img_detail/2108364/"
+      modified: true
+    valid: true
+    tier: 1
+    note:
+      en: "A single thread, like a fibre of fluff, lies across the cells and glows in the same blue as the nuclei: it's dirt, not part of a cell."
+      fr: "Un seul fil, comme une fibre de peluche, est posé sur les cellules et brille du même bleu que les noyaux : c’est une saleté, pas un morceau de cellule."
+      de: "Ein einzelner Faden, wie eine Fussel, liegt quer über den Zellen und leuchtet im selben Blau wie die Zellkerne: Das ist Schmutz, kein Teil einer Zelle."
+  - id: dark-edge
+    image:
+      src: image-fixes/dark-edge.jpg
+      alt:
+        en: "Fluorescence micrograph of crowded cells with blue nuclei in green cell bodies; along the top edge the green fades to dark and only the blue nuclei stand out."
+        fr: "Image de microscopie à fluorescence de cellules serrées, aux noyaux bleus dans des corps cellulaires verts ; le long du bord supérieur, le vert s’assombrit et seuls les noyaux bleus ressortent."
+        de: "Fluoreszenzmikroskopische Aufnahme dicht gedrängter Zellen mit blauen Zellkernen in grünen Zellkörpern; am oberen Rand wird das Grün dunkel, und nur die blauen Zellkerne heben sich ab."
+      credit: "Gustafsdottir SM et al. (2013) PLoS One, Cell Painting dataset, via the Image Data Resource (idr0036)"
+      license: CC0-1.0
+      source_url: "https://idr.openmicroscopy.org/webclient/img_detail/2783897/"
+      modified: true
+    valid: true
+    tier: 3
+    note:
+      en: "The top edge is darker (uneven brightness): the cells there would seem to hold less dye than they really do."
+      fr: "Le bord du haut est plus sombre (luminosité inégale) : les cellules à cet endroit sembleraient contenir moins de colorant qu’en réalité."
+      de: "Der obere Rand ist dunkler (ungleichmäßige Helligkeit): Die Zellen dort würden weniger Farbstoff zu enthalten scheinen, als sie wirklich haben."
+  # --- decoys: clean fields from the same dataset ---
+  - id: clean-a
+    image:
+      src: image-fixes/clean-a.jpg
+      alt:
+        en: "Fluorescence micrograph: a dense, sharp carpet of cells with blue nuclei in green and orange cell bodies."
+        fr: "Image de microscopie à fluorescence : un tapis dense et net de cellules aux noyaux bleus dans des corps cellulaires verts et orange."
+        de: "Fluoreszenzmikroskopische Aufnahme: ein dichter, scharfer Teppich aus Zellen mit blauen Zellkernen in grünen und orangen Zellkörpern."
+      credit: "Bray MA et al. (2017) GigaScience, Cell Painting dataset, via the Image Data Resource (idr0016)"
+      license: CC0-1.0
+      source_url: "https://idr.openmicroscopy.org/webclient/img_detail/2814932/"
+      modified: true
+    valid: false
+    note:
+      en: "Sharp, evenly lit and clean: ready to measure. The few extra-bright round cells are real cells, often ones that are dividing."
+      fr: "Nette, éclairée de façon régulière et propre : prête à être mesurée. Les quelques cellules rondes très brillantes sont de vraies cellules, souvent en train de se diviser."
+      de: "Scharf, gleichmäßig ausgeleuchtet und sauber: bereit zum Messen. Die wenigen besonders hellen runden Zellen sind echte Zellen, oft solche, die sich gerade teilen."
+  - id: clean-b
+    image:
+      src: image-fixes/clean-b.jpg
+      alt:
+        en: "Fluorescence micrograph: tightly packed cells with oval blue nuclei and orange spots next to them, sharp from edge to edge."
+        fr: "Image de microscopie à fluorescence : des cellules serrées aux noyaux bleus ovales, avec des taches orange à côté, nettes d’un bord à l’autre."
+        de: "Fluoreszenzmikroskopische Aufnahme: dicht gepackte Zellen mit ovalen blauen Zellkernen und orangen Flecken daneben, scharf von Rand zu Rand."
+      credit: "Bray MA et al. (2017) GigaScience, Cell Painting dataset, via the Image Data Resource (idr0016)"
+      license: CC0-1.0
+      source_url: "https://idr.openmicroscopy.org/webclient/img_detail/2767596/"
+      modified: true
+    valid: false
+    note:
+      en: "A good photo: every nucleus has a crisp edge and it looks even all over."
+      fr: "Une bonne photo : chaque noyau a un bord net, et tout a l’air régulier."
+      de: "Ein gutes Foto: Jeder Zellkern hat einen klaren Rand, und alles wirkt gleichmäßig."
+  - id: clean-c
+    image:
+      src: image-fixes/clean-c.jpg
+      alt:
+        en: "Fluorescence micrograph: a crowd of cells with blue nuclei, each with a small orange patch beside it, evenly bright, with two extra-bright round cells."
+        fr: "Image de microscopie à fluorescence : une foule de cellules aux noyaux bleus, chacun avec une petite tache orange à côté, d’une luminosité régulière, avec deux cellules rondes très brillantes."
+        de: "Fluoreszenzmikroskopische Aufnahme: eine Menge Zellen mit blauen Zellkernen, jeder mit einem kleinen orangen Fleck daneben, gleichmäßig hell, mit zwei besonders hellen runden Zellen."
+      credit: "Bray MA et al. (2017) GigaScience, Cell Painting dataset, via the Image Data Resource (idr0016)"
+      license: CC0-1.0
+      source_url: "https://idr.openmicroscopy.org/webclient/img_detail/3404146/"
+      modified: true
+    valid: false
+    note:
+      en: "Clean and sharp: the orange patches next to the nuclei are part of the cells, not dirt."
+      fr: "Propre et nette : les taches orange à côté des noyaux font partie des cellules, ce ne sont pas des saletés."
+      de: "Sauber und scharf: Die orangen Flecken neben den Zellkernen gehören zu den Zellen, sie sind kein Schmutz."
+  - id: clean-d
+    image:
+      src: image-fixes/clean-d.jpg
+      alt:
+        en: "Fluorescence micrograph: a dense, even carpet of cells with blue nuclei in green cell bodies, with a few extra-bright round cells."
+        fr: "Image de microscopie à fluorescence : un tapis dense et régulier de cellules aux noyaux bleus dans des corps cellulaires verts, avec quelques cellules rondes très brillantes."
+        de: "Fluoreszenzmikroskopische Aufnahme: ein dichter, gleichmäßiger Teppich aus Zellen mit blauen Zellkernen in grünen Zellkörpern, mit einigen besonders hellen runden Zellen."
+      credit: "Bray MA et al. (2017) GigaScience, Cell Painting dataset, via the Image Data Resource (idr0016)"
+      license: CC0-1.0
+      source_url: "https://idr.openmicroscopy.org/webclient/img_detail/2066410/"
+      modified: true
+    valid: false
+    note:
+      en: "A good photo: sharp and evenly lit. The green network inside each cell is made of inner membranes (endoplasmic reticulum), not something lying on top."
+      fr: "Une bonne photo : nette et éclairée de façon régulière. Le réseau vert dans chaque cellule est fait de membranes internes (réticulum endoplasmique), pas de quelque chose posé dessus."
+      de: "Ein gutes Foto: scharf und gleichmäßig ausgeleuchtet. Das grüne Netz in jeder Zelle besteht aus inneren Membranen (endoplasmatisches Retikulum) und liegt nicht obendrauf."
+  - id: clean-e
+    image:
+      src: image-fixes/clean-e.jpg
+      alt:
+        en: "Fluorescence micrograph: a sharp, even field of cells with blue nuclei and orange spots in green cell bodies, with one extra-bright cell."
+        fr: "Image de microscopie à fluorescence : un champ net et régulier de cellules aux noyaux bleus et aux taches orange, dans des corps cellulaires verts, avec une cellule très brillante."
+        de: "Fluoreszenzmikroskopische Aufnahme: ein scharfes, gleichmäßiges Feld von Zellen mit blauen Zellkernen und orangen Flecken in grünen Zellkörpern, mit einer besonders hellen Zelle."
+      credit: "Bray MA et al. (2017) GigaScience, Cell Painting dataset, via the Image Data Resource (idr0016)"
+      license: CC0-1.0
+      source_url: "https://idr.openmicroscopy.org/webclient/img_detail/3404326/"
+      modified: true
+    valid: false
+    note:
+      en: "Sharp, evenly lit and nothing on top: ready to measure."
+      fr: "Nette, éclairée de façon régulière et rien posé dessus : prête à être mesurée."
+      de: "Scharf, gleichmäßig ausgeleuchtet und nichts obendrauf: bereit zum Messen."
+reveal:
+  - speaker: lumma
+    text:
+      en: "A computer measures how brightly each cell glows to tell how much of a molecule it holds. Blur, overly bright patches or fluff spoil those numbers, so such photos get repaired or left out (quality control)."
+      fr: "Un ordinateur mesure l’intensité de la lueur de chaque cellule pour savoir combien elle contient d’une molécule. Le flou, la surexposition ou les peluches faussent ces chiffres, alors ces photos sont réparées ou mises de côté (contrôle qualité)."
+      de: "Ein Computer misst, wie hell jede Zelle leuchtet, um zu erkennen, wie viel von einem Molekül sie enthält. Unschärfe, Überstrahlung oder Fusseln verfälschen diese Zahlen, deshalb werden solche Fotos repariert oder aussortiert (Qualitätskontrolle)."
+  - speaker: noly
+    text:
+      en: "And the lighting is never perfectly even, not even in photos that look fine! A dark edge would look like 'less dye', so computers even it out first (shading correction). Clean numbers help show how drug candidates change cells!"
+      fr: "Et l’éclairage n’est jamais parfaitement régulier, même sur les photos qui ont l’air réussies ! Un bord sombre aurait l’air d’avoir « moins de colorant », alors les ordinateurs l’égalisent d’abord (correction de l’éclairage). Des chiffres propres aident à voir comment des candidats médicaments changent les cellules !"
+      de: "Und die Ausleuchtung ist nie ganz gleichmäßig, nicht einmal bei Fotos, die gut aussehen! Ein dunkler Rand sähe aus wie „weniger Farbstoff“, deshalb gleichen Computer das zuerst aus (Shading-Korrektur). Saubere Zahlen helfen zu zeigen, wie mögliche Medikamente Zellen verändern!"
+sources:
+  - kind: database
+    label: "Image Data Resource, idr0016-wawer-bioactivecompoundprofiling (screen 1251): human U2OS cells, compound Cell Painting experiment. Study licence CC0 1.0, copyright Wawer et al."
+    url: "https://idr.openmicroscopy.org/webclient/?show=screen-1251"
+    note: >-
+      Licence checked on 2026-12-13 in the IDR web client study metadata and in idr0016-study.txt
+      (github.com/IDR/idr0016-wawer-bioactivecompoundprofiling): CC0 1.0. Images (plate [well], field 1, IDR default
+      rendering, 696x520 px at 0.645 µm/px, fetched with webgateway/render_thumbnail/<id>/696/): 2815694 (26768 [D1],
+      glare, crop x 176-696), 2277035 (25488 [G16], fibre-tangle, x 0-520), 3407980 (24277 [K1], out-of-focus, x 88-608),
+      2108364 (24609 [E12], lint-fibre, x 88-608), 2814932 (26768 [F2], clean-a, x 88-608), 2767596 (clean-b, x 88-608),
+      3404146 (clean-c, x 0-520), 2066410 (clean-d, x 0-520), 3404326 (clean-e, x 176-696); plate and well on each IDR
+      image page. All crops are full height (y 0-520), downscaled to 400 px.
+  - kind: database
+    label: "Image Data Resource, idr0036-gustafsdottir-cellpainting (screen 1952): human U2OS cells, Cell Painting. Study licence CC0 1.0 (copyright waived)"
+    url: "https://idr.openmicroscopy.org/webclient/?show=screen-1952"
+    note: >-
+      Licence checked on 2026-12-13 in the IDR web client study metadata: CC0 1.0. Image 2783897 (plate 20586 [H9],
+      field 1), crop x 88-608, y 0-520, downscaled to 400 px (dark-edge). Every idr0036 image I sampled (4 plates,
+      1,536 fields) shows the same darker band along the top edge in the red and green channels: the average of all
+      fields on a plate is about 3 times darker in the top sixth than in the centre.
+  - kind: literature
+    label: "Bray MA et al. (2017) A dataset of images and morphological profiles of 30 000 small-molecule treatments using the Cell Painting assay. GigaScience 6:giw014"
+    url: "https://doi.org/10.1093/gigascience/giw014"
+  - kind: literature
+    label: "Gustafsdottir SM et al. (2013) Multiplex cytological profiling assay to measure diverse cellular states. PLoS One 8:e80999"
+    url: "https://doi.org/10.1371/journal.pone.0080999"
+  - kind: literature
+    label: "Peng T et al. (2017) A BaSiC tool for background and shading correction of optical microscopy images. Nat Commun 8:14836"
+    url: "https://doi.org/10.1038/ncomms14836"
+  - kind: literature
+    label: "Caicedo JC et al. (2017) Data-analysis strategies for image-based cell profiling. Nat Methods 14:849-863 (illumination correction and image quality control)"
+    url: "https://doi.org/10.1038/nmeth.4397"
+  - kind: literature
+    label: "Bray MA, Fraser AN, Hasaka TP, Carpenter AE (2012) Workflow and metrics for image quality control in large-scale high-content screens. J Biomol Screen 17:266-274 (blur and saturation flags)"
+    url: "https://doi.org/10.1177/1087057111420292"
+  - kind: literature
+    label: "Bray MA et al. (2016) Cell Painting, a high-content image-based assay for morphological profiling using multiplexed fluorescent dyes. Nat Protoc 11:1757-1774 (illumination correction of every image; profiling of compound effects)"
+    url: "https://doi.org/10.1038/nprot.2016.105"
+  - kind: literature
+    label: "Williams E et al. (2017) The Image Data Resource: a bioimage data integration and publication platform. Nat Methods 14:775-781"
+    url: "https://doi.org/10.1038/nmeth.4326"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    Licences: both IDR studies are CC0 1.0 (checked in the IDR study metadata; idr0016 also in its GitHub curation
+    file). No data DOI is listed for either study. Credit is given anyway, per docs/image-sources.md. The IDR
+    render_image endpoint answered 403 to scripted requests, so the originals are IDR's own default renders
+    from the render_thumbnail endpoint at full size (696x520). Their contrast is IDR's per-image default (the full
+    min-max range of each channel), and I did not change it.
+    How the tiles were found: I scanned about 7,900 idr0016 fields (21 plates, field 1) and 1,536 idr0036 fields as
+    96 px thumbnails, ranked them by simple metrics (saturated pixels, edge sharpness, centre-vs-corner and
+    side-to-side brightness), and looked at the candidates at full size.
+    Tiers (visual difficulty for player A/B/C): glare (huge white patch) and fibre-tangle (bright orange threads)
+    are tier 1. Anyone sees that something lies on or blinds the photo. out-of-focus is tier 2: obvious once compared
+    with the sharp decoys, but the cells are still recognisable. lint-fibre is tier 2: a single blue thread in the
+    same blue as the nuclei, which player A might take for part of the tissue. dark-edge is tier 3: a darker band
+    along the top edge only, which needs the "evenly lit" tip and a careful look.
+    Points to check: (1) glare: I call the white patch saturated from the render (pure white, no detail). The
+    channel windows end at 4095, the 12-bit maximum, but I could not read raw pixel values. Its cause (a
+    fluorescent clump or precipitate?) is unknown, so the note says only "so bright it turns white". (2) fibre-tangle
+    and lint-fibre: I call them dust or fluff fibres from their look, so please confirm. Hoechst-stained lint fibres are
+    very common in this dataset. (3) dark-edge comes from a different study (idr0036, same lab, assay, dyes,
+    pixel size and rendering). Its cause is not documented: it is a systematic darker top band in the red and green
+    channels of every idr0036 field, while the nuclei stay bright. I describe it only as uneven lighting (shading).
+    The tile's credit line differs from the others, but the game merges credits into one line under the grid,
+    so this is not a per-tile cue. (4) Prompt wording: every raw widefield image has some shading (the idr0016
+    plate averages show corners at about 72% of the centre's brightness), and Cell Painting pipelines
+    illumination-correct every image. So the prompt asks about a *visible* flaw, and Noly's line says that
+    lighting is evened out even in photos that look fine. (5) Decoys are sharp, dense fields picked so that no
+    large empty dark area could pass for a dark corner. The bright round cells in clean-a are real (rounded,
+    probably dividing) cells. (6) Disease link: "how drug candidates change cells" refers to the compound screens
+    that produced these images (Bray 2016, 2017). Tiles are 15 to 27 KB each, about 220 KB for the round.
+    2026-12-13 fact-check: clean-b, clean-c, clean-d and clean-e replaced by denser, evenly filled idr0016 fields
+    (the old clean-d had a black cell-free corner that read as uneven lighting; clean-b had orange specks that looked
+    like fibres; clean-c and clean-e had dark gaps); dark-edge called "uneven brightness" (its cause is undocumented:
+    only some channels, fairly sharp edge); reveal says "less dye", not "less protein" (these dyes stain DNA, RNA and
+    membranes); clean-d note names the endoplasmic reticulum (green is the ER/RNA channel); lint-fibre moved to tier 1.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

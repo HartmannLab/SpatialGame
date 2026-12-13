@@ -1,7 +1,7 @@
 // Scoring rules. Every round is worth the same budget (100 points; open "name as many" rounds 120, as they take
 // longer and are less bounded), so no round dominates a session. A session's score is the share of all available
 // points, which maps onto the scale ladder (from planet Earth down to molecules): the deepest level needs ~96%.
-import type { NameRoundT, PickRoundT, ScaleLevelT, TierT } from "../content/schema";
+import type { EstimateRoundT, NameRoundT, PickRoundT, ScaleLevelT, TierT } from "../content/schema";
 
 /** Relative rarity weights inside a round (pick and multi rounds): rarer valid answers are worth more. */
 export const TIER_WEIGHT: Record<TierT, number> = { 1: 10, 2: 25, 3: 50 };
@@ -19,7 +19,7 @@ export const MULTI_TIER_VALUE: Record<TierT, number> = { 1: 1, 2: 1.5, 3: 2 };
 
 export interface RoundResult {
   roundId: string;
-  type: "pick" | "name" | "spot";
+  type: "pick" | "name" | "spot" | "estimate";
   points: number;
   maxPoints: number;
   fraction: number;
@@ -28,6 +28,8 @@ export interface RoundResult {
   picks?: string[];
   /** For the end-of-game recap: distinct targets found (spot). */
   hits?: number;
+  /** For the end-of-game recap: the number typed (estimate). */
+  guess?: number;
 }
 
 const result = (
@@ -35,7 +37,7 @@ const result = (
   type: RoundResult["type"],
   fraction: number,
   maxPoints: number,
-  extra: Pick<RoundResult, "busted" | "picks" | "hits"> = {},
+  extra: Pick<RoundResult, "busted" | "picks" | "hits" | "guess"> = {},
 ): RoundResult => ({
   roundId,
   type,
@@ -134,4 +136,26 @@ export function resultTile(r: RoundResult): string {
   if (r.fraction >= 0.4) return "🔬";
   if (r.fraction > 0) return "🫁";
   return "🌍";
+}
+
+type EstimateLike = Pick<EstimateRoundT, "id" | "answer" | "full_range" | "tolerance">;
+
+/** How many powers of ten a guess is outside the full-score range (0 inside it). */
+export function estimateDistance(round: Omit<EstimateLike, "id">, guess: number): number {
+  const [lo, hi] = round.full_range ?? [round.answer, round.answer];
+  if (guess < lo) return Math.log10(lo / guess);
+  if (guess > hi) return Math.log10(guess / hi);
+  return 0;
+}
+
+/** Guess the number: full points inside the accepted range, then linearly fewer per power of ten off, down to 0. */
+export function scoreEstimate(round: EstimateLike, guess: number | null): RoundResult {
+  const fraction = guess === null || !(guess > 0) ? 0 : Math.max(0, 1 - estimateDistance(round, guess) / round.tolerance);
+  return result(round.id, "estimate", fraction, ROUND_POINTS, guess === null ? {} : { guess });
+}
+
+/** How far off a guess is, for the feedback line: a factor (≥ 1) relative to the answer, and its direction. */
+export function estimateOff(round: Omit<EstimateLike, "id">, guess: number): { factor: number; direction: "low" | "high" | "on" } {
+  if (estimateDistance(round, guess) === 0) return { factor: 1, direction: "on" };
+  return guess < round.answer ? { factor: round.answer / guess, direction: "low" } : { factor: guess / round.answer, direction: "high" };
 }

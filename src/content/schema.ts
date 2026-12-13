@@ -173,8 +173,27 @@ export const SpotRound = z.object({
   targets: z.array(Target).optional(),
 });
 
+/**
+ * Guess the number (round 12): type an estimate; the closer it is, on a log scale, the more points. For well-defined
+ * quantities whose size is hard to picture (a zoom factor, a count per area).
+ */
+export const EstimateRound = z.object({
+  ...base,
+  type: z.literal("estimate"),
+  /** The value the reveal shows. */
+  answer: z.number().positive(),
+  /** Guesses inside this range score full points (the quantity varies, or sources differ). Defaults to the answer alone. */
+  full_range: z.tuple([z.number().positive(), z.number().positive()]).optional(),
+  /** Shown after the numbers, e.g. "×" or "hairs". */
+  unit: Text.optional(),
+  /** How many powers of ten off a guess can be before it scores nothing: with 2, 10× off scores half and 100× off nothing. */
+  tolerance: z.number().positive().max(4).default(2),
+  /** One or two sentences on where the answer comes from, shown with it. */
+  explain: Text,
+});
+
 export const Round = z
-  .discriminatedUnion("type", [PickRound, NameRound, SpotRound])
+  .discriminatedUnion("type", [PickRound, NameRound, SpotRound, EstimateRound])
   .superRefine((r, ctx) => {
     if (r.status === "reviewed" && r.review.reviewed_by.length === 0) {
       ctx.addIssue({ code: "custom", message: "status 'reviewed' requires review.reviewed_by" });
@@ -187,6 +206,9 @@ export const Round = z
       if (new Set(ids).size !== ids.length) ctx.addIssue({ code: "custom", message: "duplicate candidate ids" });
       if (!r.candidates.some((c) => c.valid)) ctx.addIssue({ code: "custom", message: "pick round needs a valid candidate" });
       if (!r.candidates.some((c) => !c.valid)) ctx.addIssue({ code: "custom", message: "pick round needs a decoy" });
+    }
+    if (r.type === "estimate" && r.full_range && !(r.full_range[0] <= r.answer && r.answer <= r.full_range[1])) {
+      ctx.addIssue({ code: "custom", message: "estimate: full_range must contain the answer" });
     }
     if (r.type === "spot" && "src" in r.image && !r.targets?.length) {
       ctx.addIssue({ code: "custom", message: "spot rounds with an image file need targets" });
@@ -243,6 +265,7 @@ export type PickCandidateT = z.infer<typeof PickCandidate>;
 export type PickRoundT = z.infer<typeof PickRound>;
 export type NameRoundT = z.infer<typeof NameRound>;
 export type SpotRoundT = z.infer<typeof SpotRound>;
+export type EstimateRoundT = z.infer<typeof EstimateRound>;
 export type RoundT = z.infer<typeof Round>;
 export type ScaleLevelT = z.infer<typeof ScaleLevel>;
 export type ScaleLadderT = z.infer<typeof ScaleLadder>;

@@ -751,6 +751,62 @@ a {
   background: var(--cream-2);
 }
 
+/* guess the number */
+.estimate-form {
+  align-items: center;
+}
+.estimate-unit {
+  color: var(--cream);
+  font-weight: 800;
+  font-size: 18px;
+  max-width: 35%;
+  overflow-wrap: anywhere;
+}
+.estimate-reveal p {
+  margin: 6px 0;
+}
+.estimate-scale {
+  margin: 14px 6px 8px;
+}
+.estimate-bar {
+  position: relative;
+  height: 14px;
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  background: var(--cream-2);
+}
+.estimate-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--mint);
+}
+.estimate-mark {
+  position: absolute;
+  top: -9px;
+  width: 6px;
+  height: 26px;
+  margin-left: -3px;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+}
+.estimate-mark.answer {
+  background: var(--mint-dark);
+}
+.estimate-mark.guess {
+  background: var(--yellow);
+}
+.estimate-mark.guess.out {
+  background: var(--red);
+}
+.estimate-ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
 /* spot */
 .spot-wrap {
   border: 3px solid var(--ink);

@@ -1,0 +1,142 @@
+# Drafted by Claude (2026-12-13) for round-ideas C6 (diagnose your cell-type annotation: an expected type never found).
+# Needs review by a group member before it ships.
+id: annotation-missing-type
+mode: expert
+type: pick
+status: draft
+topics: [quality-control, computational-methods, imaging]
+prompt:
+  en: "Your cell-type annotation never finds a cell type you expected in this tissue. Which of these could explain it?"
+  fr: "Ton annotation des types cellulaires ne trouve jamais un type que tu attendais dans ce tissu. Lesquelles de ces causes peuvent l'expliquer ?"
+  de: "Deine Zelltyp-Annotation findet nie einen Zelltyp, den du in diesem Gewebe erwartet hast. Welche dieser Ursachen können das erklären?"
+candidates:
+  - id: no-marker
+    label: { en: "No marker in the panel that sets it apart", fr: "Aucun marqueur du panel qui le distingue", de: "Kein Marker im Panel, der ihn abgrenzt" }
+    valid: true
+    tier: 1
+    note:
+      en: "Without a marker that separates it from related types, the type merges into one of them. Panels are designed around the populations they must resolve."
+      fr: "Sans marqueur qui le sépare des types apparentés, le type se fond dans l'un d'eux. Les panels se conçoivent autour des populations qu'ils doivent distinguer."
+      de: "Ohne einen Marker, der ihn von verwandten Typen trennt, geht der Typ in einem von ihnen auf. Panels werden um die Populationen herum entworfen, die sie auflösen sollen."
+  - id: antibody
+    label: { en: "A marker antibody never titrated or validated", fr: "Un anticorps de marqueur jamais titré ni validé", de: "Ein nie titrierter oder validierter Marker-Antikörper" }
+    valid: true
+    tier: 1
+    note:
+      en: "An antibody that does not work in this tissue, fixation or conjugate gives no usable signal, so the type it defines is never called. Titration and validation on control tissue catch this."
+      fr: "Un anticorps qui ne fonctionne pas dans ce tissu, avec cette fixation ou sous ce conjugué ne donne aucun signal exploitable : le type qu'il définit n'est jamais identifié. La titration et la validation sur tissu témoin le détectent."
+      de: "Ein Antikörper, der in diesem Gewebe, mit dieser Fixierung oder als dieses Konjugat nicht funktioniert, liefert kein brauchbares Signal, sodass der Typ, den er definiert, nie erkannt wird. Titration und Validierung an Kontrollgewebe decken das auf."
+  - id: training
+    label: { en: "Too few examples of it to train a classifier", fr: "Trop peu d'exemples pour entraîner un classifieur", de: "Zu wenige Beispiele, um einen Klassifikator zu trainieren" }
+    valid: true
+    tier: 2
+    note:
+      en: "Supervised classifiers learn little from a handful of examples and favour the large classes, so a rare type can end up never predicted."
+      fr: "Les classifieurs supervisés apprennent peu de quelques exemples et favorisent les grandes classes : un type rare peut finir par n'être jamais prédit."
+      de: "Überwachte Klassifikatoren lernen aus wenigen Beispielen kaum etwas und bevorzugen große Klassen, sodass ein seltener Typ am Ende nie vorhergesagt wird."
+  - id: reference
+    label: { en: "A reference atlas that lacks that type", fr: "Un atlas de référence où ce type manque", de: "Ein Referenzatlas, dem dieser Typ fehlt" }
+    valid: true
+    tier: 2
+    note:
+      en: "Label transfer can only assign labels present in the reference; cells of a missing type get the closest label or 'unassigned'."
+      fr: "Le transfert d'étiquettes ne peut attribuer que les étiquettes présentes dans la référence ; les cellules d'un type absent reçoivent l'étiquette la plus proche ou « non attribué »."
+      de: "Label Transfer kann nur Labels vergeben, die in der Referenz vorkommen; Zellen eines fehlenden Typs bekommen das nächstliegende Label oder „nicht zugeordnet“."
+  - id: low-resolution
+    label: { en: "Clustering resolution set too low", fr: "Résolution du clustering trop basse", de: "Zu niedrige Clustering-Auflösung" }
+    valid: true
+    tier: 2
+    note:
+      en: "Coarse clustering folds a rare type into a bigger cluster. Subclustering or a higher resolution splits it out."
+      fr: "Un clustering grossier noie un type rare dans un cluster plus grand. Un sous-clustering ou une résolution plus élevée le fait ressortir."
+      de: "Grobes Clustering lässt einen seltenen Typ in einem größeren Cluster aufgehen. Subclustering oder eine höhere Auflösung trennt ihn ab."
+  - id: hot-pixels
+    label: { en: "Unclipped hot pixels setting its marker's 0–1 scale", fr: "Des pixels chauds non écrêtés qui fixent l'échelle 0–1 de son marqueur", de: "Ungekappte Hot Pixels, die die 0–1-Skala seines Markers festlegen" }
+    valid: true
+    tier: 3
+    note:
+      en: "If a channel is scaled to its maximum without clipping, a few hot-pixel cells set that maximum and squeeze every real positive cell towards zero, where thresholds and classifiers miss them."
+      fr: "Si un canal est mis à l'échelle de son maximum sans écrêtage, quelques cellules à pixels chauds fixent ce maximum et tassent toutes les vraies cellules positives près de zéro, où seuils et classifieurs les manquent."
+      de: "Wird ein Kanal ohne Kappen auf sein Maximum skaliert, bestimmen wenige Zellen mit Hot Pixels dieses Maximum und drücken alle echten positiven Zellen gegen null, wo Schwellenwerte und Klassifikatoren sie verfehlen."
+  - id: high-resolution
+    label: { en: "Clustering resolution set too high", fr: "Résolution du clustering trop élevée", de: "Zu hohe Clustering-Auflösung" }
+    valid: false
+    note:
+      en: "Over-clustering splits types into subclusters, which you then annotate and merge; it is the usual way to find rare types, not to lose them."
+      fr: "Le sur-clustering divise les types en sous-clusters, que l'on annote puis fusionne : c'est la façon habituelle de trouver les types rares, pas de les perdre."
+      de: "Over-Clustering teilt Typen in Subcluster, die man annotiert und wieder zusammenführt; so findet man üblicherweise seltene Typen, statt sie zu verlieren."
+  - id: many-examples
+    label: { en: "Far more training examples of it than of others", fr: "Bien plus d'exemples d'entraînement de ce type que des autres", de: "Weit mehr Trainingsbeispiele davon als von anderen" }
+    valid: false
+    note:
+      en: "Class imbalance in its favour pushes a classifier to over-call the type, the opposite of never finding it."
+      fr: "Un déséquilibre des classes en sa faveur pousse un classifieur à surestimer ce type, l'inverse de ne jamais le trouver."
+      de: "Ein Klassenungleichgewicht zu seinen Gunsten bringt einen Klassifikator dazu, den Typ zu oft vorherzusagen, das Gegenteil davon, ihn nie zu finden."
+  - id: radius
+    label: { en: "Too large a radius in the neighbourhood analysis", fr: "Un rayon trop grand dans l'analyse de voisinage", de: "Ein zu großer Radius in der Nachbarschaftsanalyse" }
+    valid: false
+    note:
+      en: "It blurs which cell types sit together, but the analysis runs on labels already assigned. It cannot remove a type from the annotation."
+      fr: "Il brouille quels types cellulaires sont voisins, mais l'analyse porte sur des étiquettes déjà attribuées. Il ne peut pas retirer un type de l'annotation."
+      de: "Er verwischt, welche Zelltypen beieinander liegen, aber die Analyse läuft auf bereits vergebenen Labels. Er kann keinen Typ aus der Annotation entfernen."
+reveal:
+  en: "A type that never appears is missing from the panel, the reagents, the model or the data scale: no separating marker, an antibody that does not work, too few training examples, a reference without that type, coarse clustering, or a scale squashed by unclipped outliers. Sometimes it is truly absent. Over-clustering, class imbalance in its favour and analyses run after annotation cannot hide it."
+  fr: "Un type qui n'apparaît jamais manque dans le panel, les réactifs, le modèle ou l'échelle des données : pas de marqueur qui le sépare, un anticorps qui ne fonctionne pas, trop peu d'exemples d'entraînement, une référence sans ce type, un clustering grossier, ou une échelle écrasée par des valeurs aberrantes non écrêtées. Parfois, il est vraiment absent. Le sur-clustering, un déséquilibre des classes en sa faveur et les analyses faites après l'annotation ne peuvent pas le cacher."
+  de: "Ein Typ, der nie auftaucht, fehlt im Panel, in den Reagenzien, im Modell oder in der Datenskala: kein trennender Marker, ein Antikörper, der nicht funktioniert, zu wenige Trainingsbeispiele, eine Referenz ohne diesen Typ, grobes Clustering oder eine von ungekappten Ausreißern gestauchte Skala. Manchmal fehlt er wirklich. Over-Clustering, ein Klassenungleichgewicht zu seinen Gunsten und Analysen nach der Annotation können ihn nicht verbergen."
+sources:
+  - kind: literature
+    label: "Hickey et al. (2022) Spatial mapping of protein composition and tissue organization: a primer for multiplexed antibody-based imaging (panel design, antibody validation). Nat Methods 19:284-295"
+    url: "https://doi.org/10.1038/s41592-021-01316-y"
+  - kind: literature
+    label: "Taube et al. (2020) The Society for Immunotherapy of Cancer statement on best practices for multiplex immunohistochemistry (IHC) and immunofluorescence (IF) staining and validation. J Immunother Cancer 8:e000155"
+    url: "https://doi.org/10.1136/jitc-2019-000155"
+  - kind: literature
+    label: "Bordeaux et al. (2010) Antibody validation. BioTechniques 48:197-209"
+    url: "https://doi.org/10.2144/000113382"
+  - kind: literature
+    label: "Hickey et al. (2021) Strategies for accurate cell type identification in CODEX multiplexed imaging data (supervised classification; 99th-percentile clipping). Front Immunol 12:727626"
+    url: "https://doi.org/10.3389/fimmu.2021.727626"
+  - kind: literature
+    label: "Abdelaal et al. (2019) A comparison of automatic cell identification methods for single-cell RNA sequencing data (training-set size, populations absent from the reference). Genome Biol 20:194"
+    url: "https://doi.org/10.1186/s13059-019-1795-z"
+  - kind: literature
+    label: "Luecken & Theis (2019) Current best practices in single-cell RNA-seq analysis: a tutorial (clustering resolution, subclustering). Mol Syst Biol 15:e8746"
+    url: "https://doi.org/10.15252/msb.20188746"
+  - kind: literature
+    label: "Milosevic (2023) Different approaches to Imaging Mass Cytometry data analysis (hot pixels as the most common IMC artefact). Bioinform Adv 3:vbad046"
+    url: "https://doi.org/10.1093/bioadv/vbad046"
+  - kind: literature
+    label: "Lu et al. (2023) IMC-Denoise: a content aware denoising pipeline to enhance Imaging Mass Cytometry. Nat Commun 14:1601"
+    url: "https://doi.org/10.1038/s41467-023-37123-6"
+  - kind: literature
+    label: "Palla et al. (2022) Squidpy: a scalable framework for spatial omics analysis (neighbourhood analyses on annotated cells). Nat Methods 19:171-178"
+    url: "https://doi.org/10.1038/s41592-021-01358-2"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New expert round (round-ideas C6, picked by the lead): a symptom, then "which could explain
+    it?". The prompt says "annotation" rather than "classifier", so that supervised and
+    clustering causes both fit. Per the lead's correction, "the type is a continuum" is not used.
+    Valid answers: no separating marker and an unvalidated antibody are what most people would
+    say (1); too few training examples, a reference without that type, and too coarse a
+    clustering are solid working knowledge (2); unclipped hot pixels squashing a min–max-scaled
+    channel is specialist (3) and links to transform-intensities. Decoys cannot make a type
+    vanish: over-clustering (the usual route to rare types), class imbalance in the type's
+    favour (pushes over-calling) and a neighbourhood radius (runs on labels after annotation).
+    "Truly absent" is in the reveal rather than a candidate, to keep the round at 9 options with
+    3 decoys. Points to check: (1) hot-pixels item: only true when a channel is scaled to its
+    maximum (or a high percentile set by hot pixels); a reviewer should judge whether that
+    condition is clear enough from the label; (2) the low-resolution item is a decoy in
+    annotation-one-fov; the two rounds ask different symptoms, so both judgements hold;
+    (3) the three diagnosis rounds each have one decoy that runs after annotation
+    (permutations, multiple testing, radius); if they are often drawn together, a reviewer may
+    want to vary them; (4) Abdelaal et al. 2019 support training-set size and unseen
+    populations for scRNA-seq classifiers; no imaging-specific benchmark is cited. 9 candidates
+    (single column): 6 valid (weights 10+10+25+25+25+50), 3 decoys. DOIs checked on Crossref
+    (2026-12-13).
+    2026-12-13 fact-check: hot-pixels label says the marker is scaled to 0–1 (the effect only holds when a channel is
+    scaled to its maximum).
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

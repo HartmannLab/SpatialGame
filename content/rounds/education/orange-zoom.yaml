@@ -1,0 +1,65 @@
+# Drafted by Claude (2026-12-13) for round 12: first "guess the number" round (lead's idea D4).
+# Needs review by a group member before it ships.
+id: orange-zoom
+mode: education
+type: estimate
+status: draft
+topics: [scale, skin]
+prompt:
+  en: "The cells on the very surface of your skin (corneocytes) are tiny flat flakes. How many times would you have to magnify one of them for it to look as wide as an orange?"
+  fr: "Les cellules tout à la surface de ta peau (cornéocytes) sont de minuscules écailles plates. Combien de fois faudrait-il grossir l’une d’elles pour qu’elle paraisse aussi large qu’une orange ?"
+  de: "Die Zellen ganz oben auf deiner Haut (Korneozyten) sind winzige flache Schüppchen. Wie viel Mal müsste man eine davon vergrößern, damit sie so breit wie eine Orange aussieht?"
+answer: 2000
+full_range: [1500, 2700]
+unit: { en: "×", fr: "×", de: "×" }
+tolerance: 2
+explain:
+  en: "A surface skin cell is about 30 to 40 micrometres wide (thousandths of a millimetre) and an orange about 6 to 8 centimetres: roughly 2,000 times wider."
+  fr: "Une cellule de la surface de la peau mesure environ 30 à 40 micromètres de large (millièmes de millimètre), et une orange environ 6 à 8 centimètres : à peu près 2 000 fois plus large."
+  de: "Eine Hautzelle an der Oberfläche ist etwa 30 bis 40 Mikrometer breit (Tausendstel Millimeter), eine Orange etwa 6 bis 8 Zentimeter: rund 2.000-mal breiter."
+reveal:
+  - speaker: noly
+    text:
+      en: "2,000 times! And since these cells are flat flakes, the giant one would look less like an orange and more like a crêpe as wide as an orange."
+      fr: "2 000 fois ! Et comme ces cellules sont des écailles plates, la géante ressemblerait moins à une orange qu’à une crêpe aussi large qu’une orange."
+      de: "2.000-mal! Und weil diese Zellen flache Schüppchen sind, sähe die Riesenzelle weniger wie eine Orange aus als wie ein Crêpe, so breit wie eine Orange."
+  - speaker: lumma
+    text:
+      en: "Your skin sheds these flakes all the time and replaces its whole top layer in about four weeks. A school microscope magnifies about 400 times, five times less than our orange zoom, but plenty to see them clearly."
+      fr: "Ta peau perd ces écailles en permanence et renouvelle toute sa couche du dessus en quatre semaines environ. Un microscope d’école grossit environ 400 fois, cinq fois moins que notre zoom orange, mais c’est bien assez pour les voir nettement."
+      de: "Deine Haut verliert diese Schüppchen ständig und erneuert ihre ganze oberste Schicht in etwa vier Wochen. Ein Schulmikroskop vergrößert etwa 400-fach, fünfmal weniger als unser Orangen-Zoom, aber genug, um sie deutlich zu sehen."
+sources:
+  - kind: literature
+    label: "Évora AS, Adams MJ, Johnson SA, Zhang Z (2021) Corneocytes: relationship between structural and biomechanical properties. Skin Pharmacol Physiol 34:146-161 (corneocyte surface area about 1,000-1,200 µm² on non-exposed skin, 700-800 µm² on the cheek and forehead, i.e. about 30-40 µm across)"
+    url: "https://doi.org/10.1159/000513054"
+  - kind: database
+    label: "USDA FoodData Central, Oranges, raw, all commercial varieties (FDC 169097): portions 1 small (2-3/8 inch diameter), 1 fruit (2-5/8 inch), 1 large (3-1/16 inch), i.e. about 6.0, 6.7 and 7.8 cm"
+    url: "https://fdc.nal.usda.gov/food-details/169097/portions"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e, section 5.1: Layers of the skin (stratum corneum cells are shed periodically and replaced by cells pushed up from below; the entire layer is replaced in about 4 weeks)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin"
+  - kind: textbook
+    label: "OpenStax Biology 2e, section 4.1: Studying cells (light microscopes that undergraduates commonly use magnify up to approximately 400 times)"
+    url: "https://openstax.org/books/biology-2e/pages/4-1-studying-cells"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    Round 12, from the lead's message on idea D4 ("how many times bigger do you need to make your skin so
+    that it's the size of an orange"), as the first round of the new "guess the number" type. I read
+    "your skin" as "a skin cell", and chose the surface cells (corneocytes) because their size is well
+    measured and well defined (living keratinocytes deeper down vary more and I found no good size
+    source). The prompt says "magnify" rather than "grow", so the answer is a width ratio, not an area
+    or volume ratio. Numbers: corneocyte area 700-1,200 µm² (Évora et al. 2021) gives an equivalent
+    diameter of about 30-39 µm; an orange is 6.0-7.8 cm (USDA FoodData Central portion sizes, small to
+    large). Answer 2,000 (6.7 cm / 35 µm = 1,900); full points from 1,500 (6.0 cm / 39 µm) to 2,700
+    (8 cm / 30 µm). Tolerance 2 powers of ten: 1,000 scores about 90 %, 100 about 40 %, an area-style
+    guess in the millions nothing. Reveal: "flat flakes" without a thickness figure (published per-cell
+    thicknesses range from about 0.2 to 1 µm); shedding and the 4-week renewal from OpenStax A&P 5.1;
+    400× from OpenStax Biology 4.1 (35 µm × 400 = 14 mm, a fifth of an orange). 2026-12-13
+    fact-check: thickness claim dropped, prompt reworded ("magnify"), German "Crêpe" (a German
+    "Pfannkuchen" is thick). Points to check: whether the lead meant a skin cell (or would prefer a
+    well-known cell such as a red blood cell, 7.5 µm, answer about 9,000).
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

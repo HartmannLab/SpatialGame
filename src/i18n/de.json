@@ -103,5 +103,16 @@
   "share.attempt": "Versuch {n}",
   "lang.current": "Sprache: {name}",
   "credits.testers": "Testerinnen und Tester",
-  "credits.testersInvite": "Hier könnte dein Name stehen: Frag uns nach einer Testversion!"
+  "credits.testersInvite": "Hier könnte dein Name stehen: Frag uns nach einer Testversion!",
+  "estimate.placeholder": "Deine Schätzung",
+  "estimate.submit": "Schätzen",
+  "estimate.hint": "Gib eine Zahl ein. Je näher du dran bist, desto mehr Punkte bekommst du.",
+  "estimate.invalid": "Gib eine Zahl größer als null ein, zum Beispiel 250.",
+  "estimate.on": "Volltreffer! +{points} Pkt.",
+  "estimate.low": "Etwa {factor}× zu niedrig · +{points} Pkt.",
+  "estimate.high": "Etwa {factor}× zu hoch · +{points} Pkt.",
+  "estimate.answer": "Antwort: {value}",
+  "estimate.range": "alles von {low} bis {high} zählt als Volltreffer",
+  "estimate.yours": "Deine Schätzung: {value}",
+  "estimate.recap": "Du hast {guess} geschätzt, die Antwort ist {answer}."
 }

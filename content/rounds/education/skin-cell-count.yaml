@@ -1,0 +1,59 @@
+# Drafted by Claude (2026-12-13) for round 12: "guess the number" round (lead's idea D3).
+# Needs review by a group member before it ships.
+id: skin-cell-count
+mode: education
+type: estimate
+status: draft
+topics: [scale, skin, cell-biology]
+prompt:
+  en: "Under a 1 mm by 1 mm square of skin on your arm, how many living cells are stacked in the skin's top layer (epidermis)?"
+  fr: "Sous un carré de peau de 1 mm sur 1 mm sur ton bras, combien de cellules vivantes sont empilées dans la couche supérieure de la peau (épiderme) ?"
+  de: "Wie viele lebende Zellen sind unter einem Hautquadrat von 1 mm mal 1 mm an deinem Arm in der obersten Hautschicht (Epidermis) gestapelt?"
+answer: 47000
+full_range: [40000, 60000]
+unit: { en: "cells", fr: "cellules", de: "Zellen" }
+tolerance: 2
+explain:
+  en: "Careful counts on skin from the arm, back and thigh find about 45,000 to 49,000 living cells per square millimetre of skin surface, in a top layer only about a twentieth of a millimetre thick."
+  fr: "Des comptages minutieux sur de la peau du bras, du dos et de la cuisse trouvent environ 45 000 à 49 000 cellules vivantes par millimètre carré de surface de peau, dans une couche d’à peine un vingtième de millimètre d’épaisseur."
+  de: "Sorgfältige Zählungen an Haut von Arm, Rücken und Oberschenkel finden etwa 45.000 bis 49.000 lebende Zellen pro Quadratmillimeter Hautoberfläche, in einer obersten Schicht von nur etwa einem Zwanzigstel Millimeter Dicke."
+reveal:
+  - speaker: noly
+    text:
+      en: "Nearly 50,000 cells under a square that fits on a pinhead! And that's only the top layer."
+      fr: "Presque 50 000 cellules sous un carré qui tient sur une tête d’épingle ! Et ce n’est que la couche du dessus."
+      de: "Fast 50.000 Zellen unter einem Quadrat, das auf einen Stecknadelkopf passt! Und das ist nur die oberste Schicht."
+  - speaker: lumma
+    text:
+      en: "That's why researchers let computers outline the cells (cell segmentation) and sort them: nobody could count 50,000 cells by hand for every square millimetre."
+      fr: "C’est pour ça que les chercheurs laissent des ordinateurs délimiter les cellules (segmentation cellulaire) et les trier : personne ne pourrait compter 50 000 cellules à la main pour chaque millimètre carré."
+      de: "Deshalb lassen Forschende Computer die Zellen umranden (Zellsegmentierung) und sortieren: Niemand könnte pro Quadratmillimeter 50.000 Zellen von Hand zählen."
+sources:
+  - kind: literature
+    label: "Bergstresser PR, Pariser RJ, Taylor JR (1978) Counting and sizing of epidermal cells in normal human skin. J Invest Dermatol 70:280-284 (452, 483 and 487 nucleated cells per 10,000 µm² of skin surface on the forearm, back and thigh, i.e. about 45,000-49,000 per mm²)"
+    url: "https://doi.org/10.1111/1523-1747.ep12541516"
+  - kind: database
+    label: "Human Protein Atlas, histology dictionary: Skin (the epidermis is on average 50 µm thick)"
+    url: "https://www.proteinatlas.org/learn/dictionary/normal/skin"
+  - kind: textbook
+    label: "OpenStax Biology 2e, section 4.1: Studying cells (about 250 red blood cells fit on a 2 mm pinhead)"
+    url: "https://openstax.org/books/biology-2e/pages/4-1-studying-cells"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    Round 12, from the lead's message on idea D3 ("how many cells in 1 squared mm of skin"), as a "guess
+    the number" round. Made well defined: living (nucleated) cells of the epidermis only (the dermis
+    below varies in thickness and cell content), on the arm (palms and soles have a much thicker
+    epidermis). Bergstresser et al. 1978 counted 45,200-48,700 nucleated cells per mm² of skin surface
+    (forearm, back, thigh of six men). Answer 47,000; full points from 40,000 to 60,000 (differences
+    between people). Tolerance 2 powers of ten, since players A will guess anywhere from hundreds to
+    millions: 10,000 scores about 70 %, 1,000 about 20 %, 1,000,000 about 35 %. The pinhead comparison
+    uses OpenStax's 2 mm pinhead (a 1 mm square fits on it). 2026-12-13 fact-check: body site added;
+    the Human Protein Atlas "50,000 cells per mm²" is probably per mm² of a tissue section, so it is now
+    cited for the 50 µm thickness only; tolerance 1.5 -> 2; real term in brackets in the reveal (cell
+    segmentation); German avoids "Karte" for the data. Points to check: whether "living cells" is clear
+    enough for players A (I avoided "nucleated").
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

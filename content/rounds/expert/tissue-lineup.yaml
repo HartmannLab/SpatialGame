@@ -1,0 +1,239 @@
+# Drafted by Claude (2026-12-13). "Guess the tissue" B2 (docs/round-ideas.md): Human Protein Atlas normal-tissue
+# TMA cores (CC BY 4.0), all from one antibody (GAPDH, HPA040067), so stain and scanner are the same on every
+# tile. Originals in data/raw/tissue-lineup/ (gitignored, with crops.json); game copies are 1400 px square crops
+# downscaled to 400 px. Needs review by a group member before it ships.
+id: tissue-lineup
+mode: expert
+type: pick
+status: draft
+topics: [histology, organs]
+prompt:
+  en: "Normal human tissue cores, all immunostained for the same housekeeping protein (GAPDH, DAB brown; haematoxylin counterstain). Which come from the digestive tract (oesophagus to rectum)?"
+  fr: "Des carottes de tissus humains normaux, toutes immunomarquées pour la même protéine de ménage (GAPDH, DAB brun ; contre-coloration à l’hématoxyline). Lesquelles viennent du tube digestif (de l’œsophage au rectum) ?"
+  de: "Normale menschliche Gewebestanzen, alle immunhistochemisch auf dasselbe Housekeeping-Protein gefärbt (GAPDH, DAB braun; Hämatoxylin-Gegenfärbung). Welche stammen aus dem Verdauungstrakt (Ösophagus bis Rektum)?"
+prompt_note:
+  en: "(source: Human Protein Atlas; 10 cores)"
+  fr: "(source : Human Protein Atlas ; 10 carottes)"
+  de: "(Quelle: Human Protein Atlas; 10 Stanzen)"
+candidates:
+  # --- valid: digestive tract ---
+  - id: duodenum
+    image:
+      src: tissue-lineup/duodenum.jpg
+      alt:
+        en: "IHC micrograph: broad finger-like projections with goblet cells, over a row of crypts, and a strip of loose tissue at the top right."
+        fr: "Micrographie d’IHC : de larges projections en doigt avec des cellules caliciformes, au-dessus d’une rangée de cryptes, et une bande de tissu lâche en haut à droite."
+        de: "IHC-Aufnahme: breite fingerförmige Fortsätze mit Becherzellen über einer Reihe von Krypten, oben rechts ein Streifen lockeres Gewebe."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/duodenum"
+      modified: true
+    valid: true
+    tier: 1
+    note:
+      en: "Duodenum: villi with goblet cells over the crypts of Lieberkühn."
+      fr: "Duodénum : villosités avec cellules caliciformes au-dessus des cryptes de Lieberkühn."
+      de: "Duodenum: Zotten mit Becherzellen über den Lieberkühn-Krypten."
+  - id: colon
+    image:
+      src: tissue-lineup/colon.jpg
+      alt:
+        en: "IHC micrograph: many round glands cut across, each a ring of pale goblet cells around a small lumen, in a cellular stroma."
+        fr: "Micrographie d’IHC : de nombreuses glandes rondes coupées en travers, chacune un anneau de cellules caliciformes pâles autour d’une petite lumière, dans un stroma cellulaire."
+        de: "IHC-Aufnahme: viele quer geschnittene runde Drüsen, jede ein Ring blasser Becherzellen um ein kleines Lumen, in zellreichem Stroma."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/colon"
+      modified: true
+    valid: true
+    tier: 1
+    note:
+      en: "Colon: crypts cut transversely, rich in goblet cells, no villi."
+      fr: "Côlon : cryptes coupées transversalement, riches en cellules caliciformes, sans villosités."
+      de: "Kolon: quer geschnittene Krypten, reich an Becherzellen, keine Zotten."
+  - id: rectum
+    image:
+      src: tissue-lineup/rectum.jpg
+      alt:
+        en: "IHC micrograph: straight, evenly spaced test-tube glands full of pale goblet cells, running down from a flat surface."
+        fr: "Micrographie d’IHC : des glandes droites en éprouvette, régulièrement espacées, pleines de cellules caliciformes pâles, qui descendent depuis une surface plane."
+        de: "IHC-Aufnahme: gerade, gleichmäßig verteilte reagenzglasförmige Drüsen voller blasser Becherzellen, die von einer flachen Oberfläche abgehen."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/rectum"
+      modified: true
+    valid: true
+    tier: 1
+    note:
+      en: "Rectum: straight crypts in longitudinal section under a flat surface epithelium."
+      fr: "Rectum : cryptes droites en coupe longitudinale, sous un épithélium de surface plat."
+      de: "Rektum: gerade Krypten im Längsschnitt unter einem flachen Oberflächenepithel."
+  - id: stomach
+    image:
+      src: tissue-lineup/stomach.jpg
+      alt:
+        en: "IHC micrograph: a palisade of tall pale surface folds at the top, over a deeper zone of densely packed, more strongly stained glands."
+        fr: "Micrographie d’IHC : une palissade de hauts replis de surface pâles en haut, au-dessus d’une zone profonde de glandes serrées, plus fortement marquées."
+        de: "IHC-Aufnahme: oben eine Palisade hoher, blasser Oberflächenfalten, darunter eine tiefere Zone dicht gepackter, stärker gefärbter Drüsen."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/stomach"
+      modified: true
+    valid: true
+    tier: 2
+    note:
+      en: "Stomach (upper stomach): gastric pits lined by foveolar mucous cells over oxyntic glands; no goblet cells."
+      fr: "Estomac (partie haute) : cryptes gastriques bordées de cellules mucipares fovéolaires, au-dessus des glandes oxyntiques ; pas de cellules caliciformes."
+      de: "Magen (oberer Magen): Foveolae, ausgekleidet von foveolären Schleimzellen, über oxyntischen Drüsen; keine Becherzellen."
+  - id: oesophagus
+    image:
+      src: tissue-lineup/oesophagus.jpg
+      alt:
+        en: "IHC micrograph: a thick layered epithelium with dark papillae poking up from below, over a thin strip of loose tissue and a band of smooth muscle."
+        fr: "Micrographie d’IHC : un épithélium épais et stratifié, avec des papilles sombres qui remontent par en dessous, au-dessus d’une fine bande de tissu lâche et d’une bande de muscle lisse."
+        de: "IHC-Aufnahme: ein dickes geschichtetes Epithel mit dunklen Papillen, die von unten hineinragen, über einem dünnen Streifen lockeren Gewebes und einem Band glatter Muskulatur."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/esophagus"
+      modified: true
+    valid: true
+    tier: 3
+    note:
+      en: "Oesophagus: non-keratinised stratified squamous epithelium with lamina propria papillae, over the muscularis mucosae."
+      fr: "Œsophage : épithélium pavimenteux stratifié non kératinisé avec papilles du chorion, au-dessus de la musculaire muqueuse."
+      de: "Ösophagus: unverhorntes mehrschichtiges Plattenepithel mit Papillen der Lamina propria, über der Muscularis mucosae."
+  # --- decoys: other organs ---
+  - id: endometrium
+    image:
+      src: tissue-lineup/endometrium.jpg
+      alt:
+        en: "IHC micrograph: tubular glands with tall, crowded epithelium, cut in various planes, set in a dense, blue, cell-rich stroma."
+        fr: "Micrographie d’IHC : des glandes tubulaires à épithélium haut et serré, coupées dans divers plans, dans un stroma dense, bleu, riche en cellules."
+        de: "IHC-Aufnahme: tubuläre Drüsen mit hohem, gedrängtem Epithel, in verschiedenen Ebenen geschnitten, in dichtem, blauem, zellreichem Stroma."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/endometrium"
+      modified: true
+    valid: false
+    note:
+      en: "Endometrium: tubular glands in a densely cellular endometrial stroma; no goblet cells, no villi."
+      fr: "Endomètre : glandes tubulaires dans un stroma endométrial très cellulaire ; pas de cellules caliciformes, pas de villosités."
+      de: "Endometrium: tubuläre Drüsen in sehr zellreichem endometrialem Stroma; keine Becherzellen, keine Zotten."
+  - id: prostate
+    image:
+      src: tissue-lineup/prostate.jpg
+      alt:
+        en: "IHC micrograph: large glands with folded, strongly stained epithelium and wide lumens, in a pale, streaming fibromuscular stroma."
+        fr: "Micrographie d’IHC : de grandes glandes à épithélium plissé, fortement marqué, avec de larges lumières, dans un stroma fibromusculaire pâle et ondulant."
+        de: "IHC-Aufnahme: große Drüsen mit gefaltetem, stark gefärbtem Epithel und weiten Lumina in blassem, strömendem fibromuskulärem Stroma."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/prostate"
+      modified: true
+    valid: false
+    note:
+      en: "Prostate: glands with papillary infoldings in a fibromuscular stroma."
+      fr: "Prostate : glandes aux replis papillaires dans un stroma fibromusculaire."
+      de: "Prostata: Drüsen mit papillären Einfaltungen in fibromuskulärem Stroma."
+  - id: thyroid-a
+    image:
+      src: tissue-lineup/thyroid-a.jpg
+      alt:
+        en: "IHC micrograph: round and oval sacs of many sizes filled with pale homogeneous material, each lined by one thin layer of cells."
+        fr: "Micrographie d’IHC : des sacs ronds et ovales de toutes tailles, remplis d’une substance pâle et homogène, chacun bordé d’une seule fine couche de cellules."
+        de: "IHC-Aufnahme: runde und ovale Säckchen aller Größen, gefüllt mit blassem, homogenem Material, jedes von einer dünnen Zellschicht ausgekleidet."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/thyroid+gland"
+      modified: true
+    valid: false
+    note:
+      en: "Thyroid: colloid-filled follicles lined by a single layer of thyrocytes."
+      fr: "Thyroïde : follicules remplis de colloïde, bordés d’une seule couche de thyréocytes."
+      de: "Schilddrüse: kolloidgefüllte Follikel, ausgekleidet von einer einzigen Schicht Thyreozyten."
+  - id: thyroid-b
+    image:
+      src: tissue-lineup/thyroid-b.jpg
+      alt:
+        en: "IHC micrograph: a cluster of empty-looking round sacs of varied size, outlined by thin brown rims, between bands of blue stroma."
+        fr: "Micrographie d’IHC : un groupe de sacs ronds de tailles variées, qui paraissent vides, cernés de fins bords bruns, entre des bandes de stroma bleu."
+        de: "IHC-Aufnahme: eine Gruppe leer wirkender runder Säckchen unterschiedlicher Größe mit dünnen braunen Rändern, zwischen Bändern aus blauem Stroma."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/thyroid+gland"
+      modified: true
+    valid: false
+    note:
+      en: "Thyroid again: follicles, here with pale or retracted colloid, in a fibrous stroma."
+      fr: "Encore la thyroïde : des follicules, ici au colloïde pâle ou rétracté, dans un stroma fibreux."
+      de: "Wieder Schilddrüse: Follikel, hier mit blassem oder retrahiertem Kolloid, in fibrösem Stroma."
+  - id: bladder
+    image:
+      src: tissue-lineup/bladder.jpg
+      alt:
+        en: "IHC micrograph: folded bands of strongly stained, several-cell-thick lining epithelium over a loose, pale-blue connective tissue."
+        fr: "Micrographie d’IHC : des bandes plissées d’épithélium de revêtement, fortement marqué et épais de plusieurs cellules, sur un tissu conjonctif lâche bleu pâle."
+        de: "IHC-Aufnahme: gefaltete Bänder aus stark gefärbtem, mehrere Zellen dickem Deckepithel über lockerem, hellblauem Bindegewebe."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/urinary+bladder"
+      modified: true
+    valid: false
+    note:
+      en: "Urinary bladder: urothelium (transitional epithelium) over a loose lamina propria."
+      fr: "Vessie : urothélium (épithélium transitionnel) sur un chorion lâche."
+      de: "Harnblase: Urothel (Übergangsepithel) über lockerer Lamina propria."
+reveal:
+  en: "Digestive tract cores: duodenum (villi over crypts), colon and rectum (goblet-cell-rich crypts, cut across and lengthwise), upper stomach (foveolae over oxyntic glands) and oesophagus (non-keratinised stratified squamous epithelium over muscularis mucosae), the least obvious because it lacks glandular mucosa. Decoys: endometrium (glands in a cellular stroma, the closest look-alike to intestinal crypts, but no goblet cells), prostate (infolded glands in fibromuscular stroma), thyroid (colloid follicles) and urinary bladder (urothelium). One antibody (GAPDH, a broadly expressed housekeeping enzyme) on every core, so the call rests on architecture, as with H&E. Images: Human Protein Atlas v26 tissue microarrays, CC BY 4.0, cropped and downscaled."
+  fr: "Carottes du tube digestif : duodénum (villosités au-dessus des cryptes), côlon et rectum (cryptes riches en cellules caliciformes, coupées en travers et dans la longueur), estomac haut (cryptes gastriques au-dessus des glandes oxyntiques) et œsophage (épithélium pavimenteux stratifié non kératinisé sur la musculaire muqueuse), le moins évident car il n’a pas de muqueuse glandulaire. Leurres : endomètre (glandes dans un stroma cellulaire, le plus proche des cryptes intestinales, mais sans cellules caliciformes), prostate (glandes plissées dans un stroma fibromusculaire), thyroïde (follicules de colloïde) et vessie (urothélium). Un seul anticorps (GAPDH, une enzyme de ménage largement exprimée) sur chaque carotte, donc la décision repose sur l’architecture, comme en HE. Images : Human Protein Atlas v26, puces tissulaires, CC BY 4.0, recadrées et réduites."
+  de: "Stanzen aus dem Verdauungstrakt: Duodenum (Zotten über Krypten), Kolon und Rektum (becherzellreiche Krypten, quer und längs geschnitten), oberer Magen (Foveolae über oxyntischen Drüsen) und Ösophagus (unverhorntes mehrschichtiges Plattenepithel über der Muscularis mucosae), der am wenigsten offensichtliche, weil ihm die Drüsenschleimhaut fehlt. Distraktoren: Endometrium (Drüsen in zellreichem Stroma, den Darmkrypten am ähnlichsten, aber ohne Becherzellen), Prostata (eingefaltete Drüsen in fibromuskulärem Stroma), Schilddrüse (Kolloidfollikel) und Harnblase (Urothel). Ein einziger Antikörper (GAPDH, ein breit exprimiertes Housekeeping-Enzym) auf jeder Stanze, die Entscheidung beruht also auf der Architektur, wie bei der HE-Färbung. Bilder: Human Protein Atlas v26, Tissue-Microarrays, CC BY 4.0, zugeschnitten und verkleinert."
+sources:
+  - kind: website
+    label: "Human Protein Atlas, licence and citation guidelines (CC BY 4.0; image credit: Human Protein Atlas)"
+    url: "https://www.proteinatlas.org/about/licence"
+  - kind: literature
+    label: "Uhlén M et al. (2015) Tissue-based map of the human proteome. Science 347:1260419"
+    url: "https://doi.org/10.1126/science.1260419"
+  - kind: database
+    label: "Human Protein Atlas v26: GAPDH (ENSG00000111640), antibody HPA040067, normal-tissue TMA images"
+    url: "https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue"
+    note: "Organ from HPA metadata (tissue name and SNOMED code); each image is listed on the tissue page given as its source_url. Files under https://images.proteinatlas.org/40067/, 3000x3000 px, crops 1400 px, downscaled to 400 px. duodenum: 100847_A_8_2.jpg ('Duodenum'), x 350-1750, y 900-2300. colon: 100847_A_8_3.jpg ('Colon'), x 250-1650, y 700-2100. rectum: 100847_A_6_3.jpg ('Rectum'), x 300-1700, y 800-2200. stomach: 100847_A_6_1.jpg ('Stomach 1', SNOMED 'Stomach, upper'), x 600-2000, y 1050-2450. oesophagus: 100847_B_5_1.jpg ('Esophagus'), x 500-1900, y 300-1700. endometrium: 100847_B_4_3.jpg ('Endometrium 1'), x 700-2100, y 700-2100. prostate: 100847_A_3_5.jpg ('Prostate'), x 250-1650, y 600-2000. thyroid-a: 100847_B_1_5.jpg ('Thyroid gland'), x 300-1700, y 300-1700. thyroid-b: 100847_B_3_5.jpg ('Thyroid gland'), x 800-2200, y 800-2200. bladder: 100847_A_4_5.jpg ('Urinary bladder'), x 700-2100, y 700-2100."
+  - kind: textbook
+    label: "Ross MH, Pawlina W. Histology: A Text and Atlas, 8th ed. (2020), Wolters Kluwer: chapters on the digestive system (oesophagus, stomach, small and large intestine), urinary system, endocrine organs, male and female reproductive systems"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e (2022), 23.1 Overview of the digestive system (alimentary canal: mouth, pharynx, oesophagus, stomach, small and large intestine; accessory organs separate)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-1-overview-of-the-digestive-system"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e (2022), 23.3 The mouth, pharynx and esophagus; 23.4 The stomach; 23.5 The small and large intestines"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-4-the-stomach"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    "Guess the tissue" B2, picked by the lead ("not too hard, but more tissues at once; look-alikes in
+    moderation; a spatial omics expert, not necessarily a pathologist, should do well"). 10 cores from 8 organs:
+    5 valid (duodenum, colon, rectum, stomach, oesophagus; colon and rectum both large intestine) and 5 decoys
+    (endometrium, prostate, thyroid x2, urinary bladder). Ground truth is the organ in the HPA metadata of each
+    image (tissue name and SNOMED code from the GAPDH v26 XML, checked 2026-12-13); every image is listed on the
+    HPA v26 tissue page given as its source_url. One antibody (GAPDH, HPA040067, image series 100847) for every
+    tile, chosen because it stains most tissues at a similar medium level, so stain intensity is a weak cue;
+    all tiles are 1400 px crops of 3000 px TMA core images, downscaled to 400 px. The prompt scopes the question
+    to the digestive tract (oesophagus to rectum), and no accessory digestive organ (liver, pancreas, salivary
+    gland, gallbladder) and no lymphoid or oral tissue is used, so no decoy is arguable: HPA files the
+    oesophagus under "Proximal digestive tract" and the appendix under lymphoid tissues, so both the appendix
+    and the oral mucosa were left out. The prompt names GAPDH because experts will want to know what the brown
+    is; it gives no organ cue. Tiers by visual difficulty: duodenum, colon and rectum tier 1 (villi or goblet
+    crypts); stomach tier 2 (pits over oxyntic glands, no goblet cells); oesophagus tier 3 (squamous epithelium
+    without glands; many will read it as skin or another squamous site). Look-alikes, in moderation: endometrium
+    (glands in stroma, vs intestinal crypts) and bladder (multilayered epithelium, vs oesophagus). Check: (1)
+    the oesophagus tile reads as non-keratinised squamous mucosa at phone size, and the pink band below is
+    muscularis mucosae, as the note says; (2) the stomach crop: HPA "Stomach 1" with SNOMED "Stomach, upper",
+    which I call upper stomach (body/fundus); (3) the duodenum tile shows villi clearly enough at phone size;
+    (4) whether thyroid twice is too easy (it was used to stay within 8 organs; a lung or kidney core would be
+    an equally easy swap). The education round guess-tissue-small-intestine uses the same antibody but none of
+    these cores. About 440 KB for the round.
+    2026-12-13 fact-check: prompt_note shortened to "(source: Human Protein Atlas; 10 cores)" in all languages;
+    the organ count was off (HPA names 9 tissues: colon and rectum separately) and hinted at duplicates.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

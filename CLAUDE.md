@@ -13,6 +13,7 @@ The user develops with Claude. Group members suggest and validate rounds.
 - `docs/plan.md` is the living design doc.
 - `docs/decisions.md` is the dated log of settled decisions. Read both before proposing design changes. Don't re-open a logged decision unless the user does. When the user settles something new, append it there and update the plan.
 - `docs/reference-games.md` has notes on Krillion and CyteSeeing.
+- `docs/round-ideas.md` benchmarks round ideas that wait for the lead's pick.
 - `docs/content-guidelines.md` defines who each mode is for (Education: players A/B/C; Expert: researchers), how tiers and decoys map to them, and the rules on disease relevance. Every round must follow it.
 - `docs/characters.md` covers the two hosts and the guardrails for these easter eggs. Read it before touching characters, dialogue or sprites.
 - `docs/image-sources.md` lists which image sources may be bundled, and under what terms.
@@ -40,7 +41,7 @@ npm run android:apk    # debug APK (needs JDK 21 + Android SDK; CI does it: .git
 - `content/scale-ladder.yaml`: score-to-scale levels (Earth to DNA), with the share-text names.
 - `content/images/`: real image files, if any. They're inlined into the build.
 - `src/game/`: pure logic (scoring, matching, daily seeding, RNG). Keep it DOM-free and unit-tested.
-- `src/rounds/`: one UI module per round type (`pick`, `name`, `spot`).
+- `src/rounds/`: one UI module per round type (`pick`, `name`, `spot`, `estimate`).
 - `src/images/`: synthetic image generators (H&E, multiplex, spot maps). They return the exact targets.
 - `src/art/sprites.ts`: pixel sprites. Characters are text maps; ladder icons are drawn in code, snapped to pixels and outlined.
 - `src/ui/`: the screens (intro, title, session, summary with recap), dialogue bubbles, the zoom strip, reviewer mode (`reviewer.ts`: triple-tap the title UFO) and the `#review` content-review page.
@@ -56,6 +57,7 @@ npm run android:apk    # debug APK (needs JDK 21 + Android SDK; CI does it: .git
 - `package.json` holds `0.X.Y`, and it's shown in the menu.
 - Bump **X** when game mechanics or the engine change (scoring, round types, sessions, UI flow).
 - Bump **Y** for minor changes or question-database updates.
+- **Every release ships both builds** (the lead's rule): commit the version bump, push `main` (the "Web build" workflow deploys the website to GitHub Pages), then push a tag `v0.X.Y` (the "Android APK" workflow builds the APK). Check that both runs pass.
 
 ## Hard constraints
 

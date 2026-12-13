@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { PALETTE, TEXT_SPRITES } from "../src/art/sprites";
 import { composeSession, dailyPick, dateKey, quickPick, recordDailyRun } from "../src/game/daily";
 import { matchAnswer, normalizeAnswer } from "../src/game/match";
-import { ladderIndex, multiPar, resultTile, scoreName, scoreNameMulti, scorePick, scoreSpot, sessionFraction } from "../src/game/scoring";
+import { formatEstimate, parseNumber } from "../src/game/number";
+import { estimateOff, ladderIndex, multiPar, resultTile, scoreEstimate, scoreName, scoreNameMulti, scorePick, scoreSpot, sessionFraction } from "../src/game/scoring";
 import { hitTarget, pointInPolygon } from "../src/images/geometry";
 
 const nameRound = {
@@ -124,6 +125,14 @@ describe("daily selection", () => {
     expect(capped.filter((r) => r.multi)).toHaveLength(2);
     expect(capped.slice(0, 2).map((r) => r.id)).toEqual(["a", "b"]); // the first ones stay, in place
   });
+  it("keeps at most one capped ('guess the number') round per session", () => {
+    const order = pool.map((r, i) => ({ ...r, multi: i === 6, capped: i < 3 }));
+    const picked = composeSession(order, 7, (r) => r.multi, (r) => r.capped);
+    expect(picked.filter((r) => r.capped)).toHaveLength(1);
+    expect(picked.filter((r) => r.multi)).toHaveLength(1);
+    expect(picked[0].id).toBe("a");
+    expect(new Set(picked.map((r) => r.id)).size).toBe(7);
+  });
   it("formats local dates", () => {
     expect(dateKey(new Date(2026, 0, 5))).toBe("2026-01-05");
   });
@@ -162,4 +171,50 @@ describe("sprites", () => {
       for (const ch of rows.join("")) expect(ch === "." || ch in PALETTE, `unknown colour '${ch}'`).toBe(true);
     });
   }
+});
+
+describe("guess the number", () => {
+  it("reads numbers the way players type them", () => {
+    expect(parseNumber("10000")).toBe(10000);
+    expect(parseNumber(" 10 000 ")).toBe(10000);
+    expect(parseNumber("10\u202f000")).toBe(10000);
+    expect(parseNumber("10,000")).toBe(10000);
+    expect(parseNumber("10.000")).toBe(10000);
+    expect(parseNumber("10'000")).toBe(10000);
+    expect(parseNumber("1.000.000")).toBe(1e6);
+    expect(parseNumber("1,234.5")).toBe(1234.5);
+    expect(parseNumber("1.234,5")).toBe(1234.5);
+    expect(parseNumber("7,5")).toBe(7.5);
+    expect(parseNumber("7.5")).toBe(7.5);
+    expect(parseNumber("0,25")).toBe(0.25);
+    expect(parseNumber("1e4")).toBe(10000);
+    expect(parseNumber("")).toBeNull();
+    expect(parseNumber("lots")).toBeNull();
+    expect(parseNumber("-5")).toBeNull();
+    expect(parseNumber("1,2,3")).toBeNull();
+  });
+  it("writes numbers for players", () => {
+    expect(formatEstimate(10000)).toBe("10,000");
+    expect(formatEstimate(7.5)).toBe("7.5");
+    expect(formatEstimate(0.123456)).toBe("0.123");
+    expect(formatEstimate(180)).toBe("180");
+  });
+  const round = { id: "e", answer: 1000, full_range: [500, 2000] as [number, number], tolerance: 2 };
+  it("scores full points inside the range and less per power of ten off", () => {
+    expect(scoreEstimate(round, 1000).points).toBe(100);
+    expect(scoreEstimate(round, 600).points).toBe(100);
+    expect(scoreEstimate(round, 20000).points).toBe(50); // 10x above the range: half
+    expect(scoreEstimate(round, 50).points).toBe(50); // 10x below the range: half
+    expect(scoreEstimate(round, 200000).points).toBe(0);
+    expect(scoreEstimate(round, 1e9).points).toBe(0);
+    expect(scoreEstimate(round, null).points).toBe(0);
+    expect(scoreEstimate(round, 20000).guess).toBe(20000);
+    expect(scoreEstimate({ id: "x", answer: 100, tolerance: 1 }, 100).fraction).toBe(1);
+    expect(scoreEstimate({ id: "x", answer: 100, tolerance: 1 }, 1000).fraction).toBe(0);
+  });
+  it("says how far off a guess is", () => {
+    expect(estimateOff(round, 700)).toEqual({ factor: 1, direction: "on" });
+    expect(estimateOff(round, 100)).toEqual({ factor: 10, direction: "low" });
+    expect(estimateOff(round, 5000)).toEqual({ factor: 5, direction: "high" });
+  });
 });

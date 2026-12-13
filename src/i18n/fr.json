@@ -103,5 +103,16 @@
   "share.attempt": "essai {n}",
   "lang.current": "Langue : {name}",
   "credits.testers": "Testeuses et testeurs",
-  "credits.testersInvite": "Ton nom pourrait être ici : demande-nous une version de test !"
+  "credits.testersInvite": "Ton nom pourrait être ici : demande-nous une version de test !",
+  "estimate.placeholder": "Ton estimation",
+  "estimate.submit": "Valider",
+  "estimate.hint": "Tape un nombre. Plus tu es proche, plus tu marques de points.",
+  "estimate.invalid": "Tape un nombre plus grand que zéro, par exemple 250.",
+  "estimate.on": "Dans le mille ! +{points} pts",
+  "estimate.low": "Environ {factor}× trop bas · +{points} pts",
+  "estimate.high": "Environ {factor}× trop haut · +{points} pts",
+  "estimate.answer": "Réponse : {value}",
+  "estimate.range": "tout ce qui va de {low} à {high} compte comme dans le mille",
+  "estimate.yours": "Ton estimation : {value}",
+  "estimate.recap": "Tu as dit {guess} ; la réponse est {answer}."
 }

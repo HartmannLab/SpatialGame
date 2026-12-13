@@ -1,0 +1,203 @@
+# Drafted by Claude (2026-12-13) for v0.7.2 (round-ideas H2, picked by the lead).
+# Needs review by a group member before it ships.
+id: patient-to-map
+mode: education
+type: pick
+status: draft
+topics: [spatial-omics, ethics, tissue-preparation]
+prompt:
+  en: "Researchers want to map a small piece of a patient's tissue. Which of these steps do doctors and lab staff take, from the patient up to the moment a thin slice of it goes under the microscope?"
+  fr: "Des scientifiques veulent cartographier un petit morceau de tissu d’un patient. Parmi ces étapes, lesquelles sont réalisées par les médecins et le personnel du labo, depuis le patient jusqu’au moment où une fine tranche passe sous le microscope ?"
+  de: "Forschende wollen ein kleines Stück Gewebe einer Patientin oder eines Patienten kartieren. Welche dieser Schritte übernehmen Ärztinnen, Ärzte und das Laborteam, von der Patientin oder dem Patienten bis zu dem Moment, in dem eine dünne Scheibe davon unter das Mikroskop kommt?"
+candidates:
+  - id: consent
+    label:
+      en: "Asking the patient for permission (informed consent)"
+      fr: "Demander son accord au patient (consentement éclairé)"
+      de: "Die Person um Erlaubnis bitten (informierte Einwilligung)"
+    valid: true
+    tier: 1
+    note:
+      en: "Patients are usually told what their tissue could be used for, and are free to say no. Researchers then generally get the sample under a code number, not the patient's name (pseudonymisation)."
+      fr: "Les patients apprennent en général à quoi leur tissu pourrait servir, et ils sont libres de refuser. Les scientifiques reçoivent ensuite le plus souvent l’échantillon sous un numéro de code, sans le nom du patient (pseudonymisation)."
+      de: "Patientinnen und Patienten erfahren in der Regel, wofür ihr Gewebe verwendet werden könnte, und dürfen frei Nein sagen. Forschende bekommen die Probe dann meist unter einer Code-Nummer, ohne den Namen (Pseudonymisierung)."
+  - id: biopsy
+    label:
+      en: "Removing a small piece of tissue from the body (biopsy)"
+      fr: "Prélever un petit morceau de tissu dans le corps (biopsie)"
+      de: "Ein kleines Stück Gewebe aus dem Körper entnehmen (Biopsie)"
+    valid: true
+    tier: 1
+    note:
+      en: "Doctors take it with a needle or during an operation, usually to look for a disease. Tissue left over after the diagnosis can then help research."
+      fr: "Les médecins le prélèvent avec une aiguille ou pendant une opération, en général pour rechercher une maladie. Le tissu qui reste après le diagnostic peut ensuite aider la recherche."
+      de: "Ärztinnen und Ärzte entnehmen es mit einer Nadel oder bei einer Operation, meist um nach einer Krankheit zu suchen. Gewebe, das nach der Diagnose übrig bleibt, kann dann der Forschung helfen."
+  - id: slicing
+    label:
+      en: "Cutting it into very thin slices (microtome sectioning)"
+      fr: "Le couper en tranches très fines (coupe au microtome)"
+      de: "Es in sehr dünne Scheiben schneiden (Mikrotomie)"
+    valid: true
+    tier: 1
+    note:
+      en: "A slicing machine with a razor-sharp blade shaves the wax block into slices a few thousandths of a millimetre thick (about 5 µm), which are laid flat on glass slides."
+      fr: "Une machine à trancher munie d’une lame très affûtée débite le bloc de cire en tranches de quelques millièmes de millimètre (environ 5 µm), posées à plat sur des lames de verre."
+      de: "Eine Schneidemaschine mit rasiermesserscharfer Klinge hobelt den Wachsblock in Scheiben von wenigen tausendstel Millimetern (etwa 5 µm), die flach auf Objektträger gelegt werden."
+  - id: fixation
+    label:
+      en: "Soaking it in a preservative so it doesn't decay (fixation)"
+      fr: "Le plonger dans un conservateur pour qu’il ne se décompose pas (fixation)"
+      de: "Es in ein Konservierungsmittel legen, damit es nicht zerfällt (Fixierung)"
+    valid: true
+    tier: 2
+    note:
+      en: "The usual preservative, formalin, links the proteins together (cross-linking), so the tissue keeps its shape. Some samples are quickly frozen instead."
+      fr: "Le conservateur habituel, le formol, relie les protéines entre elles (pontage), si bien que le tissu garde sa forme. Certains échantillons sont plutôt congelés très vite."
+      de: "Das übliche Mittel, Formalin, verknüpft die Proteine miteinander (Quervernetzung), sodass das Gewebe seine Form behält. Manche Proben werden stattdessen schnell eingefroren."
+  - id: staining
+    label:
+      en: "Colouring the slice so its parts stand out (staining)"
+      fr: "Colorer la tranche pour faire ressortir ses éléments (coloration)"
+      de: "Die Scheibe einfärben, damit ihre Teile hervortreten (Färbung)"
+    valid: true
+    tier: 2
+    note:
+      en: "Classic dyes turn nuclei purple and the rest pink (H&E). For spatial omics, glowing antibodies or DNA probes also mark chosen proteins or RNAs."
+      fr: "Les colorants classiques teintent les noyaux en violet et le reste en rose (hématoxyline-éosine, HE). Pour l’omique spatiale, des anticorps lumineux ou des sondes d’ADN marquent aussi des protéines ou des ARN choisis."
+      de: "Klassische Farbstoffe färben Zellkerne violett und den Rest rosa (HE-Färbung). Für „Spatial Omics“ (räumliche Omik) markieren leuchtende Antikörper oder DNA-Sonden außerdem ausgewählte Proteine oder RNAs."
+  - id: wax
+    label:
+      en: "Setting it in a block of wax (paraffin embedding)"
+      fr: "L’enrober dans un bloc de cire (inclusion en paraffine)"
+      de: "Es in einen Wachsblock eingießen (Paraffineinbettung)"
+    valid: true
+    tier: 3
+    note:
+      en: "Wax soaks into the tissue and holds it firm enough to cut. Pathology labs around the world keep millions of these blocks."
+      fr: "La cire imprègne le tissu et le rend assez ferme pour être coupé. Les services de pathologie du monde entier conservent des millions de ces blocs."
+      de: "Das Wachs durchtränkt das Gewebe und macht es fest genug zum Schneiden. Pathologielabore auf der ganzen Welt lagern Millionen solcher Blöcke."
+  - id: splicing
+    label:
+      en: "Snipping unneeded pieces out of its RNA (RNA splicing)"
+      fr: "Couper les morceaux inutiles de son ARN (épissage de l’ARN)"
+      de: "Unnötige Stücke aus seiner RNA herausschneiden (RNA-Spleißen)"
+    valid: false
+    note:
+      en: "Splicing is real, but cells do it themselves, inside the living body, while turning genes into proteins. No one does it to a sample on its way to the lab."
+      fr: "L’épissage existe bel et bien, mais ce sont les cellules qui le font elles-mêmes, dans le corps vivant, quand elles transforment les gènes en protéines. Personne ne le fait à un échantillon en route vers le labo."
+      de: "Spleißen gibt es wirklich, aber das machen die Zellen selbst, im lebenden Körper, wenn sie Gene in Proteine umsetzen. Niemand macht das mit einer Probe auf dem Weg ins Labor."
+  - id: demultiplexing
+    label:
+      en: "Sorting its sequencing results by barcode (demultiplexing)"
+      fr: "Trier ses résultats de séquençage par code-barres (démultiplexage)"
+      de: "Seine Sequenzierergebnisse nach Barcode sortieren (Demultiplexing)"
+    valid: false
+    note:
+      en: "That's done much later, by a computer. Labs often read many samples together in one sequencing run, each with its own DNA barcode; a program then sorts the mixed results back by sample."
+      fr: "Ça se fait bien plus tard, par ordinateur. Les labos lisent souvent beaucoup d’échantillons ensemble en un seul passage de séquençage, chacun avec son propre code-barres d’ADN ; un programme trie ensuite les résultats mélangés par échantillon."
+      de: "Das passiert viel später, am Computer. Labore lesen oft viele Proben gemeinsam in einem Sequenzierlauf, jede mit ihrem eigenen DNA-Barcode; ein Programm sortiert die gemischten Ergebnisse danach wieder nach Proben."
+  - id: dissociation
+    label:
+      en: "Breaking it up into separate cells (tissue dissociation)"
+      fr: "Le séparer en cellules isolées (dissociation tissulaire)"
+      de: "Es in einzelne Zellen zerlegen (Gewebedissoziation)"
+    valid: false
+    note:
+      en: "That's the route for single-cell studies, and it scrambles where every cell sat. For a map, the tissue stays whole and is cut into slices."
+      fr: "Ça, c’est la voie des études single-cell, et ça brouille la position de chaque cellule. Pour une carte, le tissu reste entier et on le coupe en tranches."
+      de: "Das ist der Weg für Single-Cell-Studien, und dabei geht verloren, wo jede Zelle saß. Für eine räumliche Kartierung bleibt das Gewebe ganz und wird in Scheiben geschnitten."
+  - id: fermentation
+    label:
+      en: "Letting microbes work on it, as in yoghurt (fermentation)"
+      fr: "Laisser des microbes le travailler, comme pour le yaourt (fermentation)"
+      de: "Es von Mikroben bearbeiten lassen, wie beim Joghurt (Fermentation)"
+    valid: false
+    note:
+      en: "Lovely for yoghurt, a disaster for tissue! Fermenting microbes turn sugar into acid. Fixation is there to stop microbes and decay."
+      fr: "Parfait pour le yaourt, catastrophique pour un tissu ! Les microbes de la fermentation transforment le sucre en acide. La fixation sert justement à arrêter les microbes et la décomposition."
+      de: "Toll für Joghurt, eine Katastrophe für Gewebe! Gärende Mikroben verwandeln Zucker in Säure. Die Fixierung ist genau dazu da, Mikroben und Zerfall zu stoppen."
+reveal:
+  - speaker: lumma
+    text:
+      en: "Asking, sampling, preserving, setting in wax, slicing, staining: a careful journey before the researchers see a single cell!"
+      fr: "Demander, prélever, conserver, enrober de cire, couper, colorer : tout un voyage minutieux avant que les scientifiques voient la moindre cellule !"
+      de: "Fragen, entnehmen, konservieren, in Wachs gießen, schneiden, färben: eine sorgfältige Reise, bevor die Forschenden auch nur eine Zelle sehen!"
+  - speaker: noly
+    text:
+      en: "And privacy is protected: researchers usually get a code number, not a name. Thanks to patients who share their tissue, even old wax blocks help study diseases like cancer today!"
+      fr: "Et la vie privée est protégée : les scientifiques reçoivent en général un numéro de code, pas un nom. Grâce aux patients qui partagent leur tissu, même de vieux blocs de cire aident aujourd’hui à étudier des maladies comme le cancer !"
+      de: "Und die Privatsphäre bleibt geschützt: Forschende bekommen meist eine Code-Nummer, keinen Namen. Dank der Menschen, die ihr Gewebe teilen, helfen sogar alte Wachsblöcke heute, Krankheiten wie Krebs zu erforschen!"
+sources:
+  - kind: website
+    label: "National Cancer Institute: Best Practices for Biospecimen Resources, 4th edition (2026) (governance: informed consent, privacy and confidentiality; biospecimen collection and processing)"
+    url: "https://dctd.cancer.gov/data-tools-biospecimens/biospecimens-biobanks/resources/best-practices/biospecimen-resources"
+  - kind: website
+    label: "Regulation (EU) 2016/679 (GDPR), Article 4(5) (definition of pseudonymisation: identifying information kept separately) and Article 89(1) (safeguards for scientific research, which may include pseudonymisation)"
+    url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+  - kind: website
+    label: "National Cancer Institute: How cancer is diagnosed (a biopsy removes a sample of tissue, with a needle or during surgery; a pathologist looks at it under a microscope)"
+    url: "https://www.cancer.gov/about-cancer/diagnosis-staging/diagnosis"
+  - kind: textbook
+    label: "Suvarna, Layton & Bancroft (eds) Bancroft's Theory and Practice of Histological Techniques, 8th ed. (2019), chapters on fixation, tissue processing and paraffin embedding, microtomy and staining"
+  - kind: literature
+    label: "Howat WJ & Wilson BA (2014) Tissue fixation and the effect of molecular fixatives on downstream staining procedures. Methods 70:12-19 (formalin fixation)"
+    url: "https://doi.org/10.1016/j.ymeth.2014.01.022"
+  - kind: literature
+    label: "Gaffney EF et al. (2018) Factors that drive the increasing use of FFPE tissue in basic and translational cancer research. Biotech Histochem 93:373-386 (pathology departments worldwide hold millions of FFPE archival samples)"
+    url: "https://doi.org/10.1080/10520295.2018.1446101"
+  - kind: literature
+    label: "Janesick A et al. (2023) High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis. Nat Commun 14:8353 (a 5 µm FFPE section placed on the slide)"
+    url: "https://doi.org/10.1038/s41467-023-43458-x"
+  - kind: literature
+    label: "Fischer AH et al. (2008) Hematoxylin and eosin staining of tissue and cell sections. Cold Spring Harb Protoc pdb.prot4986"
+    url: "https://doi.org/10.1101/pdb.prot4986"
+  - kind: literature
+    label: "Lin JR et al. (2018) Highly multiplexed immunofluorescence imaging of human tissues and tumors using t-CyCIF and conventional optical microscopes. eLife 7:e31657 (antibodies with fluorophores applied to FFPE sections)"
+    url: "https://doi.org/10.7554/eLife.31657"
+  - kind: textbook
+    label: "OpenStax Biology 2e, section 15.4: RNA processing in eukaryotes (spliceosomes remove introns while the pre-mRNA is still in the nucleus)"
+    url: "https://openstax.org/books/biology-2e/pages/15-4-rna-processing-in-eukaryotes"
+  - kind: literature
+    label: "Hamady M et al. (2008) Error-correcting barcoded primers for pyrosequencing hundreds of samples in multiplex. Nat Methods 5:235-237 (one run, many samples, reads assigned to samples by barcode)"
+    url: "https://doi.org/10.1038/nmeth.1184"
+  - kind: literature
+    label: "Longo SK et al. (2021) Integrating single-cell and spatial transcriptomics to elucidate intercellular tissue dynamics. Nat Rev Genet 22:627-644 (dissociated single-cell methods lose spatial context)"
+    url: "https://doi.org/10.1038/s41576-021-00370-8"
+  - kind: literature
+    label: "Denisenko E et al. (2020) Systematic assessment of tissue dissociation and storage biases in single-cell and single-nucleus RNA-seq workflows. Genome Biol 21:130"
+    url: "https://doi.org/10.1186/s13059-020-02048-6"
+  - kind: textbook
+    label: "OpenStax Microbiology, section 8.4: Fermentation (lactic acid fermentation by bacteria in yogurt)"
+    url: "https://openstax.org/books/microbiology/pages/8-4-fermentation"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New round (round-ideas H2, lead's pick for v0.7.2): the journey of a tissue sample from the patient to
+    the microscope, with ethics and privacy. Time frame, as the lead asked: steps that doctors and lab
+    staff take, from the patient up to the moment a thin slice goes under the microscope. That makes each
+    decoy clearly false: splicing is done by the cells themselves (not a step anyone takes), demultiplexing
+    is done by a computer on sequencing results (after any measurement), dissociation would destroy the
+    slice the prompt describes, and fermentation is the light fun decoy. Decoy notes explain what each
+    term really means (the lead's correction: scientific-sounding steps players may have heard of).
+    Tiers: A knows patients sign consent, that doctors take biopsies and (from the game) that tissue is
+    sliced (tier 1); B knows preservatives and stains from school microscopy (tier 2); wax embedding needs
+    C (tier 3). Decoys: fermentation (A), splicing, dissociation and demultiplexing (B; the labels'
+    plain words let B rule them out without knowing the terms). 6 valid (1, 1, 1, 2, 2, 3), 4 decoys;
+    labels above 34 characters, so one column. Points to check: (1) consent: the note avoids saying it is
+    always required (several countries allow anonymised leftover tissue to be used under ethics approval
+    without individual consent); "usually get the sample under a code" is backed by GDPR Art. 89(1) and
+    the NCI Best Practices, worded with "usually"; (2) the reveal says "patients who share their tissue"
+    rather than "patients who say yes", for the same reason; (3) wax embedding and microtome slicing are
+    the FFPE path; frozen samples skip the wax (the fixation note mentions freezing), which doesn't make
+    either step invalid, as both are standard; (4) "about 5 µm" sections (Janesick et al. 2023; 3-10 µm in
+    practice); (5) demultiplexing could also mean spatial-barcode assignment in sequencing-based spatial
+    methods: also done by a program after sequencing, so the decoy holds either way; (6) splicing also
+    appears as a valid answer in gene-to-protein (inside cells), which this round builds on;
+    (7) German: "Die Person um Erlaubnis bitten" avoids a gendered noun in a short label, and the prompt
+    names Patientin oder Patient. Overlap: fixation and labelling appear as decoys in computers-and-ai
+    (lab chemistry, not computer jobs), which is consistent with this round.
+    2026-12-13 (fact-check): the consent note now says patients are "usually told" what their tissue "could" be used for (not every use needs individual consent); the reveal says "before the researchers see a single cell"; the demultiplexing label is now "Sorting its sequencing results by barcode (demultiplexing)", tied to this sample.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

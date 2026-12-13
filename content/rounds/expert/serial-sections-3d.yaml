@@ -1,0 +1,150 @@
+# Drafted by Claude (2026-12-13) from round-ideas H4 (lead's pick): 3D maps from serial sections, with "2.5D" covered.
+# Needs review by a group member before it ships.
+id: serial-sections-3d
+mode: expert
+type: pick
+status: draft
+topics: [3d, registration, image-analysis]
+prompt:
+  en: "Which of these are real challenges when building a 3D map by stacking thin serial sections?"
+  fr: "Parmi ces points, lesquels sont de vrais défis quand on construit une carte 3D en empilant des coupes sériées fines ?"
+  de: "Welche davon sind echte Herausforderungen, wenn man durch Stapeln dünner Serienschnitte eine 3D-Rekonstruktion erstellt?"
+candidates:
+  - id: registration
+    label: { en: "Aligning each section to its neighbours", fr: "Aligner chaque coupe sur ses voisines", de: "Jeden Schnitt an seinen Nachbarn ausrichten" }
+    valid: true
+    tier: 1
+    note:
+      en: "Each section lands on its slide at its own position and angle, so registration comes first; PASTE and STalign do it for spatial transcriptomics."
+      fr: "Chaque coupe arrive sur sa lame avec sa propre position et son propre angle, donc le recalage passe en premier ; PASTE et STalign le font pour la transcriptomique spatiale."
+      de: "Jeder Schnitt liegt mit eigener Position und eigenem Winkel auf seinem Objektträger, daher steht die Registrierung am Anfang; PASTE und STalign leisten das für Spatial Transcriptomics."
+  - id: deformation
+    label: { en: "Non-rigid stretching and shrinking", fr: "Étirements et rétractions non rigides", de: "Nicht-rigide Dehnung und Schrumpfung" }
+    valid: true
+    tier: 1
+    note:
+      en: "Cutting, floating and mounting stretch or compress each section differently, so a rigid transform cannot align them."
+      fr: "La coupe, le bain de flottaison et le montage étirent ou compriment chaque coupe différemment : une transformation rigide ne suffit pas à les aligner."
+      de: "Schneiden, Strecken im Wasserbad und Aufziehen dehnen oder stauchen jeden Schnitt anders, sodass eine rigide Transformation sie nicht ausrichten kann."
+  - id: damage
+    label: { en: "Tears, folds and lost sections", fr: "Déchirures, plis et coupes perdues", de: "Risse, Falten und verlorene Schnitte" }
+    valid: true
+    tier: 2
+    note:
+      en: "Damaged or missing sections leave gaps to mask or interpolate; folds are among the hardest artefacts to correct."
+      fr: "Les coupes abîmées ou manquantes laissent des trous à masquer ou à interpoler ; les plis sont parmi les artefacts les plus difficiles à corriger."
+      de: "Beschädigte oder fehlende Schnitte hinterlassen Lücken, die maskiert oder interpoliert werden müssen; Falten gehören zu den am schwersten korrigierbaren Artefakten."
+  - id: two-and-a-half-d
+    label: { en: "Coarse z-sampling: 2.5D, not true 3D", fr: "Échantillonnage grossier en z : de la 2,5D, pas de la vraie 3D", de: "Grobe z-Abtastung: 2,5D statt echtem 3D" }
+    valid: true
+    tier: 2
+    note:
+      en: "Sections are several µm thick and often tens to hundreds of µm apart, against sub-µm to tens-of-µm pixels in xy: the stack is anisotropic, hence \"2.5D\"."
+      fr: "Les coupes font plusieurs µm d'épaisseur et sont souvent espacées de dizaines à centaines de µm, contre des pixels submicrométriques à quelques dizaines de µm en xy : la pile est anisotrope, d'où le terme « 2,5D »."
+      de: "Schnitte sind mehrere µm dick und liegen oft Dutzende bis Hunderte µm auseinander, gegenüber Pixeln von unter 1 µm bis zu einigen Dutzend µm in xy: Der Stapel ist anisotrop, daher „2,5D“."
+  - id: batch
+    label: { en: "Staining and batch differences between sections", fr: "Différences de marquage et de lot entre coupes", de: "Färbe- und Batch-Unterschiede zwischen Schnitten" }
+    valid: true
+    tier: 2
+    note:
+      en: "Sections are stained, captured or sequenced in different runs, so intensities and counts need normalising before stacking."
+      fr: "Les coupes sont marquées, capturées ou séquencées lors de runs différents : intensités et comptages doivent être normalisés avant l'empilement."
+      de: "Die Schnitte werden in verschiedenen Läufen gefärbt, erfasst oder sequenziert, daher müssen Intensitäten und Counts vor dem Stapeln normalisiert werden."
+  - id: split-cells
+    label: { en: "Cells cut across two sections", fr: "Cellules coupées entre deux coupes", de: "Zellen, die über zwei Schnitte verteilt sind" }
+    valid: true
+    tier: 3
+    note:
+      en: "A cell larger than the section thickness shows up in two sections, as fragments or counted twice: the bias Abercrombie corrected for in 1946."
+      fr: "Une cellule plus grande que l'épaisseur de coupe apparaît dans deux coupes, en fragments ou comptée deux fois : le biais qu'Abercrombie corrigeait dès 1946."
+      de: "Eine Zelle, die größer als die Schnittdicke ist, taucht in zwei Schnitten auf, als Fragmente oder doppelt gezählt: der Fehler, den Abercrombie schon 1946 korrigierte."
+  - id: banana
+    label: { en: "Drift along the stack (banana effect)", fr: "Dérive le long de la pile (effet banane)", de: "Drift entlang des Stapels (Bananeneffekt)" }
+    valid: true
+    tier: 3
+    note:
+      en: "Chaining pairwise alignments accumulates errors and loses real curvature: without an external reference such as blockface photos, a sliced banana comes back straightened."
+      fr: "Enchaîner des alignements deux à deux accumule les erreurs et efface la courbure réelle : sans référence externe, comme des photos du bloc, une banane tranchée revient redressée."
+      de: "Das Verketten paarweiser Ausrichtungen summiert Fehler und verliert echte Krümmung: Ohne externe Referenz, etwa Blockface-Fotos, kommt eine in Scheiben geschnittene Banane begradigt zurück."
+  - id: out-of-focus
+    label: { en: "Out-of-focus light from neighbouring sections", fr: "Lumière floue venant des coupes voisines", de: "Unscharfes Licht aus benachbarten Schnitten" }
+    valid: false
+    note:
+      en: "Each section sits on its own slide and is imaged alone, so its neighbours cannot blur it: out-of-focus light is a problem of imaging thick tissue."
+      fr: "Chaque coupe est sur sa propre lame et imagée seule, ses voisines ne peuvent donc pas la flouter : la lumière hors foyer est un problème de l'imagerie de tissus épais."
+      de: "Jeder Schnitt liegt auf einem eigenen Objektträger und wird allein abgebildet, seine Nachbarn können ihn also nicht verwischen: Licht außerhalb der Fokusebene ist ein Problem bei dickem Gewebe."
+  - id: penetration
+    label: { en: "Probes not reaching the centre of the tissue block", fr: "Sondes n'atteignant pas le centre du bloc de tissu", de: "Sonden, die das Innere des Gewebeblocks nicht erreichen" }
+    valid: false
+    note:
+      en: "A thin section is open to reagents across its whole surface; penetration limits whole-mount and thick-tissue methods, which sectioning avoids."
+      fr: "Une coupe fine est accessible aux réactifs sur toute sa surface ; la pénétration limite les méthodes sur tissu entier ou épais, ce que la coupe évite."
+      de: "Ein dünner Schnitt ist auf seiner ganzen Fläche für Reagenzien zugänglich; Eindringtiefe begrenzt Whole-Mount- und Dickgewebe-Methoden, was das Schneiden umgeht."
+  - id: rna-between-sections
+    label: { en: "RNA diffusing from one section into the next", fr: "ARN diffusant d'une coupe à la suivante", de: "RNA, die von einem Schnitt in den nächsten diffundiert" }
+    valid: false
+    note:
+      en: "Sections are physically apart on separate slides or capture areas: RNA can diffuse sideways within a section, but not between sections."
+      fr: "Les coupes sont physiquement séparées, sur des lames ou zones de capture distinctes : l'ARN peut diffuser latéralement dans une coupe, mais pas d'une coupe à l'autre."
+      de: "Die Schnitte liegen physisch getrennt auf eigenen Objektträgern oder Capture Areas: RNA kann innerhalb eines Schnitts seitlich diffundieren, aber nicht zwischen Schnitten."
+reveal:
+  en: "Serial sections trade continuity for access: every section can be stained and read at full depth, but the stack must be rebuilt. Sections need aligning, non-rigid warping, gap handling and normalisation; pairwise alignment drifts without an external reference; cells straddle sections; and the result is sampled far more coarsely in z than in xy, which is why it is often called 2.5D. Out-of-focus light and probe penetration are the problems of thick-tissue imaging that sectioning avoids."
+  fr: "Les coupes sériées échangent la continuité contre l'accès : chaque coupe peut être marquée et lue sur toute son épaisseur, mais la pile doit être reconstruite. Il faut aligner les coupes, corriger les déformations non rigides, gérer les trous et normaliser ; l'alignement deux à deux dérive sans référence externe ; des cellules chevauchent deux coupes ; et le résultat est bien plus grossièrement échantillonné en z qu'en xy, d'où le nom de 2,5D. La lumière hors foyer et la pénétration des sondes sont des problèmes de l'imagerie de tissus épais, que la coupe évite."
+  de: "Serienschnitte tauschen Kontinuität gegen Zugänglichkeit: Jeder Schnitt lässt sich über seine ganze Dicke färben und auslesen, aber der Stapel muss neu aufgebaut werden. Die Schnitte brauchen Ausrichtung, nicht-rigide Entzerrung, den Umgang mit Lücken und Normalisierung; paarweise Ausrichtung driftet ohne externe Referenz; Zellen liegen in zwei Schnitten; und das Ergebnis ist in z viel gröber abgetastet als in xy, deshalb spricht man oft von 2,5D. Licht außerhalb der Fokusebene und die Eindringtiefe von Sonden sind Probleme der Bildgebung dicker Gewebe, die das Schneiden umgeht."
+sources:
+  - kind: literature
+    label: "Pichat, Iglesias, Yousry, Ourselin & Modat (2018) A survey of methods for 3D histology reconstruction. Med Image Anal 46:73-105 (artefacts: tears, folds, missing pieces, inter-slice colour variation; registration error propagation; banana effect)"
+    url: "https://doi.org/10.1016/j.media.2018.02.004"
+  - kind: literature
+    label: "Malandain et al. (2004) Fusion of autoradiographs with an MR volume using 2-D and 3-D linear transformations. NeuroImage 23:111-127 (the banana effect)"
+    url: "https://doi.org/10.1016/j.neuroimage.2004.04.038"
+  - kind: literature
+    label: "Abercrombie (1946) Estimation of nuclear population from microtome sections. Anat Rec 94:239-247"
+    url: "https://doi.org/10.1002/ar.1090940210"
+  - kind: literature
+    label: "Kiemen et al. (2022) CODA: quantitative 3D reconstruction of large tissues at cellular resolution. Nat Methods 19:1490-1499"
+    url: "https://doi.org/10.1038/s41592-022-01650-9"
+  - kind: literature
+    label: "Kuett et al. (2022) Three-dimensional imaging mass cytometry for highly multiplexed molecular and cellular mapping of tissues and the tumor microenvironment. Nat Cancer 3:122-133 (2 µm serial sections)"
+    url: "https://doi.org/10.1038/s43018-021-00301-w"
+  - kind: literature
+    label: "Zeira et al. (2022) Alignment and integration of spatial transcriptomics data (PASTE). Nat Methods 19:567-575"
+    url: "https://doi.org/10.1038/s41592-022-01459-6"
+  - kind: literature
+    label: "Clifton et al. (2023) STalign: alignment of spatial transcriptomics data using diffeomorphic metric mapping. Nat Commun 14:8123"
+    url: "https://doi.org/10.1038/s41467-023-43915-7"
+  - kind: literature
+    label: "Lin et al. (2026) Bridging the dimensional gap from planar spatial transcriptomics to 3D cell atlases (SpatialZ: virtual slices between sections spaced up to ~100 µm). Nat Methods 23:360-372"
+    url: "https://doi.org/10.1038/s41592-025-02969-9"
+  - kind: literature
+    label: "Yoshikawa et al. (2024) Blueprints from plane to space: outlook of next-generation three-dimensional histopathology. Cancer Sci 115:1029-1038 (serial sectioning vs. thick-tissue clearing)"
+    url: "https://doi.org/10.1111/cas.16095"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New expert round (round-ideas H4, picked by the lead); 3D reconstruction was not covered. The lead asked for
+    "2.5D" to be covered: stacked sections are anisotropic (z-spacing much coarser than xy) and gappy. Valid answers
+    follow the artefact and registration list of Pichat et al. 2018 (folds, tears, missing pieces, inter-slice
+    colour variation, error propagation, the banana effect from Malandain 2004), plus split cells (Abercrombie 1946,
+    the classic correction for nuclei counted in more than one section). Tiers: alignment and non-rigid deformation
+    are what anyone who has stacked sections names first (1); damage/missing sections, anisotropy (2.5D) and
+    batch/staining differences need solid working knowledge (2); split cells and the banana effect are subfield
+    knowledge from stereology and 3D histology (3). Weights 10+10+25+25+25+50+50; 7 valid, 3 decoys, one column.
+    Decoys are problems of thick-tissue or whole-mount imaging that thin sectioning avoids (out-of-focus light from
+    neighbours, probe penetration), and RNA diffusion between physically separate sections; all three are physical
+    impossibilities for thin sections on separate slides, which an expert can rule out. Points to check: (1) the
+    "2.5D" term: I found it used for stacked serial sections in a HuBMAP document and in preprints (ST-DAI uses
+    "2.5D" for sparse adjacent sections), but no peer-reviewed review defining it; the note says "often called",
+    which matches the lead's brief; (2) the anisotropy note covers sequencing arrays too (pixels up to tens of µm),
+    where consecutive 10 µm sections can be finer in z than spot spacing; the label says "coarse z-sampling", true
+    for typical 3D studies, which skip sections (SpatialZ: gaps of ~100 µm); reword if a reviewer finds it arguable;
+    (3) block-face imaging (not serial sections on slides) does suffer from sub-surface light, which is why the
+    prompt says "stacking thin serial sections". All DOIs checked on Crossref (2026-12-13), except Yoshikawa 2024,
+    read on PMC.
+    Fact-check 2026-12-13 applied: the penetration decoy now reads "Probes not reaching the centre of the tissue
+    block" (sectioning exposes every part of the block to reagents); the banana note says the sliced banana "comes
+    back straightened".
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

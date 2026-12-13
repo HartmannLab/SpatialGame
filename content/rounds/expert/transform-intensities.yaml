@@ -1,0 +1,160 @@
+# Drafted by Claude (2026-12-13) for round-ideas C1 (why multiplexed imaging intensities are transformed and clipped).
+# Needs review by a group member before it ships.
+id: transform-intensities
+mode: expert
+type: pick
+status: draft
+topics: [computational-methods, imaging, proteins]
+prompt:
+  en: "Multiplexed imaging pipelines (IMC, MIBI, cyclic IF) often arcsinh-transform cell intensities and clip them at a high percentile before clustering. Which of these are reasons to do so?"
+  fr: "Les pipelines d'imagerie multiplexée (IMC, MIBI, IF cyclique) transforment souvent les intensités cellulaires par arcsinh et les écrêtent à un percentile élevé avant le clustering. Lesquelles de ces raisons le justifient ?"
+  de: "Pipelines für multiplexes Imaging (IMC, MIBI, zyklische IF) transformieren Zellintensitäten vor dem Clustering oft mit arcsinh und kappen sie bei einem hohen Perzentil. Welche davon sind Gründe dafür?"
+candidates:
+  - id: compress
+    label: { en: "Compress values that span orders of magnitude", fr: "Comprimer des valeurs étalées sur plusieurs ordres de grandeur", de: "Werte über mehrere Größenordnungen stauchen" }
+    valid: true
+    tier: 1
+    note:
+      en: "Marker intensities are right-skewed over several orders of magnitude. Without compression, a few very bright cells dominate distances and clusters."
+      fr: "Les intensités des marqueurs sont asymétriques à droite et s'étalent sur plusieurs ordres de grandeur. Sans compression, quelques cellules très brillantes dominent les distances et les clusters."
+      de: "Markerintensitäten sind rechtsschief und reichen über mehrere Größenordnungen. Ohne Stauchung dominieren wenige sehr helle Zellen die Distanzen und Cluster."
+  - id: outliers
+    label: { en: "Cap hot pixels and rare extreme cells", fr: "Plafonner les pixels chauds et les rares cellules extrêmes", de: "Hot Pixels und seltene Extremzellen deckeln" }
+    valid: true
+    tier: 1
+    note:
+      en: "Clipping at, say, the 99th percentile limits values from hot pixels, debris or antibody aggregates, so a handful of outliers no longer sets a channel's scale."
+      fr: "Écrêter, p. ex. au 99e percentile, limite les valeurs dues aux pixels chauds, aux débris ou aux agrégats d'anticorps : une poignée de valeurs aberrantes ne fixe plus l'échelle d'un canal."
+      de: "Kappen, z. B. beim 99. Perzentil, begrenzt Werte aus Hot Pixels, Debris oder Antikörperaggregaten, sodass wenige Ausreißer nicht mehr die Skala eines Kanals bestimmen."
+  - id: bright-dim
+    label: { en: "Stop bright markers outweighing dim ones", fr: "Empêcher les marqueurs brillants d'écraser les faibles", de: "Verhindern, dass helle Marker schwache übertönen" }
+    valid: true
+    tier: 2
+    note:
+      en: "Raw ranges depend on the antibody, the tag and the acquisition, so bright markers would dominate Euclidean distances. The transform shrinks these differences; a per-marker scaling (z-score or 0–1) often follows."
+      fr: "Les plages brutes dépendent de l'anticorps, de l'étiquette (métal ou fluorophore) et de l'acquisition : les marqueurs brillants domineraient les distances euclidiennes. La transformation réduit ces écarts ; une mise à l'échelle par marqueur (score z ou 0–1) suit souvent."
+      de: "Die Rohwertebereiche hängen von Antikörper, Tag und Aufnahme ab, sodass helle Marker die euklidischen Distanzen dominieren würden. Die Transformation verkleinert diese Unterschiede; oft folgt eine Skalierung pro Marker (z-Score oder 0–1)."
+  - id: near-zero
+    label: { en: "Handle zeros and negatives after background subtraction", fr: "Gérer les zéros et les valeurs négatives après soustraction du fond", de: "Nullen und negative Werte nach Hintergrundabzug verkraften" }
+    valid: true
+    tier: 2
+    note:
+      en: "Arcsinh is near-linear below the cofactor and log-like above it, and it accepts zeros and the negative values left by background subtraction. A plain log would spread near-zero background over a wide range, where it can look like separate populations."
+      fr: "L'arcsinh est quasi linéaire sous le cofacteur et logarithmique au-dessus, et il accepte les zéros et les valeurs négatives laissées par la soustraction du bruit de fond. Un simple logarithme étalerait le bruit de fond proche de zéro sur une large plage, où il peut ressembler à des populations distinctes."
+      de: "Die Arcsinh-Transformation ist unterhalb des Kofaktors nahezu linear und darüber logarithmusartig, und sie verträgt Nullen und die negativen Werte nach einer Hintergrundsubtraktion. Ein einfacher Logarithmus würde Hintergrund nahe null über einen weiten Bereich spreizen, wo er wie eigene Populationen aussehen kann."
+  - id: variance
+    label: { en: "Even out noise across the intensity range", fr: "Égaliser le bruit sur toute la gamme d'intensités", de: "Rauschen über den ganzen Intensitätsbereich angleichen" }
+    valid: true
+    tier: 3
+    note:
+      en: "Arcsinh is the generalised log: it stabilises the variance when noise has an additive and a multiplicative part, so a difference weighs about the same at low and high intensities."
+      fr: "L'arcsinh est le logarithme généralisé : il stabilise la variance quand le bruit a une part additive et une part multiplicative, si bien qu'un écart pèse à peu près autant aux faibles qu'aux fortes intensités."
+      de: "Die Arcsinh-Transformation ist der verallgemeinerte Logarithmus: Sie stabilisiert die Varianz, wenn das Rauschen einen additiven und einen multiplikativen Anteil hat, sodass ein Unterschied bei niedriger und hoher Intensität etwa gleich viel zählt."
+  - id: autofluorescence
+    label: { en: "Remove tissue autofluorescence", fr: "Supprimer l'autofluorescence du tissu", de: "Autofluoreszenz des Gewebes entfernen" }
+    valid: false
+    note:
+      en: "Arcsinh and clipping are monotone: they rescale every value, autofluorescence included, but can't tell it apart from antibody signal. Cyclic IF handles it by imaging and subtracting a background or bleached cycle; mass-based IMC and MIBI detect metal tags, so they have no autofluorescence to begin with."
+      fr: "L'arcsinh et l'écrêtage sont monotones : ils remettent à l'échelle toutes les valeurs, autofluorescence comprise, sans pouvoir la distinguer du signal des anticorps. L'IF cyclique la traite en imageant puis en soustrayant un cycle de fond ou de photoblanchiment ; l'IMC et la MIBI, à base de masse, détectent des étiquettes métalliques et n'ont donc pas d'autofluorescence."
+      de: "Arcsinh und Kappen sind monoton: Sie skalieren jeden Wert um, Autofluoreszenz eingeschlossen, können sie aber nicht vom Antikörpersignal unterscheiden. Zyklische IF behandelt sie, indem ein Hintergrund- oder Bleichzyklus aufgenommen und abgezogen wird; massenbasierte IMC und MIBI detektieren Metall-Tags und haben daher gar keine Autofluoreszenz."
+  - id: spillover
+    label: { en: "Undo spillover between metal or dye channels", fr: "Annuler le spillover entre canaux de métaux ou de fluorophores", de: "Spillover zwischen Metall- oder Farbstoffkanälen beheben" }
+    valid: false
+    note:
+      en: "Channel crosstalk (isotope impurities and oxides in mass-based imaging, spectral bleed-through in fluorescence) is removed by a separate, linear compensation step on the untransformed intensities, before the transform."
+      fr: "Le spillover entre canaux (impuretés isotopiques et oxydes en imagerie par spectrométrie de masse, débordement spectral en fluorescence) se corrige par une étape de compensation linéaire distincte, sur les intensités non transformées, avant la transformation."
+      de: "Kanal-Crosstalk (Isotopenverunreinigungen und Oxide beim massenbasierten Imaging, spektrales Durchbluten bei Fluoreszenz) wird in einem eigenen, linearen Kompensationsschritt auf den untransformierten Intensitäten entfernt, vor der Transformation."
+  - id: segmentation
+    label: { en: "Fix signal mixed in by segmentation errors", fr: "Corriger le signal mélangé par des erreurs de segmentation", de: "Durch Segmentierungsfehler vermischtes Signal korrigieren" }
+    valid: false
+    note:
+      en: "A transform acts on each value alone: it cannot tell which part of a cell's signal came from a merged or touching neighbour. That takes better segmentation or lateral-spillover correction (e.g. REDSEA)."
+      fr: "Une transformation agit sur chaque valeur isolément : elle ne peut pas savoir quelle part du signal d'une cellule vient d'une voisine fusionnée ou accolée. Il faut pour cela une meilleure segmentation ou une correction du spillover latéral (p. ex. REDSEA)."
+      de: "Eine Transformation wirkt auf jeden Wert einzeln: Sie kann nicht erkennen, welcher Teil des Signals einer Zelle von einer verschmolzenen oder anliegenden Nachbarzelle stammt. Dafür braucht es eine bessere Segmentierung oder eine Korrektur des lateralen Spillovers (z. B. REDSEA)."
+  - id: absolute
+    label: { en: "Turn intensities into absolute protein amounts", fr: "Convertir les intensités en quantités absolues de protéine", de: "Intensitäten in absolute Proteinmengen umrechnen" }
+    valid: false
+    note:
+      en: "A monotone transform keeps the order of values and adds no calibration. Intensities stay relative: they depend on antibody affinity, the tag and the acquisition."
+      fr: "Une transformation monotone conserve l'ordre des valeurs et n'apporte aucun étalonnage. Les intensités restent relatives : elles dépendent de l'affinité de l'anticorps, de l'étiquette et de l'acquisition."
+      de: "Eine monotone Transformation erhält die Reihenfolge der Werte und liefert keine Kalibrierung. Intensitäten bleiben relativ: Sie hängen von Antikörperaffinität, Tag und Aufnahme ab."
+reveal:
+  en: "Marker intensities are skewed over orders of magnitude, with rare extreme values from hot pixels or debris. Arcsinh compresses the high end while staying near-linear around zero (the cofactor sets where it switches), percentile clipping caps outliers, and per-marker scaling puts channels on a similar footing. Spillover compensation comes before, on the raw signal; batch correction and lateral-spillover correction are separate steps."
+  fr: "Les intensités des marqueurs sont asymétriques sur plusieurs ordres de grandeur, avec de rares valeurs extrêmes dues aux pixels chauds ou aux débris. L'arcsinh comprime les fortes valeurs tout en restant quasi linéaire autour de zéro (le cofacteur fixe la bascule), l'écrêtage par percentile plafonne les valeurs aberrantes, et une mise à l'échelle par marqueur met les canaux sur un pied d'égalité. La compensation du spillover se fait avant, sur le signal brut ; la correction des effets de lot et celle du spillover latéral sont des étapes distinctes."
+  de: "Markerintensitäten sind über Größenordnungen schief verteilt, mit seltenen Extremwerten aus Hot Pixels oder Debris. Arcsinh staucht die hohen Werte und bleibt um null nahezu linear (der Kofaktor legt den Übergang fest), das Kappen bei einem Perzentil begrenzt Ausreißer, und eine Skalierung pro Marker stellt die Kanäle gleich. Die Spillover-Kompensation kommt davor, auf dem Rohsignal; Batch-Korrektur und Korrektur des lateralen Spillovers sind eigene Schritte."
+sources:
+  - kind: literature
+    label: "Bendall et al. (2011) Single-cell mass cytometry of differential immune and drug responses across a human hematopoietic continuum (arcsinh transform of ion counts). Science 332:687-696"
+    url: "https://doi.org/10.1126/science.1198704"
+  - kind: literature
+    label: "Parks, Roederer & Moore (2006) A new 'Logicle' display method avoids deceptive effects of logarithmic scaling for low signals and compensated data. Cytometry A 69:541-551"
+    url: "https://doi.org/10.1002/cyto.a.20258"
+  - kind: literature
+    label: "Huber et al. (2002) Variance stabilization applied to microarray data calibration and to the quantification of differential expression (arsinh as the variance-stabilising transform for additive plus multiplicative noise). Bioinformatics 18 Suppl 1:S96-S104"
+    url: "https://doi.org/10.1093/bioinformatics/18.suppl_1.S96"
+  - kind: literature
+    label: "Finak et al. (2010) Optimizing transformations for automated, high throughput analysis of flow cytometry data. BMC Bioinformatics 11:546"
+    url: "https://doi.org/10.1186/1471-2105-11-546"
+  - kind: literature
+    label: "Windhager et al. (2023) An end-to-end workflow for multiplexed image processing and analysis. Nat Protoc 18:3565-3613"
+    url: "https://doi.org/10.1038/s41596-023-00881-0"
+  - kind: website
+    label: "IMC Data Analysis book (Bodenmiller group), 'Read in the data': right-skewed counts are 'commonly transformed or clipped'; asinh with a cofactor setting the range left unscaled"
+    url: "https://bodenmillergroup.github.io/IMCDataAnalysis/read-data.html"
+  - kind: website
+    label: "IMC Data Analysis book, 'Spillover correction': compensation of cell-level counts, then asinh transform"
+    url: "https://bodenmillergroup.github.io/IMCDataAnalysis/spillover-correction.html"
+  - kind: literature
+    label: "Hickey et al. (2021) Strategies for accurate cell type identification in CODEX multiplexed imaging data (99th-percentile clipping, arcsinh for low or negative values, per-marker z-scores). Front Immunol 12:727626"
+    url: "https://doi.org/10.3389/fimmu.2021.727626"
+  - kind: literature
+    label: "Chevrier et al. (2018) Compensation of signal spillover in suspension and imaging mass cytometry. Cell Syst 6:612-620"
+    url: "https://doi.org/10.1016/j.cels.2018.02.010"
+  - kind: literature
+    label: "Milosevic (2023) Different approaches to Imaging Mass Cytometry data analysis (hot pixels, channel crosstalk, lateral spillover, batch effects). Bioinform Adv 3:vbad046"
+    url: "https://doi.org/10.1093/bioadv/vbad046"
+  - kind: literature
+    label: "Harris et al. (2022) Quantifying and correcting slide-to-slide variation in multiplexed immunofluorescence images. Bioinformatics 38:1700-1707"
+    url: "https://doi.org/10.1093/bioinformatics/btab877"
+  - kind: literature
+    label: "Hunter et al. (2024) OPTIMAL: an optimized imaging mass cytometry analysis framework for benchmarking segmentation and data exploration. Cytometry A 105:36-53"
+    url: "https://doi.org/10.1002/cyto.a.24803"
+  - kind: literature
+    label: "Bai et al. (2021) Adjacent cell marker lateral spillover compensation and reinforcement for multiplexed images (REDSEA). Front Immunol 12:652631"
+    url: "https://doi.org/10.3389/fimmu.2021.652631"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New expert round (round-ideas C1, picked by the lead). Framed as "reasons to transform and
+    clip", so every candidate is a goal of the step. Valid answers: compressing a right-skewed
+    range and capping outliers are what most of the field would say (1); keeping bright markers
+    from dominating distances and the near-linear zone around zero are solid working knowledge
+    (2); variance stabilisation (arcsinh as the generalised log, Huber 2002, Finak 2010) is
+    specialist (3). The IMC Data Analysis book states the skew and the "transformed or clipped"
+    rationale; Hickey et al. 2021 state the 99th-percentile clipping (to remove artificially high
+    values), arcsinh for low or negative values after background subtraction, and per-marker
+    z-scores because intensities depend on staining strength and exposure. The lead's idea
+    "spillover compensation comes before" is used as the spillover decoy and in the reveal: in
+    the IMC book and CATALYST (Chevrier 2018), compensation runs on the counts, then the asinh
+    transform follows. Decoys, per the lead's correction (normality is not used as a decoy, since
+    transformed data are closer to normal): autofluorescence, spillover, segmentation errors and
+    absolute quantification, each a real issue that a value-wise monotone transform cannot fix.
+    2026-12-13 (Claude, on assembly): the "remove batch effects between slides" decoy was swapped
+    for "remove tissue autofluorescence": clipping at a percentile computed per image and then
+    rescaling does even out some slide-to-slide differences, and OPTIMAL (Hunter et al. 2024)
+    found that a z-score after arcsinh removed batch effects, so an expert could argue it.
+    Harris et al. 2022 and Hunter et al. 2024 stay as sources for the reveal's "batch correction
+    is a separate step". Points to check: (1) autofluorescence decoy: a monotone transform can't
+    separate it from antibody signal; mass-based IMC and MIBI have none. (2) Variance item: the theory is
+    general (microarrays, flow cytometry); confirm that IMC/MIBI people recognise it as a reason.
+    (3) I could not open a paper that states 99th-percentile censoring for IMC clustering
+    (Jackson et al. 2020 is paywalled); Hickey et al. 2021 (CODEX) is the cited example.
+    9 candidates (single column): 5 valid (weights 10+10+25+25+50), 4 decoys. DOIs checked on
+    Crossref (2026-12-13).
+    2026-12-13 fact-check: near-zero relabelled "Handle zeros and negatives after background subtraction" (the reason
+    Hickey et al. 2021 give; keeping background compact is only a reason to prefer arcsinh over a log), variance
+    relabelled "across the intensity range" ("dim"/"bright" had appeared in 3 of 5 valid labels and no decoy).
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

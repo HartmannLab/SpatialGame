@@ -1,0 +1,501 @@
+# Drafted by Claude (2026-12-13) from round-ideas G1 (lead's pick). Closed, curated list.
+# Selection rule: the filter functions of scikit-image's skimage.filters module, its rank submodule
+# (skimage.filters.rank), API docs of version 0.26.0, plus the entries of Fiji's Process › Filters menu (ImageJ's
+# IJ_Props.txt and Fiji's plugins: Kuwahara Filter, Linear Kuwahara, Frangi Vesselness). Same filter in both lists, or
+# 2D and 3D versions, or the _h/_v/_percentile variants: one answer with aliases.
+# Not counted: thresholds (threshold_*, apply_hysteresis_threshold, try_all_threshold, rank.otsu, rank.threshold);
+# helpers that do not filter an image (window, rank_order, gabor_kernel on its own, filter_forward/LPIFilter2D as
+# generic machinery, rank.pop, rank.noise_filter, rank.windowed_histogram); Fiji's Show Circular Masks.
+id: image-filters
+mode: expert
+type: name
+status: draft
+topics: [image-analysis, imaging]
+prompt:
+  en: "Name as many image filters as you can."
+  fr: "Cite autant de filtres d'image que possible."
+  de: "Nenne so viele Bildfilter wie möglich."
+prompt_note:
+  en: "(source: scikit-image filters and Fiji's Filters menu; thresholds don't count)"
+  fr: "(source : filtres de scikit-image et menu Filters de Fiji ; les seuillages ne comptent pas)"
+  de: "(Quelle: scikit-image-Filter und Fijis Filters-Menü; Schwellenwerte zählen nicht)"
+time_limit_s: 45
+multi: true
+seconds_per_answer: 5
+answers:
+  # --- Tier 1: the filters everyone uses ---
+  - canonical: "Gaussian"
+    aliases: ["Gaussian blur", "Gaussian filter", "Gaussian smoothing", "Gaussian blur 3D", "Gaussian kernel", "Gauss blur"]
+    tier: 1
+    names:
+      fr: ["Filtre gaussien", "Flou gaussien", "Gaussien", "Lissage gaussien"]
+      de: ["Gauß-Filter", "Gaußscher Weichzeichner", "Gauß-Weichzeichner", "Gauß"]
+  - canonical: "Median"
+    aliases: ["Median filter", "Median blur", "Median 3D", "Local median"]
+    tier: 1
+    names:
+      fr: ["Filtre médian", "Médian"]
+      de: ["Medianfilter"]
+  - canonical: "Mean"
+    aliases: ["Mean filter", "Mean 3D", "Box filter", "Box blur", "Average filter", "Averaging filter", "Moving average", "Uniform filter", "Local mean", "Average"]
+    tier: 1
+    names:
+      fr: ["Filtre moyenneur", "Moyenne", "Filtre moyen", "Moyenne locale"]
+      de: ["Mittelwertfilter", "Mittelwert", "Boxfilter"]
+  - canonical: "Minimum"
+    aliases: ["Min", "Min filter", "Minimum filter", "Minimum 3D", "Local minimum", "Erosion", "Grayscale erosion", "Greyscale erosion", "Erode"]
+    tier: 1
+    names:
+      fr: ["Filtre minimum", "Érosion", "Érosion en niveaux de gris"]
+      de: ["Minimumfilter"]
+    note:
+      en: "Fiji's Minimum is a grayscale erosion, so erosion counts here."
+      fr: "Le Minimum de Fiji est une érosion en niveaux de gris : l'érosion compte ici."
+      de: "Fijis Minimum ist eine Grauwert-Erosion, deshalb zählt Erosion hier."
+  - canonical: "Maximum"
+    aliases: ["Max", "Max filter", "Maximum filter", "Maximum 3D", "Local maximum", "Dilation", "Grayscale dilation", "Greyscale dilation", "Dilate"]
+    tier: 1
+    names:
+      fr: ["Filtre maximum", "Dilatation", "Dilatation en niveaux de gris"]
+      de: ["Maximumfilter"]
+    note:
+      en: "Fiji's Maximum is a grayscale dilation, so dilation counts here."
+      fr: "Le Maximum de Fiji est une dilatation en niveaux de gris : la dilatation compte ici."
+      de: "Fijis Maximum ist eine Grauwert-Dilatation, deshalb zählt Dilatation hier."
+  # --- Tier 2: solid working knowledge ---
+  - canonical: "Sobel"
+    aliases: ["Sobel filter", "Sobel operator", "Sobel edge", "Sobel h", "Sobel v"]
+    tier: 2
+    names:
+      de: ["Sobel-Operator", "Sobel-Filter"]
+  - canonical: "Prewitt"
+    aliases: ["Prewitt filter", "Prewitt operator", "Prewitt h", "Prewitt v"]
+    tier: 2
+  - canonical: "Roberts"
+    aliases: ["Roberts cross", "Robert's cross", "Roberts operator", "Roberts filter", "Roberts pos diag", "Roberts neg diag"]
+    tier: 2
+    names:
+      fr: ["Croix de Roberts", "Opérateur de Roberts"]
+      de: ["Roberts-Operator", "Roberts-Kreuz"]
+  - canonical: "Laplace"
+    aliases: ["Laplacian", "Laplace filter", "Laplace operator", "Laplacian filter", "LoG", "Laplacian of Gaussian", "LoG filter", "Gaussian Laplace", "Mexican hat"]
+    tier: 2
+    names:
+      fr: ["Laplacien", "Filtre laplacien", "Laplacien de gaussienne", "Chapeau mexicain"]
+      de: ["Laplace-Filter", "Laplace-Operator", "Mexikanerhut"]
+    note:
+      en: "scikit-image's laplace; LoG (a Gaussian, then a Laplace) counts with it."
+      fr: "Le laplace de scikit-image ; le LoG (une gaussienne, puis un laplacien) compte avec lui."
+      de: "scikit-images laplace; LoG (erst Gauß, dann Laplace) zählt mit."
+  - canonical: "Difference of Gaussians"
+    aliases: ["DoG", "DoG filter", "Difference of Gaussian", "Gaussian difference"]
+    tier: 2
+    names:
+      fr: ["Différence de gaussiennes"]
+      de: ["Differenz von Gauß-Filtern", "Differenz von Gaußfunktionen"]
+  - canonical: "Unsharp mask"
+    aliases: ["Unsharp masking", "Unsharp", "USM", "Unsharp filter"]
+    tier: 2
+    names:
+      fr: ["Masque flou", "Masque de flou", "Accentuation"]
+      de: ["Unscharf maskieren", "Unscharfmaskierung", "Unscharfe Maske"]
+  - canonical: "Top-hat"
+    aliases: ["Top hat", "Tophat", "Top-hat filter", "White top-hat", "Black top-hat", "Bottom-hat", "Top-hat transform"]
+    tier: 2
+    names:
+      fr: ["Chapeau haut-de-forme"]
+      de: ["Zylinderhut", "Top-Hat-Transformation"]
+  - canonical: "Variance"
+    aliases: ["Variance filter", "Local variance", "Variance 3D", "Var filter"]
+    tier: 2
+    names:
+      fr: ["Filtre de variance", "Variance locale"]
+      de: ["Varianzfilter", "Varianz", "Lokale Varianz"]
+  - canonical: "Convolution"
+    aliases: ["Convolve", "Convolution filter", "Custom kernel", "Kernel convolution", "Correlation", "Cross-correlation", "Correlate", "Correlate sparse", "Sparse correlation", "LPI filter", "Linear position-invariant filter"]
+    tier: 2
+    names:
+      fr: ["Corrélation", "Produit de convolution"]
+      de: ["Faltung", "Faltungsfilter", "Korrelation", "Kreuzkorrelation"]
+    note:
+      en: "Fiji's Convolve or scikit-image's correlate_sparse: any kernel you type in."
+      fr: "Convolve de Fiji ou correlate_sparse de scikit-image : n'importe quel noyau saisi à la main."
+      de: "Fijis Convolve oder scikit-images correlate_sparse: ein beliebiger, selbst eingegebener Kernel."
+  - canonical: "Bilateral"
+    aliases: ["Bilateral filter", "Mean bilateral", "Bilateral mean", "Sum bilateral"]
+    tier: 2
+    names:
+      fr: ["Filtre bilatéral", "Bilatéral"]
+      de: ["Bilateralfilter", "Bilateraler Filter"]
+    note:
+      en: "Counts through scikit-image's rank.mean_bilateral (Fiji's Bilateral Filter sits under Plugins)."
+      fr: "Compte grâce à rank.mean_bilateral de scikit-image (le Bilateral Filter de Fiji est dans Plugins)."
+      de: "Zählt über scikit-images rank.mean_bilateral (Fijis Bilateral Filter steht unter Plugins)."
+  - canonical: "Wiener"
+    aliases: ["Wiener filter", "Wiener deconvolution"]
+    tier: 2
+    names:
+      fr: ["Filtre de Wiener"]
+      de: ["Wiener-Filter"]
+  # --- Tier 3: specialist filters and the rest of the rank module ---
+  - canonical: "Scharr"
+    aliases: ["Scharr filter", "Scharr operator", "Scharr h", "Scharr v"]
+    tier: 3
+  - canonical: "Farid"
+    aliases: ["Farid filter", "Farid h", "Farid v", "Farid-Simoncelli"]
+    tier: 3
+    note:
+      en: "Farid and Simoncelli's derivative filters, a more rotation-invariant cousin of Sobel."
+      fr: "Les filtres dérivatifs de Farid et Simoncelli, un cousin de Sobel moins sensible à la rotation."
+      de: "Die Ableitungsfilter von Farid und Simoncelli, ein rotationsinvarianterer Verwandter von Sobel."
+  - canonical: "Frangi"
+    aliases: ["Frangi vesselness", "Frangi filter", "Vesselness"]
+    tier: 3
+    note:
+      en: "Hessian eigenvalues turned into a vesselness score (Frangi 1998)."
+      fr: "Les valeurs propres de la hessienne converties en score de vascularité (Frangi 1998)."
+      de: "Eigenwerte der Hesse-Matrix, umgerechnet in einen Vesselness-Score (Frangi 1998)."
+  - canonical: "Sato"
+    aliases: ["Sato filter", "Sato tubeness", "Tubeness"]
+    tier: 3
+    note:
+      en: "A Hessian-based tubeness filter for curvilinear structures (Sato 1998)."
+      fr: "Un filtre de tubularité fondé sur la hessienne, pour les structures curvilignes (Sato 1998)."
+      de: "Ein Hesse-basierter Tubeness-Filter für kurvilineare Strukturen (Sato 1998)."
+  - canonical: "Meijering"
+    aliases: ["Meijering filter", "Meijering neuriteness", "Neuriteness"]
+    tier: 3
+    note:
+      en: "A Hessian-based neuriteness filter, built for tracing neurites (Meijering 2004)."
+      fr: "Un filtre de « neuriteness » fondé sur la hessienne, conçu pour tracer les neurites (Meijering 2004)."
+      de: "Ein Hesse-basierter Neuriteness-Filter, entwickelt zum Verfolgen von Neuriten (Meijering 2004)."
+  - canonical: "Hessian"
+    aliases: ["Hessian filter", "Hybrid Hessian", "Hybrid Hessian filter", "Hessian of Gaussian"]
+    tier: 3
+    names:
+      fr: ["Hessienne", "Filtre hessien"]
+      de: ["Hesse-Filter", "Hesse-Matrix"]
+  - canonical: "Gabor"
+    aliases: ["Gabor filter", "Gabor kernel", "Gabor wavelet"]
+    tier: 3
+    names:
+      fr: ["Filtre de Gabor"]
+      de: ["Gabor-Filter"]
+  - canonical: "Butterworth"
+    aliases: ["Butterworth filter"]
+    tier: 3
+    names:
+      fr: ["Filtre de Butterworth"]
+      de: ["Butterworth-Filter"]
+    note:
+      en: "A low- or high-pass filter applied in Fourier space, with a smooth cut-off."
+      fr: "Un filtre passe-bas ou passe-haut appliqué dans l'espace de Fourier, avec une coupure douce."
+      de: "Ein Tief- oder Hochpass im Fourier-Raum mit weichem Übergang."
+  - canonical: "Kuwahara"
+    aliases: ["Kuwahara filter"]
+    tier: 3
+    names:
+      fr: ["Filtre de Kuwahara"]
+      de: ["Kuwahara-Filter"]
+    note:
+      en: "Edge-preserving smoothing: each pixel takes the mean of its least variable neighbouring quadrant."
+      fr: "Un lissage qui préserve les bords : chaque pixel prend la moyenne du quadrant voisin le moins variable."
+      de: "Kantenerhaltende Glättung: Jedes Pixel erhält den Mittelwert des am wenigsten variablen Nachbarquadranten."
+  - canonical: "Linear Kuwahara"
+    aliases: ["Kuwahara linear", "Linear Kuwahara filter"]
+    tier: 3
+    names:
+      fr: ["Kuwahara linéaire"]
+      de: ["Linearer Kuwahara"]
+  - canonical: "Entropy"
+    aliases: ["Entropy filter", "Local entropy"]
+    tier: 3
+    names:
+      fr: ["Entropie", "Entropie locale"]
+      de: ["Lokale Entropie", "Entropiefilter"]
+  - canonical: "Percentile"
+    aliases: ["Percentile filter", "Local percentile", "Rank percentile"]
+    tier: 3
+    names:
+      fr: ["Centile", "Filtre centile", "Filtre percentile"]
+      de: ["Perzentil", "Perzentilfilter"]
+  - canonical: "Mode filter"
+    aliases: ["Mode", "Modal", "Modal filter", "Majority", "Majority filter", "Local mode"]
+    tier: 3
+    names:
+      fr: ["Filtre modal", "Filtre majoritaire", "Majorité"]
+      de: ["Modalwertfilter", "Modus", "Mehrheitsfilter"]
+  - canonical: "Geometric mean"
+    aliases: ["Geometric mean filter", "Local geometric mean"]
+    tier: 3
+    names:
+      fr: ["Moyenne géométrique"]
+      de: ["Geometrisches Mittel", "Geometrischer Mittelwert"]
+  - canonical: "Morphological gradient"
+    aliases: ["Local gradient", "Rank gradient", "Gradient percentile"]
+    tier: 3
+    names:
+      fr: ["Gradient morphologique"]
+      de: ["Morphologischer Gradient"]
+    note:
+      en: "Local maximum minus local minimum (scikit-image's rank.gradient)."
+      fr: "Maximum local moins minimum local (rank.gradient de scikit-image)."
+      de: "Lokales Maximum minus lokales Minimum (scikit-images rank.gradient)."
+  - canonical: "Autolevel"
+    aliases: ["Auto level", "Autolevels", "Local autolevel", "Autolevel percentile"]
+    tier: 3
+    note:
+      en: "Stretches each neighbourhood's grey levels to the full range."
+      fr: "Étire les niveaux de gris de chaque voisinage sur toute la gamme."
+      de: "Streckt die Grauwerte jeder Nachbarschaft auf den vollen Bereich."
+  - canonical: "Enhance contrast"
+    aliases: ["Contrast enhancement", "Morphological contrast enhancement", "Enhance contrast percentile"]
+    tier: 3
+    names:
+      fr: ["Rehaussement du contraste", "Amélioration du contraste"]
+      de: ["Kontrastverstärkung", "Kontrastverbesserung"]
+    note:
+      en: "scikit-image's rank.enhance_contrast: each pixel moves to its local minimum or maximum, whichever is closer."
+      fr: "rank.enhance_contrast de scikit-image : chaque pixel prend son minimum ou son maximum local, le plus proche des deux."
+      de: "scikit-images rank.enhance_contrast: Jedes Pixel springt auf sein lokales Minimum oder Maximum, je nachdem, was näher liegt."
+  - canonical: "Local histogram equalization"
+    aliases: ["Local histogram equalisation", "Local equalization", "Local equalisation", "Adaptive histogram equalization", "Adaptive histogram equalisation", "AHE", "Rank equalize", "Rank equalise"]
+    tier: 3
+    names:
+      fr: ["Égalisation locale d'histogramme", "Égalisation locale", "Égalisation adaptative d'histogramme"]
+      de: ["Lokaler Histogrammausgleich", "Lokale Histogrammequalisierung", "Adaptiver Histogrammausgleich"]
+    note:
+      en: "The rank filters' local version (rank.equalize), one histogram per neighbourhood."
+      fr: "La version locale des filtres de rang (rank.equalize), un histogramme par voisinage."
+      de: "Die lokale Version der Rangfilter (rank.equalize), ein Histogramm pro Nachbarschaft."
+  - canonical: "Subtract local mean"
+    aliases: ["Subtract mean", "Mean subtraction", "Local mean subtraction", "Subtract mean percentile"]
+    tier: 3
+    names:
+      fr: ["Soustraction de la moyenne locale", "Soustraction de la moyenne"]
+      de: ["Subtraktion des lokalen Mittelwerts", "Mittelwertsubtraktion"]
+  - canonical: "Local sum"
+    aliases: ["Sum", "Sum filter", "Sum percentile"]
+    tier: 3
+    names:
+      fr: ["Somme locale", "Somme"]
+      de: ["Lokale Summe", "Summe", "Summenfilter"]
+  - canonical: "Inverse filter"
+    aliases: ["Inverse filtering", "Filter inverse"]
+    tier: 3
+    names:
+      fr: ["Filtre inverse"]
+      de: ["Inverses Filter", "Inversfilter"]
+    note:
+      en: "Undoes a known blur by dividing in Fourier space (scikit-image's filter_inverse)."
+      fr: "Annule un flou connu par division dans l'espace de Fourier (filter_inverse de scikit-image)."
+      de: "Macht eine bekannte Unschärfe durch Division im Fourier-Raum rückgängig (scikit-images filter_inverse)."
+wrong:
+  - text: "Otsu"
+    aliases: ["Otsu threshold", "Otsu's method", "Otsu thresholding", "Multi-Otsu", "Li", "Li threshold", "Yen", "Yen threshold", "Triangle", "Triangle threshold", "Isodata", "Niblack", "Sauvola", "Hysteresis", "Hysteresis threshold", "Hysteresis thresholding", "Threshold", "Thresholding", "Local threshold", "Adaptive threshold", "Adaptive thresholding", "Minimum threshold", "Mean threshold", "Huang", "Phansalkar", "Bernsen", "MaxEntropy", "Intermodes", "Binarization", "Binarisation"]
+    names:
+      fr: ["Seuillage", "Seuil", "Seuil d'Otsu", "Méthode d'Otsu", "Seuillage adaptatif"]
+      de: ["Schwellenwert", "Schwellwert", "Schwellenwertverfahren", "Otsu-Schwellenwert", "Binarisierung"]
+    note:
+      en: "A threshold, not a filter: thresholds don't count here."
+      fr: "Un seuillage, pas un filtre : les seuillages ne comptent pas ici."
+      de: "Ein Schwellenwertverfahren, kein Filter: Schwellenwerte zählen hier nicht."
+  - text: "Watershed"
+    aliases: ["Watershed segmentation", "Marker-controlled watershed"]
+    names:
+      fr: ["Ligne de partage des eaux", "LPE"]
+      de: ["Wasserscheide", "Wasserscheidentransformation"]
+    note:
+      en: "A segmentation algorithm, not a filter."
+      fr: "Un algorithme de segmentation, pas un filtre."
+      de: "Ein Segmentierungsalgorithmus, kein Filter."
+  - text: "FFT"
+    aliases: ["Fourier transform", "Fast Fourier transform", "Fourier", "Inverse FFT", "DFT", "Wavelet transform", "Hough transform"]
+    names:
+      fr: ["Transformée de Fourier", "Transformée en ondelettes"]
+      de: ["Fourier-Transformation", "Wavelet-Transformation"]
+    note:
+      en: "A transform, not a filter, though some filters work in Fourier space."
+      fr: "Une transformée, pas un filtre, même si certains filtres travaillent dans l'espace de Fourier."
+      de: "Eine Transformation, kein Filter, auch wenn manche Filter im Fourier-Raum arbeiten."
+  - text: "Canny"
+    aliases: ["Canny edge detector", "Canny edge detection", "Canny filter"]
+    note:
+      en: "An edge detector, but scikit-image files it under feature, and Fiji's Filters menu has none."
+      fr: "Un détecteur de contours, mais scikit-image le range dans feature, et le menu Filters de Fiji n'en a pas."
+      de: "Ein Kantendetektor, aber scikit-image führt ihn unter feature, und Fijis Filters-Menü hat keinen."
+  - text: "CLAHE"
+    aliases: ["Contrast limited adaptive histogram equalization", "Contrast-limited adaptive histogram equalisation", "Enhance local contrast", "Histogram equalization", "Histogram equalisation", "Equalize", "Equalise", "Equalize hist"]
+    names:
+      fr: ["Égalisation d'histogramme", "Égalisation"]
+      de: ["Histogrammausgleich", "Histogrammequalisierung", "Histogrammangleichung"]
+    note:
+      en: "In skimage.exposure (and Fiji's Process menu), not in the filter lists; the local rank version counts."
+      fr: "Dans skimage.exposure (et le menu Process de Fiji), pas dans les listes de filtres ; la version locale des filtres de rang compte."
+      de: "In skimage.exposure (und Fijis Process-Menü), nicht in den Filterlisten; die lokale Version der Rangfilter zählt."
+  - text: "Rolling ball"
+    aliases: ["Rolling-ball background subtraction", "Subtract background", "Background subtraction"]
+    names:
+      fr: ["Boule roulante", "Soustraction du fond"]
+      de: ["Hintergrundsubtraktion", "Rolling-Ball-Verfahren"]
+    note:
+      en: "Fiji's Process › Subtract Background, not the Filters menu."
+      fr: "Process › Subtract Background dans Fiji, pas le menu Filters."
+      de: "Fijis Process › Subtract Background, nicht das Filters-Menü."
+  - text: "Despeckle"
+    aliases: ["Remove outliers", "Remove NaNs"]
+    note:
+      en: "Fiji's Noise menu, not Filters (Despeckle is a 3×3 median)."
+      fr: "Le menu Noise de Fiji, pas Filters (Despeckle est un médian 3×3)."
+      de: "Fijis Noise-Menü, nicht Filters (Despeckle ist ein 3×3-Median)."
+  - text: "Blur"
+    aliases: ["Blurring", "Smoothing", "Smooth", "Smoothing filter", "Low-pass", "Low-pass filter", "High-pass", "High-pass filter", "Band-pass", "Band-pass filter", "FFT bandpass"]
+    names:
+      fr: ["Flou", "Lissage", "Passe-bas", "Passe-haut", "Passe-bande"]
+      de: ["Weichzeichner", "Weichzeichnen", "Glättung", "Tiefpass", "Hochpass"]
+    note:
+      en: "Too broad: name the filter (Gaussian, mean, Butterworth…)."
+      fr: "Trop large : nomme le filtre (gaussien, moyenneur, Butterworth…)."
+      de: "Zu allgemein: Nenne den Filter (Gauß, Mittelwert, Butterworth…)."
+  - text: "Edge detection"
+    aliases: ["Edge detector", "Edge filter", "Edges", "Edge", "Find edges"]
+    names:
+      fr: ["Détection de contours", "Contours"]
+      de: ["Kantendetektion", "Kantenerkennung", "Kantenfilter"]
+    note:
+      en: "Too broad: name the operator (Fiji's Find Edges is a Sobel)."
+      fr: "Trop large : nomme l'opérateur (le Find Edges de Fiji est un Sobel)."
+      de: "Zu allgemein: Nenne den Operator (Fijis Find Edges ist ein Sobel)."
+  - text: "Gradient"
+    aliases: ["Gradient filter", "Image gradient", "Gradient magnitude"]
+    names:
+      fr: ["Filtre gradient", "Gradient de l'image"]
+      de: ["Gradientenfilter", "Bildgradient"]
+    note:
+      en: "Too broad: name it (Sobel, morphological gradient…)."
+      fr: "Trop large : précise lequel (Sobel, gradient morphologique…)."
+      de: "Zu allgemein: Nenne ihn genauer (Sobel, morphologischer Gradient…)."
+  - text: "Rank filter"
+    aliases: ["Rank filters", "Rank", "Order-statistic filter", "Order statistic filter"]
+    names:
+      fr: ["Filtre de rang", "Filtres de rang"]
+      de: ["Rangfilter", "Rangordnungsfilter"]
+    note:
+      en: "Too broad: name one (median, minimum, percentile…)."
+      fr: "Trop large : nomme-en un (médian, minimum, centile…)."
+      de: "Zu allgemein: Nenne einen (Median, Minimum, Perzentil…)."
+  - text: "Ridge filter"
+    aliases: ["Ridge filters", "Ridge detection", "Ridge detector", "Tubular filter"]
+    names:
+      fr: ["Filtre de crête", "Détection de crêtes"]
+      de: ["Ridge-Filter", "Gratdetektion"]
+    note:
+      en: "Too broad: name one (Frangi, Sato, Meijering…)."
+      fr: "Trop large : nomme-en un (Frangi, Sato, Meijering…)."
+      de: "Zu allgemein: Nenne einen (Frangi, Sato, Meijering…)."
+  - text: "Sharpen"
+    aliases: ["Sharpening", "Sharpen filter"]
+    names:
+      fr: ["Netteté", "Renforcement de la netteté"]
+      de: ["Schärfen", "Scharfzeichnen", "Scharfzeichner"]
+    note:
+      en: "Too broad (Fiji's Sharpen is a fixed 3×3 kernel in the Process menu): name a filter."
+      fr: "Trop large (le Sharpen de Fiji est un noyau 3×3 fixe du menu Process) : nomme un filtre."
+      de: "Zu allgemein (Fijis Sharpen ist ein fester 3×3-Kernel im Process-Menü): Nenne einen Filter."
+  - text: "Opening"
+    aliases: ["Closing", "Morphological opening", "Morphological closing", "Skeletonize", "Skeletonization", "Skeletonisation", "Fill holes"]
+    names:
+      fr: ["Ouverture", "Fermeture", "Squelettisation"]
+      de: ["Öffnung", "Schließung", "Skelettierung"]
+    note:
+      en: "Morphology, not on the filter lists (minimum, maximum and top-hat are)."
+      fr: "De la morphologie, absente des listes de filtres (minimum, maximum et top-hat y sont)."
+      de: "Morphologie, nicht in den Filterlisten (Minimum, Maximum und Top-Hat schon)."
+  - text: "Denoising"
+    aliases: ["Denoise", "Non-local means", "NLM", "Total variation", "TV denoising", "Wavelet denoising", "BM3D", "ROF denoise", "Anisotropic diffusion", "Noise2Void", "Deconvolution", "Richardson-Lucy"]
+    names:
+      fr: ["Débruitage", "Moyennes non locales", "Déconvolution"]
+      de: ["Entrauschen", "Rauschunterdrückung", "Dekonvolution", "Entfaltung"]
+    note:
+      en: "Restoration methods (skimage.restoration, Fiji's Noise and Plugins menus), not on the filter lists."
+      fr: "Des méthodes de restauration (skimage.restoration, menus Noise et Plugins de Fiji), absentes des listes de filtres."
+      de: "Restaurierungsmethoden (skimage.restoration, Fijis Noise- und Plugins-Menü), nicht in den Filterlisten."
+reveal:
+  en: "Counted: the filter functions of scikit-image's filters module, including its rank filters, and the entries of Fiji's Process › Filters menu, one answer per filter (Gaussian = Gaussian Blur, Frangi = Frangi Vesselness, 2D and 3D versions once). Not counted: thresholds, segmentation, transforms, other morphology (opening, closing) and restoration methods filed elsewhere. Sobel, Prewitt, Scharr, Roberts and Farid approximate the image gradient; Frangi, Sato and Meijering read Hessian eigenvalues to enhance tubes such as vessels and neurites."
+  fr: "Comptés : les fonctions de filtrage du module filters de scikit-image, filtres de rang compris, et les entrées du menu Process › Filters de Fiji, une réponse par filtre (Gaussian = Gaussian Blur, Frangi = Frangi Vesselness, versions 2D et 3D une seule fois). Non comptés : seuillages, segmentation, transformées, autres opérations morphologiques (ouverture, fermeture) et méthodes de restauration rangées ailleurs. Sobel, Prewitt, Scharr, Roberts et Farid approchent le gradient de l'image ; Frangi, Sato et Meijering lisent les valeurs propres de la hessienne pour rehausser les structures tubulaires comme les vaisseaux et les neurites."
+  de: "Gezählt: die Filterfunktionen des filters-Moduls von scikit-image einschließlich der Rangfilter und die Einträge in Fijis Menü Process › Filters, eine Antwort pro Filter (Gaussian = Gaussian Blur, Frangi = Frangi Vesselness, 2D- und 3D-Versionen einmal). Nicht gezählt: Schwellenwertverfahren, Segmentierung, Transformationen, sonstige Morphologie (Öffnung, Schließung) und Restaurierungsmethoden, die anderswo stehen. Sobel, Prewitt, Scharr, Roberts und Farid nähern den Bildgradienten an; Frangi, Sato und Meijering nutzen Eigenwerte der Hesse-Matrix, um röhrenförmige Strukturen wie Gefäße und Neuriten hervorzuheben."
+sources:
+  - kind: website
+    label: "scikit-image 0.26.0 API reference: skimage.filters (function list, read 2026-12-13)"
+    url: "https://scikit-image.org/docs/stable/api/skimage.filters.html"
+  - kind: website
+    label: "scikit-image 0.26.0 API reference: skimage.filters.rank (function list, read 2026-12-13)"
+    url: "https://scikit-image.org/docs/stable/api/skimage.filters.rank.html"
+  - kind: website
+    label: "ImageJ source, IJ_Props.txt: the Process › Filters menu (filters01-filters18) and the Process › Noise menu"
+    url: "https://github.com/imagej/ImageJ/blob/master/IJ_Props.txt"
+  - kind: website
+    label: "ImageJ User Guide: Process menu (Filters, Noise, FFT, Subtract Background; Minimum and Maximum as grayscale erosion and dilation)"
+    url: "https://imagej.net/ij/docs/menus/process.html"
+  - kind: website
+    label: "ImageJ wiki: Frangi (ImageJ Op registered under Process › Filters › Frangi Vesselness)"
+    url: "https://imagej.net/plugins/frangi"
+  - kind: website
+    label: "ImageJ wiki: Kuwahara Filter (Process › Filters › Kuwahara Filter); Fiji's Linear_Kuwahara plugins.config registers Process › Filters › Linear Kuwahara"
+    url: "https://imagej.net/plugins/kuwahara-filter"
+  - kind: literature
+    label: "van der Walt et al. (2014) scikit-image: image processing in Python. PeerJ 2:e453"
+    url: "https://doi.org/10.7717/peerj.453"
+  - kind: literature
+    label: "Schindelin et al. (2012) Fiji: an open-source platform for biological-image analysis. Nat Methods 9:676-682"
+    url: "https://doi.org/10.1038/nmeth.2019"
+  - kind: literature
+    label: "Frangi et al. (1998) Multiscale vessel enhancement filtering. MICCAI 1998, LNCS 1496:130-137"
+    url: "https://doi.org/10.1007/BFb0056195"
+  - kind: literature
+    label: "Sato et al. (1998) Three-dimensional multi-scale line filter for segmentation and visualization of curvilinear structures in medical images. Med Image Anal 2:143-168"
+    url: "https://doi.org/10.1016/S1361-8415(98)80009-1"
+  - kind: literature
+    label: "Meijering et al. (2004) Design and validation of a tool for neurite tracing and analysis in fluorescence microscopy images. Cytometry A 58:167-176"
+    url: "https://doi.org/10.1002/cyto.a.20022"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New Expert "name as many" round (round-ideas G1, picked by the lead). Selection rule in the header comment; the
+    reveal gives it in short. 37 answers: 5 tier 1, 11 tier 2, 21 tier 3; 12 hint entries under `wrong`. Fiji's
+    Process › Filters menu, read from ImageJ's IJ_Props.txt plus Fiji's plugin menu files (2026-12-13): Convolve,
+    Gaussian Blur, Median, Mean, Minimum, Maximum, Unsharp Mask, Variance, Top Hat, their 3D versions, Show Circular
+    Masks (not a filter), Kuwahara Filter, Linear Kuwahara (fiji/Kuwahara_Filter and fiji/Linear_Kuwahara
+    plugins.config) and Frangi Vesselness (imagej-ops command). The ImgLib2 Gaussian Blur command is hidden in Fiji
+    ("no-legacy"), and Tubeness, Bilateral Filter and Anisotropic Diffusion 2D sit under Plugins, not Filters.
+    Tiers (recall in a 45 s sprint by spatial omics researchers, not image-processing specialists): tier 1 = the
+    smoothing and rank basics in Fiji's first block (Gaussian, median, mean, min, max); tier 2 = classic textbook
+    edge, band-pass and sharpening filters and the rest of Fiji's core block (Sobel, Prewitt, Roberts, Laplace/LoG,
+    DoG, unsharp mask, top-hat, variance, convolution) plus bilateral and Wiener; tier 3 = ridge and texture
+    filters (Frangi, Sato, Meijering, Hessian, Gabor), Butterworth, Scharr, Farid, Kuwahara and the less used rank
+    filters. Sobel could be tier 1; Roberts could be tier 3. Scoring: 45 s at 5 s per answer, par 9 tier-1
+    equivalents: the 5 tier-1 answers score 56%; adding 3 tier-2 answers reaches full points.
+    Decisions to confirm: (1) LoG and Mexican hat are aliases of Laplace: neither list has LoG as its own function
+    (it lives in scipy.ndimage and skimage.feature.blob_log), but leaving it out would penalise one of the most
+    common filters in spot detection; the alternative is a hint entry. (2) Erosion and dilation are aliases of
+    minimum and maximum, because ImageJ documents its Minimum and Maximum as grayscale erosion and dilation; opening,
+    closing and skeletonisation are hints. (3) Adaptive histogram equalisation (AHE) counts with the rank filters'
+    local equalize, but CLAHE (clip limit, in skimage.exposure and Fiji's Process › Enhance Local Contrast) is a hint;
+    plain "histogram equalization" also counts, for simplicity. (4) Rank-module entries that are filters in name only
+    are left out: pop (counts pixels), noise_filter, windowed_histogram, and the generic filter_forward /
+    LPIFilter2D machinery ("LPI filter" is an alias of convolution); window and rank_order are utilities. Local sum,
+    autolevel, enhance contrast and subtract local mean are included as tier 3 since they return a filtered image;
+    drop them if the list feels padded. (5) Linear Kuwahara is its own answer (its own menu entry). (6) Hints: Fiji's
+    Despeckle, Remove Outliers, Smooth, Sharpen and Find Edges sit in other Process submenus, so they are hints that
+    name the listed equivalent. (7) The scikit-image docs page read was version 0.26.0; re-check if a newer release
+    adds filters.
+    Fact-check 2026-12-13 applied: "Gradient" is no longer an alias of the morphological gradient but a hint (too
+    broad: Sobel, morphological gradient…); the equalisation answer is now "Local histogram equalization" (rank.equalize;
+    aliases local equalization, AHE, rank equalize), and global "histogram equalization" / "equalize" moved into the
+    CLAHE hint, since they live in skimage.exposure and Fiji's Enhance Contrast; this supersedes point (3) above. The
+    reveal now says "other morphology (opening, closing)"; Bilateral has a note (counts through rank.mean_bilateral);
+    new hints for "Rank filter" and "Ridge filter" (too broad: name one). Now 37 answers and 15 hint entries.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

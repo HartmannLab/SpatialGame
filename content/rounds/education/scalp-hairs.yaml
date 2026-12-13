@@ -1,0 +1,59 @@
+# Drafted by Claude (2026-12-13) for round 12: "guess the number" round (lead's idea D3).
+# Needs review by a group member before it ships.
+id: scalp-hairs
+mode: education
+type: estimate
+status: draft
+topics: [scale, skin]
+prompt:
+  en: "On the scalp of an adult with a full head of hair, how many hairs grow out of one square centimetre (a 1 cm by 1 cm square)?"
+  fr: "Sur le cuir chevelu d’un adulte qui a tous ses cheveux, combien de cheveux poussent sur un centimètre carré (un carré de 1 cm sur 1 cm) ?"
+  de: "Wie viele Haare wachsen auf der Kopfhaut eines Erwachsenen mit vollem Haar aus einem Quadratzentimeter (einem Quadrat von 1 cm mal 1 cm)?"
+answer: 200
+full_range: [130, 260]
+unit: { en: "hairs", fr: "cheveux", de: "Haare" }
+tolerance: 1.5
+explain:
+  en: "Studies that count scalp hairs find about 130 to 260 per square centimetre, depending on the person, their age, the spot on the head and the way of counting."
+  fr: "Les études qui comptent les cheveux trouvent environ 130 à 260 cheveux par centimètre carré, selon la personne, son âge, l’endroit du cuir chevelu et la méthode de comptage."
+  de: "Studien, die Haare auf der Kopfhaut zählen, finden etwa 130 bis 260 pro Quadratzentimeter, je nach Person, Alter, Stelle am Kopf und Zählmethode."
+reveal:
+  - speaker: noly
+    text:
+      en: "About 200 hairs in a square smaller than a stamp! Earthlings are much fluffier than they look from orbit."
+      fr: "Environ 200 cheveux dans un carré plus petit qu’un timbre ! Les Terriens sont bien plus touffus qu’ils n’en ont l’air depuis l’orbite."
+      de: "Etwa 200 Haare auf einem Quadrat, kleiner als eine Briefmarke! Erdlinge sind viel flauschiger, als sie aus dem Orbit aussehen."
+  - speaker: lumma
+    text:
+      en: "Each hair grows from its own tiny pocket in the skin (a hair follicle). Doctors count hairs on close-up photos (trichoscopy) or in a small skin sample (biopsy) to study hair loss."
+      fr: "Chaque cheveu pousse dans sa propre petite poche de la peau (un follicule pileux). Les médecins comptent les cheveux sur des photos en gros plan (trichoscopie) ou dans un petit échantillon de peau (biopsie) pour étudier la chute des cheveux."
+      de: "Jedes Haar wächst aus seiner eigenen kleinen Tasche in der Haut (einem Haarfollikel). Ärztinnen und Ärzte zählen Haare auf Nahaufnahmen (Trichoskopie) oder in einer kleinen Hautprobe (Biopsie), um Haarausfall zu untersuchen."
+sources:
+  - kind: literature
+    label: "Birnbaum MR et al. (2018) Evaluation of hair density in different ethnicities in a healthy American population using quantitative trichoscopic analysis. Skin Appendage Disord 4:304-307 (mean densities from 148 to 230 hairs/cm² across groups and scalp sites; about 0.33 hairs/cm² fewer per year of age)"
+    url: "https://doi.org/10.1159/000485522"
+  - kind: literature
+    label: "Leerunyakul K, Suchonwanit P (2020) Evaluation of hair density and hair diameter in the adult Thai population using quantitative trichoscopic analysis. Biomed Res Int 2020:2476890 (134-163 hairs/cm² by scalp site)"
+    url: "https://doi.org/10.1155/2020/2476890"
+  - kind: literature
+    label: "Hu D, Tu P, Yang S (2022) Comparison between trichoscopic and histopathological evaluations of hair parameters. Clin Cosmet Investig Dermatol 15:843-849 (occipital density 163/cm² by trichoscopy, 215/cm² in biopsies)"
+    url: "https://doi.org/10.2147/CCID.S365670"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    Round 12, from the lead's message on idea D3 ("how many hair you fit in 1 squared cm of skin"), as a
+    "guess the number" round. Made well defined: scalp, adult, full head of hair (no hair loss). Studies
+    report means of about 134 to 230 hairs/cm² by population, scalp site and method; biopsies count
+    more than close-up photos (trichoscopy). Answer 200; full points from 130 to 260 (lowest site mean
+    to the highest mean plus about one SD). Tolerance 1.5 powers of ten, tighter than the orange round
+    because the range is already wide and guesses cluster in the hundreds: 1,000 scores about 60 %, 20
+    about 46 %, 10,000 nothing. The stamp comparison: a small stamp is about 2 by 2.5 cm. The numbers in
+    the source labels for Leerunyakul (site means 154, 163, 134, 160), Hu (163 vs 215) and Birnbaum's
+    age slope come from the papers' full texts as quoted in search results; please confirm them in the
+    papers. Biopsy-based normal values may reach about 300/cm²; a guess of 300 still scores 96 %.
+    2026-12-13 fact-check: real terms in brackets in the reveal (trichoscopy, biopsy); French "cuir
+    chevelu" (not "crâne", the skull).
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

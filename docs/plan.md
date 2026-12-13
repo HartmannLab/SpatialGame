@@ -1,6 +1,6 @@
 # Game plan (living document)
 
-Status: **v0.7.1** (2026-12-12): at most 10 options per pick round, content fixes from the lead's review of v0.7.0. Planning rounds 1–11 are answered (see `decisions.md`). The APK runs on Android. Audience rules are in `content-guidelines.md`, translation rules in `translation-guide.md`. Items marked _TBD_ are listed under Open questions.
+Status: **v0.8.0** (2026-12-13): new "guess the number" round type and 19 new draft rounds from the lead's picks. Planning rounds 1–12 are answered (see `decisions.md`). The APK runs on Android. Audience rules are in `content-guidelines.md`, translation rules in `translation-guide.md`. Items marked _TBD_ are listed under Open questions.
 
 ## Pitch
 
@@ -25,6 +25,7 @@ These are settled; see `decisions.md`.
 | **Pick until you bust** | A grid of up to 10 text or image candidates. Tap valid ones one by one: tier 1 = 10 pts, tier 2 = 25, tier 3 = 50. **Stop** banks the points. A wrong pick ends the round and halves its points. | Education (main), Expert |
 | **Name it** | Single mode: type one answer before the timer ends. Multi mode: name as many as you can (e.g. 45 s); distinct answers add up towards a par score. Retries are allowed until time's up. The answer scores by tier, so obvious answers float. Only for closed answer sets. Matching is exact on canonical names and aliases after normalisation. One typo is forgiven only for answers of 8 characters or more. | Mostly Expert |
 | **Spot the region** | Tap on a tissue image or spatial map. Each distinct target found counts, up to the number of taps. Give up / Stop banks what was found. | Both |
+| **Guess the number** | Type an estimate of one well-defined quantity (a zoom factor, a count per area). Full points inside the sourced range, then linearly fewer per power of ten off (default: half at 10× off, nothing at 100× off). The reveal shows the answer and the guess on a log scale. | Education (so far) |
 
 Each round scores a fraction from 0 to 1 of its budget (100 points; "name as many" rounds 120). A session is 7 rounds. The share of all available points maps onto the 15-level scale ladder.
 
@@ -34,7 +35,7 @@ Later types: Order it, Higher/lower, Guess the gene from its pattern.
 
 - **Daily observation:** 7 rounds a day, the same for everyone, picked from the date and mode with no server. One attempt per day per mode, saved in the browser, ending in share text. Repeats across days are fine while the pool is small.
 - **Quick play:** 7 random rounds, replayable.
-- **Every session** holds one or two "name as many" rounds (when the pool allows).
+- **Every session** holds one or two "name as many" rounds (when the pool allows) and at most one "guess the number" round.
 - **Summary:** the zoom-in animation, the share text, then a recap of each round (found, missed, take-home message).
 
 ## Content
@@ -135,6 +136,7 @@ The data tool `tools/hpa_mito_round.py` (uv) regenerates the HPA mitochondrial-p
 1. **Timed rounds everywhere** (to test against the current untimed pick rounds): for example 10 s plus 5 s per answer, enough to read everything while keeping the pressure on. Try it in a playtest before deciding.
 2. **Event edition:** a clone of the repository for local events (open days, conferences) with a shared leaderboard on GitHub. A leaderboard stores nicknames and scores, so it goes against two hard constraints (no backend, no collected player data): the event clone would need its own rules, e.g. opt-in nicknames only.
 3. **Question platform:** scientists, including external ones, submit questions in several formulations. Once the lead approves a question, Claude adds its own best phrasing, the game shuffles the variants, and we compare them by how well players say they understood and by the share of correct answers. This needs player data, so it reopens the hard constraints (static, no backend, no data collection): it would need a backend or service, consent and a privacy statement, and possibly an ethics check if the results are published.
+4. **Images with uneven signal from the lab** (2026-12-13): the public images found for `image-fixes` show blur, glare, debris and a dark band, but no clear illumination gradient (bright centre, dark corners) and nothing from mass-based multiplexed imaging. The lead will share lab images with gradients for a future round or tile swap.
 
 ## Open questions
 

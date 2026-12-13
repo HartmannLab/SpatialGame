@@ -1,0 +1,253 @@
+# Drafted by Claude (2026-12-13). "Guess the tissue" B1 (docs/round-ideas.md): real Human Protein Atlas tissue
+# cores (CC BY 4.0), all from one antibody (GAPDH, HPA040067), so stain and scanner are the same on every tile.
+# Originals in data/raw/guess-tissue-small-intestine/ (gitignored, with crops.json); game copies are 1400 px
+# square crops downscaled to 400 px. Needs review by a group member before it ships.
+id: guess-tissue-small-intestine
+mode: education
+type: pick
+status: draft
+topics: [histology, organs]
+prompt:
+  en: "Real slices of human organs, stained brown and blue. Tap every slice of small intestine (part of the gut)!"
+  fr: "De vraies tranches d’organes humains, colorées en brun et bleu. Touche toutes les tranches d’intestin grêle !"
+  de: "Echte Scheiben menschlicher Organe, braun und blau gefärbt. Tippe auf jede Scheibe Dünndarm!"
+prompt_note:
+  en: "Tip: the inside of the small intestine is covered with tiny fingers (villi) that stick out into open space, lined by a neat row of cells dotted with pale, bubbly mucus cells (goblet cells). (Brown marks a protein, blue marks the nuclei; only the shapes matter here.)"
+  fr: "Astuce : l’intérieur de l’intestin grêle est couvert de minuscules doigts (villosités) qui dépassent dans un espace vide, bordés d’une rangée bien alignée de cellules, parsemée de cellules à mucus pâles pleines de bulles (cellules caliciformes). (Le brun marque une protéine, le bleu marque les noyaux ; ici, seules les formes comptent.)"
+  de: "Tipp: Das Innere des Dünndarms ist mit winzigen Fingern (Darmzotten) bedeckt, die in freien Raum ragen, ausgekleidet von einer ordentlichen Zellreihe mit blassen, blasigen Schleimzellen (Becherzellen). (Braun markiert ein Protein, Blau die Zellkerne; hier zählen nur die Formen.)"
+candidates:
+  # --- valid: small intestine (duodenum is its first part) ---
+  - id: si-a
+    image:
+      src: guess-tissue-small-intestine/si-a.jpg
+      alt:
+        en: "Micrograph, brown and blue stain: long, parallel finger shapes separated by white gaps, each edged with round pale bubbles."
+        fr: "Image au microscope, coloration brun et bleu : de longues formes en doigts parallèles séparées par des espaces blancs, chacune bordée de bulles pâles et rondes."
+        de: "Mikroskopaufnahme, braun-blau gefärbt: lange, parallele Fingerformen, getrennt durch weiße Spalten, jede mit runden blassen Bläschen gesäumt."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/small+intestine"
+      modified: true
+    valid: true
+    tier: 1
+    note:
+      en: "Small intestine: long villi side by side, full of pale goblet cells that keep the surface slippery."
+      fr: "Intestin grêle : de longues villosités côte à côte, pleines de cellules caliciformes pâles qui gardent la surface glissante."
+      de: "Dünndarm: lange Darmzotten nebeneinander, voller blasser Becherzellen, die die Oberfläche gleitfähig halten."
+  - id: si-b
+    image:
+      src: guess-tissue-small-intestine/si-b.jpg
+      alt:
+        en: "Micrograph, brown and blue stain: broad, leaf-like fingers floating in white space, each with a dotted core and a smooth edge of cells."
+        fr: "Image au microscope, coloration brun et bleu : de larges doigts en forme de feuille qui flottent dans l’espace blanc, chacun avec un cœur moucheté et un bord lisse de cellules."
+        de: "Mikroskopaufnahme, braun-blau gefärbt: breite, blattartige Finger, die im weißen Raum schweben, jeder mit gesprenkeltem Kern und glattem Zellrand."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/duodenum"
+      modified: true
+    valid: true
+    tier: 1
+    note:
+      en: "Small intestine: villi from its first part (duodenum), right after the stomach."
+      fr: "Intestin grêle : des villosités de sa première partie (duodénum), juste après l’estomac."
+      de: "Dünndarm: Zotten aus seinem ersten Abschnitt (Zwölffingerdarm), gleich nach dem Magen."
+  - id: si-c
+    image:
+      src: guess-tissue-small-intestine/si-c.jpg
+      alt:
+        en: "Micrograph, brown and blue stain: tall fingers at the top and round islands below, all edged with pale bubbles and filled with brown."
+        fr: "Image au microscope, coloration brun et bleu : de hauts doigts en haut et des îlots ronds en dessous, tous bordés de bulles pâles et remplis de brun."
+        de: "Mikroskopaufnahme, braun-blau gefärbt: hohe Finger oben und runde Inseln darunter, alle mit blassen Bläschen gesäumt und braun gefüllt."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/small+intestine"
+      modified: true
+    valid: true
+    tier: 2
+    note:
+      en: "Small intestine: some villi are cut lengthwise (fingers), others across, so they look like round islands."
+      fr: "Intestin grêle : certaines villosités sont coupées dans la longueur (des doigts), d’autres en travers, alors elles ressemblent à des îlots ronds."
+      de: "Dünndarm: Manche Zotten sind längs geschnitten (Finger), andere quer, deshalb sehen sie wie runde Inseln aus."
+  - id: si-d
+    image:
+      src: guess-tissue-small-intestine/si-d.jpg
+      alt:
+        en: "Micrograph, brown and blue stain: short fingers at the left edge with brown patches, crowded rings of cells in the middle, and pale loose tissue at the top right."
+        fr: "Image au microscope, coloration brun et bleu : de courts doigts sur le bord gauche avec des taches brunes, des anneaux de cellules serrés au milieu, et un tissu pâle et lâche en haut à droite."
+        de: "Mikroskopaufnahme, braun-blau gefärbt: kurze Finger am linken Rand mit braunen Flecken, gedrängte Zellringe in der Mitte und blasses, lockeres Gewebe oben rechts."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/small+intestine"
+      modified: true
+    valid: true
+    tier: 3
+    note:
+      en: "Small intestine too: short villi at the edge, and below them the glands at their base (crypts), where new gut cells are born."
+      fr: "De l’intestin grêle aussi : de courtes villosités au bord, et en dessous les glandes à leur base (cryptes), où naissent les nouvelles cellules de l’intestin."
+      de: "Auch Dünndarm: kurze Zotten am Rand und darunter die Drüsen an ihrem Grund (Krypten), wo neue Darmzellen entstehen."
+  # --- decoys: kidney, skeletal muscle, heart muscle ---
+  - id: kidney-a
+    image:
+      src: guess-tissue-small-intestine/kidney-a.jpg
+      alt:
+        en: "Micrograph, brown and blue stain: a packed field of small brown tubes cut in all directions, with a round blue ball of cells in the middle."
+        fr: "Image au microscope, coloration brun et bleu : un champ serré de petits tubes bruns coupés dans tous les sens, avec une boule ronde et bleue de cellules au milieu."
+        de: "Mikroskopaufnahme, braun-blau gefärbt: ein dichtes Feld kleiner brauner Röhren, in alle Richtungen geschnitten, mit einer runden blauen Zellkugel in der Mitte."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/kidney"
+      modified: true
+    valid: false
+    note:
+      en: "Kidney: little balls of blood vessels that filter the blood (glomeruli), surrounded by tiny tubes (tubules) that turn the filtrate into urine."
+      fr: "Rein : de petites pelotes de vaisseaux sanguins qui filtrent le sang (glomérules), entourées de minuscules tubes (tubules) qui transforment le filtrat en urine."
+      de: "Niere: kleine Knäuel aus Blutgefäßen, die das Blut filtern (Glomeruli), umgeben von winzigen Röhrchen (Tubuli), die das Filtrat zu Urin machen."
+  - id: kidney-b
+    image:
+      src: guess-tissue-small-intestine/kidney-b.jpg
+      alt:
+        en: "Micrograph, brown and blue stain: many thin parallel tubes running top to bottom, packed tightly side by side with almost no gaps."
+        fr: "Image au microscope, coloration brun et bleu : de nombreux tubes fins et parallèles qui vont de haut en bas, serrés côte à côte presque sans espace."
+        de: "Mikroskopaufnahme, braun-blau gefärbt: viele dünne, parallele Röhren von oben nach unten, dicht an dicht, fast ohne Lücken."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/kidney"
+      modified: true
+    valid: false
+    note:
+      en: "Kidney: kidney tubules cut lengthwise. They are hollow tubes packed tightly together, not fingers sticking out into open space."
+      fr: "Rein : des tubules rénaux coupés dans la longueur. Ce sont des tubes creux serrés les uns contre les autres, pas des doigts qui dépassent dans un espace vide."
+      de: "Niere: längs geschnittene Nierenkanälchen. Es sind hohle Röhren, dicht aneinandergepackt, keine Finger, die in freien Raum ragen."
+  - id: muscle-a
+    image:
+      src: guess-tissue-small-intestine/muscle-a.jpg
+      alt:
+        en: "Micrograph, brown and blue stain: large pale polygons of similar size fitted together like paving stones, crossed by a blue band."
+        fr: "Image au microscope, coloration brun et bleu : de grands polygones pâles de taille semblable, assemblés comme des pavés, traversés par une bande bleue."
+        de: "Mikroskopaufnahme, braun-blau gefärbt: große blasse Vielecke ähnlicher Größe, wie Pflastersteine aneinandergefügt, von einem blauen Band durchzogen."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/skeletal+muscle"
+      modified: true
+    valid: false
+    note:
+      en: "Muscle that moves the skeleton (skeletal muscle), like your arm and leg muscles. Its thick fibres are cut across like a bundle of cables."
+      fr: "Muscle qui fait bouger le squelette (muscle squelettique), comme ceux de tes bras et de tes jambes. Ses grosses fibres sont coupées en travers comme un faisceau de câbles."
+      de: "Muskel, der das Skelett bewegt (Skelettmuskel), wie deine Arm- und Beinmuskeln. Seine dicken Fasern sind quer geschnitten wie ein Kabelbündel."
+  - id: muscle-b
+    image:
+      src: guess-tissue-small-intestine/muscle-b.jpg
+      alt:
+        en: "Micrograph, brown and blue stain: long, thick brown ribbons lying side by side across the whole tile, with a few cracks between them."
+        fr: "Image au microscope, coloration brun et bleu : de longs et épais rubans bruns couchés côte à côte sur toute l’image, avec quelques fentes entre eux."
+        de: "Mikroskopaufnahme, braun-blau gefärbt: lange, dicke braune Bänder, die nebeneinander über das ganze Bild liegen, mit ein paar Rissen dazwischen."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/skeletal+muscle"
+      modified: true
+    valid: false
+    note:
+      en: "Skeletal muscle cut lengthwise: each ribbon is one long muscle fibre, a giant cell with many nuclei."
+      fr: "Muscle squelettique coupé dans la longueur : chaque ruban est une longue fibre musculaire, une cellule géante avec de nombreux noyaux."
+      de: "Längs geschnittener Skelettmuskel: Jedes Band ist eine lange Muskelfaser, eine Riesenzelle mit vielen Zellkernen."
+  - id: heart-a
+    image:
+      src: guess-tissue-small-intestine/heart-a.jpg
+      alt:
+        en: "Micrograph, brown and blue stain: an even, light-brown field of thin streaks all running the same slanted way, with small white slits."
+        fr: "Image au microscope, coloration brun et bleu : un champ régulier brun clair de fines stries qui vont toutes dans la même direction en biais, avec de petites fentes blanches."
+        de: "Mikroskopaufnahme, braun-blau gefärbt: ein gleichmäßiges hellbraunes Feld aus feinen Streifen, die alle schräg in dieselbe Richtung laufen, mit kleinen weißen Schlitzen."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/heart+muscle"
+      modified: true
+    valid: false
+    note:
+      en: "Heart muscle (cardiac muscle): shorter, branching fibres that work together to make every heartbeat."
+      fr: "Muscle du cœur (muscle cardiaque) : des fibres plus courtes et ramifiées qui travaillent ensemble à chaque battement."
+      de: "Herzmuskel: kürzere, verzweigte Fasern, die bei jedem Herzschlag zusammenarbeiten."
+  - id: heart-b
+    image:
+      src: guess-tissue-small-intestine/heart-b.jpg
+      alt:
+        en: "Micrograph, brown and blue stain: a dense field of fine pinkish-brown streaks running in one direction, dotted with dark nuclei, and a small pale patch at the top left."
+        fr: "Image au microscope, coloration brun et bleu : un champ dense de fines stries brun rosé orientées dans une direction, parsemé de noyaux sombres, avec une petite zone pâle en haut à gauche."
+        de: "Mikroskopaufnahme, braun-blau gefärbt: ein dichtes Feld feiner rosabrauner Streifen in einer Richtung, mit dunklen Zellkernen, und ein kleiner heller Fleck oben links."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/heart+muscle"
+      modified: true
+    valid: false
+    note:
+      en: "Heart muscle again: a solid block of fibres with no open space and no fingers."
+      fr: "Encore du muscle cardiaque : un bloc plein de fibres, sans espace vide ni doigts."
+      de: "Wieder Herzmuskel: ein dichter Block aus Fasern, ohne freien Raum und ohne Finger."
+reveal:
+  - speaker: noly
+    text:
+      en: "The small intestine is covered with millions of tiny fingers. Together they make a huge surface to soak up food!"
+      fr: "L’intestin grêle est couvert de millions de minuscules doigts. Ensemble, ils forment une immense surface pour absorber la nourriture !"
+      de: "Der Dünndarm ist mit Millionen winziger Finger bedeckt. Zusammen bilden sie eine riesige Fläche, um Nahrung aufzunehmen!"
+  - speaker: lumma
+    text:
+      en: "Kidney tubes and muscle fibres look stripy too, but they are packed tight. In coeliac disease, gluten makes the immune system damage the villi, so food is soaked up less well."
+      fr: "Les tubes du rein et les fibres des muscles aussi font des rayures, mais ils sont serrés. Dans la maladie cœliaque, le gluten pousse le système immunitaire à abîmer les villosités, alors la nourriture est moins bien absorbée."
+      de: "Nierenröhrchen und Muskelfasern sehen auch streifig aus, liegen aber dicht gepackt. Bei Zöliakie bringt Gluten das Immunsystem dazu, die Darmzotten zu schädigen, deshalb wird Nahrung schlechter aufgenommen."
+sources:
+  - kind: website
+    label: "Human Protein Atlas, licence and citation guidelines (CC BY 4.0; image credit: Human Protein Atlas)"
+    url: "https://www.proteinatlas.org/about/licence"
+  - kind: literature
+    label: "Uhlén M et al. (2015) Tissue-based map of the human proteome. Science 347:1260419"
+    url: "https://doi.org/10.1126/science.1260419"
+  - kind: database
+    label: "Human Protein Atlas v26: GAPDH (ENSG00000111640), antibody HPA040067, normal small intestine and duodenum"
+    url: "https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/small+intestine"
+    note: "Organ from HPA metadata (tissue name and SNOMED code). si-a: https://images.proteinatlas.org/40067/100847_A_6_2.jpg ('Small intestine'), crop x 400-1800, y 500-1900. si-c: 100847_A_4_2.jpg ('Small intestine'), crop x 600-2000, y 400-1800. si-d: 100847_A_5_2.jpg ('Small intestine'), crop x 300-1700, y 900-2300. si-b: 100847_A_7_2.jpg ('Duodenum', https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/duodenum), crop x 1000-2400, y 700-2100. Originals 3000x3000 px; crops downscaled to 400 px."
+  - kind: database
+    label: "Human Protein Atlas v26: GAPDH, antibody HPA040067, normal kidney"
+    url: "https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/kidney"
+    note: "kidney-a: 100847_A_8_5.jpg, crop x 300-1700, y 500-1900. kidney-b: 100847_A_9_5.jpg, crop x 1200-2600, y 600-2000."
+  - kind: database
+    label: "Human Protein Atlas v26: GAPDH, antibody HPA040067, normal skeletal muscle and heart muscle"
+    url: "https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/skeletal+muscle"
+    note: "muscle-a: 100847_B_3_6.jpg, crop x 1200-2600, y 600-2000. muscle-b: 100847_B_1_6.jpg, crop x 700-2100, y 800-2200. heart-a: 100847_B_4_6.jpg, crop x 800-2200, y 900-2300; heart-b: 100847_B_6_6.jpg, crop x 700-2100, y 900-2300 (https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/heart+muscle)."
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e (2022), 23.5 The small and large intestines (duodenum, villi, goblet cells, intestinal glands/crypts)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-5-the-small-and-large-intestines"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e (2022), 25.4 Microscopic anatomy of the kidney (glomeruli, tubules)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-4-microscopic-anatomy-of-the-kidney"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e (2022), 10.2 Skeletal muscle (multinucleated fibres) and 10.7 Cardiac muscle tissue (branched cells)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/10-7-cardiac-muscle-tissue"
+  - kind: website
+    label: "NIDDK, Definition and facts for celiac disease (immune reaction to gluten damages the villi)"
+    url: "https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/definition-facts"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    "Guess the tissue" B1, second round. Four tissue types: small intestine (4 valid tiles; one is duodenum, the
+    first part of the small intestine), kidney, skeletal muscle and heart muscle (2 decoys each; player A will
+    read the last two as "muscle"). The decoy tissues differ from guess-tissue-lung (fat, skin, liver) so the two
+    rounds don't repeat. Ground truth is the organ in the HPA metadata of each image (tissue name and SNOMED
+    code from the GAPDH v26 XML, checked 2026-12-13); every image is listed on the HPA v26 tissue page given as
+    its source_url. One antibody (GAPDH, HPA040067, image series 100847) for all tiles, so stain, scanner and
+    magnification match; all tiles are 1400 px crops of 3000 px TMA core images, downscaled to 400 px. The
+    expert round tissue-lineup uses the same antibody but none of the same cores. Tiers by how typical the view
+    is: si-a (long villi side by side) and si-b (leaf-like duodenal villi in open space) tier 1 with the tip;
+    si-c (villi partly cut across into round islands) tier 2; si-d (short villi at the edge, crypts and some
+    submucosa, brown patches in the lumen) tier 3. Decoys: muscle and heart are solid fibre blocks (player A);
+    kidney-b, parallel tubules cut lengthwise, is the plausible look-alike that player B rules out with the tip
+    (villi stick out into open space; tubules are packed tight); kidney-a has a glomerulus. Check: (1) si-d is
+    still recognisable at phone size, or swap it for a cleaner crop; (2) whether "small intestine (part of the gut)" in the
+    prompt is clear enough in FR/DE, which name the organ without the gloss; (3) the brown patches in si-d are
+    gut contents or mucus stained by the antibody: the alt text only calls them brown patches. Disease link:
+    coeliac disease (NIDDK). About 450 KB for the round (GAPDH tiles are busier and compress less).
+    2026-12-13 fact-check: prompt gloss "(gut)" became "(part of the gut)" (gut is broader); muscle-a note
+    now reads "muscle that moves the skeleton (skeletal muscle)"; the tip names goblet cells (FR cellules
+    caliciformes, DE Becherzellen), so the si-a note uses the plain term without a second bracket.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

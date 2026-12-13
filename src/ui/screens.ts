@@ -7,6 +7,7 @@ import { ladderIndex, resultTile, sessionFraction, type RoundResult } from "../g
 import { LANGUAGES, LANGUAGE_NAMES, answerName, language, localNumber, lt, setLanguage, t } from "../i18n";
 import type { RoundOutcome } from "../rounds/common";
 import { playName } from "../rounds/name";
+import { estimateValue, playEstimate } from "../rounds/estimate";
 import { playPick } from "../rounds/pick";
 import { playSpot } from "../rounds/spot";
 import { note, revealSummary, revealView, say } from "./dialogue";
@@ -125,6 +126,7 @@ export function showTitle(): void {
 function play(round: RoundT, mount: HTMLElement): Promise<RoundOutcome> {
   if (round.type === "pick") return playPick(round, mount);
   if (round.type === "name") return playName(round, mount);
+  if (round.type === "estimate") return playEstimate(round, mount);
   return playSpot(round, mount);
 }
 
@@ -138,6 +140,7 @@ function sourcesEl(round: RoundT): HTMLElement {
 }
 
 const isMulti = (r: RoundT) => r.type === "name" && r.multi;
+const isEstimate = (r: RoundT) => r.type === "estimate";
 const pts = (points: number) => t("score.pts", { points });
 
 function languageMenu(): HTMLElement {
@@ -198,7 +201,7 @@ async function runSession(kind: Kind): Promise<void> {
     root.append(h("p", {}, t("empty")), h("button", { class: "btn", onclick: showTitle }, t("summary.home")));
     return;
   }
-  const rounds = kind === "daily" ? dailyPick(pool, dateKey(), mode, isMulti) : quickPick(pool, isMulti);
+  const rounds = kind === "daily" ? dailyPick(pool, dateKey(), mode, isMulti, isEstimate) : quickPick(pool, isMulti, isEstimate);
   const levels = ladder.levels;
   const results: RoundResult[] = [];
   let total = 0;
@@ -348,6 +351,7 @@ const line = (cls: string, label: string, items: string[]) =>
 /** What the player found and missed in one round (empty for results saved before v0.6). */
 function recapLines(round: RoundT, r: RoundResult): (HTMLElement | null)[] {
   if (round.type === "spot") return r.hits === undefined ? [] : [h("p", { class: "recap-line" }, t("spot.found", { hits: r.hits, total: round.targets?.length ?? r.hits }))];
+  if (round.type === "estimate") return r.guess === undefined ? [] : [h("p", { class: "recap-line" }, t("estimate.recap", { guess: estimateValue(round, r.guess), answer: estimateValue(round, round.answer) }))];
   if (!r.picks) return [];
   if (round.type === "pick") {
     const valid = round.candidates.filter((c) => c.valid);

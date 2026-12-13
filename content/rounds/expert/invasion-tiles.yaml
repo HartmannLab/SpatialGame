@@ -1,0 +1,248 @@
+# Drafted by Claude (2026-12-13), idea A2 in docs/round-ideas.md, Expert version for one entity at a time:
+# "Which tiles show invasive carcinoma?" with in situ, benign and normal look-alikes. All ten tiles come from
+# one author (Mikael Häggström, CC0, Wikimedia Commons), so stain and camera match on both sides.
+# Sources in data/raw/invasion-tiles/ (gitignored; Commons 960 px renders, plus the 2048 px original of the
+# tubular carcinoma); game copies are square crops downscaled to 400 px. Needs review by a group member with
+# histopathology experience before it ships.
+id: invasion-tiles
+mode: expert
+type: pick
+status: draft
+topics: [histology, cancer]
+prompt:
+  en: "Breast tissue, H&E. Which tiles show invasive carcinoma?"
+  fr: "Tissu mammaire, coloration HE. Quelles images montrent un carcinome invasif ?"
+  de: "Brustgewebe, HE-Färbung. Welche Bilder zeigen ein invasives Karzinom?"
+prompt_note:
+  en: "Each tile shows one entity: invasive carcinoma, carcinoma in situ or normal breast."
+  fr: "Chaque image montre une seule entité : carcinome invasif, carcinome in situ ou sein normal."
+  de: "Jedes Bild zeigt genau eine Entität: invasives Karzinom, Carcinoma in situ oder normales Brustgewebe."
+candidates:
+  # --- valid: invasive carcinoma ---
+  - id: idc-nests
+    image:
+      src: invasion-tiles/idc-nests.jpg
+      alt:
+        en: "H&E micrograph: irregular nests and cords of cells with enlarged nuclei scattered through pink fibrous stroma, with a few fat cells."
+        fr: "Micrographie HE : des nids et des travées irréguliers de cellules aux noyaux agrandis, dispersés dans un stroma fibreux rose, avec quelques adipocytes."
+        de: "HE-Mikroskopiebild: unregelmäßige Nester und Stränge aus Zellen mit vergrößerten Kernen, verstreut in rosa fibrösem Stroma, mit einigen Fettzellen."
+      credit: "Mikael Häggström, \"Histopathology of invasive ductal carcinoma, intermediate magnification\", CC0, via Wikimedia Commons (cropped and resized)"
+      license: CC0-1.0
+      source_url: "https://commons.wikimedia.org/wiki/File:Histopathology_of_invasive_ductal_carcinoma,_intermediate_magnification.jpg"
+      modified: true
+    valid: true
+    tier: 1
+    note:
+      en: "Invasive carcinoma of no special type: irregular nests and cords haphazardly infiltrating desmoplastic stroma and fat, with no myoepithelial rim."
+      fr: "Carcinome invasif de type non spécifique : des nids et des travées irréguliers qui infiltrent au hasard un stroma desmoplastique et la graisse, sans bordure myoépithéliale."
+      de: "Invasives Karzinom ohne speziellen Typ (NST): unregelmäßige Nester und Stränge, die ungeordnet desmoplastisches Stroma und Fett infiltrieren, ohne myoepithelialen Saum."
+  - id: idc-fat
+    image:
+      src: invasion-tiles/idc-fat.jpg
+      alt:
+        en: "H&E micrograph, high magnification: rounded clusters of large cells with big, pale nuclei sitting directly between empty fat cells."
+        fr: "Micrographie HE à fort grossissement : des amas arrondis de grandes cellules aux gros noyaux pâles, posés directement entre des adipocytes vides."
+        de: "HE-Mikroskopiebild, starke Vergrößerung: rundliche Haufen großer Zellen mit großen, blassen Kernen, die direkt zwischen leeren Fettzellen liegen."
+      credit: "Mikael Häggström, \"Histopathology of invasive ductal carcinoma, high magnification\", CC0, via Wikimedia Commons (cropped and resized)"
+      license: CC0-1.0
+      source_url: "https://commons.wikimedia.org/wiki/File:Histopathology_of_invasive_ductal_carcinoma,_high_magnification.jpg"
+      modified: true
+    valid: true
+    tier: 2
+    note:
+      en: "Invasive carcinoma: tumour nests lying directly in adipose tissue, with no duct wall or myoepithelial layer around them. Even where they look rounded, the tumour cells abut the fat cells directly, with no fibrous rim of their own."
+      fr: "Carcinome invasif : des nids tumoraux posés directement dans le tissu adipeux, sans paroi de canal ni couche myoépithéliale autour. Même là où ils paraissent arrondis, les cellules tumorales touchent directement les adipocytes, sans bordure fibreuse propre."
+      de: "Invasives Karzinom: Tumornester direkt im Fettgewebe, ohne Gangwand und ohne Myoepithelschicht darum herum. Auch wo sie rund wirken, grenzen die Tumorzellen direkt an die Fettzellen, ohne eigenen fibrösen Saum."
+  - id: idc-tubular
+    image:
+      src: invasion-tiles/idc-tubular.jpg
+      alt:
+        en: "H&E micrograph: a few angular, open glands lined by one or two rows of dark cells, set in dense pink stroma with scattered single cells."
+        fr: "Micrographie HE : quelques glandes ouvertes et anguleuses, bordées d’une ou deux rangées de cellules sombres, dans un stroma rose dense avec des cellules isolées éparses."
+        de: "HE-Mikroskopiebild: einige eckige, offene Drüsen, ausgekleidet von einer oder zwei Reihen dunkler Zellen, in dichtem rosa Stroma mit verstreuten Einzelzellen."
+      credit: "Mikael Häggström, \"Histopathology of invasive ductal carcinoma with tubular features\", CC0, via Wikimedia Commons (cropped and resized)"
+      license: CC0-1.0
+      source_url: "https://commons.wikimedia.org/wiki/File:Histopathology_of_invasive_ductal_carcinoma_with_tubular_features.jpg"
+      modified: true
+    valid: true
+    tier: 3
+    note:
+      en: "Invasive carcinoma with tubular features: angulated glands lined by one or two rows of crowded cells in desmoplastic stroma (an outer row can pass for myoepithelial cells on H&E); the author's p63 and calponin stains on this case show no myoepithelial cells."
+      fr: "Carcinome invasif à composante tubuleuse : des glandes anguleuses bordées d’une ou deux rangées de cellules serrées dans un stroma desmoplastique (une rangée externe peut passer pour des cellules myoépithéliales en HE) ; les immunomarquages p63 et calponine de l’auteur sur ce cas ne montrent aucune cellule myoépithéliale."
+      de: "Invasives Karzinom mit tubulären Anteilen: eckige Drüsen mit ein- bis zweireihigem, dicht gedrängtem Epithel in desmoplastischem Stroma (eine äußere Reihe kann in der HE wie Myoepithelzellen aussehen); die p63- und Calponin-Färbungen des Autors an diesem Fall zeigen keine Myoepithelzellen."
+  - id: tubular-carcinoma
+    image:
+      src: invasion-tiles/tubular-carcinoma.jpg
+      alt:
+        en: "H&E micrograph, low magnification: many small, open, angular glands scattered through pale pink fibrous tissue, reaching fat at the upper right."
+        fr: "Micrographie HE à faible grossissement : de nombreuses petites glandes ouvertes et anguleuses, éparpillées dans un tissu fibreux rose pâle, qui atteignent la graisse en haut à droite."
+        de: "HE-Mikroskopiebild, schwache Vergrößerung: viele kleine, offene, eckige Drüsen, verstreut in blassrosa fibrösem Gewebe, die oben rechts das Fett erreichen."
+      credit: "Mikael Häggström, \"Histopathology of tubular carcinoma, low magnification\", CC0, via Wikimedia Commons (cropped and resized)"
+      license: CC0-1.0
+      source_url: "https://commons.wikimedia.org/wiki/File:Histopathology_of_tubular_carcinoma,_low_magnification.jpg"
+      modified: true
+    valid: true
+    tier: 2
+    note:
+      en: "Tubular carcinoma: haphazard, open, angulated tubules infiltrating desmoplastic stroma and fat. Low-grade, but invasive."
+      fr: "Carcinome tubuleux : des tubes ouverts et anguleux, disposés au hasard, qui infiltrent un stroma desmoplastique et la graisse. De bas grade, mais invasif."
+      de: "Tubuläres Karzinom: ungeordnete, offene, eckige Tubuli, die desmoplastisches Stroma und Fett infiltrieren. Niedriggradig, aber invasiv."
+  - id: tubular-carcinoma-close
+    image:
+      src: invasion-tiles/tubular-carcinoma-close.jpg
+      alt:
+        en: "H&E micrograph, high magnification: two open glands, each lined by a single row of cells with round nuclei, lying in streaming pink collagen."
+        fr: "Micrographie HE à fort grossissement : deux glandes ouvertes, chacune bordée d’une seule rangée de cellules aux noyaux ronds, dans un collagène rose aux fibres ondulantes."
+        de: "HE-Mikroskopiebild, starke Vergrößerung: zwei offene Drüsen, jede von einer einzigen Zellreihe mit runden Kernen ausgekleidet, in fließend angeordnetem rosa Kollagen."
+      credit: "Mikael Häggström, \"Histopathology of tubular carcinoma, high magnification\", CC0, via Wikimedia Commons (cropped and resized)"
+      license: CC0-1.0
+      source_url: "https://commons.wikimedia.org/wiki/File:Histopathology_of_tubular_carcinoma,_high_magnification.jpg"
+      modified: true
+    valid: true
+    tier: 3
+    note:
+      en: "Tubular carcinoma, close up: a single layer of low-grade cuboidal to columnar cells, with no outer myoepithelial layer, directly in stroma. Bland nuclei make it easy to pass over."
+      fr: "Carcinome tubuleux, en gros plan : une seule assise de cellules cubiques à cylindriques de bas grade, sans couche myoépithéliale externe, directement dans le stroma. Des noyaux sans atypie marquée le rendent facile à manquer."
+      de: "Tubuläres Karzinom aus der Nähe: eine einzige Schicht niedriggradiger kubischer bis zylindrischer Zellen, ohne äußere Myoepithelschicht, direkt im Stroma. Die blanden Kerne machen es leicht zu übersehen."
+  # --- decoys: carcinoma in situ, benign mimic, normal ---
+  - id: dcis-comedo
+    image:
+      src: invasion-tiles/dcis-comedo.jpg
+      alt:
+        en: "H&E micrograph: one large round space packed with cells, with a pink patch of debris in its centre, bounded by a smooth rim and pink stroma."
+        fr: "Micrographie HE : un grand espace rond rempli de cellules, avec une plage rose de débris au centre, limité par un bord lisse et un stroma rose."
+        de: "HE-Mikroskopiebild: ein großer runder Raum voller Zellen, mit einem rosa Trümmerfleck in der Mitte, begrenzt von einem glatten Rand und rosa Stroma."
+      credit: "Mikael Häggström, \"Histopathology of ductal carcinoma in situ with comedo necrosis\", CC0, via Wikimedia Commons (cropped and resized)"
+      license: CC0-1.0
+      source_url: "https://commons.wikimedia.org/wiki/File:Histopathology_of_ductal_carcinoma_in_situ_with_comedo_necrosis.jpg"
+      modified: true
+    valid: false
+    note:
+      en: "DCIS with comedo necrosis: a distended duct filled by tumour cells with central necrosis, but with a smooth, intact outline. In situ, not invasive."
+      fr: "CCIS avec nécrose comédonienne : un canal distendu rempli de cellules tumorales avec une nécrose centrale, mais au contour lisse et intact. In situ, pas invasif."
+      de: "DCIS mit Komedonekrose: ein erweiterter Gang voller Tumorzellen mit zentraler Nekrose, aber mit glatter, intakter Außenkontur. In situ, nicht invasiv."
+  - id: dcis-micropapillary
+    image:
+      src: invasion-tiles/dcis-micropapillary.jpg
+      alt:
+        en: "H&E micrograph: a large duct lined by crowded dark cells that bud into the open lumen as small tufts and bridges, surrounded by a thin rim and stroma."
+        fr: "Micrographie HE : un grand canal bordé de cellules sombres serrées qui bourgeonnent dans la lumière ouverte en petites touffes et en ponts, entouré d’un fin liseré et de stroma."
+        de: "HE-Mikroskopiebild: ein großer Gang, ausgekleidet von gedrängten dunklen Zellen, die als kleine Büschel und Brücken in das offene Lumen sprossen, umgeben von einem dünnen Saum und Stroma."
+      credit: "Mikael Häggström, \"Histopathology of micropapillary DCIS\", CC0, via Wikimedia Commons (cropped and resized)"
+      license: CC0-1.0
+      source_url: "https://commons.wikimedia.org/wiki/File:Histopathology_of_micropapillary_DCIS.jpg"
+      modified: true
+    valid: false
+    note:
+      en: "Micropapillary DCIS: tumour cells form tufts inside one duct; the duct contour and its myoepithelial rim are intact."
+      fr: "CCIS micropapillaire : les cellules tumorales forment des touffes à l’intérieur d’un canal ; le contour du canal et sa bordure myoépithéliale sont intacts."
+      de: "Mikropapilläres DCIS: Tumorzellen bilden Büschel innerhalb eines Gangs; Gangkontur und myoepithelialer Saum sind intakt."
+  - id: dcis-cancerization
+    image:
+      src: invasion-tiles/dcis-cancerization.jpg
+      alt:
+        en: "H&E micrograph, low magnification: a chain of rounded, sharply outlined nests of cells with a thin pink rim, one with dark calcified debris, lying in fat."
+        fr: "Micrographie HE à faible grossissement : une chaîne de nids cellulaires arrondis, nettement délimités par un fin liseré rose, l’un contenant des débris sombres calcifiés, au milieu de la graisse."
+        de: "HE-Mikroskopiebild, schwache Vergrößerung: eine Kette rundlicher, scharf begrenzter Zellnester mit dünnem rosa Saum, eines mit dunklen verkalkten Trümmern, inmitten von Fett."
+      credit: "Mikael Häggström, \"Histopathology of DCIS with lobular cancerization\", CC0, via Wikimedia Commons (cropped and resized)"
+      license: CC0-1.0
+      source_url: "https://commons.wikimedia.org/wiki/File:Histopathology_of_DCIS_with_lobular_cancerization.jpg"
+      modified: true
+    valid: false
+    note:
+      en: "DCIS with cancerization of a lobule: tumour cells fill pre-existing acini, which keep their rounded, smooth outlines and rim. A classic mimic of invasive nests in fat."
+      fr: "CCIS avec cancérisation lobulaire : les cellules tumorales remplissent des acini préexistants, qui gardent leurs contours arrondis et lisses et leur bordure. Un piège classique qui imite des nids invasifs dans la graisse."
+      de: "DCIS mit Läppchenkanzerisierung: Tumorzellen füllen vorbestehende Azini, die ihre runde, glatte Kontur und ihren Saum behalten. Ein klassischer Imitator invasiver Nester im Fett."
+  - id: normal-acinus
+    image:
+      src: invasion-tiles/normal-acinus.jpg
+      alt:
+        en: "H&E micrograph, high magnification: one round gland of tall inner cells around a small lumen, ringed by an outer row of small cells with clear cytoplasm, in pink stroma."
+        fr: "Micrographie HE à fort grossissement : une glande ronde faite de hautes cellules internes autour d’une petite lumière, entourée d’une rangée externe de petites cellules au cytoplasme clair, dans un stroma rose."
+        de: "HE-Mikroskopiebild, starke Vergrößerung: eine runde Drüse aus hohen inneren Zellen um ein kleines Lumen, umringt von einer äußeren Reihe kleiner Zellen mit hellem Zytoplasma, in rosa Stroma."
+      credit: "Mikael Häggström, \"Normal breast acinus\", CC0, via Wikimedia Commons (cropped and resized)"
+      license: CC0-1.0
+      source_url: "https://commons.wikimedia.org/wiki/File:Normal_breast_acinus.jpg"
+      modified: true
+    valid: false
+    note:
+      en: "Normal acinus: luminal cells inside, a complete outer myoepithelial layer and basement membrane, in intralobular stroma."
+      fr: "Acinus normal : des cellules luminales à l’intérieur, une couche myoépithéliale externe complète et une membrane basale, dans un stroma intralobulaire."
+      de: "Normaler Azinus: luminale Zellen innen, eine vollständige äußere Myoepithelschicht und Basalmembran, in intralobulärem Stroma."
+  - id: normal-lobules
+    image:
+      src: invasion-tiles/normal-lobules.jpg
+      alt:
+        en: "H&E micrograph, low magnification: several rounded, well-defined lobules packed with small glands, each lobule separated from the surrounding pink fibrous stroma by its own looser stroma."
+        fr: "Micrographie HE à faible grossissement : plusieurs lobules arrondis et bien délimités, remplis de petites glandes, chacun séparé du stroma fibreux rose environnant par son propre stroma plus lâche."
+        de: "HE-Mikroskopiebild, schwache Vergrößerung: mehrere runde, scharf begrenzte Läppchen voller kleiner Drüsen, jedes durch sein eigenes lockeres Stroma vom umgebenden rosa Bindegewebe getrennt."
+      credit: "de Bel T, Litjens G, Ogony J, Stallings-Mann M, Carter JM, Hilton T et al., \"Breast lobules\", CC BY 4.0, via Wikimedia Commons (cropped from the lower left panel and resized)"
+      license: CC-BY-4.0
+      source_url: "https://commons.wikimedia.org/wiki/File:Breast_lobules.jpg"
+      modified: true
+    valid: false
+    note:
+      en: "Normal lobules: many small acini crowded together, but each lobule keeps a smooth border and its own intralobular stroma, and every acinus has a myoepithelial layer."
+      fr: "Lobules normaux : beaucoup de petits acini serrés, mais chaque lobule garde un contour lisse et son propre stroma intralobulaire, et chaque acinus a une couche myoépithéliale."
+      de: "Normale Läppchen: viele kleine, dicht gepackte Azini, aber jedes Läppchen behält einen glatten Rand und sein eigenes intralobuläres Stroma, und jeder Azinus hat eine Myoepithelschicht."
+reveal:
+  en: "Invasive carcinoma means tumour cells outside the duct-lobular system: irregular nests, cords or open tubules directly in stroma or fat, with no myoepithelial layer or basement membrane around them, often in a desmoplastic reaction. In situ nests, however large, necrotic or spread into lobules, are bounded by a myoepithelial layer and basement membrane, usually with a thin rim of their own stroma; invasive nests touch stroma or fat directly, whatever their shape. When H&E is not enough, myoepithelial markers (p63, calponin, smooth muscle myosin heavy chain) settle it. Images: Mikael Häggström (CC0) and de Bel et al. (CC BY 4.0), Wikimedia Commons."
+  fr: "Un carcinome invasif, ce sont des cellules tumorales hors du système canalo-lobulaire : des nids, des travées ou des tubes ouverts irréguliers directement dans le stroma ou la graisse, sans couche myoépithéliale ni membrane basale autour, souvent dans une réaction desmoplastique. Les nids in situ, même grands, nécrotiques ou étendus aux lobules, sont bordés d’une couche myoépithéliale et d’une membrane basale, souvent avec un mince liseré de stroma propre ; les nids invasifs touchent directement le stroma ou la graisse, quelle que soit leur forme. Quand la HE ne suffit pas, les marqueurs myoépithéliaux (p63, calponine, chaîne lourde de la myosine du muscle lisse) tranchent. Images : Mikael Häggström (CC0) et de Bel et al. (CC BY 4.0), Wikimedia Commons."
+  de: "Invasives Karzinom heißt: Tumorzellen außerhalb des duktulo-lobulären Systems, also unregelmäßige Nester, Stränge oder offene Tubuli direkt in Stroma oder Fett, ohne Myoepithelschicht oder Basalmembran darum herum, oft mit desmoplastischer Stromareaktion. In-situ-Nester, so groß, nekrotisch oder in Läppchen ausgedehnt sie auch sind, werden von einer Myoepithelschicht und einer Basalmembran begrenzt, meist mit einem schmalen eigenen Stromasaum; invasive Nester grenzen direkt an Stroma oder Fett, egal welche Form sie haben. Reicht die HE nicht aus, entscheiden Myoepithelmarker (p63, Calponin, glattmuskuläre Myosin-Schwerkette). Bilder: Mikael Häggström (CC0) und de Bel et al. (CC BY 4.0), Wikimedia Commons."
+sources:
+  - kind: website
+    label: "Mikael Häggström, breast histopathology micrographs (own work, CC0 1.0, H&E), Wikimedia Commons: invasive ductal carcinoma at intermediate and high magnification, with tubular features; tubular carcinoma at low and high magnification; DCIS with comedo necrosis; micropapillary DCIS; DCIS with lobular cancerization; sclerosing adenosis; normal breast acinus"
+    url: "https://commons.wikimedia.org/wiki/Category:Histopathology_of_invasive_carcinoma_of_no_special_type"
+    note: "One file per tile, each linked in its credit. Crops (in px of the Commons 960 px renders, square side 640, downscaled to 400 px JPEG at quality 72): x 160, y 39 for idc-nests, idc-fat, dcis-comedo, sclerosing-adenosis, normal-acinus and tubular-carcinoma-close; x 160, y 40 for dcis-micropapillary; x 98, y 0, side 639 on the 835 px original for idc-tubular; x 40, y 40, side 720 for dcis-cancerization; tubular-carcinoma from the 2048 px original, x 980-2000, y 260-1280."
+  - kind: website
+    label: "Mikael Häggström, \"Immunohistochemistry for p63 in invasive ductal carcinoma with tubular features\" and \"... for calponin ...\" (CC0, Wikimedia Commons): the same case as the idc-tubular tile, negative for myoepithelial markers"
+    url: "https://commons.wikimedia.org/wiki/File:Invasive_ductal_carcinoma_with_tubular_features_-_combined.jpg"
+  - kind: textbook
+    label: "WHO Classification of Tumours Editorial Board (2019) Breast Tumours, WHO Classification of Tumours, 5th ed., vol. 2. IARC, Lyon: invasive breast carcinoma of no special type, tubular carcinoma, DCIS (including extension into lobules), sclerosing adenosis"
+  - kind: textbook
+    label: "Kumar V, Abbas AK, Aster JC (2020) Robbins and Cotran Pathologic Basis of Disease, 10th ed., Elsevier, chapter on the breast: in situ vs invasive carcinoma defined by the basement membrane; myoepithelial cells around in situ and benign lesions, absent around invasive carcinoma; sclerosing adenosis as a mimic of invasive carcinoma"
+  - kind: literature
+    label: "Hilson JB, Schnitt SJ, Collins LC (2009) Phenotypic alterations in ductal carcinoma in situ-associated myoepithelial cells: biologic and diagnostic implications. Am J Surg Pathol 33:227-232 (myoepithelial markers p63, calponin, SMMHC in the in situ vs invasive distinction)"
+    url: "https://doi.org/10.1097/PAS.0b013e318180431d"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    Idea A2, Expert version, one entity per round as the lead asked ("Which tiles show invasive carcinoma?").
+    Licences checked on 2026-12-13 through the Commons API: all ten source files are own work by Mikael
+    Häggström, CC0 1.0, H&E, with the diagnosis in the author's own description (no annotations on the crops
+    used). One author on both sides, so stain colour and camera give no cue. 5 valid, 5 decoys, 10 tiles.
+    PLEASE CHECK (pathologist): (1) every crop shows only the stated entity; in particular the tubular-carcinoma
+    crop takes the right half of the low-power photo and leaves out the ducts on its left, which may be
+    accompanying low-grade DCIS; (2) the idc-nests crop shows no residual in situ component; (3) the
+    dcis-cancerization tile is unambiguous as in situ at 400 px (it is the hardest decoy: rounded nests in fat).
+    Tiers: tumour nests in fat and irregular nests in desmoplastic stroma are what most people in the field
+    would call invasive (tier 1); open angulated tubules (IDC with tubular features, low-power tubular
+    carcinoma) need solid working knowledge of the in situ vs invasive criteria (tier 2); the close-up of
+    tubular carcinoma, with bland nuclei and only the missing myoepithelial layer as a clue, is specialist
+    (tier 3). Decoys are established as not invasive by definition (DCIS x3, sclerosing adenosis, normal
+    acinus). Audience question for the reviewers: the target is spatial omics researchers, not pathologists;
+    those who annotate tumour regions on H&E should manage tiers 1-2, but sclerosing adenosis vs tubular
+    carcinoma is a classic pathology pitfall; if that is too hard for the pool, swap the sclerosing-adenosis
+    decoy for a normal lobule. Possible surface cues checked: fat appears in two valid tiles and one decoy;
+    magnifications are mixed on both sides (high: idc-fat, tubular-carcinoma-close vs normal-acinus,
+    dcis-micropapillary; low: tubular-carcinoma vs dcis-cancerization). The idc-chemo candidate was dropped
+    (mostly stroma at tile size). Tiles were cut from the Commons 960 px renders (enough for 400 px tiles).
+    Later idea (not drafted): a second single-entity round on lymphovascular or perineural invasion. Commons
+    has CC0 candidates from the same author ("Histopathology of lymphatic invasion by invasive ductal
+    carcinoma", "... colorectal adenocarcinoma with lymphatic invasion", "... endometrial cancer with
+    lymphovascular invasion", "... prostatic adenocarcinoma with circumferential perineural invasion",
+    "Micrograph of squamous-cell carcinoma with perineural invasion" and "... with vascular invasion"), but I
+    found no clearly labelled retraction-artefact decoys, so I left it out.
+    2026-12-13 fact-check: idc-fat moved to tier 2 (its nests look rounded, the cue the reveal used to give for in
+    situ) and its note gives the real cue (tumour cells touch the fat directly); idc-tubular moved to tier 3 (an outer
+    row of crowded cells can pass for myoepithelium on H&E; note now matches the alt text); sclerosing-adenosis dropped
+    (its two-cell layer can't be resolved at 400 px, a coin flip for non-pathologists) and replaced by normal lobules
+    at low power (de Bel et al., CC BY 4.0, Wikimedia Commons; the only tile not by Häggström, a similar pink H&E;
+    crop x 0-496, y 346-842 of the 960 px render, below the upper panel's scale bar), so 10 tiles: 5 valid, 5 decoys;
+    reveal rewritten (in situ is defined by the myoepithelial layer and basement membrane, not by shape); French
+    no-break spaces. The tubular-carcinoma tile may include DCIS at its top left; it still shows invasive carcinoma, so
+    it stays valid. A pathologist should check the tiles.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

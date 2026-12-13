@@ -1,3 +1,4 @@
+import { formatEstimate } from "../game/number";
 // Content review page (#review): every round with its answers, decoys, notes, sources and review status,
 // so group members can validate content in the browser without touching git or YAML.
 import { allRounds, ladder } from "../content";
@@ -104,6 +105,22 @@ function body(r: RoundT): HTMLElement {
       h("p", { class: "muted" }, `${r.multi ? "Name as many as you can (worth 120)" : `One answer (tier 1/2/3 = ${nameAnswerPoints(1)}/${nameAnswerPoints(2)}/${nameAnswerPoints(3)} of 100)`} · timer ${r.time_limit_s} s${r.multi ? ` · full score at about ${Math.round(multiPar(r))} answers (one every ${r.seconds_per_answer ?? 5} s); tier 2/3 answers count 1.5×/2×` : ""}`),
       collapsible(`${r.answers.length} accepted answers (${tiers})`, answers),
       wrong.length ? collapsible(`${wrong.length} known wrong answers`, wrong) : null,
+    );
+  }
+  if (r.type === "estimate") {
+    const unit = r.unit?.en ?? "";
+    const v = (n: number) => `${formatEstimate(n)}${unit && /^\p{L}/u.test(unit) ? " " : ""}${unit}`;
+    return h(
+      "div",
+      {},
+      h(
+        "p",
+        {},
+        h("strong", {}, `Answer: ${v(r.answer)}`),
+        r.full_range ? ` · full points from ${v(r.full_range[0])} to ${v(r.full_range[1])}` : " · full points only for the exact answer",
+        ` · half points at ${10 ** (r.tolerance / 2) < 10 ? (10 ** (r.tolerance / 2)).toFixed(1) : Math.round(10 ** (r.tolerance / 2))}× off, none at ${Math.round(10 ** r.tolerance)}× off`,
+      ),
+      h("div", { class: "muted" }, ...bi(r.explain)),
     );
   }
   const holder = h("div", { class: "review-spot" });

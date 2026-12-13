@@ -12,12 +12,15 @@ export function dateKey(d: Date = new Date()): string {
 
 /** Every session has between this many "name as many as you can" rounds (when the pool allows). */
 export const MULTI_PER_SESSION = { min: 1, max: 2 };
+/** At most this many rounds of a capped kind ("guess the number") per session, so they stay a surprise. */
+export const CAPPED_PER_SESSION = 1;
 
 /**
  * Take the first n rounds of a shuffled pool, then swap rounds in from the rest of the shuffle (in order, so the
- * Daily stays deterministic) until the session holds between MULTI_PER_SESSION.min and .max multi rounds.
+ * Daily stays deterministic) until the session holds between MULTI_PER_SESSION.min and .max multi rounds and at
+ * most CAPPED_PER_SESSION capped rounds.
  */
-export function composeSession<T>(order: readonly T[], n: number, isMulti: (r: T) => boolean): T[] {
+export function composeSession<T>(order: readonly T[], n: number, isMulti: (r: T) => boolean, isCapped: (r: T) => boolean = () => false): T[] {
   const picked = order.slice(0, n);
   const rest = order.slice(n);
   const count = () => picked.filter(isMulti).length;
@@ -30,19 +33,21 @@ export function composeSession<T>(order: readonly T[], n: number, isMulti: (r: T
   };
   while (count() < MULTI_PER_SESSION.min && swap((r) => !isMulti(r), isMulti));
   while (count() > MULTI_PER_SESSION.max && swap(isMulti, (r) => !isMulti(r)));
+  const plain = (r: T) => !isMulti(r) && !isCapped(r);
+  while (picked.filter(isCapped).length > CAPPED_PER_SESSION && swap(isCapped, plain));
   return picked;
 }
 
 const never = () => false;
 
 /** Same date + mode + pool => same rounds, in the same order, on every device. */
-export function dailyPick<T extends { id: string }>(pool: readonly T[], key: string, mode: Mode, isMulti: (r: T) => boolean = never, n = SESSION_ROUNDS): T[] {
+export function dailyPick<T extends { id: string }>(pool: readonly T[], key: string, mode: Mode, isMulti: (r: T) => boolean = never, isCapped: (r: T) => boolean = never, n = SESSION_ROUNDS): T[] {
   const sorted = pool.slice().sort((a, b) => a.id.localeCompare(b.id));
-  return composeSession(shuffled(sorted, mulberry32(hashString(`${key}:${mode}`))), n, isMulti);
+  return composeSession(shuffled(sorted, mulberry32(hashString(`${key}:${mode}`))), n, isMulti, isCapped);
 }
 
-export function quickPick<T>(pool: readonly T[], isMulti: (r: T) => boolean = never, n = SESSION_ROUNDS): T[] {
-  return composeSession(shuffled(pool), n, isMulti);
+export function quickPick<T>(pool: readonly T[], isMulti: (r: T) => boolean = never, isCapped: (r: T) => boolean = never, n = SESSION_ROUNDS): T[] {
+  return composeSession(shuffled(pool), n, isMulti, isCapped);
 }
 
 export interface DailyRecord {

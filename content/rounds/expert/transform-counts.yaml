@@ -1,0 +1,144 @@
+# Drafted by Claude (2026-12-13) for round-ideas C2 (why spatial transcriptomics counts are normalised and transformed).
+# Needs review by a group member before it ships.
+id: transform-counts
+mode: expert
+type: pick
+status: draft
+topics: [computational-methods, spatial-transcriptomics]
+prompt:
+  en: "Spatial transcriptomics counts per spot or cell are usually normalised and transformed (e.g. log1p, Pearson residuals) before clustering. Which of these are reasons to do so?"
+  fr: "En transcriptomique spatiale, les comptages par spot ou par cellule sont en général normalisés et transformés (p. ex. log1p, résidus de Pearson) avant le clustering. Lesquelles de ces raisons le justifient ?"
+  de: "In Spatial Transcriptomics werden Counts pro Spot oder Zelle vor dem Clustering meist normalisiert und transformiert (z. B. log1p, Pearson-Residuen). Welche davon sind Gründe dafür?"
+candidates:
+  - id: depth
+    label: { en: "Correct for uneven sequencing depth and capture", fr: "Corriger les écarts de profondeur de séquençage et de capture", de: "Ungleiche Sequenziertiefe und Erfassung ausgleichen" }
+    valid: true
+    tier: 1
+    note:
+      en: "Spots and cells differ in sequencing depth and capture efficiency, so raw totals partly reflect the technique. Caveat in tissue: library size also follows regions, so global scaling can remove real biology too."
+      fr: "Les spots et les cellules diffèrent en profondeur de séquençage et en efficacité de capture : les totaux bruts reflètent en partie la technique. Attention dans un tissu : la taille de librairie suit aussi les régions, et une mise à l'échelle globale peut effacer de la vraie biologie."
+      de: "Spots und Zellen unterscheiden sich in Sequenziertiefe und Erfassungseffizienz, sodass die Roh-Summen teils die Technik widerspiegeln. Vorsicht im Gewebe: Die Library Size folgt auch Regionen, und eine globale Skalierung kann echte Biologie mit entfernen."
+  - id: cell-size
+    label: { en: "Correct for cells of different sizes", fr: "Corriger les différences de taille entre cellules", de: "Unterschiedliche Zellgrößen ausgleichen" }
+    valid: true
+    tier: 1
+    note:
+      en: "In imaging-based data, larger segmented cells, or larger slices of a cell in the section, hold more transcripts. Dividing by total counts or by cell area or volume makes cells comparable; area or volume avoids the bias that a targeted panel puts on total counts."
+      fr: "Dans les données d'imagerie, les cellules segmentées plus grandes, ou les plus grandes tranches d'une cellule dans la coupe, contiennent plus de transcrits. Diviser par le total des comptages ou par l'aire ou le volume cellulaire rend les cellules comparables ; l'aire ou le volume évite le biais qu'un panel ciblé introduit dans les totaux."
+      de: "In Imaging-basierten Daten enthalten größere segmentierte Zellen, oder größere Anschnitte einer Zelle im Schnitt, mehr Transkripte. Die Division durch die Gesamt-Counts oder durch Zellfläche bzw. -volumen macht Zellen vergleichbar; Fläche oder Volumen vermeiden die Verzerrung, die ein gezieltes Panel in die Gesamt-Counts bringt."
+  - id: variance
+    label: { en: "Stop highly expressed genes dominating the variance", fr: "Empêcher les gènes très exprimés de dominer la variance", de: "Verhindern, dass stark exprimierte Gene die Varianz dominieren" }
+    valid: true
+    tier: 2
+    note:
+      en: "Count variance grows with the mean, so on raw or merely scaled counts a few highly expressed genes drive PCA and distances. log1p, sctransform or analytic Pearson residuals stabilise the variance."
+      fr: "La variance des comptages croît avec la moyenne : sur des comptages bruts ou simplement mis à l'échelle, quelques gènes très exprimés pilotent l'ACP et les distances. log1p, sctransform ou les résidus de Pearson analytiques stabilisent la variance."
+      de: "Die Varianz von Counts wächst mit dem Mittelwert, sodass bei rohen oder nur skalierten Counts wenige stark exprimierte Gene PCA und Distanzen bestimmen. log1p, sctransform oder analytische Pearson-Residuen stabilisieren die Varianz."
+  - id: fold-change
+    label: { en: "Make up and down fold changes symmetric", fr: "Rendre symétriques hausses et baisses d'un même facteur", de: "Fold Changes nach oben und unten symmetrisch machen" }
+    valid: true
+    tier: 2
+    note:
+      en: "On a log scale, doubling and halving are the same distance and multiplicative effects become additive, so distances between cells read as log fold changes."
+      fr: "Sur une échelle logarithmique, doubler et diviser par deux sont à la même distance et les effets multiplicatifs deviennent additifs : les distances entre cellules se lisent comme des log fold changes."
+      de: "Auf logarithmischer Skala liegen Verdopplung und Halbierung gleich weit entfernt, und multiplikative Effekte werden additiv, sodass sich Distanzen zwischen Zellen als Log Fold Changes lesen lassen."
+  - id: diffusion
+    label: { en: "Correct for transcripts diffusing between spots", fr: "Corriger la diffusion des transcrits entre spots", de: "Diffusion von Transkripten zwischen Spots ausgleichen" }
+    valid: false
+    note:
+      en: "Scaling acts within each spot or cell: it cannot move molecules back to where they came from. Lateral diffusion (spot swapping) needs dedicated models such as SpotClean."
+      fr: "La mise à l'échelle agit dans chaque spot ou cellule : elle ne peut pas renvoyer les molécules d'où elles viennent. La diffusion latérale (« spot swapping ») demande des modèles dédiés comme SpotClean."
+      de: "Die Skalierung wirkt innerhalb jedes Spots oder jeder Zelle: Sie kann Moleküle nicht an ihren Ursprungsort zurückbringen. Laterale Diffusion („Spot Swapping“) braucht eigene Modelle wie SpotClean."
+  - id: mixtures
+    label: { en: "Separate the cell types mixed in one spot", fr: "Séparer les types cellulaires mélangés dans un spot", de: "Die in einem Spot gemischten Zelltypen trennen" }
+    valid: false
+    note:
+      en: "Normalisation rescales a spot's profile but leaves it a mixture. Separating cell types is the job of deconvolution (e.g. RCTD, cell2location)."
+      fr: "La normalisation remet à l'échelle le profil d'un spot mais le laisse mélangé. Séparer les types cellulaires est le rôle de la déconvolution (p. ex. RCTD, cell2location)."
+      de: "Normalisierung skaliert das Profil eines Spots, lässt es aber gemischt. Zelltypen zu trennen ist Aufgabe der Dekonvolution (z. B. RCTD, cell2location)."
+  - id: dropout
+    label: { en: "Fill in genes that got zero counts", fr: "Remplir les gènes à zéro comptage", de: "Gene mit null Counts auffüllen" }
+    valid: false
+    note:
+      en: "Scaling and log1p keep zeros at zero, and Pearson residuals give them a negative value, not a count. Filling in missed transcripts is imputation, a separate and debated step."
+      fr: "La mise à l'échelle et log1p laissent les zéros à zéro, et les résidus de Pearson leur donnent une valeur négative, pas un comptage. Combler les transcrits manqués relève de l'imputation, une étape à part et débattue."
+      de: "Skalierung und log1p lassen Nullen bei null, und Pearson-Residuen geben ihnen einen negativen Wert, keinen Count. Verpasste Transkripte aufzufüllen ist Imputation, ein eigener und umstrittener Schritt."
+  - id: segmentation
+    label: { en: "Reassign transcripts from mis-segmented cells", fr: "Réattribuer les transcrits de cellules mal segmentées", de: "Transkripte falsch segmentierter Zellen neu zuordnen" }
+    valid: false
+    note:
+      en: "A per-cell scaling cannot tell a cell's own transcripts from a neighbour's. That takes better segmentation, or segmentation methods that use the transcripts themselves (e.g. Baysor)."
+      fr: "Une mise à l'échelle par cellule ne distingue pas les transcrits d'une cellule de ceux de sa voisine. Il faut pour cela une meilleure segmentation, ou des méthodes de segmentation qui utilisent les transcrits eux-mêmes (p. ex. Baysor)."
+      de: "Eine Skalierung pro Zelle kann die eigenen Transkripte einer Zelle nicht von denen einer Nachbarzelle unterscheiden. Dafür braucht es eine bessere Segmentierung oder Segmentierungsmethoden, die die Transkripte selbst nutzen (z. B. Baysor)."
+reveal:
+  en: "Normalisation removes technical differences in totals (sequencing depth, capture, cell size), and a log or Pearson-residual transform tames the mean–variance link, and a log turns fold changes into distances. The spatial twist: library size also follows tissue regions, so naive total-count scaling can erase real biology; spatially aware methods (e.g. SpaNorm) or area-based scaling help. Diffusion, mixed spots, dropout and segmentation errors need their own methods."
+  fr: "La normalisation retire les différences techniques de totaux (profondeur de séquençage, capture, taille des cellules), et une transformation logarithmique ou en résidus de Pearson atténue le lien entre moyenne et variance, et un logarithme transforme les fold changes en distances. La particularité spatiale : la taille de librairie suit aussi les régions du tissu, si bien qu'une mise à l'échelle naïve par le total peut effacer de la vraie biologie ; des méthodes spatialement informées (p. ex. SpaNorm) ou une mise à l'échelle par l'aire aident. Diffusion, spots mélangés, transcrits manqués et erreurs de segmentation demandent leurs propres méthodes."
+  de: "Normalisierung entfernt technische Unterschiede in den Summen (Sequenziertiefe, Erfassung, Zellgröße), und eine Log- oder Pearson-Residuen-Transformation zähmt den Zusammenhang von Mittelwert und Varianz, und ein Log macht aus Fold Changes Distanzen. Die räumliche Besonderheit: Die Library Size folgt auch Geweberegionen, sodass eine naive Skalierung auf die Gesamt-Counts echte Biologie auslöschen kann; räumlich informierte Methoden (z. B. SpaNorm) oder eine Skalierung nach Fläche helfen. Diffusion, gemischte Spots, verpasste Transkripte und Segmentierungsfehler brauchen eigene Methoden."
+sources:
+  - kind: literature
+    label: "Luecken & Theis (2019) Current best practices in single-cell RNA-seq analysis: a tutorial (log transform: distances as log fold changes, mean–variance relationship, skew). Mol Syst Biol 15:e8746"
+    url: "https://doi.org/10.15252/msb.20188746"
+  - kind: literature
+    label: "Vallejos et al. (2017) Normalizing single-cell RNA sequencing data: challenges and opportunities. Nat Methods 14:565-571"
+    url: "https://doi.org/10.1038/nmeth.4292"
+  - kind: literature
+    label: "Hafemeister & Satija (2019) Normalization and variance stabilization of single-cell RNA-seq data using regularized negative binomial regression (sctransform). Genome Biol 20:296"
+    url: "https://doi.org/10.1186/s13059-019-1874-1"
+  - kind: literature
+    label: "Lause, Berens & Kobak (2021) Analytic Pearson residuals for normalization of single-cell RNA-seq UMI data. Genome Biol 22:258"
+    url: "https://doi.org/10.1186/s13059-021-02451-7"
+  - kind: literature
+    label: "Ahlmann-Eltze & Huber (2023) Comparison of transformations for single-cell RNA-seq data. Nat Methods 20:665-672"
+    url: "https://doi.org/10.1038/s41592-023-01814-1"
+  - kind: literature
+    label: "Bhuva et al. (2024) Library size confounds biology in spatial transcriptomics data. Genome Biol 25:99"
+    url: "https://doi.org/10.1186/s13059-024-03241-7"
+  - kind: literature
+    label: "Salim et al. (2025) SpaNorm: spatially-aware normalization for spatial transcriptomics data. Genome Biol 26:109"
+    url: "https://doi.org/10.1186/s13059-025-03565-y"
+  - kind: literature
+    label: "Atta et al. (2024) Gene count normalization in single-cell imaging-based spatially resolved transcriptomics (panel-dependent bias of count-based scaling; cell volume normalisation). Genome Biol 25:153"
+    url: "https://doi.org/10.1186/s13059-024-03303-w"
+  - kind: website
+    label: "Orchestrating Spatial Transcriptomics Analysis with Bioconductor (OSTA), Normalization chapter (sequencing coverage, probe hybridisation in imaging data, normalisation by cell area, confounding of total counts with biology)"
+    url: "https://bioconductor.org/books/release/OSTA/pages/ind-normalization.html"
+  - kind: literature
+    label: "Ni et al. (2022) SpotClean adjusts for spot swapping in spatial transcriptomics data. Nat Commun 13:2971"
+    url: "https://doi.org/10.1038/s41467-022-30587-y"
+  - kind: literature
+    label: "Cable et al. (2022) Robust decomposition of cell type mixtures in spatial transcriptomics (RCTD). Nat Biotechnol 40:517-526"
+    url: "https://doi.org/10.1038/s41587-021-00830-w"
+  - kind: literature
+    label: "Hou et al. (2020) A systematic evaluation of single-cell RNA-sequencing imputation methods. Genome Biol 21:218"
+    url: "https://doi.org/10.1186/s13059-020-02132-x"
+  - kind: literature
+    label: "Petukhov et al. (2022) Cell segmentation in imaging-based spatial transcriptomics (Baysor). Nat Biotechnol 40:345-354"
+    url: "https://doi.org/10.1038/s41587-021-01044-w"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New expert round (round-ideas C2, picked by the lead). Framed as goals of normalising and
+    transforming, like transform-intensities. Valid answers: depth and capture differences and
+    cell size are what most people would say (1); the mean–variance link (log1p, sctransform,
+    analytic Pearson residuals) and the fold-change symmetry of a log scale are solid working
+    knowledge (2). Luecken & Theis 2019 state both: distances between log values are log fold
+    changes, and the log transform mitigates the mean–variance relationship. The lead's spatial
+    twist (Bhuva et al. 2024: library size follows tissue regions, so naive normalisation can
+    erase biology) is in the depth note and the reveal rather than a candidate: as a goal it
+    would be a decoy ("remove RNA-content differences between regions"), which clashes with the
+    valid cell-size item (also a real difference that gets scaled out), so an expert could argue
+    either way. SpaNorm (Salim et al. 2025) and Atta et al. 2024 back the reveal; OSTA
+    summarises both. Decoys are spatial-specific problems that per-spot or per-cell scaling
+    cannot solve: diffusion (SpotClean), mixed spots (deconvolution), dropout (imputation is a
+    separate step) and segmentation errors (Baysor). Points to check: (1) no tier-3 item; a
+    reviewer may want one (I considered "cells cut by the section plane", but it overlaps the
+    cell-size item, now folded into its note); (2) Pearson residuals give zeros a negative value,
+    which the dropout note says so that nobody reads them as imputed counts. 8 candidates (single
+    column): 4 valid (weights 10+10+25+25), 4 decoys. DOIs checked on Crossref (2026-12-13).
+    2026-12-13 fact-check: the dropout decoy now reads "Fill in genes that got zero counts" (imputation); the old "recover
+    transcripts missed by capture" overlapped the valid depth-and-capture answer. Reveal: only the log turns fold changes
+    into distances.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

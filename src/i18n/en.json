@@ -103,5 +103,16 @@
   "share.attempt": "attempt {n}",
   "lang.current": "Language: {name}",
   "credits.testers": "Citizen testers",
-  "credits.testersInvite": "Your name could be here: ask us for a test build!"
+  "credits.testersInvite": "Your name could be here: ask us for a test build!",
+  "estimate.placeholder": "Your guess",
+  "estimate.submit": "Guess",
+  "estimate.hint": "Type a number. The closer you get, the more points you score.",
+  "estimate.invalid": "Type a number greater than zero, for example 250.",
+  "estimate.on": "Spot on! +{points} pts",
+  "estimate.low": "About {factor}× too low · +{points} pts",
+  "estimate.high": "About {factor}× too high · +{points} pts",
+  "estimate.answer": "Answer: {value}",
+  "estimate.range": "anything from {low} to {high} counts as spot on",
+  "estimate.yours": "Your guess: {value}",
+  "estimate.recap": "You guessed {guess}; the answer is {answer}."
 }

@@ -1,0 +1,117 @@
+# Drafted by Claude (2026-12-13), idea A1 in docs/round-ideas.md: cancer still inside a breast duct ("in situ")
+# next to cancer that has broken out ("invasive"). Real H&E by Sarahkayb (CC BY-SA 4.0, Wikimedia Commons).
+# Original in data/raw/invasion-spot/ (gitignored); game copy is a square crop downscaled to 640 px.
+# Needs review by a group member with histopathology experience before it ships.
+id: invasion-spot
+mode: education
+type: spot
+status: draft
+topics: [histology, cancer]
+prompt:
+  en: "Most breast cancers start inside the milk ducts. While the duct's wall (basement membrane) still holds the cancer cells in, the cancer is \"in situ\" (\"in place\"). In this real slice of breast, stained pink and purple (H&E), part of the cancer sits inside a big, swollen duct (it counts as in situ) and part is out in the tissue around it. Tap where the cancer is outside the duct."
+  fr: "La plupart des cancers du sein naissent dans les canaux du lait (canaux galactophores). Tant que la paroi du canal (membrane basale) retient les cellules cancéreuses, le cancer est dit « in situ » (« en place »). Dans cette vraie tranche de sein, colorée en rose et violet (coloration HE), une partie du cancer se trouve dans un gros canal dilaté (elle compte comme in situ) et une autre partie est dehors, dans le tissu autour. Touche l’endroit où le cancer est hors du canal."
+  de: "Die meisten Brustkrebserkrankungen beginnen in den Milchgängen. Solange die Wand des Milchgangs (Basalmembran) die Krebszellen noch zurückhält, heißt der Krebs „in situ“ („am Ort“). In dieser echten Scheibe Brustgewebe, rosa und lila gefärbt (HE-Färbung), liegt ein Teil des Krebses in einem großen, erweiterten Milchgang (er gilt als in situ), ein anderer Teil draußen im Gewebe drumherum. Tippe dorthin, wo der Krebs außerhalb des Milchgangs ist."
+prompt_note:
+  en: "Tip: inside the duct, the cancer sits in one big space with a smooth, thin edge. Cancer outside it (invasive cancer) forms small, irregular clusters in the pink tissue around it."
+  fr: "Astuce : dans le canal, le cancer se trouve dans un seul grand espace au bord lisse et fin. Le cancer qui est dehors (cancer invasif) forme de petits amas irréguliers dans le tissu rose tout autour."
+  de: "Tipp: Im Milchgang liegt der Krebs in einem einzigen großen Raum mit glattem, dünnem Rand. Krebs außerhalb (invasiver Krebs) bildet kleine, unregelmäßige Häufchen im rosa Gewebe drumherum."
+image:
+  src: invasion-spot/breast-papillary-and-invasive-carcinoma.jpg
+  alt:
+    en: "H&E micrograph of breast tissue: the upper half is a large space with a thin purple lining, full of branching purple fronds of cancer cells floating in pale fluid; it bulges down to the lower right. Below the lining, dense pink fibrous tissue holds many small, irregular purple clusters and rings of cancer cells, most of them at the lower left."
+    fr: "Image au microscope de tissu mammaire en coloration HE : la moitié supérieure est un grand espace bordé d’une fine ligne violette, rempli de franges violettes ramifiées de cellules cancéreuses qui flottent dans un liquide pâle ; il se bombe vers le bas à droite. Sous cette bordure, un tissu fibreux rose et dense contient de nombreux petits amas et anneaux violets irréguliers de cellules cancéreuses, surtout en bas à gauche."
+    de: "HE-gefärbte Mikroskopaufnahme von Brustgewebe: Die obere Hälfte ist ein großer Raum mit dünnem lila Rand, voller verzweigter lila Zotten aus Krebszellen, die in blasser Flüssigkeit schwimmen; er wölbt sich nach unten rechts. Unter dem Rand liegt dichtes, rosa Bindegewebe mit vielen kleinen, unregelmäßigen lila Häufchen und Ringen aus Krebszellen, die meisten unten links."
+  credit: "Sarahkayb, \"Breast EncystedPapillaryCarcinoma InfiltratingDuctalCarcinoma PA\", CC BY-SA 4.0, via Wikimedia Commons (cropped and resized; this version is also CC BY-SA 4.0)"
+  license: CC-BY-SA-4.0
+  source_url: "https://commons.wikimedia.org/wiki/File:Breast_EncystedPapillaryCarcinoma_InfiltratingDuctalCarcinoma_PA.JPG"
+  modified: true
+taps: 1
+targets:
+  - shape: polygon
+    points:
+      - [0.0, 0.45]
+      - [0.1, 0.45]
+      - [0.2, 0.5]
+      - [0.3, 0.58]
+      - [0.38, 0.66]
+      - [0.45, 0.71]
+      - [0.6, 0.73]
+      - [0.7, 0.76]
+      - [0.85, 0.77]
+      - [1.0, 0.76]
+      - [1.0, 1.0]
+      - [0.0, 1.0]
+    label: { en: "Invasive carcinoma (outside the duct)", fr: "Carcinome invasif (hors du canal)", de: "Invasives Karzinom (außerhalb des Milchgangs)" }
+reveal:
+  - speaker: lumma
+    text:
+      en: "Inside the duct, the cancer counts as \"in situ\". Out in the tissue around it, it is \"invasive\"."
+      fr: "Dans le canal, le cancer compte comme « in situ ». Dehors, dans le tissu autour, il est « invasif »."
+      de: "Im Milchgang gilt der Krebs als „in situ“. Draußen im Gewebe drumherum ist er „invasiv“."
+  - speaker: noly
+    text:
+      en: "And that matters: cancer still inside the duct is the earliest stage (stage 0). Once it breaks out, it can reach tiny blood and lymph vessels, so doctors stage it and treat it differently."
+      fr: "Et ça compte : un cancer encore dans le canal est au tout premier stade (stade 0). Une fois sorti, il peut atteindre de minuscules vaisseaux sanguins et lymphatiques, alors les médecins ne le classent pas et ne le soignent pas de la même façon."
+      de: "Und das ist wichtig: Krebs, der noch im Milchgang steckt, ist im frühesten Stadium (Stadium 0). Ist er ausgebrochen, kann er winzige Blut- und Lymphgefäße erreichen, deshalb stufen Ärztinnen und Ärzte ihn anders ein und behandeln ihn anders."
+sources:
+  - kind: website
+    label: "Sarahkayb, \"Breast EncystedPapillaryCarcinoma InfiltratingDuctalCarcinoma PA\" (own work, CC BY-SA 4.0), Wikimedia Commons file page"
+    url: "https://commons.wikimedia.org/wiki/File:Breast_EncystedPapillaryCarcinoma_InfiltratingDuctalCarcinoma_PA.JPG"
+    note: "Author's description: \"Breast - Intracystic papillary adenocarcinoma with associated invasive ductal carcinoma\". Original 3070x2395 px. Game copy: crop x 0-2395, y 0-2395 (square, left part), downscaled to 640 px JPEG (PIL, quality 60, 74 KB)."
+  - kind: textbook
+    label: "WHO Classification of Tumours Editorial Board (2019) Breast Tumours, WHO Classification of Tumours, 5th ed., vol. 2. IARC, Lyon: DCIS is a neoplastic epithelial proliferation confined to the ductal-lobular system; encapsulated papillary carcinoma without conventional invasive carcinoma is staged and managed as in situ disease (pTis)"
+  - kind: textbook
+    label: "Amin MB et al. (eds) (2017) AJCC Cancer Staging Manual, 8th ed., Springer: breast Tis (DCIS) = stage 0; encapsulated and solid papillary carcinoma without invasion are classified as Tis"
+  - kind: textbook
+    label: "Kumar V, Abbas AK, Aster JC (2020) Robbins and Cotran Pathologic Basis of Disease, 10th ed., Elsevier: carcinoma in situ (malignant cells that have not breached the basement membrane) vs invasive carcinoma; invasion is the prerequisite for metastasis through lymphatics and blood vessels"
+  - kind: website
+    label: "American Cancer Society: Ductal carcinoma in situ (DCIS), cells have not spread through the duct walls into the surrounding breast tissue; considered stage 0 (non-invasive) breast cancer"
+    url: "https://www.cancer.org/cancer/types/breast-cancer/about/types-of-breast-cancer/dcis.html"
+  - kind: website
+    label: "American Cancer Society: Treatment of ductal carcinoma in situ (DCIS)"
+    url: "https://www.cancer.org/cancer/types/breast-cancer/treatment/treatment-of-breast-cancer-by-stage/treatment-of-ductal-carcinoma-in-situ-dcis.html"
+  - kind: website
+    label: "National Cancer Institute, Dictionary of Cancer Terms: carcinoma in situ"
+    url: "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/carcinoma-in-situ"
+  - kind: website
+    label: "National Cancer Institute, Dictionary of Cancer Terms: invasive cancer"
+    url: "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/invasive-cancer"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    Idea A1 (lead's pick). Licence checked on the Commons file page (wikitext and API) on 2026-12-13: own work by
+    Sarahkayb, {{self|cc-by-sa-4.0}}; the cropped copy stays CC BY-SA 4.0 and the credit says so.
+    IMAGE CHOICE, PLEASE CHECK: I found no openly licensed low-power image of classic DCIS right next to invasive
+    ductal carcinoma that a newcomer could read. This one is the clearest "inside vs outside" picture: the author
+    labels it intracystic (encapsulated) papillary carcinoma with associated invasive ductal carcinoma. So the
+    in situ part is an encapsulated papillary carcinoma (EPC) in a cystically dilated duct, not textbook DCIS.
+    WHO 2019 and AJCC 8 stage EPC without invasion as Tis, which supports "still in place / stage 0", but whether
+    a basement membrane surrounds EPC is debated (myoepithelial cells are usually absent at its edge). The text
+    therefore says only "a big, swollen duct" and never names DCIS. If a reviewer finds this too loose,
+    alternatives seen: Moatasim & Mamoon 2022 Cureus Fig. 2c "microinvasion" next to DCIS (CC BY 4.0, Commons
+    "Histopathology of microinvasive ductal carcinoma in situ, original.png"; textbook concept but only 465 px and
+    yellow-cast), or a TCGA-BRCA field via IDC (CC BY 3.0, would need a search through slides).
+    OUTLINE, PLEASE CHECK: one generous polygon (38% of the image) covering everything below the cyst lining,
+    kept about 2-3% of the width below the lining so taps on the lining itself or inside the cyst miss. It
+    includes the compressed fibrous band (capsule) just under the lining at the centre and right, where there
+    are few or no tumour glands; I kept it in because a player who taps "just outside the duct" has understood
+    the idea, but a pathologist may prefer to start the target at the gland-bearing stroma. That the glands in
+    the pink stroma are invasive carcinoma rests on the author's label and my reading (irregular cribriform and
+    tubular nests in dense collagen, no duct-like rim); drawn by eye on the 640 px copy and checked with an
+    overlay. A random tap hits about 38% of the time.
+    Audience: player A only needs the tip (one big smooth-edged space vs small clusters in pink tissue); the
+    fronds inside the cyst also look like clusters but float in pale fluid, not in pink tissue, which the tip
+    points out. Real terms in brackets: basement membrane, H&E, invasive cancer (FR also "canaux galactophores").
+    Reveal claims: same cells, location decides in situ vs invasive (Robbins; NCI); DCIS is stage 0 (ACS, AJCC);
+    invasion is what lets cancer reach lymph and blood vessels (Robbins). The reveal says the stage and treatment
+    differ, without naming treatments (no medical advice). Disease relevance: cancer staging.
+    2026-12-13 fact-check: the image doesn't show cells escaping through a wall (an encapsulated papillary carcinoma
+    is staged Tis by convention; some pathologists see it as an indolent invasive tumour with pushing borders), so the
+    prompt now says the part in the duct "counts as in situ" and asks where the cancer is outside the duct; the reveal
+    no longer says "same cells on both sides" (morphology differs). The target now starts where the tumour glands start
+    (about 0.45 at the left, 0.71 in the middle, 0.76 at the right), leaving out the gland-free capsule band under the
+    lining. Prompt trimmed; French no-break spaces; German "Brustkrebserkrankungen".
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

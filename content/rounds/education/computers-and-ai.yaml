@@ -1,0 +1,219 @@
+# Drafted by Claude (2026-12-13) for v0.7.2 (round-ideas D1, picked by the lead).
+# Needs review by a group member before it ships.
+id: computers-and-ai
+mode: education
+type: pick
+status: draft
+topics: [spatial-omics, data-analysis, ai]
+prompt:
+  en: "One tissue slice can hold hundreds of thousands of cells: far too many to check one by one by eye. So once everything has been measured, computers take over, often with programs that learn from examples (artificial intelligence, AI). Which of these jobs do the programs do with the pictures and data?"
+  fr: "Une seule tranche de tissu peut contenir des centaines de milliers de cellules : bien trop pour les vérifier une à une à l’œil. Une fois les mesures faites, ce sont donc les ordinateurs qui s’en chargent, souvent avec des programmes qui apprennent à partir d’exemples (intelligence artificielle, IA). Lesquelles de ces tâches les programmes accomplissent-ils avec les images et les données ?"
+  de: "Eine einzige Gewebescheibe kann Hunderttausende Zellen enthalten: viel zu viele, um sie einzeln mit bloßem Auge zu prüfen. Sobald alles gemessen ist, übernehmen deshalb Computer, oft mit Programmen, die aus Beispielen lernen (künstliche Intelligenz, KI). Welche dieser Aufgaben erledigen die Programme mit den Bildern und Daten?"
+candidates:
+  - id: outline-cells
+    label:
+      en: "Drawing an outline around every cell (cell segmentation)"
+      fr: "Tracer le contour de chaque cellule (segmentation cellulaire)"
+      de: "Um jede Zelle einen Umriss ziehen (Zellsegmentierung)"
+    valid: true
+    tier: 1
+    note:
+      en: "Trained on huge numbers of cells outlined by people, these programs now draw outlines about as well as experts. With every cell outlined, counting them is easy."
+      fr: "Entraînés sur d’énormes quantités de cellules détourées à la main, ces programmes tracent aujourd’hui les contours à peu près aussi bien que des experts. Une fois chaque cellule détourée, les compter devient facile."
+      de: "Trainiert mit riesigen Mengen von Hand umrandeter Zellen, ziehen diese Programme die Umrisse heute etwa so gut wie Fachleute. Hat jede Zelle ihren Umriss, ist das Zählen ein Kinderspiel."
+  - id: spot-tumour
+    label:
+      en: "Finding the tumour areas in the pictures (tumour detection)"
+      fr: "Repérer les zones de tumeur dans les images (détection de tumeur)"
+      de: "Die Tumorbereiche in den Bildern finden (Tumorerkennung)"
+    valid: true
+    tier: 1
+    note:
+      en: "A program that learns from examples (machine learning) first studies many slices whose diagnosis is already known. Then it finds suspicious areas in new slices on its own."
+      fr: "Un programme qui apprend à partir d’exemples (apprentissage automatique) étudie d’abord beaucoup de tranches dont le diagnostic est déjà connu. Ensuite, il repère tout seul les zones suspectes dans de nouvelles tranches."
+      de: "Ein Programm, das aus Beispielen lernt (maschinelles Lernen), studiert zuerst viele Scheiben, deren Diagnose schon feststeht. Danach findet es verdächtige Bereiche in neuen Scheiben von selbst."
+  - id: stitch-photos
+    label:
+      en: "Joining many small photos of the slice into one big picture (stitching)"
+      fr: "Assembler de nombreuses petites photos de la tranche en une grande image (stitching)"
+      de: "Viele kleine Fotos der Scheibe zu einem großen Bild zusammensetzen (Stitching)"
+    valid: true
+    tier: 2
+    note:
+      en: "A microscope photographs a big slice in small tiles, often more than a hundred. A program joins them seamlessly, like a panorama on a phone."
+      fr: "Un microscope photographie une grande tranche par petits morceaux, souvent plus d’une centaine. Un programme les raccorde sans couture, comme un panorama sur un téléphone."
+      de: "Ein Mikroskop fotografiert eine große Scheibe in kleinen Kacheln, oft mehr als hundert. Ein Programm fügt sie nahtlos zusammen, wie ein Panoramafoto auf dem Handy."
+  - id: cell-types
+    label:
+      en: "Naming each cell's type from the molecules it carries (cell-type annotation)"
+      fr: "Nommer le type de chaque cellule d’après les molécules qu’elle porte (annotation des types cellulaires)"
+      de: "Jeder Zelle anhand ihrer Moleküle einen Zelltyp zuordnen (Zelltyp-Annotation)"
+    valid: true
+    tier: 2
+    note:
+      en: "Programs group cells with similar RNA or proteins (clustering) and give each group a name: T cells, cancer cells, nerve cells… Researchers then check that the names make sense."
+      fr: "Les programmes regroupent les cellules aux ARN ou aux protéines semblables (clustering) et donnent un nom à chaque groupe : lymphocytes T, cellules cancéreuses, neurones… Les scientifiques vérifient ensuite que ces noms tiennent la route."
+      de: "Programme fassen Zellen mit ähnlicher RNA oder ähnlichen Proteinen zu Gruppen zusammen (Clustering) und geben jeder Gruppe einen Namen: T-Zellen, Krebszellen, Nervenzellen … Forschende prüfen dann, ob die Namen passen."
+  - id: neighbours
+    label:
+      en: "Finding which cell types like to sit together (neighbourhood analysis)"
+      fr: "Trouver quels types de cellules aiment se retrouver ensemble (analyse de voisinage)"
+      de: "Herausfinden, welche Zelltypen gern beieinandersitzen (Nachbarschaftsanalyse)"
+    valid: true
+    tier: 2
+    note:
+      en: "Programs check the neighbours of every single cell and spot groups that keep turning up together, such as immune cells gathered at a tumour's edge in colon cancer."
+      fr: "Les programmes passent en revue les voisines de chaque cellule et repèrent les groupes qui reviennent sans cesse, comme des cellules immunitaires rassemblées au bord d’une tumeur dans le cancer du côlon."
+      de: "Programme prüfen die Nachbarn jeder einzelnen Zelle und entdecken Gruppen, die immer wieder zusammen auftauchen, etwa Immunzellen am Rand eines Tumors bei Dickdarmkrebs."
+  - id: line-up-slices
+    label:
+      en: "Lining up the pictures of neighbouring slices (registration)"
+      fr: "Aligner les images de tranches voisines (recalage)"
+      de: "Die Bilder benachbarter Scheiben deckungsgleich ausrichten (Registrierung)"
+    valid: true
+    tier: 3
+    note:
+      en: "Neighbouring slices never land on the glass in exactly the same way. Programs shift, turn and gently stretch the pictures until they match, so they can be compared or stacked into 3D."
+      fr: "Des tranches voisines ne se posent jamais exactement de la même façon sur le verre. Les programmes décalent, tournent et étirent doucement les images jusqu’à ce qu’elles coïncident, pour pouvoir les comparer ou les empiler en 3D."
+      de: "Benachbarte Scheiben landen nie genau gleich auf dem Glas. Programme verschieben, drehen und dehnen die Bilder sanft, bis sie zusammenpassen, damit man sie vergleichen oder zu einem 3D-Bild stapeln kann."
+  - id: preserve-tissue
+    label:
+      en: "Saving the tissue from decay, so it keeps for years (fixation)"
+      fr: "Préserver le tissu de la décomposition pendant des années (fixation)"
+      de: "Das Gewebe vor dem Zerfall bewahren, damit es jahrelang hält (Fixierung)"
+    valid: false
+    note:
+      en: "That's chemistry, done in the lab soon after the sample is taken: a preservative (formalin) stops the tissue from decaying. No program can do that to real tissue."
+      fr: "Ça, c’est de la chimie, faite au labo peu après le prélèvement : un conservateur (le formol) empêche le tissu de se décomposer. Aucun programme ne peut faire ça à un vrai tissu."
+      de: "Das ist Chemie, im Labor bald nach der Probenentnahme: Ein Konservierungsmittel (Formalin) verhindert, dass das Gewebe zerfällt. Kein Programm kann das mit echtem Gewebe machen."
+  - id: copy-rna
+    label:
+      en: "Making many copies of the RNA so it is easier to detect (amplification)"
+      fr: "Faire de nombreuses copies de l’ARN pour mieux le détecter (amplification)"
+      de: "Viele Kopien der RNA herstellen, damit man sie leichter nachweist (Amplifikation)"
+    valid: false
+    note:
+      en: "Also lab chemistry: enzymes copy the RNA, or a probe stuck to it, again and again on the slide or in a tube, before anything is read. Programs only get the signals that come out."
+      fr: "Encore de la chimie de labo : des enzymes copient l’ARN, ou une sonde fixée dessus, encore et encore, sur la lame ou dans un tube, avant toute lecture. Les programmes ne reçoivent que les signaux qui en sortent."
+      de: "Auch das ist Laborchemie: Enzyme kopieren die RNA, oder eine daran gebundene Sonde, immer wieder, auf dem Objektträger oder im Röhrchen, bevor irgendetwas ausgelesen wird. Die Programme bekommen nur die Signale, die dabei herauskommen."
+  - id: glowing-antibodies
+    label:
+      en: "Lighting up chosen proteins with glowing antibodies (immunofluorescence)"
+      fr: "Faire briller des protéines choisies avec des anticorps lumineux (immunofluorescence)"
+      de: "Ausgewählte Proteine mit leuchtenden Antikörpern sichtbar machen (Immunfluoreszenz)"
+    valid: false
+    note:
+      en: "That's done on the real slice: antibodies carrying a glowing dye are washed over it, and each sticks to its own protein. The microscope photographs the glow; programs analyse the photos."
+      fr: "Ça se fait sur la vraie tranche : on y verse des anticorps porteurs d’un colorant lumineux, et chacun s’accroche à sa protéine. Le microscope photographie la lueur ; les programmes analysent les photos."
+      de: "Das passiert auf der echten Scheibe: Antikörper mit einem Leuchtfarbstoff werden darübergegeben, und jeder heftet sich an sein Protein. Das Mikroskop fotografiert das Leuchten, die Programme werten die Fotos aus."
+  - id: position-tags
+    label:
+      en: "Catching the RNA on a slide dotted with DNA tags, one per position (spatial barcoding)"
+      fr: "Capturer l’ARN sur une lame parsemée d’étiquettes d’ADN, une par position (codes-barres spatiaux)"
+      de: "Die RNA auf einem Objektträger mit DNA-Etiketten einfangen, eines pro Position (räumliches Barcoding)"
+    valid: false
+    note:
+      en: "That's done on the glass, in the lab: the RNA sticks to the tag beneath it, which records where it came from. Programs only read the tags afterwards, to put each RNA back in its place."
+      fr: "Ça se fait sur le verre, au labo : l’ARN se colle à l’étiquette juste en dessous, qui garde la trace de sa position. Les programmes ne font que lire les étiquettes ensuite, pour replacer chaque ARN au bon endroit."
+      de: "Das passiert auf dem Glas, im Labor: Die RNA haftet an dem Etikett darunter, das festhält, woher sie kam. Die Programme lesen die Etiketten erst danach aus, um jede RNA wieder an ihren Platz zu setzen."
+reveal:
+  - speaker: noly
+    text:
+      en: "Hundreds of thousands of cells in one slice? Even I can't look at everything at once! AI here means programs that learn from examples, like a phone that learns to recognise your face."
+      fr: "Des centaines de milliers de cellules dans une seule tranche ? Même moi, je ne peux pas tout regarder d’un coup ! Ici, l’IA, ce sont des programmes qui apprennent à partir d’exemples, comme un téléphone qui apprend à reconnaître ton visage."
+      de: "Hunderttausende Zellen in einer Scheibe? Nicht einmal ich kann alles auf einmal anschauen! KI heißt hier: Programme, die aus Beispielen lernen, wie ein Handy, das lernt, dein Gesicht zu erkennen."
+  - speaker: lumma
+    text:
+      en: "Preserving, copying, lighting up and tagging are lab work on the real tissue. After that, programs take over, and some are already authorised to help doctors spot cancer in biopsies."
+      fr: "Conserver, copier, faire briller, étiqueter : ça, c’est du travail de labo sur le vrai tissu. Ensuite, les programmes prennent le relais, et certains sont déjà autorisés à aider les médecins à repérer un cancer dans des biopsies."
+      de: "Konservieren, Kopieren, Leuchten lassen, Markieren: Das ist Laborarbeit am echten Gewebe. Danach übernehmen die Programme, und manche sind schon zugelassen, um Ärztinnen und Ärzten zu helfen, Krebs in Biopsien zu finden."
+sources:
+  - kind: literature
+    label: "Lin JR et al. (2018) Highly multiplexed immunofluorescence imaging of human tissues and tumors using t-CyCIF and conventional optical microscopes. eLife 7:e31657 (a whole tumour section of ~10^6 cells; whole-slide images stitched from 143 to 221 tiles; antibodies with fluorophores applied to FFPE slides; registration across cycles, then segmentation)"
+    url: "https://doi.org/10.7554/eLife.31657"
+  - kind: literature
+    label: "Greenwald NF et al. (2022) Whole-cell segmentation of tissue images with human-level performance using large-scale data annotation and deep learning. Nat Biotechnol 40:555-565"
+    url: "https://doi.org/10.1038/s41587-021-01094-0"
+  - kind: literature
+    label: "Stringer C et al. (2021) Cellpose: a generalist algorithm for cellular segmentation. Nat Methods 18:100-106"
+    url: "https://doi.org/10.1038/s41592-020-01018-x"
+  - kind: literature
+    label: "LeCun Y, Bengio Y & Hinton G (2015) Deep learning. Nature 521:436-444 (programs that learn to recognise objects in images from labelled examples)"
+    url: "https://doi.org/10.1038/nature14539"
+  - kind: literature
+    label: "Campanella G et al. (2019) Clinical-grade computational pathology using weakly supervised deep learning on whole slide images. Nat Med 25:1301-1309 (trained on slides with known diagnoses)"
+    url: "https://doi.org/10.1038/s41591-019-0508-1"
+  - kind: literature
+    label: "Song AH et al. (2023) Artificial intelligence for digital and computational pathology. Nat Rev Bioeng 1:930-949 (review)"
+    url: "https://doi.org/10.1038/s44222-023-00096-8"
+  - kind: website
+    label: "US FDA (2021) De Novo decision summary DEN200080: software-only device (deep learning) that assists pathologists in detecting foci suspicious for cancer in scanned prostate needle biopsy images"
+    url: "https://www.accessdata.fda.gov/cdrh_docs/reviews/DEN200080.pdf"
+  - kind: literature
+    label: "Muhlich JL et al. (2022) Stitching and registering highly multiplexed whole-slide images of tissues and tumors using ASHLAR. Bioinformatics 38:4613-4621"
+    url: "https://doi.org/10.1093/bioinformatics/btac544"
+  - kind: literature
+    label: "Heumos L et al. (2023) Best practices for single-cell analysis across modalities. Nat Rev Genet 24:550-572 (clustering and cell-type annotation)"
+    url: "https://doi.org/10.1038/s41576-023-00586-w"
+  - kind: literature
+    label: "Schürch CM et al. (2020) Coordinated cellular neighborhoods orchestrate antitumoral immunity at the colorectal cancer invasive front. Cell 182:1341-1359"
+    url: "https://doi.org/10.1016/j.cell.2020.07.005"
+  - kind: literature
+    label: "Palla G et al. (2022) Squidpy: a scalable framework for spatial omics analysis. Nat Methods 19:171-178 (neighbourhood enrichment on a spatial graph)"
+    url: "https://doi.org/10.1038/s41592-021-01358-2"
+  - kind: literature
+    label: "Zeira R et al. (2022) Alignment and integration of spatial transcriptomics data. Nat Methods 19:567-575 (aligning adjacent slices and stacking them in 3D)"
+    url: "https://doi.org/10.1038/s41592-022-01459-6"
+  - kind: literature
+    label: "Howat WJ & Wilson BA (2014) Tissue fixation and the effect of molecular fixatives on downstream staining procedures. Methods 70:12-19"
+    url: "https://doi.org/10.1016/j.ymeth.2014.01.022"
+  - kind: textbook
+    label: "Suvarna, Layton & Bancroft (eds) Bancroft's Theory and Practice of Histological Techniques, 8th ed. (2019), chapter on fixation (formalin stops autolysis and decay)"
+  - kind: literature
+    label: "Janesick A et al. (2023) High resolution mapping of the tumor microenvironment using integrated single-cell, spatial and in situ analysis. Nat Commun 14:8353 (probes bound to RNA, then rolling circle amplification on the slide, before imaging)"
+    url: "https://doi.org/10.1038/s41467-023-43458-x"
+  - kind: literature
+    label: "Rao A et al. (2021) Exploring tissue architecture using spatial transcriptomics. Nature 596:211-220 (review: amplification steps; slides arrayed with spatially barcoded capture probes)"
+    url: "https://doi.org/10.1038/s41586-021-03634-9"
+  - kind: literature
+    label: "Ståhl PL et al. (2016) Visualization and analysis of gene expression in tissue sections by spatial transcriptomics. Science 353:78-82 (RNA captured by positional DNA barcodes printed on the slide)"
+    url: "https://doi.org/10.1126/science.aaf2403"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New round (round-ideas D1, lead's pick for v0.7.2): a tissue map holds too much for human eyes, so
+    computers and AI do the analysis. The lead found the first sketch a good question but badly phrased,
+    answers included. Changes: (1) the prompt now sets a clear scope, "once the slice has been measured,
+    computers take over the pictures and data", which makes every lab step on the real tissue clearly
+    false, and it names AI as "programs that learn from examples" (real term in brackets), not chatbots;
+    "once measured" rather than "once scanned", because in sequencing-based methods the H&E scan comes
+    before capture and amplification. (2) Each valid answer is one concrete task with its term:
+    segmentation, recognising tumour areas (machine learning), stitching, cell-type annotation,
+    neighbourhood analysis, registration. "Counting" is no longer a separate option (it follows from
+    segmentation, said in that note), so all ten labels carry a bracket and none stands out. (3) The
+    sketch's decoys were weak: "cutting the slices" (computer-controlled microtomes and stainers exist),
+    "choosing the research question" (arguable now that AI tools suggest hypotheses) and "reading the
+    patient's mind" (a silly giveaway). The new decoys are lab chemistry phrased with computer-sounding
+    verbs (saving, copying, lighting up, tagging), so they tempt players A and B, but no program can do
+    them to real tissue. Tiers: A sees that a computer can outline cells and that AI can learn to
+    recognise tumours, like faces (tier 1); B can picture stitching photos, sorting cells by their
+    molecules and finding neighbours (tier 2); registration needs C (tier 3). Decoys: fixation (A, B),
+    amplification and immunofluorescence (B), spatial barcoding (C: barcodes are DNA on the slide).
+    6 valid (1, 1, 2, 2, 2, 3), 4 decoys; labels above 34 characters, so one column. Points to check:
+    (1) "hundreds of thousands of cells" per slice: Lin et al. 2018 report a whole tumour section of
+    ~10^6 cells; (2) "about
+    as well as experts" follows Greenwald et al. 2022 ("human-level performance"); (3) "already
+    authorised to help doctors spot cancer in biopsies" rests on the FDA De Novo decision DEN200080
+    (2021, prostate needle biopsies, assistive, not a primary diagnosis), cited without the product's
+    company name; (4) the amplification note says "the RNA, or a probe stuck to it": cDNA is amplified by
+    PCR in sequencing-based methods, padlock probes by rolling circle amplification in some imaging
+    methods; methods without amplification (e.g. MERFISH) don't change the decoy; (5) a specialist might
+    mention virtual staining (AI that makes unstained images look stained); the decoy says antibodies
+    on the real slice, so it holds; (6) French "(stitching)" is the English loanword used in labs;
+    "assemblage en mosaïque" is the alternative for the French reviewer. Considered and left out:
+    virtual staining as a tier-3 valid answer (research stage, and it would blur the antibody decoy).
+    2026-12-13 (fact-check): the spatial-barcoding decoy now names the physical act ("Catching the RNA on a slide dotted with DNA tags, one per position"), because assigning positions is itself done in software; the cell-type label says "Naming each cell's type" ("sorting" suggested cell sorting by machine); the tumour label is now "Finding the tumour areas in the pictures (tumour detection)", since "after training on examples" repeated the prompt's AI definition (a form cue), and machine learning moved to its note; the phone-face analogy is used once, in the reveal; the prompt now says "once everything has been measured", "one by one by eye" and asks what the programs do with the pictures and data; the reveal adds "lighting up". FR "autorisés à aider", "Une fois les mesures faites".
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

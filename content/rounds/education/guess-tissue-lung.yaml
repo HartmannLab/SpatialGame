@@ -1,0 +1,263 @@
+# Drafted by Claude (2026-12-13). "Guess the tissue" B1 (docs/round-ideas.md): real Human Protein Atlas tissue
+# cores (CC BY 4.0), all from one antibody (ACTB, CAB002621), so stain and scanner are the same on every tile.
+# Originals in data/raw/guess-tissue-lung/ (gitignored, with crops.json); game copies are 1400 px square crops
+# downscaled to 400 px. Needs review by a group member before it ships.
+id: guess-tissue-lung
+mode: education
+type: pick
+status: draft
+topics: [histology, organs]
+prompt:
+  en: "Real slices of human organs, stained brown and blue. Tap every slice of lung!"
+  fr: "De vraies tranches d’organes humains, colorées en brun et bleu. Touche toutes les tranches de poumon !"
+  de: "Echte Scheiben menschlicher Organe, braun und blau gefärbt. Tippe auf jede Scheibe Lunge!"
+prompt_note:
+  en: "Tip: lungs are mostly air. Look for a lace of very thin walls around tiny air sacs (alveoli) of all sizes, with cells dotted along the walls. (Brown marks a protein called actin, blue marks the nuclei; only the shapes matter here.)"
+  fr: "Astuce : les poumons sont surtout faits d’air. Cherche une dentelle de parois très fines autour de minuscules sacs d’air (alvéoles) de toutes les tailles, avec des cellules semées le long des parois. (Le brun marque une protéine, l’actine ; le bleu marque les noyaux ; ici, seules les formes comptent.)"
+  de: "Tipp: Lungen bestehen vor allem aus Luft. Such nach einem feinen Netz aus hauchdünnen Wänden um winzige Lungenbläschen aller Größen, mit Zellen entlang der Wände. (Braun markiert ein Protein namens Aktin, Blau die Zellkerne; hier zählen nur die Formen.)"
+candidates:
+  # --- valid: lung ---
+  - id: lung-a
+    image:
+      src: guess-tissue-lung/lung-a.jpg
+      alt:
+        en: "Micrograph, brown and blue stain: a dense lace of thin wavy walls around many small white spaces, with brown cells along the walls."
+        fr: "Image au microscope, coloration brun et bleu : une dentelle serrée de fines parois ondulées autour de nombreux petits espaces blancs, avec des cellules brunes le long des parois."
+        de: "Mikroskopaufnahme, braun-blau gefärbt: ein dichtes Netz aus dünnen, welligen Wänden um viele kleine weiße Räume, mit braunen Zellen entlang der Wände."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000075624-ACTB/tissue/lung"
+      modified: true
+    valid: true
+    tier: 1
+    note:
+      en: "Lung: a lace of air sacs. The dark brown blobs are cleaning cells (macrophages) that eat dust in the air sacs."
+      fr: "Poumon : une dentelle de sacs d’air. Les taches brun foncé sont des cellules nettoyeuses (macrophages) qui mangent la poussière dans les alvéoles."
+      de: "Lunge: ein feines Netz aus Lungenbläschen. Die dunkelbraunen Kleckse sind Fresszellen (Makrophagen), die in den Bläschen Staub fressen."
+  - id: lung-b
+    image:
+      src: guess-tissue-lung/lung-b.jpg
+      alt:
+        en: "Micrograph, brown and blue stain: large white spaces outlined by very thin walls that meet at little knots."
+        fr: "Image au microscope, coloration brun et bleu : de grands espaces blancs délimités par des parois très fines qui se rejoignent en petits nœuds."
+        de: "Mikroskopaufnahme, braun-blau gefärbt: große weiße Räume, umgeben von hauchdünnen Wänden, die sich in kleinen Knoten treffen."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000075624-ACTB/tissue/lung"
+      modified: true
+    valid: true
+    tier: 1
+    note:
+      en: "Lung: big, round air sacs with walls only a cell or two thick, so oxygen can pass into the blood."
+      fr: "Poumon : de grands sacs d’air ronds, aux parois épaisses d’une ou deux cellules seulement, pour que l’oxygène passe dans le sang."
+      de: "Lunge: große, runde Lungenbläschen mit Wänden aus nur ein, zwei Zellen, damit Sauerstoff ins Blut gelangt."
+  - id: lung-c
+    image:
+      src: guess-tissue-lung/lung-c.jpg
+      alt:
+        en: "Micrograph, brown and blue stain: crumpled thin walls folded over each other, with wide white gaps and a few brown cells."
+        fr: "Image au microscope, coloration brun et bleu : de fines parois froissées, repliées les unes sur les autres, avec de larges vides blancs et quelques cellules brunes."
+        de: "Mikroskopaufnahme, braun-blau gefärbt: zerknitterte dünne Wände, übereinander gefaltet, mit breiten weißen Lücken und ein paar braunen Zellen."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000075624-ACTB/tissue/lung"
+      modified: true
+    valid: true
+    tier: 2
+    note:
+      en: "Lung too: the thin walls got crumpled and torn while the sample was prepared, but it is the same lace of air sacs."
+      fr: "Du poumon aussi : les fines parois ont été froissées et déchirées pendant la préparation de l’échantillon, mais c’est la même dentelle d’alvéoles."
+      de: "Auch Lunge: Die dünnen Wände wurden beim Aufbereiten der Probe zerknittert und eingerissen, aber es ist dasselbe feine Netz aus Lungenbläschen."
+  - id: lung-d
+    image:
+      src: guess-tissue-lung/lung-d.jpg
+      alt:
+        en: "Micrograph, brown and blue stain: a thick round tube with a star-shaped, folded lining in the middle, surrounded by thin lacy walls."
+        fr: "Image au microscope, coloration brun et bleu : un tube rond et épais avec une paroi intérieure plissée en étoile au centre, entouré de fines parois en dentelle."
+        de: "Mikroskopaufnahme, braun-blau gefärbt: eine dicke runde Röhre mit sternförmig gefalteter Auskleidung in der Mitte, umgeben von dünnen, spitzenartigen Wänden."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000075624-ACTB/tissue/lung"
+      modified: true
+    valid: true
+    tier: 3
+    note:
+      en: "Lung: a small airway (bronchiole), the branching tube that carries air to the air sacs. Look at the lace of air sacs all around it."
+      fr: "Poumon : une petite voie aérienne (bronchiole), le tube ramifié qui amène l’air jusqu’aux alvéoles. Regarde la dentelle d’alvéoles tout autour."
+      de: "Lunge: ein kleiner Atemweg (Bronchiole), die verzweigte Röhre, die Luft zu den Lungenbläschen bringt. Sieh dir das feine Netz aus Bläschen rundherum an."
+  # --- decoys: fat, skin, liver ---
+  - id: fat-a
+    image:
+      src: guess-tissue-lung/fat-a.jpg
+      alt:
+        en: "Micrograph, brown and blue stain: a honeycomb of even, tightly packed empty bubbles with hair-thin walls and almost no cells."
+        fr: "Image au microscope, coloration brun et bleu : un nid d’abeilles de bulles vides, régulières et serrées, aux parois fines comme un cheveu, presque sans cellules."
+        de: "Mikroskopaufnahme, braun-blau gefärbt: eine Wabe aus gleichmäßigen, dicht gepackten leeren Blasen mit haarfeinen Wänden und fast ohne Zellen."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000075624-ACTB/tissue/adipose+tissue"
+      modified: true
+    valid: false
+    note:
+      en: "Fat (adipose tissue): each bubble is one fat cell, its fat washed out when the slice was made. Even bubbles, hardly any cells between them."
+      fr: "Graisse (tissu adipeux) : chaque bulle est une cellule graisseuse, dont la graisse a été dissoute lors de la préparation. Des bulles régulières, presque aucune cellule entre elles."
+      de: "Fett (Fettgewebe): Jede Blase ist eine Fettzelle, deren Fett beim Herstellen des Schnitts herausgelöst wurde. Gleichmäßige Blasen, kaum Zellen dazwischen."
+  - id: fat-b
+    image:
+      src: guess-tissue-lung/fat-b.jpg
+      alt:
+        en: "Micrograph, brown and blue stain: rounded empty bubbles of similar size, crossed by a blue streak, with a small round vessel at the bottom."
+        fr: "Image au microscope, coloration brun et bleu : des bulles vides arrondies de taille semblable, traversées par une traînée bleue, avec un petit vaisseau rond en bas."
+        de: "Mikroskopaufnahme, braun-blau gefärbt: rundliche leere Blasen ähnlicher Größe, durchzogen von einem blauen Streifen, mit einem kleinen runden Gefäß unten."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000075624-ACTB/tissue/adipose+tissue"
+      modified: true
+    valid: false
+    note:
+      en: "Fat again, with a band of connective tissue and a small blood vessel. Lung air sacs are bigger, uneven, with more cells on their walls."
+      fr: "Encore de la graisse, avec une bande de tissu de soutien et un petit vaisseau sanguin. Les alvéoles du poumon sont plus grandes, inégales, avec plus de cellules sur leurs parois."
+      de: "Wieder Fett, mit einem Strang Bindegewebe und einem kleinen Blutgefäß. Lungenbläschen sind größer, ungleichmäßig und haben mehr Zellen auf ihren Wänden."
+  - id: skin-a
+    image:
+      src: guess-tissue-lung/skin-a.jpg
+      alt:
+        en: "Micrograph, brown and blue stain: a thick light-brown band of packed cells along the top and left edge, with flaky white layers outside and loose blue-grey tissue inside."
+        fr: "Image au microscope, coloration brun et bleu : une épaisse bande brun clair de cellules serrées le long des bords supérieur et gauche, avec des couches blanches qui s’effritent à l’extérieur et un tissu lâche gris-bleu à l’intérieur."
+        de: "Mikroskopaufnahme, braun-blau gefärbt: ein dickes hellbraunes Band dicht gepackter Zellen am oberen und linken Rand, außen weiße, schuppige Lagen, innen lockeres blaugraues Gewebe."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000075624-ACTB/tissue/skin"
+      modified: true
+    valid: false
+    note:
+      en: "Skin: the outer layer of stacked cells (epidermis) with dead flakes on top, over the tougher layer beneath (dermis)."
+      fr: "Peau : la couche externe de cellules empilées (épiderme), avec des squames mortes au-dessus, posée sur la couche plus solide en dessous (derme)."
+      de: "Haut: die äußere Schicht aus gestapelten Zellen (Epidermis) mit abgestorbenen Schuppen obendrauf, über der festeren Schicht darunter (Dermis)."
+  - id: skin-b
+    image:
+      src: guess-tissue-lung/skin-b.jpg
+      alt:
+        en: "Micrograph, brown and blue stain: a light-brown band of cells along the left edge, loose blue-grey tissue, and a round brown ring with a dot in the centre at the bottom."
+        fr: "Image au microscope, coloration brun et bleu : une bande brun clair de cellules le long du bord gauche, un tissu lâche gris-bleu, et en bas un anneau brun rond avec un point au centre."
+        de: "Mikroskopaufnahme, braun-blau gefärbt: ein hellbraunes Zellband am linken Rand, lockeres blaugraues Gewebe und unten ein runder brauner Ring mit einem Punkt in der Mitte."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000075624-ACTB/tissue/skin"
+      modified: true
+    valid: false
+    note:
+      en: "Skin again: the round ring at the bottom is a hair root (hair follicle) cut across, with the hair in its centre."
+      fr: "Encore de la peau : l’anneau rond en bas est une racine de poil (follicule pileux) coupée en travers, avec le poil au centre."
+      de: "Wieder Haut: Der runde Ring unten ist eine quer geschnittene Haarwurzel (Haarfollikel), mit dem Haar in der Mitte."
+  - id: liver-a
+    image:
+      src: guess-tissue-lung/liver-a.jpg
+      alt:
+        en: "Micrograph, brown and blue stain: a solid, even sheet of large pale cells with round blue nuclei, crossed by fine brown lines and one narrow crack."
+        fr: "Image au microscope, coloration brun et bleu : une nappe pleine et régulière de grosses cellules pâles aux noyaux bleus ronds, parcourue de fines lignes brunes et d’une étroite fente."
+        de: "Mikroskopaufnahme, braun-blau gefärbt: eine dichte, gleichmäßige Fläche großer blasser Zellen mit runden blauen Kernen, durchzogen von feinen braunen Linien und einem schmalen Spalt."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000075624-ACTB/tissue/liver"
+      modified: true
+    valid: false
+    note:
+      en: "Liver: solid rows of big liver cells (hepatocytes), with thin blood channels (sinusoids) between them. No air at all."
+      fr: "Foie : des rangées pleines de grosses cellules du foie (hépatocytes), avec de fins canaux sanguins (sinusoïdes) entre elles. Pas d’air du tout."
+      de: "Leber: dichte Reihen großer Leberzellen (Hepatozyten) mit dünnen Blutkanälen (Sinusoiden) dazwischen. Gar keine Luft."
+  - id: liver-b
+    image:
+      src: guess-tissue-lung/liver-b.jpg
+      alt:
+        en: "Micrograph, brown and blue stain: a solid sheet of pale cells with round blue nuclei and scattered brown dots, with a small gap at the right edge."
+        fr: "Image au microscope, coloration brun et bleu : une nappe pleine de cellules pâles aux noyaux bleus ronds, avec des points bruns éparpillés et une petite fente sur le bord droit."
+        de: "Mikroskopaufnahme, braun-blau gefärbt: eine dichte Fläche blasser Zellen mit runden blauen Kernen und verstreuten braunen Punkten, mit einer kleinen Lücke am rechten Rand."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000075624-ACTB/tissue/liver"
+      modified: true
+    valid: false
+    note:
+      en: "Liver again: the brown dots are cells lining its blood channels. The liver is packed full of cells, the opposite of the airy lung."
+      fr: "Encore du foie : les points bruns sont des cellules qui tapissent ses canaux sanguins. Le foie est rempli de cellules, tout le contraire du poumon plein d’air."
+      de: "Wieder Leber: Die braunen Punkte sind Zellen, die ihre Blutkanäle auskleiden. Die Leber ist randvoll mit Zellen, das Gegenteil der luftigen Lunge."
+reveal:
+  - speaker: lumma
+    text:
+      en: "Lungs are a lace of air sacs with walls so thin that oxygen slips straight into the blood. Fat is bubbly too, but its bubbles are even and nearly empty of cells!"
+      fr: "Les poumons sont une dentelle d’alvéoles aux parois si fines que l’oxygène passe directement dans le sang. La graisse aussi est pleine de bulles, mais elles sont régulières et presque sans cellules !"
+      de: "Lungen sind ein feines Netz aus Lungenbläschen mit so dünnen Wänden, dass Sauerstoff direkt ins Blut schlüpft. Fett ist auch blasig, aber seine Blasen sind gleichmäßig und fast ohne Zellen!"
+  - speaker: noly
+    text:
+      en: "And one slice showed an airway bringing the air in! In emphysema, the walls between air sacs break down, so there is less surface to breathe through."
+      fr: "Et une tranche montrait une voie aérienne qui amène l’air ! Dans l’emphysème, les parois entre les alvéoles se détruisent, alors il reste moins de surface pour respirer."
+      de: "Und eine Scheibe zeigte einen Atemweg, der die Luft hereinbringt! Beim Lungenemphysem gehen die Wände zwischen den Bläschen kaputt, so bleibt weniger Fläche zum Atmen."
+sources:
+  - kind: website
+    label: "Human Protein Atlas, licence and citation guidelines (CC BY 4.0; image credit: Human Protein Atlas)"
+    url: "https://www.proteinatlas.org/about/licence"
+  - kind: literature
+    label: "Uhlén M et al. (2015) Tissue-based map of the human proteome. Science 347:1260419"
+    url: "https://doi.org/10.1126/science.1260419"
+  - kind: database
+    label: "Human Protein Atlas v26: ACTB (ENSG00000075624), antibody CAB002621, normal lung"
+    url: "https://v26.proteinatlas.org/ENSG00000075624-ACTB/tissue/lung"
+    note: "Organ from HPA metadata (tissue 'Lung', SNOMED 'Normal tissue, NOS | Lung'). lung-a: https://images.proteinatlas.org/2621/6575_A_3_4.jpg, crop x 300-1700, y 700-2100. lung-b: 6575_A_2_4.jpg, crop x 1350-2750, y 300-1700. lung-c: 6575_A_1_4.jpg (SNOMED also 'Inflammation, NOS'), crop x 450-1850, y 800-2200. lung-d: 6575_A_2_4.jpg, crop x 700-2100, y 1400-2800. Originals 3000x3000 px; crops downscaled to 400 px."
+  - kind: database
+    label: "Human Protein Atlas v26: ACTB, antibody CAB002621, normal adipose tissue"
+    url: "https://v26.proteinatlas.org/ENSG00000075624-ACTB/tissue/adipose+tissue"
+    note: "fat-a: 6575_B_2_8.jpg (SNOMED 'Soft tissue'), crop x 500-1900, y 500-1900. fat-b: 6575_B_2_7.jpg (SNOMED 'Soft tissue'), crop x 900-2300, y 1000-2400."
+  - kind: database
+    label: "Human Protein Atlas v26: ACTB, antibody CAB002621, normal skin"
+    url: "https://v26.proteinatlas.org/ENSG00000075624-ACTB/tissue/skin"
+    note: "skin-a and skin-b: two crops of 6575_B_8_1.jpg ('Skin 1'): x 950-2350, y 250-1650 and x 950-2350, y 1500-2900."
+  - kind: database
+    label: "Human Protein Atlas v26: ACTB, antibody CAB002621, normal liver"
+    url: "https://v26.proteinatlas.org/ENSG00000075624-ACTB/tissue/liver"
+    note: "liver-a and liver-b: two crops of 6575_A_9_4.jpg: x 300-1700, y 400-1800 and x 1100-2500, y 1250-2650."
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e (2022), 22.1 Organs and structures of the respiratory system (bronchioles, alveoli: thin walls for gas exchange, alveolar macrophages)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-1-organs-and-structures-of-the-respiratory-system"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e (2022), 4.3 Connective tissue (adipose tissue: fat cells with little extracellular matrix)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/4-3-connective-tissue-supports-and-protects"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e (2022), 5.1 Layers of the skin and 5.2 Accessory structures of the skin (hair follicle)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e (2022), 23.6 Accessory organs in digestion (liver: plates of hepatocytes, sinusoids lined by endothelial and Kupffer cells)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder"
+  - kind: website
+    label: "NHLBI, COPD: emphysema damages the walls between the air sacs"
+    url: "https://www.nhlbi.nih.gov/health/copd"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    "Guess the tissue" B1, picked by the lead ("make it easy, not more than 3 or 4 tissue types"). Four tissue
+    types: lung (4 valid tiles), fat, skin and liver (2 decoys each). Ground truth is the organ in the HPA
+    metadata of each image (tissue name and SNOMED code, from the v26 XML of ACTB and the gene's tissue pages,
+    checked 2026-12-13); every image is listed on the HPA v26 tissue page given as its source_url. Images: one
+    antibody (ACTB, CAB002621, image series 6575) for all tiles, so stain colour, scanner and magnification are
+    the same; all tiles are 1400 px crops of 3000 px TMA core images (about 0.6 mm across), downscaled to 400 px
+    (JPEG quality 72), so no crop-size cue. Some tiles show a bit of the round core edge (lung-b, lung-d,
+    liver-a, skin-b): both classes have it. The credit line omits the gene and organ (shown during play); the
+    versioned source_url names the organ but is only shown on the credits screen. Tiers by how typical the view
+    is: lung-a (dense lace) and lung-b (big round air sacs) are tier 1 for player A with the tip; lung-c
+    (partly collapsed, crumpled walls) tier 2; lung-d (a bronchiole fills the centre, air sacs only around it)
+    tier 3, which needs knowing that airways run through the lung (BSc level). Decoys: liver and skin are solid
+    tissue that player A rules out; fat is the plausible decoy (also full of holes) that player B rules out with
+    the tip (air sacs of all sizes, cells along the walls; fat bubbles even, almost no cells). Check: (1) lung-c
+    is recognisable at phone size; (2) the "Inflammation, NOS" SNOMED tag on the lung-c donor core (HPA still
+    files it as normal lung); (3) lung-b and lung-d are two crops of one core with a small overlap (a 750 x 300
+    px strip); skin-a/skin-b and liver-a/liver-b are also two crops each of one core; (4) the actin note in the
+    tip: HPA reports CAB002621 as not detected in hepatocytes and adipocytes, so the tip only says brown marks
+    the protein and does not claim every cell is brown. Disease link in the reveal: emphysema (NHLBI). Tiles
+    are 19 to 41 KB each, about 310 KB for the round.
+    2026-12-13 fact-check: lung-c note now says the walls were crumpled and torn during sample preparation
+    (not by cutting); German "Spitze" (reads as tip/peak) replaced by "feines Netz", "Putzzellen" by
+    "Fresszellen"; liver note names the sinusoids (FR sinusoïdes, DE Sinusoide).
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }
