@@ -25,9 +25,9 @@ reveal:
       de: "Fast 50.000 Zellen unter einem Quadrat, das auf einen Stecknadelkopf passt! Und das ist nur die oberste Schicht."
   - speaker: lumma
     text:
-      en: "That's why researchers let computers outline the cells (cell segmentation) and sort them: nobody could count 50,000 cells by hand for every square millimetre."
-      fr: "C’est pour ça que les chercheurs laissent des ordinateurs délimiter les cellules (segmentation cellulaire) et les trier : personne ne pourrait compter 50 000 cellules à la main pour chaque millimètre carré."
-      de: "Deshalb lassen Forschende Computer die Zellen umranden (Zellsegmentierung) und sortieren: Niemand könnte pro Quadratmillimeter 50.000 Zellen von Hand zählen."
+      en: "And they keep moving: new cells are made at the bottom of the layer and slowly pushed up, until they flatten into the dead flakes at the surface."
+      fr: "Et elles bougent sans cesse : de nouvelles cellules naissent au fond de la couche et remontent lentement, jusqu’à s’aplatir en écailles mortes à la surface."
+      de: "Und sie sind ständig unterwegs: Unten in der Schicht entstehen neue Zellen und werden langsam nach oben geschoben, bis sie an der Oberfläche zu toten Schüppchen abflachen."
 sources:
   - kind: literature
     label: "Bergstresser PR, Pariser RJ, Taylor JR (1978) Counting and sizing of epidermal cells in normal human skin. J Invest Dermatol 70:280-284 (452, 483 and 487 nucleated cells per 10,000 µm² of skin surface on the forearm, back and thigh, i.e. about 45,000-49,000 per mm²)"
@@ -38,6 +38,9 @@ sources:
   - kind: textbook
     label: "OpenStax Biology 2e, section 4.1: Studying cells (about 250 red blood cells fit on a 2 mm pinhead)"
     url: "https://openstax.org/books/biology-2e/pages/4-1-studying-cells"
+  - kind: textbook
+    label: "OpenStax Anatomy and Physiology 2e, section 5.1: Layers of the skin (new cells made in the stratum basale push older ones up; they flatten, die and are shed at the surface)"
+    url: "https://openstax.org/books/anatomy-and-physiology-2e/pages/5-1-layers-of-the-skin"
 review:
   drafted_by: "Claude (draft)"
   reviewed_by: []
@@ -54,6 +57,9 @@ review:
     cited for the 50 µm thickness only; tolerance 1.5 -> 2; real term in brackets in the reveal (cell
     segmentation); German avoids "Karte" for the data. Points to check: whether "living cells" is clear
     enough for players A (I avoided "nucleated").
+    2026-12-18 (lead's review of v0.8.0): Lumma's segmentation line went: the 47,000 cells are a stack through the whole
+    layer, so a section would show only a fraction of them, which made the link confusing. She now says the cells move
+    up from the bottom and flatten into the surface flakes (OpenStax A&P 5.1, added as a source).
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

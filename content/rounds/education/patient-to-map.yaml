@@ -7,7 +7,7 @@ status: draft
 topics: [spatial-omics, ethics, tissue-preparation]
 prompt:
   en: "Researchers want to map a small piece of a patient's tissue. Which of these steps do doctors and lab staff take, from the patient up to the moment a thin slice of it goes under the microscope?"
-  fr: "Des scientifiques veulent cartographier un petit morceau de tissu d’un patient. Parmi ces étapes, lesquelles sont réalisées par les médecins et le personnel du labo, depuis le patient jusqu’au moment où une fine tranche passe sous le microscope ?"
+  fr: "Des scientifiques veulent cartographier un petit morceau de tissu d’un patient. Parmi ces étapes, lesquelles sont réalisées par les médecins et le personnel du labo, depuis le patient jusqu’au moment où une fine coupe passe sous le microscope ?"
   de: "Forschende wollen ein kleines Stück Gewebe einer Patientin oder eines Patienten kartieren. Welche dieser Schritte übernehmen Ärztinnen, Ärzte und das Laborteam, von der Patientin oder dem Patienten bis zu dem Moment, in dem eine dünne Scheibe davon unter das Mikroskop kommt?"
 candidates:
   - id: consent
@@ -35,13 +35,13 @@ candidates:
   - id: slicing
     label:
       en: "Cutting it into very thin slices (microtome sectioning)"
-      fr: "Le couper en tranches très fines (coupe au microtome)"
+      fr: "Le couper en sections très fines (coupe au microtome)"
       de: "Es in sehr dünne Scheiben schneiden (Mikrotomie)"
     valid: true
     tier: 1
     note:
       en: "A slicing machine with a razor-sharp blade shaves the wax block into slices a few thousandths of a millimetre thick (about 5 µm), which are laid flat on glass slides."
-      fr: "Une machine à trancher munie d’une lame très affûtée débite le bloc de cire en tranches de quelques millièmes de millimètre (environ 5 µm), posées à plat sur des lames de verre."
+      fr: "Une machine à trancher munie d’une lame très affûtée débite le bloc de cire en sections de quelques millièmes de millimètre (environ 5 µm), posées à plat sur des lames de verre."
       de: "Eine Schneidemaschine mit rasiermesserscharfer Klinge hobelt den Wachsblock in Scheiben von wenigen tausendstel Millimetern (etwa 5 µm), die flach auf Objektträger gelegt werden."
   - id: fixation
     label:
@@ -57,7 +57,7 @@ candidates:
   - id: staining
     label:
       en: "Colouring the slice so its parts stand out (staining)"
-      fr: "Colorer la tranche pour faire ressortir ses éléments (coloration)"
+      fr: "Colorer la coupe pour faire ressortir ses éléments (coloration)"
       de: "Die Scheibe einfärben, damit ihre Teile hervortreten (Färbung)"
     valid: true
     tier: 2
@@ -104,12 +104,12 @@ candidates:
     valid: false
     note:
       en: "That's the route for single-cell studies, and it scrambles where every cell sat. For a map, the tissue stays whole and is cut into slices."
-      fr: "Ça, c’est la voie des études single-cell, et ça brouille la position de chaque cellule. Pour une carte, le tissu reste entier et on le coupe en tranches."
+      fr: "Ça, c’est la voie des études single-cell, et ça brouille la position de chaque cellule. Pour une carte, le tissu reste entier et on le découpe en sections."
       de: "Das ist der Weg für Single-Cell-Studien, und dabei geht verloren, wo jede Zelle saß. Für eine räumliche Kartierung bleibt das Gewebe ganz und wird in Scheiben geschnitten."
   - id: fermentation
     label:
       en: "Letting microbes work on it, as in yoghurt (fermentation)"
-      fr: "Laisser des microbes le travailler, comme pour le yaourt (fermentation)"
+      fr: "Le laisser fermenter par des microbes, comme le yaourt (fermentation)"
       de: "Es von Mikroben bearbeiten lassen, wie beim Joghurt (Fermentation)"
     valid: false
     note:

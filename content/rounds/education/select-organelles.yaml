@@ -65,13 +65,13 @@ candidates:
       en: "A real organelle, but only in plants and algae, where it captures sunlight to make sugar (photosynthesis). Human cells have none."
       fr: "Un vrai organite, mais seulement chez les plantes et les algues, où il capte la lumière du soleil pour fabriquer du sucre (photosynthèse). Les cellules humaines n’en ont pas."
       de: "Eine echte Organelle, aber nur in Pflanzen und Algen, wo sie Sonnenlicht einfängt, um Zucker herzustellen (Fotosynthese). Menschliche Zellen haben keine."
-  - id: red-blood-cell
-    label: { en: "A red blood cell", fr: "Un globule rouge", de: "Ein rotes Blutkörperchen" }
+  - id: cytoplasm
+    label: { en: "Cytoplasm", fr: "Cytoplasme", de: "Zytoplasma" }
     valid: false
     note:
-      en: "A whole cell, not a part of one. Funnily enough, it throws out its nucleus and mitochondria as it matures!"
-      fr: "Une cellule entière, pas une partie de cellule. Drôle de détail : en mûrissant, il jette dehors son noyau et ses mitochondries !"
-      de: "Eine ganze Zelle, kein Teil davon. Witzigerweise wirft es beim Reifen seinen Zellkern und seine Mitochondrien hinaus!"
+      en: "Everything between the outer membrane and the nucleus: a jelly (the cytosol) with the organelles floating in it. It holds organelles, but isn't one itself."
+      fr: "Tout ce qui se trouve entre la membrane et le noyau : une gelée (le cytosol) où flottent les organites. Il contient des organites, mais n’en est pas un."
+      de: "Alles zwischen der äußeren Membran und dem Zellkern: ein Gel (das Zytosol), in dem die Organellen schwimmen. Es enthält Organellen, ist aber selbst keine."
   - id: belly-button
     label: { en: "Belly button", fr: "Nombril", de: "Bauchnabel" }
     valid: false
@@ -142,6 +142,8 @@ review:
     worded gently with "rare". Reveal unchanged. 12 candidates (10 since 2026-12-12).
     2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): "usable energy (ATP)", "rare diseases (lysosomal storage diseases)", "captures sunlight to make sugar (photosynthesis)", reveal "moved in for good (endosymbiosis)" (Roger et al. 2017). Labels unchanged, still 2 columns.
     2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed cell-wall, heart (the cell wall repeated the chloroplast's "plants only" reasoning and is not an organelle in plants either; the heart repeated the belly button's "made of many cells" reasoning). Chloroplast stays as the plant decoy (a real organelle, so the better test for player B); cell-contents keeps a cell-wall decoy. Now 6 valid (T1 2, T2 3, T3 1) and 4 decoys (belly button fun and red blood cell for A, chloroplast and haemoglobin for B).
+    2026-12-18 (lead's review of v0.8.0, form cues): the "A red blood cell" decoy was given away by logic (a whole cell can't be a part of a cell) and grammar (the only
+    label with an article). Replaced by a real trap: cytoplasm (inside the cell, but not an organelle; OpenStax Biology 2e 4.3).
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

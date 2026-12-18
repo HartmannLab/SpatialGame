@@ -22,7 +22,7 @@
   "tier.1": "common",
   "tier.2": "uncommon",
   "tier.3": "rare!",
-  "name.hint": "Type one answer before the timer runs out. Obvious answers score little; rare ones score big.",
+  "name.hint": "Type one answer before the timer runs out.",
   "name.placeholder": "Type an answer…",
   "name.submit": "Go",
   "name.notFound": "Not on our list. Try another!",
@@ -31,7 +31,7 @@
   "name.yourAnswer": "Your answer",
   "name.none": "No answer this time.",
   "name.more": "+{n} more",
-  "name.multiHint": "Name as many as you can before time runs out. Rarer answers score more.",
+  "name.multiHint": "Name as many as you can before time runs out.",
   "name.already": "Already on your list!",
   "name.done": "Done",
   "name.tally": "{n} found · {points} pts",
@@ -45,7 +45,7 @@
   "reveal.note": "Note",
   "zoom.now": "Now observing",
   "summary.zooming": "Zooming in…",
-  "summary.observed": "Today I observed {name}",
+  "summary.observed": "Your score zoomed us in to {name}",
   "summary.share": "Copy result",
   "summary.copied": "Copied!",
   "summary.again": "Play again",
@@ -114,5 +114,9 @@
   "estimate.answer": "Answer: {value}",
   "estimate.range": "anything from {low} to {high} counts as spot on",
   "estimate.yours": "Your guess: {value}",
-  "estimate.recap": "You guessed {guess}; the answer is {answer}."
+  "estimate.recap": "You guessed {guess}; the answer is {answer}.",
+  "name.rarity": "The rarer your answer, the more points: common {t1} · uncommon {t2} · rare {t3}.",
+  "name.multiRarity": "Rarer answers count more: uncommon ones ×1.5, rare ones ×2.",
+  "name.oneAtATime": "One answer at a time: type them one by one.",
+  "summary.explain": "The more points you score, the deeper we zoom: from planet Earth down to molecules."
 }

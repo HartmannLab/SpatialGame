@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { PALETTE, TEXT_SPRITES } from "../src/art/sprites";
 import { composeSession, dailyPick, dateKey, quickPick, recordDailyRun } from "../src/game/daily";
-import { matchAnswer, normalizeAnswer } from "../src/game/match";
+import { looksLikeList, matchAnswer, normalizeAnswer } from "../src/game/match";
 import { formatEstimate, parseNumber } from "../src/game/number";
 import { estimateOff, ladderIndex, multiPar, resultTile, scoreEstimate, scoreName, scoreNameMulti, scorePick, scoreSpot, sessionFraction } from "../src/game/scoring";
 import { hitTarget, pointInPolygon } from "../src/images/geometry";
@@ -31,6 +31,13 @@ describe("answer matching", () => {
     expect(normalizeAnswer("Cajal–Retzius")).toBe(normalizeAnswer("Cajal-Retzius"));
     expect(normalizeAnswer("Lassa fever")).toBe("lassafever"); // no space after "la": not an article
     expect(normalizeAnswer("A")).toBe("a"); // a lone letter stays
+  });
+  it("spots several answers typed at once", () => {
+    expect(looksLikeList(nameRound, "CD68, CD206")).toBe(true);
+    expect(looksLikeList(nameRound, "CD68 et CD206")).toBe(true);
+    expect(looksLikeList(nameRound, "CD68 CD206")).toBe(true);
+    expect(looksLikeList(nameRound, "CD68 nonsense")).toBe(false);
+    expect(looksLikeList(nameRound, "nonsense")).toBe(false);
   });
   it("accepts canonical names and aliases", () => {
     expect(matchAnswer(nameRound, "cd 206")).toEqual({ kind: "answer", index: 1, fuzzy: false });

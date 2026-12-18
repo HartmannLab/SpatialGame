@@ -62,7 +62,7 @@ candidates:
       fr: "Une statistique locale issue de la géographie : une valeur est-elle plus élevée qu'attendu autour de cette position ? Nécessite des poids spatiaux."
       de: "Eine lokale Statistik aus der Geografie: Ist ein Wert um diesen Ort höher als erwartet? Braucht räumliche Gewichte."
   - id: hvg
-    label: { en: "Highly variable gene selection", fr: "Sélection des gènes hautement variables", de: "Auswahl hochvariabler Gene" }
+    label: { en: "Highly variable genes (e.g. Seurat's vst)", fr: "Gènes hautement variables (p. ex. vst de Seurat)", de: "Hochvariable Gene (z. B. vst in Seurat)" }
     valid: false
     note:
       en: "Variance across spots or cells, ignoring where they are. A gene can be highly variable with no spatial pattern at all."
@@ -80,7 +80,7 @@ candidates:
     valid: false
     note: { en: "Compares groups of spots or cells, wherever they sit.", fr: "Compare des groupes de spots ou de cellules, où qu'ils se trouvent.", de: "Vergleicht Gruppen von Spots oder Zellen, egal wo sie liegen." }
   - id: nonspatial-deconv
-    label: { en: "Spot deconvolution with RCTD or SPOTlight", fr: "Déconvolution des spots avec RCTD ou SPOTlight", de: "Spot-Dekonvolution mit RCTD oder SPOTlight" }
+    label: { en: "Spot deconvolution (e.g. RCTD, SPOTlight)", fr: "Déconvolution des spots (p. ex. RCTD, SPOTlight)", de: "Spot-Dekonvolution (z. B. RCTD, SPOTlight)" }
     valid: false
     note:
       en: "Both estimate each spot's mixture on its own (RCTD stores the coordinates but does not use them to deconvolve); spatially aware deconvolution (e.g. CARD) was developed precisely to add neighbourhood information."
@@ -179,6 +179,7 @@ review:
     they are spatial, so the round leans on the tier-2/3 answers and the deconvolution decoy.
     Reveal now states the test (neighbours in the tissue or in expression space). Tiers unchanged.
     2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed morans-i, co-occurrence (Moran's I is also computed on expression kNN graphs, so it needed a qualifier to stay unambiguous, and it overlapped the SVG answer and Gi*; co-occurrence overlapped neighbourhood enrichment and Ripley's K). The reveal still names both as examples, so Moran 1950 stays as a source; the Monocle 3 sources went with the Moran's I note.
+    2026-12-18 (lead's review of v0.8.0, form cues): "(e.g. tool)" appeared in 4 of 6 valid labels and no decoy; two decoys now name their tools the same way.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

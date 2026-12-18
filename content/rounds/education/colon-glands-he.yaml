@@ -8,7 +8,7 @@ status: draft
 topics: [histology]
 prompt:
   en: "A real slice of the lining of the large intestine (colon), stained pink and purple (H&E). The lining is packed with glands, tiny tubes that make slippery mucus. Here they are cut across, so each one looks like a ring. Tap the glands: you have 3 taps."
-  fr: "Une vraie coupe de la paroi interne du gros intestin (le côlon), colorée en rose et violet (coloration HE). Cette paroi est remplie de glandes, de minuscules tubes qui fabriquent un mucus glissant. Ici, elles sont coupées en travers, alors chacune ressemble à un anneau. Touche les glandes : tu as 3 essais."
+  fr: "Une vraie coupe de la paroi interne du gros intestin (le côlon), colorée en rose et violet (coloration HE). Cette paroi est remplie de glandes, de minuscules tubes qui fabriquent un mucus glissant. Ici, elles sont coupées en travers, donc chacune ressemble à un anneau. Sélectionne les glandes : tu as 3 essais."
   de: "Ein echter Schnitt durch die Schleimhaut des Dickdarms (Kolon), rosa und violett gefärbt (HE-Färbung). Die Schleimhaut ist voller Drüsen, winziger Röhren, die rutschigen Schleim herstellen. Hier sind sie quer angeschnitten, deshalb sieht jede wie ein Ring aus. Tippe die Drüsen an: Du hast 3 Versuche."
 prompt_note:
   en: "Tip: a gland is a neat ring of purple dots (the nuclei of its cells) around a paler, bubbly middle."

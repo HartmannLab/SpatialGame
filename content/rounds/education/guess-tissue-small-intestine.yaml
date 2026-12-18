@@ -9,7 +9,7 @@ status: draft
 topics: [histology, organs]
 prompt:
   en: "Real slices of human organs, stained brown and blue. Tap every slice of small intestine (part of the gut)!"
-  fr: "De vraies tranches d’organes humains, colorées en brun et bleu. Touche toutes les tranches d’intestin grêle !"
+  fr: "De vraies coupes d’organes humains, colorées en brun et bleu. Sélectionne toutes les coupes d’intestin grêle !"
   de: "Echte Scheiben menschlicher Organe, braun und blau gefärbt. Tippe auf jede Scheibe Dünndarm!"
 prompt_note:
   en: "Tip: the inside of the small intestine is covered with tiny fingers (villi) that stick out into open space, lined by a neat row of cells dotted with pale, bubbly mucus cells (goblet cells). (Brown marks a protein, blue marks the nuclei; only the shapes matter here.)"
@@ -66,7 +66,7 @@ candidates:
     tier: 2
     note:
       en: "Small intestine: some villi are cut lengthwise (fingers), others across, so they look like round islands."
-      fr: "Intestin grêle : certaines villosités sont coupées dans la longueur (des doigts), d’autres en travers, alors elles ressemblent à des îlots ronds."
+      fr: "Intestin grêle : certaines villosités sont coupées dans la longueur (des doigts), d’autres en travers, donc elles ressemblent à des îlots ronds."
       de: "Dünndarm: Manche Zotten sind längs geschnitten (Finger), andere quer, deshalb sehen sie wie runde Inseln aus."
   - id: si-d
     image:
@@ -191,7 +191,7 @@ reveal:
   - speaker: lumma
     text:
       en: "Kidney tubes and muscle fibres look stripy too, but they are packed tight. In coeliac disease, gluten makes the immune system damage the villi, so food is soaked up less well."
-      fr: "Les tubes du rein et les fibres des muscles aussi font des rayures, mais ils sont serrés. Dans la maladie cœliaque, le gluten pousse le système immunitaire à abîmer les villosités, alors la nourriture est moins bien absorbée."
+      fr: "Les tubes du rein et les fibres des muscles aussi font des rayures, mais ils sont serrés. Dans la maladie cœliaque, le gluten pousse le système immunitaire à abîmer les villosités, donc la nourriture est moins bien absorbée."
       de: "Nierenröhrchen und Muskelfasern sehen auch streifig aus, liegen aber dicht gepackt. Bei Zöliakie bringt Gluten das Immunsystem dazu, die Darmzotten zu schädigen, deshalb wird Nahrung schlechter aufgenommen."
 sources:
   - kind: website

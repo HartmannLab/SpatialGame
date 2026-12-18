@@ -9,7 +9,7 @@ status: draft
 topics: [histology, cancer]
 prompt:
   en: "Real slices of the large intestine (colon), stained pink and purple (H&E). Which tiles show cancer?"
-  fr: "De vraies tranches de gros intestin (côlon), colorées en rose et violet (coloration HE). Quelles images montrent un cancer ?"
+  fr: "De vraies coupes de gros intestin (côlon), colorées en rose et violet (coloration HE). Quelles images montrent un cancer ?"
   de: "Echte Scheiben vom Dickdarm (Kolon), rosa und lila gefärbt (HE-Färbung). Welche Bilder zeigen Krebs?"
 prompt_note:
   en: "Tip: healthy colon lining has tidy, evenly spaced tube-shaped glands (round rings when cut across), dotted with pale, bubbly mucus cells (goblet cells)."

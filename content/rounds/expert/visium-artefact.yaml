@@ -8,7 +8,7 @@ status: draft
 topics: [quality-control, sequencing-based]
 prompt:
   en: "Total UMIs per spot over a whole capture area of a spot-based array (Visium), human dorsolateral prefrontal cortex. The white line traces the edge of the tissue as seen in the H&E image. Tap the clearest technical artefact."
-  fr: "Nombre total d'UMI par spot sur toute la zone de capture d'un array à spots (Visium), cortex préfrontal dorsolatéral humain. La ligne blanche suit le bord du tissu tel qu'il apparaît sur l'image HE. Touche l'artefact technique le plus net."
+  fr: "Nombre total d'UMI par spot sur toute la zone de capture d'un array à spots (Visium), cortex préfrontal dorsolatéral humain. La ligne blanche suit le bord du tissu tel qu'il apparaît sur l'image HE. Sélectionne l'artefact technique le plus net."
   de: "Gesamtzahl der UMIs pro Spot über eine ganze Capture Area eines Spot-Arrays (Visium), menschlicher dorsolateraler präfrontaler Cortex. Die weiße Linie folgt dem Gewebsrand, wie er im HE-Bild zu sehen ist. Tippe auf das deutlichste technische Artefakt."
 prompt_note:
   en: "Colour scale (log): dark red ≈ 9,000 UMIs per spot, orange ≈ 2,600, pale yellow ≈ 750, green ≈ 220, blue ≈ 60."

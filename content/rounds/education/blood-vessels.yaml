@@ -8,7 +8,7 @@ status: draft
 topics: [histology]
 prompt:
   en: "A real slice of lung, stained pink and purple the way hospital labs do (H&E). Most of it is thin-walled air sacs (alveoli), where the air you breathe arrives. Tap the blood vessels: you have 3 taps."
-  fr: "Une vraie coupe de poumon, colorée en rose et violet comme le font les laboratoires des hôpitaux (coloration HE). On y voit surtout de petits sacs d'air aux parois fines (les alvéoles), là où arrive l'air que tu respires. Touche les vaisseaux sanguins : tu as 3 essais."
+  fr: "Une vraie coupe de poumon, colorée en rose et violet comme le font les laboratoires des hôpitaux (coloration HE). On y voit surtout de petits sacs d'air aux parois fines (les alvéoles), là où arrive l'air que tu respires. Sélectionne les vaisseaux sanguins : tu as 3 essais."
   de: "Ein echter Schnitt durch eine Lunge, rosa und violett gefärbt, wie es Krankenhauslabore machen (HE-Färbung). Das meiste sind dünnwandige Lungenbläschen, in denen die Luft ankommt, die du einatmest. Tippe die Blutgefäße an: Du hast 3 Versuche."
 prompt_note:
   en: "Tip: vessels are tubes with a wall of their own, cut across or along, and packed with bright red blood cells."

@@ -7,9 +7,9 @@ type: spot
 status: draft
 topics: [tissue-architecture, immunology, histology]
 prompt:
-  en: "Immunohistochemistry of a human lymph node. Brown (DAB) marks the cells that express one lymphocyte lineage marker, either a B-cell or a T-cell marker; blue is a haematoxylin counterstain of all nuclei. Tap the T-cell zone (paracortex)."
-  fr: "Immunohistochimie d'un ganglion lymphatique humain. Le brun (DAB) marque les cellules qui expriment un marqueur de lignée lymphocytaire, soit un marqueur des lymphocytes B, soit un marqueur des lymphocytes T ; le bleu est une contre-coloration de tous les noyaux à l'hématoxyline. Touche la zone T (paracortex)."
-  de: "Immunhistochemie eines menschlichen Lymphknotens. Braun (DAB) markiert die Zellen, die einen Linienmarker der Lymphozyten exprimieren, entweder einen B-Zell- oder einen T-Zell-Marker; Blau ist eine Hämatoxylin-Gegenfärbung aller Zellkerne. Tippe auf die T-Zell-Zone (Parakortex)."
+  en: "Immunohistochemistry of a human lymph node: brown (DAB) marks the cells that carry one lineage marker, blue (haematoxylin) marks all nuclei. The catch: we don't tell you whether the marker labels B cells or T cells. Work it out from how the brown cells are arranged, then tap the T-cell zone (paracortex)."
+  fr: "Immunohistochimie d'un ganglion lymphatique humain : le brun (DAB) marque les cellules qui portent un marqueur de lignée, le bleu (hématoxyline) marque tous les noyaux. Le piège : on ne te dit pas si ce marqueur signale les lymphocytes B ou les lymphocytes T. Déduis-le de la façon dont les cellules brunes sont disposées, puis sélectionne la zone T (paracortex)."
+  de: "Immunhistochemie eines menschlichen Lymphknotens: Braun (DAB) markiert die Zellen mit einem Linienmarker, Blau (Hämatoxylin) alle Zellkerne. Der Haken: Wir verraten nicht, ob der Marker B-Zellen oder T-Zellen anzeigt. Leite es aus der Anordnung der braunen Zellen ab und tippe dann auf die T-Zell-Zone (Parakortex)."
 prompt_note:
   en: "The capsule and the fat around the node are at the lower right. (source: Human Protein Atlas)"
   fr: "La capsule et la graisse autour du ganglion sont en bas à droite. (source : Human Protein Atlas)"
@@ -90,6 +90,9 @@ review:
     800 px at JPEG 70 was 268 KB; 640 px at quality 40 is 78 KB and still sharp at the 600 px canvas size.
     Willard-Mack 2006: title, journal, volume and pages checked via Crossref; the anatomy summary in its label is
     standard textbook content, not re-read from the paper.
+    2026-12-18 (lead's review of v0.8.0): the prompt now states the task as a puzzle ("we don't tell you whether the
+    marker labels B or T cells; work it out from the arrangement, then tap the T-cell zone"); the old wording described an
+    unnatural scenario without saying why the marker was left unnamed.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

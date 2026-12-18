@@ -66,7 +66,7 @@ candidates:
       fr: "C'est l'inverse : les cristaux de glace se forment quand le tissu congèle lentement, un artefact classique des coupes congelées."
       de: "Umgekehrt: Eiskristalle entstehen, wenn Gewebe langsam gefriert, ein klassisches Artefakt von Gefrierschnitten."
   - id: imaging-incompatible
-    label: { en: "FFPE is incompatible with imaging-based ST", fr: "Le FFPE est incompatible avec la transcriptomique spatiale par imagerie", de: "FFPE ist nicht mit bildbasierter Spatial Transcriptomics kompatibel" }
+    label: { en: "FFPE generally can't be used for imaging-based ST", fr: "Le FFPE ne convient généralement pas à la transcriptomique spatiale par imagerie", de: "FFPE ist für bildbasierte Spatial Transcriptomics meist ungeeignet" }
     valid: false
     note:
       en: "Imaging platforms such as Xenium, CosMx and MERSCOPE all run on FFPE sections; the Xenium and CosMx launch papers used FFPE tumours."
@@ -80,7 +80,7 @@ candidates:
       fr: "L'OCT est un mélange hydrosoluble d'alcool polyvinylique et de polyéthylène glycol qui soutient le tissu pour la cryocoupe. Il ne fixe ni ne ponte rien."
       de: "OCT ist ein wasserlösliches Gemisch aus Polyvinylalkohol und Polyethylenglykol, das das Gewebe beim Kryoschneiden stützt. Es fixiert und vernetzt nichts."
   - id: dna-unusable
-    label: { en: "DNA from FFPE blocks is unusable for sequencing", fr: "L'ADN de blocs FFPE est inutilisable pour le séquençage", de: "DNA aus FFPE-Blöcken ist für Sequenzierung unbrauchbar" }
+    label: { en: "DNA from FFPE blocks is usually unusable for sequencing", fr: "L'ADN de blocs FFPE est en général inutilisable pour le séquençage", de: "DNA aus FFPE-Blöcken ist für Sequenzierung meist unbrauchbar" }
     valid: false
     note:
       en: "FFPE DNA is fragmented and carries formalin artefacts (e.g. C>T changes from cytosine deamination), but targeted panels and exomes on FFPE DNA are routine in clinical oncology."
@@ -146,6 +146,8 @@ review:
     ligated pairs)" and "Visium HD FFPE"; OCT described as polyvinyl alcohol and polyethylene
     glycol. Now 10 candidates: 6 valid (weights 10+10+10+25+25+50), 4 decoys. New DOI checked on Crossref.
     2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed probes, thinner-cryo (poly(A)-based FFPE workflows exist, so "most FFPE spatial kits use targeted probes" rested on "most" and was contestable; section thickness depends on the protocol, e.g. thin cryosections and up to 10 µm FFPE sections for Visium HD, and it overlapped the morphology answer's note on thin paraffin sections).
+    2026-12-18 (lead's review of v0.8.0, form cues): two absolute decoys ("incompatible", "unusable") now hedged ("generally can't", "usually unusable"),
+    so hedging no longer separates valid answers from decoys; both stay false.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

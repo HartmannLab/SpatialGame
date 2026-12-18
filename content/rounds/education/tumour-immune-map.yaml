@@ -98,9 +98,9 @@ candidates:
       de: "Zellen wissen nicht, welcher Tag ist! Dein Immunsystem arbeitet rund um die Uhr, an jedem Tag der Woche."
   - id: cancer-only
     label:
-      en: "Tumours are made of cancer cells only"
-      fr: "Les tumeurs ne sont faites que de cellules cancéreuses"
-      de: "Tumoren bestehen nur aus Krebszellen"
+      en: "Most tumours are made of cancer cells only"
+      fr: "La plupart des tumeurs ne sont faites que de cellules cancéreuses"
+      de: "Die meisten Tumoren bestehen nur aus Krebszellen"
     valid: false
     note:
       en: "Tumours also hold immune cells, support cells (fibroblasts) and blood vessels: together, the tumour microenvironment."
@@ -108,9 +108,9 @@ candidates:
       de: "Tumoren enthalten auch Immunzellen, Stützzellen (Fibroblasten) und Blutgefäße: zusammen die Tumormikroumgebung."
   - id: spread-evenly
     label:
-      en: "Immune cells spread out evenly in tumours"
-      fr: "Les cellules immunitaires se répartissent uniformément dans les tumeurs"
-      de: "Immunzellen verteilen sich gleichmäßig in Tumoren"
+      en: "Immune cells usually spread out evenly in tumours"
+      fr: "Les cellules immunitaires se répartissent en général uniformément dans les tumeurs"
+      de: "Immunzellen verteilen sich meist gleichmäßig in Tumoren"
     valid: false
     note:
       en: "Far from it: they can crowd in, gather at the edge or be almost absent, and there are many kinds (T cells, B cells, macrophages...). That's why maps matter!"
@@ -200,6 +200,8 @@ review:
     The "only" and "never" decoys stay. 11 candidates: 6 valid (T1 2, T2 3, T3 1), 5 decoys (10 and 4 since 2026-12-12).
     2026-12-09: per the lead's review of v0.6.1, the label "Lots of T cells in a colon tumour: often a good sign" did not say a good sign of what: now "often a better outlook for the patient" (FR "souvent un meilleur pronostic", DE "oft eine bessere Prognose"); point (1) above still applies. Real terms in brackets (new Education rule): "coming back (recurrence)", label "(immunotherapy)" (the note no longer opens with "That's immunotherapy"), the decoy "Cancer cells can never hide from the immune system (immune evasion)" so brackets do not mark true statements, and "can't get in ('immune-excluded' tumours)", matching the hot and cold notes. German: "Karte(n)" and "Immunkarte" are now "(räumliche) Kartierung" (lead's review). No other unclear good/bad-sign phrasing in Education rounds.
     2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed never-hide (its "(immune evasion)" bracket was forced: added only so brackets would not mark true statements, it named the very concept the label denies). Hanahan 2022 stays as the source for tumour-promoting inflammation (helping-grow). Now 6 valid (T1 2, T2 3, T3 1) and 4 decoys (alphabetical queue and weekends off for A, cancer cells only and spread evenly for B), no C-level decoy; "(immunotherapy)" is now the only bracketed label, on a valid answer.
+    2026-12-18 (lead's review of v0.8.0, form cues): valid answers were hedged (some, can, often) and decoys absolute; the two non-fun decoys are now hedged
+    too ("Most tumours ...", "usually ..."), and stay false.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

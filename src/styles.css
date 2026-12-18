@@ -874,6 +874,14 @@ a {
   font-weight: 800;
   margin: 14px 0 6px;
 }
+.scope-explain {
+  text-align: center;
+  font-size: 0.85rem;
+  margin: 8px 12px 0;
+}
+.status.rarity {
+  margin: 6px 0 0;
+}
 .ladder {
   display: flex;
   gap: 4px;

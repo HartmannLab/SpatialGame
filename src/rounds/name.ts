@@ -1,7 +1,7 @@
 // Name it. Single mode: type one answer before the timer ends (retries allowed until time is up).
 // Multi mode: name as many as you can before time runs out; distinct answers add up towards par.
 import type { NameRoundT, TierT } from "../content/schema";
-import { matchAnswer } from "../game/match";
+import { looksLikeList, matchAnswer } from "../game/match";
 import { multiAnswerPoints, multiPointsSoFar, nameAnswerPoints, scoreName, scoreNameMulti } from "../game/scoring";
 import { answerName, lt, t } from "../i18n";
 import { h } from "../ui/dom";
@@ -51,7 +51,11 @@ export function playName(round: NameRoundT, mount: HTMLElement): Promise<RoundOu
   const chips = h("div", { class: "found-chips" });
   const tally = h("p", { class: "status tally" });
   const doneBtn = h("button", { class: "btn secondary", type: "button" }, t("name.done"));
-  mount.append(h("div", { class: "timer" }, fill), form, feedback);
+  // Shown for the whole round (the feedback line below gets replaced as the player types).
+  const rarity = round.multi
+    ? t("name.multiRarity")
+    : t("name.rarity", { t1: nameAnswerPoints(1), t2: nameAnswerPoints(2), t3: nameAnswerPoints(3) });
+  mount.append(h("div", { class: "timer" }, fill), h("p", { class: "status rarity" }, rarity), form, feedback);
   if (round.multi) mount.append(tally, chips, h("div", { class: "actions" }, doneBtn));
   setTimeout(() => input.focus(), 50);
 
@@ -99,7 +103,7 @@ export function playName(round: NameRoundT, mount: HTMLElement): Promise<RoundOu
       if (done || !input.value.trim()) return;
       const m = matchAnswer(round, input.value);
       if (m.kind === "wrong") return reject(lt(round.wrong[m.index].note));
-      if (m.kind === "none") return reject(t("name.notFound"));
+      if (m.kind === "none") return reject(t(looksLikeList(round, input.value) ? "name.oneAtATime" : "name.notFound"));
       const a = round.answers[m.index];
       const gain = round.multi ? multiAnswerPoints(round, a.tier) : nameAnswerPoints(a.tier);
       const msg = t("name.accepted", { answer: answerName(a), tier: t(`tier.${a.tier}`), points: gain });

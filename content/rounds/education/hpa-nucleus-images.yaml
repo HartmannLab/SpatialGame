@@ -28,7 +28,7 @@ candidates:
     tier: 1
     note:
       en: "SFPQ helps the cell process the messages (RNA) copied from its DNA. It fills the whole nucleus, so the blue turns green (HPA: nucleoplasm, U2OS cells)."
-      fr: "SFPQ aide la cellule à traiter les messages (l'ARN) copiés à partir de son ADN. Elle remplit tout le noyau, alors le bleu devient vert (HPA : nucléoplasme, cellules U2OS)."
+      fr: "SFPQ aide la cellule à traiter les messages (l'ARN) copiés à partir de son ADN. Elle remplit tout le noyau, donc le bleu devient vert (HPA : nucléoplasme, cellules U2OS)."
       de: "SFPQ hilft der Zelle, die Botschaften (RNA) zu verarbeiten, die von ihrer DNA kopiert werden. Es füllt den ganzen Zellkern, deshalb wird das Blau grün (HPA: Nukleoplasma, U2OS-Zellen)."
   - id: hnrnpa1
     image:
@@ -103,7 +103,7 @@ candidates:
       src: hpa-nucleus-images/msn-u251mg.jpg
       alt:
         en: "Fluorescence micrograph: irregular cells with bright green frilly edges and spiky green fingers, a fainter green inside, and blue nuclei."
-        fr: "Image de microscopie à fluorescence : des cellules irrégulières aux bords en volants vert vif et aux doigts verts pointus, un intérieur d'un vert plus pâle, et des noyaux bleus."
+        fr: "Image de microscopie à fluorescence : des cellules irrégulières aux bords ondulés vert vif et aux doigts verts pointus, un intérieur d'un vert plus pâle, et des noyaux bleus."
         de: "Fluoreszenzmikroskopisches Bild: unregelmäßige Zellen mit leuchtend grünen, gerüschten Rändern und spitzen grünen Fingern, innen schwächer grün, und blaue Zellkerne."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
@@ -112,7 +112,7 @@ candidates:
     valid: false
     note:
       en: "Moesin links the cell's outer skin (the membrane) to its inner scaffold (the cytoskeleton), so it lights up the frilly cell edges and spikes (HPA: plasma membrane, U-251MG cells)."
-      fr: "La moésine relie la peau extérieure de la cellule (la membrane) à son échafaudage intérieur (le cytosquelette) : elle illumine donc les bords en volants et les pointes des cellules (HPA : membrane plasmique, cellules U-251MG)."
+      fr: "La moésine relie la peau extérieure de la cellule (la membrane) à son échafaudage intérieur (le cytosquelette) : elle illumine donc les bords ondulés et les pointes des cellules (HPA : membrane plasmique, cellules U-251MG)."
       de: "Moesin verbindet die äußere Haut der Zelle (die Membran) mit ihrem inneren Gerüst (Zytoskelett), deshalb leuchten die gerüschten Zellränder und Spitzen (HPA: Plasmamembran, U-251MG-Zellen)."
   - id: grsf1
     image:
@@ -150,12 +150,12 @@ reveal:
   - speaker: lumma
     text:
       en: "Inside the nucleus, proteins look after the DNA and the messages (RNA) copied from it: some fill the whole nucleus, others gather in dots, like the nucleolus, where ribosomes start to be built."
-      fr: "Dans le noyau, les protéines s'occupent de l'ADN et des messages (l'ARN) copiés à partir de lui : certaines remplissent tout le noyau, d'autres se rassemblent en points, comme le nucléole, où commence la construction des ribosomes."
+      fr: "Dans le noyau, les protéines s'occupent de l'ADN et des messages (l'ARN) copiés à partir de lui : certaines remplissent tout le noyau, d'autres forment des points, comme le nucléole, où commence la construction des ribosomes."
       de: "Im Zellkern kümmern sich Proteine um die DNA und die Botschaften (RNA), die von ihr kopiert werden: Manche füllen den ganzen Zellkern, andere sammeln sich in Punkten, wie im Nukleolus, wo der Bau der Ribosomen beginnt."
   - speaker: noly
     text:
       en: "Outside: mitochondria threads, a frilly cell edge and keratin ropes, cousins of your hair keratins! A protein stuck in the wrong place can make a cell sick, so maps like these help study diseases."
-      fr: "À l'extérieur : des filaments de mitochondries, un bord de cellule en volants et des cordes de kératine, cousines de celles de tes cheveux ! Une protéine coincée au mauvais endroit peut rendre une cellule malade, alors des cartes comme celles-ci aident à étudier les maladies."
+      fr: "À l'extérieur : des filaments de mitochondries, un bord de cellule ondulé et des cordes de kératine, cousines de celles de tes cheveux ! Une protéine coincée au mauvais endroit peut rendre une cellule malade, donc des cartes comme celles-ci aident à étudier les maladies."
       de: "Draußen: Mitochondrien-Fäden, ein gerüschter Zellrand und Keratin-Seile, Verwandte deiner Haar-Keratine! Ein Protein am falschen Ort kann eine Zelle krank machen, deshalb hilft eine solche Kartierung, Krankheiten zu erforschen."
 sources:
   - kind: website

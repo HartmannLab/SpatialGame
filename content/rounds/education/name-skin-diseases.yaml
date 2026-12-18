@@ -337,11 +337,20 @@ answers:
       fr: ["Sarcome de Kaposi", "Maladie de Kaposi"]
       de: ["Kaposi-Sarkom"]
   - canonical: "Cutaneous T-cell lymphoma"
-    aliases: ["mycosis fungoides", "CTCL", "skin lymphoma"]
+    aliases: ["mycosis fungoides", "CTCL", "Sezary syndrome", "Sézary syndrome"]
     tier: 3
     names:
-      fr: ["Lymphome T cutané", "Lymphome cutané", "Mycosis fongoïde"]
-      de: ["Kutanes T-Zell-Lymphom", "Hautlymphom"]
+      fr: ["Lymphome T cutané", "Mycosis fongoïde", "Syndrome de Sézary"]
+      de: ["Kutanes T-Zell-Lymphom", "Mycosis fungoides", "Sézary-Syndrom"]
+  - canonical: "Cutaneous B-cell lymphoma"
+    aliases: ["CBCL", "primary cutaneous B-cell lymphoma", "cutaneous DLBCL", "primary cutaneous DLBCL", "PCDLBCL",
+      "cutaneous diffuse large B-cell lymphoma", "primary cutaneous diffuse large B-cell lymphoma",
+      "primary cutaneous follicle centre lymphoma", "primary cutaneous follicle center lymphoma",
+      "primary cutaneous marginal zone lymphoma"]
+    tier: 3
+    names:
+      fr: ["Lymphome B cutané", "Lymphome cutané à cellules B", "Lymphome B diffus à grandes cellules cutané"]
+      de: ["Kutanes B-Zell-Lymphom", "Kutanes diffuses großzelliges B-Zell-Lymphom"]
   - canonical: "Molluscum contagiosum"
     aliases: ["molluscum"]
     tier: 3
@@ -586,6 +595,15 @@ answers:
       fr: ["Maladie de Behçet"]
       de: ["Morbus Behçet", "Behçet-Krankheit"]
 wrong:
+  - text: "skin lymphoma"
+    aliases: ["cutaneous lymphoma", "lymphoma of the skin", "lymphoma"]
+    note:
+      en: "Which kind? Skin lymphomas are T-cell lymphomas (like mycosis fungoides) or B-cell lymphomas: name one."
+      fr: "Lequel ? Les lymphomes de la peau sont des lymphomes T (comme le mycosis fongoïde) ou B : nommes-en un."
+      de: "Welches? Hautlymphome sind T-Zell-Lymphome (wie die Mycosis fungoides) oder B-Zell-Lymphome: Nenne eines."
+    names:
+      fr: ["Lymphome cutané", "Lymphome de la peau", "Lymphome"]
+      de: ["Hautlymphom", "Kutanes Lymphom", "Lymphom"]
   - text: "rash"
     aliases: ["rashes", "skin rash", "itch", "itching", "itchy skin", "pruritus", "blister", "blisters", "redness", "red skin"]
     note:
@@ -783,8 +801,8 @@ review:
   notes: >-
     New Education "name as many" round (disease relevance). Selection rule (explained in the reveal):
     conditions of the skin, hair and nails named by the NHS Health A to Z, MedlinePlus "Skin, Hair
-    and Nails" and dermatology patient guides (AAD, DermNet). 89 answers: 16 tier 1, 25 tier 2,
-    48 tier 3.
+    and Nails" and dermatology patient guides (AAD, DermNet). 90 answers: 16 tier 1, 25 tier 2,
+    49 tier 3.
     Credit rules: (1) "skin cancer" is its own tier-1 answer, and melanoma (tier 2), basal cell
     carcinoma, squamous cell carcinoma, Merkel cell carcinoma, Kaposi sarcoma and cutaneous T-cell
     lymphoma (tier 3) each score on top: there are only a few named types, so a player can't farm
@@ -839,6 +857,10 @@ review:
     "Lice"; coxsackie aliases for hand, foot and mouth disease; Noly now says researchers map where
     immune cells sit (spot-level and single-cell studies). French and German translations and local
     names added (draft).
+    2026-12-18 (lead's review of v0.8.0): added cutaneous B-cell lymphoma (tier 3; DermNet covers primary cutaneous
+    B-cell lymphomas; aliases include cutaneous DLBCL) next to CTCL, which now also takes Sézary syndrome. Bare "skin
+    lymphoma" / "lymphoma" became a "which kind?" hint, like bare "cancer" (it used to count as CTCL, and the typo
+    tolerance credited "cutaneous B-cell lymphoma" as CTCL). 90 answers; tier-3 count up by one.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

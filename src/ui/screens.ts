@@ -301,7 +301,7 @@ async function showSummary(results: RoundResult[], kind: Kind, animate: boolean,
   const scope = h("div", { class: "scope" });
   const caption = h("p", { class: "scope-caption" });
   const rungs = levels.map((lv) => h("span", { class: "rung", title: `${lt(lv.name)} (${localNumber(lv.size_label)})` }));
-  root.append(heading, scope, caption, h("div", { class: "ladder" }, ...rungs));
+  root.append(heading, scope, caption, h("div", { class: "ladder" }, ...rungs), h("p", { class: "scope-explain muted" }, t("summary.explain")));
 
   const show = (i: number) => {
     scope.replaceChildren(sprite(levels[i].sprite ?? "", 7, "zoom-in"));

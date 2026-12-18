@@ -98,6 +98,7 @@ No single round has to sit at the centre of every axis below. The **pool** must 
 
 - **At most 10 options** in a pick round (2026-12-12): more makes players spend too long on one question. The schema enforces it.
 - **No giveaway in the form of the options:** valid answers and decoys share one style (articles, length, how specific they are), so that no surface cue tells them apart. Example: in an organ round, "Heart", "Liver"… next to "A red blood cell", "A gene" let players spot every decoy by its article.
+- **No giveaway in the logic of the options either** (2026-12-18): a decoy that can't be the kind of thing the prompt asks for (a whole cell when the prompt asks for parts of a cell, an "A ..." noun among plain category names) is spotted without any knowledge. Use a real trap instead, and keep obvious ones only as deliberate fun decoys. Hedging counts too: if valid answers say "some", "often" or "can" and decoys say "only", "every" or "never", hedge a decoy or two as well.
 - No company names in player-facing text. Technology and product names are fine.
 - Everything is sourced. Claude drafts with `status: draft`, and a group member reviews.
 - **Guess the number** rounds (2026-12-13) ask for one well-defined quantity: say exactly what is counted or compared (which cells, which skin, which area), so that one sourced number answers it. `full_range` covers the spread of the sources (people, body sites, methods); guesses inside it score full points. `tolerance` sets how fast points fall outside it (2 powers of ten by default). At most one per session.

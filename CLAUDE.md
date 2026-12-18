@@ -57,7 +57,7 @@ npm run android:apk    # debug APK (needs JDK 21 + Android SDK; CI does it: .git
 - `package.json` holds `0.X.Y`, and it's shown in the menu.
 - Bump **X** when game mechanics or the engine change (scoring, round types, sessions, UI flow).
 - Bump **Y** for minor changes or question-database updates.
-- **Every release ships both builds** (the lead's rule): commit the version bump, push `main` (the "Web build" workflow deploys the website to GitHub Pages), then push a tag `v0.X.Y` (the "Android APK" workflow builds the APK). Check that both runs pass.
+- **Every release ships both builds** (the lead's rule): commit the version bump, push `main` (the "Web build" workflow deploys the website to GitHub Pages), then push a tag `v0.X.Y` (the "Android APK" workflow builds the APK and attaches it to that version's GitHub release). Check that both runs pass.
 
 ## Hard constraints
 

@@ -65,3 +65,18 @@ export function matchAnswer(round: Pick<NameRoundT, "answers" | "wrong">, input:
   }
   return { kind: "none" };
 }
+
+/** Separators between several answers typed at once: commas, semicolons, new lines, "and"/"et"/"und"/"&". */
+const LIST_SEPARATOR = /[,;\n]+|\s+(?:and|et|und|&)\s+/i;
+
+/**
+ * True when an input that matched nothing looks like several answers typed at once ("acne, eczema" or
+ * "acne eczema"), so the player can be told to type them one by one.
+ */
+export function looksLikeList(round: Pick<NameRoundT, "answers" | "wrong">, input: string): boolean {
+  const parts = input.split(LIST_SEPARATOR).map((x) => x.trim()).filter(Boolean);
+  if (parts.length >= 2) return true;
+  // Spaces alone: only when every word is an answer on its own (answers can have several words).
+  const words = input.trim().split(/\s+/);
+  return words.length >= 2 && words.every((w) => matchAnswer(round, w).kind === "answer");
+}

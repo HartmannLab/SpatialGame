@@ -1,6 +1,6 @@
 # Game plan (living document)
 
-Status: **v0.8.0** (2026-12-13): new "guess the number" round type and 19 new draft rounds from the lead's picks. Planning rounds 1–12 are answered (see `decisions.md`). The APK runs on Android. Audience rules are in `content-guidelines.md`, translation rules in `translation-guide.md`. Items marked _TBD_ are listed under Open questions.
+Status: **v0.8.1** (2026-12-18): fixes from the lead's review of v0.8.0, on top of v0.8.0 (new "guess the number" round type, 19 new draft rounds). Planning rounds 1–13 are answered (see `decisions.md`). The APK runs on Android. Audience rules are in `content-guidelines.md`, translation rules in `translation-guide.md`. Items marked _TBD_ are listed under Open questions.
 
 ## Pitch
 

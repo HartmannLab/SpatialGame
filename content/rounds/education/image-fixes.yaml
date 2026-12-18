@@ -34,7 +34,7 @@ candidates:
     tier: 1
     note:
       en: "A patch so bright it turns white (saturation): the camera can't tell how much dye is there any more, so this part can't be measured."
-      fr: "Une zone si lumineuse qu’elle devient blanche (saturation) : la caméra ne peut plus dire combien de colorant il y a, alors cette partie ne peut pas être mesurée."
+      fr: "Une zone si lumineuse qu’elle devient blanche (saturation) : la caméra ne peut plus dire combien de colorant il y a, donc cette partie ne peut pas être mesurée."
       de: "Eine so helle Stelle, dass sie weiß wird (Sättigung): Die Kamera kann nicht mehr erkennen, wie viel Farbstoff dort ist, also lässt sich dieser Teil nicht messen."
   - id: fibre-tangle
     image:
@@ -68,7 +68,7 @@ candidates:
     tier: 2
     note:
       en: "Blurry (out of focus): the edges are fuzzy, so a computer can't tell where one cell ends and the next begins."
-      fr: "Floue (mise au point ratée) : les bords sont flous, alors un ordinateur ne peut pas dire où une cellule finit et où la suivante commence."
+      fr: "Floue (mise au point ratée) : les bords sont flous, donc un ordinateur ne peut pas dire où une cellule finit et où la suivante commence."
       de: "Unscharf (nicht fokussiert): Die Ränder sind verschwommen, also kann ein Computer nicht erkennen, wo eine Zelle endet und die nächste beginnt."
   - id: lint-fibre
     image:
@@ -87,23 +87,23 @@ candidates:
       en: "A single thread, like a fibre of fluff, lies across the cells and glows in the same blue as the nuclei: it's dirt, not part of a cell."
       fr: "Un seul fil, comme une fibre de peluche, est posé sur les cellules et brille du même bleu que les noyaux : c’est une saleté, pas un morceau de cellule."
       de: "Ein einzelner Faden, wie eine Fussel, liegt quer über den Zellen und leuchtet im selben Blau wie die Zellkerne: Das ist Schmutz, kein Teil einer Zelle."
-  - id: dark-edge
+  - id: dye-clump
     image:
-      src: image-fixes/dark-edge.jpg
+      src: image-fixes/dye-clump.jpg
       alt:
-        en: "Fluorescence micrograph of crowded cells with blue nuclei in green cell bodies; along the top edge the green fades to dark and only the blue nuclei stand out."
-        fr: "Image de microscopie à fluorescence de cellules serrées, aux noyaux bleus dans des corps cellulaires verts ; le long du bord supérieur, le vert s’assombrit et seuls les noyaux bleus ressortent."
-        de: "Fluoreszenzmikroskopische Aufnahme dicht gedrängter Zellen mit blauen Zellkernen in grünen Zellkörpern; am oberen Rand wird das Grün dunkel, und nur die blauen Zellkerne heben sich ab."
+        en: "Fluorescence micrograph of cells with blue nuclei in green cell bodies; a long, bright red streak with ragged edges lies across them near the top right."
+        fr: "Image de microscopie à fluorescence de cellules aux noyaux bleus dans des corps cellulaires verts ; une longue traînée rouge vif aux bords irréguliers les recouvre en haut à droite."
+        de: "Fluoreszenzmikroskopische Aufnahme von Zellen mit blauen Zellkernen in grünen Zellkörpern; ein langer, leuchtend roter Streifen mit ausgefransten Rändern liegt oben rechts quer darüber."
       credit: "Gustafsdottir SM et al. (2013) PLoS One, Cell Painting dataset, via the Image Data Resource (idr0036)"
       license: CC0-1.0
-      source_url: "https://idr.openmicroscopy.org/webclient/img_detail/2783897/"
+      source_url: "https://idr.openmicroscopy.org/webclient/img_detail/1988712/"
       modified: true
     valid: true
-    tier: 3
+    tier: 2
     note:
-      en: "The top edge is darker (uneven brightness): the cells there would seem to hold less dye than they really do."
-      fr: "Le bord du haut est plus sombre (luminosité inégale) : les cellules à cet endroit sembleraient contenir moins de colorant qu’en réalité."
-      de: "Der obere Rand ist dunkler (ungleichmäßige Helligkeit): Die Zellen dort würden weniger Farbstoff zu enthalten scheinen, als sie wirklich haben."
+      en: "A clump of dye that didn't dissolve (a precipitate) lies on top of the cells. It has no nucleus: its glow comes from no cell at all."
+      fr: "Un amas de colorant mal dissous (un précipité) est posé sur les cellules. Il n’a pas de noyau : sa lueur ne vient d’aucune cellule."
+      de: "Ein Klumpen ungelöster Farbstoff (ein Präzipitat) liegt auf den Zellen. Er hat keinen Zellkern: Sein Leuchten stammt von gar keiner Zelle."
   # --- decoys: clean fields from the same dataset ---
   - id: clean-a
     image:
@@ -189,13 +189,13 @@ reveal:
   - speaker: lumma
     text:
       en: "A computer measures how brightly each cell glows to tell how much of a molecule it holds. Blur, overly bright patches or fluff spoil those numbers, so such photos get repaired or left out (quality control)."
-      fr: "Un ordinateur mesure l’intensité de la lueur de chaque cellule pour savoir combien elle contient d’une molécule. Le flou, la surexposition ou les peluches faussent ces chiffres, alors ces photos sont réparées ou mises de côté (contrôle qualité)."
+      fr: "Un ordinateur mesure l’intensité de la lueur de chaque cellule pour savoir combien elle contient d’une molécule. Le flou, la surexposition ou les peluches faussent ces chiffres, donc ces photos sont réparées ou mises de côté (contrôle qualité)."
       de: "Ein Computer misst, wie hell jede Zelle leuchtet, um zu erkennen, wie viel von einem Molekül sie enthält. Unschärfe, Überstrahlung oder Fusseln verfälschen diese Zahlen, deshalb werden solche Fotos repariert oder aussortiert (Qualitätskontrolle)."
   - speaker: noly
     text:
-      en: "And the lighting is never perfectly even, not even in photos that look fine! A dark edge would look like 'less dye', so computers even it out first (shading correction). Clean numbers help show how drug candidates change cells!"
-      fr: "Et l’éclairage n’est jamais parfaitement régulier, même sur les photos qui ont l’air réussies ! Un bord sombre aurait l’air d’avoir « moins de colorant », alors les ordinateurs l’égalisent d’abord (correction de l’éclairage). Des chiffres propres aident à voir comment des candidats médicaments changent les cellules !"
-      de: "Und die Ausleuchtung ist nie ganz gleichmäßig, nicht einmal bei Fotos, die gut aussehen! Ein dunkler Rand sähe aus wie „weniger Farbstoff“, deshalb gleichen Computer das zuerst aus (Shading-Korrektur). Saubere Zahlen helfen zu zeigen, wie mögliche Medikamente Zellen verändern!"
+      en: "Dye clumps are the most common flaw: in one check of these photo collections, about one photo in four had one! Computers can leave out just the spoilt part. Clean numbers help show how drug candidates change cells!"
+      fr: "Les amas de colorant sont le défaut le plus courant : dans un contrôle de ces collections de photos, environ une photo sur quatre en avait un ! Les ordinateurs peuvent écarter seulement la partie abîmée. Des chiffres propres aident à montrer comment des candidats médicaments changent les cellules !"
+      de: "Farbstoffklumpen sind der häufigste Fehler: Bei einer Prüfung dieser Fotosammlungen hatte etwa jedes vierte Foto einen! Computer können nur den verdorbenen Teil weglassen. Saubere Zahlen helfen zu zeigen, wie Wirkstoffkandidaten Zellen verändern!"
 sources:
   - kind: database
     label: "Image Data Resource, idr0016-wawer-bioactivecompoundprofiling (screen 1251): human U2OS cells, compound Cell Painting experiment. Study licence CC0 1.0, copyright Wawer et al."
@@ -212,19 +212,15 @@ sources:
     label: "Image Data Resource, idr0036-gustafsdottir-cellpainting (screen 1952): human U2OS cells, Cell Painting. Study licence CC0 1.0 (copyright waived)"
     url: "https://idr.openmicroscopy.org/webclient/?show=screen-1952"
     note: >-
-      Licence checked on 2026-12-13 in the IDR web client study metadata: CC0 1.0. Image 2783897 (plate 20586 [H9],
-      field 1), crop x 88-608, y 0-520, downscaled to 400 px (dark-edge). Every idr0036 image I sampled (4 plates,
-      1,536 fields) shows the same darker band along the top edge in the red and green channels: the average of all
-      fields on a plate is about 3 times darker in the top sixth than in the centre.
+      Licence checked on 2026-12-13 in the IDR web client study metadata: CC0 1.0. Image 1988712 (plate and well on
+      its IDR image page), crop x 88-608, y 0-520, downscaled to 400 px (dye-clump). Found on 2026-12-18 by scanning
+      wells A1-A3 and B1-B3 (the wells Vulliard et al. 2022 annotated) for bright spots without a nucleus.
   - kind: literature
     label: "Bray MA et al. (2017) A dataset of images and morphological profiles of 30 000 small-molecule treatments using the Cell Painting assay. GigaScience 6:giw014"
     url: "https://doi.org/10.1093/gigascience/giw014"
   - kind: literature
     label: "Gustafsdottir SM et al. (2013) Multiplex cytological profiling assay to measure diverse cellular states. PLoS One 8:e80999"
     url: "https://doi.org/10.1371/journal.pone.0080999"
-  - kind: literature
-    label: "Peng T et al. (2017) A BaSiC tool for background and shading correction of optical microscopy images. Nat Commun 8:14836"
-    url: "https://doi.org/10.1038/ncomms14836"
   - kind: literature
     label: "Caicedo JC et al. (2017) Data-analysis strategies for image-based cell profiling. Nat Methods 14:849-863 (illumination correction and image quality control)"
     url: "https://doi.org/10.1038/nmeth.4397"
@@ -237,6 +233,9 @@ sources:
   - kind: literature
     label: "Williams E et al. (2017) The Image Data Resource: a bioimage data integration and publication platform. Nat Methods 14:775-781"
     url: "https://doi.org/10.1038/nmeth.4326"
+  - kind: literature
+    label: "Vulliard L et al. (2022) BioProfiling.jl: profiling biological perturbations with high-content imaging in single cells and heterogeneous populations. Bioinformatics 38:1692-1699 (Fig. 1b: dye precipitation in about a quarter of the Gustafsdottir et al. images checked, and more in Rohban et al.)"
+    url: "https://doi.org/10.1093/bioinformatics/btab853"
 review:
   drafted_by: "Claude (draft)"
   reviewed_by: []
@@ -274,6 +273,12 @@ review:
     like fibres; clean-c and clean-e had dark gaps); dark-edge called "uneven brightness" (its cause is undocumented:
     only some channels, fairly sharp edge); reveal says "less dye", not "less protein" (these dyes stain DNA, RNA and
     membranes); clean-d note names the endoplasmic reticulum (green is the ER/RNA channel); lint-fibre moved to tier 1.
+    2026-12-18 (lead's review of v0.8.0): dark-edge dropped. The uneven brightness was hard to see at phone size, and
+    a dark border is a physical effect (the well's shadow), not quite an imaging artefact; it needs correcting too, but
+    it is another kind of problem. It is replaced by dye-clump (idr0036 image 1988712, tier 2): a dye precipitate, the
+    most common artefact in Vulliard et al. 2022 (Fig. 1b). Noly's reveal now gives that figure ("about one photo in
+    four", read off the Gustafsdottir bar, n = 54) instead of shading correction. Please check the figure, and that the
+    red streak is a precipitate (no nucleus, ragged edge, one channel only).
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

@@ -22,7 +22,7 @@
   "tier.1": "häufig",
   "tier.2": "seltener",
   "tier.3": "selten!",
-  "name.hint": "Gib eine Antwort ein, bevor die Zeit abläuft. Naheliegende Antworten bringen wenig, seltene richtig viel.",
+  "name.hint": "Gib eine Antwort ein, bevor die Zeit abläuft.",
   "name.placeholder": "Antwort eingeben…",
   "name.submit": "Los",
   "name.notFound": "Nicht auf unserer Liste. Probier was anderes!",
@@ -31,7 +31,7 @@
   "name.yourAnswer": "Deine Antwort",
   "name.none": "Diesmal keine Antwort.",
   "name.more": "+{n} weitere",
-  "name.multiHint": "Nenne so viele wie möglich, bevor die Zeit abläuft. Seltenere Antworten bringen mehr.",
+  "name.multiHint": "Nenne so viele wie möglich, bevor die Zeit abläuft.",
   "name.already": "Steht schon auf deiner Liste!",
   "name.done": "Fertig",
   "name.tally": "{n} gefunden · {points} Pkt.",
@@ -45,7 +45,7 @@
   "reveal.note": "Hinweis",
   "zoom.now": "Unter der Lupe",
   "summary.zooming": "Heranzoomen…",
-  "summary.observed": "Heute beobachtet: {name}",
+  "summary.observed": "So weit hast du uns herangezoomt: {name}",
   "summary.share": "Ergebnis kopieren",
   "summary.copied": "Kopiert!",
   "summary.again": "Neues Spiel",
@@ -114,5 +114,9 @@
   "estimate.answer": "Antwort: {value}",
   "estimate.range": "alles von {low} bis {high} zählt als Volltreffer",
   "estimate.yours": "Deine Schätzung: {value}",
-  "estimate.recap": "Du hast {guess} geschätzt, die Antwort ist {answer}."
+  "estimate.recap": "Du hast {guess} geschätzt, die Antwort ist {answer}.",
+  "name.rarity": "Je seltener deine Antwort, desto mehr Punkte: häufig {t1} · seltener {t2} · selten {t3}.",
+  "name.multiRarity": "Seltene Antworten zählen mehr: seltenere ×1,5, ganz seltene ×2.",
+  "name.oneAtATime": "Eine Antwort nach der anderen: Gib sie einzeln ein.",
+  "summary.explain": "Je mehr Punkte, desto tiefer zoomen wir: vom Planeten Erde bis zu den Molekülen."
 }

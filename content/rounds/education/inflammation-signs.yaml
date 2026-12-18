@@ -70,14 +70,14 @@ candidates:
       fr: "Les mastocytes, les cellules d’alarme du tissu, libèrent de l’histamine, qui fait s’élargir et fuir les vaisseaux sanguins voisins."
       de: "Mastzellen, die Alarmzellen des Gewebes, setzen Histamin frei. Es lässt Blutgefäße in der Nähe weiter und undicht werden."
   - id: glow
-    label: { en: "The spot glowing in the dark", fr: "L’endroit qui brille dans le noir", de: "Die Stelle, die im Dunkeln leuchtet" }
+    label: { en: "Glowing in the dark", fr: "Briller dans le noir", de: "Leuchten im Dunkeln" }
     valid: false
     note:
       en: "Fireflies glow, but Earthlings don't, even when they're inflamed!"
       fr: "Les lucioles brillent, mais pas les Terriens, même enflammés !"
       de: "Glühwürmchen leuchten, Erdlinge aber nicht, auch nicht mit Entzündung!"
   - id: cold-pale
-    label: { en: "The spot turning cold and pale", fr: "L’endroit qui devient froid et pâle", de: "Die Stelle, die kalt und blass wird" }
+    label: { en: "Coldness and paleness", fr: "Froideur et pâleur", de: "Kälte und Blässe" }
     valid: false
     note:
       en: "That's the opposite: cold, pale skin means less blood is arriving. Inflammation brings more."
@@ -85,9 +85,9 @@ candidates:
       de: "Das ist das Gegenteil: Kalte, blasse Haut bedeutet, dass weniger Blut ankommt. Eine Entzündung bringt mehr."
   - id: cells-stay-away
     label:
-      en: "White blood cells staying away from the spot"
-      fr: "Des globules blancs qui restent loin de l’endroit"
-      de: "Weiße Blutkörperchen, die der Stelle fernbleiben"
+      en: "White blood cells leaving the tissue"
+      fr: "Des globules blancs qui quittent le tissu"
+      de: "Weiße Blutkörperchen, die das Gewebe verlassen"
     valid: false
     note:
       en: "The opposite! White blood cells squeeze out of nearby blood vessels and rush in."
@@ -159,6 +159,8 @@ review:
     round keeps 4 decoys.
     2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): labels "getting wider (vasodilation) and leakier", "Trouble using the sore part (loss of function)" (the note no longer repeats it) and the decoy "Red blood cells multiplying on the spot (cell division)"; swelling note "(oedema)". German reveal: "räumliche Karten" is now "die räumliche Kartierung".
     2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed leaky-vessels, red-cells-divide (wider, leakier vessels are the cause behind the redness, warmth and swelling answers, as its own note said; the red-blood-cell decoy's "(cell division)" bracket was forced, added only so brackets would not mark valid answers). With the vasodilation label gone, the redness note now names the term: "widen (vasodilation)". The OpenStax A&P 18.3 and 18.2 sources (red blood cells, bone marrow) went with the decoy. Now 7 valid (T1 4, T2 2, T3 1) and 3 decoys (glowing for A, cold and pale for A or B, white blood cells staying away for B), no C-level decoy; "(loss of function)" is now the only bracketed label, on a valid answer.
+    2026-12-18 (lead's review of v0.8.0, form cues): decoys no longer start with "The spot ..." (a form only decoys had); they are now nouns like the
+    valid signs: "Glowing in the dark", "Coldness and paleness", "White blood cells leaving the tissue".
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

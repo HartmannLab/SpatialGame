@@ -9,7 +9,7 @@ status: draft
 topics: [histology, cancer]
 prompt:
   en: "Most breast cancers start inside the milk ducts. While the duct's wall (basement membrane) still holds the cancer cells in, the cancer is \"in situ\" (\"in place\"). In this real slice of breast, stained pink and purple (H&E), part of the cancer sits inside a big, swollen duct (it counts as in situ) and part is out in the tissue around it. Tap where the cancer is outside the duct."
-  fr: "La plupart des cancers du sein naissent dans les canaux du lait (canaux galactophores). Tant que la paroi du canal (membrane basale) retient les cellules cancéreuses, le cancer est dit « in situ » (« en place »). Dans cette vraie tranche de sein, colorée en rose et violet (coloration HE), une partie du cancer se trouve dans un gros canal dilaté (elle compte comme in situ) et une autre partie est dehors, dans le tissu autour. Touche l’endroit où le cancer est hors du canal."
+  fr: "La plupart des cancers du sein naissent dans les canaux du lait (canaux galactophores). Tant que la paroi du canal (membrane basale) retient les cellules cancéreuses, le cancer est dit « in situ » (« en place »). Dans cette vraie coupe de sein, colorée en rose et violet (coloration HE), une partie du cancer se trouve dans un gros canal dilaté (elle compte comme in situ) et une autre partie est dehors, dans le tissu autour. Sélectionne l’endroit où le cancer est hors du canal."
   de: "Die meisten Brustkrebserkrankungen beginnen in den Milchgängen. Solange die Wand des Milchgangs (Basalmembran) die Krebszellen noch zurückhält, heißt der Krebs „in situ“ („am Ort“). In dieser echten Scheibe Brustgewebe, rosa und lila gefärbt (HE-Färbung), liegt ein Teil des Krebses in einem großen, erweiterten Milchgang (er gilt als in situ), ein anderer Teil draußen im Gewebe drumherum. Tippe dorthin, wo der Krebs außerhalb des Milchgangs ist."
 prompt_note:
   en: "Tip: inside the duct, the cancer sits in one big space with a smooth, thin edge. Cancer outside it (invasive cancer) forms small, irregular clusters in the pink tissue around it."
@@ -46,12 +46,12 @@ reveal:
   - speaker: lumma
     text:
       en: "Inside the duct, the cancer counts as \"in situ\". Out in the tissue around it, it is \"invasive\"."
-      fr: "Dans le canal, le cancer compte comme « in situ ». Dehors, dans le tissu autour, il est « invasif »."
+      fr: "Dans le canal, le cancer compte comme « in situ ». Au dehors, dans le tissu autour, il est « invasif »."
       de: "Im Milchgang gilt der Krebs als „in situ“. Draußen im Gewebe drumherum ist er „invasiv“."
   - speaker: noly
     text:
       en: "And that matters: cancer still inside the duct is the earliest stage (stage 0). Once it breaks out, it can reach tiny blood and lymph vessels, so doctors stage it and treat it differently."
-      fr: "Et ça compte : un cancer encore dans le canal est au tout premier stade (stade 0). Une fois sorti, il peut atteindre de minuscules vaisseaux sanguins et lymphatiques, alors les médecins ne le classent pas et ne le soignent pas de la même façon."
+      fr: "Ça a son importance : un cancer encore dans le canal est au tout premier stade (stade 0). Une fois sorti, il peut atteindre de minuscules vaisseaux sanguins et lymphatiques, donc les médecins ne le classent pas et ne le soignent pas de la même façon."
       de: "Und das ist wichtig: Krebs, der noch im Milchgang steckt, ist im frühesten Stadium (Stadium 0). Ist er ausgebrochen, kann er winzige Blut- und Lymphgefäße erreichen, deshalb stufen Ärztinnen und Ärzte ihn anders ein und behandeln ihn anders."
 sources:
   - kind: website

@@ -9,7 +9,7 @@ status: draft
 topics: [histology, organs]
 prompt:
   en: "Real slices of human organs, stained brown and blue. Tap every slice of lung!"
-  fr: "De vraies tranches d’organes humains, colorées en brun et bleu. Touche toutes les tranches de poumon !"
+  fr: "De vraies coupes d’organes humains, colorées en brun et bleu. Sélectionne toutes les coupes de poumon !"
   de: "Echte Scheiben menschlicher Organe, braun und blau gefärbt. Tippe auf jede Scheibe Lunge!"
 prompt_note:
   en: "Tip: lungs are mostly air. Look for a lace of very thin walls around tiny air sacs (alveoli) of all sizes, with cells dotted along the walls. (Brown marks a protein called actin, blue marks the nuclei; only the shapes matter here.)"
@@ -191,7 +191,7 @@ reveal:
   - speaker: noly
     text:
       en: "And one slice showed an airway bringing the air in! In emphysema, the walls between air sacs break down, so there is less surface to breathe through."
-      fr: "Et une tranche montrait une voie aérienne qui amène l’air ! Dans l’emphysème, les parois entre les alvéoles se détruisent, alors il reste moins de surface pour respirer."
+      fr: "Et une coupe montrait une voie aérienne qui amène l’air ! Dans l’emphysème, les parois entre les alvéoles se détruisent, donc il reste moins de surface pour respirer."
       de: "Und eine Scheibe zeigte einen Atemweg, der die Luft hereinbringt! Beim Lungenemphysem gehen die Wände zwischen den Bläschen kaputt, so bleibt weniger Fläche zum Atmen."
 sources:
   - kind: website

@@ -27,7 +27,7 @@ candidates:
       fr: "Même avec de bons masques, le signal d'une membrane commune est en partie attribué à la cellule adjacente (spillover latéral), ce qui donne des cellules CD3+ kératine+ peu plausibles. Des corrections de type REDSEA le ciblent."
       de: "Selbst mit guten Masken wird Signal an einer gemeinsamen Membran teils der angrenzenden Zelle zugeordnet (lateraler Spillover), was unplausible CD3+-Keratin+-Zellen ergibt. Korrekturen wie REDSEA zielen darauf."
   - id: crosstalk
-    label: { en: "Crosstalk from a T-cell marker's channel", fr: "Spillover depuis le canal d'un marqueur de lymphocyte T", de: "Crosstalk aus dem Kanal eines T-Zell-Markers" }
+    label: { en: "Contamination from a T-cell marker's channel", fr: "Contamination par le canal d'un marqueur de lymphocyte T", de: "Kontamination aus dem Kanal eines T-Zell-Markers" }
     valid: true
     tier: 2
     note:
@@ -165,6 +165,8 @@ review:
     (2026-12-13).
     2026-12-13 fact-check: dissociation note no longer says sections are never dissociated (Slide-tags takes nuclei out
     of a section).
+    2026-12-18 (lead's review of v0.8.0): crosstalk label now says "contamination" (signal from one channel detected in
+    another), which is clearer than the jargon.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

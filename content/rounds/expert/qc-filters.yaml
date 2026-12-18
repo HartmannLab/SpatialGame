@@ -73,14 +73,14 @@ candidates:
       fr: "Les gènes spatialement variables sont le signal, pas du bruit : ce sont eux qui définissent les domaines spatiaux."
       de: "Räumlich variable Gene sind das Signal, kein Rauschen: Sie bestimmen die räumlichen Domänen."
   - id: any-mito
-    label: { en: "Flag every spot with any mitochondrial reads", fr: "Signaler tout spot contenant des reads mitochondriaux", de: "Jeden Spot mit mitochondrialen Reads markieren" }
+    label: { en: "Flag spots with a non-zero mitochondrial fraction", fr: "Signaler les spots dont la fraction mitochondriale n'est pas nulle", de: "Spots mit einem mitochondrialen Anteil über null markieren" }
     valid: false
     note:
       en: "Almost every spot or cell has some mitochondrial reads. The filter is on an unusually high fraction, not on presence."
       fr: "Presque chaque spot ou cellule a quelques reads mitochondriaux. Le filtre porte sur une fraction anormalement élevée, pas sur leur présence."
       de: "Fast jeder Spot und jede Zelle hat einige mitochondriale Reads. Gefiltert wird nach einem ungewöhnlich hohen Anteil, nicht nach dem bloßen Vorhandensein."
   - id: fixed-cutoff
-    label: { en: "Drop cells below one fixed count cut-off for every tissue and platform", fr: "Exclure les cellules sous un seuil fixe de comptages, le même pour tous les tissus et plateformes", de: "Zellen unter einem festen Count-Schwellenwert für alle Gewebe und Plattformen entfernen" }
+    label: { en: "Drop cells below a universal count cut-off", fr: "Exclure les cellules sous un seuil universel de comptages", de: "Zellen unter einem universellen Count-Schwellenwert entfernen" }
     valid: false
     note:
       en: "Best practice is the opposite: thresholds are set per dataset (often in median absolute deviations), and spatially aware QC exists because regions differ in counts."
@@ -156,6 +156,8 @@ review:
     2026-12-09: German wording per the lead's review: reveal: "Räumliche QC" is now "Spatial-QC", as in mito-genome-genes.
     2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed low-genes, cell-area (the detected-genes filter overlapped the count filter, its own note called it the count filter's companion; the counts-per-area filter was the item least established as "standard", backed only by the OSTA imaging chapter, with no consensus paper).
 
+    2026-12-18 (lead's review of v0.8.0, form cues): the two decoys with "every" are rephrased ("a non-zero mitochondrial fraction", "a universal count
+    cut-off"), so absolute wording no longer marks them.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }
