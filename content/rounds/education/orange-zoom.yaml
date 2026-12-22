@@ -5,10 +5,14 @@ mode: education
 type: estimate
 status: draft
 topics: [scale, skin]
+context:
+  en: "The cells on the very surface of your skin are tiny flat flakes."
+  fr: "Les cellules tout à la surface de ta peau sont de minuscules écailles plates."
+  de: "Die Zellen ganz an der Oberfläche deiner Haut sind winzige flache Schüppchen."
 prompt:
-  en: "The cells on the very surface of your skin (corneocytes) are tiny flat flakes. How many times would you have to magnify one of them for it to look as wide as an orange?"
-  fr: "Les cellules tout à la surface de ta peau (cornéocytes) sont de minuscules écailles plates. Combien de fois faudrait-il grossir l’une d’elles pour qu’elle paraisse aussi large qu’une orange ?"
-  de: "Die Zellen ganz oben auf deiner Haut (Korneozyten) sind winzige flache Schüppchen. Wie viel Mal müsste man eine davon vergrößern, damit sie so breit wie eine Orange aussieht?"
+  en: "How many times would you have to magnify one for it to look as wide as an orange?"
+  fr: "Combien de fois faudrait-il en grossir une pour qu’elle paraisse aussi large qu’une orange ?"
+  de: "Wie viele Male müsstest du eine vergrößern, damit sie so breit aussieht wie eine Orange?"
 answer: 2000
 full_range: [1500, 2700]
 unit: { en: "×", fr: "×", de: "×" }
@@ -20,9 +24,9 @@ explain:
 reveal:
   - speaker: noly
     text:
-      en: "2,000 times! And since these cells are flat flakes, the giant one would look less like an orange and more like a crêpe as wide as an orange."
-      fr: "2 000 fois ! Et comme ces cellules sont des écailles plates, la géante ressemblerait moins à une orange qu’à une crêpe aussi large qu’une orange."
-      de: "2.000-mal! Und weil diese Zellen flache Schüppchen sind, sähe die Riesenzelle weniger wie eine Orange aus als wie ein Crêpe, so breit wie eine Orange."
+      en: "2,000 times! And since these cells (corneocytes) are flat flakes, the giant one would look less like an orange and more like a crêpe as wide as an orange."
+      fr: "2 000 fois ! Et comme ces cellules (cornéocytes) sont des écailles plates, la géante ressemblerait moins à une orange qu’à une crêpe aussi large qu’une orange."
+      de: "2.000-mal! Und weil diese Zellen (Korneozyten) flache Schüppchen sind, sähe die Riesenzelle weniger wie eine Orange aus als wie ein Crêpe, so breit wie eine Orange."
   - speaker: lumma
     text:
       en: "Your skin sheds these flakes all the time and replaces its whole top layer in about four weeks. A school microscope magnifies about 400 times, five times less than our orange zoom, but plenty to see them clearly."
@@ -60,6 +64,7 @@ review:
     fact-check: thickness claim dropped, prompt reworded ("magnify"), German "Crêpe" (a German
     "Pfannkuchen" is thick). Points to check: whether the lead meant a skin cell (or would prefer a
     well-known cell such as a red blood cell, 7.5 µm, answer about 9,000).
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

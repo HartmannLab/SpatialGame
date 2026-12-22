@@ -6,9 +6,9 @@ type: pick
 status: draft
 topics: [technologies, mass-spectrometry-imaging, metabolomics]
 prompt:
-  en: "Which of these can MALDI mass spectrometry imaging routinely map in a tissue section, without antibody or probe staining of the section?"
-  fr: "Parmi ces éléments, lesquels l'imagerie par spectrométrie de masse MALDI peut-elle cartographier en routine dans une coupe de tissu, sans marquer la coupe avec des anticorps ou des sondes ?"
-  de: "Was davon kann MALDI-Imaging-Massenspektrometrie routinemäßig in einem Gewebeschnitt kartieren, ohne dass der Schnitt mit Antikörpern oder Sonden gefärbt wird?"
+  en: "What can MALDI imaging routinely map in a tissue section without antibodies or probes?"
+  fr: "Que peut cartographier en routine l'imagerie MALDI dans une coupe de tissu, sans anticorps ni sondes ?"
+  de: "Was kann MALDI-Bildgebung routinemäßig in einem Gewebeschnitt kartieren, ohne Antikörper oder Sonden?"
 candidates:
   - id: lipids
     label: { en: "Lipids (e.g. phospholipids)", fr: "Lipides (p. ex. phospholipides)", de: "Lipide (z. B. Phospholipide)" }
@@ -153,6 +153,7 @@ review:
     and names LA-ICP-MS. The label is now "Stable-isotope-labelled metabolites from tracers"
     (Louie et al. used deuterium, the others 13C). New DOIs checked on Crossref.
     2026-12-09: German wording per the lead's review: "Karten des Gesamtelementgehalts" is now "Kartierung des Gesamtelementgehalts" (note and reveal; "Karte" only for literal maps).
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

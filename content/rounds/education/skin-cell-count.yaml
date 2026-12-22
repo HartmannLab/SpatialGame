@@ -6,9 +6,13 @@ type: estimate
 status: draft
 topics: [scale, skin, cell-biology]
 prompt:
-  en: "Under a 1 mm by 1 mm square of skin on your arm, how many living cells are stacked in the skin's top layer (epidermis)?"
-  fr: "Sous un carré de peau de 1 mm sur 1 mm sur ton bras, combien de cellules vivantes sont empilées dans la couche supérieure de la peau (épiderme) ?"
-  de: "Wie viele lebende Zellen sind unter einem Hautquadrat von 1 mm mal 1 mm an deinem Arm in der obersten Hautschicht (Epidermis) gestapelt?"
+  en: "How many living cells are stacked in the top layer of your skin, under a square of 1 mm by 1 mm?"
+  fr: "Combien de cellules vivantes s’empilent dans la couche du dessus de ta peau, sous un carré de 1 mm sur 1 mm ?"
+  de: "Wie viele lebende Zellen stapeln sich in der obersten Schicht deiner Haut unter einem Quadrat von 1 mm mal 1 mm?"
+prompt_note:
+  en: "Skin on your arm, for example."
+  fr: "Sur la peau de ton bras, par exemple."
+  de: "Zum Beispiel an deinem Arm."
 answer: 47000
 full_range: [40000, 60000]
 unit: { en: "cells", fr: "cellules", de: "Zellen" }
@@ -21,9 +25,9 @@ explain:
 reveal:
   - speaker: noly
     text:
-      en: "Nearly 50,000 cells under a square that fits on a pinhead! And that's only the top layer."
-      fr: "Presque 50 000 cellules sous un carré qui tient sur une tête d’épingle ! Et ce n’est que la couche du dessus."
-      de: "Fast 50.000 Zellen unter einem Quadrat, das auf einen Stecknadelkopf passt! Und das ist nur die oberste Schicht."
+      en: "Nearly 50,000 cells under a square that fits on a pinhead! And that's only the top layer (epidermis)."
+      fr: "Presque 50 000 cellules sous un carré qui tient sur une tête d’épingle ! Et ce n’est que la couche du dessus (épiderme)."
+      de: "Fast 50.000 Zellen unter einem Quadrat, das auf einen Stecknadelkopf passt! Und das ist nur die oberste Schicht (Epidermis)."
   - speaker: lumma
     text:
       en: "And they keep moving: new cells are made at the bottom of the layer and slowly pushed up, until they flatten into the dead flakes at the surface."
@@ -62,6 +66,7 @@ review:
     layer, so a section would show only a fraction of them, which made the link confusing. She now says the cells move
     up from the bottom and flatten into the surface flakes (OpenStax A&P 5.1, added as a source).
     2026-12-21 (scoring per length, lead's request): dimensions: 2 (cells under an area of skin), per-length tolerance 1.5 (effective 3, was 2).
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

@@ -125,7 +125,12 @@ const base = {
   mode: z.enum(["education", "expert"]),
   status: z.enum(["draft", "reviewed"]),
   topics: z.array(z.string()).default([]),
+  /** The question or task itself, in one or two short sentences. It is all the recap repeats. */
   prompt: Text,
+  /** Optional: what the player needs to know first, shown above the question in lighter type. Two short sentences at most. */
+  context: Text.optional(),
+  /** Optional help the player can open (free of charge): what to look for. */
+  hint: Text.optional(),
   /** Optional small line under the prompt, e.g. "(source: Human Protein Atlas)". */
   prompt_note: Text.optional(),
   /** Shown after the round: a dialogue between the hosts (education) or a neutral note (expert). */
@@ -144,6 +149,8 @@ const base = {
 export const PickRound = z.object({
   ...base,
   type: z.literal("pick"),
+  /** Optional image the question is about, shown above the options. */
+  image: ImageRef.optional(),
   /** At most 10 options (round 11): more makes players spend too long on one question. */
   candidates: z.array(PickCandidate).min(3).max(10),
 });
@@ -159,6 +166,11 @@ export const NameRound = z.object({
    * `seconds_per_answer` seconds (default 5; raise it for long answers). Not finding every answer.
    */
   seconds_per_answer: z.number().positive().max(30).optional(),
+  /**
+   * Offer the closest answer when a spelling is slightly off: it is written into the text box, and the player submits
+   * again to confirm. For words (diseases, organs, names), never for genes or markers, where neighbours are one letter apart.
+   */
+  suggest_typos: z.boolean().default(false),
   answers: z.array(NameAnswer).min(1),
   wrong: z.array(WrongAnswer).default([]),
 });
@@ -245,14 +257,21 @@ export const ScaleLevel = z.object({
   size_label: z.string().min(1),
   sprite: z.string().optional(),
   fact: Text,
+  /**
+   * Another landmark for Education, where the expert one means nothing to a newcomer: something everybody can picture,
+   * with a well-established size of its own.
+   */
+  education: z
+    .object({ name: Text, size_m: z.number().positive(), size_label: z.string().min(1), sprite: z.string(), fact: Text, sources: z.array(Source).min(1) })
+    .optional(),
   sources: z.array(Source).min(1),
 });
 
 export const ScaleLadder = z
   .object({ levels: z.array(ScaleLevel).min(5) })
   .refine(
-    (l) => l.levels.every((lv, i) => i === 0 || lv.size_m < l.levels[i - 1].size_m),
-    "levels must go from largest to smallest",
+    (l) => [(lv: z.infer<typeof ScaleLevel>) => lv.size_m, (lv: z.infer<typeof ScaleLevel>) => lv.education?.size_m ?? lv.size_m].every((size) => l.levels.every((lv, i) => i === 0 || size(lv) < size(l.levels[i - 1]))),
+    "levels must go from largest to smallest, in both modes",
   );
 
 export type LocalText = z.infer<typeof Text>;

@@ -5,10 +5,14 @@ mode: expert
 type: pick
 status: draft
 topics: [computational-methods, spatial-transcriptomics]
+context:
+  en: "Spatial transcriptomics counts are usually normalised and transformed (e.g. log1p, Pearson residuals) before clustering."
+  fr: "En transcriptomique spatiale, les comptages sont en général normalisés et transformés (p. ex. log1p, résidus de Pearson) avant le clustering."
+  de: "In Spatial Transcriptomics werden Counts vor dem Clustering meist normalisiert und transformiert (z. B. log1p, Pearson-Residuen)."
 prompt:
-  en: "Spatial transcriptomics counts per spot or cell are usually normalised and transformed (e.g. log1p, Pearson residuals) before clustering. Which of these are reasons to do so?"
-  fr: "En transcriptomique spatiale, les comptages par spot ou par cellule sont en général normalisés et transformés (p. ex. log1p, résidus de Pearson) avant le clustering. Lesquelles de ces raisons le justifient ?"
-  de: "In Spatial Transcriptomics werden Counts pro Spot oder Zelle vor dem Clustering meist normalisiert und transformiert (z. B. log1p, Pearson-Residuen). Welche davon sind Gründe dafür?"
+  en: "Which of these are reasons to do so?"
+  fr: "Lesquelles de ces raisons le justifient ?"
+  de: "Welche dieser Gründe sprechen dafür?"
 candidates:
   - id: depth
     label: { en: "Correct for uneven sequencing depth and capture", fr: "Corriger les écarts de profondeur de séquençage et de capture", de: "Ungleiche Sequenziertiefe und Erfassung ausgleichen" }
@@ -139,6 +143,7 @@ review:
     2026-12-13 fact-check: the dropout decoy now reads "Fill in genes that got zero counts" (imputation); the old "recover
     transcripts missed by capture" overlapped the valid depth-and-capture answer. Reveal: only the log turns fold changes
     into distances.
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

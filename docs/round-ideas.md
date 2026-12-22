@@ -161,3 +161,17 @@ Ten rounds, none of them waiting on an engine change or on lab images:
 - E1, once the lab has artefact tiles.
 - F1, after a web check of 2026 methods.
 - **0.8 (engine):** B3 (image in Name it) and D4 (Higher or lower).
+
+## Spatial reasoning rounds (lead's list, 2026-12-22)
+
+| Idea | Status | What it needs |
+|---|---|---|
+| Spatial statistics: real tissue vs a shuffled control | drafted: `shuffled-maps` (Education) | |
+| Same cell types, different organisation | drafted: `t-cells-inside` (Education) | |
+| Resolution: single-cell patterns behind a spot map | drafted: `spots-from-cells` (Expert) | |
+| Sampling: a misleading field of view | drafted: `misleading-window` (Expert, tap) | |
+| Segmentation failure: which cells owe their phenotype to a misplaced boundary | next | A multiplexed image with its segmentation mask. Tap round: "tap a cell whose mask swallows its neighbour". Lab images with known errors would be ideal; open alternative: a CC BY dataset that ships masks |
+| Tissue registration: the same structure in the next section | next | Two adjacent sections, for example H&E and IHC of one block. Image above, tap the matching structure below. Lab images or an open registration benchmark (check the licence) |
+| Marker ambiguity: the one extra marker that separates two interpretations | next, no image needed | Text pick, several scenarios. Must not become a gene quiz: name the two interpretations in the prompt and use markers everybody knows |
+| Spatial confounding: which association is explained by tissue compartments | next | Can be drawn from the same CRC data: two cell types look attracted only because both avoid the tumour islands. Compare shuffling everywhere with shuffling within compartments |
+

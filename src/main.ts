@@ -1,6 +1,7 @@
 import "./styles.css";
 import faviconUrl from "./assets/favicon-64.png";
 import touchIconUrl from "./assets/icon-192.png";
+import { startBackdrop } from "./ui/backdrop";
 import { showIntro, introSeen } from "./ui/intro";
 import { showReview } from "./ui/review";
 import { showTitle } from "./ui/screens";
@@ -19,5 +20,6 @@ for (const [rel, href] of [["icon", faviconUrl], ["apple-touch-icon", touchIconU
   document.head.append(link);
 }
 
+startBackdrop();
 window.addEventListener("hashchange", route);
 route();

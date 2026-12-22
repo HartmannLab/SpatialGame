@@ -50,7 +50,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk "spatial-visitors-$TAG.apk"
+          # Always the same file name, so releases/latest/download/spatial-visitors.apk is a lasting direct link.
+          cp android/app/build/outputs/apk/debug/app-debug.apk spatial-visitors.apk
           gh release view "$TAG" >/dev/null 2>&1 \
             || gh release create "$TAG" --verify-tag --title "$TAG" --notes "Debug APK for Android phones (allow installs from unknown sources). The website is at https://hartmannlab.github.io/SpatialGame/."
-          gh release upload "$TAG" "spatial-visitors-$TAG.apk" --clobber
+          gh release upload "$TAG" spatial-visitors.apk --clobber

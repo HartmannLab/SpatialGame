@@ -6,9 +6,9 @@ type: pick
 status: draft
 topics: [quality-control, segmentation, imaging]
 prompt:
-  en: "Which of these are well-known sources of error when assigning molecules to cells in imaging-based spatial data?"
-  fr: "Lesquels de ces points sont des sources d'erreur bien connues lors de l'attribution des molécules aux cellules dans les données spatiales d'imagerie ?"
-  de: "Welche davon sind bekannte Fehlerquellen bei der Zuordnung von Molekülen zu Zellen in Imaging-basierten räumlichen Daten?"
+  en: "What often goes wrong when molecules are assigned to cells in imaging data?"
+  fr: "Qu'est-ce qui se passe souvent mal quand on attribue des molécules aux cellules dans des données d'imagerie ?"
+  de: "Was geht oft schief, wenn Moleküle in Bilddaten Zellen zugeordnet werden?"
 candidates:
   - id: misassignment
     label: { en: "Transcripts from neighbours assigned to the wrong cell", fr: "Transcrits de cellules voisines attribués à la mauvaise cellule", de: "Transkripte von Nachbarzellen der falschen Zelle zugeordnet" }
@@ -146,6 +146,7 @@ review:
     normalisation used to account for partially imaged cells). Now 10 candidates: 6 valid
     (weights 10+10+10+25+50+50), 4 decoys. New DOI checked on Crossref.
     2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed section-plane, ambient-rna (a cell cut by the section gives an incomplete profile rather than molecules assigned to the wrong cell, so an expert could dispute that it fits the prompt, and it rested on one book chapter plus one primary paper; ambient RNA overlapped the dissociation decoy, both scRNA-seq sample-prep artefacts ruled out the same way, and its "in droplets" made it the most transparent decoy).
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

@@ -7,9 +7,13 @@ type: pick
 status: draft
 topics: [cancer, immunology, spatial-biomarkers, digital-pathology]
 prompt:
-  en: "Which of these spatial features are linked to a better outcome in cancer (longer survival or response to checkpoint blockade)?"
-  fr: "Lesquelles de ces caractéristiques spatiales sont associées à une évolution plus favorable du cancer (survie plus longue ou réponse aux inhibiteurs de checkpoint immunitaire) ?"
-  de: "Welche dieser räumlichen Merkmale sind bei Krebs mit einem besseren Outcome verbunden (längeres Überleben oder Ansprechen auf Checkpoint-Blockade)?"
+  en: "Which of these spatial features are linked to a better outcome in cancer?"
+  fr: "Lesquelles de ces caractéristiques spatiales sont associées à un meilleur pronostic dans le cancer ?"
+  de: "Welche dieser räumlichen Merkmale gehen bei Krebs mit einem besseren Verlauf einher?"
+prompt_note:
+  en: "(longer survival, or response to checkpoint blockade)"
+  fr: "(survie plus longue, ou réponse au blocage des points de contrôle immunitaires)"
+  de: "(längeres Überleben oder Ansprechen auf Checkpoint-Blockade)"
 candidates:
   - id: immunoscore
     label: { en: "Colon cancer: high Immunoscore (CD3+/CD8+, core and margin)", fr: "Cancer du côlon : Immunoscore élevé (CD3+/CD8+, centre et marge)", de: "Kolonkarzinom: hoher Immunoscore (CD3+/CD8+, Zentrum und Rand)" }
@@ -201,6 +205,7 @@ review:
     framing the excluded decoy "before checkpoint blockade" no longer applies; the desert decoy keeps
     that framing.
     2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed emvi (it overlapped perineural invasion, both invasion items from the same ESMO high-risk list, and its histological label rested on one cohort plus a meta-analysis of MRI-detected EMVI in rectal cancer).
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

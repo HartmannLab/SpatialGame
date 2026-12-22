@@ -5,10 +5,14 @@ mode: education
 type: pick
 status: draft
 topics: [immunology, infection, disease]
+context:
+  en: "Ouch, a splinter! A few bacteria sneaked into your finger with it."
+  fr: "Aïe, une écharde ! Quelques bactéries se sont glissées dans ton doigt avec elle."
+  de: "Autsch, ein Splitter! Ein paar Bakterien sind mit ihm in deinen Finger geschlüpft."
 prompt:
-  en: "Ouch, a splinter! A few bacteria sneaked into your finger with it. Which of these help your body find and fight them?"
-  fr: "Aïe, une écharde ! Quelques bactéries se sont glissées dans ton doigt avec elle. Parmi ces propositions, lesquelles aident ton corps à les trouver et à les combattre ?"
-  de: "Autsch, ein Splitter! Ein paar Bakterien sind mit ihm in deinen Finger geschlüpft. Was davon hilft deinem Körper, sie zu finden und zu bekämpfen?"
+  en: "Which of these help your body find and fight them?"
+  fr: "Qu'est-ce qui aide ton corps à les trouver et à les combattre ?"
+  de: "Was davon hilft deinem Körper, sie zu finden und zu bekämpfen?"
 candidates:
   - id: redness-swelling
     label: { en: "Redness, warmth and swelling", fr: "Rougeur, chaleur et gonflement", de: "Rötung, Wärme und Schwellung" }
@@ -134,6 +138,7 @@ review:
     good extra source but showed a browser check when I tried to open it.
     2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1). Labels: diapedesis (OpenStax 18.4's term for leukocytes squeezing through the vessel wall), phagocytes, chemokines, complement (valid) and the decoy "Red blood cells gobbling up the bacteria (phagocytosis)", so a bracket does not mark validity. The phagocyte and chemokine notes no longer repeat the label's term. "Redness, warmth and swelling" stays plain (everyday words; the note says inflammation). German reveal introduces the field as „Spatial Omics“ (räumliche Omik).
     2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed germ-eaters (its phagocytes are the white blood cells of the diapedesis answer, it made the red-blood-cell decoy an obvious mirror, and it was one of four bracketed valid labels against one bracketed decoy). The reveal now names the term itself: "germ-eaters (phagocytes)", DE "Fresszellen (Phagozyten)". Now 6 valid (T1 2, T2 3, T3 1) and 4 decoys; brackets on 3 valid labels and 1 decoy.
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

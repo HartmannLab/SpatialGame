@@ -5,10 +5,14 @@ mode: education
 type: pick
 status: draft
 topics: [disease, anatomy, spatial-omics]
+context:
+  en: "To study a disease, researchers map a slice of the organ it mainly attacks."
+  fr: "Pour étudier une maladie, les scientifiques dressent la carte d'une coupe de l'organe qu'elle attaque surtout."
+  de: "Um eine Krankheit zu erforschen, kartiert man einen Schnitt des Organs, das sie vor allem angreift."
 prompt:
-  en: "To study a disease, researchers map a slice of the organ it mainly attacks. Which disease and organ pairs are right?"
-  fr: "Pour étudier une maladie, les scientifiques cartographient une coupe de l'organe qu'elle attaque surtout. Quelles paires maladie et organe sont justes ?"
-  de: "Um eine Krankheit zu erforschen, kartieren Forschende einen Schnitt des Organs, das sie hauptsächlich angreift. Welche Paare aus Krankheit und Organ stimmen?"
+  en: "Which disease and organ pairs are right?"
+  fr: "Quelles paires maladie et organe sont correctes ?"
+  de: "Welche Paare aus Krankheit und Organ stimmen?"
 candidates:
   - id: alzheimers-brain
     label: { en: "Alzheimer's disease: brain", fr: "Maladie d'Alzheimer : cerveau", de: "Alzheimer-Krankheit: Gehirn" }
@@ -192,6 +196,7 @@ review:
     organs. Now 7 valid, 5 decoys (2 fun for A, 3 for B), 12 candidates (10 since 2026-12-12).
     2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): "air sacs (alveoli)", "blocked heart artery (coronary artery)" (German: Herzkranzgefäß, the standard word), "insulin-making cells (beta cells)", decoy note "thin layers (meninges)". German reveal introduces the field as „Spatial Omics“ (räumliche Omik). Labels unchanged.
     2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed tb-lungs, asthma-kneecaps (TB: lungs repeated the organ of COVID-19: lungs, and TB is covered in depth by infection-in-tissue; asthma: kneecaps was the second fun decoy, redundant with the big-toe one, and one of four lung diseases in the round). Their sources (WHO TB fact sheet, McCaffrey et al. 2022, MedlinePlus asthma) went with them. Now 6 valid (T1 3, T2 2, T3 1) and 4 decoys (1 fun for A, 3 for B).
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

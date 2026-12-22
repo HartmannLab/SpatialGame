@@ -1,0 +1,190 @@
+# Drafted by Claude (2026-12-22), the lead's idea "spatial statistics": observed tissue against a randomised control.
+# Real cell positions from CODEX data (CC BY 4.0), drawn by tools/crc_maps.py. Needs review by a group member.
+id: shuffled-maps
+mode: education
+type: pick
+status: draft
+topics: [spatial-omics, cancer, statistics]
+context:
+  en: "Every dot is a real cell in a piece of colon cancer, coloured by its type. In some maps, a computer shuffled the colours."
+  fr: "Chaque point est une vraie cellule d’un morceau de cancer du côlon, colorée selon son type. Sur certaines cartes, un ordinateur a mélangé les couleurs."
+  de: "Jeder Punkt ist eine echte Zelle aus einem Stück Darmkrebs, gefärbt nach ihrem Typ. Auf manchen Karten hat ein Computer die Farben vertauscht."
+prompt:
+  en: "Which maps show the real tissue?"
+  fr: "Quelles cartes montrent le vrai tissu ?"
+  de: "Welche Karten zeigen das echte Gewebe?"
+hint:
+  en: "In real tissue, cells of the same kind often stick together."
+  fr: "Dans un vrai tissu, les cellules du même type restent souvent ensemble."
+  de: "In echtem Gewebe halten Zellen der gleichen Art oft zusammen."
+candidates:
+  # --- valid: the map as measured ---
+  - id: real-a
+    image:
+      src: shuffled-maps/real-a.webp
+      alt:
+        en: "Dot map of a tissue: dots of the same colour sit together in large areas."
+        fr: "Carte de points d’un tissu : les points de même couleur se regroupent en grandes zones."
+        de: "Punktkarte eines Gewebes: Punkte gleicher Farbe liegen in großen Bereichen beieinander."
+      credit: "Drawn from the cell positions and types of Schürch et al. (2020) Cell 182:1341, CC BY 4.0 (doi:10.17632/mpjzbtfgfr.1)"
+      license: CC-BY-4.0
+      source_url: "https://data.mendeley.com/datasets/mpjzbtfgfr/1"
+      modified: true
+    valid: true
+    tier: 1
+    note:
+      en: "Real: islands of cancer cells (pink), and a busy crowd of B cells (blue), a kind of immune cell."
+      fr: "Vraie carte : des îlots de cellules cancéreuses (rose) et une foule serrée de lymphocytes B (bleu), des cellules immunitaires."
+      de: "Echt: Inseln aus Krebszellen (rosa) und ein dichtes Gedränge aus B-Zellen (blau), einer Art Immunzellen."
+  - id: real-b
+    image:
+      src: shuffled-maps/real-b.webp
+      alt:
+        en: "Dot map of a tissue: dots of the same colour sit together in large areas."
+        fr: "Carte de points d’un tissu : les points de même couleur se regroupent en grandes zones."
+        de: "Punktkarte eines Gewebes: Punkte gleicher Farbe liegen in großen Bereichen beieinander."
+      credit: "Drawn from the cell positions and types of Schürch et al. (2020) Cell 182:1341, CC BY 4.0 (doi:10.17632/mpjzbtfgfr.1)"
+      license: CC-BY-4.0
+      source_url: "https://data.mendeley.com/datasets/mpjzbtfgfr/1"
+      modified: true
+    valid: true
+    tier: 1
+    note:
+      en: "Real: a band of cancer cells (pink) facing a crowd of macrophages (green), the immune system's big eaters."
+      fr: "Vraie carte : une bande de cellules cancéreuses (rose) face à une foule de macrophages (vert), les gros mangeurs du système immunitaire."
+      de: "Echt: ein Band aus Krebszellen (rosa) gegenüber einer Menge Makrophagen (grün), den großen Fressern des Immunsystems."
+  - id: real-c
+    image:
+      src: shuffled-maps/real-c.webp
+      alt:
+        en: "Dot map of a tissue: dots of the same colour sit together in large areas."
+        fr: "Carte de points d’un tissu : les points de même couleur se regroupent en grandes zones."
+        de: "Punktkarte eines Gewebes: Punkte gleicher Farbe liegen in großen Bereichen beieinander."
+      credit: "Drawn from the cell positions and types of Schürch et al. (2020) Cell 182:1341, CC BY 4.0 (doi:10.17632/mpjzbtfgfr.1)"
+      license: CC-BY-4.0
+      source_url: "https://data.mendeley.com/datasets/mpjzbtfgfr/1"
+      modified: true
+    valid: true
+    tier: 2
+    note:
+      en: "Real: immune cells (yellow and green) line up along the left side of the cancer (pink)."
+      fr: "Vraie carte : des cellules immunitaires (jaune et vert) s’alignent du côté gauche du cancer (rose)."
+      de: "Echt: Immunzellen (gelb und grün) reihen sich links am Krebs (rosa) auf."
+  - id: real-d
+    image:
+      src: shuffled-maps/real-d.webp
+      alt:
+        en: "Dot map of a tissue with empty gaps; pink and green dots each form loose groups."
+        fr: "Carte de points d’un tissu avec des vides ; les points roses et verts forment chacun des groupes lâches."
+        de: "Punktkarte eines Gewebes mit Lücken; rosa und grüne Punkte bilden jeweils lockere Gruppen."
+      credit: "Drawn from the cell positions and types of Schürch et al. (2020) Cell 182:1341, CC BY 4.0 (doi:10.17632/mpjzbtfgfr.1)"
+      license: CC-BY-4.0
+      source_url: "https://data.mendeley.com/datasets/mpjzbtfgfr/1"
+      modified: true
+    valid: true
+    tier: 3
+    note:
+      en: "Real, and tricky: this tissue is more mixed, but pink and green cells still keep to their own corners."
+      fr: "Vraie carte, et difficile : ce tissu est plus mélangé, mais les cellules roses et vertes gardent quand même leurs coins."
+      de: "Echt, und knifflig: Dieses Gewebe ist gemischter, aber rosa und grüne Zellen bleiben trotzdem in ihren Ecken."
+  # --- decoys: same dots, same number of each colour, colours shuffled ---
+  - id: shuffled-a
+    image:
+      src: shuffled-maps/shuffled-a.webp
+      alt:
+        en: "Dot map of a tissue: dots of all colours are mixed everywhere."
+        fr: "Carte de points d’un tissu : les points de toutes les couleurs sont mélangés partout."
+        de: "Punktkarte eines Gewebes: Punkte aller Farben sind überall gemischt."
+      credit: "Drawn from the cell positions and types of Schürch et al. (2020) Cell 182:1341, CC BY 4.0 (doi:10.17632/mpjzbtfgfr.1)"
+      license: CC-BY-4.0
+      source_url: "https://data.mendeley.com/datasets/mpjzbtfgfr/1"
+      modified: true
+    valid: false
+    note:
+      en: "Shuffled: the cells are where they were, but every colour is sprinkled evenly."
+      fr: "Mélangée : les cellules sont à leur place, mais chaque couleur est saupoudrée partout."
+      de: "Vertauscht: Die Zellen sitzen, wo sie waren, aber jede Farbe ist gleichmäßig verstreut."
+  - id: shuffled-b
+    image:
+      src: shuffled-maps/shuffled-b.webp
+      alt:
+        en: "Dot map of a tissue: dots of all colours are mixed everywhere."
+        fr: "Carte de points d’un tissu : les points de toutes les couleurs sont mélangés partout."
+        de: "Punktkarte eines Gewebes: Punkte aller Farben sind überall gemischt."
+      credit: "Drawn from the cell positions and types of Schürch et al. (2020) Cell 182:1341, CC BY 4.0 (doi:10.17632/mpjzbtfgfr.1)"
+      license: CC-BY-4.0
+      source_url: "https://data.mendeley.com/datasets/mpjzbtfgfr/1"
+      modified: true
+    valid: false
+    note:
+      en: "Shuffled: the stripes come from where the cells sit, not from their types."
+      fr: "Mélangée : les rayures viennent de la position des cellules, pas de leur type."
+      de: "Vertauscht: Die Streifen kommen von der Lage der Zellen, nicht von ihrem Typ."
+  - id: shuffled-c
+    image:
+      src: shuffled-maps/shuffled-c.webp
+      alt:
+        en: "Dot map of a tissue: dots of all colours are mixed everywhere."
+        fr: "Carte de points d’un tissu : les points de toutes les couleurs sont mélangés partout."
+        de: "Punktkarte eines Gewebes: Punkte aller Farben sind überall gemischt."
+      credit: "Drawn from the cell positions and types of Schürch et al. (2020) Cell 182:1341, CC BY 4.0 (doi:10.17632/mpjzbtfgfr.1)"
+      license: CC-BY-4.0
+      source_url: "https://data.mendeley.com/datasets/mpjzbtfgfr/1"
+      modified: true
+    valid: false
+    note:
+      en: "Shuffled: same cells, same number of each type, no neighbourhoods left."
+      fr: "Mélangée : mêmes cellules, même nombre de chaque type, mais plus aucun quartier."
+      de: "Vertauscht: gleiche Zellen, gleiche Anzahl jedes Typs, aber keine Nachbarschaften mehr."
+  - id: shuffled-d
+    image:
+      src: shuffled-maps/shuffled-d.webp
+      alt:
+        en: "Dot map of a tissue: dots of all colours are mixed everywhere."
+        fr: "Carte de points d’un tissu : les points de toutes les couleurs sont mélangés partout."
+        de: "Punktkarte eines Gewebes: Punkte aller Farben sind überall gemischt."
+      credit: "Drawn from the cell positions and types of Schürch et al. (2020) Cell 182:1341, CC BY 4.0 (doi:10.17632/mpjzbtfgfr.1)"
+      license: CC-BY-4.0
+      source_url: "https://data.mendeley.com/datasets/mpjzbtfgfr/1"
+      modified: true
+    valid: false
+    note:
+      en: "Shuffled: like confetti, no colour has a place of its own."
+      fr: "Mélangée : comme des confettis, aucune couleur n’a sa place à elle."
+      de: "Vertauscht: wie Konfetti, keine Farbe hat einen eigenen Platz."
+reveal:
+  - speaker: noly
+    text:
+      en: "Shuffling is a real research trick! Scientists mix up the cell types thousands of times to learn what pure chance looks like (permutation test)."
+      fr: "Mélanger, c’est une vraie astuce de recherche ! Les scientifiques mélangent les types de cellules des milliers de fois pour savoir à quoi ressemble le pur hasard (test de permutation)."
+      de: "Vertauschen ist ein echter Forschungstrick! Man mischt die Zelltypen tausendfach, um zu lernen, wie reiner Zufall aussieht (Permutationstest)."
+  - speaker: lumma
+    text:
+      en: "If cells huddle together much more than in the shuffled maps, it is no accident. The cell counts are the same in both, so only a map can tell you!"
+      fr: "Si des cellules se serrent bien plus que sur les cartes mélangées, ce n’est pas un hasard. Le nombre de cellules est le même, donc seule une carte peut te le dire !"
+      de: "Drängen sich Zellen viel stärker zusammen als auf den vertauschten Karten, ist das kein Zufall. Die Zellzahlen sind gleich, also verrät es dir nur die Karte!"
+sources:
+  - kind: literature
+    label: "Schürch CM et al. (2020) Coordinated cellular neighborhoods orchestrate antitumoral immunity at the colorectal cancer invasive front. Cell 182:1341-1359"
+    url: "https://doi.org/10.1016/j.cell.2020.07.005"
+  - kind: database
+    label: "Schürch CM et al. (2020) CODEX data of 140 colorectal cancer tissue regions from 35 patients. Mendeley Data, v1, CC BY 4.0"
+    url: "https://data.mendeley.com/datasets/mpjzbtfgfr/1"
+    note: "File CRC_clusters_neighborhoods_markers.csv (258,385 cells): columns X, Y, File Name and ClusterName. Images and numbers are made by tools/crc_maps.py. Cell types are grouped: tumour cells; T cells (all CD3+ clusters and Tregs); B cells; macrophages, monocytes and dendritic cells; everything else (smooth muscle, stroma, vessels, granulocytes, plasma cells...). Debris, undefined and mixed clusters are left out. 0.377 µm per pixel."
+  - kind: literature
+    label: "Schapiro D et al. (2017) histoCAT: analysis of cell phenotypes and interactions in multiplex image cytometry data. Nat Methods 14:873-876 (permutation test of cell neighbourhoods)"
+    url: "https://doi.org/10.1038/nmeth.4391"
+  - kind: literature
+    label: "Palla G et al. (2022) Squidpy: a scalable framework for spatial omics analysis. Nat Methods 19:171-178 (neighbourhood enrichment by label permutation)"
+    url: "https://doi.org/10.1038/s41592-021-01358-2"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    Regions: real-a reg036_B, real-b reg030_B, real-c reg018_B, real-d reg024_A; shuffled-a reg007_A, shuffled-b reg008_B,
+    shuffled-c reg041_A, shuffled-d reg032_A. Each map is the central 500 µm. Shuffling permutes the types over the same cells,
+    so composition and density stay identical. Tiers follow how strongly like sits next to like: real-d has the weakest pattern
+    of the four. Please check that real-d is fair as the rare answer.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

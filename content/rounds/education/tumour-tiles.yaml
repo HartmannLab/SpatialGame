@@ -7,14 +7,18 @@ mode: education
 type: pick
 status: draft
 topics: [histology, cancer]
+context:
+  en: "Real slices of the large intestine."
+  fr: "De vraies coupes de gros intestin."
+  de: "Echte Schnitte vom Dickdarm."
 prompt:
-  en: "Real slices of the large intestine (colon), stained pink and purple (H&E). Which tiles show cancer?"
-  fr: "De vraies coupes de gros intestin (côlon), colorées en rose et violet (coloration HE). Quelles images montrent un cancer ?"
-  de: "Echte Schnitte vom Dickdarm (Kolon), rosa und lila gefärbt (HE-Färbung). Welche Bilder zeigen Krebs?"
-prompt_note:
-  en: "Tip: healthy colon lining has tidy, evenly spaced tube-shaped glands (round rings when cut across), dotted with pale, bubbly mucus cells (goblet cells)."
-  fr: "Astuce : la paroi saine du côlon a des glandes en forme de tube, bien rangées et régulièrement espacées (des anneaux ronds quand elles sont coupées en travers), parsemées de cellules à mucus pâles pleines de bulles (cellules caliciformes)."
-  de: "Tipp: Gesunde Dickdarmschleimhaut hat ordentliche, gleichmäßig verteilte röhrenförmige Drüsen (runde Ringe, wenn sie quer geschnitten sind), durchsetzt mit blassen, blasigen Schleimzellen (Becherzellen)."
+  en: "Which tiles show cancer?"
+  fr: "Quelles images montrent un cancer ?"
+  de: "Welche Bilder zeigen Krebs?"
+hint:
+  en: "Healthy lining has tidy, evenly spaced glands: tubes, or rings when cut across."
+  fr: "Une paroi saine a des glandes bien rangées, à intervalles réguliers : des tubes, ou des anneaux s’ils sont coupés en travers."
+  de: "Gesunde Schleimhaut hat ordentliche Drüsen in gleichmäßigem Abstand: Röhren oder, quer geschnitten, Ringe."
 candidates:
   # --- valid: colorectal adenocarcinoma ---
   - id: tumour-fat
@@ -215,6 +219,7 @@ review:
     No fun decoy is possible in an all-image round without new images (content/images was out of
     scope for this audit). Reveal unchanged (already disease-focused).
     2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): tip "mucus cells (goblet cells)", reveal "push into places they don't belong (invasion)".
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

@@ -32,6 +32,7 @@ prompt_note:
   fr: "(sources : Cell Ontology, NCI Thesaurus)"
   de: "(Quellen: Cell Ontology, NCI Thesaurus)"
 time_limit_s: 45
+suggest_typos: true
 multi: true
 seconds_per_answer: 5
 answers:

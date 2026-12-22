@@ -5,10 +5,14 @@ mode: expert
 type: pick
 status: draft
 topics: [quality-control, computational-methods, imaging]
+context:
+  en: "You cluster multiplexed images from several patients. One cell type shows up in only one slide or field of view."
+  fr: "Tu fais un clustering d'images multiplexées de plusieurs patients. Un type cellulaire n'apparaît que sur une seule lame ou un seul champ de vue."
+  de: "Du clusterst Multiplex-Bilder mehrerer Patientinnen und Patienten. Ein Zelltyp taucht nur auf einem Objektträger oder in einem Sichtfeld auf."
 prompt:
-  en: "After clustering multiplexed images from several patients, one cell type shows up in only one slide or field of view. Which of these could explain it?"
-  fr: "Après le clustering d'images multiplexées de plusieurs patients, un type cellulaire n'apparaît que sur une seule lame ou un seul champ de vue. Lesquelles de ces causes peuvent l'expliquer ?"
-  de: "Nach dem Clustering von Multiplex-Bildern mehrerer Patientinnen und Patienten taucht ein Zelltyp nur auf einem Objektträger oder in einem Sichtfeld auf. Welche dieser Ursachen können das erklären?"
+  en: "Which of these could explain it?"
+  fr: "Lesquelles de ces causes peuvent l'expliquer ?"
+  de: "Welche dieser Ursachen können das erklären?"
 candidates:
   - id: batch
     label: { en: "Staining or acquisition differences (batch effect)", fr: "Différences de marquage ou d'acquisition (effet de lot)", de: "Unterschiede in Färbung oder Aufnahme (Batch-Effekt)" }
@@ -143,6 +147,7 @@ review:
     checked on Crossref (2026-12-13).
     2026-12-13 fact-check: the prompt says the images come from several patients (needed for the patient-specific
     answer); the multiple-testing decoy no longer starts with "No" (both "No ..." labels were decoys).
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

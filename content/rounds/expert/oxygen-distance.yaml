@@ -6,10 +6,14 @@ mode: expert
 type: estimate
 status: draft
 topics: [metabolism, cancer, tissue-architecture]
+context:
+  en: "In a solid tumour, oxygen reaches cells by diffusing out of perfused blood vessels."
+  fr: "Dans une tumeur solide, l'oxygène atteint les cellules en diffusant depuis les vaisseaux sanguins perfusés."
+  de: "In einem soliden Tumor erreicht Sauerstoff die Zellen, indem er aus durchbluteten Gefäßen diffundiert."
 prompt:
-  en: "Oxygen reaches the cells of a solid tumour by diffusing out of perfused blood vessels. Roughly how far from such a vessel does it run out, so that cells further away become hypoxic and then necrotic?"
-  fr: "L'oxygène atteint les cellules d'une tumeur solide en diffusant depuis les vaisseaux sanguins perfusés. À peu près à quelle distance d'un tel vaisseau s'épuise-t-il, si bien que les cellules plus éloignées deviennent hypoxiques puis nécrotiques ?"
-  de: "Sauerstoff erreicht die Zellen eines soliden Tumors, indem er aus durchbluteten Gefäßen diffundiert. Etwa wie weit von einem solchen Gefäß entfernt ist er aufgebraucht, sodass weiter entfernte Zellen hypoxisch und dann nekrotisch werden?"
+  en: "How far from such a vessel does it run out, so that cells become hypoxic and then necrotic?"
+  fr: "À quelle distance d'un tel vaisseau s'épuise-t-il, si bien que les cellules deviennent hypoxiques puis nécrotiques ?"
+  de: "Wie weit von einem solchen Gefäß entfernt ist er aufgebraucht, sodass Zellen hypoxisch und dann nekrotisch werden?"
 answer: 150
 full_range: [100, 200]
 unit: { en: "µm", fr: "µm", de: "µm" }
@@ -51,6 +55,7 @@ review:
     2026-12-22: explanation corrected. In Thomlinson & Gray the vessels lie in the stroma around the tumour cords and the
     necrosis is in the cord centre; the first draft had cords "around each vessel". Moore et al. (1985) added as a second
     set of measurements.
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

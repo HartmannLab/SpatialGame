@@ -18,14 +18,15 @@ type: name
 status: draft
 topics: [disease, history, society]
 prompt:
-  en: "Name as many patients, relatives or campaigners as you can who became a public face of a disease or medical condition, or of research on it."
-  fr: "Cite autant de patients, de proches ou de militants que possible qui sont devenus le visage public d'une maladie ou d'une affection, ou de la recherche qui s'y consacre."
-  de: "Nenne so viele Betroffene, Angehörige oder Engagierte wie möglich, die zum öffentlichen Gesicht einer Krankheit, eines medizinischen Leidens oder der Forschung dazu wurden."
+  en: "Name as many people as you can who became a public face of a disease or medical condition."
+  fr: "Nomme autant de personnes que possible devenues le visage public d'une maladie ou d'un problème de santé."
+  de: "Nenne so viele Menschen wie möglich, die zum öffentlichen Gesicht einer Krankheit oder eines Leidens wurden."
 prompt_note:
-  en: "(sources: patient foundations, archives and research papers)"
-  fr: "(sources : fondations de patients, archives et articles scientifiques)"
-  de: "(Quellen: Patientenstiftungen, Archive und Fachartikel)"
+  en: "Patients, relatives or campaigners, including for research. (sources: patient foundations, archives and research papers)"
+  fr: "Patients, proches ou militants, y compris pour la recherche. (sources : associations de patients, archives et articles de recherche)"
+  de: "Betroffene, Angehörige oder Engagierte, auch für die Forschung. (Quellen: Patientenstiftungen, Archive und Fachartikel)"
 time_limit_s: 60
+suggest_typos: true
 multi: true
 seconds_per_answer: 8
 answers:
@@ -806,6 +807,7 @@ review:
     Line Renaud added; Gustafson, Frates and Wexler moved to tier 3, Mercury and Ali to tier 1, Elton John
     and Rock Hudson to tier 2; misspellings and hints added. French and German texts drafted by Claude
     (translations: draft).
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

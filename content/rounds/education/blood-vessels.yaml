@@ -6,14 +6,18 @@ mode: education
 type: spot
 status: draft
 topics: [histology]
+context:
+  en: "This is real lung tissue. Most of it is thin-walled air sacs, where the air you breathe arrives."
+  fr: "Voici un vrai tissu de poumon. L'essentiel, ce sont des sacs d'air aux parois fines, où arrive l'air que tu respires."
+  de: "Das ist echtes Lungengewebe. Das meiste sind dünnwandige Luftbläschen, in denen deine Atemluft ankommt."
 prompt:
-  en: "A real slice of lung, stained pink and purple the way hospital labs do (H&E). Most of it is thin-walled air sacs (alveoli), where the air you breathe arrives. Tap the blood vessels: you have 3 taps."
-  fr: "Une vraie coupe de poumon, colorée en rose et violet comme le font les laboratoires des hôpitaux (coloration HE). On y voit surtout de petits sacs d'air aux parois fines (les alvéoles), là où arrive l'air que tu respires. Sélectionne les vaisseaux sanguins : tu as 3 essais."
-  de: "Ein echter Schnitt durch eine Lunge, rosa und violett gefärbt, wie es Krankenhauslabore machen (HE-Färbung). Das meiste sind dünnwandige Lungenbläschen, in denen die Luft ankommt, die du einatmest. Tippe die Blutgefäße an: Du hast 3 Versuche."
-prompt_note:
-  en: "Tip: vessels are tubes with a wall of their own, cut across or along, and packed with bright red blood cells."
-  fr: "Astuce : les vaisseaux sont des tubes avec leur propre paroi, coupés en travers ou dans la longueur, et remplis de globules rouge vif."
-  de: "Tipp: Gefäße sind Röhren mit einer eigenen Wand, quer oder längs angeschnitten und voller leuchtend roter Blutkörperchen."
+  en: "Tap three blood vessels."
+  fr: "Sélectionne trois vaisseaux sanguins."
+  de: "Tippe auf drei Blutgefäße."
+hint:
+  en: "Vessels are tubes with a wall of their own, packed with bright red blood cells."
+  fr: "Les vaisseaux sont des tubes avec leur propre paroi, remplis de globules rouge vif."
+  de: "Gefäße sind Röhren mit eigener Wand, vollgepackt mit leuchtend roten Blutkörperchen."
 image:
   src: blood-vessels/normal-lung-yale-rosen.jpg
   alt:
@@ -101,6 +105,7 @@ review:
     standard lung anatomy (NHLBI page checked 2026-12-05); Noly keeps the angiogenesis link from the earlier version
     (NCI fact sheet).
     2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): prompt "air sacs (alveoli)" (FR alvéoles; German keeps Lungenbläschen, itself the standard term), reveal "web of tiny vessels (capillaries)" and "grow new vessels (angiogenesis)".
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

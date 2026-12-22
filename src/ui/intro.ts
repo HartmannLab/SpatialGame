@@ -7,17 +7,20 @@ import { t } from "../i18n";
 import { CHARACTERS, type Mood } from "../story/characters";
 import { clear, h } from "./dom";
 
-type IntroKey = "intro.1" | "intro.2" | "intro.3" | "intro.4" | "intro.5" | "intro.6" | "intro.7";
+type IntroKey = `intro.${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8}`;
 
 const SCRIPT: { speaker: SpeakerT; key: IntroKey; mood: Mood }[] = [
   { speaker: "noly", key: "intro.1", mood: "wow" },
   { speaker: "lumma", key: "intro.2", mood: "happy" },
-  { speaker: "noly", key: "intro.3", mood: "happy" },
-  { speaker: "lumma", key: "intro.4", mood: "wow" },
-  { speaker: "noly", key: "intro.5", mood: "sad" },
-  { speaker: "lumma", key: "intro.6", mood: "happy" },
-  { speaker: "noly", key: "intro.7", mood: "wow" },
+  { speaker: "noly", key: "intro.3", mood: "wow" },
+  { speaker: "lumma", key: "intro.4", mood: "happy" },
+  { speaker: "noly", key: "intro.5", mood: "happy" },
+  { speaker: "lumma", key: "intro.6", mood: "wow" },
+  { speaker: "noly", key: "intro.7", mood: "happy" },
+  { speaker: "lumma", key: "intro.8", mood: "wow" },
 ];
+/** The line at which the hosts pull out a postcard. */
+const POSTCARD_LINE = 3;
 
 const SEEN_KEY = "labgame:introSeen";
 
@@ -54,11 +57,12 @@ export function showIntro(done: () => void): void {
   const hint = h("p", { class: "intro-hint" }, t("intro.tap"));
   const box = h("div", { class: "intro-box bubble" }, name, text, hint);
   const skip = h("button", { class: "btn secondary intro-skip", type: "button" }, t("intro.skip"));
+  const postcard = h("div", { class: "postcard poster intro-postcard" }, h("div", { class: "poster-art burst-night" }, sprite("earth", 4)));
   const scene = h(
     "div",
     { class: "intro" },
     skip,
-    h("div", { class: "intro-stage", "aria-hidden": "true" }, h("div", { class: "intro-ufo" }, sprite("ufo", 5)), sprite("earth", 6, "intro-earth")),
+    h("div", { class: "intro-stage", "aria-hidden": "true" }, h("div", { class: "intro-ufo" }, sprite("ufo", 6)), postcard),
     h("div", { class: "intro-crew" }, holders.lumma, holders.noly),
     box,
   );
@@ -90,6 +94,7 @@ export function showIntro(done: () => void): void {
     i++;
     if (i >= SCRIPT.length) return finish();
     const line = SCRIPT[i];
+    postcard.classList.toggle("out", i >= POSTCARD_LINE);
     setMood(line.speaker, line.mood);
     for (const s of ["lumma", "noly"] as const) holders[s].classList.toggle("talking", s === line.speaker);
     box.classList.toggle("from-right", CHARACTERS[line.speaker].side === "right");

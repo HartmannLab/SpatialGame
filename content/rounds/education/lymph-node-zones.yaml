@@ -6,14 +6,18 @@ mode: education
 type: spot
 status: draft
 topics: [histology, immunology]
+context:
+  en: "This is a real lymph node, one of your body's immune stations. Each purple dot is a cell."
+  fr: "Voici un vrai ganglion lymphatique, l’une des stations immunitaires de ton corps. Chaque point violet est une cellule."
+  de: "Das ist ein echter Lymphknoten, eine der Immunstationen deines Körpers. Jeder lila Punkt ist eine Zelle."
 prompt:
-  en: "A real slice of a lymph node, one of the bean-shaped immune stations of the body, stained pink and purple (H&E). Each purple dot is a cell, most of them immune cells. Tap the meeting points (follicles) where immune cells team up to learn how to fight a germ: you have 2 taps."
-  fr: "Une vraie coupe de ganglion lymphatique, l’une des stations immunitaires du corps en forme de haricot, colorée en rose et violet (coloration HE). Chaque point violet est une cellule, le plus souvent une cellule immunitaire. Sélectionne les points de rendez-vous (follicules) où les cellules immunitaires font équipe pour apprendre à combattre un microbe : tu as 2 essais."
-  de: "Ein echter Schnitt durch einen Lymphknoten, eine der bohnenförmigen Immunstationen des Körpers, rosa und lila gefärbt (HE-Färbung). Jeder lila Punkt ist eine Zelle, meist eine Immunzelle. Tippe auf die Treffpunkte (Follikel), an denen sich Immunzellen zusammentun, um zu lernen, wie man einen Keim bekämpft: Du hast 2 Versuche."
-prompt_note:
-  en: "Tip: a meeting point is a round ball of tightly packed dark dots, often with a paler centre."
-  fr: "Astuce : un point de rendez-vous est une boule ronde de points sombres très serrés, souvent avec un centre plus pâle."
-  de: "Tipp: Ein Treffpunkt ist eine runde Kugel aus dicht gepackten dunklen Punkten, oft mit einer helleren Mitte."
+  en: "Tap the two meeting points where immune cells learn to fight a germ."
+  fr: "Sélectionne les deux points de rendez-vous où les cellules immunitaires apprennent à combattre un microbe."
+  de: "Tippe auf die zwei Treffpunkte, an denen Immunzellen lernen, einen Keim zu bekämpfen."
+hint:
+  en: "Look for round balls of tightly packed dark dots, often with a paler centre."
+  fr: "Cherche des boules rondes de points sombres bien serrés, souvent avec un centre plus pâle."
+  de: "Achte auf runde Kugeln aus dicht gepackten dunklen Punkten, oft mit hellerer Mitte."
 image:
   src: lymph-node-zones/reactive-lymph-node-haggstrom.jpg
   alt:
@@ -101,6 +105,7 @@ review:
     Noly's "inflamed gallbladder" follows the author's description (cholecystitis). Game copy at 640 px rather than
     800 to stay under 80 KB (the spot canvas is 600 px).
     2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): prompt "meeting points (follicles)", reveal "better and better antibodies (affinity maturation)" (Victora & Nussenzweig 2022).
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

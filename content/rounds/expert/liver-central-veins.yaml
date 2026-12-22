@@ -7,14 +7,22 @@ mode: expert
 type: spot
 status: draft
 topics: [tissue-architecture, histology, metabolism]
+context:
+  en: "Human liver. Blood flows from the edges of each lobule to a vein at its centre. Brown marks glutamine synthetase, which catches the ammonia that cells upstream missed."
+  fr: "Foie humain. Le sang va des bords de chaque lobule vers une veine en son centre. Le brun marque la glutamine synthétase, qui rattrape l'ammoniac que les cellules en amont ont laissé passer."
+  de: "Menschliche Leber. Das Blut fließt vom Rand jedes Läppchens zu einer Vene in der Mitte. Braun markiert die Glutaminsynthetase, die Ammoniak abfängt, das den Zellen stromaufwärts entgangen ist."
 prompt:
-  en: "Human liver, immunohistochemistry: brown (DAB) is glutamine synthetase, blue (haematoxylin) marks all nuclei. Blood crosses each liver lobule from the portal tracts to a central vein, and hepatocytes split the work along the way: upstream ones run the urea cycle, and glutamine synthetase catches the ammonia that slipped past it. Tap the central veins: you have 2 tries."
-  fr: "Foie humain, immunohistochimie : le brun (DAB) est la glutamine synthétase, le bleu (hématoxyline) marque tous les noyaux. Dans chaque lobule, le sang va des espaces portes vers une veine centrale, et les hépatocytes se partagent le travail en chemin : ceux en amont font tourner le cycle de l'urée, et la glutamine synthétase rattrape l'ammoniac qui lui a échappé. Sélectionne les veines centrales : tu as 2 essais."
-  de: "Menschliche Leber, Immunhistochemie: Braun (DAB) ist Glutaminsynthetase, Blau (Hämatoxylin) markiert alle Zellkerne. Das Blut durchquert jedes Leberläppchen von den Portalfeldern zu einer Zentralvene, und die Hepatozyten teilen sich unterwegs die Arbeit: Die vorderen betreiben den Harnstoffzyklus, und die Glutaminsynthetase fängt das Ammoniak ab, das ihm entgangen ist. Tippe auf die Zentralvenen: Du hast 2 Versuche."
+  en: "Tap two central veins."
+  fr: "Sélectionne deux veines centrales."
+  de: "Tippe auf zwei Zentralvenen."
 prompt_note:
   en: "(source: Human Protein Atlas)"
   fr: "(source : Human Protein Atlas)"
   de: "(Quelle: Human Protein Atlas)"
+hint:
+  en: "An enzyme that cleans up what others missed belongs at the end of the blood's path."
+  fr: "Une enzyme qui rattrape ce que les autres ont manqué a sa place au bout du trajet du sang."
+  de: "Ein Enzym, das auffängt, was andere übersehen haben, gehört ans Ende des Blutwegs."
 image:
   src: liver-central-veins/glul-liver.jpg
   alt:
@@ -89,6 +97,7 @@ review:
     patch; a tap on the outer brown fringe misses.
     Licence: HPA's own IHC images are CC BY 4.0 (same terms as lymph-node-architecture). Antibody validation status
     not checked on the page; three antibodies on the HPA page show the same pericentral pattern.
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

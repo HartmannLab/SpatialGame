@@ -6,10 +6,14 @@ mode: expert
 type: spot
 status: draft
 topics: [quality-control, sequencing-based]
+context:
+  en: "RNA counts (UMIs) per spot across a Visium capture area of human brain cortex. The white line is the tissue's edge."
+  fr: "Comptages d'ARN (UMI) par spot sur une zone de capture Visium, cortex cérébral humain. La ligne blanche est le bord du tissu."
+  de: "RNA-Counts (UMIs) pro Spot auf einem Visium-Messfeld, menschliche Hirnrinde. Die weiße Linie ist der Geweberand."
 prompt:
-  en: "Total UMIs per spot over a whole capture area of a spot-based array (Visium), human dorsolateral prefrontal cortex. The white line traces the edge of the tissue as seen in the H&E image. Tap the clearest technical artefact."
-  fr: "Nombre total d'UMI par spot sur toute la zone de capture d'un array à spots (Visium), cortex préfrontal dorsolatéral humain. La ligne blanche suit le bord du tissu tel qu'il apparaît sur l'image HE. Sélectionne l'artefact technique le plus net."
-  de: "Gesamtzahl der UMIs pro Spot über eine ganze Capture Area eines Spot-Arrays (Visium), menschlicher dorsolateraler präfrontaler Cortex. Die weiße Linie folgt dem Gewebsrand, wie er im HE-Bild zu sehen ist. Tippe auf das deutlichste technische Artefakt."
+  en: "Tap the clearest technical artefact."
+  fr: "Sélectionne l'artefact technique le plus net."
+  de: "Tippe auf das deutlichste technische Artefakt."
 prompt_note:
   en: "Colour scale (log): dark red ≈ 9,000 UMIs per spot, orange ≈ 2,600, pale yellow ≈ 750, green ≈ 220, blue ≈ 60."
   fr: "Échelle de couleurs (log) : rouge foncé ≈ 9 000 UMI par spot, orange ≈ 2 600, jaune pâle ≈ 750, vert ≈ 220, bleu ≈ 60."
@@ -94,6 +98,7 @@ review:
     artefact; check whether that is fair. The image is 476 px (native panel size): upscaling would only add
     file size (640 px at JPEG 70 was 204 KB). Ståhl 2016 is cited as the method paper that discussed lateral
     diffusion; checked title and DOI via Crossref, not the text of that section.
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

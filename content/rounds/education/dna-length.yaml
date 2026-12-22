@@ -5,10 +5,18 @@ mode: education
 type: pick
 status: draft
 topics: [dna, scale, cell-biology]
+context:
+  en: "Unwind all the DNA in just one of your cells and stretch it into a single thread."
+  fr: "Déroule tout l'ADN d'une seule de tes cellules et étire-le en un unique fil."
+  de: "Wickle die gesamte DNA aus nur einer deiner Zellen ab und zieh sie zu einem einzigen Faden lang."
 prompt:
-  en: "Unwind all the DNA packed inside just one of your cells and stretch it into a single thread. Which of these measure more than that thread? Compare the height or length given in brackets."
-  fr: "Déroule tout l'ADN rangé dans une seule de tes cellules et étire-le en un seul fil. Parmi ces propositions, lesquelles mesurent plus que ce fil ? Compare la hauteur, la taille ou la longueur indiquée entre parenthèses."
-  de: "Wickle die ganze DNA aus nur einer deiner Zellen ab und zieh sie zu einem einzigen Faden lang. Was davon misst mehr als dieser Faden? Vergleiche die Angabe in Klammern: Höhe, Größe oder Länge."
+  en: "Which of these measure more than that thread?"
+  fr: "Lesquels mesurent plus que ce fil ?"
+  de: "Was davon misst mehr als dieser Faden?"
+prompt_note:
+  en: "Compare the height or length given in brackets."
+  fr: "Compare la hauteur ou la longueur indiquée entre parenthèses."
+  de: "Vergleiche die Höhe oder Länge, die in Klammern steht."
 candidates:
   - id: eiffel-tower
     label: { en: "The Eiffel Tower (height)", fr: "La tour Eiffel (hauteur)", de: "Der Eiffelturm (Höhe)" }
@@ -173,6 +181,7 @@ review:
     allow; the fix would be to drop one of them. No fun decoy that player A can rule out without
     knowing the length exists for this question; the baguette and newborn baby play that role for
     anyone who guesses the thread is "long".
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

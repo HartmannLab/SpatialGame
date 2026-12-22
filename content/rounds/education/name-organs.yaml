@@ -16,6 +16,7 @@ prompt_note:
   fr: "(source : OpenStax Anatomy and Physiology)"
   de: "(Quelle: OpenStax Anatomy and Physiology)"
 time_limit_s: 45
+suggest_typos: true
 multi: true
 seconds_per_answer: 4
 answers:

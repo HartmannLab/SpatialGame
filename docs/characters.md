@@ -4,6 +4,8 @@ Two fictional aliens study Earthlings from orbit and recruit the player as a cit
 
 Each is a light, affectionate **easter egg** that nods to a real researcher whose work shaped the field. They are fictionalised, not portraits.
 
+**Their story** (2026-12-22): they are visitors on their first trip to Earth. They want to tell their friends back home about this planet, its little dwellers and their customs. Having seen Earthlings use postcards, they try sending one themselves, and need the player's help to know what to write. They get human customs slightly wrong, with affection; they never mock Earthlings.
+
 ## Guardrails (from the user, round 5)
 
 - They are playful references, never mockery or caricature, and never an appropriation of anyone's identity.

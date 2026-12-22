@@ -7,14 +7,18 @@ mode: education
 type: pick
 status: draft
 topics: [cells, proteins, imaging]
+context:
+  en: "Real human cells under the microscope. Blue is the nucleus. Green shows where one protein sits."
+  fr: "De vraies cellules humaines au microscope. Le bleu, c'est le noyau. Le vert montre où se trouve une protéine."
+  de: "Echte menschliche Zellen unter dem Mikroskop. Blau ist der Zellkern. Grün zeigt, wo ein Protein sitzt."
 prompt:
-  en: "Real microscope photos of human cells grown in a dish. Green shows where one protein sits; blue is the nucleus, the cell's control room. Every cell is wrapped in a thin outer skin, the membrane. In which pictures does the green protein sit at the cell's edge, in that outer skin?"
-  fr: "De vraies photos au microscope de cellules humaines cultivées dans une boîte. Le vert montre où se trouve une protéine ; le bleu, c'est le noyau, le poste de commande de la cellule. Chaque cellule est emballée dans une fine peau extérieure, la membrane. Sur quelles images la protéine verte se trouve-t-elle au bord de la cellule, dans cette peau extérieure ?"
-  de: "Echte Mikroskopfotos von menschlichen Zellen, die in einer Schale gewachsen sind. Grün zeigt, wo ein bestimmtes Protein sitzt; Blau ist der Zellkern, die Kommandozentrale der Zelle. Jede Zelle ist von einer dünnen äußeren Haut umhüllt, der Membran. Auf welchen Bildern sitzt das grüne Protein am Rand der Zelle, in dieser äußeren Haut?"
-prompt_note:
-  en: "Tip: a protein at the edge draws thin green outlines around the cells, like a honeycomb, and the inside of each cell stays darker."
-  fr: "Astuce : une protéine au bord dessine de fins contours verts autour des cellules, comme un nid d'abeilles, et l'intérieur de chaque cellule reste plus sombre."
-  de: "Tipp: Ein Protein am Rand zeichnet dünne grüne Umrisse um die Zellen, wie Bienenwaben, und das Innere jeder Zelle bleibt dunkler."
+  en: "In which pictures does the green protein sit at the cell's edge?"
+  fr: "Sur quelles images la protéine verte se trouve-t-elle au bord de la cellule ?"
+  de: "Auf welchen Bildern sitzt das grüne Protein am Rand der Zelle?"
+hint:
+  en: "At the edge, green draws thin outlines around the cells, like a honeycomb, and the inside stays darker."
+  fr: "Au bord, le vert dessine de fins contours autour des cellules, comme un nid d'abeilles, et l'intérieur reste plus sombre."
+  de: "Am Rand zeichnet Grün dünne Umrisse um die Zellen, wie Bienenwaben, und das Innere bleibt dunkler."
 candidates:
   # --- valid: at the cell's edge (plasma membrane) ---
   - id: lsr
@@ -153,9 +157,9 @@ candidates:
 reveal:
   - speaker: lumma
     text:
-      en: "Proteins in the outer skin glue cells together, let sugar in or catch signals from outside. The others work inside: in the nucleus, the power plants (mitochondria), the packing centre (Golgi apparatus) or the jelly (cytoplasm)."
-      fr: "Les protéines de la peau extérieure collent les cellules entre elles, laissent entrer le sucre ou captent des signaux venus du dehors. Les autres travaillent à l'intérieur : dans le noyau, les centrales électriques (mitochondries), le centre d'emballage (appareil de Golgi) ou la gelée (cytoplasme)."
-      de: "Proteine in der äußeren Haut kleben Zellen zusammen, lassen Zucker herein oder fangen Signale von außen auf. Die anderen arbeiten innen: im Zellkern, in den Kraftwerken (Mitochondrien), im Packzentrum (Golgi-Apparat) oder im Gelee (Zytoplasma)."
+      en: "Every cell has a thin outer skin (plasma membrane). Proteins in it glue cells together, let sugar in or catch signals from outside. The others work inside: in the nucleus, the power plants (mitochondria), the packing centre (Golgi apparatus) or the jelly (cytoplasm)."
+      fr: "Chaque cellule a une fine peau extérieure (membrane plasmique). Ses protéines collent les cellules entre elles, laissent entrer le sucre ou captent des signaux venus du dehors. Les autres travaillent à l'intérieur : dans le noyau, les centrales électriques (mitochondries), le centre d'emballage (appareil de Golgi) ou la gelée (cytoplasme)."
+      de: "Jede Zelle hat eine dünne äußere Haut (Plasmamembran). Proteine darin kleben Zellen zusammen, lassen Zucker herein oder fangen Signale von außen auf. Die anderen arbeiten innen: im Zellkern, in den Kraftwerken (Mitochondrien), im Packzentrum (Golgi-Apparat) oder im Gelee (Zytoplasma)."
   - speaker: noly
     text:
       en: "And proteins on the surface are easy for medicines to reach! Some breast cancers carry extra HER2 on their cells, and antibody medicines can latch onto it from outside."
@@ -243,6 +247,7 @@ review:
     breast cancers and antibody medicines that bind it from outside (trastuzumab) are textbook oncology, sourced
     to the Swain et al. 2023 review.
     2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): "hold on to each other (cell adhesion)", "a door (a transporter)", "an antenna (a receptor)", "sugar tags (glycosylation)", and the reveal's power plants, packing centre and jelly now name mitochondria, Golgi apparatus and cytoplasm. German B4GALT1 note reordered so the brackets don't collide.
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

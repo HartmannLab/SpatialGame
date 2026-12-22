@@ -5,10 +5,14 @@ mode: education
 type: pick
 status: draft
 topics: [cell-biology, organelles]
+context:
+  en: "Organelles are the little compartments inside a cell, each with its own job."
+  fr: "Les organites sont les petits compartiments d'une cellule, chacun avec son propre rôle."
+  de: "Organellen sind die kleinen Abteile in einer Zelle, jedes mit einer eigenen Aufgabe."
 prompt:
-  en: "Organelles are the little compartments inside a cell, each with its own job. Which of these are organelles found in human cells?"
-  fr: "Les organites sont les petits compartiments à l’intérieur d’une cellule, chacun avec son propre travail. Lesquels de ces éléments sont des organites présents dans les cellules humaines ?"
-  de: "Organellen sind die kleinen Kammern in einer Zelle, jede mit ihrer eigenen Aufgabe. Was davon sind Organellen, die in menschlichen Zellen vorkommen?"
+  en: "Which of these are organelles found in human cells?"
+  fr: "Lesquels sont des organites présents dans les cellules humaines ?"
+  de: "Was davon sind Organellen, die in menschlichen Zellen vorkommen?"
 candidates:
   - id: nucleus
     label: { en: "Nucleus", fr: "Noyau", de: "Zellkern" }
@@ -144,6 +148,7 @@ review:
     2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed cell-wall, heart (the cell wall repeated the chloroplast's "plants only" reasoning and is not an organelle in plants either; the heart repeated the belly button's "made of many cells" reasoning). Chloroplast stays as the plant decoy (a real organelle, so the better test for player B); cell-contents keeps a cell-wall decoy. Now 6 valid (T1 2, T2 3, T3 1) and 4 decoys (belly button fun and red blood cell for A, chloroplast and haemoglobin for B).
     2026-12-18 (lead's review of v0.8.0, form cues): the "A red blood cell" decoy was given away by logic (a whole cell can't be a part of a cell) and grammar (the only
     label with an article). Replaced by a real trap: cytoplasm (inside the cell, but not an organelle; OpenStax Biology 2e 4.3).
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

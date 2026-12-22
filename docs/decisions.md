@@ -350,3 +350,27 @@ The Education Daily played to the end and the Expert Daily to round 5; all 78 ro
 - **Smaller fixes:** the line explaining the zoom was unreadable on the end screen; image descriptions now reach screen readers; "Images: Image credit" doubled; image tiles align after the reveal; play buttons stay in view on short screens; a Daily played across midnight counts for the day it started; recap answers are separated by dots.
 - **Content:** `qc-filters` ("a universal count cut-off" could pass for the valid minimum-count filter) and `oxygen-distance` (vessels surround the tumour cords, not the reverse).
 - **Version:** 0.9.0 (scoring change from round 15, layout of pick rounds), together with rounds 14 and 15.
+
+## 2026-12-22: Round 16: variety, shorter questions, spatial reasoning (for v0.10.0)
+
+- **What makes a session** (lead's rules, `src/game/variety.ts`): an image round within the first two; at least two image rounds; at least one tap round when the pool has one; never three rounds in a row with the same interaction (image picks and text picks count apart); never a timed typing round first. The older caps stay (one or two "name as many", at most one "guess the number"), with at most three typing rounds. A test builds 200 Dailies per mode from the real pool and checks every rule. Consequence: with 6 (Education) and 4 (Expert) tap rounds, these come back often until there are more.
+- **Shorter questions** (lead): `context`, `prompt` and optional `hint` replace long prompts; 48 rounds rewritten; limits tested. Terms are introduced after the answer. Rules in `content-guidelines.md`.
+- **Priority for new content** (lead): questions like `invasion-spot` over technology lists and gene inventories.
+- **Four new draft rounds from real cell maps** (Schürch et al. 2020, CODEX of colorectal cancer, CC BY 4.0): `shuffled-maps`, `t-cells-inside` (Education), `spots-from-cells`, `misleading-window` (Expert). The other ideas from the lead's list are in `round-ideas.md` with what they need.
+- **Zoom:** during the game it now uses the same measure as the end screen (points as a share of everything the session is worth). Before, it averaged rounds as if all were worth the same, so the last step could differ from the final result.
+- **Leaving a session** asks first once a round is finished. The back button of the browser and of the phone does the same as Home.
+- **Typos:** in rounds about words (infections, skin diseases, diseases of age, organs, disease ambassadors, cells named after people), a near miss is corrected in the text box and the player submits again to confirm. Never in gene, marker or technology rounds (lead).
+- **Shared result** ends with the game's address.
+- **Scale ladder in Education:** an eyeball (24 mm) and an egg cell (120 µm) replace the Visium capture area and spot; Expert keeps those. The rule (lead): a landmark must have a well-established size and be something everybody can picture. A first attempt ("a small square of tissue", "one dot on a tissue map") was rejected: no defined size, and still only clear to people who know the technology.
+- **`invasion-spot`:** only the clusters of invasive cells count, not the stroma between them. **`hypoxia-tiles`:** asks which patterns fit limited oxygen diffusion, without implying that clear-cell tumours have no hypoxic regions. **`cell-contents`:** "A solid cell wall".
+- **Review page:** sources are folded.
+- **README:** play links, QR code and screenshots come first. The APK is always called `spatial-visitors.apk`, so `releases/latest/download/spatial-visitors.apk` is a lasting direct link.
+- **Visual identity: postcards** (lead, 2026-12-22). The hosts are visitors, so they behave like tourists. Rejected on the way: "the stars are cells", "inside the ship", "field notebook", "beamed aboard".
+  - **Lore** (intro): the hosts want to tell their friends back home about this planet, its little dwellers and their customs; they have seen Earthlings use postcards and try to send one themselves. Hence the player's help.
+  - **Postcards** (airmail border) carry the title, the question and the end screen ("Greetings from an egg cell"). The hosts' comments after a round stay a conversation with the player, because the texts talk to the player ("your hair"), not to friends back home.
+  - **Images stay square:** photo prints at slight angles. Text options are paper tags.
+  - **Rubber stamps** mark picks: one word and the points ("SEEN +22"; "RARE! +38" in golden ink), worn ink, never the same word twice. A mistake is "RETURN TO SENDER". The ink colour shows the rarity.
+  - **Postage stamps:** one per scale, collected in an album on the home page only (question rounds stay free of them). A session collects every place it passed on the way in, so nobody has to play badly to fill gaps. Saved on the device, per mode.
+  - **The Earth** turns slowly at the end of every page, below the content, so text never sits on it. It stands still if the player's device asks for less motion.
+  - **Wording:** nothing says "send" or "post" about results, since players could take it for sharing on social media; the button stays "Copy result". The end screen gives the exact points missing to the next place, not "good answers".
+- **Version:** 0.10.0 (session rules, zoom, look and new interactions).

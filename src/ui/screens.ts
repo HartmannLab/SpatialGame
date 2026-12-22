@@ -1,11 +1,14 @@
 // Title screen, session flow (rounds + reveals with zoom progress) and the zoom-in summary.
 import { sprite } from "../art/sprites";
 import { allRounds, ladder, roundsFor } from "../content";
-import type { RoundT } from "../content/schema";
+import type { RoundT, ScaleLevelT } from "../content/schema";
 import { dailyNumber, dailyPick, dateKey, loadDaily, quickPick, recordDailyRun, saveDaily, type DailyRecord, type Mode } from "../game/daily";
-import { ladderIndex, resultTile, sessionFraction, spotReachable, type RoundResult } from "../game/scoring";
+import { collect, loadAlbum, saveAlbum } from "../game/album";
+import { fractionForLevel, ladderIndex, MULTI_ROUND_POINTS, pointsToNext, resultTile, ROUND_POINTS, SESSION_ROUNDS, sessionFraction, sessionProgress, spotReachable, type RoundResult } from "../game/scoring";
+import { traitsOf } from "../game/variety";
 import { LANGUAGES, LANGUAGE_NAMES, answerName, language, localNumber, lt, setLanguage, t } from "../i18n";
 import type { RoundOutcome } from "../rounds/common";
+import type { Mood } from "../story/characters";
 import { playName } from "../rounds/name";
 import { estimateValue, playEstimate } from "../rounds/estimate";
 import { playPick } from "../rounds/pick";
@@ -13,7 +16,11 @@ import { playSpot } from "../rounds/spot";
 import { note, revealSummary, revealView, say } from "./dialogue";
 import { clear, clicked, h, wait } from "./dom";
 import { showCredits } from "./credits";
+import { hostSprite } from "./host";
 import { showIntro } from "./intro";
+import { askLeave, releaseBack, trapBack } from "./leave";
+import { levelLabel, postage, showPostage } from "./postage";
+import { promptCard } from "./prompt";
 import { isReviewer, onTripleTap, toggleReviewer } from "./reviewer";
 import { zoomStrip } from "./zoom";
 
@@ -37,6 +44,12 @@ function setMode(m: Mode): void {
     /* ignore */
   }
 }
+
+/** Where the game lives online; the shared result links to it. */
+const GAME_URL = "https://hartmannlab.github.io/SpatialGame/";
+
+/** The scale ladder in the wording of the current mode. */
+const levelsFor = (m: Mode): ScaleLevelT[] => ladder.levels.map((l) => (m === "education" && l.education ? { ...l, ...l.education } : l));
 
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -77,6 +90,7 @@ function toast(text: string): void {
 }
 
 export function showTitle(): void {
+  releaseBack();
   const root = app();
   clear(root);
   window.scrollTo(0, 0);
@@ -93,14 +107,15 @@ export function showTitle(): void {
     showTitle();
     toast(t(on ? "reviewer.on" : "reviewer.off"));
   });
-  const scene = h("div", { class: "title-scene", "aria-hidden": "true" }, ufo, sprite("earth", 6, "earth"));
+  const scene = h("div", { class: "title-scene", "aria-hidden": "true" }, ufo, sprite("earth", 6, "earth"), h("div", { class: "poster-host left" }, hostSprite("lumma", "happy", 4).el), h("div", { class: "poster-host right" }, hostSprite("noly", "happy", 4).el));
   const reviewed = allRounds.filter((r) => r.status === "reviewed").length;
   // Language: the current flag; tapping it opens the offered languages (release builds only offer reviewed translations).
   const flags = LANGUAGES.length > 1 ? languageMenu() : null;
+  const link = (key: "play.intro" | "play.credits", go: () => void) => h("a", { href: "#", onclick: (e: Event) => (e.preventDefault(), go()) }, t(key));
   root.append(
-    h("header", { class: "title title-main" }, h("h1", {}, t("title")), h("div", { class: "title-meta" }, h("span", { class: "working" }, t("version", { version: __APP_VERSION__ })), flags)),
-    scene,
-    say("lumma", t("tagline")),
+    h("div", { class: "title-meta" }, h("span", { class: "working" }, t("version", { version: __APP_VERSION__ })), flags),
+    h("header", { class: "postcard poster" }, h("div", { class: "poster-art burst-night" }, h("p", { class: "poster-greeting" }, t("title.greeting")), h("h1", {}, t("title")), scene)),
+    h("p", { class: "tagline" }, t("tagline")),
     h(
       "section",
       { class: "card menu" },
@@ -109,18 +124,45 @@ export function showTitle(): void {
       h("button", { class: "btn primary big", type: "button", onclick: () => runSession("daily") }, daily ? t("play.dailyAgain") : t("play.daily")),
       daily ? dailyBest(daily) : null,
       h("button", { class: "btn big", type: "button", onclick: () => runSession("quick") }, t("play.quick")),
-      h("button", { class: "btn credits-btn", type: "button", onclick: () => showCredits(showTitle) }, t("play.credits")),
     ),
+    albumEl(),
     h(
       "footer",
       { class: "footer" },
-      h("a", { href: "#", onclick: (e: Event) => (e.preventDefault(), showIntro(showTitle)) }, t("play.intro")),
+      link("play.intro", () => showIntro(showTitle)),
+      " · ",
+      link("play.credits", () => showCredits(showTitle)),
       ...(isReviewer()
         ? [h("br", {}), t("footer.reviewer", { count: allRounds.length, reviewed }), " · ", h("a", { href: "#review" }, t("footer.review"))]
         : []),
     ),
   );
   startAbductions(scene);
+}
+
+/** The stamps collected so far in this mode; a tap shows one up close. */
+function albumEl(): HTMLElement {
+  const levels = levelsFor(mode);
+  const album = loadAlbum(mode);
+  const have = levels.filter((l) => album[l.id]).length;
+  // What a usual session is worth: seven rounds, one of them "name as many".
+  const usual = (SESSION_ROUNDS - 1) * ROUND_POINTS + MULTI_ROUND_POINTS;
+  return h(
+    "section",
+    { class: "album" },
+    h("h2", {}, t("album.title"), " ", h("span", {}, t("album.count", { n: have, total: levels.length }))),
+    h(
+      "div",
+      { class: "album-page" },
+      ...levels.map((l, i) =>
+        h(
+          "button",
+          { class: "album-slot", type: "button", "aria-label": album[l.id] ? levelLabel(l) : t("album.empty"), onclick: () => showPostage(l, i, album[l.id], Math.ceil((fractionForLevel(i, levels.length) * usual) / 10) * 10) },
+          postage(l, i, 38, Boolean(album[l.id])),
+        ),
+      ),
+    ),
+  );
 }
 
 function play(round: RoundT, mount: HTMLElement): Promise<RoundOutcome> {
@@ -139,8 +181,6 @@ function sourcesEl(round: RoundT): HTMLElement {
   );
 }
 
-const isMulti = (r: RoundT) => r.type === "name" && r.multi;
-const isEstimate = (r: RoundT) => r.type === "estimate";
 const pts = (points: number) => t("score.pts", { points });
 
 function languageMenu(): HTMLElement {
@@ -179,7 +219,7 @@ function languageMenu(): HTMLElement {
 
 /** Today's best Daily in this mode, with the number of attempts when there was more than one. */
 function dailyBest(daily: DailyRecord): HTMLElement {
-  const level = ladder.levels.find((l) => l.id === daily.levelId);
+  const level = levelsFor(daily.mode).find((l) => l.id === daily.levelId);
   const points = daily.results.reduce((sum, r) => sum + r.points, 0);
   const attempts = daily.attempts ?? 1;
   return h(
@@ -203,12 +243,17 @@ async function runSession(kind: Kind): Promise<void> {
   }
   // Fixed at the start, so a Daily played across midnight still counts for the day it was picked for.
   const key = dateKey();
-  const rounds = kind === "daily" ? dailyPick(pool, key, mode, isMulti, isEstimate) : quickPick(pool, isMulti, isEstimate);
-  const levels = ladder.levels;
+  const rounds = kind === "daily" ? dailyPick(pool, key, mode, traitsOf) : quickPick(pool, traitsOf);
+  const levels = levelsFor(mode);
   const results: RoundResult[] = [];
   let total = 0;
-  let cumulative = 0;
   let levelIdx = 0;
+  // Home and the back button: once there is a finished round to lose, ask first.
+  const leave = async () => {
+    if (!results.length || (await askLeave())) showTitle();
+    else trapBack(leave); // the back button used up its history entry
+  };
+  trapBack(leave);
   for (let i = 0; i < rounds.length; i++) {
     const round = rounds[i];
     clear(root);
@@ -220,14 +265,14 @@ async function runSession(kind: Kind): Promise<void> {
       h(
         "div",
         { class: "round-header" },
-        h("button", { class: "home", type: "button", onclick: showTitle, "aria-label": t("summary.home") }, "⌂"),
+        h("button", { class: "home", type: "button", onclick: leave, "aria-label": t("summary.home") }, "⌂"),
         h("span", { class: "counter" }, t("round.counter", { i: i + 1, n: rounds.length })),
         isReviewer() && round.status === "draft" ? h("span", { class: "badge" }, t("draft")) : null,
         score,
       ),
       dots,
       isReviewer() ? h("p", { class: "round-id" }, `id: ${round.id}`) : "",
-      h("section", { class: "card prompt" }, h("h2", {}, lt(round.prompt)), round.prompt_note ? h("p", { class: "prompt-note" }, lt(round.prompt_note)) : null),
+      promptCard(round),
       body,
     );
     const outcome = await play(round, body);
@@ -237,9 +282,8 @@ async function runSession(kind: Kind): Promise<void> {
     score.textContent = pts(total);
 
     // Each round adds its share of the ladder, so zoom only ever moves inwards during a session.
-    cumulative += outcome.result.fraction;
     const zoom = zoomStrip(levels, levelIdx);
-    const newIdx = ladderIndex(cumulative / rounds.length, levels.length);
+    const newIdx = ladderIndex(sessionProgress(results, rounds), levels.length);
 
     const next = h("button", { class: "btn primary big", type: "button" }, i === rounds.length - 1 ? t("reveal.finish") : t("reveal.next"));
     const reveal = h(
@@ -270,13 +314,14 @@ async function runSession(kind: Kind): Promise<void> {
 }
 
 function shareText(results: RoundResult[], kind: Kind, attempt = 1, key = dateKey()): string {
-  const level = ladder.levels[ladderIndex(sessionFraction(results), ladder.levels.length)];
+  const levels = levelsFor(mode);
+  const level = levels[ladderIndex(sessionFraction(results), levels.length)];
   // A replayed Daily says which attempt it was, so it is never passed off as a first try.
   const header =
     kind === "daily"
       ? `${t("share.header", { n: dailyNumber(key), mode: t(`mode.${mode}`) })}${attempt > 1 ? ` · ${t("share.attempt", { n: attempt })}` : ""}`
       : `👽 ${t("title")} · ${t("play.quick")} · ${t(`mode.${mode}`)}`;
-  return [header, t("share.observed", { name: lt(level.name), size: localNumber(level.size_label) }), results.map(resultTile).join("")].join("\n");
+  return [header, t("share.observed", { name: lt(level.name), size: localNumber(level.size_label) }), results.map(resultTile).join(""), GAME_URL].join("\n");
 }
 
 async function copy(text: string): Promise<boolean> {
@@ -297,20 +342,28 @@ async function showSummary(results: RoundResult[], kind: Kind, animate: boolean,
   const root = app();
   clear(root);
   window.scrollTo(0, 0);
-  const levels = ladder.levels;
+  trapBack(showTitle);
+  const levels = levelsFor(mode);
   const idx = ladderIndex(sessionFraction(results), levels.length);
   const level = levels[idx];
-  const heading = h("h2", { class: "summary-title" }, t("summary.zooming"));
-  const scope = h("div", { class: "scope" });
-  const caption = h("p", { class: "scope-caption" });
-  const rungs = levels.map((lv) => h("span", { class: "rung", title: `${lt(lv.name)} (${localNumber(lv.size_label)})` }));
-  root.append(heading, scope, caption, h("div", { class: "ladder" }, ...rungs), h("p", { class: "scope-explain" }, t("summary.explain")));
-
+  // The front of a postcard from wherever the score got us; it zooms in place by place.
+  const art = h("div", { class: "poster-art burst-day" });
+  const card = h("section", { class: "postcard poster summary-poster" }, art);
+  const place = h("p", { class: "summary-place" }, t("summary.zooming"));
+  root.append(card, place);
   const show = (i: number) => {
-    scope.replaceChildren(sprite(levels[i].sprite ?? "", 7, "zoom-in"));
-    caption.textContent = `${capitalize(lt(levels[i].name))} · ${localNumber(levels[i].size_label)}`;
-    rungs.forEach((r, j) => r.classList.toggle("on", j <= i));
+    art.replaceChildren(
+      h("p", { class: "poster-greeting" }, t("summary.greeting")),
+      // "Greetings from a kidney" is one phrase; "Bons baisers !" stands alone, so the place starts with a capital.
+      h("h2", {}, t("summary.greeting").endsWith("!") ? capitalize(lt(levels[i].name)) : lt(levels[i].name)),
+      sprite(levels[i].sprite ?? "", 7, "zoom-in poster-place"),
+      h("span", { class: "poster-size" }, localNumber(levels[i].size_label)),
+      h("div", { class: "poster-host left" }, hosts[0]),
+      h("div", { class: "poster-host right" }, hosts[1]),
+    );
   };
+  const happy: Mood = idx >= levels.length / 2 ? "wow" : "happy";
+  const hosts = [hostSprite("lumma", happy, 3).el, hostSprite("noly", happy, 3).el];
   if (animate) {
     for (let i = 0; i <= idx; i++) {
       show(i);
@@ -318,7 +371,30 @@ async function showSummary(results: RoundResult[], kind: Kind, animate: boolean,
     }
   } else show(idx);
 
-  heading.textContent = t("summary.observed", { name: lt(level.name) });
+  // What the score did, in points: where it got us, and what is missing to the next place.
+  const max = results.reduce((s, r) => s + r.maxPoints, 0);
+  const missing = pointsToNext(results, levels.length);
+  place.replaceChildren(
+    h("strong", {}, t("summary.observed", { name: lt(level.name) })),
+    h("br", {}),
+    missing === null ? t("summary.deepest") : t(missing === 1 ? "summary.nextOne" : "summary.next", { points: missing, name: lt(levels[idx + 1].name), size: localNumber(levels[idx + 1].size_label) }),
+  );
+  // New stamps for every place passed on the way in (only for a session just played).
+  if (animate) {
+    const { album, fresh } = collect(loadAlbum(mode), levels.map((l) => l.id), idx, key);
+    saveAlbum(mode, album);
+    if (fresh.length) {
+      const shown = fresh.slice(-NEW_STAMPS_SHOWN);
+      root.append(
+        h(
+          "section",
+          { class: "new-stamps" },
+          h("h3", {}, fresh.length === 1 ? t("album.new") : t("album.newMany", { n: fresh.length })),
+          h("div", { class: "album-page" }, ...shown.map((id) => levels.findIndex((l) => l.id === id)).map((i) => h("span", { role: "img", "aria-label": levelLabel(levels[i]) }, postage(levels[i], i, 46)))),
+        ),
+      );
+    }
+  }
   const shareBtn = h("button", { class: "btn primary", type: "button" }, t("summary.share"));
   shareBtn.addEventListener("click", async () => {
     if (await copy(shareText(results, kind, attempt, key))) shareBtn.textContent = t("summary.copied");
@@ -330,7 +406,7 @@ async function showSummary(results: RoundResult[], kind: Kind, animate: boolean,
       { class: "card result" },
       h("p", { class: "tiles" }, results.map(resultTile).join(" ")),
       h("p", { class: "legend-line muted" }, t("summary.legend")),
-      h("p", { class: "total" }, pts(results.reduce((s, r) => s + r.points, 0))),
+      h("p", { class: "total" }, t("score.of", { points: results.reduce((s, r) => s + r.points, 0), max })),
       h("pre", { class: "share-preview" }, shareText(results, kind, attempt, key)),
       shareBtn,
       kind === "daily" ? h("p", { class: "muted" }, t("summary.dailyDone")) : null,
@@ -344,6 +420,9 @@ async function showSummary(results: RoundResult[], kind: Kind, animate: boolean,
     recap(results) ?? "",
   );
 }
+
+/** The end screen shows the deepest new stamps; the album on the home page has them all. */
+const NEW_STAMPS_SHOWN = 5;
 
 /** How many accepted answers the recap lists before "+N more". */
 const RECAP_LIST = 6;

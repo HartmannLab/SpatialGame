@@ -40,15 +40,17 @@ npm run android:apk    # debug APK (needs JDK 21 + Android SDK; CI does it: .git
 - `content/rounds/<mode>/<id>.yaml`: one file per round. The format is `src/content/schema.ts`, and `vite.config.ts` and `tests/content.test.ts` validate it.
 - `content/scale-ladder.yaml`: score-to-scale levels (Earth to DNA), with the share-text names.
 - `content/images/`: real image files, if any. They're inlined into the build.
-- `src/game/`: pure logic (scoring, matching, daily seeding, RNG). Keep it DOM-free and unit-tested.
+- `src/game/`: pure logic (scoring, matching, daily seeding, which rounds make a session and in what order (`variety.ts`), RNG). Keep it DOM-free and unit-tested.
 - `src/rounds/`: one UI module per round type (`pick`, `name`, `spot`, `estimate`).
 - `src/images/`: synthetic image generators (H&E, multiplex, spot maps). They return the exact targets.
 - `src/art/sprites.ts`: pixel sprites. Characters are text maps; ladder icons are drawn in code, snapped to pixels and outlined.
 - `src/ui/`: the screens (intro, title, session, summary with recap), dialogue bubbles, the zoom strip, reviewer mode (`reviewer.ts`: triple-tap the title UFO) and the `#review` content-review page.
+- The look is "postcards" (see `docs/decisions.md`, round 16): `src/ui/backdrop.ts` (pixel sky, turning Earth), `src/ui/ink.ts` (rubber stamps), `src/ui/postage.ts` (postage stamps) and `src/game/album.ts` (the collection, on the device only).
 - `src/story/characters.ts`: the two hosts (names, sides, sprite moods); `src/ui/host.ts` handles their idle motion and blinks.
 - `content/credits.yaml`: the credits screen (reviewers from round files are added automatically).
 - `android/`: the Capacitor Android project (generated; web assets are copied in by `cap sync`).
 - `scripts/icons.ts` and `src/dev/icons.ts` (`/icons.html`): the app icon generator and the icon designer page.
+- `tools/`: scripts that turn public data into rounds or images (see `tools/README.md`).
 - `src/fonts/`: bundled OFL fonts (Pixelify Sans for display text, Nunito for body text).
 - `src/i18n/{en,fr,de}.json`: every UI string. Content text uses `{ en, fr, de }` maps, and round files carry a `translations:` review status per language. `content/translations.yaml` holds the status of the interface, ladder and credits translations.
 

@@ -1,7 +1,7 @@
 // Name it. Single mode: type one answer before the timer ends (retries allowed until time is up).
 // Multi mode: name as many as you can before time runs out; distinct answers add up towards par.
 import type { NameRoundT, TierT } from "../content/schema";
-import { looksLikeList, matchAnswer } from "../game/match";
+import { looksLikeList, matchAnswer, suggestAnswer } from "../game/match";
 import { MULTI_ROUND_POINTS, multiAnswerPoints, multiPointsSoFar, nameAnswerPoints, scoreName, scoreNameMulti } from "../game/scoring";
 import { answerName, lt, t } from "../i18n";
 import { h } from "../ui/dom";
@@ -103,6 +103,13 @@ export function playName(round: NameRoundT, mount: HTMLElement): Promise<RoundOu
       if (done || !input.value.trim()) return;
       const m = matchAnswer(round, input.value);
       if (m.kind === "wrong") return reject(lt(round.wrong[m.index].note));
+      const suggestion = m.kind === "none" && round.suggest_typos && !looksLikeList(round, input.value) ? suggestAnswer(round, input.value) : null;
+      if (suggestion) {
+        // Written into the box, not accepted: submitting again confirms that this is what the player meant.
+        input.value = suggestion;
+        feedback.textContent = t("name.didYouMean", { answer: suggestion });
+        return input.focus();
+      }
       if (m.kind === "none") return reject(t(looksLikeList(round, input.value) ? "name.oneAtATime" : "name.notFound"));
       const a = round.answers[m.index];
       const gain = round.multi ? multiAnswerPoints(round, a.tier) : nameAnswerPoints(a.tier);

@@ -6,9 +6,13 @@ type: pick
 status: draft
 topics: [quality-control, computational-methods]
 prompt:
-  en: "Which of these are standard quality-control filters in spatial transcriptomics workflows (spot arrays or imaging)?"
-  fr: "Lesquels de ces filtres sont des filtres de contrôle qualité standard dans les workflows de transcriptomique spatiale (arrays à spots ou imagerie) ?"
-  de: "Welche davon sind Standardfilter der Qualitätskontrolle in Spatial-Transcriptomics-Workflows (Spot-Arrays oder Imaging)?"
+  en: "Which of these are standard quality-control filters in spatial transcriptomics?"
+  fr: "Lesquels sont des filtres de contrôle qualité classiques en transcriptomique spatiale ?"
+  de: "Welche davon sind Standardfilter der Qualitätskontrolle in Spatial Transcriptomics?"
+prompt_note:
+  en: "(spot arrays or imaging)"
+  fr: "(puces à spots ou imagerie)"
+  de: "(Spot-Arrays oder Bildgebung)"
 candidates:
   - id: low-counts
     label: { en: "Drop spots or cells with very low total counts", fr: "Exclure les spots ou cellules avec très peu de comptages", de: "Spots oder Zellen mit sehr wenigen Gesamt-Counts entfernen" }
@@ -160,6 +164,7 @@ review:
     cut-off"), so absolute wording no longer marks them.
     2026-12-22 (playtest): "a universal count cut-off" could be read as the ordinary minimum-count filter, which is a valid
     answer; the decoy now says what is wrong with it ("reuse one cut-off across tissues and platforms").
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

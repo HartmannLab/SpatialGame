@@ -5,10 +5,14 @@ mode: education
 type: pick
 status: draft
 topics: [spatial-omics, ethics, tissue-preparation]
+context:
+  en: "A small piece of a patient's tissue ends up as a thin slice under the microscope."
+  fr: "Un petit morceau de tissu d’un patient finit en fine coupe sous le microscope."
+  de: "Ein kleines Stück Gewebe von einer Patientin oder einem Patienten landet als dünner Schnitt unter dem Mikroskop."
 prompt:
-  en: "Researchers want to map a small piece of a patient's tissue. Which of these steps do doctors and lab staff take, from the patient up to the moment a thin slice of it goes under the microscope?"
-  fr: "Des scientifiques veulent cartographier un petit morceau de tissu d’un patient. Parmi ces étapes, lesquelles sont réalisées par les médecins et le personnel du labo, depuis le patient jusqu’au moment où une fine coupe passe sous le microscope ?"
-  de: "Forschende wollen ein kleines Stück Gewebe einer Patientin oder eines Patienten kartieren. Welche dieser Schritte übernehmen Ärztinnen, Ärzte und das Laborteam, von der Patientin oder dem Patienten bis zu dem Moment, in dem ein dünner Schnitt davon unter das Mikroskop kommt?"
+  en: "Which of these steps happen on the way?"
+  fr: "Lesquelles de ces étapes ont lieu en chemin ?"
+  de: "Welche dieser Schritte passieren auf dem Weg dorthin?"
 candidates:
   - id: consent
     label:
@@ -198,6 +202,7 @@ review:
     names Patientin oder Patient. Overlap: fixation and labelling appear as decoys in computers-and-ai
     (lab chemistry, not computer jobs), which is consistent with this round.
     2026-12-13 (fact-check): the consent note now says patients are "usually told" what their tissue "could" be used for (not every use needs individual consent); the reveal says "before the researchers see a single cell"; the demultiplexing label is now "Sorting its sequencing results by barcode (demultiplexing)", tied to this sample.
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

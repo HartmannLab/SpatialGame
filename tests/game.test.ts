@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { PALETTE, TEXT_SPRITES } from "../src/art/sprites";
-import { composeSession, dailyPick, dateKey, quickPick, recordDailyRun } from "../src/game/daily";
-import { looksLikeList, matchAnswer, normalizeAnswer } from "../src/game/match";
+import { dailyPick, dateKey, recordDailyRun } from "../src/game/daily";
+import { arrange, composeSession, type Interaction, type Traits } from "../src/game/variety";
+import { looksLikeList, matchAnswer, normalizeAnswer, suggestAnswer } from "../src/game/match";
 import { formatEstimate, parseNumber } from "../src/game/number";
-import { estimateOff, ladderIndex, multiPar, resultTile, scoreEstimate, scoreName, scoreNameMulti, scorePick, scoreSpot, sessionFraction, spotReachable } from "../src/game/scoring";
+import { collect } from "../src/game/album";
+import { estimateOff, ladderIndex, multiPar, pointsToNext, resultTile, scoreEstimate, scoreName, scoreNameMulti, scorePick, scoreSpot, sessionFraction, sessionProgress, spotReachable } from "../src/game/scoring";
 import { hitTarget, pointInPolygon } from "../src/images/geometry";
 
 const nameRound = {
@@ -31,6 +33,17 @@ describe("answer matching", () => {
     expect(normalizeAnswer("Cajal–Retzius")).toBe(normalizeAnswer("Cajal-Retzius"));
     expect(normalizeAnswer("Lassa fever")).toBe("lassafever"); // no space after "la": not an article
     expect(normalizeAnswer("A")).toBe("a"); // a lone letter stays
+  });
+  it("proposes the closest answer for a small typo, and only when it is clear", () => {
+    const round = {
+      answers: ["Rabies", "Measles", "Mumps", "Rubella", "Rubeola"].map((canonical) => ({ canonical, aliases: [], tier: 1 as const })),
+      wrong: [{ text: "rashes", aliases: [], note: { en: "x" } }],
+    };
+    expect(suggestAnswer(round, "rabbies")).toBe("Rabies");
+    expect(suggestAnswer(round, "measels")).toBe("Measles"); // two letters swapped
+    expect(suggestAnswer(round, "mizles")).toBeNull();
+    expect(suggestAnswer(round, "rashies")).toBeNull(); // closer to a known wrong answer
+    expect(suggestAnswer(round, "rab")).toBeNull();
   });
   it("spots several answers typed at once", () => {
     expect(looksLikeList(nameRound, "CD68, CD206")).toBe(true);
@@ -118,30 +131,46 @@ describe("daily selection", () => {
     const days = ["2026-12-05", "2026-12-06", "2026-12-07"].map((d) => dailyPick(pool, d, "expert").map((r) => r.id).join());
     expect(days.some((d) => d !== base)).toBe(true);
   });
-  it("always holds one or two 'name as many' rounds when the pool has them", () => {
-    const mixed = pool.map((r, i) => ({ ...r, multi: i === 9 }));
-    for (const d of ["2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08"]) {
-      const picked = dailyPick(mixed, d, "education", (r) => r.multi);
-      expect(picked.filter((r) => r.multi)).toHaveLength(1);
-      expect(new Set(picked.map((r) => r.id)).size).toBe(7);
-    }
-    const manyMulti = pool.map((r) => ({ ...r, multi: true }));
-    expect(quickPick(manyMulti, (r) => r.multi)).toHaveLength(7); // not enough other rounds: keep the session full
-    const order = pool.map((r, i) => ({ ...r, multi: i < 5 }));
-    const capped = composeSession(order, 7, (r) => r.multi);
-    expect(capped.filter((r) => r.multi)).toHaveLength(2);
-    expect(capped.slice(0, 2).map((r) => r.id)).toEqual(["a", "b"]); // the first ones stay, in place
+  type R = { id: string } & Traits;
+  const mk = (kinds: string): R[] =>
+    [...kinds].map((k, i) => {
+      const interaction = ({ t: "pick-text", i: "pick-image", s: "spot", n: "name", m: "name", e: "estimate" } as Record<string, Interaction>)[k];
+      return { id: `${k}${i}`, interaction, multi: k === "m" };
+    });
+  const tr = (r: R): Traits => r;
+  it("builds a session with a spot round, images and one or two 'name as many' rounds", () => {
+    const got = composeSession(mk("tttttttttteeimsinm"), 7, tr);
+    expect(got).toHaveLength(7);
+    expect(got.filter((r) => r.interaction === "spot")).toHaveLength(1);
+    expect(got.filter((r) => r.multi).length).toBeGreaterThanOrEqual(1);
+    expect(got.filter((r) => ["spot", "pick-image"].includes(r.interaction)).length).toBeGreaterThanOrEqual(2);
+    expect(composeSession(mk("mmmmmttttttsi"), 7, tr).filter((r) => r.multi)).toHaveLength(2);
+    expect(composeSession(mk("eeettttttsim"), 7, tr).filter((r) => r.interaction === "estimate")).toHaveLength(1);
   });
-  it("keeps at most one capped ('guess the number') round per session", () => {
-    const order = pool.map((r, i) => ({ ...r, multi: i === 6, capped: i < 3 }));
-    const picked = composeSession(order, 7, (r) => r.multi, (r) => r.capped);
-    expect(picked.filter((r) => r.capped)).toHaveLength(1);
-    expect(picked.filter((r) => r.multi)).toHaveLength(1);
-    expect(picked[0].id).toBe("a");
-    expect(new Set(picked.map((r) => r.id)).size).toBe(7);
+  it("keeps the session full when the pool cannot meet the rules", () => {
+    expect(composeSession(mk("mmmmmmmmm"), 7, tr)).toHaveLength(7);
+    expect(composeSession(mk("ttt"), 7, tr)).toHaveLength(3);
+  });
+  it("orders rounds: no typing first, an image early, never three alike in a row", () => {
+    const kinds = arrange(mk("mttttis"), tr).map((r) => r.interaction);
+    expect(kinds[0]).not.toBe("name");
+    expect(kinds.slice(0, 2).some((k) => k === "spot" || k === "pick-image")).toBe(true);
+    for (let i = 2; i < kinds.length; i++) expect(new Set(kinds.slice(i - 2, i + 1)).size).toBeGreaterThan(1);
   });
   it("formats local dates", () => {
     expect(dateKey(new Date(2026, 0, 5))).toBe("2026-01-05");
+  });
+});
+
+describe("stamp album", () => {
+  const ids = ["earth", "city", "human", "kidney"];
+  it("collects every place passed on the way in, and keeps first dates", () => {
+    const one = collect({}, ids, 1, "2026-12-22");
+    expect(one.fresh).toEqual(["earth", "city"]);
+    const two = collect(one.album, ids, 2, "2026-12-23");
+    expect(two.fresh).toEqual(["human"]);
+    expect(two.album).toEqual({ earth: "2026-12-22", city: "2026-12-22", human: "2026-12-23" });
+    expect(collect(two.album, ids, 0, "2026-12-24").fresh).toEqual([]);
   });
 });
 
@@ -223,6 +252,28 @@ describe("guess the number", () => {
     expect(spotReachable(2, 4)).toBe(2); // four veins, two taps: "2 of 2", not "2 of 4"
     expect(spotReachable(3, 2)).toBe(2);
     expect(scoreSpot("s", 2, 2, 4).fraction).toBe(1);
+  });
+  it("zooms by the same measure during the session and on the end screen", () => {
+    const rounds = [{ type: "pick" as const }, { type: "name" as const, multi: true }, { type: "spot" as const }];
+    const results = [0.4, 1, 0.7].map((fraction, i) => ({ roundId: String(i), type: rounds[i].type, points: 0, maxPoints: i === 1 ? 120 : 100, fraction }));
+    expect(sessionProgress(results, rounds)).toBeCloseTo(sessionFraction(results), 10);
+    expect(sessionProgress(results.slice(0, 1), rounds)).toBeCloseTo(40 / 320);
+  });
+  it("says exactly how many points were missing to the next place", () => {
+    const at = (points: number, max = 720) => [{ roundId: "x", type: "pick" as const, points, maxPoints: max, fraction: points / max }];
+    for (const max of [720, 740]) {
+      for (let p = 0; p < max; p++) {
+        const missing = pointsToNext(at(p, max), 15);
+        const here = ladderIndex(p / max, 15);
+        if (missing === null) expect(here).toBe(14);
+        else {
+          expect(ladderIndex((p + missing) / max, 15), `${p} of ${max}`).toBe(here + 1);
+          if (missing > 1) expect(ladderIndex((p + missing - 1) / max, 15), `${p} of ${max}`).toBe(here);
+        }
+      }
+    }
+    expect(pointsToNext(at(720), 15)).toBeNull();
+    expect(pointsToNext([], 15)).toBeNull();
   });
   it("judges counts per area or volume per length", () => {
     // 10x off in length is 100x off per area: half points with a per-length tolerance of 2.

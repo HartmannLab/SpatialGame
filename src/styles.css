@@ -32,6 +32,8 @@
   --sky: #9fd8f7;
   --muted: #6d6585;
   --radius: 14px;
+  --drop: 0 5px 0 rgba(12, 8, 34, 0.5);
+  --airmail: repeating-linear-gradient(-45deg, #f27a94 0 9px, #fff8ef 9px 16px, #69b2e6 16px 25px, #fff8ef 25px 32px);
   --font: "Nunito", ui-rounded, "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-display: "Pixelify Sans", "Nunito", system-ui, sans-serif;
   color-scheme: light;
@@ -51,23 +53,41 @@ body {
   font-family: var(--font);
   color: var(--ink);
   background-color: var(--night-1);
-  background-image:
-    radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 72% 9%, #fff 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 88% 34%, #ffe9a8 50%, transparent 51%),
-    radial-gradient(1px 1px at 33% 62%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 58% 82%, #cfe8ff 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 6% 90%, #fff 50%, transparent 51%),
-    linear-gradient(180deg, var(--night-1), var(--night-2));
-  background-attachment: fixed;
+  /* The game sits above, the Earth always closes the page (src/ui/backdrop.ts). */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
   -webkit-tap-highlight-color: transparent;
 }
 
+.sky,
+.horizon {
+  display: block;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+.horizon {
+  flex: none;
+  width: 100%;
+}
+
 #app {
+  flex: 1 0 auto;
+  width: 100%;
   max-width: 540px;
   margin: 0 auto;
   /* Keep clear of the notch, status bar and gesture bar on phones (viewport-fit=cover). */
-  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(48px, env(safe-area-inset-bottom))
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 20px
     max(16px, env(safe-area-inset-left));
 }
 
@@ -121,6 +141,57 @@ a {
   display: block;
 }
 
+/* ---------- postcards ---------- */
+.postcard {
+  background: var(--cream);
+  border: 7px solid;
+  border-image: var(--airmail) 7;
+  box-shadow: var(--drop);
+  margin: 12px 0;
+}
+.poster-art {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+.burst-night {
+  background: repeating-conic-gradient(from 4deg at 50% 64%, #5a4e9e 0 11.25deg, #6659ae 11.25deg 22.5deg);
+}
+.burst-day {
+  background: repeating-conic-gradient(from 4deg at 50% 60%, #f7a7b8 0 11.25deg, #fbc0cc 11.25deg 22.5deg);
+}
+.poster-greeting {
+  margin: 0;
+  padding-top: 12px;
+  font-family: var(--font-display);
+  font-size: 19px;
+  line-height: 1.1;
+  color: var(--yellow);
+}
+.poster h1,
+.poster h2 {
+  font-size: 37px;
+  line-height: 0.98;
+  color: var(--cream);
+  text-shadow: 0 4px 0 var(--ink);
+  padding: 2px 8px 0;
+}
+.poster h1 {
+  /* Two short words, one per line. */
+  word-spacing: 100vw;
+}
+.poster-host {
+  position: absolute;
+  bottom: -6px;
+  line-height: 0;
+}
+.poster-host.left {
+  left: 10px;
+}
+.poster-host.right {
+  right: 10px;
+}
+
 /* ---------- title ---------- */
 .title {
   display: flex;
@@ -136,14 +207,17 @@ a {
   letter-spacing: 0.5px;
   text-shadow: 3px 3px 0 var(--ink);
 }
+.tagline {
+  margin: 14px 6px 12px;
+  text-align: center;
+  color: var(--cream);
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.4;
+}
 .working {
   font-size: 12px;
   color: var(--lavender);
-}
-.title-main {
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0;
 }
 .title-meta {
   display: flex;
@@ -224,17 +298,17 @@ a {
 
 .title-scene {
   position: relative;
-  height: 250px;
+  height: 226px;
   display: flex;
   justify-content: center;
   align-items: flex-end;
 }
 .earth {
-  margin-bottom: 4px;
+  margin-bottom: -14px;
 }
 .ufo-wrap {
   position: absolute;
-  top: 6px;
+  top: 14px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -244,7 +318,7 @@ a {
 }
 .beam {
   width: 70px;
-  height: 92px;
+  height: 72px;
   margin-top: -4px;
   background: linear-gradient(180deg, rgba(255, 215, 94, 0.55), rgba(255, 215, 94, 0));
   clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
@@ -258,13 +332,13 @@ a {
 .abductee {
   position: absolute;
   left: 50%;
-  bottom: 136px;
+  bottom: 118px;
   animation: abduct 3s ease-in forwards;
 }
 /* Short screens (small phones, or a browser with its toolbars): a smaller scene keeps the play buttons in view. */
-@media (max-height: 700px) {
+@media (max-height: 740px) {
   .title-scene {
-    zoom: 0.7;
+    zoom: 0.72;
   }
 }
 /* The abductee fades out completely while it is still well below the saucer. */
@@ -565,6 +639,9 @@ a {
 .progress .now {
   background: var(--yellow);
 }
+.prompt {
+  padding: 12px 14px;
+}
 .prompt h2 {
   font-size: 19px;
 }
@@ -572,6 +649,36 @@ a {
   margin: 6px 0 0;
   font-size: 13px;
   color: var(--muted);
+}
+.prompt-context {
+  margin: 0 0 8px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.hint {
+  margin-top: 8px;
+  font-size: 14px;
+}
+.hint summary {
+  display: inline-block;
+  padding: 6px 0 2px;
+  color: #3a4a8c;
+  font-weight: 800;
+  cursor: pointer;
+}
+.hint p {
+  margin: 8px 0 0;
+  line-height: 1.4;
+}
+
+/* "Leave this observation?" */
+dialog.ask {
+  margin: auto;
+  width: min(340px, calc(100vw - 32px));
+  color: var(--ink);
+}
+dialog.ask::backdrop {
+  background: rgba(36, 31, 74, 0.75);
 }
 
 .status {
@@ -597,6 +704,20 @@ a {
   margin-top: 4px;
 }
 
+/* The image a pick question is about */
+.asked-image {
+  width: min(100%, 270px);
+  margin: 0 auto 14px;
+  padding: 7px 7px 16px;
+  background: #fff;
+  box-shadow: var(--drop);
+}
+.asked-image canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 /* The Stop button of a pick round follows the player down the list; the backdrop keeps options from showing (and being tapped) through it. */
 .pick-bar.sticky {
   position: sticky;
@@ -604,7 +725,7 @@ a {
   z-index: 2;
   margin: 0 -16px;
   padding: 14px 16px max(12px, env(safe-area-inset-bottom));
-  background: linear-gradient(to bottom, rgba(61, 52, 112, 0), rgba(61, 52, 112, 0.96) 14px);
+  background: linear-gradient(to bottom, rgba(37, 32, 73, 0), rgba(37, 32, 73, 0.97) 14px);
 }
 .pick-hint {
   margin-top: 0;
@@ -616,44 +737,84 @@ a {
   gap: 10px;
   grid-template-columns: 1fr 1fr;
 }
+.pick-grid.images {
+  gap: 16px 14px;
+}
 .cand {
   font: inherit;
   font-weight: 700;
   font-size: 15px;
+  line-height: 1.25;
   color: var(--ink);
-  background: var(--cream);
-  border: 3px solid var(--ink);
-  border-radius: 12px;
-  box-shadow: 0 3px 0 var(--ink);
-  padding: 10px 8px;
-  min-height: 52px;
+  background: none;
+  border: 0;
+  position: relative;
+  z-index: 0;
+  padding: 10px 10px 10px 33px;
+  min-height: 48px;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 5px;
   text-align: center;
+  overflow-wrap: anywhere;
+  /* Only very long words may break (German compounds in the two-column layout). */
+  hyphens: auto;
+  hyphenate-limit-chars: 15 5 5;
   touch-action: manipulation;
+  /* After the clip-path below, so the shadow follows the tag's shape. */
+  filter: drop-shadow(0 4px 0 rgba(12, 8, 34, 0.5));
+}
+/* Text options are paper tags: two corners cut, a hole punched on the left. */
+.cand::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle at 19px 50%, #2b2458 0 5px, #f27a94 5px 8px, transparent 8.5px) var(--paper, var(--cream));
+  clip-path: polygon(13px 0, 100% 0, 100% 100%, 13px 100%, 0 calc(100% - 15px), 0 15px);
 }
 .cand:disabled {
   cursor: default;
 }
+.cand:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 2px;
+}
+/* Images are square photo prints, each lying at its own slight angle. */
 .pick-grid.images .cand {
   justify-content: flex-start;
-  padding: 4px;
+  padding: 7px 7px 20px;
+}
+.pick-grid.images .cand::before {
+  background: var(--paper, #fff);
+  clip-path: none;
+}
+.pick-grid.images .cand:nth-child(4n + 1) {
+  rotate: -1.7deg;
+}
+.pick-grid.images .cand:nth-child(4n + 2) {
+  rotate: 1.3deg;
+}
+.pick-grid.images .cand:nth-child(4n + 3) {
+  rotate: 1.6deg;
+}
+.pick-grid.images .cand:nth-child(4n) {
+  rotate: -1.2deg;
 }
 .cand-img {
+  position: relative;
   width: 100%;
 }
 .cand-img canvas {
   width: 100%;
   height: auto;
   display: block;
-  border-radius: 8px;
 }
 .cand-tier {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
 }
 .cand-note {
@@ -663,35 +824,98 @@ a {
   color: var(--muted);
 }
 .cand.good {
-  background: #d6f7e2;
+  --paper: #e2f8ea;
 }
-.cand.tier-2 .cand-tier {
-  color: #1f7a8c;
-}
-.cand.tier-3 {
-  background: #fff1b8;
-}
-.cand.tier-3 .cand-tier {
-  color: #a35d00;
+.cand.good.tier-3 {
+  --paper: #fff3c4;
 }
 .cand.bad {
-  background: #ffd3da;
+  --paper: #ffdfe4;
 }
 .cand.missed {
-  border-style: dashed;
-  box-shadow: none;
-  background: #eef9f2;
+  --paper: #eef9f2;
+}
+.cand.missed .cand-tier {
+  color: #1f7a4d;
 }
 .cand.decoy {
-  background: #ebe6f0;
-  border-color: #8f86a6;
-  box-shadow: none;
+  --paper: #dcd6e6;
+  filter: none;
 }
 .cand.decoy .cand-label {
   color: var(--muted);
-}
-.cand.decoy .cand-label {
   text-decoration: line-through;
+}
+
+/* Rubber stamps (src/ui/ink.ts): two rings, one word, worn ink. */
+.ink {
+  display: inline-block;
+  color: #1c7a4c;
+  rotate: var(--turn, -6deg);
+  animation: thump 0.28s cubic-bezier(0.3, 0.9, 0.4, 1) both;
+}
+.ink-face {
+  display: block;
+  padding: 3px 9px 4px;
+  border: 3px solid currentColor;
+  border-radius: 6px;
+  outline: 1.5px solid currentColor;
+  outline-offset: -6.5px;
+  font: 900 13px/1.1 var(--font);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  -webkit-mask: var(--wear) var(--patch, 0 0) / 96px 96px;
+  mask: var(--wear) var(--patch, 0 0) / 96px 96px;
+}
+.ink-face b {
+  margin-left: 5px;
+  font-size: 16px;
+  letter-spacing: 0;
+}
+.ink.tier-2 {
+  color: #20609c;
+}
+.ink.tier-3 {
+  color: #a4600a;
+}
+.ink.returned {
+  color: #c92745;
+}
+/* On a photo, the ink needs paper behind it to be read; the wear shows the picture through. */
+.pick-grid.images .ink {
+  position: absolute;
+  right: -10px;
+  bottom: -9px;
+  z-index: 1;
+}
+/* The note under a stamped photo starts below the stamp. */
+.pick-grid.images .cand.good .cand-note {
+  margin-top: 9px;
+}
+.pick-grid.images .ink-face {
+  background: rgba(255, 255, 255, 0.93);
+}
+.pick-grid.images .ink.returned {
+  right: auto;
+  left: 50%;
+  bottom: auto;
+  top: 34%;
+  translate: -50% 0;
+  width: max-content;
+  max-width: 100%;
+}
+@keyframes thump {
+  0% { scale: 2.1; opacity: 0; }
+  60% { scale: 0.93; opacity: 1; }
+  100% { scale: 1; }
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .legend {
@@ -829,10 +1053,9 @@ a {
 
 /* spot */
 .spot-wrap {
-  border: 3px solid var(--ink);
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: 0 4px 0 var(--ink);
+  padding: 8px 8px 20px;
+  background: #fff;
+  box-shadow: var(--drop);
   line-height: 0;
 }
 .spot-canvas {
@@ -860,26 +1083,44 @@ a {
   margin: 6px 0;
 }
 
-/* summary */
-.summary-title {
-  color: var(--cream);
-  text-align: center;
-  font-size: 22px;
-  margin: 10px 0;
-  text-shadow: 2px 2px 0 var(--ink);
+/* summary: the postcard from wherever the score got us */
+.summary-poster .poster-art {
+  height: 300px;
 }
-.scope {
-  width: 220px;
-  height: 220px;
-  margin: 0 auto;
-  border-radius: 50%;
-  border: 6px solid var(--ink);
-  box-shadow: 0 0 0 6px var(--lavender), 0 6px 0 6px var(--ink);
-  background: radial-gradient(circle, #fffdf6 55%, #efe4cf);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
+.summary-poster .poster-greeting {
+  color: var(--ink);
+  font-size: 20px;
+}
+.summary-poster h2 {
+  font-size: clamp(27px, 8.6vw, 38px);
+  text-shadow: 0 4px 0 var(--ink), 2px 0 0 var(--ink), -2px 0 0 var(--ink), 0 -2px 0 var(--ink);
+}
+.poster-place {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  margin-left: -77px;
+}
+.poster-size {
+  position: absolute;
+  right: 10px;
+  bottom: 92px;
+  padding: 2px 9px;
+  background: var(--cream);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 15px;
+}
+.summary-place {
+  margin: 16px 6px 12px;
+  text-align: center;
+  color: var(--cream);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.summary-place strong {
+  font-size: 17px;
 }
 .zoom-in {
   animation: zoom 0.33s ease-out;
@@ -887,18 +1128,6 @@ a {
 @keyframes zoom {
   from { transform: scale(0.35); opacity: 0; }
   to { transform: scale(1); opacity: 1; }
-}
-.scope-caption {
-  text-align: center;
-  color: var(--cream);
-  font-weight: 800;
-  margin: 14px 0 6px;
-}
-.scope-explain {
-  text-align: center;
-  font-size: 0.85rem;
-  color: var(--cream);
-  margin: 8px 12px 0;
 }
 .status.rarity {
   margin: 6px 2px 0;
@@ -917,6 +1146,70 @@ a {
 .rung.on {
   background: var(--yellow);
 }
+/* the stamp album */
+.album {
+  margin: 20px 0 4px;
+  text-align: center;
+  color: var(--cream);
+}
+.album h2,
+.new-stamps h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  color: var(--yellow);
+}
+.album h2 span {
+  font-family: var(--font);
+  font-size: 14px;
+  color: var(--cream);
+}
+.album-page {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px 3px;
+}
+.album-slot {
+  padding: 1px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  line-height: 0;
+}
+.album-slot:focus-visible {
+  outline: 3px solid var(--sky);
+  border-radius: 4px;
+}
+.postage {
+  display: inline-block;
+  line-height: 0;
+  rotate: var(--turn, 0deg);
+  filter: drop-shadow(0 2px 0 rgba(12, 8, 34, 0.55));
+}
+.postage.empty {
+  rotate: 0deg;
+  filter: none;
+}
+.new-stamps {
+  margin: 4px 0 14px;
+  text-align: center;
+}
+.new-stamps .postage {
+  animation: thump 0.32s ease-out both;
+}
+.stamp-card {
+  text-align: center;
+}
+.stamp-card h2 {
+  margin: 14px 0 6px;
+}
+.stamp-card .postage.empty {
+  background: #d9d3e4;
+}
+.stamp-card .actions {
+  justify-content: center;
+}
+
 .result .tiles {
   font-size: 26px;
   text-align: center;
@@ -947,7 +1240,6 @@ a {
 
 /* intro */
 .intro {
-  min-height: calc(100vh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   cursor: pointer;
@@ -960,7 +1252,7 @@ a {
 }
 .intro-stage {
   position: relative;
-  height: 230px;
+  height: 250px;
   display: flex;
   justify-content: center;
   align-items: flex-end;
@@ -978,6 +1270,24 @@ a {
 @keyframes hover-intro {
   0%, 100% { transform: translate(-50%, 0); }
   50% { transform: translate(-50%, -8px); }
+}
+.intro-postcard {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  width: 128px;
+  margin: 0 0 0 -64px;
+  rotate: -5deg;
+  scale: 0;
+  transition: scale 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.intro-postcard.out {
+  scale: 1;
+}
+.intro-postcard .poster-art {
+  height: 84px;
+  display: grid;
+  place-items: center;
 }
 .intro-crew {
   display: flex;
@@ -1013,6 +1323,10 @@ a {
 }
 
 /* review page */
+/* Long file names and links in notes and sources must wrap on small phones. */
+.review {
+  overflow-wrap: anywhere;
+}
 .review h2 {
   font-size: 17px;
   margin: 4px 0 8px;
@@ -1085,8 +1399,9 @@ h1,
 .score,
 .badge,
 .points,
-.summary-title,
-.scope-caption,
+.poster h2,
+.album h2,
+.new-stamps h3,
 .zoom-text strong,
 .tier-tag,
 .cand-tier,
@@ -1166,6 +1481,10 @@ h1,
 }
 .pick-grid.single .cand {
   min-height: 44px;
+}
+/* Room beside a one-line label: the stamp sits at the right end of the tag. */
+.pick-grid.single .cand > .ink {
+  margin-top: -2px;
 }
 
 /* End-of-game recap */

@@ -5,10 +5,14 @@ mode: expert
 type: pick
 status: draft
 topics: [quality-control, computational-methods, imaging]
+context:
+  en: "Your cell-type annotation never finds a cell type you expected in this tissue."
+  fr: "Ton annotation ne trouve jamais un type cellulaire que tu attendais dans ce tissu."
+  de: "Deine Zelltyp-Annotation findet einen Zelltyp nie, den du in diesem Gewebe erwartet hast."
 prompt:
-  en: "Your cell-type annotation never finds a cell type you expected in this tissue. Which of these could explain it?"
-  fr: "Ton annotation des types cellulaires ne trouve jamais un type que tu attendais dans ce tissu. Lesquelles de ces causes peuvent l'expliquer ?"
-  de: "Deine Zelltyp-Annotation findet nie einen Zelltyp, den du in diesem Gewebe erwartet hast. Welche dieser Ursachen können das erklären?"
+  en: "Which of these could explain it?"
+  fr: "Lesquelles de ces causes peuvent l'expliquer ?"
+  de: "Welche dieser Ursachen können das erklären?"
 candidates:
   - id: no-marker
     label: { en: "No marker in the panel that sets it apart", fr: "Aucun marqueur du panel qui le distingue", de: "Kein Marker im Panel, der ihn abgrenzt" }
@@ -137,6 +141,7 @@ review:
     (2026-12-13).
     2026-12-13 fact-check: hot-pixels label says the marker is scaled to 0–1 (the effect only holds when a channel is
     scaled to its maximum).
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

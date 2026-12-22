@@ -5,10 +5,14 @@ mode: expert
 type: pick
 status: draft
 topics: [computational-methods, imaging, proteins]
+context:
+  en: "In multiplexed imaging (IMC, MIBI, cyclic IF), cell intensities are often arcsinh-transformed and clipped at a high percentile before clustering."
+  fr: "En imagerie multiplexée (IMC, MIBI, IF cyclique), on applique souvent aux intensités une transformation arcsinh et un écrêtage à un percentile élevé avant le clustering."
+  de: "In der Multiplex-Bildgebung (IMC, MIBI, zyklische IF) werden Zellintensitäten vor dem Clustering oft arcsinh-transformiert und bei einem hohen Perzentil gekappt."
 prompt:
-  en: "Multiplexed imaging pipelines (IMC, MIBI, cyclic IF) often arcsinh-transform cell intensities and clip them at a high percentile before clustering. Which of these are reasons to do so?"
-  fr: "Les pipelines d'imagerie multiplexée (IMC, MIBI, IF cyclique) transforment souvent les intensités cellulaires par arcsinh et les écrêtent à un percentile élevé avant le clustering. Lesquelles de ces raisons le justifient ?"
-  de: "Pipelines für multiplexes Imaging (IMC, MIBI, zyklische IF) transformieren Zellintensitäten vor dem Clustering oft mit arcsinh und kappen sie bei einem hohen Perzentil. Welche davon sind Gründe dafür?"
+  en: "Which of these are reasons to do so?"
+  fr: "Lesquelles de ces raisons le justifient ?"
+  de: "Welche dieser Gründe sprechen dafür?"
 candidates:
   - id: compress
     label: { en: "Compress values that span orders of magnitude", fr: "Comprimer des valeurs étalées sur plusieurs ordres de grandeur", de: "Werte über mehrere Größenordnungen stauchen" }
@@ -155,6 +159,7 @@ review:
     2026-12-13 fact-check: near-zero relabelled "Handle zeros and negatives after background subtraction" (the reason
     Hickey et al. 2021 give; keeping background compact is only a reason to prefer arcsinh over a log), variance
     relabelled "across the intensity range" ("dim"/"bright" had appeared in 3 of 5 valid labels and no decoy).
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

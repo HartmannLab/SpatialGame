@@ -6,14 +6,18 @@ mode: education
 type: spot
 status: draft
 topics: [histology]
+context:
+  en: "This is the real lining of a large intestine. It is packed with glands: tiny tubes that make slippery mucus, here cut across."
+  fr: "Voici la vraie paroi d'un gros intestin. Elle est remplie de glandes : de petits tubes qui fabriquent un mucus glissant, ici coupés en travers."
+  de: "Das ist die echte Schleimhaut eines Dickdarms. Sie ist voller Drüsen: winziger Röhren, die glitschigen Schleim bilden, hier quer durchgeschnitten."
 prompt:
-  en: "A real slice of the lining of the large intestine (colon), stained pink and purple (H&E). The lining is packed with glands, tiny tubes that make slippery mucus. Here they are cut across, so each one looks like a ring. Tap the glands: you have 3 taps."
-  fr: "Une vraie coupe de la paroi interne du gros intestin (le côlon), colorée en rose et violet (coloration HE). Cette paroi est remplie de glandes, de minuscules tubes qui fabriquent un mucus glissant. Ici, elles sont coupées en travers, donc chacune ressemble à un anneau. Sélectionne les glandes : tu as 3 essais."
-  de: "Ein echter Schnitt durch die Schleimhaut des Dickdarms (Kolon), rosa und violett gefärbt (HE-Färbung). Die Schleimhaut ist voller Drüsen, winziger Röhren, die rutschigen Schleim herstellen. Hier sind sie quer angeschnitten, deshalb sieht jede wie ein Ring aus. Tippe die Drüsen an: Du hast 3 Versuche."
-prompt_note:
-  en: "Tip: a gland is a neat ring of purple dots (the nuclei of its cells) around a paler, bubbly middle."
-  fr: "Astuce : une glande est un anneau bien net de points violets (les noyaux de ses cellules) autour d'un centre plus pâle, comme plein de bulles."
-  de: "Tipp: Eine Drüse ist ein ordentlicher Ring aus violetten Punkten (den Kernen ihrer Zellen) um eine blassere Mitte voller Bläschen."
+  en: "Tap three glands."
+  fr: "Sélectionne trois glandes."
+  de: "Tippe auf drei Drüsen."
+hint:
+  en: "Look for neat rings of purple dots around a paler, bubbly middle."
+  fr: "Cherche des anneaux réguliers de points violets autour d'un milieu plus pâle, plein de bulles."
+  de: "Achte auf ordentliche Ringe aus lila Punkten um eine hellere, blasige Mitte."
 image:
   src: colon-glands-he/colon-crypts-haggstrom.jpg
   alt:
@@ -113,9 +117,9 @@ targets:
 reveal:
   - speaker: lumma
     text:
-      en: "Each ring is a crypt, a tiny tube in the gut lining. Its pale, bubbly cells (goblet cells) make mucus, and stem cells at the bottom of each crypt renew the whole lining every few days."
-      fr: "Chaque anneau est une crypte, un minuscule tube dans la paroi de l'intestin. Ses cellules pâles, pleines de bulles (les cellules caliciformes), fabriquent le mucus, et des cellules souches au fond de chaque crypte renouvellent toute la paroi en quelques jours à peine."
-      de: "Jeder Ring ist eine Krypte, eine winzige Röhre in der Darmschleimhaut. Ihre blassen Zellen voller Bläschen (Becherzellen) machen Schleim, und Stammzellen am Boden jeder Krypte erneuern die ganze Schleimhaut alle paar Tage."
+      en: "Each ring is a crypt, a tiny tube in the gut lining, seen here in a classic pink and purple stain (H&E). Its pale, bubbly cells (goblet cells) make mucus, and stem cells at the bottom of each crypt renew the whole lining every few days."
+      fr: "Chaque anneau est une crypte, un minuscule tube dans la paroi de l'intestin, vu ici dans une coloration rose et violette classique (HE). Ses cellules pâles, pleines de bulles (les cellules caliciformes), fabriquent le mucus, et des cellules souches au fond de chaque crypte renouvellent toute la paroi en quelques jours à peine."
+      de: "Jeder Ring ist eine Krypte, eine winzige Röhre in der Darmschleimhaut, hier in einer klassischen Färbung in Rosa und Lila (HE). Ihre blassen Zellen voller Bläschen (Becherzellen) machen Schleim, und Stammzellen am Boden jeder Krypte erneuern die ganze Schleimhaut alle paar Tage."
   - speaker: noly
     text:
       en: "And the dense purple crowd at the bottom left? Immune cells (a lymphoid aggregate) standing guard just under the lining, right next to all the microbes that live in your gut!"
@@ -154,6 +158,7 @@ review:
     DOIs checked in Crossref on 2026-12-05. Game copy at 640 px rather than 800 to stay under 80 KB (the spot canvas
     is 600 px).
     2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): reveal "pale, bubbly cells (goblet cells)" and "Immune cells (a lymphoid aggregate)" (the image's own title on Commons).
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

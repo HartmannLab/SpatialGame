@@ -6,6 +6,7 @@ import { lt, t } from "../i18n";
 import { cloneCanvas, renderImage } from "../images";
 import { MULTIPLEX_CHANNELS } from "../images/multiplex";
 import { h } from "../ui/dom";
+import { returnStamp, seenStamp } from "../ui/ink";
 import { creditText, moodFor, replay, type RoundOutcome } from "./common";
 import { singleColumn } from "./layout";
 
@@ -34,6 +35,8 @@ export function playPick(round: PickRoundT, mount: HTMLElement): Promise<RoundOu
   const grid = h("div", { class: `pick-grid ${hasImages ? "images" : "chips"}${longLabels ? " single" : ""}` });
   const stopBtn = h("button", { class: "btn secondary", type: "button" }, t("pick.stopEmpty"));
   const buttons = new Map<string, HTMLButtonElement>();
+  // A photo is stamped on the picture itself, so the stamp stays there when the notes appear underneath.
+  const stampOn = (b: HTMLElement) => b.querySelector(".cand-img") ?? b;
   for (const c of order) {
     const btn = h("button", { class: "cand", type: "button" });
     if (c.image) {
@@ -46,10 +49,21 @@ export function playPick(round: PickRoundT, mount: HTMLElement): Promise<RoundOu
     buttons.set(c.id, btn);
     grid.append(btn);
   }
-  const credits = [...new Set(order.flatMap((c) => (c.image && "src" in c.image ? [`${c.image.credit} (${c.image.license})`] : [])))];
+  // The image the question is about, if any, sits above the options at full width.
+  let asked: HTMLElement | "" = "";
+  if (round.image) {
+    asked = h("div", { class: "asked-image" });
+    if ("alt" in round.image) {
+      asked.setAttribute("role", "img");
+      asked.setAttribute("aria-label", lt(round.image.alt));
+    }
+    const holder = asked;
+    void renderImage(round.image, 600).then((g) => holder.append(cloneCanvas(g.canvas)));
+  }
+  const credits = [...new Set([round.image, ...order.map((c) => c.image)].flatMap((i) => (i && "src" in i ? [`${i.credit} (${i.license})`] : [])))];
   const creditLine = credits.length ? h("p", { class: "img-credit" }, creditText(credits)) : "";
   const bar = h("div", { class: "actions pick-bar" }, stopBtn);
-  mount.append(hint, usesMultiplex ? legend() : "", grid, creditLine, status, bar);
+  mount.append(asked, hint, usesMultiplex ? legend() : "", grid, creditLine, status, bar);
 
   return new Promise((resolve) => {
     const finish = (busted: boolean, message: string) => {
@@ -79,7 +93,7 @@ export function playPick(round: PickRoundT, mount: HTMLElement): Promise<RoundOu
           points = pickPointsSoFar(round, picked);
           b.classList.add("good", `tier-${c.tier}`);
           b.disabled = true;
-          b.append(h("span", { class: "cand-tier" }, `${t(`tier.${c.tier!}`)} +${pickCandidatePoints(round, c.tier!)}`));
+          stampOn(b).append(seenStamp(c.tier!, pickCandidatePoints(round, c.tier!)));
           replay(b, "pop");
           stopBtn.textContent = t("pick.stop", { points });
           bar.classList.add("sticky"); // with points at stake, Stop stays in reach however long the list is
@@ -87,6 +101,7 @@ export function playPick(round: PickRoundT, mount: HTMLElement): Promise<RoundOu
           if (allFound) finish(false, t("pick.perfect"));
         } else {
           b.classList.add("bad");
+          stampOn(b).append(returnStamp());
           replay(b, "shake");
           finish(true, t("pick.bust"));
         }

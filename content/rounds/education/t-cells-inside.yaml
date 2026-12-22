@@ -1,0 +1,155 @@
+# Drafted by Claude (2026-12-22), the lead's idea "the same cell types, differently organised".
+# Real cell positions from CODEX data (CC BY 4.0), drawn by tools/crc_maps.py. Needs review by a group member.
+id: t-cells-inside
+mode: education
+type: pick
+status: draft
+topics: [cancer, immunology, spatial-omics]
+context:
+  en: "Real pieces of colon cancer, one dot per cell. Pink: cancer cells. Yellow: T cells, which can kill them. Grey: all other cells."
+  fr: "De vrais morceaux de cancer du côlon, un point par cellule. Rose : cellules cancéreuses. Jaune : lymphocytes T, qui peuvent les tuer. Gris : toutes les autres."
+  de: "Echte Stücke Darmkrebs, ein Punkt pro Zelle. Rosa: Krebszellen. Gelb: T-Zellen, die sie töten können. Grau: alle anderen Zellen."
+prompt:
+  en: "In which tumours have the T cells got in among the cancer cells?"
+  fr: "Dans quelles tumeurs les lymphocytes T se sont-ils glissés parmi les cellules cancéreuses ?"
+  de: "In welchen Tumoren sind die T-Zellen zwischen die Krebszellen gelangt?"
+hint:
+  en: "Don't count the yellow dots. Look at where they are."
+  fr: "Ne compte pas les points jaunes. Regarde où ils sont."
+  de: "Zähl die gelben Punkte nicht. Schau, wo sie sind."
+candidates:
+  # --- valid: T cells mixed in among the tumour cells ---
+  - id: in-c
+    image:
+      src: t-cells-inside/in-c.webp
+      alt:
+        en: "Dot map: yellow dots are scattered all through the pink ones."
+        fr: "Carte de points : les points jaunes sont éparpillés partout parmi les roses."
+        de: "Punktkarte: Gelbe Punkte sind überall zwischen den rosa Punkten verteilt."
+      credit: "Drawn from the cell positions and types of Schürch et al. (2020) Cell 182:1341, CC BY 4.0 (doi:10.17632/mpjzbtfgfr.1)"
+      license: CC-BY-4.0
+      source_url: "https://data.mendeley.com/datasets/mpjzbtfgfr/1"
+      modified: true
+    valid: true
+    tier: 1
+    note:
+      en: "23% T cells, right in among the cancer cells."
+      fr: "23 % de lymphocytes T, en plein milieu des cellules cancéreuses."
+      de: "23 % T-Zellen, mitten zwischen den Krebszellen."
+  - id: in-b
+    image:
+      src: t-cells-inside/in-b.webp
+      alt:
+        en: "Dot map: yellow dots are scattered all through the pink ones."
+        fr: "Carte de points : les points jaunes sont éparpillés partout parmi les roses."
+        de: "Punktkarte: Gelbe Punkte sind überall zwischen den rosa Punkten verteilt."
+      credit: "Drawn from the cell positions and types of Schürch et al. (2020) Cell 182:1341, CC BY 4.0 (doi:10.17632/mpjzbtfgfr.1)"
+      license: CC-BY-4.0
+      source_url: "https://data.mendeley.com/datasets/mpjzbtfgfr/1"
+      modified: true
+    valid: true
+    tier: 1
+    note:
+      en: "18% T cells, and plenty of them sit next to cancer cells."
+      fr: "18 % de lymphocytes T, et beaucoup sont juste à côté de cellules cancéreuses."
+      de: "18 % T-Zellen, und viele sitzen direkt neben Krebszellen."
+  - id: in-a
+    image:
+      src: t-cells-inside/in-a.webp
+      alt:
+        en: "Dot map: yellow dots are scattered all through the pink ones."
+        fr: "Carte de points : les points jaunes sont éparpillés partout parmi les roses."
+        de: "Punktkarte: Gelbe Punkte sind überall zwischen den rosa Punkten verteilt."
+      credit: "Drawn from the cell positions and types of Schürch et al. (2020) Cell 182:1341, CC BY 4.0 (doi:10.17632/mpjzbtfgfr.1)"
+      license: CC-BY-4.0
+      source_url: "https://data.mendeley.com/datasets/mpjzbtfgfr/1"
+      modified: true
+    valid: true
+    tier: 2
+    note:
+      en: "Only 9% T cells, the fewest of all, but spread right through the tumour."
+      fr: "Seulement 9 % de lymphocytes T, le moins de toutes, mais répartis dans toute la tumeur."
+      de: "Nur 9 % T-Zellen, die wenigsten von allen, aber im ganzen Tumor verteilt."
+  # --- decoys: T cells kept outside the tumour islands ---
+  - id: out-a
+    image:
+      src: t-cells-inside/out-a.webp
+      alt:
+        en: "Dot map: pink dots form dense islands; the yellow dots stay outside them."
+        fr: "Carte de points : les points roses forment des îlots denses ; les points jaunes restent dehors."
+        de: "Punktkarte: Rosa Punkte bilden dichte Inseln; die gelben Punkte bleiben außerhalb."
+      credit: "Drawn from the cell positions and types of Schürch et al. (2020) Cell 182:1341, CC BY 4.0 (doi:10.17632/mpjzbtfgfr.1)"
+      license: CC-BY-4.0
+      source_url: "https://data.mendeley.com/datasets/mpjzbtfgfr/1"
+      modified: true
+    valid: false
+    note:
+      en: "32% T cells, the most of all, and yet nearly all of them are stuck outside."
+      fr: "32 % de lymphocytes T, le plus de toutes, et pourtant presque tous restent bloqués dehors."
+      de: "32 % T-Zellen, die meisten von allen, und doch hängen fast alle draußen fest."
+  - id: out-b
+    image:
+      src: t-cells-inside/out-b.webp
+      alt:
+        en: "Dot map: pink dots form dense islands; the yellow dots stay outside them."
+        fr: "Carte de points : les points roses forment des îlots denses ; les points jaunes restent dehors."
+        de: "Punktkarte: Rosa Punkte bilden dichte Inseln; die gelben Punkte bleiben außerhalb."
+      credit: "Drawn from the cell positions and types of Schürch et al. (2020) Cell 182:1341, CC BY 4.0 (doi:10.17632/mpjzbtfgfr.1)"
+      license: CC-BY-4.0
+      source_url: "https://data.mendeley.com/datasets/mpjzbtfgfr/1"
+      modified: true
+    valid: false
+    note:
+      en: "11% T cells, far away from the islands of cancer cells."
+      fr: "11 % de lymphocytes T, loin des îlots de cellules cancéreuses."
+      de: "11 % T-Zellen, weit weg von den Inseln aus Krebszellen."
+  - id: out-c
+    image:
+      src: t-cells-inside/out-c.webp
+      alt:
+        en: "Dot map: pink dots form dense islands; the yellow dots stay outside them."
+        fr: "Carte de points : les points roses forment des îlots denses ; les points jaunes restent dehors."
+        de: "Punktkarte: Rosa Punkte bilden dichte Inseln; die gelben Punkte bleiben außerhalb."
+      credit: "Drawn from the cell positions and types of Schürch et al. (2020) Cell 182:1341, CC BY 4.0 (doi:10.17632/mpjzbtfgfr.1)"
+      license: CC-BY-4.0
+      source_url: "https://data.mendeley.com/datasets/mpjzbtfgfr/1"
+      modified: true
+    valid: false
+    note:
+      en: "14% T cells, crowded in the tissue beside the tumour."
+      fr: "14 % de lymphocytes T, massés dans le tissu à côté de la tumeur."
+      de: "14 % T-Zellen, dicht gedrängt im Gewebe neben dem Tumor."
+reveal:
+  - speaker: lumma
+    text:
+      en: "Did you notice? The tumour with the most T cells keeps them outside, and the one with the fewest lets them in. Counting alone would have fooled us!"
+      fr: "Tu as remarqué ? La tumeur qui a le plus de lymphocytes T les garde dehors, et celle qui en a le moins les laisse entrer. Compter ne suffit pas !"
+      de: "Hast du es bemerkt? Der Tumor mit den meisten T-Zellen hält sie draußen, und der mit den wenigsten lässt sie herein. Nur zählen hätte uns getäuscht!"
+  - speaker: noly
+    text:
+      en: "Doctors care about this: medicines that wake up T cells (immunotherapy) tend to work better when T cells are already inside the tumour."
+      fr: "C’est important pour les médecins : les médicaments qui réveillent les lymphocytes T (immunothérapie) marchent souvent mieux quand ils sont déjà dans la tumeur."
+      de: "Das ist für die Medizin wichtig: Medikamente, die T-Zellen wecken (Immuntherapie), wirken oft besser, wenn diese schon im Tumor sind."
+sources:
+  - kind: literature
+    label: "Schürch CM et al. (2020) Coordinated cellular neighborhoods orchestrate antitumoral immunity at the colorectal cancer invasive front. Cell 182:1341-1359"
+    url: "https://doi.org/10.1016/j.cell.2020.07.005"
+  - kind: database
+    label: "Schürch CM et al. (2020) CODEX data of 140 colorectal cancer tissue regions from 35 patients. Mendeley Data, v1, CC BY 4.0"
+    url: "https://data.mendeley.com/datasets/mpjzbtfgfr/1"
+    note: "File CRC_clusters_neighborhoods_markers.csv (258,385 cells): columns X, Y, File Name and ClusterName. Images and numbers are made by tools/crc_maps.py. Cell types are grouped: tumour cells; T cells (all CD3+ clusters and Tregs); B cells; macrophages, monocytes and dendritic cells; everything else (smooth muscle, stroma, vessels, granulocytes, plasma cells...). Debris, undefined and mixed clusters are left out. 0.377 µm per pixel."
+  - kind: literature
+    label: "Chen DS, Mellman I (2017) Elements of cancer immunity and the cancer-immune set point. Nature 541:321-330 (inflamed, immune-excluded and immune-desert tumours)"
+    url: "https://doi.org/10.1038/nature21349"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    Regions: in-a reg045_A, in-b reg031_A, in-c reg003_B; out-a reg043_A, out-b reg052_B, out-c reg029_A. Each map is the central
+    500 µm; percentages are for that window. Measure used to choose them: among the 10 nearest neighbours of T cells, the share
+    of tumour cells relative to their overall share is 0.68-0.91 in the valid maps and 0.27-0.33 in the decoys. "T cells, which
+    can kill them" simplifies: the group also holds helper and regulatory T cells. The immunotherapy line is a general
+    tendency, and most colorectal cancers respond poorly to checkpoint blockade; please check the wording.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

@@ -5,10 +5,14 @@ mode: education
 type: pick
 status: draft
 topics: [infection, immunology, spatial-omics, disease]
+context:
+  en: "Researchers map a thin slice of infected tissue, for example a lung with COVID-19, to see what sits where."
+  fr: "Des scientifiques dressent la carte d’une fine coupe de tissu infecté, par exemple un poumon avec la COVID-19, pour voir ce qui se trouve où."
+  de: "Forschende kartieren einen dünnen Schnitt aus infiziertem Gewebe, zum Beispiel einer Lunge mit COVID-19, um zu sehen, was wo sitzt."
 prompt:
-  en: "Researchers make a map of a thin slice of infected tissue, showing which cells and molecules sit where (spatial omics): for example a lung with COVID-19 or tuberculosis. Which of these could the map show?"
-  fr: "Des scientifiques dressent la carte d’une fine coupe de tissu infecté, qui montre quelles cellules et quelles molécules se trouvent où (omique spatiale) : par exemple un poumon atteint de COVID-19 ou de tuberculose. Parmi ces propositions, lesquelles la carte pourrait-elle montrer ?"
-  de: "Forschende kartieren mit „Spatial Omics“ (räumlicher Omik) einen dünnen Schnitt aus infiziertem Gewebe: Sie erfassen, welche Zellen und Moleküle wo sitzen, zum Beispiel in einer Lunge mit COVID-19 oder Tuberkulose. Was davon könnte diese Kartierung zeigen?"
+  en: "Which of these could the map show?"
+  fr: "Que pourrait montrer cette carte ?"
+  de: "Was davon könnte diese Kartierung zeigen?"
 candidates:
   - id: where-germs
     label: { en: "Where the germs are", fr: "Où se trouvent les microbes", de: "Wo die Keime sind" }
@@ -101,9 +105,9 @@ candidates:
 reveal:
   - speaker: noly
     text:
-      en: "Germs, defenders and damage, all on one map! Maps like these showed how COVID-19 harms the lungs, patch by patch."
-      fr: "Microbes, défenseurs et dégâts, tout sur une seule carte ! Des cartes comme celles-ci ont montré comment la COVID-19 abîme les poumons, zone par zone."
-      de: "Keime, Verteidiger und Schäden, alles auf einen Blick! Solche Kartierungen haben gezeigt, wie COVID-19 die Lunge schädigt, Fleck für Fleck."
+      en: "Germs, defenders and damage, all on one map! Maps like these (spatial omics) showed how COVID-19 harms the lungs, patch by patch."
+      fr: "Microbes, défenseurs et dégâts, tout sur une seule carte ! Des cartes comme celles-ci (omique spatiale) ont montré comment la COVID-19 abîme les poumons, zone par zone."
+      de: "Keime, Verteidiger und Schäden, alles auf einen Blick! Solche Kartierungen („Spatial Omics“, räumliche Omik) haben gezeigt, wie COVID-19 die Lunge schädigt, Fleck für Fleck."
   - speaker: lumma
     text:
       en: "In tuberculosis, they show how immune cells gather around bacteria in little balls. TB is preventable and curable, and knowing who sits where helps researchers look for even better treatments."
@@ -171,6 +175,7 @@ review:
     2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed hiding-in-immune (germs inside immune cells is a case of "which kinds of cells the germ got into", and its TB example repeated the granuloma answer). Now 6 valid (T1 2, T2 3, T3 1) and 4 decoys; "(granulomas)" is still the only bracketed label.
     2026-12-18 (lead's review of v0.8.0, form cues): "A medicine that is sure to cure it" was the only noun-phrase label among "Where/Which ..." clauses;
     now "Which medicine is sure to cure it".
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

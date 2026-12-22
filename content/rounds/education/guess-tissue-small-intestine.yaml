@@ -7,14 +7,18 @@ mode: education
 type: pick
 status: draft
 topics: [histology, organs]
+context:
+  en: "Real slices of human organs. Ignore the colours: only the shapes matter."
+  fr: "De vraies coupes d’organes humains. Oublie les couleurs : seules les formes comptent."
+  de: "Echte Schnitte menschlicher Organe. Die Farben sind egal: Nur die Formen zählen."
 prompt:
-  en: "Real slices of human organs, stained brown and blue. Tap every slice of small intestine (part of the gut)!"
-  fr: "De vraies coupes d’organes humains, colorées en brun et bleu. Sélectionne toutes les coupes d’intestin grêle !"
-  de: "Echte Schnitte menschlicher Organe, braun und blau gefärbt. Tippe auf jeden Dünndarmschnitt!"
-prompt_note:
-  en: "Tip: the inside of the small intestine is covered with tiny fingers (villi) that stick out into open space, lined by a neat row of cells dotted with pale, bubbly mucus cells (goblet cells). (Brown marks a protein, blue marks the nuclei; only the shapes matter here.)"
-  fr: "Astuce : l’intérieur de l’intestin grêle est couvert de minuscules doigts (villosités) qui dépassent dans un espace vide, bordés d’une rangée bien alignée de cellules, parsemée de cellules à mucus pâles pleines de bulles (cellules caliciformes). (Le brun marque une protéine, le bleu marque les noyaux ; ici, seules les formes comptent.)"
-  de: "Tipp: Das Innere des Dünndarms ist mit winzigen Fingern (Darmzotten) bedeckt, die in freien Raum ragen, ausgekleidet von einer ordentlichen Zellreihe mit blassen, blasigen Schleimzellen (Becherzellen). (Braun markiert ein Protein, Blau die Zellkerne; hier zählen nur die Formen.)"
+  en: "Tap every slice of small intestine."
+  fr: "Sélectionne toutes les coupes d’intestin grêle."
+  de: "Tippe auf jeden Dünndarmschnitt."
+hint:
+  en: "Look for tiny fingers sticking out into open space, each lined by a neat row of cells."
+  fr: "Cherche de petits doigts qui dépassent dans un espace vide, chacun bordé d’une rangée de cellules bien alignées."
+  de: "Achte auf winzige Finger, die in einen freien Raum ragen, jeder von einer ordentlichen Zellreihe gesäumt."
 candidates:
   # --- valid: small intestine (duodenum is its first part) ---
   - id: si-a
@@ -185,9 +189,9 @@ candidates:
 reveal:
   - speaker: noly
     text:
-      en: "The small intestine is covered with millions of tiny fingers. Together they make a huge surface to soak up food!"
-      fr: "L’intestin grêle est couvert de millions de minuscules doigts. Ensemble, ils forment une immense surface pour absorber la nourriture !"
-      de: "Der Dünndarm ist mit Millionen winziger Finger bedeckt. Zusammen bilden sie eine riesige Fläche, um Nahrung aufzunehmen!"
+      en: "The small intestine is covered with millions of tiny fingers (villi). Together they make a huge surface to soak up food!"
+      fr: "L’intestin grêle est couvert de millions de minuscules doigts (villosités). Ensemble, ils forment une immense surface pour absorber la nourriture !"
+      de: "Der Dünndarm ist mit Millionen winziger Finger (Zotten) bedeckt. Zusammen bilden sie eine riesige Fläche, um Nahrung aufzunehmen!"
   - speaker: lumma
     text:
       en: "Kidney tubes and muscle fibres look stripy too, but they are packed tight. In coeliac disease, gluten makes the immune system damage the villi, so food is soaked up less well."
@@ -248,6 +252,7 @@ review:
     2026-12-13 fact-check: prompt gloss "(gut)" became "(part of the gut)" (gut is broader); muscle-a note
     now reads "muscle that moves the skeleton (skeletal muscle)"; the tip names goblet cells (FR cellules
     caliciformes, DE Becherzellen), so the si-a note uses the plain term without a second bracket.
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

@@ -1,7 +1,7 @@
-import { formatEstimate } from "../game/number";
 // Content review page (#review): every round with its answers, decoys, notes, sources and review status,
 // so group members can validate content in the browser without touching git or YAML.
 import { allRounds, ladder } from "../content";
+import { formatEstimate } from "../game/number";
 import type { LangT, LocalText, RevealT, RoundT, TargetT } from "../content/schema";
 import { estimateTolerance as tol, multiPar, nameAnswerPoints, pickCandidatePoints } from "../game/scoring";
 import en from "../i18n/en.json";
@@ -62,7 +62,9 @@ function collapsible(title: string, items: HTMLElement[]): HTMLElement {
 
 function body(r: RoundT): HTMLElement {
   if (r.type === "pick") {
-    return h(
+    const asked = h("div", { class: "review-spot" });
+    if (r.image) void renderImage(r.image, 600).then((g) => asked.append(cloneCanvas(g.canvas)));
+    return h("div", {}, r.image ? asked : null, h(
       "ul",
       { class: "review-list" },
       ...r.candidates.map((c) => {
@@ -80,7 +82,7 @@ function body(r: RoundT): HTMLElement {
         }
         return li;
       }),
-    );
+    ));
   }
   if (r.type === "name") {
     const l = language();
@@ -163,11 +165,18 @@ export function showReview(): void {
           h("span", { class: r.status === "draft" ? "badge" : "badge ok" }, r.status),
           l === "en" ? "" : statusBadge(r.translations?.[l]?.status, l),
         ),
+        r.context ? h("p", { class: "prompt-context" }, ...bi(r.context)) : null,
         h("h2", {}, ...bi(r.prompt)),
         r.prompt_note ? h("p", { class: "prompt-note" }, ...bi(r.prompt_note)) : null,
+        r.hint ? h("p", { class: "prompt-note" }, h("strong", {}, "Hint (optional): "), ...bi(r.hint)) : null,
         body(r),
         h("p", {}, h("strong", {}, "Reveal: "), ...biReveal(r.reveal)),
-        h("p", {}, h("strong", {}, "Sources: "), ...r.sources.map((s, i) => [i ? "; " : "", s.url ? h("a", { href: s.url, target: "_blank", rel: "noopener" }, s.label) : s.label]).flat()),
+        h(
+          "details",
+          { class: "sources" },
+          h("summary", {}, `Sources (${r.sources.length})`),
+          h("ul", {}, ...r.sources.map((s) => h("li", {}, s.url ? h("a", { href: s.url, target: "_blank", rel: "noopener" }, s.label) : s.label))),
+        ),
         h(
           "p",
           { class: "muted" },
@@ -182,7 +191,7 @@ export function showReview(): void {
       "section",
       { class: "card review" },
       h("h2", {}, "Scale ladder"),
-      h("ul", { class: "review-list" }, ...ladder.levels.map((lv) => h("li", {}, h("strong", {}, ...bi(lv.name), ` · ${lv.size_label}`), h("div", { class: "muted" }, ...bi(lv.fact))))),
+      h("ul", { class: "review-list" }, ...ladder.levels.map((lv) => h("li", {}, h("strong", {}, ...bi(lv.name), ` · ${lv.size_label}`), h("div", { class: "muted" }, ...bi(lv.fact)), lv.education ? h("div", { class: "muted" }, "In Education: ", h("strong", {}, ...bi(lv.education.name), ` · ${lv.education.size_label}`), " · ", ...bi(lv.education.fact)) : null))),
     ),
   );
   if (l !== "en") {

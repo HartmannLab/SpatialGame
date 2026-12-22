@@ -7,14 +7,18 @@ mode: expert
 type: pick
 status: draft
 topics: [immunology, histology, cancer]
+context:
+  en: "Human tissue sections, H&E."
+  fr: "Coupes de tissus humains, coloration HE."
+  de: "Menschliche Gewebeschnitte, HE-Färbung."
 prompt:
-  en: "Human tissue sections stained with H&E: haematoxylin colours nuclei purple-blue, eosin colours cytoplasm and stroma pink. Which panels show a tertiary lymphoid structure (TLS)?"
-  fr: "Coupes de tissu humain colorées en HE : l'hématoxyline colore les noyaux en violet-bleu, l'éosine colore le cytoplasme et le stroma en rose. Quelles images montrent une structure lymphoïde tertiaire (TLS) ?"
-  de: "Menschliche Gewebeschnitte in HE-Färbung: Hämatoxylin färbt Zellkerne violett-blau, Eosin färbt Zytoplasma und Stroma rosa. Welche Bilder zeigen eine tertiäre lymphoide Struktur (TLS)?"
-prompt_note:
-  en: "Lymphocytes are small round cells with a dark nucleus and almost no cytoplasm; packed together they form dark purple sheets."
-  fr: "Les lymphocytes sont de petites cellules rondes au noyau sombre, presque sans cytoplasme ; serrés les uns contre les autres, ils forment des nappes violet foncé."
-  de: "Lymphozyten sind kleine runde Zellen mit dunklem Kern und kaum Zytoplasma; dicht gepackt bilden sie dunkelviolette Flächen."
+  en: "Which panels show a tertiary lymphoid structure (TLS)?"
+  fr: "Quelles images montrent une structure lymphoïde tertiaire (TLS) ?"
+  de: "Welche Bilder zeigen eine tertiäre lymphoide Struktur (TLS)?"
+hint:
+  en: "Lymphocytes are small round cells with a dark nucleus and almost no cytoplasm; packed together, they form dark purple sheets."
+  fr: "Les lymphocytes sont de petites cellules rondes au noyau sombre, presque sans cytoplasme ; serrés, ils forment des nappes violet foncé."
+  de: "Lymphozyten sind kleine runde Zellen mit dunklem Kern und fast ohne Zytoplasma; dicht gepackt bilden sie dunkellila Flächen."
 candidates:
   # --- valid: TLS at different maturation stages ---
   - id: tls-secondary-follicle
@@ -221,6 +225,7 @@ review:
     (melanoma 7-colour mIHC, CC BY) shows TLS only, and idr0073 (CD3/CD20 duplex IHC, CC BY 4.0) has pale whole
     slides that IDR could not render. A secondary lymphoid organ decoy was left out, as the brief allows it only
     with an explicit prompt.
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

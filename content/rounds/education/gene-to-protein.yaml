@@ -5,10 +5,14 @@ mode: education
 type: pick
 status: draft
 topics: [genes, dna, cell-biology]
+context:
+  en: "A gene is a recipe written in DNA. Your cells turn it into a working protein."
+  fr: "Un gène est une recette écrite en ADN. Tes cellules en font une protéine qui fonctionne."
+  de: "Ein Gen ist ein Rezept, geschrieben in DNA. Deine Zellen machen daraus ein funktionierendes Protein."
 prompt:
-  en: "A gene is a recipe written in DNA. Turning it into a working protein is a whole journey, from DNA to RNA to protein (gene expression). Which of these steps are part of that journey in your cells?"
-  fr: "Un gène est une recette écrite dans l'ADN. Pour en faire une protéine qui fonctionne, il y a tout un chemin, de l'ADN à l'ARN puis à la protéine (l'expression génique). Parmi ces étapes, lesquelles font partie de ce chemin dans tes cellules ?"
-  de: "Ein Gen ist ein Rezept, geschrieben in DNA. Bis daraus ein funktionierendes Protein wird, ist es ein ganzer Weg: von der DNA über die RNA zum Protein (Genexpression). Welche dieser Schritte gehören in deinen Zellen zu diesem Weg?"
+  en: "Which of these steps are part of that journey?"
+  fr: "Lesquelles de ces étapes font partie de ce voyage ?"
+  de: "Welche dieser Schritte gehören zu dieser Reise?"
 candidates:
   - id: working-copy
     label: { en: "Copying the gene into RNA (transcription)", fr: "Copier le gène en ARN (transcription)", de: "Das Gen in RNA kopieren (Transkription)" }
@@ -145,6 +149,7 @@ review:
     2026-12-09: rewritten per the lead's review (ambiguous scope). The prompt now names the whole path, "from DNA to RNA to protein (gene expression)", so it no longer reads as translation only; "working copy" (transcription without naming it) is now "Copying the gene into RNA (transcription)", and every step carries its real term in brackets (amino acids, mRNA export, translation, protein folding, splicing, transfer RNAs), per the new "real terms in brackets" rule. Notes no longer repeat the term the label now gives (splicing, tRNA); codons and nuclear pores are named. Decoy "Turning the gene's DNA itself into protein" is replaced by "Copying all the DNA before the cell divides (replication)" (B-level; contrasts the two kinds of copy, and gives a plausible decoy a bracketed term too, so brackets do not mark valid answers; OpenStax 10.2 added as source: mature nerve cells stay in G0 yet make proteins); the sunlight decoy gets "(photosynthesis)". The reveal names the central dogma; German introduces the field as „Spatial Omics“ (räumliche Omik), per the lead's German review. Tiers unchanged; splicing may now be easier for player B since the word is shown, still tier 3.
     2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed ribosomes, adapters (both restated the chain-building step that "Joining building blocks (amino acids) into a long chain" already covers, and both were bracketed valid labels, 7 against 2 decoys). The note of the "Translating it into French" decoy now calls translation "the step that joins the building blocks" instead of "the ribosomes' step", since no label introduces ribosomes any more. Now 5 valid (T1 2, T2 2, T3 1) and 5 decoys; brackets on 5 valid labels and 2 decoys.
     2026-12-12 (Claude, after the trim): translation is the central step of the journey and the anchor of the "Translating it into French" joke, so it is back: the chain-building answer now reads "Reading the RNA copy to join building blocks into a chain (translation)" (tier 1 kept; its note names ribosomes, codons and amino acids), and the French decoy's note points to it again. The folding label drops "(protein folding)", which only repeated the label's own word, so fewer valid labels carry a bracket (4 of 5, decoys 2 of 5).
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

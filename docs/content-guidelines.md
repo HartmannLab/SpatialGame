@@ -41,6 +41,19 @@ What that means for each round:
 - **Reveals:** a two-line Lumma/Noly dialogue that explains *why*, in everyday words, and where possible links to health or disease.
 - **Images:** the prompt explains what the picture is and what to look for. Player A should understand what is being asked.
 
+## Short questions (2026-12-22, both modes)
+
+- **One question, short.** `prompt` holds only the question or task (at most 130 characters in English). What the player must know first goes into `context`: one or two short sentences (at most 190 characters), shown above it in lighter type. A test checks both limits.
+- **Help is optional.** "What to look for" goes into `hint`, which the player opens if they want. It costs nothing.
+- **Terms come after the answer.** Words like basement membrane, carcinoma in situ or H&E are introduced in the notes and the reveal, once the player has something to attach them to. This takes precedence over "real terms in brackets" for prompts: a prompt names a term only when the question needs it.
+- Model: `invasion-spot`.
+
+**Landmarks and comparisons** (scale ladder, estimates, reveals) use things with a well-established size that the player can picture: an eyeball, an egg cell, planet Earth. "Small", "large" or "a dot" is not a size.
+
+## What to write next (lead, 2026-12-22)
+
+Rounds in which the player looks at a tissue or a map and works something out come before new technology lists or gene inventories. Spatial reasoning is the point: segmentation failures, spatial confounding, resolution, registration, marker ambiguity, sampling, randomised controls, the same cells arranged differently. `docs/round-ideas.md` tracks these. Sessions need them too: each one holds at least one tap round and two image rounds, and there are few tap rounds, so the same ones come back often.
+
 ## Disease relevance
 
 Spatial omics matters because of what it shows about health and disease, so the pool should make that visible, especially in Education.
@@ -80,7 +93,7 @@ No single round has to sit at the centre of every axis below. The **pool** must 
 
 - Every round is worth the same (100 points). "Name as many as you can" rounds are worth 120, because they take longer and are less bounded. The code enforces this in `src/game/scoring.ts`.
 - In "name as many" rounds, the full 120 means scoring non-stop at a reasonable typing pace (about one answer every 5 s; set `seconds_per_answer` higher for long answers). It does not require finding every answer. Rarer answers count 1.5× (tier 2) or 2× (tier 3).
-- **Images are real**, never synthetic: the synthetic placeholders looked too obvious. Use openly licensed images (see `docs/image-sources.md`).
+- **Images are real**, never synthetic: the synthetic placeholders looked too obvious. Maps drawn from real single-cell data count as real, and computed variants of them (shuffled labels, spot averages) are fine when the round is about exactly that (`tools/crc_maps.py`). Use openly licensed images (see `docs/image-sources.md`).
 - Within a round, rarer answers earn a larger share. A tier-1 answer in a single "Name it" round still earns 40, a tier-2 answer 70.
 - A full score must be reachable in every round by the mode's top player: an expert in the field in Expert mode, player C (BSc) in Education mode. The deepest zoom level then needs nearly full points (about 96% of a 7-round session).
 - Aim for similar average difficulty across rounds, so that a typical 7-round session lands in the same score range whichever rounds are drawn. A round that most target players would ace, or almost no one could score in, needs adjusting.

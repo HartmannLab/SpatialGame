@@ -5,10 +5,14 @@ mode: education
 type: pick
 status: draft
 topics: [spatial-omics, cancer, tissue-architecture]
+context:
+  en: "Some questions only need a count of the cells. Others need to know where each cell sits."
+  fr: "Certaines questions demandent seulement de compter les cellules. D'autres exigent de savoir où se trouve chacune."
+  de: "Für manche Fragen genügt es, die Zellen zu zählen. Für andere muss man wissen, wo jede Zelle sitzt."
 prompt:
-  en: "Some questions can be answered just by counting the cells in a sample. Others need to know where each cell sits. Which of these questions need a map?"
-  fr: "Certaines questions se règlent simplement en comptant les cellules d’un échantillon. Pour d’autres, il faut savoir où se trouve chaque cellule. Lesquelles de ces questions ont besoin d’une carte ?"
-  de: "Manche Fragen lassen sich schon durch Zählen der Zellen in einer Probe beantworten. Für andere muss man wissen, wo jede Zelle sitzt. Für welche dieser Fragen braucht man eine räumliche Kartierung?"
+  en: "Which of these questions need a map?"
+  fr: "Lesquelles de ces questions ont besoin d'une carte ?"
+  de: "Welche dieser Fragen brauchen eine räumliche Karte?"
 candidates:
   - id: inside-or-edge
     label:
@@ -186,6 +190,7 @@ review:
     immune share (C).
     2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): labels "(invasion)", "(hypoxia)" (valid) and the decoy "How many white blood cells are in a blood sample (blood count)?" (DE Blutbild); notes "(recurrence)", "(paracrine signalling)", "(lobules)", "(single-cell analysis)" (DE Single-Cell-Analyse). German (lead's review): "Karte" is now "(räumliche) Kartierung" throughout, and the reveal introduces the field as „Spatial Omics“ (räumliche Omik).
     2026-12-12 (lead's review of v0.7.0): removed the hypoxia option ("Which cells are likely to be short of oxygen?"): ambiguous at best, because hypoxia has more direct readouts (hypoxia-response genes and markers) than the distance to the nearest vessel; its source (Carmeliet & Jain 2000) went with it. To reach the 10-option cap, the second fun decoy (tumour dreams) was also removed; the running race stays as the fun decoy. 6 valid (tiers 1, 1, 2, 2, 3, 3), 4 decoys: race (A), blood count, skin cell kinds, immune share (B).
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

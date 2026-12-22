@@ -80,3 +80,37 @@ export function looksLikeList(round: Pick<NameRoundT, "answers" | "wrong">, inpu
   const words = input.trim().split(/\s+/);
   return words.length >= 2 && words.every((w) => matchAnswer(round, w).kind === "answer");
 }
+
+/** Shortest input worth a suggestion, and the length from which two typos are forgiven. */
+const SUGGEST_MIN_LENGTH = 4;
+const SUGGEST_TWO_TYPOS = 8;
+
+/** Two neighbouring letters swapped ("cholrea"): one slip of the fingers, though two edits. */
+function isSwap(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  const i = [...a].findIndex((c, k) => c !== b[k]);
+  return i >= 0 && a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2);
+}
+
+/**
+ * For rounds that offer typo help: the accepted spelling closest to an input that matched nothing ("rabbies" ->
+ * "Rabies"), or null when nothing is close, when two answers are equally close, or when a known wrong answer is closer.
+ * It is only ever proposed: the player confirms it.
+ */
+export function suggestAnswer(round: Pick<NameRoundT, "answers" | "wrong">, input: string): string | null {
+  const n = normalizeAnswer(input);
+  if (n.length < SUGGEST_MIN_LENGTH || /\d/.test(n)) return null;
+  const max = n.length >= SUGGEST_TWO_TYPOS ? 2 : 1;
+  const slip = (form: string) => (isSwap(normalizeAnswer(form), n) ? 1 : editDistance(normalizeAnswer(form), n, max));
+  let best = { d: max + 1, form: "", index: -1 };
+  let tie = false;
+  round.answers.forEach((a, index) => {
+    for (const form of answerForms(a)) {
+      const d = slip(form);
+      if (d < best.d) [best, tie] = [{ d, form, index }, false];
+      else if (d === best.d && index !== best.index) tie = true;
+    }
+  });
+  const wrong = Math.min(max + 1, ...round.wrong.flatMap((w) => wrongForms(w).map(slip)));
+  return best.d > max || tie || wrong <= best.d ? null : best.form.charAt(0).toUpperCase() + best.form.slice(1);
+}

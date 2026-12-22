@@ -6,14 +6,18 @@ mode: education
 type: spot
 status: draft
 topics: [histology]
+context:
+  en: "This is a real slice of umbilical cord, which links an unborn baby to its mother."
+  fr: "Voici une vraie coupe de cordon ombilical, qui relie un bébé à sa mère avant la naissance."
+  de: "Das ist ein echter Schnitt durch eine Nabelschnur, die ein ungeborenes Baby mit seiner Mutter verbindet."
 prompt:
-  en: "A real slice of umbilical cord, which links an unborn baby to its mother, stained pink and purple (H&E). Tap the blood vessels: you have 3 taps."
-  fr: "Une vraie coupe de cordon ombilical, le cordon qui relie le bébé à naître à sa mère, colorée en rose et violet (coloration HE). Sélectionne les vaisseaux sanguins : tu as 3 essais."
-  de: "Ein echter Schnitt durch eine Nabelschnur, die ein ungeborenes Baby mit seiner Mutter verbindet, rosa und violett gefärbt (HE-Färbung). Tippe die Blutgefäße an: Du hast 3 Versuche."
-prompt_note:
-  en: "Tip: blood vessels are tubes, so here they look like round openings packed with red blood cells."
-  fr: "Astuce : les vaisseaux sanguins sont des tubes, donc ici ils ressemblent à des ouvertures rondes remplies de globules rouges."
-  de: "Tipp: Blutgefäße sind Röhren, deshalb sehen sie hier wie runde Öffnungen voller roter Blutkörperchen aus."
+  en: "Tap the three blood vessels."
+  fr: "Sélectionne les trois vaisseaux sanguins."
+  de: "Tippe auf die drei Blutgefäße."
+hint:
+  en: "Blood vessels are tubes: here they look like round openings packed with red blood cells."
+  fr: "Les vaisseaux sanguins sont des tubes : ici, ils ressemblent à des ouvertures rondes remplies de globules rouges."
+  de: "Blutgefäße sind Röhren: Hier sehen sie aus wie runde Öffnungen voller roter Blutkörperchen."
 image:
   src: blood-vessels-he/umbilical-cord-uthman.jpg
   alt:
@@ -105,6 +109,7 @@ review:
     (checked 2026-12-04; the search summary also matched NCBI's anatomy overview). The "thick
     muscular walls" detail is shortened to "muscular arteries". Noly's line is unchanged apart from
     "together" becoming "here". Still an easy round, which suits player A.
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

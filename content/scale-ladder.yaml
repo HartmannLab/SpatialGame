@@ -4,6 +4,8 @@
 # name.fr must read naturally after "Aujourd'hui, j'ai observé ..."; name.de is nominative, shown after "Heute beobachtet: ...".
 # fr/de drafted by Claude (2026-12-06); their review status is in content/translations.yaml.
 # 2026-12-09: German antibody fact reworded per the lead's review ("Spatial Proteomics" first, the German term in brackets).
+# 2026-12-22 (lead): Education replaces the two Visium levels with body landmarks of a well-established size that everyone
+# can picture (`education:`): an eyeball and an egg cell. Expert keeps the Visium capture area and spot.
 # Reviewer flags: "a city" (10 km) is an order-of-magnitude example, not a measured value;
 # the hepatocyte size uses a histology atlas (20-30 µm) plus a rat volume from BioNumbers;
 # the ribosome is set to ~25 nm although BioNumbers' generic value is ~30 nm.
@@ -80,6 +82,19 @@ levels:
       - kind: website
         label: "10x Genomics, Visium Spatial Gene Expression slides: 6.5 x 6.5 mm capture areas, ~5,000 spots"
         url: "https://www.10xgenomics.com/products/spatial-gene-expression"
+    education:
+      name: { en: "an eyeball", fr: "un œil", de: "ein Augapfel" }
+      size_m: 0.024
+      size_label: "24 mm"
+      sprite: eye
+      fact:
+        en: "One size fits nearly all: about 24 mm across in adults, whoever they are."
+        fr: "Presque une taille unique : environ 24 mm de large chez les adultes, qui que ce soit."
+        de: "Fast eine Einheitsgröße: bei Erwachsenen etwa 24 mm breit, ganz gleich, bei wem."
+      sources:
+        - kind: literature
+          label: "Bekerman I, Gottlieb P, Vaiman M (2014) Variations in eyeball diameters of the healthy adults. J Ophthalmol 2014:503645 (CT of 250 adults: about 24 mm, no significant difference by sex, age or ethnicity)"
+          url: "https://doi.org/10.1155/2014/503645"
 
   - id: liver-lobule
     name: { en: "a liver lobule", fr: "un lobule hépatique", de: "ein Leberläppchen" }
@@ -125,6 +140,19 @@ levels:
       - kind: website
         label: "10x Genomics, Visium Spatial Gene Expression: 55 µm spots, 100 µm centre to centre"
         url: "https://www.10xgenomics.com/products/spatial-gene-expression"
+    education:
+      name: { en: "an egg cell", fr: "un ovule", de: "eine Eizelle" }
+      size_m: 1.2e-4
+      size_label: "120 µm"
+      sprite: egg
+      fact:
+        en: "The biggest human cell: about 120 µm across, a speck you could just about see without a microscope."
+        fr: "La plus grosse cellule humaine : environ 120 µm de large, un petit point à peine visible sans microscope."
+        de: "Die größte menschliche Zelle: etwa 120 µm breit, ein Pünktchen, das man ohne Mikroskop gerade noch sehen könnte."
+      sources:
+        - kind: database
+          label: "BioNumbers BNID 102187: diameter of a human oocyte at the Graafian stage, 120 µm (Griffin et al. 2006)"
+          url: "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=102187"
 
   - id: hepatocyte
     name: { en: "a liver cell", fr: "une cellule du foie", de: "eine Leberzelle" }

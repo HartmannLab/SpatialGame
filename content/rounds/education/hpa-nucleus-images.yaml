@@ -7,10 +7,18 @@ mode: education
 type: pick
 status: draft
 topics: [cells, proteins, imaging]
+context:
+  en: "Real human cells under the microscope. Blue is the nucleus, where the DNA is kept. Green shows where one protein sits."
+  fr: "De vraies cellules humaines au microscope. Le bleu, c'est le noyau, qui garde l'ADN. Le vert montre où se trouve une protéine."
+  de: "Echte menschliche Zellen unter dem Mikroskop. Blau ist der Zellkern, der die DNA aufbewahrt. Grün zeigt, wo ein Protein sitzt."
 prompt:
-  en: "Real microscope photos of human cells grown in a dish. Green shows where a protein sits inside cells; blue is the nucleus, the cell's control room that keeps its DNA. Where green and blue overlap, the nucleus looks turquoise or green. In which pictures is the green protein inside the nucleus?"
-  fr: "De vraies photos au microscope de cellules humaines cultivées dans une boîte. Le vert montre où une protéine se trouve dans les cellules ; le bleu, c'est le noyau, le poste de commande de la cellule, qui garde son ADN. Là où le vert et le bleu se superposent, le noyau paraît turquoise ou vert. Sur quelles images la protéine verte est-elle dans le noyau ?"
-  de: "Echte Mikroskopfotos von menschlichen Zellen, die in einer Schale gewachsen sind. Grün zeigt, wo ein Protein in den Zellen sitzt; Blau ist der Zellkern, die Kommandozentrale der Zelle, die ihre DNA aufbewahrt. Wo sich Grün und Blau überlagern, sieht der Zellkern türkis oder grün aus. Auf welchen Bildern ist das grüne Protein im Zellkern?"
+  en: "In which pictures is the green protein inside the nucleus?"
+  fr: "Sur quelles images la protéine verte est-elle dans le noyau ?"
+  de: "Auf welchen Bildern sitzt das grüne Protein im Zellkern?"
+hint:
+  en: "Where green and blue overlap, the nucleus looks turquoise or green."
+  fr: "Là où le vert et le bleu se superposent, le noyau paraît turquoise ou vert."
+  de: "Wo sich Grün und Blau überlagern, wirkt der Zellkern türkis oder grün."
 candidates:
   # --- valid: inside the nucleus ---
   - id: sfpq
@@ -226,6 +234,7 @@ review:
     cells, hence "the clear front of the eye" in the KRT17 note. (5) The HNRNPA1 and DDX50 proteins also appear in
     the expert rounds hpa-nucleoli-images, but from other fields or cell lines (different files).
     2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): "the messages (RNA)" (SFPQ note and reveal), "inner scaffold (the cytoskeleton)", keratin 17 note "skin-type cells (epithelial cells), here from the cornea" (hTCEpi are corneal epithelial cells). German reveal: "solche Karten" is now "eine solche Kartierung" (lead's German review).
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

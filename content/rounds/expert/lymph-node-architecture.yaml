@@ -6,14 +6,22 @@ mode: expert
 type: spot
 status: draft
 topics: [tissue-architecture, immunology, histology]
+context:
+  en: "Human lymph node. Brown marks one type of lymphocyte, B cells or T cells: we won't say which."
+  fr: "Ganglion lymphatique humain. Le brun marque un type de lymphocytes, B ou T : on ne te dit pas lequel."
+  de: "Menschlicher Lymphknoten. Braun markiert eine Art von Lymphozyten, B- oder T-Zellen: Welche, verraten wir nicht."
 prompt:
-  en: "Immunohistochemistry of a human lymph node: brown (DAB) marks the cells that carry one lineage marker, blue (haematoxylin) marks all nuclei. The catch: we don't tell you whether the marker labels B cells or T cells. Work it out from how the brown cells are arranged, then tap the T-cell zone (paracortex)."
-  fr: "Immunohistochimie d'un ganglion lymphatique humain : le brun (DAB) marque les cellules qui portent un marqueur de lignée, le bleu (hématoxyline) marque tous les noyaux. Le piège : on ne te dit pas si ce marqueur signale les lymphocytes B ou les lymphocytes T. Déduis-le de la façon dont les cellules brunes sont disposées, puis sélectionne la zone T (paracortex)."
-  de: "Immunhistochemie eines menschlichen Lymphknotens: Braun (DAB) markiert die Zellen mit einem Linienmarker, Blau (Hämatoxylin) alle Zellkerne. Der Haken: Wir verraten nicht, ob der Marker B-Zellen oder T-Zellen anzeigt. Leite es aus der Anordnung der braunen Zellen ab und tippe dann auf die T-Zell-Zone (Parakortex)."
+  en: "Work it out from the pattern, then tap the T-cell zone."
+  fr: "Déduis-le du motif, puis sélectionne la zone T."
+  de: "Leite es aus dem Muster ab und tippe dann auf die T-Zell-Zone."
 prompt_note:
-  en: "The capsule and the fat around the node are at the lower right. (source: Human Protein Atlas)"
-  fr: "La capsule et la graisse autour du ganglion sont en bas à droite. (source : Human Protein Atlas)"
-  de: "Kapsel und Fettgewebe um den Knoten liegen unten rechts. (Quelle: Human Protein Atlas)"
+  en: "(source: Human Protein Atlas)"
+  fr: "(source : Human Protein Atlas)"
+  de: "(Quelle: Human Protein Atlas)"
+hint:
+  en: "B cells pack into dense, round follicles under the capsule, which is at the lower right here."
+  fr: "Les lymphocytes B se serrent en follicules denses et ronds sous la capsule, ici en bas à droite."
+  de: "B-Zellen drängen sich in dichten, runden Follikeln unter der Kapsel, die hier unten rechts liegt."
 image:
   src: lymph-node-architecture/ms4a1-lymph-node.jpg
   alt:
@@ -93,6 +101,7 @@ review:
     2026-12-18 (lead's review of v0.8.0): the prompt now states the task as a puzzle ("we don't tell you whether the
     marker labels B or T cells; work it out from the arrangement, then tap the T-cell zone"); the old wording described an
     unnatural scenario without saying why the marker was left unnamed.
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

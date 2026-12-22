@@ -79,7 +79,7 @@ candidates:
       fr: "Les cellules n'ont pas de cerveau ! Pourtant, elles prennent des décisions astucieuses grâce à des réseaux de protéines messagères."
       de: "Zellen haben kein Gehirn! Trotzdem treffen sie kluge Entscheidungen, mit Netzwerken aus Signalproteinen."
   - id: cell-wall
-    label: { en: "A cell wall", fr: "Une paroi cellulaire", de: "Eine Zellwand" }
+    label: { en: "A solid cell wall", fr: "Une paroi cellulaire rigide", de: "Eine feste Zellwand" }
     valid: false
     note:
       en: "That's the stiff box around plant, fungus and bacterial cells. Human cells only have their soft membrane, so many can change shape, and some even crawl."
@@ -129,6 +129,7 @@ review:
     decoys are now plant-related; swap one if that pattern feels too guessable.
     2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1): membrane note "oily skin (a lipid bilayer)", mitochondria note "usable energy (ATP)". German mRNA note introduces the field as „Spatial Transcriptomics“ (räumliche Transkriptomik) (lead's German review). Labels unchanged, still 2 columns.
     2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed starch, chlorophyll (two of the three plant-only decoys, the guessable pattern flagged above; starch was also arguable, as glycogen is often called "animal starch"). Cell wall stays as the plant-versus-animal decoy for player B. Now 6 valid (T1 3, T2 2, T3 1) and 4 decoys (docking station and tiny brain fun, sulfuric acid for A, cell wall for B).
+    2026-12-22 (lead): "A solid cell wall", so nobody takes it for another word for the membrane.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

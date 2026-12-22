@@ -7,9 +7,13 @@ type: pick
 status: draft
 topics: [markers, stroma, fibroblasts, vasculature, cell-identity]
 prompt:
-  en: "Which of these are standard markers of stromal cells (fibroblasts, endothelial cells or pericytes), rather than of epithelial or immune cells?"
-  fr: "Lesquels de ces marqueurs sont des marqueurs standard des cellules stromales (fibroblastes, cellules endothéliales ou péricytes), plutôt que des cellules épithéliales ou immunitaires ?"
-  de: "Welche davon sind Standardmarker für Stromazellen (Fibroblasten, Endothelzellen oder Perizyten) und nicht für epitheliale oder Immunzellen?"
+  en: "Which of these are standard markers of stromal cells, not of epithelial or immune cells?"
+  fr: "Lesquels sont des marqueurs classiques des cellules stromales, et non des cellules épithéliales ou immunitaires ?"
+  de: "Was davon sind Standardmarker für Stromazellen, nicht für Epithel- oder Immunzellen?"
+prompt_note:
+  en: "(stromal: fibroblasts, endothelial cells, pericytes)"
+  fr: "(stromales : fibroblastes, cellules endothéliales, péricytes)"
+  de: "(Stroma: Fibroblasten, Endothelzellen, Perizyten)"
 candidates:
   - id: pecam1
     label: { en: "CD31 (PECAM1)", fr: "CD31 (PECAM1)", de: "CD31 (PECAM1)" }
@@ -158,6 +162,7 @@ review:
     mentions RGS5 only in a smooth-muscle context). CD45 note now says "virtually all leukocytes".
     EpCAM is still named in the reveal as an epithelial marker (Trzpis 2007 kept as its source).
     2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed fap, pan-ck (FAP overlapped αSMA as the activated-fibroblast/CAF marker, and its gloss "fibroblast activation protein" gave it away; pan-cytokeratin overlapped the other epithelial decoys, E-cadherin first, and was the lineage decoy nobody picks). The reveal still names FAP and cytokeratins, so their sources stay.
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

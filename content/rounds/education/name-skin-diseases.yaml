@@ -25,6 +25,7 @@ prompt_note:
   fr: "(source : NHS, MedlinePlus et guides de dermatologie)"
   de: "(Quelle: NHS, MedlinePlus und Dermatologie-Ratgeber)"
 time_limit_s: 60
+suggest_typos: true
 multi: true
 seconds_per_answer: 5
 answers:

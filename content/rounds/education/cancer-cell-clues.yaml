@@ -6,9 +6,9 @@ type: pick
 status: draft
 topics: [cancer, cell-biology, histology]
 prompt:
-  en: "Doctors and researchers look closely at cells in a tissue. Which of these are signs that cells might be cancerous?"
-  fr: "Les médecins et les scientifiques observent de près les cellules d'un tissu. Parmi ces propositions, lesquelles sont des signes que des cellules pourraient être cancéreuses ?"
-  de: "In Medizin und Forschung schaut man sich die Zellen eines Gewebes genau an. Welche davon sind Anzeichen dafür, dass Zellen Krebszellen sein könnten?"
+  en: "Which of these are signs that cells might be cancerous?"
+  fr: "Lesquels sont des signes que des cellules pourraient être cancéreuses ?"
+  de: "Was davon sind Zeichen dafür, dass Zellen Krebszellen sein könnten?"
 candidates:
   - id: divide-nonstop
     label: { en: "They keep dividing without stopping", fr: "Elles se divisent sans jamais s'arrêter", de: "Sie hören nie auf, sich zu teilen" }
@@ -139,6 +139,7 @@ review:
     better detect and kill cancer cells"). Tone kept curious and hopeful; nothing graphic.
     2026-12-09: real terms named in brackets per the new Education rule "real terms in brackets" (lead's review of v0.6.1). Labels: invasion, angiogenesis, immune evasion, aneuploidy (valid) and contact inhibition (decoy, so brackets do not mark valid answers; 4 of 7 valid and 1 of 5 decoys now carry a term). Notes: "spread to other parts of the body (metastasis)", "newer medicines (immunotherapy)", "lining tissue (epithelium)". Reveal: "switched on (expressed)"; German reveal now "„Spatial Omics“ (räumliche Omik) kartiert zusätzlich ..." instead of "fügt eine Karte hinzu" (lead's German review: Kartierung, not Karte, for the method).
     2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed chromosomes, neat-row (aneuploidy overlapped the "extra DNA" point of the nuclei answer and was one of four bracketed valid labels; the neat-row decoy mirrored the sizes-and-shapes answer and was arguable, since some well-differentiated cancers look fairly orderly). Now 6 valid (T1 2, T2 3, T3 1) and 4 decoys; brackets on 3 valid labels and 1 decoy.
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

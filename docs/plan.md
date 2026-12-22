@@ -1,6 +1,6 @@
 # Game plan (living document)
 
-Status: **v0.9.0** (2026-12-22): guess-the-number scoring judged per length, new Expert rounds on liver zonation, hypoxia and oxygen, and fixes from a phone-sized playtest. Planning rounds 1–15 are answered (see `decisions.md`). The APK runs on Android. Audience rules are in `content-guidelines.md`, translation rules in `translation-guide.md`. Items marked _TBD_ are listed under Open questions.
+Status: **v0.10.0** (2026-12-22): the postcard look with a stamp album, varied sessions, shorter questions with optional hints, and four rounds built from real tumour cell maps. Planning rounds 1–16 are answered (see `decisions.md`). The APK runs on Android. Audience rules are in `content-guidelines.md`, translation rules in `translation-guide.md`. Items marked _TBD_ are listed under Open questions.
 
 ## Pitch
 

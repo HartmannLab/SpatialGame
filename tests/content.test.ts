@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import { listYaml, readContentFile } from "../src/content/node-load";
 import type { RoundT, ScaleLadderT } from "../src/content/schema";
 import { normalizeAnswer } from "../src/game/match";
+import { dailyPick, dateKey } from "../src/game/daily";
+import { traitsOf } from "../src/game/variety";
 import { singleColumn } from "../src/rounds/layout";
 
 const root = join(__dirname, "..", "content");
@@ -53,6 +55,35 @@ describe("content files", () => {
       }
     }
     expect(odd, `odd number of candidates in a 2-column grid: ${odd.join(", ")}`).toEqual([]);
+  });
+
+  it("keeps questions short enough for a phone", () => {
+    const long = roundFiles
+      .map((f) => readContentFile(f) as RoundT)
+      .flatMap((r) => [
+        ...(r.prompt.en.length > 130 ? [`${r.id}: prompt ${r.prompt.en.length}`] : []),
+        ...((r.context?.en.length ?? 0) > 190 ? [`${r.id}: context ${r.context!.en.length}`] : []),
+      ]);
+    expect(long, "move background to `context`, help to `hint`, and terms to the reveal").toEqual([]);
+  });
+
+  it("builds varied Dailies from the real pool", () => {
+    const all = roundFiles.map((f) => readContentFile(f) as RoundT);
+    for (const mode of ["education", "expert"] as const) {
+      const pool = all.filter((r) => r.mode === mode);
+      for (let d = 0; d < 200; d++) {
+        const key = dateKey(new Date(2026, 11, 22 + d));
+        const kinds = dailyPick(pool, key, mode, traitsOf).map((r) => traitsOf(r).interaction);
+        const image = (k: string) => k === "spot" || k === "pick-image";
+        const why = `${mode} ${key}: ${kinds.join(", ")}`;
+        expect(kinds, why).toHaveLength(7);
+        expect(kinds.slice(0, 2).some(image), why).toBe(true);
+        expect(kinds.filter(image).length, why).toBeGreaterThanOrEqual(2);
+        expect(kinds, why).toContain("spot");
+        expect(kinds[0], why).not.toBe("name");
+        for (let i = 2; i < 7; i++) expect(new Set(kinds.slice(i - 2, i + 1)).size, why).toBeGreaterThan(1);
+      }
+    }
   });
 
   it("validates the scale ladder", () => {

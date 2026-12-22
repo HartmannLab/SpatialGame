@@ -6,10 +6,18 @@ mode: expert
 type: pick
 status: draft
 topics: [subcellular, protein-localisation, imaging]
+context:
+  en: "Human Protein Atlas immunofluorescence. Green: the protein; blue: the nucleus; red: microtubules."
+  fr: "Immunofluorescence du Human Protein Atlas. Vert : la protéine ; bleu : le noyau ; rouge : les microtubules."
+  de: "Immunfluoreszenz aus dem Human Protein Atlas. Grün: das Protein; Blau: der Zellkern; Rot: Mikrotubuli."
 prompt:
-  en: "Human Protein Atlas immunofluorescence of cultured human cells. Green = the protein of interest, blue = nucleus (DAPI), red = microtubules; green on red looks yellow, green on blue looks cyan. Which images show a mitochondrial protein?"
-  fr: "Immunofluorescence du Human Protein Atlas sur des cellules humaines en culture. Vert = la protéine d'intérêt, bleu = noyau (DAPI), rouge = microtubules ; le vert sur du rouge paraît jaune, le vert sur du bleu paraît cyan. Quelles images montrent une protéine mitochondriale ?"
-  de: "Immunfluoreszenz des Human Protein Atlas an kultivierten menschlichen Zellen. Grün = das untersuchte Protein, Blau = Zellkern (DAPI), Rot = Mikrotubuli; Grün auf Rot erscheint gelb, Grün auf Blau cyan. Welche Bilder zeigen ein mitochondriales Protein?"
+  en: "Which images show a mitochondrial protein?"
+  fr: "Quelles images montrent une protéine mitochondriale ?"
+  de: "Welche Bilder zeigen ein mitochondriales Protein?"
+hint:
+  en: "Green on red looks yellow, green on blue looks cyan."
+  fr: "Le vert sur le rouge paraît jaune, le vert sur le bleu paraît cyan."
+  de: "Grün auf Rot wirkt gelb, Grün auf Blau wirkt cyan."
 candidates:
   # --- valid: mitochondria ---
   - id: tomm20
@@ -216,6 +224,7 @@ review:
     faint against strong microtubules and reads as a perinuclear ring, the hardest tile. TFAM moves 3 -> 2: at
     phone size its beaded nucleoids still trace an obviously mitochondrial distribution. Images unchanged. Tier
     weights now 10 + 10 + 25 + 50: a typical expert who takes TOMM20, CS and TFAM banks about half the round.
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

@@ -5,10 +5,14 @@ mode: education
 type: pick
 status: draft
 topics: [scale, cell-biology, microscopy]
+context:
+  en: "Earthling eyes can make out things down to about a tenth of a millimetre."
+  fr: "Les yeux des Terriens distinguent des choses jusqu'à environ un dixième de millimètre."
+  de: "Erdlingsaugen erkennen Dinge bis etwa einem Zehntelmillimeter."
 prompt:
-  en: "Earthling eyes can make out things down to about a tenth of a millimetre. Which of these are too small to see without a microscope?"
-  fr: "Les yeux des Terriens distinguent des choses jusqu’à environ un dixième de millimètre. Lesquelles de ces choses sont trop petites pour être vues sans microscope ?"
-  de: "Die Augen der Erdlinge erkennen Dinge bis hinunter zu etwa einem Zehntelmillimeter. Was davon ist zu klein, um es ohne Mikroskop zu sehen?"
+  en: "Which of these are too small to see without a microscope?"
+  fr: "Lesquels sont trop petits pour être vus sans microscope ?"
+  de: "Was davon ist zu klein, um es ohne Mikroskop zu sehen?"
 candidates:
   - id: bacterium
     label: { en: "A typical bacterium", fr: "Une bactérie ordinaire", de: "Ein typisches Bakterium" }
@@ -177,6 +181,7 @@ review:
     make one out"; reveal "the biggest human cell by volume". Tiers now: T1 3, T2 3, T3 1.
     2026-12-09: German reveal introduces the field as „Spatial Omics“ (räumliche Omik) (lead's German review). No paraphrased terms needed brackets here (labels and notes already name them).
     2026-12-12 (lead's review of v0.7.0): the lymph-node note no longer calls lymph nodes small: the point is that they are bigger than people think (up to about 2.5 cm). Trimmed to 10 options: removed the ribosome (a third molecular-scale valid answer, after the virus and the DNA molecule, and less familiar to players A and B) and the ant (a second "small but visible" decoy for player A, after the salt grain). 6 valid (tiers 1, 1, 1, 2, 2, 3), 4 decoys: Moon (fun), salt grain (A), lymph node (B), DNA clump (B/C).
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

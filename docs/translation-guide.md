@@ -5,7 +5,7 @@ The game is written in English and translated into French (France) and German (G
 ## How translations are stored and reviewed
 
 - **Interface strings:** `src/i18n/fr.json` and `src/i18n/de.json`, with the same keys and `{placeholders}` as `en.json`.
-- **Content:** every localized text in a round file (every map with an `en:` key) gets `fr:` and `de:` entries: prompt, prompt_note, labels, notes, reveal lines, image alt texts and wrong-answer notes. Source labels and `review.notes` stay in English.
+- **Content:** every localized text in a round file (every map with an `en:` key) gets `fr:` and `de:` entries: context, prompt, prompt_note, hint, labels, notes, reveal lines, image alt texts and wrong-answer notes. Source labels and `review.notes` stay in English.
 - **Status:** each round file has a `translations:` block, one entry per language:
 
   ```yaml

@@ -254,6 +254,29 @@ const ICONS: Record<string, Draw> = {
     }
     disc(c, 10, 10, 2, 2, "#ffffff");
   },
+  eye: (c) => {
+    // An eyeball seen from the front and a little to the side, with its optic nerve at the back.
+    line(c, [[15.5, 12.5], [19.3, 15.5]], "#ff9fb5", 2.6);
+    disc(c, 9, 10, 8.4, 8.4, "#ffffff");
+    disc(c, 9.8, 13.4, 6.6, 4.6, "#e9e4f3");
+    disc(c, 8.4, 10, 7.6, 6.6, "#ffffff");
+    line(c, [[15.8, 6.8], [13.6, 7.6]], "#ff9fb5", 0.8);
+    line(c, [[15.4, 13.6], [13.4, 12.4]], "#ff9fb5", 0.8);
+    disc(c, 7, 9.6, 4.4, 4.4, "#4f9bd9");
+    disc(c, 7, 9.6, 3.4, 3.4, "#7ec8f2");
+    disc(c, 7, 9.6, 2, 2, "#2b2140");
+    disc(c, 5.8, 8.2, 0.9, 0.9, "#ffffff");
+  },
+  egg: (c) => {
+    // An egg cell: a clear coat (zona pellucida), the big round cell, and its nucleus, a little off-centre.
+    disc(c, 10, 10, 9, 9, "#a9c8f5");
+    disc(c, 10, 10, 7.6, 7.6, "#e9f3ff");
+    disc(c, 10, 10, 6.4, 6.4, "#e8ac2e");
+    disc(c, 9.4, 9.4, 5.6, 5.6, "#ffd75e");
+    disc(c, 7.2, 7.4, 1.7, 1.3, "#fff2b8");
+    disc(c, 11.6, 11.2, 2.5, 2.5, "#6f7fe0");
+    disc(c, 12.2, 11.6, 0.9, 0.9, "#3f4bb0");
+  },
   glomerulus: (c) => {
     disc(c, 10, 10, 9, 9, "#ffe0ea");
     disc(c, 10, 10.5, 6.5, 6.5, "#f08fb0");

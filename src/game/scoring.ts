@@ -123,10 +123,37 @@ export function sessionFraction(results: RoundResult[]): number {
   return max ? results.reduce((s, r) => s + r.fraction * r.maxPoints, 0) / max : 0;
 }
 
+/** What a round is worth. */
+export function roundBudget(r: { type: RoundResult["type"]; multi?: boolean }): number {
+  return r.type === "name" && r.multi ? MULTI_ROUND_POINTS : ROUND_POINTS;
+}
+
+/**
+ * How far the zoom has got during a session: points so far as a share of everything the whole session is worth.
+ * After the last round this equals sessionFraction, so the last zoom shown in the game is the one on the end screen.
+ */
+export function sessionProgress(results: RoundResult[], rounds: { type: RoundResult["type"]; multi?: boolean }[]): number {
+  const budget = rounds.reduce((s, r) => s + roundBudget(r), 0);
+  return budget ? results.reduce((s, r) => s + r.fraction * r.maxPoints, 0) / budget : 0;
+}
+
 /** Map a session fraction onto the ladder: 0 = the first (largest) level, 1 = the smallest. */
 export function ladderIndex(fraction: number, levelCount: number): number {
   const f = Math.min(1, Math.max(0, fraction));
   return Math.min(levelCount - 1, Math.round(f * (levelCount - 1)));
+}
+
+/** Session share needed to reach a level (ladderIndex rounds, so half a step before it is enough). */
+export function fractionForLevel(index: number, levelCount: number): number {
+  return index <= 0 ? 0 : (index - 0.5) / (levelCount - 1);
+}
+
+/** Points still missing to the next level at the end of a session, or null at the last level. */
+export function pointsToNext(results: RoundResult[], levelCount: number): number | null {
+  const max = results.reduce((s, r) => s + r.maxPoints, 0);
+  const next = ladderIndex(sessionFraction(results), levelCount) + 1;
+  if (next >= levelCount || !max) return null;
+  return Math.max(1, Math.ceil((fractionForLevel(next, levelCount) - sessionFraction(results)) * max - 1e-9));
 }
 
 export function ladderLevel<T extends ScaleLevelT>(fraction: number, levels: T[]): T {

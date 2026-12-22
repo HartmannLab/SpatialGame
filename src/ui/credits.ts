@@ -11,7 +11,7 @@ const credits = creditsData as CreditsT;
 
 function imagesOf(r: RoundT): ImageRefT[] {
   if (r.type === "spot") return [r.image];
-  if (r.type === "pick") return r.candidates.flatMap((c) => (c.image ? [c.image] : []));
+  if (r.type === "pick") return [r.image, ...r.candidates.map((c) => c.image)].filter((i) => i !== undefined);
   return [];
 }
 

@@ -5,10 +5,14 @@ mode: expert
 type: pick
 status: draft
 topics: [quality-control, segmentation, imaging]
+context:
+  en: "In your spatial data (protein or RNA), T cells also show keratin signal."
+  fr: "Dans tes données spatiales (protéines ou ARN), des lymphocytes T montrent aussi un signal de kératine."
+  de: "In deinen räumlichen Daten (Protein oder RNA) zeigen T-Zellen auch Keratin-Signal."
 prompt:
-  en: "In your spatial data (protein or RNA), T cells also show keratin signal. Which of these could cause it?"
-  fr: "Dans tes données spatiales (protéines ou ARN), des lymphocytes T montrent aussi un signal de kératine. Lesquelles de ces causes peuvent l'expliquer ?"
-  de: "In deinen räumlichen Daten (Protein oder RNA) zeigen T-Zellen auch Keratin-Signal. Welche dieser Ursachen können das erklären?"
+  en: "Which of these could cause it?"
+  fr: "Lesquelles de ces causes peuvent l'expliquer ?"
+  de: "Welche dieser Ursachen können das erklären?"
 candidates:
   - id: merged
     label: { en: "Touching cells merged into one mask", fr: "Cellules accolées fusionnées en un seul masque", de: "Anliegende Zellen zu einer Maske verschmolzen" }
@@ -167,6 +171,7 @@ review:
     of a section).
     2026-12-18 (lead's review of v0.8.0): crosstalk label now says "contamination" (signal from one channel detected in
     another), which is clearer than the jargon.
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

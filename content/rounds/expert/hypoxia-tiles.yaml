@@ -6,14 +6,22 @@ mode: expert
 type: pick
 status: draft
 topics: [metabolism, cancer, histology]
+context:
+  en: "Tumour cores stained for CA9 (brown), a protein that cells make when their low-oxygen programme (HIF) is on."
+  fr: "Carottes tumorales marquées pour CA9 (brun), une protéine que les cellules produisent quand leur programme de manque d'oxygène (HIF) est actif."
+  de: "Tumorstanzen mit CA9-Färbung (braun), einem Protein, das Zellen bilden, wenn ihr Sauerstoffmangel-Programm (HIF) aktiv ist."
 prompt:
-  en: "Tumour cores stained for CA9 (brown; blue = haematoxylin). Cells switch CA9 on through HIF, their low-oxygen alarm, and oxygen only diffuses a short way out of blood vessels. In which tiles are the brown cells short of oxygen?"
-  fr: "Carottes tumorales marquées pour CA9 (brun ; bleu = hématoxyline). Les cellules activent CA9 via HIF, leur alarme de manque d'oxygène, et l'oxygène ne diffuse pas loin hors des vaisseaux sanguins. Dans quelles images les cellules brunes manquent-elles d'oxygène ?"
-  de: "Tumorstanzen mit CA9-Färbung (braun; blau = Hämatoxylin). Zellen schalten CA9 über HIF ein, ihren Sauerstoffmangel-Alarm, und Sauerstoff diffundiert nur ein kurzes Stück aus den Blutgefäßen. In welchen Bildern fehlt den braunen Zellen Sauerstoff?"
+  en: "Which staining patterns are most consistent with oxygen deprivation caused by limited oxygen diffusion?"
+  fr: "Quels motifs de marquage correspondent le mieux à un manque d'oxygène dû à une diffusion limitée de l'oxygène ?"
+  de: "Welche Färbemuster passen am besten zu Sauerstoffmangel durch begrenzte Sauerstoffdiffusion?"
 prompt_note:
-  en: "Each tile is one tumour core, about 1 mm across. (source: Human Protein Atlas)"
-  fr: "Chaque image est une carotte tumorale d'environ 1 mm de diamètre. (source : Human Protein Atlas)"
-  de: "Jedes Bild ist eine Tumorstanze von etwa 1 mm Durchmesser. (Quelle: Human Protein Atlas)"
+  en: "(source: Human Protein Atlas; each core is about 1 mm across)"
+  fr: "(source : Human Protein Atlas ; chaque carotte fait environ 1 mm de diamètre)"
+  de: "(Quelle: Human Protein Atlas; jede Stanze ist etwa 1 mm breit)"
+hint:
+  en: "Look at where the brown cells sit relative to the stroma and its vessels."
+  fr: "Regarde où se trouvent les cellules brunes par rapport au stroma et à ses vaisseaux."
+  de: "Achte darauf, wo die braunen Zellen im Verhältnis zum Stroma und seinen Gefäßen liegen."
 candidates:
   # --- valid: CA9 marks hypoxic cells far from vessels ---
   - id: hn-nests
@@ -81,9 +89,9 @@ candidates:
       modified: true
     valid: false
     note:
-      en: "Clear-cell renal cell carcinoma: CA9 in almost every cell, right next to a dense capillary network. Loss of VHL keeps HIF on even with oxygen (pseudohypoxia), so here CA9 says nothing about oxygen (Wiesener et al. 2001)."
-      fr: "Carcinome rénal à cellules claires : CA9 dans presque toutes les cellules, juste à côté d'un réseau capillaire dense. La perte de VHL maintient HIF actif même en présence d'oxygène (pseudo-hypoxie) : ici, CA9 ne dit rien de l'oxygène (Wiesener et al. 2001)."
-      de: "Klarzelliges Nierenzellkarzinom: CA9 in fast jeder Zelle, direkt neben einem dichten Kapillarnetz. Der Verlust von VHL hält HIF auch mit Sauerstoff aktiv (Pseudohypoxie), deshalb sagt CA9 hier nichts über Sauerstoff aus (Wiesener et al. 2001)."
+      en: "Clear-cell renal cell carcinoma: CA9 in almost every cell, right next to a dense capillary network. Loss of VHL keeps HIF on even with oxygen (pseudohypoxia), so this diffuse pattern does not point to limited oxygen diffusion (Wiesener et al. 2001)."
+      fr: "Carcinome rénal à cellules claires : CA9 dans presque toutes les cellules, juste à côté d'un réseau capillaire dense. La perte de VHL maintient HIF actif même en présence d'oxygène (pseudo-hypoxie) : ce motif diffus n'indique donc pas une diffusion limitée de l'oxygène (Wiesener et al. 2001)."
+      de: "Klarzelliges Nierenzellkarzinom: CA9 in fast jeder Zelle, direkt neben einem dichten Kapillarnetz. Der Verlust von VHL hält HIF auch mit Sauerstoff aktiv (Pseudohypoxie), deshalb spricht dieses diffuse Muster nicht für begrenzte Sauerstoffdiffusion (Wiesener et al. 2001)."
   - id: kidney-2
     image:
       src: hypoxia-tiles/kidney-2.jpg
@@ -97,9 +105,9 @@ candidates:
       modified: true
     valid: false
     note:
-      en: "Another clear-cell renal cell carcinoma: diffuse CA9 like this is typical of the tumour type and reflects VHL loss, not a lack of oxygen."
-      fr: "Un autre carcinome rénal à cellules claires : un marquage CA9 diffus comme celui-ci est typique de ce type de tumeur et reflète la perte de VHL, pas un manque d'oxygène."
-      de: "Ein weiteres klarzelliges Nierenzellkarzinom: Diffuses CA9 wie hier ist typisch für diesen Tumortyp und spiegelt den VHL-Verlust wider, nicht Sauerstoffmangel."
+      en: "Another clear-cell renal cell carcinoma: diffuse CA9 like this is typical of the tumour type and reflects VHL loss, whatever the oxygen level."
+      fr: "Un autre carcinome rénal à cellules claires : un marquage CA9 diffus comme celui-ci est typique de ce type de tumeur et reflète la perte de VHL, quel que soit le niveau d'oxygène."
+      de: "Ein weiteres klarzelliges Nierenzellkarzinom: Diffuses CA9 wie hier ist typisch für diesen Tumortyp und spiegelt den VHL-Verlust wider, unabhängig vom Sauerstoffgehalt."
   - id: kidney-3
     image:
       src: hypoxia-tiles/kidney-3.jpg
@@ -117,9 +125,9 @@ candidates:
       fr: "Encore un carcinome rénal à cellules claires : chaque cellule claire porte CA9 sur sa membrane, alors qu'aucune n'est loin d'un capillaire."
       de: "Wieder ein klarzelliges Nierenzellkarzinom: Jede helle Zelle trägt CA9 auf ihrer Membran, obwohl keine weit von einer Kapillare entfernt ist."
 reveal:
-  en: "CA9 is a HIF target, so in most tumours it marks hypoxia: cells far from perfused vessels, in the centres of tumour nests and around necrosis, in a patchy pattern with a sharp edge. But HIF can be on without hypoxia. In clear-cell renal cell carcinoma, loss of VHL stabilises HIF in every cell (pseudohypoxia), so CA9 is diffuse, right next to capillaries. Before reading a hypoxia stain or a hypoxia gene score in spatial data as low oxygen, check where the signal sits relative to vessels, and in which tissue. Images: Human Protein Atlas v26, CC BY 4.0, downscaled."
-  fr: "CA9 est une cible de HIF : dans la plupart des tumeurs, il marque donc l'hypoxie, c'est-à-dire les cellules loin des vaisseaux perfusés, au centre des nids tumoraux et autour de la nécrose, en plages hétérogènes aux bords nets. Mais HIF peut être actif sans hypoxie. Dans le carcinome rénal à cellules claires, la perte de VHL stabilise HIF dans toutes les cellules (pseudo-hypoxie) : CA9 y est diffus, juste à côté des capillaires. Avant de lire un marquage d'hypoxie ou un score de gènes d'hypoxie dans des données spatiales comme un manque d'oxygène, regarde où se trouve le signal par rapport aux vaisseaux, et dans quel tissu. Images : Human Protein Atlas v26, CC BY 4.0, réduites."
-  de: "CA9 ist ein HIF-Zielgen und markiert deshalb in den meisten Tumoren Hypoxie: Zellen fern von durchbluteten Gefäßen, in der Mitte von Tumornestern und um Nekrosen, fleckig und scharf begrenzt. HIF kann aber auch ohne Hypoxie aktiv sein. Im klarzelligen Nierenzellkarzinom stabilisiert der Verlust von VHL HIF in jeder Zelle (Pseudohypoxie), daher ist CA9 dort diffus, direkt neben den Kapillaren. Bevor man eine Hypoxiefärbung oder einen Hypoxie-Genscore in räumlichen Daten als Sauerstoffmangel liest, sollte man prüfen, wo das Signal relativ zu den Gefäßen liegt und in welchem Gewebe. Bilder: Human Protein Atlas v26, CC BY 4.0, verkleinert."
+  en: "CA9 is a HIF target, so in most tumours it marks hypoxia: cells far from perfused vessels, in the centres of tumour nests and around necrosis, in a patchy pattern with a sharp edge. But HIF can be on without hypoxia. In clear-cell renal cell carcinoma, loss of VHL stabilises HIF in every cell (pseudohypoxia), so CA9 is diffuse, right next to capillaries. Such tumours can still hold hypoxic areas; CA9 just can't show where. Before reading a hypoxia stain or a hypoxia gene score in spatial data as low oxygen, check where the signal sits relative to vessels, and in which tissue. Images: Human Protein Atlas v26, CC BY 4.0, downscaled."
+  fr: "CA9 est une cible de HIF : dans la plupart des tumeurs, il marque donc l'hypoxie, c'est-à-dire les cellules loin des vaisseaux perfusés, au centre des nids tumoraux et autour de la nécrose, en plages hétérogènes aux bords nets. Mais HIF peut être actif sans hypoxie. Dans le carcinome rénal à cellules claires, la perte de VHL stabilise HIF dans toutes les cellules (pseudo-hypoxie) : CA9 y est diffus, juste à côté des capillaires. Ces tumeurs peuvent quand même contenir des zones hypoxiques, mais CA9 ne permet pas de les voir. Avant de lire un marquage d'hypoxie ou un score de gènes d'hypoxie dans des données spatiales comme un manque d'oxygène, regarde où se trouve le signal par rapport aux vaisseaux, et dans quel tissu. Images : Human Protein Atlas v26, CC BY 4.0, réduites."
+  de: "CA9 ist ein HIF-Zielgen und markiert deshalb in den meisten Tumoren Hypoxie: Zellen fern von durchbluteten Gefäßen, in der Mitte von Tumornestern und um Nekrosen, fleckig und scharf begrenzt. HIF kann aber auch ohne Hypoxie aktiv sein. Im klarzelligen Nierenzellkarzinom stabilisiert der Verlust von VHL HIF in jeder Zelle (Pseudohypoxie), daher ist CA9 dort diffus, direkt neben den Kapillaren. Hypoxische Bereiche kann es in solchen Tumoren trotzdem geben, nur zeigt CA9 sie nicht an. Bevor man eine Hypoxiefärbung oder einen Hypoxie-Genscore in räumlichen Daten als Sauerstoffmangel liest, sollte man prüfen, wo das Signal relativ zu den Gefäßen liegt und in welchem Gewebe. Bilder: Human Protein Atlas v26, CC BY 4.0, verkleinert."
 sources:
   - kind: website
     label: "Human Protein Atlas, licence and citation guidelines (CC BY 4.0; image credit: Human Protein Atlas)"
@@ -157,6 +165,9 @@ review:
     have patchy brown away from the stroma, the decoys diffuse brown next to vessels; reading that pattern is the
     point of the round. Sources: Cancer Research papers checked on PubMed (titles, volumes, pages), Haapasalo on
     Crossref.
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
+    2026-12-22 (lead): the question asks which patterns fit limited oxygen diffusion, and no longer implies that clear-cell
+    tumours have no hypoxic regions; notes and reveal say so too.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

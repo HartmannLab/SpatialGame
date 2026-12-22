@@ -9,14 +9,18 @@ mode: education
 type: pick
 status: draft
 topics: [cells, imaging, quality-control]
+context:
+  en: "Real microscope photos of human cells. Flawed ones must be repaired or left out before a computer measures them."
+  fr: "De vraies photos de cellules humaines au microscope. Celles qui ont un défaut doivent être réparées ou écartées avant qu’un ordinateur ne les mesure."
+  de: "Echte Mikroskopfotos menschlicher Zellen. Fehlerhafte müssen repariert oder aussortiert werden, bevor ein Computer sie misst."
 prompt:
-  en: "Real microscope photos of human cells in a dish, lit up with glowing dyes (fluorescence). Before a computer measures the cells, it repairs flawed photos or leaves them out. Which photos have a visible flaw (an artefact)?"
-  fr: "De vraies photos au microscope de cellules humaines cultivées dans une boîte, révélées par des colorants lumineux (fluorescence). Avant qu’un ordinateur mesure les cellules, il répare les photos ratées ou les met de côté. Quelles photos ont un défaut visible (un artefact) ?"
-  de: "Echte Mikroskopfotos von menschlichen Zellen in einer Schale, sichtbar gemacht mit leuchtenden Farbstoffen (Fluoreszenz). Bevor ein Computer die Zellen vermisst, repariert er fehlerhafte Fotos oder sortiert sie aus. Welche Fotos haben einen sichtbaren Fehler (ein Artefakt)?"
-prompt_note:
-  en: "Tip: a good photo is sharp and evenly lit, with nothing lying on top of the cells."
-  fr: "Astuce : une bonne photo est nette et éclairée de façon régulière, sans rien posé sur les cellules."
-  de: "Tipp: Ein gutes Foto ist scharf und gleichmäßig ausgeleuchtet, und nichts liegt auf den Zellen."
+  en: "Which photos have a visible flaw?"
+  fr: "Quelles photos ont un défaut visible ?"
+  de: "Welche Fotos haben einen sichtbaren Fehler?"
+hint:
+  en: "A good photo is sharp and evenly lit, with nothing lying on top of the cells."
+  fr: "Une bonne photo est nette et éclairée de façon régulière, sans rien de posé sur les cellules."
+  de: "Ein gutes Foto ist scharf und gleichmäßig ausgeleuchtet, und nichts liegt auf den Zellen."
 candidates:
   # --- valid: visible artefacts ---
   - id: glare
@@ -193,9 +197,9 @@ reveal:
       de: "Ein Computer misst, wie hell jede Zelle leuchtet, um zu erkennen, wie viel von einem Molekül sie enthält. Unschärfe, Überstrahlung oder Fusseln verfälschen diese Zahlen, deshalb werden solche Fotos repariert oder aussortiert (Qualitätskontrolle)."
   - speaker: noly
     text:
-      en: "Dye clumps are the most common flaw: in one check of these photo collections, about one photo in four had one! Computers can leave out just the spoilt part. Clean numbers help show how drug candidates change cells!"
-      fr: "Les amas de colorant sont le défaut le plus courant : dans un contrôle de ces collections de photos, environ une photo sur quatre en avait un ! Les ordinateurs peuvent écarter seulement la partie abîmée. Des chiffres propres aident à montrer comment des candidats médicaments changent les cellules !"
-      de: "Farbstoffklumpen sind der häufigste Fehler: Bei einer Prüfung dieser Fotosammlungen hatte etwa jedes vierte Foto einen! Computer können nur den verdorbenen Teil weglassen. Saubere Zahlen helfen zu zeigen, wie Wirkstoffkandidaten Zellen verändern!"
+      en: "Dye clumps are the most common flaw (artefact): in one check of these photo collections, about one photo in four had one! Computers can leave out just the spoilt part. Clean numbers help show how drug candidates change cells!"
+      fr: "Les amas de colorant sont le défaut (artefact) le plus courant : dans un contrôle de ces collections de photos, environ une photo sur quatre en avait un ! Les ordinateurs peuvent écarter seulement la partie abîmée. Des chiffres propres aident à montrer comment des candidats médicaments changent les cellules !"
+      de: "Farbstoffklumpen sind der häufigste Fehler (Artefakt): Bei einer Prüfung dieser Fotosammlungen hatte etwa jedes vierte Foto einen! Computer können nur den verdorbenen Teil weglassen. Saubere Zahlen helfen zu zeigen, wie Wirkstoffkandidaten Zellen verändern!"
 sources:
   - kind: database
     label: "Image Data Resource, idr0016-wawer-bioactivecompoundprofiling (screen 1251): human U2OS cells, compound Cell Painting experiment. Study licence CC0 1.0, copyright Wawer et al."
@@ -279,6 +283,7 @@ review:
     most common artefact in Vulliard et al. 2022 (Fig. 1b). Noly's reveal now gives that figure ("about one photo in
     four", read off the Gustafsdottir bar, n = 54) instead of shading correction. Please check the figure, and that the
     red streak is a precipitate (no nucleus, ragged edge, one channel only).
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

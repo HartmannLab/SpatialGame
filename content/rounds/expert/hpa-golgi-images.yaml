@@ -6,10 +6,18 @@ mode: expert
 type: pick
 status: draft
 topics: [subcellular, protein-localisation, imaging]
+context:
+  en: "Human Protein Atlas immunofluorescence. Green: the protein; blue: the nucleus; red: microtubules."
+  fr: "Immunofluorescence du Human Protein Atlas. Vert : la protéine ; bleu : le noyau ; rouge : les microtubules."
+  de: "Immunfluoreszenz aus dem Human Protein Atlas. Grün: das Protein; Blau: der Zellkern; Rot: Mikrotubuli."
 prompt:
-  en: "Human Protein Atlas immunofluorescence of cultured human cells. Green = the protein of interest, blue = nucleus (DAPI), red = microtubules; green on red looks yellow, green on blue looks cyan. Which images show a Golgi apparatus protein?"
-  fr: "Immunofluorescence du Human Protein Atlas sur des cellules humaines en culture. Vert = la protéine d'intérêt, bleu = noyau (DAPI), rouge = microtubules ; le vert sur du rouge paraît jaune, le vert sur du bleu paraît cyan. Quelles images montrent une protéine de l'appareil de Golgi ?"
-  de: "Immunfluoreszenz des Human Protein Atlas an kultivierten menschlichen Zellen. Grün = das untersuchte Protein, Blau = Zellkern (DAPI), Rot = Mikrotubuli; Grün auf Rot erscheint gelb, Grün auf Blau cyan. Welche Bilder zeigen ein Protein des Golgi-Apparats?"
+  en: "Which images show a Golgi apparatus protein?"
+  fr: "Quelles images montrent une protéine de l'appareil de Golgi ?"
+  de: "Welche Bilder zeigen ein Protein des Golgi-Apparats?"
+hint:
+  en: "Green on red looks yellow, green on blue looks cyan."
+  fr: "Le vert sur le rouge paraît jaune, le vert sur le bleu paraît cyan."
+  de: "Grün auf Rot wirkt gelb, Grün auf Blau wirkt cyan."
 candidates:
   # --- valid: Golgi apparatus ---
   - id: gorasp2
@@ -216,6 +224,7 @@ review:
     at phone size its bright juxtanuclear ribbons read as Golgi more easily than expected. GOLGA2 moves 2 -> 3:
     sparse, dim, separate elements, some over the nucleus, that can pass for scattered dots. Images unchanged.
     Tier weights 10 + 25 + 25 + 50: a typical expert taking GORASP2, GOLIM4 and TMEM165 banks about 55%.
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

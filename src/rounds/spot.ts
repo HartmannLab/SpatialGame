@@ -75,7 +75,7 @@ export async function playSpot(round: SpotRoundT, mount: HTMLElement): Promise<R
   const credit = "src" in round.image ? h("p", { class: "img-credit" }, creditText([`${round.image.credit} (${round.image.license})`])) : "";
   // Give up (or bank what was found so far) instead of spending every tap.
   const stopBtn = h("button", { class: "btn secondary", type: "button" }, t("pick.stopEmpty"));
-  mount.append(h("div", { class: "spot-wrap" }, canvas), credit, counter, h("div", { class: "actions" }, stopBtn));
+  mount.append(h("div", { class: "spot-wrap print" }, canvas), credit, counter, h("div", { class: "actions" }, stopBtn));
 
   return new Promise((resolve) => {
     let done = false;

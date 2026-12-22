@@ -7,14 +7,18 @@ mode: education
 type: pick
 status: draft
 topics: [histology, organs]
+context:
+  en: "Real slices of human organs. Ignore the colours: only the shapes matter."
+  fr: "De vraies coupes d’organes humains. Oublie les couleurs : seules les formes comptent."
+  de: "Echte Schnitte menschlicher Organe. Die Farben sind egal: Nur die Formen zählen."
 prompt:
-  en: "Real slices of human organs, stained brown and blue. Tap every slice of lung!"
-  fr: "De vraies coupes d’organes humains, colorées en brun et bleu. Sélectionne toutes les coupes de poumon !"
-  de: "Echte Schnitte menschlicher Organe, braun und blau gefärbt. Tippe auf jeden Lungenschnitt!"
-prompt_note:
-  en: "Tip: lungs are mostly air. Look for a lace of very thin walls around tiny air sacs (alveoli) of all sizes, with cells dotted along the walls. (Brown marks a protein called actin, blue marks the nuclei; only the shapes matter here.)"
-  fr: "Astuce : les poumons sont surtout faits d’air. Cherche une dentelle de parois très fines autour de minuscules sacs d’air (alvéoles) de toutes les tailles, avec des cellules semées le long des parois. (Le brun marque une protéine, l’actine ; le bleu marque les noyaux ; ici, seules les formes comptent.)"
-  de: "Tipp: Lungen bestehen vor allem aus Luft. Such nach einem feinen Netz aus hauchdünnen Wänden um winzige Lungenbläschen aller Größen, mit Zellen entlang der Wände. (Braun markiert ein Protein namens Aktin, Blau die Zellkerne; hier zählen nur die Formen.)"
+  en: "Tap every slice of lung."
+  fr: "Sélectionne toutes les coupes de poumon."
+  de: "Tippe auf jeden Lungenschnitt."
+hint:
+  en: "Lungs are mostly air: look for a lace of very thin walls around air sacs of all sizes."
+  fr: "Les poumons sont surtout pleins d’air : cherche une dentelle de parois très fines autour de sacs d’air de toutes tailles."
+  de: "Lungen bestehen vor allem aus Luft: Achte auf ein feines Netz sehr dünner Wände um Luftbläschen in allen Größen."
 candidates:
   # --- valid: lung ---
   - id: lung-a
@@ -185,8 +189,8 @@ candidates:
 reveal:
   - speaker: lumma
     text:
-      en: "Lungs are a lace of air sacs with walls so thin that oxygen slips straight into the blood. Fat is bubbly too, but its bubbles are even and nearly empty of cells!"
-      fr: "Les poumons sont une dentelle d’alvéoles aux parois si fines que l’oxygène passe directement dans le sang. La graisse aussi est pleine de bulles, mais elles sont régulières et presque sans cellules !"
+      en: "Lungs are a lace of air sacs (alveoli) with walls so thin that oxygen slips straight into the blood. Fat is bubbly too, but its bubbles are even and nearly empty of cells!"
+      fr: "Les poumons sont une dentelle de sacs d’air (alvéoles) aux parois si fines que l’oxygène passe directement dans le sang. La graisse aussi est pleine de bulles, mais elles sont régulières et presque sans cellules !"
       de: "Lungen sind ein feines Netz aus Lungenbläschen mit so dünnen Wänden, dass Sauerstoff direkt ins Blut schlüpft. Fett ist auch blasig, aber seine Blasen sind gleichmäßig und fast ohne Zellen!"
   - speaker: noly
     text:
@@ -258,6 +262,7 @@ review:
     2026-12-13 fact-check: lung-c note now says the walls were crumpled and torn during sample preparation
     (not by cutting); German "Spitze" (reads as tip/peak) replaced by "feines Netz", "Putzzellen" by
     "Fresszellen"; liver note names the sinusoids (FR sinusoïdes, DE Sinusoide).
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

@@ -5,10 +5,14 @@ mode: education
 type: pick
 status: draft
 topics: [immunology, inflammation, disease]
+context:
+  en: "Inflammation is the body's alarm: it rushes help to a spot that is hurt or infected."
+  fr: "L’inflammation, c’est l’alarme du corps : elle envoie vite des secours à un endroit blessé ou infecté."
+  de: "Eine Entzündung ist der Alarm des Körpers: Sie schickt schnell Hilfe an eine verletzte oder infizierte Stelle."
 prompt:
-  en: "Inflammation is the body's alarm: it rushes help to a spot that is hurt or infected. Which of these are signs of inflammation, or part of how it works?"
-  fr: "L’inflammation, c’est l’alarme du corps : elle envoie vite des secours vers un endroit blessé ou infecté. Parmi ces propositions, lesquelles sont des signes de l’inflammation, ou font partie de son fonctionnement ?"
-  de: "Eine Entzündung ist der Alarm des Körpers: Sie schickt schnell Hilfe an eine verletzte oder infizierte Stelle. Was davon sind Anzeichen einer Entzündung oder gehört dazu, wie sie funktioniert?"
+  en: "Which of these are signs of inflammation, or part of how it works?"
+  fr: "Lesquels sont des signes d’inflammation, ou font partie de son fonctionnement ?"
+  de: "Was davon sind Zeichen einer Entzündung oder gehört zu ihrem Ablauf?"
 candidates:
   - id: redness
     label: { en: "Redness", fr: "Rougeur", de: "Rötung" }
@@ -161,6 +165,7 @@ review:
     2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed leaky-vessels, red-cells-divide (wider, leakier vessels are the cause behind the redness, warmth and swelling answers, as its own note said; the red-blood-cell decoy's "(cell division)" bracket was forced, added only so brackets would not mark valid answers). With the vasodilation label gone, the redness note now names the term: "widen (vasodilation)". The OpenStax A&P 18.3 and 18.2 sources (red blood cells, bone marrow) went with the decoy. Now 7 valid (T1 4, T2 2, T3 1) and 3 decoys (glowing for A, cold and pale for A or B, white blood cells staying away for B), no C-level decoy; "(loss of function)" is now the only bracketed label, on a valid answer.
     2026-12-18 (lead's review of v0.8.0, form cues): decoys no longer start with "The spot ..." (a form only decoys had); they are now nouns like the
     valid signs: "Glowing in the dark", "Coldness and paleness", "White blood cells leaving the tissue".
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

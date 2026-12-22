@@ -6,9 +6,13 @@ type: estimate
 status: draft
 topics: [scale, skin]
 prompt:
-  en: "On the scalp of an adult with a full head of hair, how many hairs grow out of one square centimetre (a 1 cm by 1 cm square)?"
-  fr: "Sur le cuir chevelu d’un adulte qui a tous ses cheveux, combien de cheveux poussent sur un centimètre carré (un carré de 1 cm sur 1 cm) ?"
-  de: "Wie viele Haare wachsen auf der Kopfhaut eines Erwachsenen mit vollem Haar aus einem Quadratzentimeter (einem Quadrat von 1 cm mal 1 cm)?"
+  en: "How many hairs grow on one square centimetre of scalp?"
+  fr: "Combien de cheveux poussent sur un centimètre carré de cuir chevelu ?"
+  de: "Wie viele Haare wachsen auf einem Quadratzentimeter Kopfhaut?"
+prompt_note:
+  en: "An adult with a full head of hair; a square of 1 cm by 1 cm."
+  fr: "Chez un adulte qui a tous ses cheveux ; un carré de 1 cm sur 1 cm."
+  de: "Bei Erwachsenen mit vollem Haar; ein Quadrat von 1 cm mal 1 cm."
 answer: 200
 full_range: [130, 260]
 unit: { en: "hairs", fr: "cheveux", de: "Haare" }
@@ -57,6 +61,7 @@ review:
     chevelu" (not "crâne", the skull).
     2026-12-21 (scoring per length, lead's request): dimensions: 2 (hairs per area): a guess is judged per length, so 10,000 hairs/cm² (one hair every 100 µm, the lead's
     example) scores about half instead of nothing. Effective tolerance 3 powers of ten.
+    2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }
