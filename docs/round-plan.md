@@ -73,7 +73,7 @@ The **Spec?** column marks name-dropping rounds ("specifics"). Target: about a t
 | 14 | Cell identity | t-cell-states | name | 🆕 | ✓ | markers of regulatory or exhausted T cells (closed, well-established list) |
 | 15 | Cell identity | stromal-markers | pick | 🆕 | | fibroblast, endothelial and pericyte markers vs epithelial or immune ones (textbook-level) |
 | 16 | Tissue architecture | tls-panels | image pick | 🔧 | | real, openly licensed TLS vs non-TLS images instead of the synthetic panels |
-| 17 | Tissue architecture | liver-zonation | pick | 🆕 | | genes marking pericentral vs periportal hepatocytes (widely replicated) |
+| 17 | Tissue architecture | liver-zonation | pick | 🆕 | | genes marking pericentral vs periportal hepatocytes (widely replicated); parked 2026-12-20, see `content/parked/README.md` |
 | 18 | Tissue architecture | lymph-node-architecture | spot | 🆕 | | real lymph node image (e.g. HPA immunohistochemistry): tap the T-cell zone or B-cell follicle |
 | 19 | Tissue architecture | established-niches | pick | ♻️ | | replaces `disease-niches`: textbook niches (crypt base stem cells, germinal centre zones, TB granuloma layers) |
 | 20 | Subcellular | hpa-mito-images | image pick | 🎚 | | tiers by visual difficulty |

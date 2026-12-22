@@ -78,7 +78,7 @@ The German mode names and the German entries on single-cell, spatial maps and th
 | spatial map / mapping | current texts: carte, cartographie (to settle in the French review) | Kartierung, räumliche Kartierung, or rephrase ("räumliche Daten"); "Karte" only for a literal, picture-like map or an explicit metaphor (Expert: "räumliche Expressionskarte" is fine) |
 | citizen scientist | scientifique citoyen·ne | Bürgerforscher·in |
 | H&E stain | coloration HE (hématoxyline-éosine) | HE-Färbung (Hämatoxylin-Eosin) |
-| tissue section / slide | coupe de tissu / lame | Gewebeschnitt / Objektträger |
+| tissue section, also "slice" in Education texts / slide | coupe (de tissu), never "tranche" / lame | (Gewebe-)Schnitt, never "Scheibe" / Objektträger |
 | cell segmentation | segmentation cellulaire | Zellsegmentierung |
 | spot (Visium-type array) | spot | Spot |
 | reviewer mode / content review | mode relecture / relecture du contenu | Prüfmodus / Inhaltsprüfung |

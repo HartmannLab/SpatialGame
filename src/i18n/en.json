@@ -118,5 +118,6 @@
   "name.rarity": "The rarer your answer, the more points: common {t1} · uncommon {t2} · rare {t3}.",
   "name.multiRarity": "Rarer answers count more: uncommon ones ×1.5, rare ones ×2.",
   "name.oneAtATime": "One answer at a time: type them one by one.",
-  "summary.explain": "The more points you score, the deeper we zoom: from planet Earth down to molecules."
+  "summary.explain": "The more points you score, the deeper we zoom: from planet Earth down to molecules.",
+  "name.maxed": "{answer}: {tier}. You already have the full {points} points!"
 }

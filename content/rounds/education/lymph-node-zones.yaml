@@ -9,7 +9,7 @@ topics: [histology, immunology]
 prompt:
   en: "A real slice of a lymph node, one of the bean-shaped immune stations of the body, stained pink and purple (H&E). Each purple dot is a cell, most of them immune cells. Tap the meeting points (follicles) where immune cells team up to learn how to fight a germ: you have 2 taps."
   fr: "Une vraie coupe de ganglion lymphatique, l’une des stations immunitaires du corps en forme de haricot, colorée en rose et violet (coloration HE). Chaque point violet est une cellule, le plus souvent une cellule immunitaire. Sélectionne les points de rendez-vous (follicules) où les cellules immunitaires font équipe pour apprendre à combattre un microbe : tu as 2 essais."
-  de: "Eine echte Scheibe eines Lymphknotens, einer der bohnenförmigen Immunstationen des Körpers, rosa und lila gefärbt (HE-Färbung). Jeder lila Punkt ist eine Zelle, meist eine Immunzelle. Tippe auf die Treffpunkte (Follikel), an denen sich Immunzellen zusammentun, um zu lernen, wie man einen Keim bekämpft: Du hast 2 Versuche."
+  de: "Ein echter Schnitt durch einen Lymphknoten, eine der bohnenförmigen Immunstationen des Körpers, rosa und lila gefärbt (HE-Färbung). Jeder lila Punkt ist eine Zelle, meist eine Immunzelle. Tippe auf die Treffpunkte (Follikel), an denen sich Immunzellen zusammentun, um zu lernen, wie man einen Keim bekämpft: Du hast 2 Versuche."
 prompt_note:
   en: "Tip: a meeting point is a round ball of tightly packed dark dots, often with a paler centre."
   fr: "Astuce : un point de rendez-vous est une boule ronde de points sombres très serrés, souvent avec un centre plus pâle."

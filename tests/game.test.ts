@@ -3,7 +3,7 @@ import { PALETTE, TEXT_SPRITES } from "../src/art/sprites";
 import { composeSession, dailyPick, dateKey, quickPick, recordDailyRun } from "../src/game/daily";
 import { looksLikeList, matchAnswer, normalizeAnswer } from "../src/game/match";
 import { formatEstimate, parseNumber } from "../src/game/number";
-import { estimateOff, ladderIndex, multiPar, resultTile, scoreEstimate, scoreName, scoreNameMulti, scorePick, scoreSpot, sessionFraction } from "../src/game/scoring";
+import { estimateOff, ladderIndex, multiPar, resultTile, scoreEstimate, scoreName, scoreNameMulti, scorePick, scoreSpot, sessionFraction, spotReachable } from "../src/game/scoring";
 import { hitTarget, pointInPolygon } from "../src/images/geometry";
 
 const nameRound = {
@@ -218,6 +218,17 @@ describe("guess the number", () => {
     expect(scoreEstimate(round, 20000).guess).toBe(20000);
     expect(scoreEstimate({ id: "x", answer: 100, tolerance: 1 }, 100).fraction).toBe(1);
     expect(scoreEstimate({ id: "x", answer: 100, tolerance: 1 }, 1000).fraction).toBe(0);
+  });
+  it("counts found targets out of what the taps allow", () => {
+    expect(spotReachable(2, 4)).toBe(2); // four veins, two taps: "2 of 2", not "2 of 4"
+    expect(spotReachable(3, 2)).toBe(2);
+    expect(scoreSpot("s", 2, 2, 4).fraction).toBe(1);
+  });
+  it("judges counts per area or volume per length", () => {
+    // 10x off in length is 100x off per area: half points with a per-length tolerance of 2.
+    expect(scoreEstimate({ id: "a", answer: 100, tolerance: 2, dimensions: 2 }, 10000).fraction).toBeCloseTo(0.5);
+    expect(scoreEstimate({ id: "v", answer: 100, tolerance: 1, dimensions: 3 }, 100000).fraction).toBe(0);
+    expect(scoreEstimate({ id: "l", answer: 100, tolerance: 2, dimensions: 1 }, 10000).fraction).toBe(0);
   });
   it("says how far off a guess is", () => {
     expect(estimateOff(round, 700)).toEqual({ factor: 1, direction: "on" });

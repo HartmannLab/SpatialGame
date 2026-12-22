@@ -320,3 +320,33 @@ Append-only. Each entry gives a date, the decision, and why. If a decision chang
 - **Feedback channel:** the README invites anyone to open a GitHub issue, with templates for content corrections, bug reports and joining as a regular contributor.
 - **Download counts:** each version tag now attaches the APK to a GitHub release, whose download count GitHub shows. The website (GitHub Pages) has no visitor statistics; counting visits would need a third-party service at runtime, which the static, no-third-party rule excludes, so that is left to the lead. Repository page views (not the game) are under Insights → Traffic for 14 days.
 - **Version:** 0.8.1 (content, wording and hints; the game mechanics don't change).
+
+## 2026-12-20: Round 14: first feedback on v0.8.1 (for the next release)
+
+- **German "Scheibe" → "Schnitt"** (lead's review): a tissue section is a "Schnitt" or "Gewebeschnitt", never a "Scheibe". Changed in 31 places across 11 rounds, with articles and adjectives adjusted. "Scheibe" stays where it means a disc or a slice: the red blood cell, the round outline of a cross-section, the sliced banana. The glossary in `translation-guide.md` now says so for French ("coupe", never "tranche") and German.
+- **Ribosome icon redrawn** (lead's request): two shaded subunits with a dark channel between them, and the messenger RNA, with its bases, running through it, so it reads as RNA passing through the middle.
+- **`liver-zonation` is parked** (lead's review) in `content/parked/expert/`: it relies on knowing many liver-specific genes and leaves little room for informed guesses by people who work on other tissues. It can come back with a better phrasing. Its "(for CYP3A4, human)" also gave that answer away.
+- **New Expert round `liver-central-veins`** (lead's choice among the suggestions): tap 2 central veins on a Human Protein Atlas glutamine synthetase stain of human liver (CC BY 4.0). The prompt gives the flow direction and what the enzyme does, but not where it sits, so the player reasons that the brown rings sit downstream, around the veins. Portal tracts were too small in this core to tap fairly.
+- **Prompt qualifiers that point at an answer:** rule added to `content-guidelines.md`. Fixed in `bigger-than` ("length for long cells"), `imaging-based-st` ("any number of genes") and `protein-locations` ("fibrillar centres" echoed Fibrillarin).
+- **Warburg and metabolic niche ideas** (lead's review of five suggestions): "who eats the glucose" needs more work (the per-cell finding that macrophages take up the most glucose comes from mouse tumours, Reinfeld et al. 2021; hedging must be balanced between valid answers and decoys); "burn or ferment" is dropped (too fuzzy for players A); the glucose-scan idea needs a link to what happens inside the tissue; the pseudohypoxia idea is worth trying with image tiles if good images exist.
+- **New Expert round `oxygen-distance`** (guess the number): how far oxygen reaches from a perfused vessel in a tumour (about 150 µm, full points from 100 to 200). The reveal carries the lead's caveat: hypoxia does not simply track the nearest vessel, because hypoxia itself grows leaky, poorly perfused vessels (plus cycling perfusion and vessels outside the 2D plane).
+
+## 2026-12-21: Round 15: guess-the-number scoring per length, new metabolic rounds
+
+- **Counts per area or volume are judged per length** (lead's request): a new `dimensions` field (1 by default, 2 per area, 3 per volume) multiplies the tolerance. Misjudging a length by 10× puts a per-area guess 100× off, which is a reasonable mistake, not an absurd one: 10,000 hairs/cm² (one hair every 100 µm) now scores about half instead of nothing. `scalp-hairs` and `skin-cell-count` use `dimensions: 2` with a per-length tolerance of 1.5. This changes scoring, so the next release is 0.9.0.
+- **Guess-the-number questions must link the quantity to something players know well** (their skin, their hair, a fruit; for experts, a cell or a spot). A number about an unfamiliar technology is a random guess, so the "cells per PET-scan pixel" idea is dropped. Rule added to `content-guidelines.md`.
+- **New Expert round `hypoxia-tiles`** (idea 5, with the kidney tiles as the trap): six Human Protein Atlas CA9 cores. Head and neck carcinoma nests and glioma bands are hypoxic; three clear-cell kidney cancers are brown everywhere next to capillaries, because VHL loss keeps HIF on (pseudohypoxia). Normal stomach and gallbladder were dropped as decoys: no source shows their CA9 is free of physiological hypoxia.
+- **`warburg-glucose` is parked as a draft** (idea 1, reworked): no macrophage answer (per-cell glucose uptake was measured only in mice), with balanced hedging.
+
+## 2026-12-22: Playtest before the release (Claude, phone-sized screen)
+
+The Education Daily played to the end and the Expert Daily to round 5; all 78 rounds rendered (not played) in three languages at 320 px, with no overflow. Not tested on a real phone or in the APK. Fixed:
+
+- **Leaving a timed round** with the Home button left its clock running: the results then popped up on the title screen, or inside the next session. The abandoned session now ends quietly.
+- **Tap rounds on phones:** starting to scroll on the image used up a tap, which ended one-tap rounds at 0 points. Only a real tap counts now.
+- **Pick rounds:** the rules now come before the options, and the Stop button follows the player down the list once there are points to bank. Before, both sat below ten options, off screen. The mechanism is unchanged.
+- **"Found 2 of 4" at full score:** tap rounds now count out of what the taps allow (`liver-central-veins`, `colon-glands-he`, `blood-vessels`, `visium-artefact`).
+- **Name as many:** once the full score is reached, new answers no longer announce points that aren't added.
+- **Smaller fixes:** the line explaining the zoom was unreadable on the end screen; image descriptions now reach screen readers; "Images: Image credit" doubled; image tiles align after the reveal; play buttons stay in view on short screens; a Daily played across midnight counts for the day it started; recap answers are separated by dots.
+- **Content:** `qc-filters` ("a universal count cut-off" could pass for the valid minimum-count filter) and `oxygen-distance` (vessels surround the tumour cords, not the reverse).
+- **Version:** 0.9.0 (scoring change from round 15, layout of pick rounds), together with rounds 14 and 15.

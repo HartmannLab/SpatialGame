@@ -6,7 +6,7 @@ import { lt, t } from "../i18n";
 import { cloneCanvas, renderImage } from "../images";
 import { MULTIPLEX_CHANNELS } from "../images/multiplex";
 import { h } from "../ui/dom";
-import { moodFor, replay, type RoundOutcome } from "./common";
+import { creditText, moodFor, replay, type RoundOutcome } from "./common";
 import { singleColumn } from "./layout";
 
 function legend(): HTMLElement {
@@ -26,7 +26,9 @@ export function playPick(round: PickRoundT, mount: HTMLElement): Promise<RoundOu
   let points = 0;
   let ended = false;
 
-  const status = h("p", { class: "status" }, t("pick.hint"));
+  // The rules come before the options: below ten of them, a phone would hide them until the first mistake.
+  const hint = h("p", { class: "status pick-hint" }, t("pick.hint"));
+  const status = h("p", { class: "status", role: "status" });
   // Long text labels get one full-width button per row, so they stay readable on a phone.
   const longLabels = singleColumn(order);
   const grid = h("div", { class: `pick-grid ${hasImages ? "images" : "chips"}${longLabels ? " single" : ""}` });
@@ -35,6 +37,7 @@ export function playPick(round: PickRoundT, mount: HTMLElement): Promise<RoundOu
   for (const c of order) {
     const btn = h("button", { class: "cand", type: "button" });
     if (c.image) {
+      if (!c.label && "alt" in c.image) btn.setAttribute("aria-label", lt(c.image.alt));
       const holder = h("div", { class: "cand-img" });
       btn.append(holder);
       void renderImage(c.image, 300).then((g) => holder.append(cloneCanvas(g.canvas)));
@@ -44,8 +47,9 @@ export function playPick(round: PickRoundT, mount: HTMLElement): Promise<RoundOu
     grid.append(btn);
   }
   const credits = [...new Set(order.flatMap((c) => (c.image && "src" in c.image ? [`${c.image.credit} (${c.image.license})`] : [])))];
-  const creditLine = credits.length ? h("p", { class: "img-credit" }, `${t("images.credit")}${t("punct.colon")}${credits.join("; ")}`) : "";
-  mount.append(usesMultiplex ? legend() : "", grid, creditLine, status, h("div", { class: "actions" }, stopBtn));
+  const creditLine = credits.length ? h("p", { class: "img-credit" }, creditText(credits)) : "";
+  const bar = h("div", { class: "actions pick-bar" }, stopBtn);
+  mount.append(hint, usesMultiplex ? legend() : "", grid, creditLine, status, bar);
 
   return new Promise((resolve) => {
     const finish = (busted: boolean, message: string) => {
@@ -59,7 +63,7 @@ export function playPick(round: PickRoundT, mount: HTMLElement): Promise<RoundOu
         }
         if (c.note) b.append(h("span", { class: "cand-note" }, lt(c.note)));
       }
-      stopBtn.remove();
+      bar.remove();
       status.textContent = message;
       status.classList.add(busted ? "bad-text" : "good-text");
       const result = scorePick(round, picked, busted);
@@ -78,6 +82,7 @@ export function playPick(round: PickRoundT, mount: HTMLElement): Promise<RoundOu
           b.append(h("span", { class: "cand-tier" }, `${t(`tier.${c.tier!}`)} +${pickCandidatePoints(round, c.tier!)}`));
           replay(b, "pop");
           stopBtn.textContent = t("pick.stop", { points });
+          bar.classList.add("sticky"); // with points at stake, Stop stays in reach however long the list is
           const allFound = order.every((x) => !x.valid || picked.includes(x.id));
           if (allFound) finish(false, t("pick.perfect"));
         } else {

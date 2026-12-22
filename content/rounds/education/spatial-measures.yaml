@@ -7,7 +7,7 @@ topics: [spatial-omics, technologies]
 prompt:
   en: "Which of these can spatial omics measure in a slice of tissue?"
   fr: "Parmi ces propositions, que peut mesurer l’omique spatiale dans une coupe de tissu ?"
-  de: "Was davon kann „Spatial Omics“ (räumliche Omik) in einer Gewebescheibe messen?"
+  de: "Was davon kann „Spatial Omics“ (räumliche Omik) in einem Gewebeschnitt messen?"
 candidates:
   - id: rna
     label: { en: "RNA (active genes)", fr: "ARN (gènes actifs)", de: "RNA (aktive Gene)" }
@@ -24,7 +24,7 @@ candidates:
     note:
       en: "Antibodies tagged with dyes, metals or DNA barcodes can light up dozens of proteins on one slice."
       fr: "Des anticorps marqués avec des colorants, des métaux ou des codes-barres d’ADN peuvent faire ressortir des dizaines de protéines sur une seule coupe."
-      de: "Antikörper, die mit Farbstoffen, Metallen oder DNA-Barcodes markiert sind, können Dutzende Proteine auf einer einzigen Scheibe sichtbar machen."
+      de: "Antikörper, die mit Farbstoffen, Metallen oder DNA-Barcodes markiert sind, können Dutzende Proteine auf einem einzigen Schnitt sichtbar machen."
   - id: germs
     label: { en: "Germs hiding in the tissue", fr: "Des microbes cachés dans le tissu", de: "Keime, die sich im Gewebe verstecken" }
     valid: true
@@ -40,7 +40,7 @@ candidates:
     note:
       en: "Mass spectrometry imaging (for example MALDI) maps hundreds of small molecules, such as sugars and fats, across a slice. The brain has a very distinctive fat map!"
       fr: "L’imagerie par spectrométrie de masse (par exemple MALDI) cartographie des centaines de petites molécules, comme des sucres et des graisses, sur toute une coupe. Le cerveau a une carte des graisses très particulière !"
-      de: "Bildgebende Massenspektrometrie (zum Beispiel MALDI) kartiert Hunderte kleiner Moleküle wie Zucker und Fette über eine ganze Scheibe. Im Gehirn ergibt das ein ganz besonderes Fettmuster!"
+      de: "Bildgebende Massenspektrometrie (zum Beispiel MALDI) kartiert Hunderte kleiner Moleküle wie Zucker und Fette über einen ganzen Schnitt. Im Gehirn ergibt das ein ganz besonderes Fettmuster!"
   - id: open-chromatin
     label: { en: "Which DNA is unpacked, ready to be read (open chromatin)", fr: "Quel ADN est déplié, prêt à être lu (chromatine ouverte)", de: "Welche DNA ausgepackt und lesebereit ist (offenes Chromatin)" }
     valid: true
@@ -70,27 +70,27 @@ candidates:
     note:
       en: "A slice is a snapshot: the tissue is preserved, so nothing moves any more. Other microscopes film living cells."
       fr: "Une coupe est un instantané : le tissu est conservé, donc plus rien ne bouge. D’autres microscopes filment des cellules vivantes."
-      de: "Eine Scheibe ist eine Momentaufnahme: Das Gewebe ist konserviert, also bewegt sich nichts mehr. Andere Mikroskope filmen lebende Zellen."
+      de: "Ein Schnitt ist eine Momentaufnahme: Das Gewebe ist konserviert, also bewegt sich nichts mehr. Andere Mikroskope filmen lebende Zellen."
   - id: blood-flow
     label: { en: "How fast the blood was flowing", fr: "La vitesse à laquelle le sang circulait", de: "Wie schnell das Blut floss" }
     valid: false
     note:
       en: "Blood flow can only be measured in a living body, for example with ultrasound. A slice has no flowing blood left."
       fr: "Le débit sanguin ne se mesure que dans un corps vivant, par exemple par échographie. Dans une coupe, plus aucun sang ne circule."
-      de: "Den Blutfluss kann man nur im lebenden Körper messen, zum Beispiel mit Ultraschall. In einer Scheibe fließt kein Blut mehr."
+      de: "Den Blutfluss kann man nur im lebenden Körper messen, zum Beispiel mit Ultraschall. In einem Schnitt fließt kein Blut mehr."
   - id: favourite-song
     label: { en: "Its favourite song", fr: "Sa chanson préférée", de: "Sein Lieblingslied" }
     valid: false
     note:
       en: "No gene for musical taste has ever been found in a liver slice. Noly checked."
       fr: "Aucun gène du goût musical n’a jamais été trouvé dans une coupe de foie. Noly a vérifié."
-      de: "In einer Leberscheibe wurde noch nie ein Gen für Musikgeschmack gefunden. Noly hat nachgesehen."
+      de: "In einem Leberschnitt wurde noch nie ein Gen für Musikgeschmack gefunden. Noly hat nachgesehen."
 reveal:
   - speaker: noly
     text:
       en: "A tissue slice is a treasure map! Researchers used maps like these to see where the COVID-19 virus was hiding in lungs."
       fr: "Une coupe de tissu, c’est une carte au trésor ! Des scientifiques ont utilisé des cartes comme celles-ci pour voir où se cachait le virus de la COVID-19 dans les poumons."
-      de: "Eine Gewebescheibe ist eine Schatzkarte! Mit solchen Kartierungen haben Forschende gesehen, wo sich das COVID-19-Virus in der Lunge versteckte."
+      de: "Ein Gewebeschnitt ist eine Schatzkarte! Mit solchen Kartierungen haben Forschende gesehen, wo sich das COVID-19-Virus in der Lunge versteckte."
   - speaker: lumma
     text:
       en: "Spatial omics reads RNA, proteins, fats, sugars and even DNA changes, without losing track of where each one sits."

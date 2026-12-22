@@ -1,11 +1,11 @@
 // Spot the region: tap the image; each distinct target found counts, up to the number of taps.
 import type { SpotRoundT, TargetT } from "../content/schema";
-import { scoreSpot } from "../game/scoring";
-import { t } from "../i18n";
+import { scoreSpot, spotReachable } from "../game/scoring";
+import { lt, t } from "../i18n";
 import { renderImage } from "../images";
 import { hitTarget, makeCanvas, pathPolygon } from "../images/geometry";
 import { h } from "../ui/dom";
-import { moodFor, type RoundOutcome } from "./common";
+import { creditText, moodFor, type RoundOutcome } from "./common";
 
 const SIZE = 600;
 
@@ -23,6 +23,10 @@ export async function playSpot(round: SpotRoundT, mount: HTMLElement): Promise<R
   const targets = round.targets?.length ? round.targets : gen.targets;
   const { canvas, ctx } = makeCanvas(SIZE);
   canvas.className = "spot-canvas";
+  if ("alt" in round.image) {
+    canvas.setAttribute("role", "img");
+    canvas.setAttribute("aria-label", lt(round.image.alt));
+  }
   const taps: { x: number; y: number; hit: boolean }[] = [];
   const found = new Set<number>();
   const counter = h("p", { class: "status" }, t("spot.taps", { n: round.taps }));
@@ -68,7 +72,7 @@ export async function playSpot(round: SpotRoundT, mount: HTMLElement): Promise<R
     }
   };
   draw(false);
-  const credit = "src" in round.image ? h("p", { class: "img-credit" }, `${t("images.credit")}${t("punct.colon")}${round.image.credit} (${round.image.license})`) : "";
+  const credit = "src" in round.image ? h("p", { class: "img-credit" }, creditText([`${round.image.credit} (${round.image.license})`])) : "";
   // Give up (or bank what was found so far) instead of spending every tap.
   const stopBtn = h("button", { class: "btn secondary", type: "button" }, t("pick.stopEmpty"));
   mount.append(h("div", { class: "spot-wrap" }, canvas), credit, counter, h("div", { class: "actions" }, stopBtn));
@@ -79,13 +83,14 @@ export async function playSpot(round: SpotRoundT, mount: HTMLElement): Promise<R
       done = true;
       stopBtn.remove();
       draw(true);
-      counter.textContent = t("spot.found", { hits: found.size, total: targets.length });
+      counter.textContent = t("spot.found", { hits: found.size, total: spotReachable(round.taps, targets.length) });
       counter.classList.add(found.size ? "good-text" : "bad-text");
       const result = scoreSpot(round.id, found.size, round.taps, targets.length);
       resolve({ result, details: null, mood: moodFor(result) });
     };
     stopBtn.addEventListener("click", () => !done && finish());
-    canvas.addEventListener("pointerdown", (ev) => {
+    // "click", not "pointerdown": on a phone, starting to scroll on the image must not cost a tap.
+    canvas.addEventListener("click", (ev) => {
       if (done) return;
       const rect = canvas.getBoundingClientRect();
       const x = (ev.clientX - rect.left) / rect.width;
@@ -96,7 +101,7 @@ export async function playSpot(round: SpotRoundT, mount: HTMLElement): Promise<R
       taps.push({ x, y, hit: idx >= 0 });
       const left = round.taps - taps.length;
       counter.textContent = t("spot.taps", { n: left });
-      if (left <= 0 || found.size >= Math.min(round.taps, targets.length)) finish();
+      if (left <= 0 || found.size >= spotReachable(round.taps, targets.length)) finish();
       else {
         draw(false);
         if (found.size) stopBtn.textContent = t("pick.stop", { points: scoreSpot(round.id, found.size, round.taps, targets.length).points });

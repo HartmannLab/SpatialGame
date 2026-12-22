@@ -1,0 +1,56 @@
+# Drafted by Claude (2026-12-20): the lead picked idea 4 of the Warburg/metabolic niche suggestions for Expert,
+# with the caveat that hypoxia does not always track the nearest vessel in tumours (see the reveal).
+# Needs review by a group member before it ships.
+id: oxygen-distance
+mode: expert
+type: estimate
+status: draft
+topics: [metabolism, cancer, tissue-architecture]
+prompt:
+  en: "Oxygen reaches the cells of a solid tumour by diffusing out of perfused blood vessels. Roughly how far from such a vessel does it run out, so that cells further away become hypoxic and then necrotic?"
+  fr: "L'oxygène atteint les cellules d'une tumeur solide en diffusant depuis les vaisseaux sanguins perfusés. À peu près à quelle distance d'un tel vaisseau s'épuise-t-il, si bien que les cellules plus éloignées deviennent hypoxiques puis nécrotiques ?"
+  de: "Sauerstoff erreicht die Zellen eines soliden Tumors, indem er aus durchbluteten Gefäßen diffundiert. Etwa wie weit von einem solchen Gefäß entfernt ist er aufgebraucht, sodass weiter entfernte Zellen hypoxisch und dann nekrotisch werden?"
+answer: 150
+full_range: [100, 200]
+unit: { en: "µm", fr: "µm", de: "µm" }
+tolerance: 1.5
+explain:
+  en: "Thomlinson and Gray (1955) saw dead centres in large tumour cords, but a living rim no thicker than about 180 µm next to the vessels around them. The diffusion limit of oxygen in tissue is usually quoted as 100 to 200 µm."
+  fr: "Thomlinson et Gray (1955) ont observé un centre mort dans les gros cordons tumoraux, mais une bordure vivante d'au plus 180 µm environ, au contact des vaisseaux qui les entourent. La limite de diffusion de l'oxygène dans un tissu est en général donnée entre 100 et 200 µm."
+  de: "Thomlinson und Gray (1955) sahen in großen Tumorsträngen ein abgestorbenes Zentrum, aber einen höchstens etwa 180 µm dicken lebenden Rand an den umgebenden Gefäßen. Die Diffusionsgrenze von Sauerstoff im Gewebe wird meist mit 100 bis 200 µm angegeben."
+reveal:
+  en: "About ten cell diameters: past that, cells switch on the hypoxia programme (HIF targets such as CA9, VEGFA and glycolytic genes), and further out they die. In spatial data, though, hypoxia scores do not simply rise with the distance to the nearest vessel. Hypoxic regions release VEGF and sprout new vessels that are leaky and poorly perfused, so a vessel next to hypoxic cells can be a result of the hypoxia rather than a supply; tumour blood flow also stops and restarts (cycling hypoxia); and vessels outside the section plane are invisible in 2D. Distance to a perfused vessel is what matters, and a vessel marker alone does not show perfusion."
+  fr: "Une dizaine de diamètres cellulaires : au-delà, les cellules activent le programme d'hypoxie (cibles de HIF comme CA9, VEGFA et les gènes de la glycolyse), et plus loin elles meurent. Dans les données spatiales pourtant, les scores d'hypoxie n'augmentent pas simplement avec la distance au vaisseau le plus proche. Les régions hypoxiques libèrent du VEGF et font pousser de nouveaux vaisseaux, perméables et mal perfusés : un vaisseau à côté de cellules hypoxiques peut donc être une conséquence de l'hypoxie plutôt qu'un apport ; le flux sanguin tumoral s'arrête et reprend (hypoxie cyclique) ; et les vaisseaux hors du plan de coupe sont invisibles en 2D. C'est la distance à un vaisseau perfusé qui compte, et un marqueur vasculaire seul ne montre pas la perfusion."
+  de: "Etwa zehn Zelldurchmesser: Darüber hinaus schalten Zellen das Hypoxieprogramm ein (HIF-Zielgene wie CA9, VEGFA und Glykolysegene), und noch weiter außen sterben sie ab. In räumlichen Daten steigen Hypoxie-Scores aber nicht einfach mit dem Abstand zum nächsten Gefäß. Hypoxische Regionen setzen VEGF frei und lassen neue Gefäße sprießen, die undicht und schlecht durchblutet sind; ein Gefäß neben hypoxischen Zellen kann also eine Folge der Hypoxie sein statt eine Versorgung. Der Blutfluss im Tumor setzt zudem aus und wieder ein (zyklische Hypoxie), und Gefäße außerhalb der Schnittebene sind in 2D unsichtbar. Entscheidend ist der Abstand zu einem durchbluteten Gefäß, und ein Gefäßmarker allein zeigt keine Durchblutung."
+sources:
+  - kind: literature
+    label: "Thomlinson RH, Gray LH (1955) The histological structure of some human lung cancers and the possible implications for radiotherapy. Br J Cancer 9:539-549 (tumour cords with necrotic centres and a living rim of up to about 180 µm)"
+    url: "https://doi.org/10.1038/bjc.1955.55"
+  - kind: literature
+    label: "Moore JV, Hasleton PS, Buckley CH (1985) Tumour cords in 52 human bronchial and cervical squamous cell carcinomas: inferences for their cellular kinetics and radiobiology. Br J Cancer 51:407-413 (cord measurements of 65-160 µm, about 104 µm on average, in bronchial tumours)"
+    url: "https://doi.org/10.1038/bjc.1985.55"
+  - kind: literature
+    label: "Carmeliet P, Jain RK (2000) Angiogenesis in cancer and other diseases. Nature 407:249-257 (oxygen diffusion limit of 100-200 µm)"
+    url: "https://doi.org/10.1038/35025220"
+  - kind: literature
+    label: "Jain RK (2005) Normalization of tumor vasculature: an emerging concept in antiangiogenic therapy. Science 307:58-62 (leaky, poorly perfused tumour vessels)"
+    url: "https://doi.org/10.1126/science.1104819"
+  - kind: literature
+    label: "Dewhirst MW, Cao Y, Moeller B (2008) Cycling hypoxia and free radicals regulate angiogenesis and radiotherapy response. Nat Rev Cancer 8:425-437"
+    url: "https://doi.org/10.1038/nrc2397"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    Idea 4 of the 2026-12-20 Warburg/metabolic niche suggestions, picked by the lead for Expert, with their caveat that
+    hypoxia does not always track the nearest vessel in cancers (leaky vessels can be a result of hypoxia). The reveal
+    gives that caveat plus two more (cycling perfusion, vessels outside the 2D plane). Tolerance 1.5: experts tend to
+    guess within a factor of ten, so a guess of 15 µm or 1.5 mm scores a little under half. To check: the 100-180 µm cord
+    thickness is how Thomlinson & Gray (1955) are usually summarised; I did not re-read the paper, and the
+    "about ten cell diameters" line assumes cells of 10-20 µm. DOIs, titles, volumes and pages checked on Crossref (2026-12-20); the papers were not re-read.
+    2026-12-22: explanation corrected. In Thomlinson & Gray the vessels lie in the stroma around the tumour cords and the
+    necrosis is in the cord centre; the first draft had cords "around each vessel". Moore et al. (1985) added as a second
+    set of measurements.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

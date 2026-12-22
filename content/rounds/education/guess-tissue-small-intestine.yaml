@@ -10,7 +10,7 @@ topics: [histology, organs]
 prompt:
   en: "Real slices of human organs, stained brown and blue. Tap every slice of small intestine (part of the gut)!"
   fr: "De vraies coupes d’organes humains, colorées en brun et bleu. Sélectionne toutes les coupes d’intestin grêle !"
-  de: "Echte Scheiben menschlicher Organe, braun und blau gefärbt. Tippe auf jede Scheibe Dünndarm!"
+  de: "Echte Schnitte menschlicher Organe, braun und blau gefärbt. Tippe auf jeden Dünndarmschnitt!"
 prompt_note:
   en: "Tip: the inside of the small intestine is covered with tiny fingers (villi) that stick out into open space, lined by a neat row of cells dotted with pale, bubbly mucus cells (goblet cells). (Brown marks a protein, blue marks the nuclei; only the shapes matter here.)"
   fr: "Astuce : l’intérieur de l’intestin grêle est couvert de minuscules doigts (villosités) qui dépassent dans un espace vide, bordés d’une rangée bien alignée de cellules, parsemée de cellules à mucus pâles pleines de bulles (cellules caliciformes). (Le brun marque une protéine, le bleu marque les noyaux ; ici, seules les formes comptent.)"

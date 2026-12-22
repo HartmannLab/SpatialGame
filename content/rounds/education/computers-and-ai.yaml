@@ -8,7 +8,7 @@ topics: [spatial-omics, data-analysis, ai]
 prompt:
   en: "One tissue slice can hold hundreds of thousands of cells: far too many to check one by one by eye. So once everything has been measured, computers take over, often with programs that learn from examples (artificial intelligence, AI). Which of these jobs do the programs do with the pictures and data?"
   fr: "Une seule coupe de tissu peut contenir des centaines de milliers de cellules : bien trop pour les vérifier une à une à l’œil. Une fois les mesures faites, ce sont donc les ordinateurs qui s’en chargent, souvent avec des programmes qui apprennent à partir d’exemples (intelligence artificielle, IA). Lesquelles de ces tâches les programmes accomplissent-ils avec les images et les données ?"
-  de: "Eine einzige Gewebescheibe kann Hunderttausende Zellen enthalten: viel zu viele, um sie einzeln mit bloßem Auge zu prüfen. Sobald alles gemessen ist, übernehmen deshalb Computer, oft mit Programmen, die aus Beispielen lernen (künstliche Intelligenz, KI). Welche dieser Aufgaben erledigen die Programme mit den Bildern und Daten?"
+  de: "Ein einziger Gewebeschnitt kann Hunderttausende Zellen enthalten: viel zu viele, um sie einzeln mit bloßem Auge zu prüfen. Sobald alles gemessen ist, übernehmen deshalb Computer, oft mit Programmen, die aus Beispielen lernen (künstliche Intelligenz, KI). Welche dieser Aufgaben erledigen die Programme mit den Bildern und Daten?"
 candidates:
   - id: outline-cells
     label:
@@ -31,18 +31,18 @@ candidates:
     note:
       en: "A program that learns from examples (machine learning) first studies many slices whose diagnosis is already known. Then it finds suspicious areas in new slices on its own."
       fr: "Un programme qui apprend à partir d’exemples (apprentissage automatique) étudie d’abord beaucoup de coupes dont le diagnostic est déjà connu. Ensuite, il repère tout seul les zones suspectes dans de nouvelles coupes."
-      de: "Ein Programm, das aus Beispielen lernt (maschinelles Lernen), studiert zuerst viele Scheiben, deren Diagnose schon feststeht. Danach findet es verdächtige Bereiche in neuen Scheiben von selbst."
+      de: "Ein Programm, das aus Beispielen lernt (maschinelles Lernen), studiert zuerst viele Schnitte, deren Diagnose schon feststeht. Danach findet es verdächtige Bereiche in neuen Schnitten von selbst."
   - id: stitch-photos
     label:
       en: "Joining many small photos of the slice into one big picture (stitching)"
       fr: "Assembler de nombreuses petites photos de la coupe en une grande image (stitching)"
-      de: "Viele kleine Fotos der Scheibe zu einem großen Bild zusammensetzen (Stitching)"
+      de: "Viele kleine Fotos des Schnitts zu einem großen Bild zusammensetzen (Stitching)"
     valid: true
     tier: 2
     note:
       en: "A microscope photographs a big slice in small tiles, often more than a hundred. A program joins them seamlessly, like a panorama on a phone."
       fr: "Un microscope photographie une grande coupe par petits morceaux, souvent plus d’une centaine. Un programme les raccorde sans couture, comme un panorama sur un téléphone."
-      de: "Ein Mikroskop fotografiert eine große Scheibe in kleinen Kacheln, oft mehr als hundert. Ein Programm fügt sie nahtlos zusammen, wie ein Panoramafoto auf dem Handy."
+      de: "Ein Mikroskop fotografiert einen großen Schnitt in kleinen Kacheln, oft mehr als hundert. Ein Programm fügt sie nahtlos zusammen, wie ein Panoramafoto auf dem Handy."
   - id: cell-types
     label:
       en: "Naming each cell's type from the molecules it carries (cell-type annotation)"
@@ -69,13 +69,13 @@ candidates:
     label:
       en: "Lining up the pictures of neighbouring slices (registration)"
       fr: "Aligner les images de coupes voisines (recalage)"
-      de: "Die Bilder benachbarter Scheiben deckungsgleich ausrichten (Registrierung)"
+      de: "Die Bilder benachbarter Schnitte deckungsgleich ausrichten (Registrierung)"
     valid: true
     tier: 3
     note:
       en: "Neighbouring slices never land on the glass in exactly the same way. Programs shift, turn and gently stretch the pictures until they match, so they can be compared or stacked into 3D."
       fr: "Des coupes voisines ne se posent jamais exactement de la même façon sur le verre. Les programmes décalent, tournent et étirent doucement les images jusqu’à ce qu’elles coïncident, pour pouvoir les comparer ou les empiler en 3D."
-      de: "Benachbarte Scheiben landen nie genau gleich auf dem Glas. Programme verschieben, drehen und dehnen die Bilder sanft, bis sie zusammenpassen, damit man sie vergleichen oder zu einem 3D-Bild stapeln kann."
+      de: "Benachbarte Schnitte landen nie genau gleich auf dem Glas. Programme verschieben, drehen und dehnen die Bilder sanft, bis sie zusammenpassen, damit man sie vergleichen oder zu einem 3D-Bild stapeln kann."
   - id: preserve-tissue
     label:
       en: "Saving the tissue from decay, so it keeps for years (fixation)"
@@ -105,7 +105,7 @@ candidates:
     note:
       en: "That's done on the real slice: antibodies carrying a glowing dye are washed over it, and each sticks to its own protein. The microscope photographs the glow; programs analyse the photos."
       fr: "Ça se fait sur la vraie coupe : on y verse des anticorps porteurs d’un colorant lumineux, et chacun s’accroche à sa protéine. Le microscope photographie la lueur ; les programmes analysent les photos."
-      de: "Das passiert auf der echten Scheibe: Antikörper mit einem Leuchtfarbstoff werden darübergegeben, und jeder heftet sich an sein Protein. Das Mikroskop fotografiert das Leuchten, die Programme werten die Fotos aus."
+      de: "Das passiert auf dem echten Schnitt: Antikörper mit einem Leuchtfarbstoff werden darübergegeben, und jeder heftet sich an sein Protein. Das Mikroskop fotografiert das Leuchten, die Programme werten die Fotos aus."
   - id: position-tags
     label:
       en: "Catching the RNA on a slide dotted with DNA tags, one per position (spatial barcoding)"
@@ -121,7 +121,7 @@ reveal:
     text:
       en: "Hundreds of thousands of cells in one slice? Even I can't look at everything at once! AI here means programs that learn from examples, like a phone that learns to recognise your face."
       fr: "Des centaines de milliers de cellules dans une seule coupe ? Même moi, je ne peux pas tout regarder d’un coup ! Ici, l’IA, ce sont des programmes qui apprennent à partir d’exemples, comme un téléphone qui apprend à reconnaître ton visage."
-      de: "Hunderttausende Zellen in einer Scheibe? Nicht einmal ich kann alles auf einmal anschauen! KI heißt hier: Programme, die aus Beispielen lernen, wie ein Handy, das lernt, dein Gesicht zu erkennen."
+      de: "Hunderttausende Zellen in einem Schnitt? Nicht einmal ich kann alles auf einmal anschauen! KI heißt hier: Programme, die aus Beispielen lernen, wie ein Handy, das lernt, dein Gesicht zu erkennen."
   - speaker: lumma
     text:
       en: "Preserving, copying, lighting up and tagging are lab work on the real tissue. After that, programs take over, and some are already authorised to help doctors spot cancer in biopsies."

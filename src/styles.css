@@ -261,6 +261,12 @@ a {
   bottom: 136px;
   animation: abduct 3s ease-in forwards;
 }
+/* Short screens (small phones, or a browser with its toolbars): a smaller scene keeps the play buttons in view. */
+@media (max-height: 700px) {
+  .title-scene {
+    zoom: 0.7;
+  }
+}
 /* The abductee fades out completely while it is still well below the saucer. */
 @keyframes abduct {
   0% { transform: translate(-50%, 0); opacity: 0; }
@@ -591,6 +597,19 @@ a {
   margin-top: 4px;
 }
 
+/* The Stop button of a pick round follows the player down the list; the backdrop keeps options from showing (and being tapped) through it. */
+.pick-bar.sticky {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin: 0 -16px;
+  padding: 14px 16px max(12px, env(safe-area-inset-bottom));
+  background: linear-gradient(to bottom, rgba(61, 52, 112, 0), rgba(61, 52, 112, 0.96) 14px);
+}
+.pick-hint {
+  margin-top: 0;
+}
+
 /* pick grid */
 .pick-grid {
   display: grid;
@@ -621,6 +640,7 @@ a {
   cursor: default;
 }
 .pick-grid.images .cand {
+  justify-content: flex-start;
   padding: 4px;
 }
 .cand-img {
@@ -877,10 +897,11 @@ a {
 .scope-explain {
   text-align: center;
   font-size: 0.85rem;
+  color: var(--cream);
   margin: 8px 12px 0;
 }
 .status.rarity {
-  margin: 6px 0 0;
+  margin: 6px 2px 0;
 }
 .ladder {
   display: flex;

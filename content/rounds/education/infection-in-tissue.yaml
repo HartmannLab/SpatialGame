@@ -8,7 +8,7 @@ topics: [infection, immunology, spatial-omics, disease]
 prompt:
   en: "Researchers make a map of a thin slice of infected tissue, showing which cells and molecules sit where (spatial omics): for example a lung with COVID-19 or tuberculosis. Which of these could the map show?"
   fr: "Des scientifiques dressent la carte d’une fine coupe de tissu infecté, qui montre quelles cellules et quelles molécules se trouvent où (omique spatiale) : par exemple un poumon atteint de COVID-19 ou de tuberculose. Parmi ces propositions, lesquelles la carte pourrait-elle montrer ?"
-  de: "Forschende kartieren mit „Spatial Omics“ (räumlicher Omik) eine dünne Scheibe aus infiziertem Gewebe: Sie erfassen, welche Zellen und Moleküle wo sitzen, zum Beispiel in einer Lunge mit COVID-19 oder Tuberkulose. Was davon könnte diese Kartierung zeigen?"
+  de: "Forschende kartieren mit „Spatial Omics“ (räumlicher Omik) einen dünnen Schnitt aus infiziertem Gewebe: Sie erfassen, welche Zellen und Moleküle wo sitzen, zum Beispiel in einer Lunge mit COVID-19 oder Tuberkulose. Was davon könnte diese Kartierung zeigen?"
 candidates:
   - id: where-germs
     label: { en: "Where the germs are", fr: "Où se trouvent les microbes", de: "Wo die Keime sind" }
@@ -90,7 +90,7 @@ candidates:
     note:
       en: "A slice is a thin sample of one small piece of one organ. It shows where germs sit in that slice, not the total in the body."
       fr: "Une coupe est un mince échantillon d’un petit morceau d’un seul organe. Elle montre où sont les microbes dans cette coupe, pas leur nombre total dans le corps."
-      de: "Eine Gewebescheibe ist eine dünne Probe aus einem kleinen Stück eines einzigen Organs. Sie zeigt, wo die Keime in dieser Scheibe sitzen, nicht ihre Gesamtzahl im Körper."
+      de: "Ein Gewebeschnitt ist eine dünne Probe aus einem kleinen Stück eines einzigen Organs. Er zeigt, wo die Keime in diesem Schnitt sitzen, nicht ihre Gesamtzahl im Körper."
   - id: sure-cure
     label: { en: "Which medicine is sure to cure it", fr: "Quel médicament la guérira à coup sûr", de: "Welches Medikament sie garantiert heilt" }
     valid: false

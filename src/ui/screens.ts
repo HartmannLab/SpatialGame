@@ -3,7 +3,7 @@ import { sprite } from "../art/sprites";
 import { allRounds, ladder, roundsFor } from "../content";
 import type { RoundT } from "../content/schema";
 import { dailyNumber, dailyPick, dateKey, loadDaily, quickPick, recordDailyRun, saveDaily, type DailyRecord, type Mode } from "../game/daily";
-import { ladderIndex, resultTile, sessionFraction, type RoundResult } from "../game/scoring";
+import { ladderIndex, resultTile, sessionFraction, spotReachable, type RoundResult } from "../game/scoring";
 import { LANGUAGES, LANGUAGE_NAMES, answerName, language, localNumber, lt, setLanguage, t } from "../i18n";
 import type { RoundOutcome } from "../rounds/common";
 import { playName } from "../rounds/name";
@@ -189,7 +189,7 @@ function dailyBest(daily: DailyRecord): HTMLElement {
     attempts > 1 ? " " : "",
     attempts > 1 ? h("span", { class: "nowrap" }, `(${t("daily.attempts", { n: attempts })})`) : "",
     h("br", {}),
-    h("a", { href: "#", onclick: (e: Event) => (e.preventDefault(), showSummary(daily.results, "daily", false, daily.bestAttempt ?? 1)) }, t("daily.see")),
+    h("a", { href: "#", onclick: (e: Event) => (e.preventDefault(), showSummary(daily.results, "daily", false, daily.bestAttempt ?? 1, daily.key)) }, t("daily.see")),
   );
 }
 
@@ -201,7 +201,9 @@ async function runSession(kind: Kind): Promise<void> {
     root.append(h("p", {}, t("empty")), h("button", { class: "btn", onclick: showTitle }, t("summary.home")));
     return;
   }
-  const rounds = kind === "daily" ? dailyPick(pool, dateKey(), mode, isMulti, isEstimate) : quickPick(pool, isMulti, isEstimate);
+  // Fixed at the start, so a Daily played across midnight still counts for the day it was picked for.
+  const key = dateKey();
+  const rounds = kind === "daily" ? dailyPick(pool, key, mode, isMulti, isEstimate) : quickPick(pool, isMulti, isEstimate);
   const levels = ladder.levels;
   const results: RoundResult[] = [];
   let total = 0;
@@ -229,6 +231,7 @@ async function runSession(kind: Kind): Promise<void> {
       body,
     );
     const outcome = await play(round, body);
+    if (!body.isConnected) return; // the player left for the title screen (or a new session): drop this one
     results.push(outcome.result);
     total += outcome.result.points;
     score.textContent = pts(total);
@@ -259,19 +262,19 @@ async function runSession(kind: Kind): Promise<void> {
   let attempt = 1;
   if (kind === "daily") {
     const fraction = sessionFraction(results);
-    const record = recordDailyRun(loadDaily(dateKey(), mode), { key: dateKey(), mode, results, fraction, levelId: levels[ladderIndex(fraction, levels.length)].id });
+    const record = recordDailyRun(loadDaily(key, mode), { key, mode, results, fraction, levelId: levels[ladderIndex(fraction, levels.length)].id });
     saveDaily(record);
     attempt = record.attempts ?? 1;
   }
-  await showSummary(results, kind, true, attempt);
+  await showSummary(results, kind, true, attempt, key);
 }
 
-function shareText(results: RoundResult[], kind: Kind, attempt = 1): string {
+function shareText(results: RoundResult[], kind: Kind, attempt = 1, key = dateKey()): string {
   const level = ladder.levels[ladderIndex(sessionFraction(results), ladder.levels.length)];
   // A replayed Daily says which attempt it was, so it is never passed off as a first try.
   const header =
     kind === "daily"
-      ? `${t("share.header", { n: dailyNumber(dateKey()), mode: t(`mode.${mode}`) })}${attempt > 1 ? ` · ${t("share.attempt", { n: attempt })}` : ""}`
+      ? `${t("share.header", { n: dailyNumber(key), mode: t(`mode.${mode}`) })}${attempt > 1 ? ` · ${t("share.attempt", { n: attempt })}` : ""}`
       : `👽 ${t("title")} · ${t("play.quick")} · ${t(`mode.${mode}`)}`;
   return [header, t("share.observed", { name: lt(level.name), size: localNumber(level.size_label) }), results.map(resultTile).join("")].join("\n");
 }
@@ -290,7 +293,7 @@ async function copy(text: string): Promise<boolean> {
   }
 }
 
-async function showSummary(results: RoundResult[], kind: Kind, animate: boolean, attempt = 1): Promise<void> {
+async function showSummary(results: RoundResult[], kind: Kind, animate: boolean, attempt = 1, key = dateKey()): Promise<void> {
   const root = app();
   clear(root);
   window.scrollTo(0, 0);
@@ -301,7 +304,7 @@ async function showSummary(results: RoundResult[], kind: Kind, animate: boolean,
   const scope = h("div", { class: "scope" });
   const caption = h("p", { class: "scope-caption" });
   const rungs = levels.map((lv) => h("span", { class: "rung", title: `${lt(lv.name)} (${localNumber(lv.size_label)})` }));
-  root.append(heading, scope, caption, h("div", { class: "ladder" }, ...rungs), h("p", { class: "scope-explain muted" }, t("summary.explain")));
+  root.append(heading, scope, caption, h("div", { class: "ladder" }, ...rungs), h("p", { class: "scope-explain" }, t("summary.explain")));
 
   const show = (i: number) => {
     scope.replaceChildren(sprite(levels[i].sprite ?? "", 7, "zoom-in"));
@@ -318,7 +321,7 @@ async function showSummary(results: RoundResult[], kind: Kind, animate: boolean,
   heading.textContent = t("summary.observed", { name: lt(level.name) });
   const shareBtn = h("button", { class: "btn primary", type: "button" }, t("summary.share"));
   shareBtn.addEventListener("click", async () => {
-    if (await copy(shareText(results, kind, attempt))) shareBtn.textContent = t("summary.copied");
+    if (await copy(shareText(results, kind, attempt, key))) shareBtn.textContent = t("summary.copied");
   });
   root.append(
     mode === "education" ? say("noly", lt(level.fact), idx >= levels.length / 2 ? "wow" : "happy") : note(lt(level.fact)),
@@ -328,7 +331,7 @@ async function showSummary(results: RoundResult[], kind: Kind, animate: boolean,
       h("p", { class: "tiles" }, results.map(resultTile).join(" ")),
       h("p", { class: "legend-line muted" }, t("summary.legend")),
       h("p", { class: "total" }, pts(results.reduce((s, r) => s + r.points, 0))),
-      h("pre", { class: "share-preview" }, shareText(results, kind, attempt)),
+      h("pre", { class: "share-preview" }, shareText(results, kind, attempt, key)),
       shareBtn,
       kind === "daily" ? h("p", { class: "muted" }, t("summary.dailyDone")) : null,
     ),
@@ -344,13 +347,14 @@ async function showSummary(results: RoundResult[], kind: Kind, animate: boolean,
 
 /** How many accepted answers the recap lists before "+N more". */
 const RECAP_LIST = 6;
-const list = (items: string[]) => (items.length > RECAP_LIST ? `${items.slice(0, RECAP_LIST).join(", ")} ${t("name.more", { n: items.length - RECAP_LIST })}` : items.join(", "));
+// Dots, not commas: many answers are whole sentences with commas of their own.
+const list = (items: string[]) => (items.length > RECAP_LIST ? `${items.slice(0, RECAP_LIST).join(" · ")} ${t("name.more", { n: items.length - RECAP_LIST })}` : items.join(" · "));
 const line = (cls: string, label: string, items: string[]) =>
   items.length ? h("p", { class: `recap-line ${cls}` }, h("strong", {}, `${label}${t("punct.colon")}`), list(items)) : null;
 
 /** What the player found and missed in one round (empty for results saved before v0.6). */
 function recapLines(round: RoundT, r: RoundResult): (HTMLElement | null)[] {
-  if (round.type === "spot") return r.hits === undefined ? [] : [h("p", { class: "recap-line" }, t("spot.found", { hits: r.hits, total: round.targets?.length ?? r.hits }))];
+  if (round.type === "spot") return r.hits === undefined ? [] : [h("p", { class: "recap-line" }, t("spot.found", { hits: r.hits, total: spotReachable(round.taps, round.targets?.length ?? round.taps) }))];
   if (round.type === "estimate") return r.guess === undefined ? [] : [h("p", { class: "recap-line" }, t("estimate.recap", { guess: estimateValue(round, r.guess), answer: estimateValue(round, round.answer) }))];
   if (!r.picks) return [];
   if (round.type === "pick") {

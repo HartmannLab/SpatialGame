@@ -1,12 +1,12 @@
 // Guess the number: type an estimate; the closer it is (on a log scale), the more points.
 import type { EstimateRoundT } from "../content/schema";
 import { formatEstimate, parseNumber } from "../game/number";
-import { estimateOff, scoreEstimate } from "../game/scoring";
+import { estimateOff, estimateTolerance, scoreEstimate } from "../game/scoring";
 import { localNumber, lt, t } from "../i18n";
 import { h } from "../ui/dom";
 import { moodFor, type RoundOutcome } from "./common";
 
-type EstimateLike = Pick<EstimateRoundT, "answer" | "full_range" | "tolerance" | "unit">;
+type EstimateLike = Pick<EstimateRoundT, "answer" | "full_range" | "tolerance" | "dimensions" | "unit">;
 
 /** A value with the round's unit, written the local way ("10,000×", "180 hairs", French "10 000×"). */
 export function estimateValue(round: Pick<EstimateRoundT, "unit">, n: number): string {
@@ -25,8 +25,9 @@ const nice = (n: number) => Number(n.toPrecision(2));
 
 /** A log-scale bar from 10^tolerance below the answer to 10^tolerance above, with the full-score band and both marks. */
 function scaleBar(round: EstimateLike, guess: number | undefined): HTMLElement {
-  const span = 2 * round.tolerance;
-  const lo = Math.log10(round.answer) - round.tolerance;
+  const tol = estimateTolerance(round);
+  const span = 2 * tol;
+  const lo = Math.log10(round.answer) - tol;
   const pos = (x: number) => Math.min(100, Math.max(0, ((Math.log10(x) - lo) / span) * 100));
   const [a, b] = round.full_range ?? [round.answer, round.answer];
   const bar = h(

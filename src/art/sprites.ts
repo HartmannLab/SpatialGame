@@ -302,9 +302,14 @@ const ICONS: Record<string, Draw> = {
     [[7, 7], [12, 6.5], [13.5, 11], [8, 12.5], [10.5, 9.5], [11, 14]].forEach(([x, y]) => disc(c, x, y, 1.2, 1.2, "#7d5fd0"));
   },
   ribosome: (c) => {
-    disc(c, 10, 12.5, 8, 5.5, "#7ec8f2");
-    disc(c, 10, 6, 5.5, 3.5, "#b9e6ff");
-    line(c, [[0.5, 9.2], [19.5, 9.2]], "#e8475f", 1.3);
+    // Two subunits (large below, small above) with the messenger RNA running through the channel between them.
+    disc(c, 10, 14, 9, 5.6, "#4f9bd9"); // large subunit
+    disc(c, 8, 13, 4.6, 2.2, "#7ec8f2");
+    disc(c, 10, 4.8, 6.8, 3.9, "#9fd8f7"); // small subunit
+    disc(c, 8.6, 3.8, 3.4, 1.6, "#d6f0ff");
+    line(c, [[2.6, 9.6], [17.4, 9.6]], "#2b2140", 3.2); // the channel
+    line(c, [[0.3, 10.8], [2, 9.6], [18, 9.6], [19.7, 10.8]], "#e8475f", 1.5); // mRNA
+    [4.5, 7.5, 10.5, 13.5].forEach((x) => line(c, [[x, 9.6], [x, 8.4]], "#ff9fb5", 0.9)); // its bases
   },
   microscope: (c) => {
     // Classic upright microscope, facing left. Parts get distinct colours so the silhouette reads at icon size.

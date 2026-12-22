@@ -7,9 +7,9 @@ type: pick
 status: draft
 topics: [scale, cell-biology, sequencing-based]
 prompt:
-  en: "Which of these are larger than a 55 µm Visium spot? Compare each one's longest dimension (diameter, or length for long cells)."
-  fr: "Lesquels de ces éléments sont plus grands qu'un spot Visium de 55 µm ? Compare la plus grande dimension de chacun (le diamètre, ou la longueur pour les cellules allongées)."
-  de: "Was davon ist größer als ein 55-µm-Visium-Spot? Vergleiche jeweils die größte Ausdehnung (den Durchmesser, bei langen Zellen die Länge)."
+  en: "Which of these are larger than a 55 µm Visium spot? Compare each one's longest dimension."
+  fr: "Lesquels de ces éléments sont plus grands qu'un spot Visium de 55 µm ? Compare la plus grande dimension de chacun."
+  de: "Was davon ist größer als ein 55-µm-Visium-Spot? Vergleiche jeweils die größte Ausdehnung."
 candidates:
   - id: human-oocyte
     label: { en: "A mature human egg (oocyte at ovulation)", fr: "Un ovocyte humain mature (à l'ovulation)", de: "Eine reife menschliche Eizelle (Oozyte beim Eisprung)" }
@@ -153,6 +153,8 @@ review:
     sartorius" from the muscle-fibre note. Tier weights now 10+10+10+25+50 (105): a typical expert
     with the three tier-1 answers and the glomerulus banks about half; the full score needs the
     Pacinian corpuscle too.
+    2026-12-20 (prompt qualifiers that give an answer away, after the lead's CYP3A4 remark): the bracket "(diameter, or length for long cells)" pointed at the two long valid cells (motor neuron, muscle fibre);
+    "longest dimension" already covers them.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

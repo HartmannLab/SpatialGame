@@ -10,7 +10,7 @@ topics: [histology, organs]
 prompt:
   en: "Real slices of human organs, stained brown and blue. Tap every slice of lung!"
   fr: "De vraies coupes d’organes humains, colorées en brun et bleu. Sélectionne toutes les coupes de poumon !"
-  de: "Echte Scheiben menschlicher Organe, braun und blau gefärbt. Tippe auf jede Scheibe Lunge!"
+  de: "Echte Schnitte menschlicher Organe, braun und blau gefärbt. Tippe auf jeden Lungenschnitt!"
 prompt_note:
   en: "Tip: lungs are mostly air. Look for a lace of very thin walls around tiny air sacs (alveoli) of all sizes, with cells dotted along the walls. (Brown marks a protein called actin, blue marks the nuclei; only the shapes matter here.)"
   fr: "Astuce : les poumons sont surtout faits d’air. Cherche une dentelle de parois très fines autour de minuscules sacs d’air (alvéoles) de toutes les tailles, avec des cellules semées le long des parois. (Le brun marque une protéine, l’actine ; le bleu marque les noyaux ; ici, seules les formes comptent.)"
@@ -192,7 +192,7 @@ reveal:
     text:
       en: "And one slice showed an airway bringing the air in! In emphysema, the walls between air sacs break down, so there is less surface to breathe through."
       fr: "Et une coupe montrait une voie aérienne qui amène l’air ! Dans l’emphysème, les parois entre les alvéoles se détruisent, donc il reste moins de surface pour respirer."
-      de: "Und eine Scheibe zeigte einen Atemweg, der die Luft hereinbringt! Beim Lungenemphysem gehen die Wände zwischen den Bläschen kaputt, so bleibt weniger Fläche zum Atmen."
+      de: "Und ein Schnitt zeigte einen Atemweg, der die Luft hereinbringt! Beim Lungenemphysem gehen die Wände zwischen den Bläschen kaputt, so bleibt weniger Fläche zum Atmen."
 sources:
   - kind: website
     label: "Human Protein Atlas, licence and citation guidelines (CC BY 4.0; image credit: Human Protein Atlas)"

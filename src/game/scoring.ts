@@ -107,10 +107,14 @@ export function scoreNameMulti(round: MultiLike, answerIndices: number[]): Round
   return result(round.id, "name", Math.min(1, multiValue(round, answerIndices) / multiPar(round)), MULTI_ROUND_POINTS, { picks });
 }
 
+/** How many targets a player can find at most: some images hold more targets than there are taps. */
+export function spotReachable(taps: number, targetCount: number): number {
+  return Math.max(1, Math.min(taps, targetCount));
+}
+
 /** Spot the region: each distinct target hit counts, up to the number of taps. */
 export function scoreSpot(roundId: string, hits: number, taps: number, targetCount: number): RoundResult {
-  const reachable = Math.max(1, Math.min(taps, targetCount));
-  return result(roundId, "spot", Math.min(1, hits / reachable), ROUND_POINTS, { hits });
+  return result(roundId, "spot", Math.min(1, hits / spotReachable(taps, targetCount)), ROUND_POINTS, { hits });
 }
 
 /** Share of all available points in the session (rounds weighted by their budget). */
@@ -138,7 +142,12 @@ export function resultTile(r: RoundResult): string {
   return "🌍";
 }
 
-type EstimateLike = Pick<EstimateRoundT, "id" | "answer" | "full_range" | "tolerance">;
+type EstimateLike = Pick<EstimateRoundT, "id" | "answer" | "full_range" | "tolerance"> & Partial<Pick<EstimateRoundT, "dimensions">>;
+
+/** Powers of ten off (outside the range) at which a guess scores nothing: the tolerance, per length of the quantity. */
+export function estimateTolerance(round: Omit<EstimateLike, "id">): number {
+  return round.tolerance * (round.dimensions ?? 1);
+}
 
 /** How many powers of ten a guess is outside the full-score range (0 inside it). */
 export function estimateDistance(round: Omit<EstimateLike, "id">, guess: number): number {
@@ -150,7 +159,7 @@ export function estimateDistance(round: Omit<EstimateLike, "id">, guess: number)
 
 /** Guess the number: full points inside the accepted range, then linearly fewer per power of ten off, down to 0. */
 export function scoreEstimate(round: EstimateLike, guess: number | null): RoundResult {
-  const fraction = guess === null || !(guess > 0) ? 0 : Math.max(0, 1 - estimateDistance(round, guess) / round.tolerance);
+  const fraction = guess === null || !(guess > 0) ? 0 : Math.max(0, 1 - estimateDistance(round, guess) / estimateTolerance(round));
   return result(round.id, "estimate", fraction, ROUND_POINTS, guess === null ? {} : { guess });
 }
 

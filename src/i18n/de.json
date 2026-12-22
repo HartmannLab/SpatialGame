@@ -118,5 +118,6 @@
   "name.rarity": "Je seltener deine Antwort, desto mehr Punkte: häufig {t1} · seltener {t2} · selten {t3}.",
   "name.multiRarity": "Seltene Antworten zählen mehr: seltenere ×1,5, ganz seltene ×2.",
   "name.oneAtATime": "Eine Antwort nach der anderen: Gib sie einzeln ein.",
-  "summary.explain": "Je mehr Punkte, desto tiefer zoomen wir: vom Planeten Erde bis zu den Molekülen."
+  "summary.explain": "Je mehr Punkte, desto tiefer zoomen wir: vom Planeten Erde bis zu den Molekülen.",
+  "name.maxed": "{answer}: {tier}. Du hast schon alle {points} Punkte!"
 }

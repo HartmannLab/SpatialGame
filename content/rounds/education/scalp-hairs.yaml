@@ -13,6 +13,7 @@ answer: 200
 full_range: [130, 260]
 unit: { en: "hairs", fr: "cheveux", de: "Haare" }
 tolerance: 1.5
+dimensions: 2
 explain:
   en: "Studies that count scalp hairs find about 130 to 260 per square centimetre, depending on the person, their age, the spot on the head and the way of counting."
   fr: "Les études qui comptent les cheveux trouvent environ 130 à 260 cheveux par centimètre carré, selon la personne, son âge, l’endroit du cuir chevelu et la méthode de comptage."
@@ -54,6 +55,8 @@ review:
     papers. Biopsy-based normal values may reach about 300/cm²; a guess of 300 still scores 96 %.
     2026-12-13 fact-check: real terms in brackets in the reveal (trichoscopy, biopsy); French "cuir
     chevelu" (not "crâne", the skull).
+    2026-12-21 (scoring per length, lead's request): dimensions: 2 (hairs per area): a guess is judged per length, so 10,000 hairs/cm² (one hair every 100 µm, the lead's
+    example) scores about half instead of nothing. Effective tolerance 3 powers of ten.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

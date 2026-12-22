@@ -3,7 +3,7 @@ import { formatEstimate } from "../game/number";
 // so group members can validate content in the browser without touching git or YAML.
 import { allRounds, ladder } from "../content";
 import type { LangT, LocalText, RevealT, RoundT, TargetT } from "../content/schema";
-import { multiPar, nameAnswerPoints, pickCandidatePoints } from "../game/scoring";
+import { estimateTolerance as tol, multiPar, nameAnswerPoints, pickCandidatePoints } from "../game/scoring";
 import en from "../i18n/en.json";
 import fr from "../i18n/fr.json";
 import de from "../i18n/de.json";
@@ -118,7 +118,7 @@ function body(r: RoundT): HTMLElement {
         {},
         h("strong", {}, `Answer: ${v(r.answer)}`),
         r.full_range ? ` · full points from ${v(r.full_range[0])} to ${v(r.full_range[1])}` : " · full points only for the exact answer",
-        ` · half points at ${10 ** (r.tolerance / 2) < 10 ? (10 ** (r.tolerance / 2)).toFixed(1) : Math.round(10 ** (r.tolerance / 2))}× off, none at ${Math.round(10 ** r.tolerance)}× off`,
+        ` · half points at ${10 ** (tol(r) / 2) < 10 ? (10 ** (tol(r) / 2)).toFixed(1) : Math.round(10 ** (tol(r) / 2))}× off, none at ${Math.round(10 ** tol(r))}× off${r.dimensions > 1 ? ` (judged per length: a count per ${r.dimensions === 2 ? "area" : "volume"})` : ""}`,
       ),
       h("div", { class: "muted" }, ...bi(r.explain)),
     );

@@ -118,5 +118,6 @@
   "name.rarity": "Plus ta réponse est rare, plus elle rapporte : courante {t1} · peu courante {t2} · rare {t3}.",
   "name.multiRarity": "Les réponses rares comptent plus : les peu courantes ×1,5, les rares ×2.",
   "name.oneAtATime": "Une réponse à la fois : tape-les une par une.",
-  "summary.explain": "Plus tu marques de points, plus on zoome loin : de la planète Terre jusqu'aux molécules."
+  "summary.explain": "Plus tu marques de points, plus on zoome loin : de la planète Terre jusqu'aux molécules.",
+  "name.maxed": "{answer} : {tier}. Tu as déjà les {points} points de cette question !"
 }

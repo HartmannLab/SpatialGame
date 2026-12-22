@@ -12,9 +12,9 @@ prompt:
   fr: "Parmi ces protéines célèbres, lesquelles sont associées à leur localisation principale dans le Human Protein Atlas ?"
   de: "Welche dieser bekannten Proteine sind ihrer Hauptlokalisation im Human Protein Atlas zugeordnet?"
 prompt_note:
-  en: "(source: Human Protein Atlas; fibrillar centres and the nucleolar rim count as nucleoli)"
-  fr: "(source : Human Protein Atlas ; les centres fibrillaires et le pourtour nucléolaire comptent comme nucléoles)"
-  de: "(Quelle: Human Protein Atlas; fibrilläre Zentren und der Nukleolusrand zählen als Nukleoli)"
+  en: "(source: Human Protein Atlas; parts of the nucleolus count as nucleoli)"
+  fr: "(source : Human Protein Atlas ; les sous-parties du nucléole comptent comme nucléoles)"
+  de: "(Quelle: Human Protein Atlas; Teile des Nukleolus zählen als Nukleoli)"
 candidates:
   - id: tomm20
     label: { en: "TOMM20 → mitochondria", fr: "TOMM20 → mitochondries", de: "TOMM20 → Mitochondrien" }
@@ -164,6 +164,8 @@ review:
     Round 8 fact-check (2026-12-05): fibrillarin note now flags "nucleoli fibrillar center" as an HPA
     class name. No other change.
     2026-12-12: trimmed to 10 options (lead's rule, v0.7.0 feedback): removed mki67, hspd1 (Ki-67's HPA main location is the nucleolar rim, it coats chromosomes in mitosis and needed a prompt-note caveat, so an expert could argue the pair; HSP60 → ER was a second "mitochondrial-matrix protein in the wrong compartment" decoy, overlapping SOD2 → cytosol, and the ER-chaperone trap is kept by calnexin and calreticulin).
+    2026-12-20 (prompt qualifiers that give an answer away, after the lead's CYP3A4 remark): "fibrillar centres" in the note echoed "Fibrillarin", the only nucleolar pairing; the note now says "parts of the
+    nucleolus count as nucleoli".
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

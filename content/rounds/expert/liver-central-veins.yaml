@@ -1,0 +1,94 @@
+# Drafted by Claude (2026-12-20) after the lead parked liver-zonation (a gene list that needs liver-specific knowledge).
+# Real HPA tissue IHC (CC BY 4.0): glutamine synthetase in normal human liver. The prompt gives the flow direction and
+# what the enzyme does, so researchers from other tissues can work out where the central veins are.
+# Original in data/raw/liver-central-veins/ (gitignored).
+id: liver-central-veins
+mode: expert
+type: spot
+status: draft
+topics: [tissue-architecture, histology, metabolism]
+prompt:
+  en: "Human liver, immunohistochemistry: brown (DAB) is glutamine synthetase, blue (haematoxylin) marks all nuclei. Blood crosses each liver lobule from the portal tracts to a central vein, and hepatocytes split the work along the way: upstream ones run the urea cycle, and glutamine synthetase catches the ammonia that slipped past it. Tap the central veins: you have 2 tries."
+  fr: "Foie humain, immunohistochimie : le brun (DAB) est la glutamine synthétase, le bleu (hématoxyline) marque tous les noyaux. Dans chaque lobule, le sang va des espaces portes vers une veine centrale, et les hépatocytes se partagent le travail en chemin : ceux en amont font tourner le cycle de l'urée, et la glutamine synthétase rattrape l'ammoniac qui lui a échappé. Sélectionne les veines centrales : tu as 2 essais."
+  de: "Menschliche Leber, Immunhistochemie: Braun (DAB) ist Glutaminsynthetase, Blau (Hämatoxylin) markiert alle Zellkerne. Das Blut durchquert jedes Leberläppchen von den Portalfeldern zu einer Zentralvene, und die Hepatozyten teilen sich unterwegs die Arbeit: Die vorderen betreiben den Harnstoffzyklus, und die Glutaminsynthetase fängt das Ammoniak ab, das ihm entgangen ist. Tippe auf die Zentralvenen: Du hast 2 Versuche."
+prompt_note:
+  en: "(source: Human Protein Atlas)"
+  fr: "(source : Human Protein Atlas)"
+  de: "(Quelle: Human Protein Atlas)"
+image:
+  src: liver-central-veins/glul-liver.jpg
+  alt:
+    en: "Round tissue core of liver stained blue, with a few sharply bounded dark brown patches: a large one at the bottom centre, one at the top right, and thin brown rims at the left and right edges. Each large patch has a small pale opening near its centre."
+    fr: "Carotte de tissu ronde de foie colorée en bleu, avec quelques plages brun foncé bien délimitées : une grande en bas au centre, une en haut à droite, et de fines bordures brunes sur les bords gauche et droit. Chaque grande plage a une petite ouverture pâle près de son centre."
+    de: "Runde Gewebestanze einer Leber, blau gefärbt, mit einigen scharf begrenzten dunkelbraunen Flecken: ein großer unten in der Mitte, einer oben rechts und schmale braune Säume am linken und rechten Rand. Jeder große Fleck hat nahe seiner Mitte eine kleine, blasse Öffnung."
+  credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+  license: CC-BY-4.0
+  source_url: "https://v26.proteinatlas.org/ENSG00000135821-GLUL/tissue/liver"
+  modified: true
+taps: 2
+targets:
+  - shape: circle
+    cx: 0.504
+    cy: 0.746
+    r: 0.09
+    label: { en: "Central vein", fr: "Veine centrale", de: "Zentralvene" }
+  - shape: circle
+    cx: 0.655
+    cy: 0.131
+    r: 0.09
+    label: { en: "Central vein", fr: "Veine centrale", de: "Zentralvene" }
+  - shape: circle
+    cx: 0.083
+    cy: 0.286
+    r: 0.05
+    label: { en: "Central vein (at the edge of the core)", fr: "Veine centrale (au bord de la carotte)", de: "Zentralvene (am Rand der Stanze)" }
+  - shape: circle
+    cx: 0.929
+    cy: 0.262
+    r: 0.05
+    label: { en: "Central vein (at the edge of the core)", fr: "Veine centrale (au bord de la carotte)", de: "Zentralvene (am Rand der Stanze)" }
+reveal:
+  en: "Glutamine synthetase (GLUL) is made only by the few hepatocyte layers around each central vein, the last cells the blood passes before it leaves the lobule. Upstream, periportal hepatocytes turn most ammonia into urea; this downstream ring catches what is left. So each brown patch is centred on a central vein (the small pale lumen inside it), and the portal tracts are the small blue clusters of connective tissue far from them. GLUL and CYP2E1 are the usual pericentral landmarks for ordering cells or spots along the porto-central axis in spatial data. Image: Human Protein Atlas v26, CC BY 4.0, cropped and downscaled."
+  fr: "La glutamine synthétase (GLUL) n'est produite que par les quelques couches d'hépatocytes autour de chaque veine centrale, les dernières cellules que le sang longe avant de quitter le lobule. En amont, les hépatocytes périportaux transforment l'essentiel de l'ammoniac en urée ; cet anneau en aval rattrape le reste. Chaque plage brune est donc centrée sur une veine centrale (la petite lumière pâle à l'intérieur), et les espaces portes sont les petits amas bleus de tissu conjonctif loin d'elles. GLUL et CYP2E1 sont les repères péricentraux habituels pour ordonner cellules ou spots le long de l'axe porto-central dans les données spatiales. Image : Human Protein Atlas v26, CC BY 4.0, recadrée et réduite."
+  de: "Glutaminsynthetase (GLUL) wird nur von den wenigen Hepatozytenschichten um jede Zentralvene gebildet, den letzten Zellen, an denen das Blut vorbeikommt, bevor es das Läppchen verlässt. Weiter vorne wandeln periportale Hepatozyten den Großteil des Ammoniaks in Harnstoff um; dieser Ring weiter hinten fängt den Rest ab. Jeder braune Fleck liegt also um eine Zentralvene (das kleine, blasse Lumen darin), und die Portalfelder sind die kleinen blauen Bindegewebsinseln weit davon entfernt. GLUL und CYP2E1 sind die üblichen perizentralen Marker, um Zellen oder Spots in räumlichen Daten entlang der porto-zentralen Achse zu ordnen. Bild: Human Protein Atlas v26, CC BY 4.0, zugeschnitten und verkleinert."
+sources:
+  - kind: website
+    label: "Human Protein Atlas, licence and citation guidelines (CC BY 4.0; image credit: Human Protein Atlas)"
+    url: "https://www.proteinatlas.org/about/licence"
+  - kind: literature
+    label: "Uhlén M et al. (2015) Tissue-based map of the human proteome. Science 347:1260419"
+    url: "https://doi.org/10.1126/science.1260419"
+  - kind: database
+    label: "Human Protein Atlas v26: GLUL (glutamine synthetase, ENSG00000135821), tissue, liver, antibody HPA007316"
+    url: "https://v26.proteinatlas.org/ENSG00000135821-GLUL/tissue/liver"
+    note: "Original image https://images.proteinatlas.org/7316/20133_A_7_4.jpg (3000 x 3000 px); crop x 240-2760, y 240-2760 (2520 px square), downscaled to 640 px JPEG (quality 60, 63 KB). The page also shows HPA007571 and CAB008636 with the same pattern."
+  - kind: literature
+    label: "Häussinger D (1990) Nitrogen metabolism in liver: structural and functional organization and physiological relevance. Biochem J 267:281-290 (periportal glutaminase and urea cycle, perivenous glutamine synthetase)"
+    url: "https://doi.org/10.1042/bj2670281"
+  - kind: literature
+    label: "Ben-Moshe S & Itzkovitz S (2019) Spatial heterogeneity in the mammalian liver. Nat Rev Gastroenterol Hepatol 16:395-410"
+    url: "https://doi.org/10.1038/s41575-019-0134-x"
+  - kind: literature
+    label: "Halpern KB et al. (2017) Single-cell spatial reconstruction reveals global division of labour in the mammalian liver. Nature 542:352-356"
+    url: "https://doi.org/10.1038/nature21065"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    New round (2026-12-20) after the lead parked liver-zonation, which needed many liver-specific genes. The lead
+    liked "tap the central veins on a GLUL stain". Design choice to check: the prompt names the stain and gives two
+    clues (blood flows from portal tracts to the central vein; glutamine synthetase catches the ammonia the upstream
+    urea cycle missed), but does not say "brown = around central veins". A researcher from another tissue can then
+    reason that brown sits downstream, around the veins. Saying it outright would make the round "tap the brown". I
+    first considered asking for portal tracts instead, but in this core they are tiny clusters of a few cells,
+    impossible to tap fairly on a phone.
+    Targets (drawn by eye on the 640 px game copy, checked at full resolution): two circles of radius 0.09 on the two
+    large brown patches, centred on the pale central-vein lumen, plus two smaller circles on the brown rims at the
+    left and right edges of the core (veins cut at the edge). Scoring needs 2 hits out of 2 taps; any two of the four
+    count. Tapping brown hepatocytes near the lumen also counts, since the circles cover the inner part of each
+    patch; a tap on the outer brown fringe misses.
+    Licence: HPA's own IHC images are CC BY 4.0 (same terms as lymph-node-architecture). Antibody validation status
+    not checked on the page; three antibodies on the HPA page show the same pericentral pattern.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

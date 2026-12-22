@@ -9,7 +9,7 @@ topics: [histology, cancer]
 prompt:
   en: "Pathologists, doctors who study tissue under the microscope, hunt for cells that look wrong. This real slice of large intestine (colon), stained pink and purple (H&E), shows healthy lining and a cancer side by side. Tap the cancer."
   fr: "Les pathologistes, des médecins qui étudient les tissus au microscope, traquent les cellules qui ont l’air anormales. Cette vraie coupe de gros intestin (côlon), colorée en rose et violet (coloration HE), montre côte à côte une paroi interne saine et un cancer. Sélectionne le cancer."
-  de: "In der Pathologie untersuchen Ärztinnen und Ärzte Gewebe unter dem Mikroskop und suchen nach Zellen, die nicht richtig aussehen. Diese echte Scheibe vom Dickdarm (Kolon), rosa und lila gefärbt (HE-Färbung), zeigt gesunde Schleimhaut und einen Krebs nebeneinander. Tippe auf den Krebs."
+  de: "In der Pathologie untersuchen Ärztinnen und Ärzte Gewebe unter dem Mikroskop und suchen nach Zellen, die nicht richtig aussehen. Dieser echte Schnitt durch den Dickdarm (Kolon), rosa und lila gefärbt (HE-Färbung), zeigt gesunde Schleimhaut und einen Krebs nebeneinander. Tippe auf den Krebs."
 prompt_note:
   en: "Tip: each purple dot is a cell's nucleus. Healthy lining here is tidy, with neat ring-shaped glands full of pale, bubbly cells (goblet cells). Cancer looks crowded, darker and messy."
   fr: "Astuce : chaque point violet est le noyau d’une cellule. Ici, la paroi saine est bien rangée, avec de jolies glandes en forme d’anneau remplies de cellules pâles pleines de bulles (cellules caliciformes). Le cancer a l’air entassé, plus sombre et en désordre."

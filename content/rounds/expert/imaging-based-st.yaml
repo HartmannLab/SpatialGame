@@ -6,9 +6,9 @@ type: pick
 status: draft
 topics: [technologies, spatial-transcriptomics]
 prompt:
-  en: "Which of these approaches identify RNA by imaging it in place in the tissue (any number of genes)?"
-  fr: "Lesquelles de ces approches identifient l'ARN en l'imageant sur place, dans le tissu (quel que soit le nombre de gènes) ?"
-  de: "Welche dieser Ansätze identifizieren RNA, indem sie sie direkt im Gewebe abbilden (beliebig viele Gene)?"
+  en: "Which of these approaches identify RNA by imaging it in place in the tissue?"
+  fr: "Lesquelles de ces approches identifient l'ARN en l'imageant sur place, dans le tissu ?"
+  de: "Welche dieser Ansätze identifizieren RNA, indem sie sie direkt im Gewebe abbilden?"
 candidates:
   - id: multiplexed-fish
     label: { en: "Multiplexed FISH (e.g. MERFISH, seqFISH, CosMx)", fr: "FISH multiplexée (p. ex. MERFISH, seqFISH, CosMx)", de: "Multiplex-FISH (z. B. MERFISH, seqFISH, CosMx)" }
@@ -170,6 +170,8 @@ review:
     readout probes (HybISS, Xenium), not "base by base"; GeoMx note mentions nCounter readout;
     atlas label now "Allen Mouse Brain Atlas"; HybISS source added (Gyllborg et al. 2020, Crossref-checked). Nit not applied: low-plex ISH stays tier 2 (as
     tier 1 the atlas would carry over 60% of the round's weight).
+    2026-12-20 (prompt qualifiers that give an answer away, after the lead's CYP3A4 remark): "(any number of genes)" pointed at the low-plex and one-gene-per-section answers; without it they are still
+    plainly valid (they image RNA in place).
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

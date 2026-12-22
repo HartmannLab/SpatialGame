@@ -1,0 +1,93 @@
+# PARKED 2026-12-21 (lead's choice): kept as a draft, not in the game. Reworked from idea 1 of the Warburg/metabolic
+# niche suggestions ("who eats the glucose in a tumour?"). English only for now; add fr/de and a translations block
+# before moving it to content/rounds/expert/.
+id: warburg-glucose
+mode: expert
+type: pick
+status: draft
+topics: [metabolism, cancer]
+prompt:
+  en: "Which of these are well established about how tumours use glucose and lactate?"
+candidates:
+  - id: aerobic-glycolysis
+    label: { en: "Many cancer cells ferment glucose to lactate even with oxygen around" }
+    valid: true
+    tier: 1
+    note: { en: "The Warburg effect (aerobic glycolysis): high glucose uptake and lactate output despite normal oxygen levels." }
+  - id: working-mitochondria
+    label: { en: "Most cancer cells keep working mitochondria" }
+    valid: true
+    tier: 2
+    note: { en: "Warburg thought respiration was damaged, but most tumours respire, and Kras-driven tumours need their mitochondria to grow (Weinberg et al. 2010)." }
+  - id: t-cells
+    label: { en: "Activated T cells also ferment glucose with oxygen around" }
+    valid: true
+    tier: 2
+    note: { en: "Aerobic glycolysis is not unique to cancer: proliferating and effector T cells use it too, and it supports their IFN-γ production (Chang et al. 2013)." }
+  - id: acid
+    label: { en: "Lactate export can acidify the tumour surroundings" }
+    valid: true
+    tier: 2
+    note: { en: "Lactic acid released by glycolytic tumour cells lowers the extracellular pH, which can favour invasion and dampen immune cells (Gatenby & Gillies 2004)." }
+  - id: lactate-fuel
+    label: { en: "Human lung tumours can burn lactate in their mitochondria" }
+    valid: true
+    tier: 3
+    note: { en: "Isotope infusions in patients showed lactate feeding the TCA cycle of human lung tumours (Faubert et al. 2017); in mice, circulating lactate is a major TCA fuel in most tissues (Hui et al. 2017)." }
+  - id: hypoxia-only
+    label: { en: "Cancer cells mostly ferment glucose only when oxygen runs out" }
+    valid: false
+    note: { en: "That is ordinary anaerobic glycolysis. Warburg's point was that tumours ferment glucose even when oxygen is available." }
+  - id: broken-mitochondria
+    label: { en: "Most tumours have lost their mitochondria's ability to respire" }
+    valid: false
+    note: { en: "Warburg's original explanation, largely refuted: most cancer cells respire normally while also fermenting glucose (Vander Heiden et al. 2009)." }
+  - id: waste
+    label: { en: "Lactate from tumours is usually just washed out unused" }
+    valid: false
+    note: { en: "Lactate is shuttled and burned: by other tumour cells, by other tissues, and in human lung tumours (Faubert et al. 2017; Hui et al. 2017)." }
+  - id: more-atp
+    label: { en: "Per glucose, fermentation usually yields more ATP than respiration" }
+    valid: false
+    note: { en: "The other way round: about 2 ATP per glucose from fermentation against roughly 30 from full oxidation. The usual explanation for the Warburg effect is speed and building blocks for new cells, not yield (Vander Heiden et al. 2009)." }
+  - id: no-competition
+    label: { en: "Immune cells in tumours rarely compete with cancer cells for glucose" }
+    valid: false
+    note: { en: "In mouse tumours, glucose consumption by cancer cells restricted T cells and dampened their function (Chang et al. 2015); which cells take up the most glucose per cell is still debated." }
+reveal:
+  en: "Tumours take up a lot of glucose and release lactate even when oxygen is available (the Warburg effect), but this is not a sign of broken mitochondria: most cancer cells still respire, and activated immune cells run the same programme. Lactate is not just waste either: it acidifies the tumour surroundings and can be burned as fuel, by tumours included. In spatial data, glycolysis and hypoxia scores therefore say as much about which cells are growing or activated as about oxygen."
+sources:
+  - kind: literature
+    label: "Warburg O (1956) On the origin of cancer cells. Science 123:309-314"
+    url: "https://doi.org/10.1126/science.123.3191.309"
+  - kind: literature
+    label: "Vander Heiden MG, Cantley LC, Thompson CB (2009) Understanding the Warburg effect: the metabolic requirements of cell proliferation. Science 324:1029-1033"
+    url: "https://doi.org/10.1126/science.1160809"
+  - kind: literature
+    label: "Weinberg F et al. (2010) Mitochondrial metabolism and ROS generation are essential for Kras-mediated tumorigenicity. PNAS 107:8788-8793"
+    url: "https://doi.org/10.1073/pnas.1003428107"
+  - kind: literature
+    label: "Chang CH et al. (2013) Posttranscriptional control of T cell effector function by aerobic glycolysis. Cell 153:1239-1251"
+    url: "https://doi.org/10.1016/j.cell.2013.05.016"
+  - kind: literature
+    label: "Gatenby RA, Gillies RJ (2004) Why do cancers have high aerobic glycolysis? Nat Rev Cancer 4:891-899"
+    url: "https://doi.org/10.1038/nrc1478"
+  - kind: literature
+    label: "Faubert B et al. (2017) Lactate metabolism in human lung tumors. Cell 171:358-371"
+    url: "https://doi.org/10.1016/j.cell.2017.09.019"
+  - kind: literature
+    label: "Hui S et al. (2017) Glucose feeds the TCA cycle via circulating lactate. Nature 551:115-118"
+    url: "https://doi.org/10.1038/nature24057"
+  - kind: literature
+    label: "Chang CH et al. (2015) Metabolic competition in the tumor microenvironment is a driver of cancer progression. Cell 162:1229-1241"
+    url: "https://doi.org/10.1016/j.cell.2015.08.016"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    Parked draft (lead, 2026-12-21). Reworked after the lead's review of idea 1: the "macrophages take up more glucose
+    per cell than cancer cells" answer is gone, because per-cell uptake was measured only in mouse tumours (Reinfeld et
+    al. 2021, Nature 593:282); hedging is balanced, with five valid answers ("many", "most", "also", "can", "can") and
+    five decoys ("mostly", "most", "usually", "usually", "rarely"). Open points: is "Most cancer cells keep working
+    mitochondria" too broad (oncocytomas and SDH/FH-deficient tumours are exceptions)? Is the decoy on immune
+    competition arguable, given that the competition data are from mice? DOIs checked on Crossref (2026-12-21).

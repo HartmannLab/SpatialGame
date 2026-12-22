@@ -80,7 +80,7 @@ candidates:
       fr: "Presque chaque spot ou cellule a quelques reads mitochondriaux. Le filtre porte sur une fraction anormalement élevée, pas sur leur présence."
       de: "Fast jeder Spot und jede Zelle hat einige mitochondriale Reads. Gefiltert wird nach einem ungewöhnlich hohen Anteil, nicht nach dem bloßen Vorhandensein."
   - id: fixed-cutoff
-    label: { en: "Drop cells below a universal count cut-off", fr: "Exclure les cellules sous un seuil universel de comptages", de: "Zellen unter einem universellen Count-Schwellenwert entfernen" }
+    label: { en: "Reuse one count cut-off across tissues and platforms", fr: "Réutiliser un même seuil de comptages pour différents tissus et plateformes", de: "Denselben Count-Schwellenwert für verschiedene Gewebe und Plattformen verwenden" }
     valid: false
     note:
       en: "Best practice is the opposite: thresholds are set per dataset (often in median absolute deviations), and spatially aware QC exists because regions differ in counts."
@@ -158,6 +158,8 @@ review:
 
     2026-12-18 (lead's review of v0.8.0, form cues): the two decoys with "every" are rephrased ("a non-zero mitochondrial fraction", "a universal count
     cut-off"), so absolute wording no longer marks them.
+    2026-12-22 (playtest): "a universal count cut-off" could be read as the ordinary minimum-count filter, which is a valid
+    answer; the decoy now says what is wrong with it ("reuse one cut-off across tissues and platforms").
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

@@ -1,0 +1,162 @@
+# Drafted by Claude (2026-12-21), the lead's pick among the Warburg/metabolic niche ideas (idea 5, with the kidney
+# tiles as the trap). Human Protein Atlas CA9 immunohistochemistry (CC BY 4.0), whole 1 mm cores downscaled to 400 px.
+# Originals in data/raw/hypoxia-tiles/ (gitignored). Needs review by a group member with histopathology experience.
+id: hypoxia-tiles
+mode: expert
+type: pick
+status: draft
+topics: [metabolism, cancer, histology]
+prompt:
+  en: "Tumour cores stained for CA9 (brown; blue = haematoxylin). Cells switch CA9 on through HIF, their low-oxygen alarm, and oxygen only diffuses a short way out of blood vessels. In which tiles are the brown cells short of oxygen?"
+  fr: "Carottes tumorales marquées pour CA9 (brun ; bleu = hématoxyline). Les cellules activent CA9 via HIF, leur alarme de manque d'oxygène, et l'oxygène ne diffuse pas loin hors des vaisseaux sanguins. Dans quelles images les cellules brunes manquent-elles d'oxygène ?"
+  de: "Tumorstanzen mit CA9-Färbung (braun; blau = Hämatoxylin). Zellen schalten CA9 über HIF ein, ihren Sauerstoffmangel-Alarm, und Sauerstoff diffundiert nur ein kurzes Stück aus den Blutgefäßen. In welchen Bildern fehlt den braunen Zellen Sauerstoff?"
+prompt_note:
+  en: "Each tile is one tumour core, about 1 mm across. (source: Human Protein Atlas)"
+  fr: "Chaque image est une carotte tumorale d'environ 1 mm de diamètre. (source : Human Protein Atlas)"
+  de: "Jedes Bild ist eine Tumorstanze von etwa 1 mm Durchmesser. (Quelle: Human Protein Atlas)"
+candidates:
+  # --- valid: CA9 marks hypoxic cells far from vessels ---
+  - id: hn-nests
+    image:
+      src: hypoxia-tiles/hn-nests.jpg
+      alt:
+        en: "Round tissue core: pale tumour nests in blue stroma; the centres of several nests are dark brown, their edges pale."
+        fr: "Carotte de tissu ronde : des nids tumoraux pâles dans un stroma bleu ; le centre de plusieurs nids est brun foncé, leurs bords pâles."
+        de: "Runde Gewebestanze: blasse Tumornester in blauem Stroma; die Mitte mehrerer Nester ist dunkelbraun, ihre Ränder sind blass."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000107159-CA9/cancer/head+and+neck+cancer"
+      modified: true
+    valid: true
+    tier: 1
+    note:
+      en: "Head and neck squamous cell carcinoma: CA9 fills the centres of the tumour nests, the cells farthest from the vessels in the stroma, while the nest edges stay negative (Beasley et al. 2001)."
+      fr: "Carcinome épidermoïde de la tête et du cou : CA9 remplit le centre des nids tumoraux, les cellules les plus éloignées des vaisseaux du stroma, tandis que les bords des nids restent négatifs (Beasley et al. 2001)."
+      de: "Plattenepithelkarzinom im Kopf-Hals-Bereich: CA9 füllt die Mitte der Tumornester, also die Zellen, die am weitesten von den Gefäßen im Stroma entfernt sind, während die Ränder der Nester negativ bleiben (Beasley et al. 2001)."
+  - id: glioma-bands
+    image:
+      src: hypoxia-tiles/glioma-bands.jpg
+      alt:
+        en: "Round tissue core of densely cellular tissue: broad brown bands cross it, separated by paler areas."
+        fr: "Carotte de tissu ronde, très cellulaire : de larges bandes brunes la traversent, séparées par des zones plus pâles."
+        de: "Runde, zellreiche Gewebestanze: breite braune Bänder ziehen hindurch, getrennt von blasseren Bereichen."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000107159-CA9/cancer/glioma"
+      modified: true
+    valid: true
+    tier: 2
+    note:
+      en: "Glioma: broad bands of CA9-positive tumour cells, the typical pattern of hypoxic cells around necrosis in high-grade glioma (Haapasalo et al. 2006)."
+      fr: "Gliome : de larges bandes de cellules tumorales CA9-positives, l'aspect typique des cellules hypoxiques autour de la nécrose dans les gliomes de haut grade (Haapasalo et al. 2006)."
+      de: "Gliom: breite Bänder CA9-positiver Tumorzellen, das typische Bild hypoxischer Zellen um Nekrosen in höhergradigen Gliomen (Haapasalo et al. 2006)."
+  - id: hn-nests-2
+    image:
+      src: hypoxia-tiles/hn-nests-2.jpg
+      alt:
+        en: "Round tissue core, partly cut off: tumour nests in blue stroma; a few nests are brown in their middle, most are pale."
+        fr: "Carotte de tissu ronde, en partie tronquée : des nids tumoraux dans un stroma bleu ; quelques nids sont bruns en leur milieu, la plupart sont pâles."
+        de: "Runde, teilweise angeschnittene Gewebestanze: Tumornester in blauem Stroma; einige Nester sind in der Mitte braun, die meisten blass."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000107159-CA9/cancer/head+and+neck+cancer"
+      modified: true
+    valid: true
+    tier: 2
+    note:
+      en: "Another head and neck squamous cell carcinoma: CA9 only in the middle of some nests. Hypoxia is patchy, so neighbouring nests can differ."
+      fr: "Un autre carcinome épidermoïde de la tête et du cou : CA9 seulement au milieu de quelques nids. L'hypoxie est hétérogène, et des nids voisins peuvent différer."
+      de: "Ein weiteres Plattenepithelkarzinom im Kopf-Hals-Bereich: CA9 nur in der Mitte einiger Nester. Hypoxie ist fleckig, benachbarte Nester können sich unterscheiden."
+  # --- decoys: clear-cell renal cell carcinoma, CA9 on without hypoxia (pseudohypoxia) ---
+  - id: kidney
+    image:
+      src: hypoxia-tiles/kidney.jpg
+      alt:
+        en: "Round tissue core: nests of tumour cells, nearly all outlined in brown, around a fine network of small vessels."
+        fr: "Carotte de tissu ronde : des nids de cellules tumorales presque toutes cernées de brun, autour d'un fin réseau de petits vaisseaux."
+        de: "Runde Gewebestanze: Nester von Tumorzellen, fast alle braun umrandet, um ein feines Netz kleiner Gefäße."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000107159-CA9/cancer/renal+cancer"
+      modified: true
+    valid: false
+    note:
+      en: "Clear-cell renal cell carcinoma: CA9 in almost every cell, right next to a dense capillary network. Loss of VHL keeps HIF on even with oxygen (pseudohypoxia), so here CA9 says nothing about oxygen (Wiesener et al. 2001)."
+      fr: "Carcinome rénal à cellules claires : CA9 dans presque toutes les cellules, juste à côté d'un réseau capillaire dense. La perte de VHL maintient HIF actif même en présence d'oxygène (pseudo-hypoxie) : ici, CA9 ne dit rien de l'oxygène (Wiesener et al. 2001)."
+      de: "Klarzelliges Nierenzellkarzinom: CA9 in fast jeder Zelle, direkt neben einem dichten Kapillarnetz. Der Verlust von VHL hält HIF auch mit Sauerstoff aktiv (Pseudohypoxie), deshalb sagt CA9 hier nichts über Sauerstoff aus (Wiesener et al. 2001)."
+  - id: kidney-2
+    image:
+      src: hypoxia-tiles/kidney-2.jpg
+      alt:
+        en: "Round tissue core, partly cut off: tumour cells brown almost everywhere, with thin pale vessels between them."
+        fr: "Carotte de tissu ronde, en partie tronquée : des cellules tumorales brunes presque partout, avec de fins vaisseaux pâles entre elles."
+        de: "Runde, teilweise angeschnittene Gewebestanze: Tumorzellen fast überall braun, mit dünnen blassen Gefäßen dazwischen."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000107159-CA9/cancer/renal+cancer"
+      modified: true
+    valid: false
+    note:
+      en: "Another clear-cell renal cell carcinoma: diffuse CA9 like this is typical of the tumour type and reflects VHL loss, not a lack of oxygen."
+      fr: "Un autre carcinome rénal à cellules claires : un marquage CA9 diffus comme celui-ci est typique de ce type de tumeur et reflète la perte de VHL, pas un manque d'oxygène."
+      de: "Ein weiteres klarzelliges Nierenzellkarzinom: Diffuses CA9 wie hier ist typisch für diesen Tumortyp und spiegelt den VHL-Verlust wider, nicht Sauerstoffmangel."
+  - id: kidney-3
+    image:
+      src: hypoxia-tiles/kidney-3.jpg
+      alt:
+        en: "Round tissue core: a uniform carpet of clear cells, each outlined in brown, crossed by thin pale vessels."
+        fr: "Carotte de tissu ronde : un tapis régulier de cellules claires, chacune cernée de brun, traversé de fins vaisseaux pâles."
+        de: "Runde Gewebestanze: ein gleichmäßiger Teppich heller Zellen, jede braun umrandet, durchzogen von dünnen blassen Gefäßen."
+      credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
+      license: CC-BY-4.0
+      source_url: "https://v26.proteinatlas.org/ENSG00000107159-CA9/cancer/renal+cancer"
+      modified: true
+    valid: false
+    note:
+      en: "Clear-cell renal cell carcinoma again: every clear cell has CA9 on its membrane, though none of them is far from a capillary."
+      fr: "Encore un carcinome rénal à cellules claires : chaque cellule claire porte CA9 sur sa membrane, alors qu'aucune n'est loin d'un capillaire."
+      de: "Wieder ein klarzelliges Nierenzellkarzinom: Jede helle Zelle trägt CA9 auf ihrer Membran, obwohl keine weit von einer Kapillare entfernt ist."
+reveal:
+  en: "CA9 is a HIF target, so in most tumours it marks hypoxia: cells far from perfused vessels, in the centres of tumour nests and around necrosis, in a patchy pattern with a sharp edge. But HIF can be on without hypoxia. In clear-cell renal cell carcinoma, loss of VHL stabilises HIF in every cell (pseudohypoxia), so CA9 is diffuse, right next to capillaries. Before reading a hypoxia stain or a hypoxia gene score in spatial data as low oxygen, check where the signal sits relative to vessels, and in which tissue. Images: Human Protein Atlas v26, CC BY 4.0, downscaled."
+  fr: "CA9 est une cible de HIF : dans la plupart des tumeurs, il marque donc l'hypoxie, c'est-à-dire les cellules loin des vaisseaux perfusés, au centre des nids tumoraux et autour de la nécrose, en plages hétérogènes aux bords nets. Mais HIF peut être actif sans hypoxie. Dans le carcinome rénal à cellules claires, la perte de VHL stabilise HIF dans toutes les cellules (pseudo-hypoxie) : CA9 y est diffus, juste à côté des capillaires. Avant de lire un marquage d'hypoxie ou un score de gènes d'hypoxie dans des données spatiales comme un manque d'oxygène, regarde où se trouve le signal par rapport aux vaisseaux, et dans quel tissu. Images : Human Protein Atlas v26, CC BY 4.0, réduites."
+  de: "CA9 ist ein HIF-Zielgen und markiert deshalb in den meisten Tumoren Hypoxie: Zellen fern von durchbluteten Gefäßen, in der Mitte von Tumornestern und um Nekrosen, fleckig und scharf begrenzt. HIF kann aber auch ohne Hypoxie aktiv sein. Im klarzelligen Nierenzellkarzinom stabilisiert der Verlust von VHL HIF in jeder Zelle (Pseudohypoxie), daher ist CA9 dort diffus, direkt neben den Kapillaren. Bevor man eine Hypoxiefärbung oder einen Hypoxie-Genscore in räumlichen Daten als Sauerstoffmangel liest, sollte man prüfen, wo das Signal relativ zu den Gefäßen liegt und in welchem Gewebe. Bilder: Human Protein Atlas v26, CC BY 4.0, verkleinert."
+sources:
+  - kind: website
+    label: "Human Protein Atlas, licence and citation guidelines (CC BY 4.0; image credit: Human Protein Atlas)"
+    url: "https://www.proteinatlas.org/about/licence"
+  - kind: literature
+    label: "Uhlén M et al. (2015) Tissue-based map of the human proteome. Science 347:1260419"
+    url: "https://doi.org/10.1126/science.1260419"
+  - kind: database
+    label: "Human Protein Atlas v26: CA9 (ENSG00000107159), cancer tissue, antibody HPA017107 (folder 17107)"
+    url: "https://v26.proteinatlas.org/ENSG00000107159-CA9/cancer"
+    note: "Originals (3000 x 3000 px) from images.proteinatlas.org/17107/: 39740_A_2_2 (hn-nests), 39740_A_2_1 (hn-nests-2), 39740_A_5_7 (glioma-bands), 39741_A_8_6 (kidney), 39741_A_8_5 (kidney-2), 39741_A_7_7 (kidney-3). Each tile: 6% trimmed from every side, downscaled to 400 px JPEG at quality 72."
+  - kind: literature
+    label: "Wykoff CC et al. (2000) Hypoxia-inducible expression of tumor-associated carbonic anhydrases. Cancer Res 60:7075-7083 (CA9 induced by hypoxia via HIF; constitutive in VHL-defective renal carcinoma cells)"
+    url: "https://pubmed.ncbi.nlm.nih.gov/11156414/"
+  - kind: literature
+    label: "Beasley NJ et al. (2001) Carbonic anhydrase IX, an endogenous hypoxia marker, expression in head and neck squamous cell carcinoma and its relationship to hypoxia, necrosis, and microvessel density. Cancer Res 61:5262-5267"
+    url: "https://pubmed.ncbi.nlm.nih.gov/11431368/"
+  - kind: literature
+    label: "Haapasalo JA et al. (2006) Expression of carbonic anhydrase IX in astrocytic tumors predicts poor prognosis. Clin Cancer Res 12:473-477"
+    url: "https://doi.org/10.1158/1078-0432.CCR-05-0848"
+  - kind: literature
+    label: "Wiesener MS et al. (2001) Constitutive activation of hypoxia-inducible genes related to overexpression of hypoxia-inducible factor-1alpha in clear cell renal carcinomas. Cancer Res 61:5215-5222"
+    url: "https://pubmed.ncbi.nlm.nih.gov/11431362/"
+review:
+  drafted_by: "Claude (draft)"
+  reviewed_by: []
+  notes: >-
+    Idea 5 of the 2026-12-20 Warburg/metabolic niche suggestions; the lead chose the version with the clear-cell kidney
+    tiles as the trap (brown everywhere, but not short of oxygen). Normal stomach and gallbladder (CA9 in the lining)
+    were dropped as decoys at the lead's request: no source shows their CA9 is free of physiological hypoxia, and gut
+    lining can be physiologically hypoxic. A second glioma core with small patches was dropped as too uncertain.
+    To check by a pathologist: (1) that the glioma bands surround necrosis (the core shows pale areas between bands,
+    not clearly necrotic at 400 px); (2) that the three renal cores are clear-cell carcinomas (HPA does not give the
+    subtype on the image; the morphology and diffuse membranous CA9 suggest it). Surface cue, intended: valid tiles
+    have patchy brown away from the stroma, the decoys diffuse brown next to vessels; reading that pattern is the
+    point of the round. Sources: Cancer Research papers checked on PubMed (titles, volumes, pages), Haapasalo on
+    Crossref.
+translations:
+  fr: { status: draft, translated_by: Claude }
+  de: { status: draft, translated_by: Claude }

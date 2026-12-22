@@ -1,3 +1,5 @@
+# PARKED 2026-12-20 (lead's review): not loaded. It relies on knowing many liver-specific genes and leaves little room for
+# informed guesses by people who work on other tissues. Bring it back only with a better phrasing.
 # Drafted by Claude (2026-12-05) for round 8 (Expert plan row #17).
 # Only zonation markers replicated across classic histochemistry, mouse single-cell/spatial and human studies.
 # Needs review by a group member before it ships.
@@ -150,6 +152,7 @@ review:
     mouse by Halpern 2017 and in human by MacParland 2018 (periportal cluster with HAL, PCK1, CPS1),
     Paris & Henderson 2022 (HAL, CPS1, HMGCS1) and Brosch 2018 (HAL and GLS2 periportal, from human
     microdissection); source labels now say so. No new citations.
+    2026-12-20: parked by the lead (see the header). Also, "(for CYP3A4, human)" in the prompt gave that answer away.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

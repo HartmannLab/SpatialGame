@@ -12,7 +12,8 @@ prompt:
 answer: 47000
 full_range: [40000, 60000]
 unit: { en: "cells", fr: "cellules", de: "Zellen" }
-tolerance: 2
+tolerance: 1.5
+dimensions: 2
 explain:
   en: "Careful counts on skin from the arm, back and thigh find about 45,000 to 49,000 living cells per square millimetre of skin surface, in a top layer only about a twentieth of a millimetre thick."
   fr: "Des comptages minutieux sur de la peau du bras, du dos et de la cuisse trouvent environ 45 000 à 49 000 cellules vivantes par millimètre carré de surface de peau, dans une couche d’à peine un vingtième de millimètre d’épaisseur."
@@ -60,6 +61,7 @@ review:
     2026-12-18 (lead's review of v0.8.0): Lumma's segmentation line went: the 47,000 cells are a stack through the whole
     layer, so a section would show only a fraction of them, which made the link confusing. She now says the cells move
     up from the bottom and flatten into the surface flakes (OpenStax A&P 5.1, added as a source).
+    2026-12-21 (scoring per length, lead's request): dimensions: 2 (cells under an area of skin), per-length tolerance 1.5 (effective 3, was 2).
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

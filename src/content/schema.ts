@@ -188,6 +188,12 @@ export const EstimateRound = z.object({
   unit: Text.optional(),
   /** How many powers of ten off a guess can be before it scores nothing: with 2, 10× off scores half and 100× off nothing. */
   tolerance: z.number().positive().max(4).default(2),
+  /**
+   * How many lengths multiply into the quantity: 1 for a length, a time or a ratio of lengths (a zoom factor), 2 for a
+   * count per area, 3 for a count per volume. Misjudging a length by 10× puts a per-area guess 100× off, so the
+   * tolerance is multiplied by this: errors are judged per length (2026-12-21).
+   */
+  dimensions: z.number().int().min(1).max(3).default(1),
   /** One or two sentences on where the answer comes from, shown with it. */
   explain: Text,
 });

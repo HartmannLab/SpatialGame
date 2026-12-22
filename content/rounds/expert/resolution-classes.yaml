@@ -70,7 +70,7 @@ candidates:
     note:
       en: "Positions along one axis only, and each slice of the tissue is sequenced in bulk: thousands of cells per measurement."
       fr: "Des positions le long d'un seul axe, et chaque coupe de tissu est séquencée en bulk : des milliers de cellules par mesure."
-      de: "Positionen nur entlang einer Achse, und jede Gewebescheibe wird als Bulk sequenziert: Tausende Zellen pro Messung."
+      de: "Positionen nur entlang einer Achse, und jeder Gewebeschnitt wird als Bulk sequenziert: Tausende Zellen pro Messung."
   - id: scrnaseq
     label: { en: "Dissociated single-cell RNA-seq", fr: "RNA-seq single-cell sur tissu dissocié", de: "Single-Cell-RNA-seq nach Dissoziation" }
     valid: false

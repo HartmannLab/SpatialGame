@@ -2,7 +2,7 @@
 // Multi mode: name as many as you can before time runs out; distinct answers add up towards par.
 import type { NameRoundT, TierT } from "../content/schema";
 import { looksLikeList, matchAnswer } from "../game/match";
-import { multiAnswerPoints, multiPointsSoFar, nameAnswerPoints, scoreName, scoreNameMulti } from "../game/scoring";
+import { MULTI_ROUND_POINTS, multiAnswerPoints, multiPointsSoFar, nameAnswerPoints, scoreName, scoreNameMulti } from "../game/scoring";
 import { answerName, lt, t } from "../i18n";
 import { h } from "../ui/dom";
 import { moodFor, replay, type RoundOutcome } from "./common";
@@ -83,7 +83,7 @@ export function playName(round: NameRoundT, mount: HTMLElement): Promise<RoundOu
     };
 
     const tick = () => {
-      if (done) return;
+      if (done || !fill.isConnected) return; // finished, or the player left the round
       const left = total - (performance.now() - start);
       fill.style.width = `${Math.max(0, left / total) * 100}%`;
       fill.classList.toggle("hurry", left < 5000);
@@ -114,9 +114,11 @@ export function playName(round: NameRoundT, mount: HTMLElement): Promise<RoundOu
       }
       if (found.includes(m.index)) return reject(t("name.already"));
       found.push(m.index);
+      const maxed = points >= MULTI_ROUND_POINTS;
       points = multiPointsSoFar(round, found);
       // The answer's note teaches something (or explains how it was credited), so show it with the points.
-      feedback.textContent = a.note ? `${msg} · ${lt(a.note)}` : msg;
+      const said = maxed ? t("name.maxed", { answer: answerName(a), tier: t(`tier.${a.tier}`), points }) : msg;
+      feedback.textContent = a.note ? `${said} · ${lt(a.note)}` : said;
       const chip = h("span", { class: `chip tier-${a.tier}` }, answerName(a));
       chips.prepend(chip);
       replay(chip, "pop");
