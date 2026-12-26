@@ -78,6 +78,7 @@
   "credits.implemented": "Umgesetzt mit",
   "credits.characters": "Lumma und Noly sind erfundene Außerirdische: verspielte Anspielungen auf das Fachgebiet, keine Porträts echter Menschen. Eine Billigung durch reale Personen ist damit nicht verbunden.",
   "credits.licence": "Code und eigene Inhalte: AGPL-3.0-or-later oder eine kommerzielle Lizenz. Bilder behalten ihre eigenen Lizenzen.",
+  "credits.privacy": "Datenschutz: Die Website zählt, wie oft sie geöffnet wird, als eine einzige Gesamtzahl bei GitHub, wo das Spiel gehostet wird. Deine Antworten, Ergebnisse und Briefmarken bleiben auf diesem Gerät.",
   "images.credit": "Bilder",
   "version": "v{version}",
   "footer.reviewer": "Prüfmodus · {count} Beobachtungen, {reviewed} geprüft",

@@ -77,6 +77,7 @@ export function showCredits(back: () => void): void {
       section(t("credits.implemented"), [credits.implemented_with]),
       h("p", { class: "muted" }, t("credits.characters")),
       h("p", { class: "muted" }, t("credits.licence")),
+      h("p", { class: "muted" }, t("credits.privacy")),
       credits.copyright ? h("p", { class: "muted" }, credits.copyright) : null,
     ),
     h("button", { class: "btn big secondary", type: "button", onclick: back }, t("summary.home")),

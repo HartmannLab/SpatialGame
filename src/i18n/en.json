@@ -78,6 +78,7 @@
   "credits.implemented": "Implemented with",
   "credits.characters": "Lumma and Noly are fictional aliens: playful nods to the field, not portraits of real people, and no endorsement is implied.",
   "credits.licence": "Code and original content: AGPL-3.0-or-later, or a commercial licence. Images keep their own licences.",
+  "credits.privacy": "Privacy: the website counts how often it is opened, as one total kept by GitHub, which hosts the game. Your answers, results and stamps stay on this device.",
   "images.credit": "Images",
   "version": "v{version}",
   "footer.reviewer": "Reviewer mode · {count} rounds, {reviewed} reviewed",

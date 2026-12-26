@@ -65,6 +65,8 @@ npm run android:apk    # debug APK (needs JDK 21 + Android SDK; CI does it: .git
 
 These are all in `docs/decisions.md`.
 - Static, with no backend and no third-party services or CDNs at runtime. Zero running cost. The build must keep working as a single HTML file opened from disk.
+  - One exception: the website's open counter (`src/opens.ts`), a GitHub download count without cookies or data about the player. Never delete or replace `opened.txt` on the v0.11.0 release: that resets the count.
+  - Before v1 this rule will change, so that players who agree can send feedback and results (lead, 2026-12-26). Until that is designed and logged, add no other service.
 - No collection of player answers or personal data. Rarity comes from offline priors (tiers).
 - Mobile-first.
 - All player-facing text goes in i18n files or `{ en, fr, de }` content maps, never hard-coded.

@@ -394,3 +394,14 @@ The Education Daily played to the end and the Expert Daily to round 5; all 78 ro
 - **Facts corrected on the way:** the Huntington group was founded in the year Woody Guthrie died, not after his death; PIGB is in ClinGen, but only as "Moderate"; white matter gives few UMIs because it holds few neurons, not few cells; the notes on the head-and-neck tiles of `hypoxia-tiles` and the fat tile of `invasion-tiles` now say what the pictures show.
 - **`guess-tissue-small-intestine`:** tile si-a is a new crop of the same core, because the old one missed the villi and looked like colon.
 - **German tiers** are "häufig / weniger häufig / selten!": "seltener" sounded rarer than "selten".
+
+## 2026-12-26: Open counter, and outside services from v1 on
+
+- **The website counts how often it is opened** (lead: "let's try the simple open counter"). The game fetches a tiny file, `opened.txt`, attached to the v0.11.0 release, and GitHub counts its downloads. No cookies, nothing stored on the device, no referrer. The app, files opened from disk, local servers and the review page don't count. The credits screen says so.
+  - It counts opens, not people or finished sessions. In our tests GitHub updated the number after about ten minutes and counted fetches made at the same moment from one network as one, even from different devices. A group opening the game together on one Wi-Fi is therefore undercounted.
+  - It relies on a side effect of GitHub's download counts, so it may stop working one day; the game doesn't depend on it.
+- **"No outside services while the game runs" will change before v1** (lead), to collect feedback and results from players who agree. How, where the data goes and what players are told is still to be designed. This supersedes the 2026-12-04 decisions "Rarity from priors only" and "Zero running cost, no external servers" only once that is settled.
+- **README:** badges for the APK downloads and the "Web games" (opens). The opener now says that this is real science played as a game, instead of introducing Lumma and Noly, and promises "no tracking of personal information" (lead).
+- **Where results could be kept:** the institute can host a server if one is needed. Results kept on GitHub (for example a scoreboard) will be looked at as a temporary or additional option.
+- **Target date: Girls' Day, Thursday 22 April 2027** (lead): one in-person session with the game, within a day-long programme organised by a partner.
+- **No version bump** (lead): players see one new line in the credits and nothing else, so the website is updated under 0.11.0 and no new APK is built.

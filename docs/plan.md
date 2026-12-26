@@ -12,7 +12,7 @@ A cute browser game about spatial omics, played on your phone.
 ## Hard constraints
 
 These are settled; see `decisions.md`.
-- Static, with no backend and no third-party services. Zero running cost.
+- Static, with no backend and no third-party services. Zero running cost. One exception so far: the website's open counter. Before v1, players who agree will be able to send feedback and results (see `decisions.md`, 2026-12-26).
 - The build is one HTML file that works from disk or any static host. Later it may become an installable web app or an APK.
 - No collection of player answers. Rarity comes from offline tiers.
 - Mobile-first, reached by QR code. English, French and German, with all text in per-language data.
@@ -107,6 +107,10 @@ The data tool `tools/hpa_mito_round.py` (uv) regenerates the HPA mitochondrial-p
    - QR poster
    - optional PWA or APK wrapper
 5. **Later:** more round types, more languages, a teacher page.
+
+## Milestone: Girls' Day, 22 April 2027
+
+The lab will run one session with the game, in person, as part of a day-long programme organised by a partner (lead, 2026-12-26). Girls' Day is for school years 5 and up, so what counts most is Education mode in German: reviewed rounds, reviewed German texts, and a build that also works without a network connection.
 
 ## Next steps (proposal, 2026-12-04)
 

@@ -1,12 +1,16 @@
 # Spatial Visitors
 
-**A cute browser game about spatial omics.** Two alien visitors, Lumma and Noly, want to write home about Earthlings. Help them zoom in, from planet Earth down to DNA.
+**Real science, played as a game.** Find the cancer in a real tissue slice, work out which tumours let immune cells in, and zoom from planet Earth down to DNA. The images and maps come from real human tissue and cells, and every question shows its sources.
+
+It is about *spatial omics*: the research that maps which genes and proteins are at work in our bodies, right where the cells live.
+
+[![APK downloads](https://img.shields.io/github/downloads/HartmannLab/SpatialGame/spatial-visitors.apk?label=APK%20downloads&color=8fd3a8)](https://github.com/HartmannLab/SpatialGame/releases) [![Web games](https://img.shields.io/github/downloads/HartmannLab/SpatialGame/v0.11.0/opened.txt?label=Web%20games&color=f7d56e)](https://hartmannlab.github.io/SpatialGame/)
 
 ### ▶ [Play now in your browser](https://hartmannlab.github.io/SpatialGame/)
 
 ### 📱 [Download the Android app (APK)](https://github.com/HartmannLab/SpatialGame/releases/latest/download/spatial-visitors.apk)
 
-Free, no account, no tracking. In English, French and German.
+Free, no account, no ads, no tracking of personal information. In English, French and German.
 
 <img src="docs/img/play-qr.png" width="120" alt="QR code of the game's web address" align="right">
 
@@ -44,6 +48,7 @@ npm run build      # writes dist/index.html
 
 - **One file, no server:** `dist/index.html` holds the whole game. Open it from disk, send it around, play offline. The "Web build" workflow keeps it as the `spatial-visitors-html` artifact.
 - **Releases:** every push to `main` updates the website; every version tag (`v0.X.Y`) builds the APK and attaches it to a [release](https://github.com/HartmannLab/SpatialGame/releases). Locally, `npm run android:apk` does the same if JDK 21 and the Android SDK are installed.
+- **Counts:** both badges are GitHub download counts. The website fetches a tiny file (`opened.txt`, on the v0.11.0 release) each time it is opened, without cookies or any data about the player (`src/opens.ts`). "Web games" is therefore roughly the number of times the website was opened (GitHub counts quick repeats once).
 - **Rounds** are YAML files in `content/rounds/`; their format is `src/content/schema.ts`.
 - **Planning:** [docs/plan.md](docs/plan.md) and [docs/decisions.md](docs/decisions.md).
 - **The figure above** is drawn by `src/dev/overview.ts`. To update it, edit the texts there, run `npm run dev`, open `/overview.html` at 1600×900 and save a 2× screenshot (browser dev tools, device scale factor 2) as `docs/img/overview.png`.
