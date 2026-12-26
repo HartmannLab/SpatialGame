@@ -294,7 +294,7 @@ Append-only. Each entry gives a date, the decision, and why. If a decision chang
 - **body-hierarchy:** every decoy started with "A"/"An" and was vaguer than the organ names, so decoys were easy to spot by form. Labels now share one form (bare names), "A gene" became "DNA", and the English "Thymus" became "Thymus gland" so that two-word labels aren't all decoys. Spleen and nerve cell removed for the cap. New guideline: options must not differ in form between valid answers and decoys.
 - **why-location-matters:** the hypoxia option is removed. It was ambiguous at best, since hypoxia has more direct readouts than the distance to a vessel. The second fun decoy (tumour dreams) went for the cap.
 - **Lymph nodes** are no longer called small (too-small-to-see, lymph-node-zones): the point is that they are bigger than people think, up to about 2.5 cm.
-- **Future ideas** (timed rounds everywhere, an event edition with a shared leaderboard, a question platform comparing formulations with player feedback) are tracked in `plan.md`, not implemented. The leaderboard and the platform would reopen the hard constraints on backends and player data.
+- **Future ideas** for the game (such as timed rounds everywhere) are tracked in `plan.md`, not implemented.
 - **Version:** 0.7.1 (content and a content rule; the game mechanics don't change).
 
 ## 2026-12-13: Round 12: new rounds and "Guess the number" (v0.8.0)
@@ -305,7 +305,7 @@ Append-only. Each entry gives a date, the decision, and why. If a decision chang
 - **Sixteen more draft rounds from the lead's picks** (`round-ideas.md`), each with its own review notes:
   - **Education:** `invasion-spot` (A1; the only openly licensed image found shows an encapsulated papillary carcinoma inside a swollen duct next to invasive carcinoma, so the text says "in situ" without naming DCIS); `guess-tissue-lung` and `guess-tissue-small-intestine` (B1; four tissue types each, Human Protein Atlas cores, one stain per round); `computers-and-ai` (D1, rephrased: concrete jobs, lab steps as decoys); `patient-to-map` (H2; decoys are scientific-sounding steps that don't belong, such as RNA splicing and sample demultiplexing); `image-fixes` (E1; CC0 Cell Painting images from the Image Data Resource).
   - **Expert:** `invasion-tiles` (A2; one entity, invasive carcinoma, against in situ and benign look-alikes); `tissue-lineup` (B2; 10 tiles from 8 organs, digestive tract or not); `transform-intensities` (C1, without the "normally distributed" decoy), `transform-counts` (C2), `annotation-double-positive` (C4, the symptom gives no location hint), `annotation-one-fov` (C5), `annotation-missing-type` (C6, without the "continuum" answer); `multiomics-2026` (F2, dated prompt: decoys only need to be unpublished as of December 2026, the lead's exception); `image-filters` (G1, closed by scikit-image's filters module and Fiji's Filters menu); `serial-sections-3d` (H4, including "2.5D").
-- **Images with gradients:** no public image showed a clear illumination gradient, so the lead will share lab images (tracked in `plan.md`, future ideas).
+- **Images with gradients:** no public image showed a clear illumination gradient, so the lead will share lab images (tracked in `plan.md`, ideas for the game).
 - **Version:** 0.8.0 (new round type and session rule).
 
 ## 2026-12-18: Round 13: feedback on v0.8.0 (v0.8.1)
