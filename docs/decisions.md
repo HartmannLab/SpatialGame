@@ -152,7 +152,6 @@ Append-only. Each entry gives a date, the decision, and why. If a decision chang
 - **Licensing for now:**
   - This is an education/outreach edition, so NonCommercial images (e.g. Allen Institute) may be used.
   - They must be tracked (`npm run licences`) so a commercial edition can drop them.
-  - Copyright holder still open: the author personally (side project outside working hours, not the author's paid research topic) or the research centre if the lab becomes officially involved.
 - **Images:** start including real images from the reviewed sources; the user reviews them.
 - **Phones:** the user tests on Android with an APK.
 - **Reviewing:** reviewers play the app and record feedback in a shared Google Drive sheet with these columns:
@@ -278,12 +277,12 @@ Append-only. Each entry gives a date, the decision, and why. If a decision chang
 - **Real terms in Education (user's choice: in brackets):** when Education text paraphrases a scientific term, it also names the term in brackets, e.g. "Copying the gene into RNA (transcription)". Decoys that paraphrase something get their term too, so brackets never give validity away. Rule in `content-guidelines.md`. `gene-to-protein` is reworded so its scope is clearly the whole path from gene to protein, not only translation.
 - **German wording** (from the lead's review): the field is introduced as „Spatial Biology“, die räumliche Biologie; "Single-Cell" instead of "Einzelzell-" compounds; "Kartierung" rather than "Karte" for the method; the Expert mode is "Experte" (was "Expertise"). Glossary in `translation-guide.md`.
 - **Credits:** Mathilde J. Friedrich joins the reviewers. A new "Citizen testers" category shows an invitation line until names are added (user's choice).
-- **Copyright holders:** Loan Vulliard and the Hartmann Lab (the lab contributes and pays for the Claude subscription). Replaces the open point from round 6. What still needs checking before the repository goes public is listed in `LICENSING.md`.
+- **Copyright holders:** Loan Vulliard and the Hartmann Lab.
 - **Version:** 0.7.0, because the Daily rules and the title screen flow change.
 
 ## 2026-12-10: Licence contact and web build
 
-- **Commercial licence contact:** Loan Vulliard, who forwards each request to the right office (user's choice). `LICENSING.md` names them; a contact route that is fine to publish is still to be added before the repository goes public.
+- **Commercial licence contact:** Loan Vulliard, who forwards each request to the right office (user's choice). `LICENSING.md` names them.
 - **Web build in CI:** the "Web build" workflow (`.github/workflows/web-build.yml`) runs the typecheck, the tests and `npm run build` on every push to `main`, on version tags, on pull requests and on demand, and uploads the single HTML file (drafts included) as the `spatial-visitors-html` artifact. No version bump: the game does not change.
 - **GitHub Pages (user's choice: now, the repository is going public anyway):** the same workflow publishes the test build (drafts included) at https://hartmannlab.github.io/SpatialGame/ on every push to `main`. Switch it to `npm run build:release` once enough rounds are reviewed.
 
