@@ -15,9 +15,9 @@ prompt:
   fr: "Sélectionne les trois vaisseaux sanguins."
   de: "Tippe auf die drei Blutgefäße."
 hint:
-  en: "Blood vessels are tubes: here they look like round openings packed with red blood cells."
-  fr: "Les vaisseaux sanguins sont des tubes : ici, ils ressemblent à des ouvertures rondes remplies de globules rouges."
-  de: "Blutgefäße sind Röhren: Hier sehen sie aus wie runde Öffnungen voller roter Blutkörperchen."
+  en: "Blood vessels are tubes. Cut across, they look like openings, here filled with bright red blood cells."
+  fr: "Les vaisseaux sanguins sont des tubes. Coupés en travers, ils ressemblent à des ouvertures, ici remplies de rouge vif : des globules rouges."
+  de: "Blutgefäße sind Röhren. Quer geschnitten sehen sie aus wie Öffnungen, hier gefüllt mit leuchtend roten Blutkörperchen."
 image:
   src: blood-vessels-he/umbilical-cord-uthman.jpg
   alt:
@@ -62,7 +62,7 @@ reveal:
   - speaker: lumma
     text:
       en: "An umbilical cord has three blood vessels: one wide vein brings oxygen and food to the baby, and two muscular arteries carry used blood and waste back to the placenta."
-      fr: "Un cordon ombilical a trois vaisseaux sanguins : une large veine apporte l'oxygène et la nourriture au bébé, et deux artères musclées ramènent le sang usé et les déchets vers le placenta."
+      fr: "Un cordon ombilical a trois vaisseaux sanguins : une large veine apporte l'oxygène et la nourriture au bébé, et deux artères aux parois musclées ramènent le sang pauvre en oxygène et les déchets vers le placenta."
       de: "Eine Nabelschnur hat drei Blutgefäße: Eine weite Vene bringt dem Baby Sauerstoff und Nahrung, und zwei muskulöse Arterien bringen verbrauchtes Blut und Abfallstoffe zurück zur Plazenta."
   - speaker: noly
     text:

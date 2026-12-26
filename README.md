@@ -10,7 +10,7 @@ Free, no account, no tracking. In English, French and German.
 
 <img src="docs/img/play-qr.png" width="120" alt="QR code of the game's web address" align="right">
 
-![The title screen, a round that asks which tumours let T cells in, and the end screen, a postcard from the place the score reached](docs/img/screens.png)
+![The title screen, a round that asks in which tumours T cells mix with the cancer cells, and the end screen, a postcard from the place the score reached](docs/img/screens.png)
 
 - **Education** is for anyone curious about how bodies work, up close.
 - **Expert** is for people who know their Visium from their Xenium.

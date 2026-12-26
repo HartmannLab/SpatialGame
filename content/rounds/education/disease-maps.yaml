@@ -11,7 +11,7 @@ context:
   de: "Um eine Krankheit zu erforschen, kartiert man einen Schnitt des Organs, das sie vor allem angreift."
 prompt:
   en: "Which disease and organ pairs are right?"
-  fr: "Quelles paires maladie et organe sont correctes ?"
+  fr: "Dans quelles paires la maladie et l'organe vont-ils ensemble ?"
   de: "Welche Paare aus Krankheit und Organ stimmen?"
 candidates:
   - id: alzheimers-brain
@@ -52,8 +52,8 @@ candidates:
     tier: 2
     note:
       en: "It inflames the digestive tract, most often the small intestine and the beginning of the large intestine."
-      fr: "Elle enflamme le tube digestif, le plus souvent l'intestin grêle et le début du gros intestin."
-      de: "Er entzündet den Verdauungstrakt, meist den Dünndarm und den Anfang des Dickdarms."
+      fr: "Elle provoque une inflammation du tube digestif, le plus souvent de l'intestin grêle et du début du gros intestin."
+      de: "Dabei entzündet sich der Verdauungstrakt, meist der Dünndarm und der Anfang des Dickdarms."
   - id: ms-brain-spine
     label: { en: "Multiple sclerosis: brain and spinal cord", fr: "Sclérose en plaques : cerveau et moelle épinière", de: "Multiple Sklerose: Gehirn und Rückenmark" }
     valid: true
@@ -73,7 +73,7 @@ candidates:
     label: { en: "Pneumonia: kidneys", fr: "Pneumonie : reins", de: "Pneumonie: Nieren" }
     valid: false
     note:
-      en: "Pneumonia is an infection of the lungs. The kidneys filter your blood instead."
+      en: "Pneumonia is an infection of the lungs. The kidneys have another job: they filter your blood."
       fr: "La pneumonie est une infection des poumons. Les reins, eux, filtrent ton sang."
       de: "Eine Pneumonie ist eine Lungenentzündung, also eine Infektion der Lunge. Die Nieren filtern dagegen dein Blut."
   - id: meningitis-stomach
@@ -81,8 +81,8 @@ candidates:
     valid: false
     note:
       en: "Meningitis inflames the thin layers (meninges) that wrap the brain and spinal cord. The stomach isn't involved."
-      fr: "La méningite enflamme les fines couches (les méninges) qui enveloppent le cerveau et la moelle épinière. L'estomac n'a rien à voir là-dedans."
-      de: "Eine Meningitis entzündet die dünnen Häute (Meningen), die Gehirn und Rückenmark umhüllen. Der Magen ist nicht beteiligt."
+      fr: "La méningite est une inflammation des fines couches (les méninges) qui enveloppent le cerveau et la moelle épinière. L'estomac n'a rien à voir là-dedans."
+      de: "Bei einer Meningitis entzünden sich die dünnen Häute (Meningen), die Gehirn und Rückenmark umhüllen. Der Magen ist nicht beteiligt."
   - id: osteoporosis-blood
     label: { en: "Osteoporosis: blood", fr: "Ostéoporose : sang", de: "Osteoporose: Blut" }
     valid: false
@@ -94,8 +94,8 @@ reveal:
   - speaker: lumma
     text:
       en: "The organ in each right pair has been mapped cell by cell with spatial omics, to see which cells change in the disease, and where."
-      fr: "L'organe de chaque bonne paire a été cartographié cellule par cellule grâce à l'omique spatiale, pour voir quelles cellules changent avec la maladie, et où."
-      de: "Das Organ jedes richtigen Paars wurde mit „Spatial Omics“ (räumlicher Omik) Zelle für Zelle kartiert, um zu sehen, welche Zellen sich bei der Krankheit verändern, und wo."
+      fr: "Dans chaque bonne paire, l'organe a été cartographié cellule par cellule grâce à l'omique spatiale, pour voir quelles cellules changent avec la maladie, et où."
+      de: "Bei jedem richtigen Paar wurde das Organ mit „Spatial Omics“ (räumlicher Omik) Zelle für Zelle kartiert, um zu sehen, welche Zellen sich bei der Krankheit verändern, und wo."
   - speaker: noly
     text:
       en: "Earthlings are so robust, yet so many things can go wrong! Knowing where a disease does its damage helps researchers look for new ways to treat it."

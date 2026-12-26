@@ -28,8 +28,8 @@ candidates:
     tier: 1
     note:
       en: "Tiny machines (ribosomes) read the RNA copy three letters at a time (codons) and join the matching building blocks (amino acids) into a long chain: a protein."
-      fr: "De minuscules machines (les ribosomes) lisent la copie d'ARN trois lettres à la fois (les codons) et assemblent les briques correspondantes (les acides aminés) en une longue chaîne : une protéine."
-      de: "Winzige Maschinen (Ribosomen) lesen die RNA-Kopie in Dreierschritten (Codons) und verbinden die passenden Bausteine (Aminosäuren) zu einer langen Kette: einem Protein."
+      fr: "De minuscules machines (les ribosomes) lisent la copie d'ARN par groupes de trois lettres (les codons) et assemblent les briques correspondantes (les acides aminés) en une longue chaîne : une protéine."
+      de: "Winzige Maschinen (Ribosomen) lesen die RNA-Kopie in Dreiergruppen (Codons) und verbinden die passenden Bausteine (Aminosäuren) zu einer langen Kette: einem Protein."
   - id: leave-nucleus
     label: { en: "Sending the RNA copy out of the nucleus (mRNA export)", fr: "Envoyer la copie d'ARN hors du noyau (export de l'ARNm)", de: "Die RNA-Kopie aus dem Zellkern schicken (mRNA-Export)" }
     valid: true
@@ -39,28 +39,28 @@ candidates:
       fr: "Cette copie, l'ARN messager (ARNm), sort du noyau par de minuscules pores (les pores nucléaires) et voyage jusqu'à l'endroit où les protéines sont fabriquées."
       de: "Diese Kopie, die Boten-RNA (mRNA), verlässt den Zellkern durch winzige Poren (Kernporen) und reist dorthin, wo Proteine gebaut werden."
   - id: folding
-    label: { en: "Folding the chain into its working shape", fr: "Replier la chaîne dans sa forme active", de: "Die Kette in ihre funktionierende Form falten" }
+    label: { en: "Folding the chain into its working shape", fr: "Replier la chaîne pour lui donner sa forme active", de: "Die Kette in ihre funktionsfähige Form falten" }
     valid: true
     tier: 2
     note:
       en: "A protein's job depends on its 3D shape. Some proteins get help from 'chaperone' proteins to fold just right."
-      fr: "Le travail d'une protéine dépend de sa forme en 3D. Certaines protéines se font aider par des protéines « chaperons » pour se replier juste comme il faut."
+      fr: "Le rôle d'une protéine dépend de sa forme en 3D. Certaines se font aider par des protéines « chaperonnes » pour se replier juste comme il faut."
       de: "Die Aufgabe eines Proteins hängt von seiner 3D-Form ab. Manche Proteine bekommen Hilfe von „Chaperon“-Proteinen, um sich genau richtig zu falten."
   - id: splicing
-    label: { en: "Snipping out bits of the copy that aren't needed (splicing)", fr: "Couper les morceaux inutiles de la copie (épissage)", de: "Unnötige Stücke aus der Kopie herausschneiden (Spleißen)" }
+    label: { en: "Snipping out bits of the copy that aren't needed (splicing)", fr: "Retirer les morceaux inutiles de la copie (épissage)", de: "Unnötige Stücke aus der Kopie herausschneiden (Spleißen)" }
     valid: true
     tier: 3
     note:
       en: "Most of your genes contain stretches (introns) that are cut out of the RNA copy while it is still in the nucleus."
-      fr: "La plupart de tes gènes contiennent des passages (les introns) qui sont coupés de la copie d'ARN pendant qu'elle est encore dans le noyau."
+      fr: "La plupart de tes gènes contiennent des passages (les introns) qui sont retirés de la copie d'ARN pendant qu'elle est encore dans le noyau."
       de: "Die meisten deiner Gene enthalten Abschnitte (Introns), die aus der RNA-Kopie herausgeschnitten werden, solange sie noch im Zellkern ist."
   - id: french
-    label: { en: "Translating it into French", fr: "La traduire en français", de: "Das Rezept ins Französische übersetzen" }
+    label: { en: "Translating the recipe into French", fr: "Traduire la recette en français", de: "Das Rezept ins Französische übersetzen" }
     valid: false
     note:
       en: "Ha! Translation reads the RNA copy and turns RNA language into protein language, not English into French."
-      fr: "Ha ! La traduction, lit la copie d'ARN et fait passer de la langue de l'ARN à celle des protéines, pas de l'anglais au français."
-      de: "Ha! Die Translation, also Übersetzung, liest die RNA-Kopie und übersetzt die Sprache der RNA in die Sprache der Proteine, nicht Deutsch ins Französische."
+      fr: "Ha ! Dans une cellule, la traduction consiste à lire la copie d'ARN et à passer de la langue de l'ARN à celle des protéines, pas de l'anglais au français."
+      de: "Ha! Die Translation, also Übersetzung, liest die RNA-Kopie und übersetzt sie aus der Sprache der RNA in die Sprache der Proteine, nicht aus dem Deutschen ins Französische."
   - id: full-moon
     label: { en: "Waiting for a full moon", fr: "Attendre la pleine lune", de: "Auf Vollmond warten" }
     valid: false
@@ -93,7 +93,7 @@ reveal:
   - speaker: noly
     text:
       en: "DNA to RNA to protein (the central dogma of biology): Earthling cells never cook straight from the cookbook, they work from copies! Spatial omics reads those RNA copies right where they sit, to see which recipes each cell is cooking."
-      fr: "De l'ADN à l'ARN, puis à la protéine (le dogme central de la biologie) : les cellules terriennes ne cuisinent jamais directement dans le livre de recettes, elles travaillent avec des copies ! L'omique spatiale lit ces copies d'ARN là où elles se trouvent, pour voir quelles recettes chaque cellule est en train de cuisiner."
+      fr: "De l'ADN à l'ARN, puis à la protéine (le dogme central de la biologie) : les cellules terriennes ne cuisinent jamais directement avec le livre de recettes, elles travaillent sur des copies ! L'omique spatiale lit ces copies d'ARN là où elles se trouvent, pour voir quelles recettes chaque cellule est en train de cuisiner."
       de: "Von DNA zu RNA zu Protein (das zentrale Dogma der Biologie): Erdlingszellen kochen nie direkt aus dem Kochbuch, sie arbeiten mit Kopien! „Spatial Omics“ (räumliche Omik) liest diese RNA-Kopien genau dort, wo sie liegen, um zu sehen, welche Rezepte jede Zelle gerade kocht."
   - speaker: lumma
     text:

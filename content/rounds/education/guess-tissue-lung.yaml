@@ -36,7 +36,7 @@ candidates:
     tier: 1
     note:
       en: "Lung: a lace of air sacs. The dark brown blobs are cleaning cells (macrophages) that eat dust in the air sacs."
-      fr: "Poumon : une dentelle de sacs d’air. Les taches brun foncé sont des cellules nettoyeuses (macrophages) qui mangent la poussière dans les alvéoles."
+      fr: "Poumon : une dentelle de sacs d’air. Les taches brun foncé sont des cellules nettoyeuses (macrophages) qui mangent la poussière dans les sacs d’air."
       de: "Lunge: ein feines Netz aus Lungenbläschen. Die dunkelbraunen Kleckse sind Fresszellen (Makrophagen), die in den Bläschen Staub fressen."
   - id: lung-b
     image:
@@ -69,16 +69,16 @@ candidates:
     valid: true
     tier: 2
     note:
-      en: "Lung too: the thin walls got crumpled and torn while the sample was prepared, but it is the same lace of air sacs."
-      fr: "Du poumon aussi : les fines parois ont été froissées et déchirées pendant la préparation de l’échantillon, mais c’est la même dentelle d’alvéoles."
-      de: "Auch Lunge: Die dünnen Wände wurden beim Aufbereiten der Probe zerknittert und eingerissen, aber es ist dasselbe feine Netz aus Lungenbläschen."
+      en: "Lung: the thin walls got crumpled and torn while the sample was prepared, but you can still see the lace of air sacs."
+      fr: "Poumon : les fines parois ont été froissées et déchirées pendant la préparation de l’échantillon, mais on reconnaît encore la dentelle de sacs d’air."
+      de: "Lunge: Die dünnen Wände wurden beim Aufbereiten der Probe zerknittert und eingerissen, aber das feine Netz aus Lungenbläschen ist noch zu erkennen."
   - id: lung-d
     image:
       src: guess-tissue-lung/lung-d.jpg
       alt:
         en: "Micrograph, brown and blue stain: a thick round tube with a star-shaped, folded lining in the middle, surrounded by thin lacy walls."
         fr: "Image au microscope, coloration brun et bleu : un tube rond et épais avec une paroi intérieure plissée en étoile au centre, entouré de fines parois en dentelle."
-        de: "Mikroskopaufnahme, braun-blau gefärbt: eine dicke runde Röhre mit sternförmig gefalteter Auskleidung in der Mitte, umgeben von dünnen, spitzenartigen Wänden."
+        de: "Mikroskopaufnahme, braun-blau gefärbt: eine dicke runde Röhre mit sternförmig gefalteter Auskleidung in der Mitte, umgeben von einem feinen Netz dünner Wände."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000075624-ACTB/tissue/lung"
@@ -86,9 +86,9 @@ candidates:
     valid: true
     tier: 3
     note:
-      en: "Lung: a small airway (bronchiole), the branching tube that carries air to the air sacs. Look at the lace of air sacs all around it."
-      fr: "Poumon : une petite voie aérienne (bronchiole), le tube ramifié qui amène l’air jusqu’aux alvéoles. Regarde la dentelle d’alvéoles tout autour."
-      de: "Lunge: ein kleiner Atemweg (Bronchiole), die verzweigte Röhre, die Luft zu den Lungenbläschen bringt. Sieh dir das feine Netz aus Bläschen rundherum an."
+      en: "Lung: a small airway (bronchiole), one of the branching tubes that carry air to the air sacs. Look at the lace of air sacs all around it."
+      fr: "Poumon : une petite voie aérienne (bronchiole), l’un des tubes ramifiés qui amènent l’air jusqu’aux sacs d’air. Regarde la dentelle de sacs d’air tout autour."
+      de: "Lunge: ein kleiner Atemweg (Bronchiole), eine der verzweigten Röhren, die Luft zu den Lungenbläschen bringen. Sieh dir das feine Netz aus Bläschen rundherum an."
   # --- decoys: fat, skin, liver ---
   - id: fat-a
     image:
@@ -103,9 +103,9 @@ candidates:
       modified: true
     valid: false
     note:
-      en: "Fat (adipose tissue): each bubble is one fat cell, its fat washed out when the slice was made. Even bubbles, hardly any cells between them."
-      fr: "Graisse (tissu adipeux) : chaque bulle est une cellule graisseuse, dont la graisse a été dissoute lors de la préparation. Des bulles régulières, presque aucune cellule entre elles."
-      de: "Fett (Fettgewebe): Jede Blase ist eine Fettzelle, deren Fett beim Herstellen des Schnitts herausgelöst wurde. Gleichmäßige Blasen, kaum Zellen dazwischen."
+      en: "Fat (adipose tissue): each bubble is one fat cell, its fat washed out when the slice was made. The bubbles are even, with hardly any other cells between them."
+      fr: "Graisse (tissu adipeux) : chaque bulle est une cellule graisseuse, dont la graisse a été dissoute lors de la préparation. Les bulles sont régulières, avec très peu d’autres cellules entre elles."
+      de: "Fett (Fettgewebe): Jede Blase ist eine Fettzelle, deren Fett beim Herstellen des Schnitts herausgelöst wurde. Die Blasen sind gleichmäßig, dazwischen liegen kaum andere Zellen."
   - id: fat-b
     image:
       src: guess-tissue-lung/fat-b.jpg
@@ -119,9 +119,9 @@ candidates:
       modified: true
     valid: false
     note:
-      en: "Fat again, with a band of connective tissue and a small blood vessel. Lung air sacs are bigger, uneven, with more cells on their walls."
-      fr: "Encore de la graisse, avec une bande de tissu de soutien et un petit vaisseau sanguin. Les alvéoles du poumon sont plus grandes, inégales, avec plus de cellules sur leurs parois."
-      de: "Wieder Fett, mit einem Strang Bindegewebe und einem kleinen Blutgefäß. Lungenbläschen sind größer, ungleichmäßig und haben mehr Zellen auf ihren Wänden."
+      en: "Fat, with a band of connective tissue and a small blood vessel. Lung air sacs are bigger and uneven, with more cells on their walls."
+      fr: "Graisse, avec une bande de tissu de soutien (tissu conjonctif) et un petit vaisseau sanguin. Les sacs d’air du poumon sont plus grands et inégaux, avec plus de cellules sur leurs parois."
+      de: "Fett, mit einem Strang Bindegewebe und einem kleinen Blutgefäß. Lungenbläschen sind größer und ungleichmäßiger und haben mehr Zellen an ihren Wänden."
   - id: skin-a
     image:
       src: guess-tissue-lung/skin-a.jpg
@@ -135,9 +135,9 @@ candidates:
       modified: true
     valid: false
     note:
-      en: "Skin: the outer layer of stacked cells (epidermis) with dead flakes on top, over the tougher layer beneath (dermis)."
-      fr: "Peau : la couche externe de cellules empilées (épiderme), avec des squames mortes au-dessus, posée sur la couche plus solide en dessous (derme)."
-      de: "Haut: die äußere Schicht aus gestapelten Zellen (Epidermis) mit abgestorbenen Schuppen obendrauf, über der festeren Schicht darunter (Dermis)."
+      en: "Skin: the outer layer (epidermis) is made of stacked cells, with dead flakes on top. Beneath it lies a tougher layer (dermis)."
+      fr: "Peau : la couche externe (épiderme) est faite de cellules empilées, couvertes d’écailles mortes. En dessous se trouve une couche plus solide (derme)."
+      de: "Haut: Die äußere Schicht (Epidermis) besteht aus gestapelten Zellen, obendrauf liegen abgestorbene Schuppen. Darunter folgt eine festere Schicht (Dermis)."
   - id: skin-b
     image:
       src: guess-tissue-lung/skin-b.jpg
@@ -151,9 +151,9 @@ candidates:
       modified: true
     valid: false
     note:
-      en: "Skin again: the round ring at the bottom is a hair root (hair follicle) cut across, with the hair in its centre."
-      fr: "Encore de la peau : l’anneau rond en bas est une racine de poil (follicule pileux) coupée en travers, avec le poil au centre."
-      de: "Wieder Haut: Der runde Ring unten ist eine quer geschnittene Haarwurzel (Haarfollikel), mit dem Haar in der Mitte."
+      en: "Skin: the round ring at the bottom is a hair root (hair follicle) cut across, with the hair in its centre."
+      fr: "Peau : l’anneau rond en bas est une racine de poil (follicule pileux) coupée en travers, avec le poil au centre."
+      de: "Haut: Der runde Ring unten ist eine quer geschnittene Haarwurzel (Haarfollikel), mit dem Haar in der Mitte."
   - id: liver-a
     image:
       src: guess-tissue-lung/liver-a.jpg
@@ -168,7 +168,7 @@ candidates:
     valid: false
     note:
       en: "Liver: solid rows of big liver cells (hepatocytes), with thin blood channels (sinusoids) between them. No air at all."
-      fr: "Foie : des rangées pleines de grosses cellules du foie (hépatocytes), avec de fins canaux sanguins (sinusoïdes) entre elles. Pas d’air du tout."
+      fr: "Foie : des rangées compactes de grosses cellules du foie (hépatocytes), avec de fins canaux sanguins (sinusoïdes) entre elles. Pas d’air du tout."
       de: "Leber: dichte Reihen großer Leberzellen (Hepatozyten) mit dünnen Blutkanälen (Sinusoiden) dazwischen. Gar keine Luft."
   - id: liver-b
     image:
@@ -183,9 +183,9 @@ candidates:
       modified: true
     valid: false
     note:
-      en: "Liver again: the brown dots are cells lining its blood channels. The liver is packed full of cells, the opposite of the airy lung."
-      fr: "Encore du foie : les points bruns sont des cellules qui tapissent ses canaux sanguins. Le foie est rempli de cellules, tout le contraire du poumon plein d’air."
-      de: "Wieder Leber: Die braunen Punkte sind Zellen, die ihre Blutkanäle auskleiden. Die Leber ist randvoll mit Zellen, das Gegenteil der luftigen Lunge."
+      en: "Liver: the brown dots are cells lining its blood channels. The liver is packed full of cells, the opposite of the airy lung."
+      fr: "Foie : les points bruns sont des cellules qui tapissent ses canaux sanguins. Le foie est rempli de cellules, tout le contraire du poumon plein d’air."
+      de: "Leber: Die braunen Punkte sind Zellen, die ihre Blutkanäle auskleiden. Die Leber ist randvoll mit Zellen, das Gegenteil der luftigen Lunge."
 reveal:
   - speaker: lumma
     text:
@@ -195,7 +195,7 @@ reveal:
   - speaker: noly
     text:
       en: "And one slice showed an airway bringing the air in! In emphysema, the walls between air sacs break down, so there is less surface to breathe through."
-      fr: "Et une coupe montrait une voie aérienne qui amène l’air ! Dans l’emphysème, les parois entre les alvéoles se détruisent, donc il reste moins de surface pour respirer."
+      fr: "Et une coupe montrait une voie aérienne qui amène l’air ! Dans l’emphysème, les parois entre les sacs d’air sont détruites, donc il reste moins de surface pour respirer."
       de: "Und ein Schnitt zeigte einen Atemweg, der die Luft hereinbringt! Beim Lungenemphysem gehen die Wände zwischen den Bläschen kaputt, so bleibt weniger Fläche zum Atmen."
 sources:
   - kind: website

@@ -31,9 +31,9 @@ candidates:
     valid: true
     tier: 1
     note:
-      en: "Paraffin sections are thin and free of freezing artefacts, which is why diagnosis relies on them and frozen sections are reserved for speed."
-      fr: "Les coupes en paraffine sont fines et exemptes d'artefacts de congélation : c'est pourquoi le diagnostic repose sur elles, les coupes congelées étant réservées à l'examen extemporané, quand il faut aller vite."
-      de: "Paraffinschnitte sind dünn und frei von Gefrierartefakten; deshalb stützt sich die Diagnostik auf sie, und Gefrierschnitte bleiben dem eiligen Schnellschnitt vorbehalten."
+      en: "Paraffin sections are thin and free of freezing artefacts, so routine diagnosis relies on them. Frozen sections are reserved for rapid diagnosis, e.g. during surgery."
+      fr: "Les coupes en paraffine sont fines et exemptes d'artefacts de congélation : le diagnostic de routine repose donc sur elles. Les coupes congelées sont réservées au diagnostic rapide, p. ex. l'examen extemporané pendant une opération."
+      de: "Paraffinschnitte sind dünn und frei von Gefrierartefakten, deshalb stützt sich die Routinediagnostik auf sie. Gefrierschnitte sind der schnellen Diagnose vorbehalten, z. B. dem Schnellschnitt während einer Operation."
   - id: antigen-retrieval
     label: { en: "Fixation can mask epitopes; antigen retrieval helps", fr: "La fixation peut masquer des épitopes ; le démasquage antigénique aide", de: "Fixierung kann Epitope maskieren; Antigendemaskierung hilft" }
     valid: true
@@ -47,17 +47,17 @@ candidates:
     valid: true
     tier: 2
     note:
-      en: "Alcohols and xylene dissolve lipids (adipocytes look empty on H&E), so lipid stains and lipid imaging by mass spectrometry use frozen tissue."
-      fr: "Les alcools et le xylène dissolvent les lipides (les adipocytes paraissent vides en HE) : les colorations des lipides et l'imagerie des lipides par spectrométrie de masse se font donc sur tissu congelé."
-      de: "Alkohole und Xylol lösen Lipide (Adipozyten wirken in der HE-Färbung leer), daher nutzen Lipidfärbungen und Lipid-Imaging per Massenspektrometrie Gefriergewebe."
+      en: "Alcohols and xylene dissolve lipids, which is why adipocytes look empty on H&E. Lipid stains and lipid imaging by mass spectrometry therefore use frozen tissue."
+      fr: "Les alcools et le xylène dissolvent les lipides, c'est pourquoi les adipocytes paraissent vides en HE. Les colorations des lipides et leur imagerie par spectrométrie de masse se font donc sur tissu congelé."
+      de: "Alkohole und Xylol lösen Lipide, deshalb wirken Adipozyten in der HE-Färbung leer. Für Lipidfärbungen und Lipid-Imaging per Massenspektrometrie nutzt man daher Gefriergewebe."
   - id: dv200
     label: { en: "DV200, not RIN, is the usual FFPE RNA quality metric", fr: "Le DV200, et non le RIN, est l'indicateur usuel de qualité de l'ARN FFPE", de: "DV200, nicht RIN, ist das übliche Qualitätsmaß für FFPE-RNA" }
     valid: true
     tier: 3
     note:
-      en: "FFPE RNA almost always has a low RIN, so the share of fragments over 200 nucleotides (DV200) is used instead, e.g. in FFPE spatial and RNA-seq guidelines."
-      fr: "L'ARN FFPE a presque toujours un RIN bas : on utilise plutôt la proportion de fragments de plus de 200 nucléotides (DV200), p. ex. dans les recommandations FFPE pour le spatial et le RNA-seq."
-      de: "FFPE-RNA hat fast immer einen niedrigen RIN, daher nutzt man stattdessen den Anteil der Fragmente über 200 Nukleotide (DV200), z. B. in FFPE-Richtlinien für Spatial-Methoden und RNA-seq."
+      en: "FFPE RNA almost always has a low RIN. Guidelines for spatial transcriptomics and RNA-seq on FFPE tissue therefore use the share of fragments over 200 nucleotides (DV200)."
+      fr: "L'ARN FFPE a presque toujours un RIN bas. Les recommandations pour la transcriptomique spatiale et le RNA-seq sur tissu FFPE utilisent donc la proportion de fragments de plus de 200 nucléotides (DV200)."
+      de: "FFPE-RNA hat fast immer einen niedrigen RIN. Empfehlungen für Spatial Transcriptomics und RNA-seq an FFPE-Gewebe nutzen daher den Anteil der Fragmente über 200 Nukleotide (DV200)."
   - id: ice-crystals
     label: { en: "Ice-crystal artefacts are typical of FFPE sections", fr: "Les artefacts de cristaux de glace sont typiques des coupes FFPE", de: "Eiskristallartefakte sind typisch für FFPE-Schnitte" }
     valid: false
@@ -69,9 +69,9 @@ candidates:
     label: { en: "FFPE generally can't be used for imaging-based ST", fr: "Le FFPE ne convient généralement pas à la transcriptomique spatiale par imagerie", de: "FFPE ist für bildbasierte Spatial Transcriptomics meist ungeeignet" }
     valid: false
     note:
-      en: "Imaging platforms such as Xenium, CosMx and MERSCOPE all run on FFPE sections; the Xenium and CosMx launch papers used FFPE tumours."
-      fr: "Les plateformes d'imagerie comme Xenium, CosMx et MERSCOPE fonctionnent toutes sur coupes FFPE ; les articles de lancement de Xenium et de CosMx utilisaient des tumeurs FFPE."
-      de: "Imaging-Plattformen wie Xenium, CosMx und MERSCOPE laufen alle auf FFPE-Schnitten; die Erstpublikationen zu Xenium und CosMx nutzten FFPE-Tumoren."
+      en: "Imaging platforms such as Xenium, CosMx and MERSCOPE all run on FFPE sections. The first papers on Xenium and CosMx already used FFPE tumours."
+      fr: "Les plateformes d'imagerie comme Xenium, CosMx et MERSCOPE fonctionnent toutes sur coupes FFPE. Les premiers articles sur Xenium et CosMx utilisaient déjà des tumeurs FFPE."
+      de: "Imaging-Plattformen wie Xenium, CosMx und MERSCOPE laufen alle mit FFPE-Schnitten. Schon die Erstpublikationen zu Xenium und CosMx nutzten FFPE-Tumoren."
   - id: oct-crosslinks
     label: { en: "Embedding in OCT crosslinks RNA like formalin", fr: "L'inclusion en OCT ponte l'ARN comme le formol", de: "Einbettung in OCT vernetzt RNA wie Formalin" }
     valid: false
@@ -83,13 +83,13 @@ candidates:
     label: { en: "DNA from FFPE blocks is usually unusable for sequencing", fr: "L'ADN de blocs FFPE est en général inutilisable pour le séquençage", de: "DNA aus FFPE-Blöcken ist für Sequenzierung meist unbrauchbar" }
     valid: false
     note:
-      en: "FFPE DNA is fragmented and carries formalin artefacts (e.g. C>T changes from cytosine deamination), but targeted panels and exomes on FFPE DNA are routine in clinical oncology."
-      fr: "L'ADN FFPE est fragmenté et porte des artefacts dus au formol (p. ex. des changements C>T liés à la désamination des cytosines), mais panels ciblés et exomes sur ADN FFPE sont de routine en oncologie clinique."
-      de: "FFPE-DNA ist fragmentiert und trägt Formalinartefakte (z. B. C>T-Veränderungen durch Cytosin-Desaminierung), doch Genpanels und Exome aus FFPE-DNA sind in der klinischen Onkologie Routine."
+      en: "FFPE DNA is fragmented and carries formalin artefacts, e.g. C>T changes from cytosine deamination. Even so, targeted panels and exomes on FFPE DNA are routine in clinical oncology."
+      fr: "L'ADN FFPE est fragmenté et porte des artefacts dus au formol, p. ex. des substitutions C>T liées à la désamination des cytosines. Pourtant, les panels ciblés et les exomes sur ADN FFPE se font en routine en oncologie clinique."
+      de: "FFPE-DNA ist fragmentiert und trägt Formalinartefakte, z. B. C>T-Veränderungen durch Cytosin-Desaminierung. Trotzdem sind Genpanels und Exome aus FFPE-DNA in der klinischen Onkologie Routine."
 reveal:
-  en: "FFPE trades molecular quality for morphology and availability: formalin crosslinks and fragments RNA and masks epitopes, and processing washes out lipids, but archives are huge and morphology is excellent. Fresh-frozen keeps longer RNA, lipids and metabolites, at the cost of freezing artefacts."
-  fr: "Le FFPE sacrifie la qualité moléculaire au profit de la morphologie et de la disponibilité : le formol ponte et fragmente l'ARN et masque des épitopes, et l'inclusion élimine les lipides, mais les archives sont immenses et la morphologie excellente. Le tissu congelé conserve un ARN plus long, les lipides et les métabolites, au prix d'artefacts de congélation."
-  de: "FFPE tauscht molekulare Qualität gegen Morphologie und Verfügbarkeit: Formalin vernetzt und fragmentiert RNA und maskiert Epitope, die Verarbeitung wäscht Lipide aus, aber die Archive sind riesig und die Morphologie ist exzellent. Frisch gefrorenes Gewebe bewahrt längere RNA, Lipide und Metabolite, um den Preis von Gefrierartefakten."
+  en: "FFPE gives up molecular quality in exchange for morphology and availability. Formalin crosslinks and fragments RNA and masks epitopes, and paraffin processing washes out lipids. But the archives are huge and the morphology is excellent. Fresh-frozen tissue keeps longer RNA, lipids and metabolites, at the cost of freezing artefacts."
+  fr: "Le FFPE sacrifie la qualité moléculaire au profit de la morphologie et de la disponibilité. Le formol ponte et fragmente l'ARN et masque des épitopes, et l'inclusion en paraffine élimine les lipides. Mais les archives sont immenses et la morphologie est excellente. Le tissu congelé conserve un ARN plus long, les lipides et les métabolites, au prix d'artefacts de congélation."
+  de: "FFPE tauscht molekulare Qualität gegen Morphologie und Verfügbarkeit. Formalin vernetzt und fragmentiert RNA und maskiert Epitope, und die Paraffineinbettung wäscht Lipide aus. Dafür sind die Archive riesig, und die Morphologie ist exzellent. Frisch gefrorenes Gewebe bewahrt längere RNA, Lipide und Metabolite, um den Preis von Gefrierartefakten."
 sources:
   - kind: literature
     label: "Srinivasan, Sedmak & Jewell (2002) Effect of fixatives and tissue processing on the content and integrity of nucleic acids. Am J Pathol 161:1961-1971"

@@ -278,8 +278,8 @@ wrong:
     aliases: ["muscle"]
     note:
       en: "Muscles make up a whole system, with hundreds of them all over your body, so they're not on this list."
-      fr: "Les muscles forment tout un système, avec des centaines de muscles dans tout ton corps, donc ils ne sont pas sur cette liste."
-      de: "Muskeln bilden ein ganzes System, mit Hunderten davon überall in deinem Körper, deshalb stehen sie nicht auf dieser Liste."
+      fr: "Les muscles forment tout un système : tu en as des centaines, partout dans le corps. Ils ne sont donc pas sur cette liste."
+      de: "Muskeln bilden ein ganzes System: Du hast Hunderte davon, überall im Körper. Deshalb stehen sie nicht auf dieser Liste."
     names: { fr: ["Muscles", "Muscle"], de: ["Muskeln", "Muskel", "Muskulatur"] }
   - text: "diaphragm"
     aliases: []
@@ -291,9 +291,9 @@ wrong:
   - text: "blood vessels"
     aliases: ["blood vessel", "veins", "vein", "arteries", "artery", "capillaries", "aorta"]
     note:
-      en: "A huge network that reaches every organ. Together with the heart, it forms the cardiovascular system."
-      fr: "Un immense réseau qui atteint chaque organe. Avec le cœur, il forme le système cardiovasculaire."
-      de: "Ein riesiges Netz, das jedes Organ erreicht. Zusammen mit dem Herzen bildet es das Herz-Kreislauf-System."
+      en: "Blood vessels form a huge network that reaches every organ. With the heart, they make up a whole system (the cardiovascular system), but only the heart is on this list!"
+      fr: "Les vaisseaux sanguins forment un immense réseau qui atteint chaque organe. Avec le cœur, ils forment tout un système (le système cardiovasculaire), mais seul le cœur est sur cette liste !"
+      de: "Blutgefäße bilden ein riesiges Netz, das jedes Organ erreicht. Mit dem Herzen sind sie ein ganzes System (das Herz-Kreislauf-System). Auf dieser Liste steht aber nur das Herz!"
     names:
       fr: ["Vaisseaux sanguins", "Vaisseau sanguin", "Vaisseaux", "Veines", "Veine", "Artères", "Artère", "Capillaires", "Aorte"]
       de: ["Blutgefäße", "Blutgefaesse", "Blutgefäß", "Blutgefaess", "Gefäße", "Gefaesse", "Adern", "Ader", "Venen", "Vene", "Arterien", "Arterie", "Kapillaren", "Kapillare", "Hauptschlagader", "Schlagader", "Schlagadern"]
@@ -342,8 +342,8 @@ wrong:
     aliases: ["body fat", "adipose tissue"]
     note:
       en: "Fat is a tissue spread all over the body (it even sends out hormones), not a single organ."
-      fr: "La graisse est un tissu réparti dans tout le corps (elle envoie même des hormones), pas un organe unique."
-      de: "Fett ist ein Gewebe, das im ganzen Körper verteilt ist (es sendet sogar Hormone aus), kein einzelnes Organ."
+      fr: "La graisse est un tissu réparti dans tout le corps (elle libère même des hormones), pas un organe à elle seule."
+      de: "Fett ist ein Gewebe, das im ganzen Körper verteilt ist (es schüttet sogar Hormone aus), kein einzelnes Organ."
     names: { fr: ["Graisse", "Gras", "Graisse corporelle", "Tissu adipeux"], de: ["Fett", "Körperfett", "Koerperfett", "Fettgewebe"] }
 reveal:
   - speaker: lumma

@@ -8,9 +8,9 @@ type: spot
 status: draft
 topics: [tissue-architecture, histology, metabolism]
 context:
-  en: "Human liver. Blood flows from the edges of each lobule to a vein at its centre. Brown marks glutamine synthetase, which catches the ammonia that cells upstream missed."
-  fr: "Foie humain. Le sang va des bords de chaque lobule vers une veine en son centre. Le brun marque la glutamine synthétase, qui rattrape l'ammoniac que les cellules en amont ont laissé passer."
-  de: "Menschliche Leber. Das Blut fließt vom Rand jedes Läppchens zu einer Vene in der Mitte. Braun markiert die Glutaminsynthetase, die Ammoniak abfängt, das den Zellen stromaufwärts entgangen ist."
+  en: "Human liver. Blood flows from the edges of each lobule to a vein at its centre. Brown marks glutamine synthetase, an enzyme that removes the ammonia left over by cells upstream."
+  fr: "Foie humain. Le sang va des bords de chaque lobule vers une veine en son centre. Le brun marque la glutamine synthétase, une enzyme qui élimine l'ammoniac que les cellules en amont ont laissé passer."
+  de: "Menschliche Leber. Das Blut fließt vom Rand jedes Läppchens zu einer Vene in der Mitte. Braun markiert die Glutaminsynthetase. Dieses Enzym entfernt das Ammoniak, das die Zellen stromaufwärts übrig lassen."
 prompt:
   en: "Tap two central veins."
   fr: "Sélectionne deux veines centrales."
@@ -20,9 +20,9 @@ prompt_note:
   fr: "(source : Human Protein Atlas)"
   de: "(Quelle: Human Protein Atlas)"
 hint:
-  en: "An enzyme that cleans up what others missed belongs at the end of the blood's path."
-  fr: "Une enzyme qui rattrape ce que les autres ont manqué a sa place au bout du trajet du sang."
-  de: "Ein Enzym, das auffängt, was andere übersehen haben, gehört ans Ende des Blutwegs."
+  en: "Only the last cells before the blood leaves the lobule make this enzyme. Veins look like small pale holes."
+  fr: "Seules les dernières cellules que le sang longe avant de quitter le lobule produisent cette enzyme. Les veines ressemblent à de petits trous pâles."
+  de: "Nur die letzten Zellen, bevor das Blut das Läppchen verlässt, bilden dieses Enzym. Venen sehen aus wie kleine blasse Löcher."
 image:
   src: liver-central-veins/glul-liver.jpg
   alt:
@@ -56,9 +56,9 @@ targets:
     r: 0.05
     label: { en: "Central vein (at the edge of the core)", fr: "Veine centrale (au bord de la carotte)", de: "Zentralvene (am Rand der Stanze)" }
 reveal:
-  en: "Glutamine synthetase (GLUL) is made only by the few hepatocyte layers around each central vein, the last cells the blood passes before it leaves the lobule. Upstream, periportal hepatocytes turn most ammonia into urea; this downstream ring catches what is left. So each brown patch is centred on a central vein (the small pale lumen inside it), and the portal tracts are the small blue clusters of connective tissue far from them. GLUL and CYP2E1 are the usual pericentral landmarks for ordering cells or spots along the porto-central axis in spatial data. Image: Human Protein Atlas v26, CC BY 4.0, cropped and downscaled."
-  fr: "La glutamine synthétase (GLUL) n'est produite que par les quelques couches d'hépatocytes autour de chaque veine centrale, les dernières cellules que le sang longe avant de quitter le lobule. En amont, les hépatocytes périportaux transforment l'essentiel de l'ammoniac en urée ; cet anneau en aval rattrape le reste. Chaque plage brune est donc centrée sur une veine centrale (la petite lumière pâle à l'intérieur), et les espaces portes sont les petits amas bleus de tissu conjonctif loin d'elles. GLUL et CYP2E1 sont les repères péricentraux habituels pour ordonner cellules ou spots le long de l'axe porto-central dans les données spatiales. Image : Human Protein Atlas v26, CC BY 4.0, recadrée et réduite."
-  de: "Glutaminsynthetase (GLUL) wird nur von den wenigen Hepatozytenschichten um jede Zentralvene gebildet, den letzten Zellen, an denen das Blut vorbeikommt, bevor es das Läppchen verlässt. Weiter vorne wandeln periportale Hepatozyten den Großteil des Ammoniaks in Harnstoff um; dieser Ring weiter hinten fängt den Rest ab. Jeder braune Fleck liegt also um eine Zentralvene (das kleine, blasse Lumen darin), und die Portalfelder sind die kleinen blauen Bindegewebsinseln weit davon entfernt. GLUL und CYP2E1 sind die üblichen perizentralen Marker, um Zellen oder Spots in räumlichen Daten entlang der porto-zentralen Achse zu ordnen. Bild: Human Protein Atlas v26, CC BY 4.0, zugeschnitten und verkleinert."
+  en: "Glutamine synthetase (GLUL) is made only by the few hepatocyte layers around each central vein, the last cells the blood passes before it leaves the lobule. Upstream, periportal hepatocytes turn most ammonia into urea; the ring around the vein removes the rest. So each brown patch surrounds a central vein, the small pale lumen inside it. The small blue clusters of connective tissue far from the brown patches are the portal tracts. In spatial data, GLUL and CYP2E1 are the usual pericentral markers for ordering cells or spots along the porto-central axis. Image: Human Protein Atlas v26, CC BY 4.0, cropped and downscaled."
+  fr: "La glutamine synthétase (GLUL) n'est produite que par les quelques couches d'hépatocytes autour de chaque veine centrale, les dernières cellules que le sang longe avant de quitter le lobule. En amont, les hépatocytes périportaux transforment l'essentiel de l'ammoniac en urée ; l'anneau autour de la veine élimine le reste. Chaque plage brune entoure donc une veine centrale, la petite lumière pâle à l'intérieur. Les petits amas bleus de tissu conjonctif, loin des plages brunes, sont les espaces portes. Dans les données spatiales, GLUL et CYP2E1 sont les marqueurs péricentraux habituels pour ordonner cellules ou spots le long de l'axe porto-central. Image : Human Protein Atlas v26, CC BY 4.0, recadrée et réduite."
+  de: "Glutaminsynthetase (GLUL) wird nur von den wenigen Hepatozytenschichten um jede Zentralvene gebildet, den letzten Zellen, an denen das Blut vorbeikommt, bevor es das Läppchen verlässt. Stromaufwärts wandeln periportale Hepatozyten den Großteil des Ammoniaks in Harnstoff um; der Ring um die Vene entfernt den Rest. Jeder braune Fleck umgibt also eine Zentralvene, das kleine, blasse Lumen darin. Die kleinen blauen Bindegewebsinseln weit weg von den braunen Flecken sind die Portalfelder. In räumlichen Daten sind GLUL und CYP2E1 die üblichen perizentralen Marker, um Zellen oder Spots entlang der porto-zentralen Achse zu ordnen. Bild: Human Protein Atlas v26, CC BY 4.0, zugeschnitten und verkleinert."
 sources:
   - kind: website
     label: "Human Protein Atlas, licence and citation guidelines (CC BY 4.0; image credit: Human Protein Atlas)"
@@ -98,6 +98,7 @@ review:
     Licence: HPA's own IHC images are CC BY 4.0 (same terms as lymph-node-architecture). Antibody validation status
     not checked on the page; three antibodies on the HPA page show the same pericentral pattern.
     2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
+    2026-12-25 (lead): the hint was a riddle (meaningless in French); it now says plainly where the enzyme is made.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

@@ -10,9 +10,9 @@ context:
   fr: "Une seule coupe de tissu peut contenir des centaines de milliers de cellules : bien trop pour les examiner une par une à l’œil."
   de: "Ein einziger Gewebeschnitt kann Hunderttausende Zellen enthalten: viel zu viele, um jede einzeln mit dem Auge zu prüfen."
 prompt:
-  en: "Which of these jobs do computer programs, often AI, do with the pictures and data?"
-  fr: "Lesquelles de ces tâches des programmes, souvent de l’IA, font-ils avec les images et les données ?"
-  de: "Welche dieser Aufgaben übernehmen Computerprogramme, oft KI, mit den Bildern und Daten?"
+  en: "What do computer programs, often AI, do with the pictures and data from a tissue slice?"
+  fr: "Que font les programmes informatiques, souvent de l’IA, avec les images et les données d’une coupe de tissu ?"
+  de: "Was machen Computerprogramme, oft KI, mit den Bildern und Daten eines Gewebeschnitts?"
 candidates:
   - id: outline-cells
     label:
@@ -24,7 +24,7 @@ candidates:
     note:
       en: "Trained on huge numbers of cells outlined by people, these programs now draw outlines about as well as experts. With every cell outlined, counting them is easy."
       fr: "Entraînés sur d’énormes quantités de cellules détourées à la main, ces programmes tracent aujourd’hui les contours à peu près aussi bien que des experts. Une fois chaque cellule détourée, les compter devient facile."
-      de: "Trainiert mit riesigen Mengen von Hand umrandeter Zellen, ziehen diese Programme die Umrisse heute etwa so gut wie Fachleute. Hat jede Zelle ihren Umriss, ist das Zählen ein Kinderspiel."
+      de: "Diese Programme haben an riesigen Mengen von Hand umrandeter Zellen gelernt. Heute ziehen sie die Umrisse etwa so gut wie Fachleute. Hat jede Zelle ihren Umriss, ist das Zählen ein Kinderspiel."
   - id: spot-tumour
     label:
       en: "Finding the tumour areas in the pictures (tumour detection)"
@@ -45,12 +45,12 @@ candidates:
     tier: 2
     note:
       en: "A microscope photographs a big slice in small tiles, often more than a hundred. A program joins them seamlessly, like a panorama on a phone."
-      fr: "Un microscope photographie une grande coupe par petits morceaux, souvent plus d’une centaine. Un programme les raccorde sans couture, comme un panorama sur un téléphone."
+      fr: "Un microscope photographie une grande coupe par petits morceaux, souvent plus d’une centaine. Un programme les assemble sans raccord visible, comme un panorama sur un téléphone."
       de: "Ein Mikroskop fotografiert einen großen Schnitt in kleinen Kacheln, oft mehr als hundert. Ein Programm fügt sie nahtlos zusammen, wie ein Panoramafoto auf dem Handy."
   - id: cell-types
     label:
       en: "Naming each cell's type from the molecules it carries (cell-type annotation)"
-      fr: "Nommer le type de chaque cellule d’après les molécules qu’elle porte (annotation des types cellulaires)"
+      fr: "Identifier le type de chaque cellule d’après les molécules qu’elle porte (annotation des types cellulaires)"
       de: "Jeder Zelle anhand ihrer Moleküle einen Zelltyp zuordnen (Zelltyp-Annotation)"
     valid: true
     tier: 2
@@ -77,9 +77,9 @@ candidates:
     valid: true
     tier: 3
     note:
-      en: "Neighbouring slices never land on the glass in exactly the same way. Programs shift, turn and gently stretch the pictures until they match, so they can be compared or stacked into 3D."
-      fr: "Des coupes voisines ne se posent jamais exactement de la même façon sur le verre. Les programmes décalent, tournent et étirent doucement les images jusqu’à ce qu’elles coïncident, pour pouvoir les comparer ou les empiler en 3D."
-      de: "Benachbarte Schnitte landen nie genau gleich auf dem Glas. Programme verschieben, drehen und dehnen die Bilder sanft, bis sie zusammenpassen, damit man sie vergleichen oder zu einem 3D-Bild stapeln kann."
+      en: "Neighbouring slices never land on the glass in exactly the same way. Programs shift, turn and slightly stretch the pictures until they match. Then they can be compared or stacked into 3D."
+      fr: "Deux coupes voisines ne se posent jamais exactement de la même façon sur la lame. Les programmes décalent, tournent et étirent un peu les images jusqu’à ce qu’elles coïncident. On peut alors les comparer ou les empiler en 3D."
+      de: "Benachbarte Schnitte landen nie genau gleich auf dem Glas. Programme verschieben, drehen und dehnen die Bilder leicht, bis sie zusammenpassen. Dann kann man sie vergleichen oder zu einem 3D-Bild stapeln."
   - id: preserve-tissue
     label:
       en: "Saving the tissue from decay, so it keeps for years (fixation)"
@@ -88,7 +88,7 @@ candidates:
     valid: false
     note:
       en: "That's chemistry, done in the lab soon after the sample is taken: a preservative (formalin) stops the tissue from decaying. No program can do that to real tissue."
-      fr: "Ça, c’est de la chimie, faite au labo peu après le prélèvement : un conservateur (le formol) empêche le tissu de se décomposer. Aucun programme ne peut faire ça à un vrai tissu."
+      fr: "Ça, c’est de la chimie, faite au labo peu après le prélèvement : un conservateur (le formol) empêche le tissu de se décomposer. Aucun programme ne peut faire ça sur un vrai tissu."
       de: "Das ist Chemie, im Labor bald nach der Probenentnahme: Ein Konservierungsmittel (Formalin) verhindert, dass das Gewebe zerfällt. Kein Programm kann das mit echtem Gewebe machen."
   - id: copy-rna
     label:
@@ -97,9 +97,9 @@ candidates:
       de: "Viele Kopien der RNA herstellen, damit man sie leichter nachweist (Amplifikation)"
     valid: false
     note:
-      en: "Also lab chemistry: enzymes copy the RNA, or a probe stuck to it, again and again on the slide or in a tube, before anything is read. Programs only get the signals that come out."
-      fr: "Encore de la chimie de labo : des enzymes copient l’ARN, ou une sonde fixée dessus, encore et encore, sur la lame ou dans un tube, avant toute lecture. Les programmes ne reçoivent que les signaux qui en sortent."
-      de: "Auch das ist Laborchemie: Enzyme kopieren die RNA, oder eine daran gebundene Sonde, immer wieder, auf dem Objektträger oder im Röhrchen, bevor irgendetwas ausgelesen wird. Die Programme bekommen nur die Signale, die dabei herauskommen."
+      en: "That's lab chemistry. On the slide or in a tube, enzymes copy the RNA (or a probe stuck to it) again and again. Programs only get the signals that come out at the end."
+      fr: "C’est de la chimie de labo. Sur la lame ou dans un tube, des enzymes copient et recopient l’ARN (ou une sonde fixée dessus). Les programmes ne reçoivent que les signaux obtenus à la fin."
+      de: "Das ist Laborchemie. Auf dem Objektträger oder im Röhrchen kopieren Enzyme die RNA (oder eine daran gebundene Sonde) immer wieder. Die Programme bekommen nur die Signale, die am Ende herauskommen."
   - id: glowing-antibodies
     label:
       en: "Lighting up chosen proteins with glowing antibodies (immunofluorescence)"
@@ -118,7 +118,7 @@ candidates:
     valid: false
     note:
       en: "That's done on the glass, in the lab: the RNA sticks to the tag beneath it, which records where it came from. Programs only read the tags afterwards, to put each RNA back in its place."
-      fr: "Ça se fait sur le verre, au labo : l’ARN se colle à l’étiquette juste en dessous, qui garde la trace de sa position. Les programmes ne font que lire les étiquettes ensuite, pour replacer chaque ARN au bon endroit."
+      fr: "Ça se fait sur la lame, au labo : l’ARN se colle à l’étiquette juste en dessous, qui garde la trace de sa position. Les programmes ne font que lire les étiquettes ensuite, pour replacer chaque ARN au bon endroit."
       de: "Das passiert auf dem Glas, im Labor: Die RNA haftet an dem Etikett darunter, das festhält, woher sie kam. Die Programme lesen die Etiketten erst danach aus, um jede RNA wieder an ihren Platz zu setzen."
 reveal:
   - speaker: noly

@@ -34,9 +34,9 @@ candidates:
     valid: true
     tier: 1
     note:
-      en: "GORASP2 (GRASP55), which links Golgi cisternae into stacks. Golgi apparatus (U-251MG cells): a compact cap of ribbon beside each nucleus."
-      fr: "GORASP2 (GRASP55), qui relie les citernes du Golgi en empilements. Appareil de Golgi (cellules U-251MG) : une coiffe compacte de ruban à côté de chaque noyau."
-      de: "GORASP2 (GRASP55), das Golgi-Zisternen zu Stapeln verbindet. Golgi-Apparat (U-251MG-Zellen): eine kompakte Kappe aus Golgi-Band neben jedem Zellkern."
+      en: "GORASP2 (GRASP55), which links Golgi cisternae into stacks. Golgi apparatus (U-251MG cells): a compact cap beside each nucleus."
+      fr: "GORASP2 (GRASP55), qui relie les citernes du Golgi en empilements. Appareil de Golgi (cellules U-251MG) : une coiffe compacte à côté de chaque noyau."
+      de: "GORASP2 (GRASP55), das Golgi-Zisternen zu Stapeln verbindet. Golgi-Apparat (U-251MG-Zellen): eine kompakte Kappe neben jedem Zellkern."
   - id: golim4
     image:
       src: hpa-golgi-images/golim4-u2os.jpg
@@ -135,7 +135,7 @@ candidates:
     valid: false
     note:
       en: "GRSF1, an RNA-binding protein of mitochondrial RNA granules. Mitochondria (U2OS cells): a network of threads reaching across the cytoplasm."
-      fr: "GRSF1, une protéine de liaison à l'ARN des granules d'ARN mitochondriaux. Mitochondries (cellules U2OS) : un réseau de filaments qui s'étend à travers le cytoplasme."
+      fr: "GRSF1, une protéine des granules d'ARN mitochondriaux, qui se lie à l'ARN. Mitochondries (cellules U2OS) : un réseau de filaments qui s'étend à travers le cytoplasme."
       de: "GRSF1, ein RNA-bindendes Protein mitochondrialer RNA-Granula. Mitochondrien (U2OS-Zellen): ein Netz aus Fäden, das sich durch das Zytoplasma zieht."
   - id: dhx33
     image:
@@ -154,9 +154,9 @@ candidates:
       fr: "DHX33, une ARN hélicase à boîte DEAH impliquée dans la synthèse de l'ARN ribosomique. Nucléoles (cellules U2OS) : des points dans le noyau, aucun dans le cytoplasme."
       de: "DHX33, eine DEAH-Box-RNA-Helikase, beteiligt an der Synthese ribosomaler RNA. Nukleoli (U2OS-Zellen): Punkte im Zellkern, keine im Zytoplasma."
 reveal:
-  en: "In immunofluorescence, the Golgi is a compact ribbon or cap of stacks on one side of the nucleus, around the centrosome where microtubules converge. GORASP2 and GOLIM4 show the classic juxtanuclear cap; in flat U2OS cells GOLGA2 (GM130) stacks spread into separate elements, and in crowded A-431 cells TMEM165 curls around the nucleus. The decoys: ER (calumenin, a fine network filling the cytoplasm), peroxisomes (ABCD3, many small dots everywhere), mitochondria (GRSF1, threads across the cytoplasm) and nucleoli (DHX33, dots inside the nucleus). Images: Human Protein Atlas v26, CC BY 4.0, cropped and downscaled."
-  fr: "En immunofluorescence, le Golgi forme un ruban ou une coiffe compacte d'empilements d'un côté du noyau, autour du centrosome où convergent les microtubules. GORASP2 et GOLIM4 montrent la coiffe juxtanucléaire classique ; dans les cellules U2OS plates, les empilements marqués par GOLGA2 (GM130) se dispersent en éléments séparés, et dans les cellules A-431 serrées, TMEM165 s'enroule autour du noyau. Les leurres : RE (caluménine, un réseau fin qui remplit le cytoplasme), peroxysomes (ABCD3, de nombreux petits points partout), mitochondries (GRSF1, des filaments à travers le cytoplasme) et nucléoles (DHX33, des points dans le noyau). Images : Human Protein Atlas v26, CC BY 4.0, recadrées et réduites."
-  de: "In der Immunfluoreszenz ist der Golgi ein kompaktes Band oder eine Kappe aus Stapeln an einer Seite des Zellkerns, um das Zentrosom, an dem die Mikrotubuli zusammenlaufen. GORASP2 und GOLIM4 zeigen die klassische juxtanukleäre Kappe; in flachen U2OS-Zellen verteilen sich die mit GOLGA2 (GM130) markierten Stapel in getrennte Elemente, und in dicht gedrängten A-431-Zellen legt sich TMEM165 um den Kern. Die Distraktoren: ER (Calumenin, ein feines Netz, das das Zytoplasma füllt), Peroxisomen (ABCD3, viele kleine Punkte überall), Mitochondrien (GRSF1, Fäden durch das Zytoplasma) und Nukleoli (DHX33, Punkte im Zellkern). Bilder: Human Protein Atlas v26, CC BY 4.0, zugeschnitten und verkleinert."
+  en: "In immunofluorescence, the Golgi is usually a compact ribbon or cap on one side of the nucleus. It sits around the centrosome, where the microtubules converge. Its shape varies with the cells: in flat cells the stacks can spread into separate elements, and in crowded cells the ribbon can curl around the nucleus. Position helps to rule out other compartments. The ER and mitochondria extend through the cytoplasm, peroxisomes are small scattered dots, and nucleoli lie inside the nucleus. Images: Human Protein Atlas v26, CC BY 4.0, cropped and downscaled."
+  fr: "En immunofluorescence, le Golgi forme en général un ruban ou une coiffe compacte d'un côté du noyau. Il entoure le centrosome, où convergent les microtubules. Sa forme varie selon les cellules : quand elles sont plates, les empilements peuvent se disperser en éléments séparés ; quand elles sont serrées, le ruban peut s'enrouler autour du noyau. La position aide à écarter les autres compartiments. Le RE et les mitochondries s'étendent dans le cytoplasme, les peroxysomes sont de petits points dispersés et les nucléoles se trouvent dans le noyau. Images : Human Protein Atlas v26, CC BY 4.0, recadrées et réduites."
+  de: "In der Immunfluoreszenz bildet der Golgi-Apparat meist ein kompaktes Band oder eine Kappe an einer Seite des Zellkerns. Er liegt um das Zentrosom, an dem die Mikrotubuli zusammenlaufen. Seine Form hängt von den Zellen ab: In flachen Zellen können sich die Stapel als getrennte Elemente verteilen, in dicht gedrängten Zellen kann sich das Band um den Kern legen. Die Lage hilft, andere Kompartimente auszuschließen. ER und Mitochondrien ziehen sich durch das Zytoplasma, Peroxisomen sind kleine verstreute Punkte, und Nukleoli liegen im Zellkern. Bilder: Human Protein Atlas v26, CC BY 4.0, zugeschnitten und verkleinert."
 sources:
   - kind: website
     label: "Human Protein Atlas, licence and citation guidelines (CC BY 4.0; image credit: Human Protein Atlas)"

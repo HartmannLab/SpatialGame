@@ -8,17 +8,17 @@ type: pick
 status: draft
 topics: [cells, proteins, imaging]
 context:
-  en: "Real human cells under the microscope. Blue is the nucleus. Green shows where one protein sits."
-  fr: "De vraies cellules humaines au microscope. Le bleu, c'est le noyau. Le vert montre où se trouve une protéine."
-  de: "Echte menschliche Zellen unter dem Mikroskop. Blau ist der Zellkern. Grün zeigt, wo ein Protein sitzt."
+  en: "Real human cells under the microscope. Blue is the nucleus. Green shows where a protein sits, a different one in each picture."
+  fr: "De vraies cellules humaines au microscope. Le bleu, c'est le noyau. Le vert montre où se trouve une protéine, différente sur chaque image."
+  de: "Echte menschliche Zellen unter dem Mikroskop. Blau ist der Zellkern. Grün zeigt, wo ein Protein sitzt, auf jedem Bild ein anderes."
 prompt:
   en: "In which pictures does the green protein sit at the cell's edge?"
   fr: "Sur quelles images la protéine verte se trouve-t-elle au bord de la cellule ?"
   de: "Auf welchen Bildern sitzt das grüne Protein am Rand der Zelle?"
 hint:
-  en: "At the edge, green draws thin outlines around the cells, like a honeycomb, and the inside stays darker."
-  fr: "Au bord, le vert dessine de fins contours autour des cellules, comme un nid d'abeilles, et l'intérieur reste plus sombre."
-  de: "Am Rand zeichnet Grün dünne Umrisse um die Zellen, wie Bienenwaben, und das Innere bleibt dunkler."
+  en: "Look for thin green outlines around the cells, like a honeycomb, with a darker inside."
+  fr: "Cherche de fins contours verts autour des cellules, comme un nid d'abeilles, avec un intérieur plus sombre."
+  de: "Achte auf dünne grüne Umrisse um die Zellen, wie bei einer Bienenwabe, mit dunklerem Inneren."
 candidates:
   # --- valid: at the cell's edge (plasma membrane) ---
   - id: lsr
@@ -35,15 +35,15 @@ candidates:
     valid: true
     tier: 1
     note:
-      en: "LSR sits in the membrane where neighbouring cells touch, and helps seal the corners where three gut-lining cells meet (HPA: plasma membrane and cell junctions, CACO-2 cells)."
-      fr: "LSR se trouve dans la membrane, là où les cellules voisines se touchent, et aide à sceller les coins où se rejoignent trois cellules de la paroi intestinale (HPA : membrane plasmique et jonctions cellulaires, cellules CACO-2)."
-      de: "LSR sitzt in der Membran dort, wo sich benachbarte Zellen berühren, und hilft, die Ecken abzudichten, an denen drei Zellen der Darmschleimhaut zusammentreffen (HPA: Plasmamembran und Zellverbindungen, CACO-2-Zellen)."
+      en: "LSR sits in the membrane where neighbouring cells touch, and helps seal the corners where three gut-lining cells meet (Human Protein Atlas: plasma membrane and cell junctions, CACO-2 cells)."
+      fr: "LSR se trouve dans la membrane, là où les cellules voisines se touchent, et aide à sceller les coins où se rejoignent trois cellules de la muqueuse intestinale (Human Protein Atlas : membrane plasmique et jonctions cellulaires, cellules CACO-2)."
+      de: "LSR sitzt in der Membran dort, wo sich benachbarte Zellen berühren, und hilft, die Ecken abzudichten, an denen drei Zellen der Darmschleimhaut zusammentreffen (Human Protein Atlas: Plasmamembran und Zellverbindungen, CACO-2-Zellen)."
   - id: ctnnb1
     image:
       src: hpa-cell-edge-images/ctnnb1-a431.jpg
       alt:
         en: "Fluorescence micrograph: large flat cells with a faint green inside, separated by thick, bright green borders; blue nuclei in the middle."
-        fr: "Image de microscopie à fluorescence : de grandes cellules plates à l'intérieur légèrement vert, séparées par d'épaisses bordures vert vif ; des noyaux bleus au milieu."
+        fr: "Image de microscopie à fluorescence : de grandes cellules plates à l'intérieur légèrement vert, séparées par d'épaisses bordures vert vif ; des noyaux bleus au milieu."
         de: "Fluoreszenzmikroskopisches Bild: große, flache Zellen mit schwach grünem Inneren, getrennt durch dicke, leuchtend grüne Grenzen; blaue Zellkerne in der Mitte."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
@@ -52,15 +52,15 @@ candidates:
     valid: true
     tier: 1
     note:
-      en: "Beta-catenin helps neighbouring cells hold on to each other at their edges (cell adhesion), so the borders between cells light up (HPA: plasma membrane and cell junctions, A-431 skin cancer cells)."
-      fr: "La bêta-caténine aide les cellules voisines à s'accrocher les unes aux autres par leurs bords (adhérence cellulaire) : les frontières entre cellules s'illuminent (HPA : membrane plasmique et jonctions cellulaires, cellules de cancer de la peau A-431)."
-      de: "Beta-Catenin hilft benachbarten Zellen, sich an ihren Rändern aneinander festzuhalten (Zelladhäsion), deshalb leuchten die Grenzen zwischen den Zellen (HPA: Plasmamembran und Zellverbindungen, A-431-Hautkrebszellen)."
+      en: "Beta-catenin helps neighbouring cells hold on to each other at their edges (cell adhesion), so the borders between cells light up (Human Protein Atlas: plasma membrane and cell junctions, A-431 skin cancer cells)."
+      fr: "La bêta-caténine aide les cellules voisines à s'accrocher les unes aux autres par leurs bords (adhérence cellulaire) : les frontières entre cellules s'illuminent (Human Protein Atlas : membrane plasmique et jonctions cellulaires, cellules de cancer de la peau A-431)."
+      de: "Beta-Catenin hilft benachbarten Zellen, sich an ihren Rändern aneinander festzuhalten (Zelladhäsion), deshalb leuchten die Grenzen zwischen den Zellen (Human Protein Atlas: Plasmamembran und Zellverbindungen, A-431-Hautkrebszellen)."
   - id: slc2a1
     image:
       src: hpa-cell-edge-images/slc2a1-hepg2.jpg
       alt:
         en: "Fluorescence micrograph: a small clump of cells on a black background; some cells have a bright green rim, others a fainter rim with a few green dots, around blue nuclei."
-        fr: "Image de microscopie à fluorescence : un petit amas de cellules sur fond noir ; certaines ont un contour vert vif, d'autres un contour plus pâle avec quelques points verts, autour de noyaux bleus."
+        fr: "Image de microscopie à fluorescence : un petit amas de cellules sur fond noir ; certaines ont un contour vert vif, d'autres un contour plus pâle avec quelques points verts, autour de noyaux bleus."
         de: "Fluoreszenzmikroskopisches Bild: ein kleiner Zellhaufen auf schwarzem Grund; manche Zellen haben einen leuchtend grünen Rand, andere einen schwächeren Rand mit ein paar grünen Punkten, um blaue Zellkerne."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
@@ -69,9 +69,9 @@ candidates:
     valid: true
     tier: 2
     note:
-      en: "GLUT1 is a door (a transporter) in the cell's outer skin that lets sugar in. Some cells here have more of it than others (HPA: plasma membrane, Hep-G2 liver cancer cells)."
-      fr: "GLUT1 est une porte (un transporteur) dans la peau extérieure de la cellule, qui laisse entrer le sucre. Ici, certaines cellules en ont plus que d'autres (HPA : membrane plasmique, cellules de cancer du foie Hep-G2)."
-      de: "GLUT1 ist eine Tür (ein Transporter) in der äußeren Haut der Zelle, die Zucker hereinlässt. Manche Zellen hier haben mehr davon als andere (HPA: Plasmamembran, Hep-G2-Leberkrebszellen)."
+      en: "GLUT1 is a door (a transporter) in the cell's outer skin that lets sugar in. Some cells here have more of it than others (Human Protein Atlas: plasma membrane, Hep-G2 liver cancer cells)."
+      fr: "GLUT1 est une porte (un transporteur) dans la peau extérieure de la cellule, qui laisse entrer le sucre. Ici, certaines cellules en ont plus que d'autres (Human Protein Atlas : membrane plasmique, cellules de cancer du foie Hep-G2)."
+      de: "GLUT1 ist eine Tür (ein Transporter) in der äußeren Haut der Zelle, die Zucker hereinlässt. Manche Zellen hier haben mehr davon als andere (Human Protein Atlas: Plasmamembran, Hep-G2-Leberkrebszellen)."
   - id: erbb2
     image:
       src: hpa-cell-edge-images/erbb2-rt4.jpg
@@ -86,16 +86,16 @@ candidates:
     valid: true
     tier: 3
     note:
-      en: "HER2 is an antenna (a receptor) in the membrane that picks up growth signals. The faint outlines are easy to miss (HPA: plasma membrane, RT-4 bladder cancer cells)."
-      fr: "HER2 est une antenne (un récepteur) dans la membrane qui capte des signaux de croissance. Ses contours pâles passent facilement inaperçus (HPA : membrane plasmique, cellules de cancer de la vessie RT-4)."
-      de: "HER2 ist eine Antenne (ein Rezeptor) in der Membran, die Wachstumssignale empfängt. Die schwachen Umrisse übersieht man leicht (HPA: Plasmamembran, RT-4-Blasenkrebszellen)."
+      en: "HER2 is an antenna (a receptor) in the membrane that picks up growth signals. The faint outlines are easy to miss (Human Protein Atlas: plasma membrane, RT-4 bladder cancer cells)."
+      fr: "HER2 est une antenne (un récepteur) dans la membrane qui capte des signaux de croissance. Ses contours pâles passent facilement inaperçus (Human Protein Atlas : membrane plasmique, cellules de cancer de la vessie RT-4)."
+      de: "HER2 ist eine Antenne (ein Rezeptor) in der Membran, die Wachstumssignale empfängt. Die schwachen Umrisse übersieht man leicht (Human Protein Atlas: Plasmamembran, RT-4-Blasenkrebszellen)."
   # --- decoys: inside the cell ---
   - id: hdac1
     image:
       src: hpa-cell-edge-images/hdac1-a431.jpg
       alt:
         en: "Fluorescence micrograph: a few scattered oval nuclei glowing bright green and turquoise on a black background; nothing green around them."
-        fr: "Image de microscopie à fluorescence : quelques noyaux ovales dispersés, qui brillent en vert vif et turquoise sur fond noir ; rien de vert autour."
+        fr: "Image de microscopie à fluorescence : quelques noyaux ovales dispersés, qui brillent en vert vif et turquoise sur fond noir ; rien de vert autour."
         de: "Fluoreszenzmikroskopisches Bild: ein paar verstreute ovale Zellkerne, die auf schwarzem Grund leuchtend grün und türkis strahlen; um sie herum nichts Grünes."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
@@ -103,9 +103,9 @@ candidates:
       modified: true
     valid: false
     note:
-      en: "HDAC1 helps pack DNA and switch genes off, so it works inside the nucleus, which turns green (HPA: nucleoplasm, A-431 cells)."
-      fr: "HDAC1 aide à compacter l'ADN et à éteindre des gènes : elle travaille donc dans le noyau, qui devient vert (HPA : nucléoplasme, cellules A-431)."
-      de: "HDAC1 hilft, DNA zu verpacken und Gene abzuschalten, deshalb arbeitet es im Zellkern, der grün wird (HPA: Nukleoplasma, A-431-Zellen)."
+      en: "HDAC1 helps pack DNA and switch genes off, so it works inside the nucleus, which turns green (Human Protein Atlas: nucleoplasm, A-431 cells)."
+      fr: "HDAC1 aide à compacter l'ADN et à éteindre des gènes : elle travaille donc dans le noyau, qui devient vert (Human Protein Atlas : nucléoplasme, cellules A-431)."
+      de: "HDAC1 hilft, DNA zu verpacken und Gene abzuschalten, deshalb arbeitet es im Zellkern, der grün wird (Human Protein Atlas: Nukleoplasma, A-431-Zellen)."
   - id: phb2
     image:
       src: hpa-cell-edge-images/phb2-a431.jpg
@@ -119,15 +119,15 @@ candidates:
       modified: true
     valid: false
     note:
-      en: "Prohibitin 2 works inside mitochondria, the cell's power plants: green threads around the nucleus, not an outline (HPA: mitochondria, A-431 cells)."
-      fr: "La prohibitine 2 travaille dans les mitochondries, les centrales électriques de la cellule : des filaments verts autour du noyau, pas un contour (HPA : mitochondries, cellules A-431)."
-      de: "Prohibitin 2 arbeitet in den Mitochondrien, den Kraftwerken der Zelle: grüne Fäden um den Zellkern, kein Umriss (HPA: Mitochondrien, A-431-Zellen)."
+      en: "Prohibitin 2 works inside mitochondria, the cell's power plants: green threads around the nucleus, not an outline (Human Protein Atlas: mitochondria, A-431 cells)."
+      fr: "La prohibitine 2 travaille dans les mitochondries, les centrales électriques de la cellule : des filaments verts autour du noyau, pas un contour (Human Protein Atlas : mitochondries, cellules A-431)."
+      de: "Prohibitin 2 arbeitet in den Mitochondrien, den Kraftwerken der Zelle: grüne Fäden um den Zellkern, kein Umriss (Human Protein Atlas: Mitochondrien, A-431-Zellen)."
   - id: b4galt1
     image:
       src: hpa-cell-edge-images/b4galt1-u2os.jpg
       alt:
         en: "Fluorescence micrograph: blue nuclei, each with a small bright green crescent or blob pressed against one side."
-        fr: "Image de microscopie à fluorescence : des noyaux bleus, chacun avec, collé contre un côté, un petit croissant ou une petite tache vert vif."
+        fr: "Image de microscopie à fluorescence : des noyaux bleus ; contre chacun d'eux est collé un petit croissant ou une petite tache vert vif."
         de: "Fluoreszenzmikroskopisches Bild: blaue Zellkerne, jeder mit einem kleinen, leuchtend grünen Halbmond oder Fleck, der an einer Seite anliegt."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Thul et al. 2017, Science, doi:10.1126/science.aal3321)"
       license: CC-BY-4.0
@@ -135,9 +135,9 @@ candidates:
       modified: true
     valid: false
     note:
-      en: "B4GALT1 adds sugar tags to proteins (glycosylation) in the Golgi apparatus, the cell's packing centre, which sits right next to the nucleus (HPA: Golgi apparatus, U2OS cells)."
-      fr: "B4GALT1 ajoute des étiquettes en sucre aux protéines (glycosylation) dans l'appareil de Golgi, le centre d'emballage de la cellule, situé juste à côté du noyau (HPA : appareil de Golgi, cellules U2OS)."
-      de: "B4GALT1 hängt Zuckeranhänger an Proteine (Glykosylierung), und zwar im Golgi-Apparat, dem Packzentrum der Zelle direkt neben dem Zellkern (HPA: Golgi-Apparat, U2OS-Zellen)."
+      en: "B4GALT1 adds sugar tags to proteins (glycosylation) in the Golgi apparatus, the cell's packing centre, which sits right next to the nucleus (Human Protein Atlas: Golgi apparatus, U2OS cells)."
+      fr: "B4GALT1 ajoute des étiquettes en sucre aux protéines (glycosylation) dans l'appareil de Golgi, le centre d'emballage de la cellule, situé juste à côté du noyau (Human Protein Atlas : appareil de Golgi, cellules U2OS)."
+      de: "B4GALT1 hängt Zuckeranhänger an Proteine (Glykosylierung), und zwar im Golgi-Apparat, dem Packzentrum der Zelle direkt neben dem Zellkern (Human Protein Atlas: Golgi-Apparat, U2OS-Zellen)."
   - id: stau1
     image:
       src: hpa-cell-edge-images/stau1-a431.jpg
@@ -151,9 +151,9 @@ candidates:
       modified: true
     valid: false
     note:
-      en: "Staufen 1 carries RNA messages around the cytoplasm, the jelly that fills the cell. The green fills the whole cell instead of drawing its outline (HPA: cytosol, A-431 cells)."
-      fr: "Staufen 1 transporte des messages d'ARN dans le cytoplasme, la gelée qui remplit la cellule. Le vert remplit toute la cellule au lieu d'en dessiner le contour (HPA : cytosol, cellules A-431)."
-      de: "Staufen 1 trägt RNA-Botschaften durch das Zytoplasma, die geleeartige Masse, die die Zelle füllt. Das Grün füllt die ganze Zelle, statt ihren Umriss zu zeichnen (HPA: Zytosol, A-431-Zellen)."
+      en: "Staufen 1 carries RNA messages around the cytoplasm, the jelly that fills the cell. The green fills the whole cell instead of drawing its outline (Human Protein Atlas: cytosol, A-431 cells)."
+      fr: "Staufen 1 transporte des messages d'ARN dans le cytoplasme, la gelée qui remplit la cellule. Le vert remplit toute la cellule au lieu d'en dessiner le contour (Human Protein Atlas : cytosol, cellules A-431)."
+      de: "Staufen 1 trägt RNA-Botschaften durch das Zytoplasma, die geleeartige Masse, die die Zelle füllt. Das Grün füllt die ganze Zelle, statt ihren Umriss zu zeichnen (Human Protein Atlas: Zytosol, A-431-Zellen)."
 reveal:
   - speaker: lumma
     text:
@@ -163,8 +163,8 @@ reveal:
   - speaker: noly
     text:
       en: "And proteins on the surface are easy for medicines to reach! Some breast cancers carry extra HER2 on their cells, and antibody medicines can latch onto it from outside."
-      fr: "Et les protéines à la surface sont faciles à atteindre pour les médicaments ! Certains cancers du sein portent trop de HER2 sur leurs cellules, et des médicaments à base d'anticorps peuvent s'y accrocher depuis l'extérieur."
-      de: "Und Proteine an der Oberfläche sind für Medikamente leicht erreichbar! Manche Brustkrebsarten tragen extra viel HER2 auf ihren Zellen, und Antikörper-Medikamente können sich von außen daran festhalten."
+      fr: "Et les protéines à la surface sont faciles à atteindre pour les médicaments ! Certains cancers du sein portent trop de HER2 sur leurs cellules, et des médicaments à base d'anticorps peuvent s'y accrocher depuis l'extérieur."
+      de: "Und Proteine an der Oberfläche sind für Medikamente leicht erreichbar! Manche Brustkrebsarten tragen besonders viel HER2 auf ihren Zellen, und Antikörper-Medikamente können sich von außen daran festhalten."
 sources:
   - kind: website
     label: "Human Protein Atlas, licence and citation guidelines (CC BY 4.0; image credit: Human Protein Atlas)"

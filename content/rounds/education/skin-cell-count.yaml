@@ -19,9 +19,9 @@ unit: { en: "cells", fr: "cellules", de: "Zellen" }
 tolerance: 1.5
 dimensions: 2
 explain:
-  en: "Careful counts on skin from the arm, back and thigh find about 45,000 to 49,000 living cells per square millimetre of skin surface, in a top layer only about a twentieth of a millimetre thick."
-  fr: "Des comptages minutieux sur de la peau du bras, du dos et de la cuisse trouvent environ 45 000 à 49 000 cellules vivantes par millimètre carré de surface de peau, dans une couche d’à peine un vingtième de millimètre d’épaisseur."
-  de: "Sorgfältige Zählungen an Haut von Arm, Rücken und Oberschenkel finden etwa 45.000 bis 49.000 lebende Zellen pro Quadratmillimeter Hautoberfläche, in einer obersten Schicht von nur etwa einem Zwanzigstel Millimeter Dicke."
+  en: "Careful counts on skin from the arm, back and thigh find about 45,000 to 49,000 living cells per square millimetre of skin surface. The top layer that holds them is only about a twentieth of a millimetre thick."
+  fr: "Des comptages minutieux sur de la peau du bras, du dos et de la cuisse donnent environ 45 000 à 49 000 cellules vivantes par millimètre carré de peau. La couche du dessus, où elles se trouvent, n’a qu’environ un vingtième de millimètre d’épaisseur."
+  de: "Sorgfältige Zählungen an Haut von Arm, Rücken und Oberschenkel ergeben etwa 45.000 bis 49.000 lebende Zellen pro Quadratmillimeter Hautoberfläche. Die oberste Schicht, in der sie liegen, ist nur etwa ein zwanzigstel Millimeter dick."
 reveal:
   - speaker: noly
     text:
@@ -31,7 +31,7 @@ reveal:
   - speaker: lumma
     text:
       en: "And they keep moving: new cells are made at the bottom of the layer and slowly pushed up, until they flatten into the dead flakes at the surface."
-      fr: "Et elles bougent sans cesse : de nouvelles cellules naissent au fond de la couche et remontent lentement, jusqu’à s’aplatir en écailles mortes à la surface."
+      fr: "Et elles bougent sans cesse : de nouvelles cellules naissent à la base de cette couche et remontent lentement, jusqu’à s’aplatir en écailles mortes à la surface."
       de: "Und sie sind ständig unterwegs: Unten in der Schicht entstehen neue Zellen und werden langsam nach oben geschoben, bis sie an der Oberfläche zu toten Schüppchen abflachen."
 sources:
   - kind: literature

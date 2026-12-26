@@ -9,7 +9,7 @@ status: draft
 topics: [histology, cancer]
 context:
   en: "Breast cancer often starts inside milk ducts. Once cancer cells escape into the surrounding tissue, the cancer is called invasive."
-  fr: "Le cancer du sein commence souvent dans les canaux du lait. Quand des cellules cancéreuses s’échappent dans le tissu autour, on dit que le cancer est invasif."
+  fr: "Le cancer du sein commence souvent dans les petits canaux qui transportent le lait. Quand des cellules cancéreuses s’échappent dans le tissu voisin, on dit que le cancer est invasif."
   de: "Brustkrebs beginnt oft in den Milchgängen. Sobald Krebszellen ins umliegende Gewebe entkommen, nennt man den Krebs invasiv."
 prompt:
   en: "Tap a group of cancer cells that has escaped."
@@ -137,14 +137,14 @@ targets:
 reveal:
   - speaker: lumma
     text:
-      en: "See the big space with the smooth edge? That is a swollen duct. Its wall (basement membrane) still holds the cancer in, so doctors call that part \"in situ\", \"in place\". The small clusters outside are invasive."
-      fr: "Tu vois le grand espace au bord lisse ? C’est un canal dilaté. Sa paroi (membrane basale) retient encore le cancer, donc les médecins disent que cette partie est « in situ », « en place ». Les petits amas dehors sont invasifs."
-      de: "Siehst du den großen Raum mit dem glatten Rand? Das ist ein erweiterter Milchgang. Seine Wand (Basalmembran) hält den Krebs noch zurück, deshalb heißt dieser Teil „in situ“, „am Ort“. Die kleinen Häufchen draußen sind invasiv."
+      en: "See the big space with the smooth edge? That is a swollen duct. The cancer inside it hasn't broken out, so doctors call that part \"in situ\" (\"in place\"). The small clusters outside are invasive."
+      fr: "Tu vois le grand espace au bord lisse ? C’est un canal dilaté. Le cancer qu’il contient n’en est pas sorti, donc les médecins disent que cette partie est « in situ » (« en place »). Les petits amas à l’extérieur, eux, sont invasifs."
+      de: "Siehst du den großen Raum mit dem glatten Rand? Das ist ein erweiterter Milchgang. Der Krebs darin ist noch nicht ausgebrochen, deshalb heißt dieser Teil „in situ“ („an Ort und Stelle“). Die kleinen Häufchen draußen sind invasiv."
   - speaker: noly
     text:
-      en: "That matters: once outside, cancer can reach tiny blood and lymph vessels, so it is treated differently. The pink and purple come from a classic dye mix, H&E: purple for nuclei, pink for most of the rest."
-      fr: "Ça a son importance : une fois dehors, le cancer peut atteindre de minuscules vaisseaux sanguins et lymphatiques, donc on le soigne autrement. Le rose et le violet viennent d’un mélange de colorants classique, HE : violet pour les noyaux, rose pour presque tout le reste."
-      de: "Das ist wichtig: Draußen kann der Krebs winzige Blut- und Lymphgefäße erreichen, deshalb wird er anders behandelt. Rosa und Lila stammen von einer klassischen Farbmischung, HE: Lila für die Zellkerne, Rosa für fast alles andere."
+      en: "That matters: once outside, cancer can reach tiny blood and lymph vessels, so it is treated differently. The pink and purple come from a classic pair of dyes (H&E): purple for nuclei, pink for most of the rest."
+      fr: "Et c’est important : à l’extérieur, le cancer peut atteindre de minuscules vaisseaux sanguins et lymphatiques, donc on le soigne autrement. Le rose et le violet viennent d’un duo de colorants classique (HE) : violet pour les noyaux, rose pour presque tout le reste."
+      de: "Das ist wichtig: Draußen kann der Krebs winzige Blut- und Lymphgefäße erreichen, deshalb wird er anders behandelt. Rosa und Lila stammen von zwei klassischen Farbstoffen (HE): Lila für die Zellkerne, Rosa für fast alles andere."
 sources:
   - kind: website
     label: "Sarahkayb, \"Breast EncystedPapillaryCarcinoma InfiltratingDuctalCarcinoma PA\" (own work, CC BY-SA 4.0), Wikimedia Commons file page"

@@ -8,7 +8,7 @@ status: draft
 topics: [technologies, multi-omics, spatial-omics]
 prompt:
   en: "As of December 2026, which of these pairs have a published spatial method that measures both in the same tissue section?"
-  fr: "En décembre 2026, lesquelles de ces paires ont une méthode spatiale publiée qui mesure les deux dans la même coupe de tissu ?"
+  fr: "En décembre 2026, pour lesquelles de ces paires existe-t-il une méthode spatiale publiée qui mesure les deux dans la même coupe de tissu ?"
   de: "Für welche dieser Paare gibt es (Stand Dezember 2026) eine publizierte räumliche Methode, die beide im selben Gewebeschnitt misst?"
 candidates:
   - id: rna-protein
@@ -17,16 +17,16 @@ candidates:
     tier: 1
     note:
       en: "DBiT-seq (2020), SPOTS and spatial-CITE-seq (2023): DNA-tagged antibodies are captured with the mRNA on the same barcoded section."
-      fr: "DBiT-seq (2020), SPOTS et spatial-CITE-seq (2023) : des anticorps couplés à des étiquettes ADN sont capturés avec l'ARNm sur la même coupe barcodée."
+      fr: "DBiT-seq (2020), SPOTS et spatial-CITE-seq (2023) : des anticorps couplés à des étiquettes ADN sont capturés avec l'ARNm sur la même coupe, munie de codes-barres."
       de: "DBiT-seq (2020), SPOTS und Spatial-CITE-seq (2023): DNA-markierte Antikörper werden zusammen mit der mRNA auf demselben barcodierten Schnitt erfasst."
   - id: atac-rna
     label: { en: "Chromatin accessibility + transcriptome", fr: "Accessibilité de la chromatine + transcriptome", de: "Chromatin-Zugänglichkeit + Transkriptom" }
     valid: true
     tier: 2
     note:
-      en: "Spatial ATAC–RNA-seq and MISAR-seq (2023) co-profile both per pixel; Slide-tags (2024) does it in single nuclei that were tagged in the section before dissociation."
-      fr: "Spatial ATAC–RNA-seq et MISAR-seq (2023) profilent les deux par pixel ; Slide-tags (2024) le fait dans des noyaux uniques, marqués dans la coupe avant la dissociation."
-      de: "Spatial ATAC–RNA-seq und MISAR-seq (2023) erfassen beides pro Pixel; Slide-tags (2024) tut es in einzelnen Zellkernen, die vor der Dissoziation im Schnitt markiert wurden."
+      en: "Spatial ATAC–RNA-seq and MISAR-seq (2023) measure both in every pixel. Slide-tags (2024) measures both in single nuclei, which are tagged in the section before dissociation."
+      fr: "Spatial ATAC–RNA-seq et MISAR-seq (2023) mesurent les deux dans chaque pixel. Slide-tags (2024) les mesure dans des noyaux individuels, marqués dans la coupe avant la dissociation."
+      de: "Spatial ATAC–RNA-seq und MISAR-seq (2023) messen beides in jedem Pixel. Slide-tags (2024) misst beides in einzelnen Zellkernen, die vor der Dissoziation im Schnitt markiert werden."
   - id: histone-rna
     label: { en: "Genome-wide histone marks + transcriptome", fr: "Marques d'histones (génome entier) + transcriptome", de: "Genomweite Histonmarken + Transkriptom" }
     valid: true
@@ -40,9 +40,9 @@ candidates:
     valid: true
     tier: 2
     note:
-      en: "Slide-TCR-seq (2022) and Spatial VDJ (2023) capture immune receptor sequences with the transcriptome, so clones can be placed in the tissue."
-      fr: "Slide-TCR-seq (2022) et Spatial VDJ (2023) capturent les séquences des récepteurs immunitaires avec le transcriptome, ce qui place les clones dans le tissu."
-      de: "Slide-TCR-seq (2022) und Spatial VDJ (2023) erfassen Immunrezeptorsequenzen zusammen mit dem Transkriptom, sodass sich Klone im Gewebe verorten lassen."
+      en: "Slide-TCR-seq (2022) and Spatial VDJ (2023) capture immune receptor sequences with the transcriptome, so clones can be located in the tissue."
+      fr: "Slide-TCR-seq (2022) et Spatial VDJ (2023) capturent les séquences des récepteurs immunitaires avec le transcriptome, ce qui permet de localiser les clones dans le tissu."
+      de: "Slide-TCR-seq (2022) und Spatial VDJ (2023) erfassen Immunrezeptorsequenzen zusammen mit dem Transkriptom, sodass sich Klone im Gewebe lokalisieren lassen."
   - id: metabolites-rna
     label: { en: "Metabolites + whole transcriptome", fr: "Métabolites + transcriptome entier", de: "Metabolite + Gesamttranskriptom" }
     valid: true
@@ -70,9 +70,9 @@ candidates:
     label: { en: "Whole proteome + morphology, per single cell", fr: "Protéome entier + morphologie, par cellule", de: "Gesamtproteom + Morphologie, pro Einzelzelle" }
     valid: false
     note:
-      en: "Deep Visual Proteomics links cell images to mass spectrometry: scDVP (2023) quantified about 1,700 proteins per hepatocyte slice, and single-cell mass spectrometry now reaches about 5,000 in cultured cells, still far from all."
-      fr: "La Deep Visual Proteomics relie les images des cellules à la spectrométrie de masse : scDVP (2023) quantifiait environ 1 700 protéines par coupe d'hépatocyte, et la spectrométrie de masse unicellulaire atteint aujourd'hui environ 5 000 protéines dans des cellules en culture, encore loin de toutes."
-      de: "Deep Visual Proteomics verknüpft Zellbilder mit Massenspektrometrie: scDVP (2023) quantifizierte etwa 1.700 Proteine pro Hepatozyten-Anschnitt, und Single-Cell-Massenspektrometrie erreicht heute etwa 5.000 Proteine in kultivierten Zellen, noch weit entfernt von allen."
+      en: "Deep Visual Proteomics links cell images to mass spectrometry, but reads only part of the proteome. scDVP (2023) quantified about 1,700 proteins per hepatocyte slice. Single-cell mass spectrometry now reaches about 5,000 in cultured cells, still far from all."
+      fr: "La Deep Visual Proteomics relie les images des cellules à la spectrométrie de masse, mais ne lit qu'une partie du protéome. scDVP (2023) quantifiait environ 1 700 protéines par coupe d'hépatocyte. La spectrométrie de masse en cellule unique en atteint aujourd'hui environ 5 000 dans des cellules en culture, encore loin du total."
+      de: "Deep Visual Proteomics verknüpft Zellbilder mit Massenspektrometrie, liest aber nur einen Teil des Proteoms. scDVP (2023) quantifizierte etwa 1.700 Proteine pro Hepatozyten-Anschnitt. Single-Cell-Massenspektrometrie erreicht heute etwa 5.000 Proteine in kultivierten Zellen, noch weit entfernt von allen."
   - id: metabolome-transcriptome
     label: { en: "Whole metabolome + transcriptome", fr: "Métabolome entier + transcriptome", de: "Gesamtmetabolom + Transkriptom" }
     valid: false
@@ -81,9 +81,9 @@ candidates:
       fr: "SMA associe l'ARN à des métabolites, mais aucune méthode de spectrométrie de masse ne détecte tous les métabolites : ce qui s'ionise dépend de la matrice, de la polarité et de la gamme de masse."
       de: "SMA kombiniert RNA mit Metaboliten, doch keine massenspektrometrische Methode erfasst jeden Metaboliten: Was ionisiert, hängt von Matrix, Polarität und Massenbereich ab."
 reveal:
-  en: "By December 2026, same-section spatial methods pair the transcriptome with proteins (DBiT-seq, SPOTS, spatial-CITE-seq), chromatin accessibility and histone marks (spatial ATAC–RNA-seq, spatial CUT&Tag–RNA-seq, MISAR-seq, Slide-tags), DNA methylation (spatial-DMT), immune receptor sequences (Slide-TCR-seq, Spatial VDJ) and metabolites (SMA). \"Whole transcriptome\" means genome-wide capture, as the field uses the term; no proteomics or metabolomics method comes close to that coverage. Antibodies and mass spectrometry each read a subset, so pairs that need every protein or every metabolite remain out of reach."
-  fr: "En décembre 2026, des méthodes spatiales sur une même coupe associent le transcriptome aux protéines (DBiT-seq, SPOTS, spatial-CITE-seq), à l'accessibilité de la chromatine et aux marques d'histones (spatial ATAC–RNA-seq, spatial CUT&Tag–RNA-seq, MISAR-seq, Slide-tags), à la méthylation de l'ADN (spatial-DMT), aux séquences des récepteurs immunitaires (Slide-TCR-seq, Spatial VDJ) et aux métabolites (SMA). « Transcriptome entier » désigne une capture à l'échelle du génome, au sens où le domaine l'emploie ; aucune méthode de protéomique ou de métabolomique n'approche cette couverture. Anticorps et spectrométrie de masse n'en lisent chacun qu'une partie, donc les paires qui exigent toutes les protéines ou tous les métabolites restent hors de portée."
-  de: "Stand Dezember 2026 kombinieren räumliche Methoden auf demselben Schnitt das Transkriptom mit Proteinen (DBiT-seq, SPOTS, Spatial-CITE-seq), Chromatin-Zugänglichkeit und Histonmarken (Spatial ATAC–RNA-seq, Spatial CUT&Tag–RNA-seq, MISAR-seq, Slide-tags), DNA-Methylierung (Spatial-DMT), Immunrezeptorsequenzen (Slide-TCR-seq, Spatial VDJ) und Metaboliten (SMA). „Gesamttranskriptom“ heißt hier genomweite Erfassung, wie das Feld den Begriff verwendet; keine Proteomik- oder Metabolomik-Methode kommt an diese Abdeckung heran. Antikörper und Massenspektrometrie lesen jeweils nur einen Teil, daher bleiben Paare, die jedes Protein oder jeden Metaboliten erfordern, außer Reichweite."
+  en: "By December 2026, spatial methods have measured the transcriptome on the same section as proteins, chromatin accessibility, histone marks, DNA methylation, immune receptor sequences or metabolites. \"Whole transcriptome\" means genome-wide capture here, as the field uses the term. No proteomics or metabolomics method comes close to that coverage: antibodies and mass spectrometry each read only a subset. Pairs that need every protein or every metabolite therefore remain out of reach."
+  fr: "En décembre 2026, des méthodes spatiales mesurent sur une même coupe le transcriptome et une autre couche : protéines, accessibilité de la chromatine, marques d'histones, méthylation de l'ADN, séquences des récepteurs immunitaires ou métabolites. « Transcriptome entier » désigne ici une capture à l'échelle du génome, selon l'usage du domaine. Aucune méthode de protéomique ou de métabolomique n'approche cette couverture : les anticorps comme la spectrométrie de masse ne lisent qu'une partie des molécules. Les paires qui exigent toutes les protéines ou tous les métabolites restent donc hors de portée."
+  de: "Stand Dezember 2026 messen räumliche Methoden auf demselben Schnitt das Transkriptom zusammen mit Proteinen, Chromatin-Zugänglichkeit, Histonmarken, DNA-Methylierung, Immunrezeptorsequenzen oder Metaboliten. „Gesamttranskriptom“ steht hier, wie im Feld üblich, für eine genomweite Erfassung. Keine Proteomik- oder Metabolomik-Methode kommt an diese Abdeckung heran: Antikörper und Massenspektrometrie lesen jeweils nur einen Teil. Paare, die jedes Protein oder jeden Metaboliten erfordern, bleiben deshalb außer Reichweite."
 sources:
   - kind: literature
     label: "Vandereyken et al. (2023) Methods and applications for single-cell and spatial multi-omics. Nat Rev Genet 24:494-515"

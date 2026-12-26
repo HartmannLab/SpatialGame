@@ -7,7 +7,7 @@ status: draft
 topics: [computational-methods, imaging, proteins]
 context:
   en: "In multiplexed imaging (IMC, MIBI, cyclic IF), cell intensities are often arcsinh-transformed and clipped at a high percentile before clustering."
-  fr: "En imagerie multiplexée (IMC, MIBI, IF cyclique), on applique souvent aux intensités une transformation arcsinh et un écrêtage à un percentile élevé avant le clustering."
+  fr: "En imagerie multiplexée (IMC, MIBI, IF cyclique), on applique souvent aux intensités des cellules une transformation arcsinh et un écrêtage à un percentile élevé avant le clustering."
   de: "In der Multiplex-Bildgebung (IMC, MIBI, zyklische IF) werden Zellintensitäten vor dem Clustering oft arcsinh-transformiert und bei einem hohen Perzentil gekappt."
 prompt:
   en: "Which of these are reasons to do so?"
@@ -29,23 +29,23 @@ candidates:
     note:
       en: "Clipping at, say, the 99th percentile limits values from hot pixels, debris or antibody aggregates, so a handful of outliers no longer sets a channel's scale."
       fr: "Écrêter, p. ex. au 99e percentile, limite les valeurs dues aux pixels chauds, aux débris ou aux agrégats d'anticorps : une poignée de valeurs aberrantes ne fixe plus l'échelle d'un canal."
-      de: "Kappen, z. B. beim 99. Perzentil, begrenzt Werte aus Hot Pixels, Debris oder Antikörperaggregaten, sodass wenige Ausreißer nicht mehr die Skala eines Kanals bestimmen."
+      de: "Kappt man z. B. beim 99. Perzentil, begrenzt das die Werte aus Hot Pixels, Debris oder Antikörperaggregaten. Wenige Ausreißer bestimmen dann nicht mehr die Skala eines Kanals."
   - id: bright-dim
-    label: { en: "Stop bright markers outweighing dim ones", fr: "Empêcher les marqueurs brillants d'écraser les faibles", de: "Verhindern, dass helle Marker schwache übertönen" }
+    label: { en: "Stop bright markers outweighing dim ones", fr: "Empêcher les marqueurs brillants d'écraser les faibles", de: "Verhindern, dass helle Marker schwache dominieren" }
     valid: true
     tier: 2
     note:
       en: "Raw ranges depend on the antibody, the tag and the acquisition, so bright markers would dominate Euclidean distances. The transform shrinks these differences; a per-marker scaling (z-score or 0–1) often follows."
-      fr: "Les plages brutes dépendent de l'anticorps, de l'étiquette (métal ou fluorophore) et de l'acquisition : les marqueurs brillants domineraient les distances euclidiennes. La transformation réduit ces écarts ; une mise à l'échelle par marqueur (score z ou 0–1) suit souvent."
+      fr: "Les gammes d'intensité brutes dépendent de l'anticorps, de l'étiquette (métal ou fluorophore) et de l'acquisition : les marqueurs brillants domineraient les distances euclidiennes. La transformation réduit ces écarts ; une mise à l'échelle par marqueur (score z ou 0–1) suit souvent."
       de: "Die Rohwertebereiche hängen von Antikörper, Tag und Aufnahme ab, sodass helle Marker die euklidischen Distanzen dominieren würden. Die Transformation verkleinert diese Unterschiede; oft folgt eine Skalierung pro Marker (z-Score oder 0–1)."
   - id: near-zero
-    label: { en: "Handle zeros and negatives after background subtraction", fr: "Gérer les zéros et les valeurs négatives après soustraction du fond", de: "Nullen und negative Werte nach Hintergrundabzug verkraften" }
+    label: { en: "Handle zeros and negatives after background subtraction", fr: "Gérer les zéros et les valeurs négatives après soustraction du fond", de: "Nullen und negative Werte nach Hintergrundabzug verarbeiten" }
     valid: true
     tier: 2
     note:
-      en: "Arcsinh is near-linear below the cofactor and log-like above it, and it accepts zeros and the negative values left by background subtraction. A plain log would spread near-zero background over a wide range, where it can look like separate populations."
-      fr: "L'arcsinh est quasi linéaire sous le cofacteur et logarithmique au-dessus, et il accepte les zéros et les valeurs négatives laissées par la soustraction du bruit de fond. Un simple logarithme étalerait le bruit de fond proche de zéro sur une large plage, où il peut ressembler à des populations distinctes."
-      de: "Die Arcsinh-Transformation ist unterhalb des Kofaktors nahezu linear und darüber logarithmusartig, und sie verträgt Nullen und die negativen Werte nach einer Hintergrundsubtraktion. Ein einfacher Logarithmus würde Hintergrund nahe null über einen weiten Bereich spreizen, wo er wie eigene Populationen aussehen kann."
+      en: "Arcsinh accepts zeros and the negative values left by background subtraction. It is near-linear below the cofactor and log-like above it. A plain log would spread near-zero background over a wide range, where it can look like separate populations."
+      fr: "L'arcsinh accepte les zéros et les valeurs négatives laissées par la soustraction du bruit de fond. Il est quasi linéaire sous le cofacteur et proche d'un logarithme au-dessus. Un simple logarithme étalerait le bruit de fond proche de zéro sur une large plage, où il peut ressembler à des populations distinctes."
+      de: "Arcsinh verarbeitet auch Nullen und die negativen Werte, die nach dem Hintergrundabzug bleiben. Die Funktion ist unterhalb des Kofaktors nahezu linear und verläuft darüber wie ein Logarithmus. Ein einfacher Logarithmus würde Hintergrund nahe null über einen weiten Bereich spreizen, wo er wie eigene Populationen aussehen kann."
   - id: variance
     label: { en: "Even out noise across the intensity range", fr: "Égaliser le bruit sur toute la gamme d'intensités", de: "Rauschen über den ganzen Intensitätsbereich angleichen" }
     valid: true
@@ -58,16 +58,16 @@ candidates:
     label: { en: "Remove tissue autofluorescence", fr: "Supprimer l'autofluorescence du tissu", de: "Autofluoreszenz des Gewebes entfernen" }
     valid: false
     note:
-      en: "Arcsinh and clipping are monotone: they rescale every value, autofluorescence included, but can't tell it apart from antibody signal. Cyclic IF handles it by imaging and subtracting a background or bleached cycle; mass-based IMC and MIBI detect metal tags, so they have no autofluorescence to begin with."
-      fr: "L'arcsinh et l'écrêtage sont monotones : ils remettent à l'échelle toutes les valeurs, autofluorescence comprise, sans pouvoir la distinguer du signal des anticorps. L'IF cyclique la traite en imageant puis en soustrayant un cycle de fond ou de photoblanchiment ; l'IMC et la MIBI, à base de masse, détectent des étiquettes métalliques et n'ont donc pas d'autofluorescence."
-      de: "Arcsinh und Kappen sind monoton: Sie skalieren jeden Wert um, Autofluoreszenz eingeschlossen, können sie aber nicht vom Antikörpersignal unterscheiden. Zyklische IF behandelt sie, indem ein Hintergrund- oder Bleichzyklus aufgenommen und abgezogen wird; massenbasierte IMC und MIBI detektieren Metall-Tags und haben daher gar keine Autofluoreszenz."
+      en: "Arcsinh and clipping act on every value, autofluorescence included, and can't tell it apart from antibody signal. Cyclic IF removes it by imaging a background or bleached cycle and subtracting it. IMC and MIBI detect metal tags, so they have no autofluorescence."
+      fr: "L'arcsinh et l'écrêtage s'appliquent à toutes les valeurs, autofluorescence comprise, sans pouvoir la distinguer du signal des anticorps. En IF cyclique, on acquiert un cycle à blanc ou après photoblanchiment, puis on le soustrait. L'IMC et la MIBI détectent des étiquettes métalliques et n'ont donc pas d'autofluorescence."
+      de: "Arcsinh und Kappen wirken auf jeden Wert, auch auf die Autofluoreszenz, können sie aber nicht vom Antikörpersignal unterscheiden. Bei zyklischer IF nimmt man einen Hintergrund- oder Bleichzyklus auf und zieht ihn ab. IMC und MIBI detektieren Metall-Tags und haben daher keine Autofluoreszenz."
   - id: spillover
-    label: { en: "Undo spillover between metal or dye channels", fr: "Annuler le spillover entre canaux de métaux ou de fluorophores", de: "Spillover zwischen Metall- oder Farbstoffkanälen beheben" }
+    label: { en: "Undo spillover between metal or dye channels", fr: "Corriger le spillover entre canaux de métaux ou de fluorophores", de: "Spillover zwischen Metall- oder Farbstoffkanälen beheben" }
     valid: false
     note:
-      en: "Channel crosstalk (isotope impurities and oxides in mass-based imaging, spectral bleed-through in fluorescence) is removed by a separate, linear compensation step on the untransformed intensities, before the transform."
-      fr: "Le spillover entre canaux (impuretés isotopiques et oxydes en imagerie par spectrométrie de masse, débordement spectral en fluorescence) se corrige par une étape de compensation linéaire distincte, sur les intensités non transformées, avant la transformation."
-      de: "Kanal-Crosstalk (Isotopenverunreinigungen und Oxide beim massenbasierten Imaging, spektrales Durchbluten bei Fluoreszenz) wird in einem eigenen, linearen Kompensationsschritt auf den untransformierten Intensitäten entfernt, vor der Transformation."
+      en: "Spillover comes from isotope impurities and oxides in mass-based imaging, and from spectral overlap in fluorescence. A separate, linear compensation step removes it from the untransformed intensities, before the transform."
+      fr: "Le spillover vient des impuretés isotopiques et des oxydes en imagerie par spectrométrie de masse, et du recouvrement spectral en fluorescence. On le corrige avant la transformation, par une étape distincte de compensation linéaire sur les intensités non transformées."
+      de: "Spillover entsteht bei massenbasierter Bildgebung durch Isotopenverunreinigungen und Oxide, bei Fluoreszenz durch spektrale Überlappung. Er wird vor der Transformation entfernt, in einem eigenen, linearen Kompensationsschritt auf den untransformierten Intensitäten."
   - id: segmentation
     label: { en: "Fix signal mixed in by segmentation errors", fr: "Corriger le signal mélangé par des erreurs de segmentation", de: "Durch Segmentierungsfehler vermischtes Signal korrigieren" }
     valid: false
@@ -83,9 +83,9 @@ candidates:
       fr: "Une transformation monotone conserve l'ordre des valeurs et n'apporte aucun étalonnage. Les intensités restent relatives : elles dépendent de l'affinité de l'anticorps, de l'étiquette et de l'acquisition."
       de: "Eine monotone Transformation erhält die Reihenfolge der Werte und liefert keine Kalibrierung. Intensitäten bleiben relativ: Sie hängen von Antikörperaffinität, Tag und Aufnahme ab."
 reveal:
-  en: "Marker intensities are skewed over orders of magnitude, with rare extreme values from hot pixels or debris. Arcsinh compresses the high end while staying near-linear around zero (the cofactor sets where it switches), percentile clipping caps outliers, and per-marker scaling puts channels on a similar footing. Spillover compensation comes before, on the raw signal; batch correction and lateral-spillover correction are separate steps."
-  fr: "Les intensités des marqueurs sont asymétriques sur plusieurs ordres de grandeur, avec de rares valeurs extrêmes dues aux pixels chauds ou aux débris. L'arcsinh comprime les fortes valeurs tout en restant quasi linéaire autour de zéro (le cofacteur fixe la bascule), l'écrêtage par percentile plafonne les valeurs aberrantes, et une mise à l'échelle par marqueur met les canaux sur un pied d'égalité. La compensation du spillover se fait avant, sur le signal brut ; la correction des effets de lot et celle du spillover latéral sont des étapes distinctes."
-  de: "Markerintensitäten sind über Größenordnungen schief verteilt, mit seltenen Extremwerten aus Hot Pixels oder Debris. Arcsinh staucht die hohen Werte und bleibt um null nahezu linear (der Kofaktor legt den Übergang fest), das Kappen bei einem Perzentil begrenzt Ausreißer, und eine Skalierung pro Marker stellt die Kanäle gleich. Die Spillover-Kompensation kommt davor, auf dem Rohsignal; Batch-Korrektur und Korrektur des lateralen Spillovers sind eigene Schritte."
+  en: "Arcsinh and clipping act on one value at a time. They compress the scale of each marker, so bright markers and outliers weigh less in the distances used for clustering. They cannot tell where a signal comes from, so autofluorescence, spillover and segmentation errors need their own corrections. The order matters: spillover compensation comes before, on the raw signal, and a scaling per marker often follows. Batch correction is a separate step. The arcsinh cofactor sets where the scale switches from near-linear to logarithmic."
+  fr: "L'arcsinh et l'écrêtage agissent sur chaque valeur séparément. Ils compriment l'échelle de chaque marqueur, si bien que les marqueurs brillants et les valeurs aberrantes pèsent moins dans les distances utilisées par le clustering. Ils n'indiquent pas d'où vient un signal : l'autofluorescence, le spillover et les erreurs de segmentation demandent leurs propres corrections. L'ordre compte : la compensation du spillover se fait avant, sur le signal brut, et une mise à l'échelle par marqueur suit souvent. La correction des effets de lot est une étape à part. Le cofacteur de l'arcsinh fixe le point où l'échelle passe de quasi linéaire à logarithmique."
+  de: "Arcsinh und Kappen wirken auf jeden Wert einzeln. Sie stauchen die Skala jedes Markers, sodass helle Marker und Ausreißer in den Distanzen für das Clustering weniger Gewicht haben. Woher ein Signal stammt, erkennen sie nicht: Autofluoreszenz, Spillover und Segmentierungsfehler brauchen eigene Korrekturen. Die Reihenfolge ist wichtig: Die Spillover-Kompensation kommt davor, auf dem Rohsignal, und oft folgt eine Skalierung pro Marker. Die Batch-Korrektur ist ein eigener Schritt. Der Arcsinh-Kofaktor legt fest, wo die Skala von nahezu linear zu logarithmisch übergeht."
 sources:
   - kind: literature
     label: "Bendall et al. (2011) Single-cell mass cytometry of differential immune and drug responses across a human hematopoietic continuum (arcsinh transform of ion counts). Science 332:687-696"

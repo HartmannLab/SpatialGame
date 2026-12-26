@@ -6,9 +6,9 @@ type: pick
 status: draft
 topics: [quality-control, computational-methods, imaging]
 context:
-  en: "You cluster multiplexed images from several patients. One cell type shows up in only one slide or field of view."
-  fr: "Tu fais un clustering d'images multiplexées de plusieurs patients. Un type cellulaire n'apparaît que sur une seule lame ou un seul champ de vue."
-  de: "Du clusterst Multiplex-Bilder mehrerer Patientinnen und Patienten. Ein Zelltyp taucht nur auf einem Objektträger oder in einem Sichtfeld auf."
+  en: "You cluster the cells of multiplexed images from several patients. One cell type shows up in only one slide or field of view."
+  fr: "Tu regroupes en clusters les cellules d'images multiplexées de plusieurs patients. Un type cellulaire n'apparaît que sur une seule lame ou dans un seul champ."
+  de: "Du clusterst die Zellen aus Multiplex-Bildern mehrerer Patientinnen und Patienten. Ein Zelltyp taucht nur auf einem Objektträger oder in einem Bildfeld auf."
 prompt:
   en: "Which of these could explain it?"
   fr: "Lesquelles de ces causes peuvent l'expliquer ?"
@@ -19,73 +19,73 @@ candidates:
     valid: true
     tier: 1
     note:
-      en: "A slide stained, or an image acquired, apart from the others shifts intensities, and clustering splits cells by batch instead of by type."
-      fr: "Une lame marquée, ou une image acquise, à part des autres décale les intensités, et le clustering sépare les cellules par lot plutôt que par type."
-      de: "Ein separat gefärbter Objektträger oder ein separat aufgenommenes Bild verschiebt die Intensitäten, und das Clustering trennt Zellen nach Batch statt nach Typ."
+      en: "A slide that was stained or imaged separately from the others can have shifted intensities. Clustering then splits the cells by batch instead of by type."
+      fr: "Une lame marquée ou imagée séparément des autres peut avoir des intensités décalées. Le clustering sépare alors les cellules par lot plutôt que par type."
+      de: "Wird ein Objektträger getrennt von den anderen gefärbt oder aufgenommen, können seine Intensitäten verschoben sein. Das Clustering trennt die Zellen dann nach Batch statt nach Typ."
   - id: regional
     label: { en: "A real population confined to one region", fr: "Une vraie population limitée à une région", de: "Eine echte, auf eine Region begrenzte Population" }
     valid: true
     tier: 1
     note:
-      en: "Some cell types live in one structure, such as germinal-centre B cells in a follicle: if only one image contains that structure, only that image has the cells."
-      fr: "Certains types cellulaires vivent dans une seule structure, comme les lymphocytes B des centres germinatifs dans un follicule : si une seule image contient cette structure, elle seule a ces cellules."
-      de: "Manche Zelltypen leben in einer Struktur, etwa Keimzentrums-B-Zellen in einem Follikel: Enthält nur ein Bild diese Struktur, hat nur dieses Bild die Zellen."
+      en: "Some cell types live only in one kind of structure, such as germinal-centre B cells in a follicle. If only one image contains that structure, only that image has these cells."
+      fr: "Certains types cellulaires n'existent que dans une structure précise, comme les lymphocytes B des centres germinatifs dans un follicule. Si une seule image contient cette structure, elle seule a ces cellules."
+      de: "Manche Zelltypen kommen nur in einer bestimmten Struktur vor, etwa Keimzentrums-B-Zellen in einem Follikel. Enthält nur ein Bild diese Struktur, hat auch nur dieses Bild die Zellen."
   - id: patient
     label: { en: "Tumour cells that differ from patient to patient", fr: "Des cellules tumorales qui diffèrent d'un patient à l'autre", de: "Tumorzellen, die sich von Patient zu Patient unterscheiden" }
     valid: true
     tier: 2
     note:
-      en: "Malignant cells carry patient-specific programmes and often cluster by patient, even after batch correction, while immune and stromal cells mix."
-      fr: "Les cellules malignes portent des programmes propres à chaque patient et se regroupent souvent par patient, même après correction des effets de lot, alors que les cellules immunitaires et stromales se mélangent."
-      de: "Maligne Zellen tragen patientenspezifische Programme und clustern oft nach Patient, selbst nach Batch-Korrektur, während sich Immun- und Stromazellen mischen."
+      en: "Malignant cells have expression programmes specific to each patient and often cluster by patient, even after batch correction. Immune and stromal cells cluster by type instead."
+      fr: "Les cellules malignes ont des programmes d'expression propres à chaque patient et se regroupent souvent par patient, même après correction des effets de lot. Les cellules immunitaires et stromales se regroupent plutôt par type."
+      de: "Maligne Zellen haben patientenspezifische Expressionsprogramme und clustern oft nach Patient, selbst nach einer Batch-Korrektur. Immun- und Stromazellen clustern dagegen nach Zelltyp."
   - id: artefact
     label: { en: "A fold, bubble or tissue-edge artefact", fr: "Un artefact de pli, de bulle ou de bord du tissu", de: "Ein Artefakt durch Falte, Blase oder Geweberand" }
     valid: true
     tier: 2
     note:
-      en: "Folds double the tissue and its signal, while bubbles, debris and edges distort intensities locally. Cells caught in them can form their own 'cell type'."
-      fr: "Les plis doublent le tissu et son signal, tandis que bulles, débris et bords faussent localement les intensités. Les cellules prises dedans peuvent former leur propre « type cellulaire »."
-      de: "Falten verdoppeln Gewebe und Signal, Blasen, Debris und Ränder verzerren die Intensitäten lokal. Darin gefangene Zellen können einen eigenen „Zelltyp“ bilden."
+      en: "Folds double the tissue and its signal. Bubbles, debris and edges distort intensities locally. Cells in these areas can form a 'cell type' of their own."
+      fr: "Les plis doublent le tissu et son signal. Les bulles, les débris et les bords faussent localement les intensités. Les cellules de ces zones peuvent former un « type cellulaire » à part."
+      de: "Falten verdoppeln das Gewebe und sein Signal. Blasen, Debris und Ränder verzerren die Intensitäten lokal. Zellen in solchen Bereichen können einen eigenen „Zelltyp“ bilden."
   - id: channel
-    label: { en: "A cluster driven by one noisy channel", fr: "Un cluster porté par un seul canal bruité", de: "Ein Cluster, das ein verrauschter Kanal treibt" }
+    label: { en: "A cluster caused by one noisy channel", fr: "Un cluster dû à un seul canal bruité", de: "Ein Cluster durch einen einzigen verrauschten Kanal" }
     valid: true
     tier: 3
     note:
-      en: "High background, hot pixels or a failed stain in one channel of one image, or a DNA or background channel left in the clustering, can carve out a cluster that tracks the image rather than biology."
-      fr: "Un bruit de fond élevé, des pixels chauds ou un marquage raté dans un canal d'une image, ou un canal ADN ou de bruit de fond laissé dans le clustering, peuvent découper un cluster qui suit l'image plutôt que la biologie."
-      de: "Hoher Hintergrund, Hot Pixels oder eine misslungene Färbung in einem Kanal eines Bildes, oder ein DNA- oder Hintergrundkanal im Clustering, können ein Cluster abtrennen, das dem Bild folgt statt der Biologie."
+      en: "High background, hot pixels or a failed stain in one channel can create a cluster that reflects the image rather than biology. So can a DNA or background channel left in the clustering."
+      fr: "Un bruit de fond élevé, des pixels chauds ou un marquage raté dans un seul canal peuvent créer un cluster qui reflète l'image plutôt que la biologie. Un canal ADN ou de bruit de fond laissé dans le clustering peut avoir le même effet."
+      de: "Hoher Hintergrund, Hot Pixels oder eine misslungene Färbung in einem einzigen Kanal können ein Cluster erzeugen, das eher das Bild als die Biologie widerspiegelt. Ein DNA- oder Hintergrundkanal, der ins Clustering einfließt, kann dasselbe bewirken."
   - id: no-marker
-    label: { en: "No marker in the panel specific to that type", fr: "Aucun marqueur du panel spécifique de ce type", de: "Kein für diesen Typ spezifischer Marker im Panel" }
+    label: { en: "No marker specific to that type in the panel", fr: "Aucun marqueur spécifique de ce type dans le panel", de: "Kein für diesen Typ spezifischer Marker im Panel" }
     valid: false
     note:
-      en: "The panel is the same for every image: a missing marker hides a type everywhere, it cannot confine it to one image."
-      fr: "Le panel est le même pour chaque image : un marqueur manquant masque un type partout, il ne peut pas le confiner à une image."
-      de: "Das Panel ist für jedes Bild gleich: Ein fehlender Marker verbirgt einen Typ überall, er kann ihn nicht auf ein Bild beschränken."
+      en: "The panel is the same for every image. A missing marker hides a cell type everywhere; it cannot restrict the type to one image."
+      fr: "Le panel est le même pour toutes les images. Un marqueur manquant masque un type cellulaire partout ; il ne peut pas le limiter à une seule image."
+      de: "Das Panel ist für alle Bilder gleich. Ein fehlender Marker verbirgt einen Zelltyp überall; er kann ihn nicht auf ein Bild beschränken."
   - id: low-resolution
     label: { en: "Clustering resolution set too low", fr: "Résolution du clustering trop basse", de: "Zu niedrige Clustering-Auflösung" }
     valid: false
     note:
       en: "A low resolution merges clusters, so it makes image-specific splits less likely, not more. Over-clustering is what exposes small batch differences."
       fr: "Une résolution basse fusionne les clusters : elle rend les séparations propres à une image moins probables, pas plus. C'est le sur-clustering qui fait ressortir de petites différences de lot."
-      de: "Eine niedrige Auflösung verschmilzt Cluster und macht bildspezifische Aufspaltungen damit seltener, nicht häufiger. Erst Over-Clustering legt kleine Batch-Unterschiede offen."
+      de: "Eine niedrige Auflösung fasst Cluster zusammen und macht bildspezifische Aufspaltungen damit seltener, nicht häufiger. Erst Over-Clustering macht kleine Batch-Unterschiede sichtbar."
   - id: droplets
     label: { en: "Doublets from droplet encapsulation", fr: "Doublets issus de l'encapsulation en gouttelettes", de: "Dubletten aus der Tröpfchenverkapselung" }
     valid: false
     note:
-      en: "A droplet scRNA-seq artefact. Imaging reads cells in place, with no droplets to share."
-      fr: "Un artefact du scRNA-seq en gouttelettes. L'imagerie lit les cellules en place, sans gouttelettes à partager."
-      de: "Ein Artefakt der tröpfchenbasierten scRNA-seq. Imaging liest Zellen an Ort und Stelle, ohne Tröpfchen, die sie teilen könnten."
+      en: "An artefact of droplet-based scRNA-seq, in which two cells share a droplet. Imaging measures cells in place, without droplets."
+      fr: "Un artefact du scRNA-seq en gouttelettes : deux cellules se retrouvent dans la même gouttelette. L'imagerie mesure les cellules en place, sans gouttelettes."
+      de: "Ein Artefakt der tröpfchenbasierten scRNA-seq: Zwei Zellen landen im selben Tröpfchen. Imaging misst Zellen an Ort und Stelle, ohne Tröpfchen."
   - id: multiple-testing
-    label: { en: "Uncorrected p-values in the niche analysis", fr: "Des p-valeurs non corrigées dans l'analyse des niches", de: "Unkorrigierte p-Werte in der Nischenanalyse" }
+    label: { en: "Uncorrected p-values in the niche analysis", fr: "Des valeurs p non corrigées dans l'analyse des niches", de: "Unkorrigierte p-Werte in der Nischenanalyse" }
     valid: false
     note:
-      en: "A real statistical flaw, but niche and neighbourhood tests run after clustering, on its labels. They cannot create a cluster."
-      fr: "Un vrai défaut statistique, mais les tests de niche et de voisinage tournent après le clustering, sur ses étiquettes. Ils ne peuvent pas créer de cluster."
+      en: "A real statistical flaw, but niche and neighbourhood tests run after clustering, on the labels it produced. They cannot create a cluster."
+      fr: "Un vrai défaut statistique, mais les tests de niche et de voisinage se font après le clustering, sur les étiquettes qu'il a produites. Ils ne peuvent pas créer de cluster."
       de: "Ein echter statistischer Fehler, aber Nischen- und Nachbarschaftstests laufen nach dem Clustering auf dessen Labels. Sie können kein Cluster erzeugen."
 reveal:
-  en: "A cell type found in one image is either real regional or patient-specific biology, or a technical difference that only that image has: staining or acquisition batches, local artefacts such as folds, or one noisy channel. What is the same for every image (the panel, droplet artefacts that imaging lacks, analyses run after clustering) cannot confine a type to one image. Check the marker images and per-image QC before naming a new population."
-  fr: "Un type cellulaire trouvé sur une seule image relève soit d'une vraie biologie régionale ou propre au patient, soit d'une différence technique que seule cette image présente : lots de marquage ou d'acquisition, artefacts locaux comme des plis, ou un canal bruité. Ce qui est identique pour chaque image (le panel, des artefacts de gouttelettes absents de l'imagerie, des analyses faites après le clustering) ne peut pas confiner un type à une image. Regarde les images des marqueurs et le contrôle qualité par image avant de nommer une nouvelle population."
-  de: "Ein Zelltyp, der nur in einem Bild vorkommt, ist entweder echte regionale oder patientenspezifische Biologie oder ein technischer Unterschied, den nur dieses Bild hat: Färbe- oder Aufnahme-Batches, lokale Artefakte wie Falten oder ein verrauschter Kanal. Was für jedes Bild gleich ist (das Panel, Tröpfchenartefakte, die es im Imaging nicht gibt, Analysen nach dem Clustering), kann einen Typ nicht auf ein Bild beschränken. Prüfe Markerbilder und die QC pro Bild, bevor du eine neue Population benennst."
+  en: "If a cell type appears in one image only, that image must differ from the others. The difference can be biological: a region or a patient that the other images lack. It can be technical: a staining or acquisition batch, a local artefact such as a fold, or one noisy channel. What is the same for every image, such as the panel, cannot be the cause. Neither can a test run after clustering. Before you name a new population, check the marker images and the quality control of that image."
+  fr: "Si un type cellulaire n'apparaît que sur une image, c'est que cette image diffère des autres. La différence peut être biologique : une région ou un patient absents des autres images. Elle peut être technique : un lot de marquage ou d'acquisition, un artefact local comme un pli, ou un canal bruité. Ce qui est identique pour toutes les images, comme le panel, ne peut pas être en cause. Un test fait après le clustering non plus. Avant de nommer une nouvelle population, regarde les images des marqueurs et le contrôle qualité de cette image."
+  de: "Taucht ein Zelltyp nur in einem Bild auf, muss sich dieses Bild von den anderen unterscheiden. Der Unterschied kann biologisch sein: eine Region oder ein Patient, die in den anderen Bildern fehlen. Er kann technisch sein: ein Färbe- oder Aufnahme-Batch, ein lokales Artefakt wie eine Falte oder ein verrauschter Kanal. Was für alle Bilder gleich ist, etwa das Panel, kommt als Ursache nicht infrage. Ein Test, der nach dem Clustering läuft, auch nicht. Prüfe die Markerbilder und die Qualitätskontrolle dieses Bildes, bevor du eine neue Population benennst."
 sources:
   - kind: literature
     label: "Harris et al. (2022) Quantifying and correcting slide-to-slide variation in multiplexed immunofluorescence images. Bioinformatics 38:1700-1707"

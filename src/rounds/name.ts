@@ -55,9 +55,11 @@ export function playName(round: NameRoundT, mount: HTMLElement): Promise<RoundOu
   const rarity = round.multi
     ? t("name.multiRarity")
     : t("name.rarity", { t1: nameAnswerPoints(1), t2: nameAnswerPoints(2), t3: nameAnswerPoints(3) });
-  mount.append(h("div", { class: "timer" }, fill), h("p", { class: "status rarity" }, rarity), form, feedback);
+  const clock = h("span", { class: "timer-left" }, t("name.seconds", { n: round.time_limit_s }));
+  mount.append(h("div", { class: "timer-row", role: "timer" }, h("div", { class: "timer" }, fill), clock), h("p", { class: "status rarity" }, rarity), form, feedback);
   if (round.multi) mount.append(tally, chips, h("div", { class: "actions" }, doneBtn));
-  setTimeout(() => input.focus(), 50);
+  // At once, still within the tap that started the clock: phones only open the keyboard then.
+  input.focus();
 
   return new Promise((resolve) => {
     const total = round.time_limit_s * 1000;
@@ -87,6 +89,7 @@ export function playName(round: NameRoundT, mount: HTMLElement): Promise<RoundOu
       const left = total - (performance.now() - start);
       fill.style.width = `${Math.max(0, left / total) * 100}%`;
       fill.classList.toggle("hurry", left < 5000);
+      clock.textContent = t("name.seconds", { n: Math.max(0, Math.ceil(left / 1000)) });
       if (left <= 0) end(t("name.timeUp"), found.length > 0);
       else raf = requestAnimationFrame(tick);
     };

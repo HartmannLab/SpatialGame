@@ -7,11 +7,11 @@ status: draft
 topics: [scale, cell-biology, microscopy]
 context:
   en: "Earthling eyes can make out things down to about a tenth of a millimetre."
-  fr: "Les yeux des Terriens distinguent des choses jusqu'à environ un dixième de millimètre."
-  de: "Erdlingsaugen erkennen Dinge bis etwa einem Zehntelmillimeter."
+  fr: "Les yeux des Terriens ne voient rien de plus petit qu’un dixième de millimètre environ."
+  de: "Erdlingsaugen erkennen nichts, was kleiner ist als etwa ein Zehntelmillimeter."
 prompt:
   en: "Which of these are too small to see without a microscope?"
-  fr: "Lesquels sont trop petits pour être vus sans microscope ?"
+  fr: "Qu’est-ce qui est trop petit pour être vu sans microscope ?"
   de: "Was davon ist zu klein, um es ohne Mikroskop zu sehen?"
 candidates:
   - id: bacterium
@@ -45,7 +45,7 @@ candidates:
     note:
       en: "It can be centimetres long, but it is only 2 millionths of a millimetre wide: far too thin to see."
       fr: "Elle peut mesurer plusieurs centimètres de long, mais seulement 2 millionièmes de millimètre de large : bien trop fine pour être vue."
-      de: "Es kann Zentimeter lang sein, ist aber nur 2 millionstel Millimeter breit: viel zu dünn, um es zu sehen."
+      de: "Es kann mehrere Zentimeter lang sein, ist aber nur 2 millionstel Millimeter breit: viel zu dünn, um es zu sehen."
   - id: capillary
     label: { en: "A capillary (a kind of blood vessel)", fr: "Un capillaire (un type de vaisseau sanguin)", de: "Eine Kapillare (eine Art Blutgefäß)" }
     valid: true
@@ -96,9 +96,9 @@ candidates:
 reveal:
   - speaker: noly
     text:
-      en: "Germs, cells, even the DNA of a whole cell: all invisible to Earthling eyes! The biggest human cell by volume, the egg, is only just big enough to see."
-      fr: "Microbes, cellules, même l’ADN d’une cellule entière : tout ça est invisible pour les yeux des Terriens ! La plus grosse cellule humaine en volume, l’ovule, est tout juste assez grande pour être vue."
-      de: "Keime, Zellen, sogar die DNA einer ganzen Zelle: alles unsichtbar für Erdlingsaugen! Die größte menschliche Zelle nach Volumen, die Eizelle, ist gerade eben groß genug, um sie zu sehen."
+      en: "Germs, most cells, even all the DNA in a cell: invisible to Earthling eyes! The egg, the biggest human cell by volume, is only just big enough to see."
+      fr: "Les microbes, la plupart des cellules et même tout l’ADN d’une cellule : tout ça est invisible pour les yeux des Terriens ! L’ovule, la plus grosse cellule humaine en volume, est tout juste assez grand pour être vu."
+      de: "Keime, die meisten Zellen, sogar die ganze DNA einer Zelle: alles unsichtbar für Erdlingsaugen! Die Eizelle, die größte menschliche Zelle nach Volumen, kann man gerade eben noch sehen."
   - speaker: lumma
     text:
       en: "That's why doctors look at blood and tissue under microscopes to spot infections and sick cells. Spatial omics zooms further still, down to molecules, and keeps track of where each one sits."

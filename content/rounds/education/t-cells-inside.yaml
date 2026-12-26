@@ -10,9 +10,9 @@ context:
   fr: "De vrais morceaux de cancer du côlon, un point par cellule. Rose : cellules cancéreuses. Jaune : lymphocytes T, qui peuvent les tuer. Gris : toutes les autres."
   de: "Echte Stücke Darmkrebs, ein Punkt pro Zelle. Rosa: Krebszellen. Gelb: T-Zellen, die sie töten können. Grau: alle anderen Zellen."
 prompt:
-  en: "In which tumours have the T cells got in among the cancer cells?"
+  en: "In which tumours are the T cells mixed in with the cancer cells?"
   fr: "Dans quelles tumeurs les lymphocytes T se sont-ils glissés parmi les cellules cancéreuses ?"
-  de: "In welchen Tumoren sind die T-Zellen zwischen die Krebszellen gelangt?"
+  de: "In welchen Tumoren haben sich die T-Zellen unter die Krebszellen gemischt?"
 hint:
   en: "Don't count the yellow dots. Look at where they are."
   fr: "Ne compte pas les points jaunes. Regarde où ils sont."
@@ -68,7 +68,7 @@ candidates:
     tier: 2
     note:
       en: "Only 9% T cells, the fewest of all, but spread right through the tumour."
-      fr: "Seulement 9 % de lymphocytes T, le moins de toutes, mais répartis dans toute la tumeur."
+      fr: "Seulement 9 % de lymphocytes T, la plus faible part de toutes ces tumeurs, mais ils sont répartis partout."
       de: "Nur 9 % T-Zellen, die wenigsten von allen, aber im ganzen Tumor verteilt."
   # --- decoys: T cells kept outside the tumour islands ---
   - id: out-a
@@ -85,7 +85,7 @@ candidates:
     valid: false
     note:
       en: "32% T cells, the most of all, and yet nearly all of them are stuck outside."
-      fr: "32 % de lymphocytes T, le plus de toutes, et pourtant presque tous restent bloqués dehors."
+      fr: "32 % de lymphocytes T, la plus forte part de toutes ces tumeurs, et pourtant presque tous restent bloqués dehors."
       de: "32 % T-Zellen, die meisten von allen, und doch hängen fast alle draußen fest."
   - id: out-b
     image:
@@ -100,9 +100,9 @@ candidates:
       modified: true
     valid: false
     note:
-      en: "11% T cells, far away from the islands of cancer cells."
-      fr: "11 % de lymphocytes T, loin des îlots de cellules cancéreuses."
-      de: "11 % T-Zellen, weit weg von den Inseln aus Krebszellen."
+      en: "11% T cells, mostly far away from the islands of cancer cells."
+      fr: "11 % de lymphocytes T, presque tous loin des îlots de cellules cancéreuses."
+      de: "11 % T-Zellen, meist weit weg von den Inseln aus Krebszellen."
   - id: out-c
     image:
       src: t-cells-inside/out-c.webp
@@ -124,11 +124,11 @@ reveal:
     text:
       en: "Did you notice? The tumour with the most T cells keeps them outside, and the one with the fewest lets them in. Counting alone would have fooled us!"
       fr: "Tu as remarqué ? La tumeur qui a le plus de lymphocytes T les garde dehors, et celle qui en a le moins les laisse entrer. Compter ne suffit pas !"
-      de: "Hast du es bemerkt? Der Tumor mit den meisten T-Zellen hält sie draußen, und der mit den wenigsten lässt sie herein. Nur zählen hätte uns getäuscht!"
+      de: "Hast du es bemerkt? Der Tumor mit den meisten T-Zellen hält sie draußen, und der mit den wenigsten lässt sie herein. Bloßes Zählen hätte uns getäuscht!"
   - speaker: noly
     text:
       en: "Doctors care about this: medicines that wake up T cells (immunotherapy) tend to work better when T cells are already inside the tumour."
-      fr: "C’est important pour les médecins : les médicaments qui réveillent les lymphocytes T (immunothérapie) marchent souvent mieux quand ils sont déjà dans la tumeur."
+      fr: "C’est important pour les médecins : les médicaments qui réveillent les lymphocytes T (immunothérapie) marchent souvent mieux quand ces lymphocytes sont déjà dans la tumeur."
       de: "Das ist für die Medizin wichtig: Medikamente, die T-Zellen wecken (Immuntherapie), wirken oft besser, wenn diese schon im Tumor sind."
 sources:
   - kind: literature

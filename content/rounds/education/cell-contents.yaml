@@ -32,7 +32,7 @@ candidates:
     note:
       en: "The cell's workers: they build, carry, sense and signal."
       fr: "Les ouvrières de la cellule : elles construisent, transportent, détectent et transmettent des signaux."
-      de: "Die Arbeiter der Zelle: Sie bauen, tragen, spüren und senden Signale."
+      de: "Die Arbeiter der Zelle: Sie bauen, transportieren, nehmen Reize wahr und senden Signale."
   - id: mitochondria
     label: { en: "Mitochondria", fr: "Des mitochondries", de: "Mitochondrien" }
     valid: true
@@ -46,9 +46,9 @@ candidates:
     valid: true
     tier: 2
     note:
-      en: "Working copies of genes. Spatial transcriptomics maps where each one sits in a tissue."
-      fr: "Des copies de travail des gènes. La transcriptomique spatiale cartographie l'endroit où chacune se trouve dans un tissu."
-      de: "Arbeitskopien von Genen. „Spatial Transcriptomics“ (räumliche Transkriptomik) kartiert, wo jede davon in einem Gewebe sitzt."
+      en: "Working copies of genes. Spatial transcriptomics maps where they sit in a tissue."
+      fr: "Des copies de travail des gènes. La transcriptomique spatiale cartographie leur position dans un tissu."
+      de: "Arbeitskopien von Genen. „Spatial Transcriptomics“ (räumliche Transkriptomik) kartiert, wo sie in einem Gewebe sitzen."
   - id: metabolites
     label: { en: "Metabolites", fr: "Des métabolites", de: "Metaboliten" }
     valid: true
@@ -84,18 +84,18 @@ candidates:
     note:
       en: "That's the stiff box around plant, fungus and bacterial cells. Human cells only have their soft membrane, so many can change shape, and some even crawl."
       fr: "C'est la boîte rigide autour des cellules des plantes, des champignons et des bactéries. Les cellules humaines n'ont que leur membrane souple : beaucoup peuvent donc changer de forme, et certaines rampent même."
-      de: "Das ist die steife Hülle um die Zellen von Pflanzen, Pilzen und Bakterien. Menschliche Zellen haben nur ihre weiche Membran, deshalb können viele ihre Form ändern, und manche krabbeln sogar."
+      de: "Das ist die steife Hülle um die Zellen von Pflanzen, Pilzen und Bakterien. Menschliche Zellen haben nur ihre weiche Membran, deshalb können viele ihre Form ändern, und manche kriechen sogar."
 reveal:
   - speaker: lumma
     text:
       en: "Human cells are tiny bags of membrane, packed with proteins, RNA and small molecules."
-      fr: "Les cellules humaines sont de minuscules sacs de membrane, remplis de protéines, d'ARN et de petites molécules."
+      fr: "Les cellules humaines sont de minuscules sacs faits d'une membrane, remplis de protéines, d'ARN et de petites molécules."
       de: "Menschliche Zellen sind winzige Säckchen aus Membran, vollgepackt mit Proteinen, RNA und kleinen Molekülen."
   - speaker: noly
     text:
-      en: "Odd detail: counted one by one, most of their cells are red blood cells, with no nucleus and no mitochondria at all!"
-      fr: "Détail curieux : si on les compte une par une, la plupart de leurs cellules sont des globules rouges, sans noyau ni mitochondries !"
-      de: "Kurioses Detail: Einzeln gezählt sind die meisten ihrer Zellen rote Blutkörperchen, ganz ohne Zellkern und Mitochondrien!"
+      en: "Odd detail: counted one by one, most of an Earthling's cells are red blood cells, with no nucleus and no mitochondria at all!"
+      fr: "Détail curieux : si on les compte une par une, la plupart des cellules d'un Terrien sont des globules rouges, sans noyau ni mitochondries !"
+      de: "Kurioses Detail: Einzeln gezählt sind die meisten Zellen eines Erdlings rote Blutkörperchen, ganz ohne Zellkern und Mitochondrien!"
 sources:
   - kind: textbook
     label: "Alberts et al., Molecular Biology of the Cell (general cell biology)"

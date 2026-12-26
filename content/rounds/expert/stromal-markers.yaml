@@ -9,7 +9,7 @@ topics: [markers, stroma, fibroblasts, vasculature, cell-identity]
 prompt:
   en: "Which of these are standard markers of stromal cells, not of epithelial or immune cells?"
   fr: "Lesquels sont des marqueurs classiques des cellules stromales, et non des cellules épithéliales ou immunitaires ?"
-  de: "Was davon sind Standardmarker für Stromazellen, nicht für Epithel- oder Immunzellen?"
+  de: "Welche davon sind Standardmarker für Stromazellen, nicht für Epithel- oder Immunzellen?"
 prompt_note:
   en: "(stromal: fibroblasts, endothelial cells, pericytes)"
   fr: "(stromales : fibroblastes, cellules endothéliales, péricytes)"
@@ -22,14 +22,14 @@ candidates:
     note:
       en: "The classic pan-endothelial marker. It is also on platelets and many leukocytes, so panels read it together with CD45."
       fr: "Le marqueur pan-endothélial classique. Il est aussi présent sur les plaquettes et de nombreux leucocytes, d'où sa lecture conjointe avec CD45 dans les panels."
-      de: "Der klassische pan-endotheliale Marker. Er sitzt auch auf Thrombozyten und vielen Leukozyten, daher wird er in Panels zusammen mit CD45 gelesen."
+      de: "Der klassische pan-endotheliale Marker. Er sitzt auch auf Thrombozyten und vielen Leukozyten, daher wertet man ihn in Panels zusammen mit CD45 aus."
   - id: acta2
     label: { en: "αSMA (ACTA2)", fr: "αSMA (ACTA2)", de: "αSMA (ACTA2)" }
     valid: true
     tier: 1
     note:
       en: "Alpha smooth muscle actin: myofibroblasts (including myCAFs), pericytes and vascular smooth muscle. Myoepithelial cells also carry it."
-      fr: "Actine musculaire lisse alpha : myofibroblastes (dont les myCAF), péricytes et muscle lisse vasculaire. Les cellules myoépithéliales l'expriment aussi."
+      fr: "Actine alpha du muscle lisse : myofibroblastes (dont les myCAF), péricytes et muscle lisse vasculaire. Les cellules myoépithéliales l'expriment aussi."
       de: "Alpha-Glattmuskelaktin: Myofibroblasten (einschließlich myCAFs), Perizyten und glatte Gefäßmuskulatur. Auch Myoepithelzellen tragen es."
   - id: col1a1
     label: { en: "Collagen I (COL1A1)", fr: "Collagène I (COL1A1)", de: "Kollagen I (COL1A1)" }
@@ -37,7 +37,7 @@ candidates:
     tier: 1
     note:
       en: "The main product of fibroblasts and a top fibroblast transcript in every single-cell atlas."
-      fr: "Le principal produit des fibroblastes et l'un de leurs transcrits majeurs dans tous les atlas single-cell."
+      fr: "Le principal produit des fibroblastes et l'un de leurs transcrits majeurs dans tous les atlas en cellule unique."
       de: "Das Hauptprodukt der Fibroblasten und eines ihrer Top-Transkripte in jedem Single-Cell-Atlas."
   - id: pdgfrb
     label: { en: "PDGFRβ (PDGFRB)", fr: "PDGFRβ (PDGFRB)", de: "PDGFRβ (PDGFRB)" }
@@ -60,9 +60,9 @@ candidates:
     valid: true
     tier: 3
     note:
-      en: "A classic pericyte marker in single-cell atlases of the mouse vasculature, and strongly expressed by pericytes of remodelling and tumour vessels in mouse models."
-      fr: "Un marqueur classique des péricytes dans les atlas single-cell du système vasculaire de la souris, fortement exprimé par les péricytes des vaisseaux en remodelage et des vaisseaux tumoraux dans les modèles murins."
-      de: "Ein klassischer Perizytenmarker in Single-Cell-Atlanten des Gefäßsystems der Maus, in Mausmodellen stark exprimiert von Perizyten sich umbauender und tumoraler Gefäße."
+      en: "A classic pericyte marker in single-cell atlases of the mouse vasculature. In mouse models, pericytes of remodelling and tumour vessels also express it strongly."
+      fr: "Un marqueur classique des péricytes dans les atlas en cellule unique du système vasculaire de la souris. Dans les modèles murins, les péricytes des vaisseaux tumoraux ou en remodelage l'expriment aussi fortement."
+      de: "Ein klassischer Perizytenmarker in Single-Cell-Atlanten des Gefäßsystems der Maus. In Mausmodellen exprimieren ihn auch die Perizyten von Tumorgefäßen und von Gefäßen im Umbau stark."
   - id: col17a1
     label: { en: "Collagen XVII (COL17A1)", fr: "Collagène XVII (COL17A1)", de: "Kollagen XVII (COL17A1)" }
     valid: false
@@ -88,13 +88,13 @@ candidates:
     label: { en: "Integrin β6 (ITGB6)", fr: "Intégrine β6 (ITGB6)", de: "Integrin β6 (ITGB6)" }
     valid: false
     note:
-      en: "Integrin αvβ6 is restricted to epithelial cells: low in healthy tissue, induced in wound healing, fibrosis and carcinomas, where it activates TGF-β that then acts on fibroblasts."
-      fr: "L'intégrine αvβ6 est restreinte aux cellules épithéliales : faible dans le tissu sain, induite dans la cicatrisation, la fibrose et les carcinomes, où elle active le TGF-β qui agit ensuite sur les fibroblastes."
-      de: "Integrin αvβ6 ist auf Epithelzellen beschränkt: niedrig in gesundem Gewebe, induziert bei Wundheilung, Fibrose und Karzinomen, wo es TGF-β aktiviert, das dann auf Fibroblasten wirkt."
+      en: "Integrin αvβ6 is restricted to epithelial cells. It is low in healthy tissue and induced in wound healing, fibrosis and carcinomas. There it activates TGF-β, which then acts on fibroblasts."
+      fr: "L'intégrine αvβ6 n'est exprimée que par les cellules épithéliales. Faible dans le tissu sain, elle est induite lors de la cicatrisation, dans la fibrose et dans les carcinomes. Elle y active le TGF-β, qui agit ensuite sur les fibroblastes."
+      de: "Integrin αvβ6 kommt nur auf Epithelzellen vor. In gesundem Gewebe ist es niedrig exprimiert, bei Wundheilung, Fibrose und in Karzinomen wird es induziert. Dort aktiviert es TGF-β, das dann auf Fibroblasten wirkt."
 reveal:
-  en: "Stromal cells are usually defined by what they express and what they lack: fibroblasts carry collagen I, PDGFRα/β and, when activated, FAP or αSMA; endothelial cells CD31 and VE-cadherin; pericytes PDGFRβ, RGS5 and αSMA. A clean stromal gate is also negative for epithelial (EpCAM, E-cadherin, cytokeratins) and immune (CD45) markers, which is how most spatial panels separate the three compartments."
-  fr: "Les cellules stromales se définissent en général par ce qu'elles expriment et ce qui leur manque : les fibroblastes portent le collagène I, PDGFRα/β et, une fois activés, FAP ou αSMA ; les cellules endothéliales CD31 et la VE-cadhérine ; les péricytes PDGFRβ, RGS5 et αSMA. Une population stromale bien isolée est aussi négative pour les marqueurs épithéliaux (EpCAM, E-cadhérine, cytokératines) et immunitaires (CD45) : c'est ainsi que la plupart des panels spatiaux séparent les trois compartiments."
-  de: "Stromazellen werden meist darüber definiert, was sie exprimieren und was ihnen fehlt: Fibroblasten tragen Kollagen I, PDGFRα/β und, wenn aktiviert, FAP oder αSMA; Endothelzellen CD31 und VE-Cadherin; Perizyten PDGFRβ, RGS5 und αSMA. Ein sauberes Stroma-Gate ist außerdem negativ für epitheliale (EpCAM, E-Cadherin, Zytokeratine) und Immunmarker (CD45); so trennen die meisten räumlichen Panels die drei Kompartimente."
+  en: "Stromal cells are usually defined by what they express and what they lack. Fibroblasts express collagen I and PDGFRα/β, plus FAP or αSMA when activated. Endothelial cells express CD31 and VE-cadherin, and pericytes express PDGFRβ, RGS5 and αSMA. A clean stromal gate is also negative for epithelial markers (EpCAM, E-cadherin, cytokeratins) and for the immune marker CD45. Most spatial panels separate the three compartments this way."
+  fr: "On définit en général les cellules stromales par ce qu'elles expriment et par ce qu'elles n'expriment pas. Les fibroblastes expriment le collagène I et PDGFRα/β, ainsi que FAP ou αSMA une fois activés. Les cellules endothéliales expriment CD31 et la VE-cadhérine, et les péricytes PDGFRβ, RGS5 et αSMA. Une population stromale bien isolée est aussi négative pour les marqueurs épithéliaux (EpCAM, E-cadhérine, cytokératines) et pour le marqueur immunitaire CD45. C'est ainsi que la plupart des panels spatiaux séparent les trois compartiments."
+  de: "Stromazellen werden meist darüber definiert, was sie exprimieren und was nicht. Fibroblasten exprimieren Kollagen I und PDGFRα/β, nach Aktivierung auch FAP oder αSMA. Endothelzellen exprimieren CD31 und VE-Cadherin, Perizyten PDGFRβ, RGS5 und αSMA. Ein sauberes Stroma-Gate ist außerdem negativ für epitheliale Marker (EpCAM, E-Cadherin, Zytokeratine) und für den Immunmarker CD45. So trennen die meisten räumlichen Panels die drei Kompartimente."
 sources:
   - kind: literature
     label: "Sahai E et al. (2020) A framework for advancing our understanding of cancer-associated fibroblasts. Nat Rev Cancer 20:174-186 (consensus statement: CAF markers, and exclusion of epithelial, endothelial and leukocyte markers)"

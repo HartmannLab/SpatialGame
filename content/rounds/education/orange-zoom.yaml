@@ -11,26 +11,26 @@ context:
   de: "Die Zellen ganz an der Oberfläche deiner Haut sind winzige flache Schüppchen."
 prompt:
   en: "How many times would you have to magnify one for it to look as wide as an orange?"
-  fr: "Combien de fois faudrait-il en grossir une pour qu’elle paraisse aussi large qu’une orange ?"
-  de: "Wie viele Male müsstest du eine vergrößern, damit sie so breit aussieht wie eine Orange?"
+  fr: "Par combien faudrait-il grossir une de ces cellules pour qu’elle paraisse aussi large qu’une orange ?"
+  de: "Um das Wievielfache müsstest du eine davon vergrößern, damit sie so breit aussieht wie eine Orange?"
 answer: 2000
 full_range: [1500, 2700]
 unit: { en: "×", fr: "×", de: "×" }
 tolerance: 2
 explain:
-  en: "A surface skin cell is about 30 to 40 micrometres wide (thousandths of a millimetre) and an orange about 6 to 8 centimetres: roughly 2,000 times wider."
-  fr: "Une cellule de la surface de la peau mesure environ 30 à 40 micromètres de large (millièmes de millimètre), et une orange environ 6 à 8 centimètres : à peu près 2 000 fois plus large."
-  de: "Eine Hautzelle an der Oberfläche ist etwa 30 bis 40 Mikrometer breit (Tausendstel Millimeter), eine Orange etwa 6 bis 8 Zentimeter: rund 2.000-mal breiter."
+  en: "A surface skin cell is about 30 to 40 micrometres wide (a micrometre is a thousandth of a millimetre). An orange is about 6 to 8 centimetres across: roughly 2,000 times as wide."
+  fr: "Une cellule de la surface de la peau mesure environ 30 à 40 micromètres de large (un micromètre est un millième de millimètre). Une orange mesure environ 6 à 8 centimètres : à peu près 2 000 fois plus."
+  de: "Eine Hautzelle an der Oberfläche ist etwa 30 bis 40 Mikrometer breit (ein Mikrometer ist ein tausendstel Millimeter). Eine Orange ist etwa 6 bis 8 Zentimeter breit: rund 2.000-mal so breit."
 reveal:
   - speaker: noly
     text:
       en: "2,000 times! And since these cells (corneocytes) are flat flakes, the giant one would look less like an orange and more like a crêpe as wide as an orange."
-      fr: "2 000 fois ! Et comme ces cellules (cornéocytes) sont des écailles plates, la géante ressemblerait moins à une orange qu’à une crêpe aussi large qu’une orange."
-      de: "2.000-mal! Und weil diese Zellen (Korneozyten) flache Schüppchen sind, sähe die Riesenzelle weniger wie eine Orange aus als wie ein Crêpe, so breit wie eine Orange."
+      fr: "2 000 fois ! Et comme ces cellules (cornéocytes) sont des écailles plates, notre cellule géante ressemblerait moins à une orange qu’à une crêpe de la même largeur."
+      de: "2.000-mal! Und weil diese Zellen (Korneozyten) flache Schüppchen sind, sähe unsere Riesenzelle nicht wie eine Orange aus, sondern eher wie ein Crêpe von der Breite einer Orange."
   - speaker: lumma
     text:
-      en: "Your skin sheds these flakes all the time and replaces its whole top layer in about four weeks. A school microscope magnifies about 400 times, five times less than our orange zoom, but plenty to see them clearly."
-      fr: "Ta peau perd ces écailles en permanence et renouvelle toute sa couche du dessus en quatre semaines environ. Un microscope d’école grossit environ 400 fois, cinq fois moins que notre zoom orange, mais c’est bien assez pour les voir nettement."
+      en: "Your skin sheds these flakes all the time and replaces its whole top layer in about four weeks. A school microscope magnifies about 400 times, five times less than our orange-sized zoom, but plenty to see the flakes clearly."
+      fr: "Ta peau perd ces écailles en permanence et renouvelle toute la couche du dessus en quatre semaines environ. Un microscope d’école grossit environ 400 fois, cinq fois moins que pour atteindre la taille d’une orange, mais c’est bien assez pour voir nettement les écailles."
       de: "Deine Haut verliert diese Schüppchen ständig und erneuert ihre ganze oberste Schicht in etwa vier Wochen. Ein Schulmikroskop vergrößert etwa 400-fach, fünfmal weniger als unser Orangen-Zoom, aber genug, um sie deutlich zu sehen."
 sources:
   - kind: literature

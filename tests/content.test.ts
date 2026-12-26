@@ -57,6 +57,22 @@ describe("content files", () => {
     expect(odd, `odd number of candidates in a 2-column grid: ${odd.join(", ")}`).toEqual([]);
   });
 
+  it("never lets a note depend on the order of the options, which is random", () => {
+    const order = {
+      en: /^(another|also|again)\b|\b(again|too):/i,
+      fr: /^(encore|un autre|une autre)\b|\baussi[ \u00a0\u202f]?:/i,
+      de: /^(wieder|auch|noch ein|ein weitere[rs]?|eine weitere)\b/i,
+    };
+    const bad: string[] = [];
+    for (const file of roundFiles) {
+      const round = readContentFile(file) as RoundT;
+      if (round.type !== "pick") continue;
+      for (const c of round.candidates)
+        for (const [lang, pattern] of Object.entries(order)) if (pattern.test(c.note?.[lang] ?? "")) bad.push(`${round.id}/${c.id} (${lang})`);
+    }
+    expect(bad).toEqual([]);
+  });
+
   it("keeps questions short enough for a phone", () => {
     const long = roundFiles
       .map((f) => readContentFile(f) as RoundT)
@@ -89,5 +105,7 @@ describe("content files", () => {
   it("validates the scale ladder", () => {
     const ladder = readContentFile(join(root, "scale-ladder.yaml")) as ScaleLadderT;
     expect(ladder.levels.length).toBeGreaterThanOrEqual(8);
+    // The stamp album on the home page has rows of five.
+    expect(ladder.levels.length % 5).toBe(0);
   });
 });

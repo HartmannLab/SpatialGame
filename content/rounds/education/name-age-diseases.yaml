@@ -20,7 +20,7 @@ status: draft
 topics: [disease, ageing]
 prompt:
   en: "Name as many diseases as you can that become much more common with age."
-  fr: "Nomme autant de maladies que possible qui deviennent beaucoup plus fréquentes avec l’âge."
+  fr: "Nomme le plus possible de maladies qui deviennent beaucoup plus fréquentes avec l’âge."
   de: "Nenne so viele Krankheiten wie möglich, die mit dem Alter viel häufiger werden."
 prompt_note:
   en: "(source: WHO, NHS, NIH and the Global Burden of Disease study)"
@@ -364,8 +364,8 @@ wrong:
     aliases: ["mumps", "rubella", "german measles", "whooping cough", "croup", "hand foot and mouth disease"]
     note:
       en: "That's mostly a childhood infection. This list is about diseases that become much more common as people get older."
-      fr: "C’est surtout une infection de l’enfance. Cette liste parle des maladies qui deviennent beaucoup plus fréquentes avec l’âge."
-      de: "Das ist vor allem eine Kinderkrankheit. Diese Liste handelt von Krankheiten, die mit dem Alter viel häufiger werden."
+      fr: "C’est surtout une infection de l’enfance. Ici, on cherche des maladies qui deviennent beaucoup plus fréquentes avec l’âge."
+      de: "Das ist vor allem eine Kinderkrankheit. Hier geht es um Krankheiten, die mit dem Alter viel häufiger werden."
     names:
       fr: ["Rougeole", "Oreillons", "Rubéole", "Coqueluche", "Laryngite", "Syndrome pieds-mains-bouche"]
       de: ["Masern", "Ziegenpeter", "Röteln", "Roeteln", "Keuchhusten", "Pseudokrupp", "Hand-Fuß-Mund-Krankheit"]
@@ -407,9 +407,9 @@ wrong:
   - text: "flu"
     aliases: ["influenza", "cold", "common cold", "covid", "covid 19", "coronavirus"]
     note:
-      en: "People of every age catch these. They can hit older people harder, though."
-      fr: "On les attrape à tout âge. Mais elles peuvent frapper plus fort les personnes âgées."
-      de: "Menschen jeden Alters stecken sich damit an. Ältere trifft es aber oft härter."
+      en: "People catch flu, colds and COVID-19 at every age. These infections can hit older people harder, though."
+      fr: "On attrape la grippe, un rhume ou la COVID-19 à tout âge. Mais ces infections peuvent être plus graves chez les personnes âgées."
+      de: "Grippe, Erkältungen und COVID-19 bekommt man in jedem Alter. Ältere Menschen können daran aber schwerer erkranken."
     names:
       fr: ["Grippe", "Rhume"]
       de: ["Grippe", "Erkältung", "Erkaeltung", "Schnupfen", "Corona"]
@@ -435,7 +435,7 @@ wrong:
     aliases: ["forgetfulness", "forgetful", "forgetting things", "memory problems"]
     note:
       en: "Some forgetfulness is a normal part of getting older. When memory problems get in the way of daily life, it may be dementia, which counts."
-      fr: "Un peu d’oubli fait partie du vieillissement normal. Quand les troubles de la mémoire gênent la vie de tous les jours, ça peut être une démence, qui compte."
+      fr: "Oublier un peu fait partie du vieillissement normal. Quand les troubles de la mémoire gênent la vie de tous les jours, il peut s’agir d’une démence, et la démence, elle, compte."
       de: "Etwas Vergesslichkeit gehört zum normalen Älterwerden. Wenn Gedächtnisprobleme den Alltag stören, kann es eine Demenz sein, und die zählt."
     names:
       fr: ["Perte de mémoire", "Trous de mémoire", "Troubles de la mémoire", "Oublis"]
@@ -444,7 +444,7 @@ wrong:
     aliases: ["ageing", "aging", "getting old", "growing old", "senescence"]
     note:
       en: "Ageing itself isn't a disease, but it raises the risk of many. Which ones?"
-      fr: "Vieillir n’est pas une maladie, mais ça augmente le risque de beaucoup d’entre elles. Lesquelles ?"
+      fr: "Vieillir n’est pas une maladie, mais ça augmente le risque de beaucoup de maladies. Lesquelles ?"
       de: "Altern selbst ist keine Krankheit, erhöht aber das Risiko für viele. Welche?"
     names:
       fr: ["Vieillesse", "Vieillissement", "Vieillir", "Sénescence"]
@@ -495,7 +495,7 @@ wrong:
       "eyesight problems", "blindness", "blind", "reading glasses", "eye disease", "eye problems"]
     note:
       en: "Which one? Cataracts, glaucoma, macular degeneration and presbyopia all count."
-      fr: "Laquelle ? La cataracte, le glaucome, la DMLA et la presbytie comptent toutes."
+      fr: "Laquelle ? La cataracte, le glaucome, la DMLA et la presbytie comptent tous."
       de: "Welche? Grauer Star, Grüner Star, Makuladegeneration und Alterssichtigkeit zählen alle."
     names:
       fr: ["Baisse de la vue", "Perte de vision", "Mauvaise vue", "Problèmes de vue", "Cécité", "Aveugle",
@@ -505,9 +505,9 @@ wrong:
   - text: "falls"
     aliases: ["fall", "falling", "fracture", "fractures", "broken hip", "hip fracture", "broken bone", "broken bones"]
     note:
-      en: "Falls become more common with age, but they're injuries. Osteoporosis, which makes bones break easily, counts!"
-      fr: "Les chutes deviennent plus fréquentes avec l’âge, mais ce sont des blessures. L’ostéoporose, qui rend les os faciles à casser, compte !"
-      de: "Stürze werden mit dem Alter häufiger, sind aber Verletzungen. Osteoporose, durch die Knochen leicht brechen, zählt!"
+      en: "Falls become more common with age, but falls and broken bones are injuries, not diseases. Osteoporosis, which makes bones break easily, counts!"
+      fr: "Les chutes deviennent plus fréquentes avec l’âge, mais une chute ou une fracture, c’est un accident, pas une maladie. L’ostéoporose, qui fragilise les os, compte !"
+      de: "Stürze werden mit dem Alter häufiger, aber Stürze und Knochenbrüche sind Verletzungen, keine Krankheiten. Osteoporose, bei der Knochen leicht brechen, zählt!"
     names:
       fr: ["Chutes", "Chute", "Fracture", "Fractures", "Fracture de la hanche", "Fracture du col du fémur", "Os cassés"]
       de: ["Stürze", "Stuerze", "Sturz", "Knochenbruch", "Knochenbrüche", "Knochenbrueche", "Hüftfraktur",
@@ -515,9 +515,9 @@ wrong:
 reveal:
   - speaker: lumma
     text:
-      en: "We listed diseases whose cases climb steeply as Earthlings get older, from global health studies. Most cancers counted as one answer, and ageing itself, wrinkles or the menopause aren't diseases at all."
-      fr: "Nous avons listé les maladies dont les cas grimpent en flèche quand les Terriens vieillissent, d’après des études de santé mondiale. La plupart des cancers comptaient pour une seule réponse, et le vieillissement lui-même, les rides ou la ménopause ne sont pas du tout des maladies."
-      de: "Wir haben Krankheiten gesammelt, deren Fälle steil ansteigen, wenn Erdlinge älter werden, laut weltweiten Gesundheitsstudien. Die meisten Krebsarten zählten als eine Antwort, und das Altern selbst, Falten oder die Wechseljahre sind gar keine Krankheiten."
+      en: "Our list comes from global health studies: diseases whose cases climb steeply as Earthlings get older. Most cancers counted as one answer. And ageing itself, wrinkles or the menopause aren't diseases at all!"
+      fr: "Notre liste vient d’études de santé mondiale : ce sont des maladies dont les cas grimpent en flèche quand les Terriens vieillissent. La plupart des cancers comptaient pour une seule réponse. Et le vieillissement, les rides ou la ménopause ne sont pas du tout des maladies !"
+      de: "Unsere Liste stammt aus weltweiten Gesundheitsstudien: Krankheiten, deren Fälle steil ansteigen, wenn Erdlinge älter werden. Die meisten Krebsarten zählten zusammen als eine Antwort. Und das Altern selbst, Falten oder die Wechseljahre sind gar keine Krankheiten!"
   - speaker: noly
     text:
       en: "Tissues change cell by cell as the years go by. Researchers map those changes, in brains with Alzheimer's for example, to find ways to help people stay healthy for longer!"

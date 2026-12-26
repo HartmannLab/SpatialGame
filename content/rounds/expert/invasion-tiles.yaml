@@ -34,7 +34,7 @@ candidates:
     tier: 1
     note:
       en: "Invasive carcinoma of no special type: irregular nests and cords haphazardly infiltrating desmoplastic stroma and fat, with no myoepithelial rim."
-      fr: "Carcinome invasif de type non spécifique : des nids et des travées irréguliers qui infiltrent au hasard un stroma desmoplastique et la graisse, sans bordure myoépithéliale."
+      fr: "Carcinome invasif de type non spécifique : des nids et des travées irréguliers qui infiltrent de façon désordonnée un stroma desmoplastique et la graisse, sans couche myoépithéliale."
       de: "Invasives Karzinom ohne speziellen Typ (NST): unregelmäßige Nester und Stränge, die ungeordnet desmoplastisches Stroma und Fett infiltrieren, ohne myoepithelialen Saum."
   - id: idc-fat
     image:
@@ -50,9 +50,9 @@ candidates:
     valid: true
     tier: 2
     note:
-      en: "Invasive carcinoma: tumour nests lying directly in adipose tissue, with no duct wall or myoepithelial layer around them. Even where they look rounded, the tumour cells abut the fat cells directly, with no fibrous rim of their own."
-      fr: "Carcinome invasif : des nids tumoraux posés directement dans le tissu adipeux, sans paroi de canal ni couche myoépithéliale autour. Même là où ils paraissent arrondis, les cellules tumorales touchent directement les adipocytes, sans bordure fibreuse propre."
-      de: "Invasives Karzinom: Tumornester direkt im Fettgewebe, ohne Gangwand und ohne Myoepithelschicht darum herum. Auch wo sie rund wirken, grenzen die Tumorzellen direkt an die Fettzellen, ohne eigenen fibrösen Saum."
+      en: "Invasive carcinoma: tumour nests lying directly in adipose tissue, with no duct wall or myoepithelial layer around them. Some look rounded, but they push in between the fat cells, with at most a thin strand of connective tissue around them."
+      fr: "Carcinome invasif : des nids tumoraux situés directement dans le tissu adipeux, sans paroi canalaire ni couche myoépithéliale autour. Certains paraissent arrondis, mais ils s’insinuent entre les adipocytes, avec tout au plus un mince filet de tissu conjonctif autour."
+      de: "Invasives Karzinom: Tumornester direkt im Fettgewebe, ohne Gangwand und ohne Myoepithelschicht darum herum. Manche wirken rund, aber sie schieben sich zwischen die Fettzellen, mit höchstens einem dünnen Bindegewebsstrang um sie herum."
   - id: idc-tubular
     image:
       src: invasion-tiles/idc-tubular.jpg
@@ -67,9 +67,9 @@ candidates:
     valid: true
     tier: 3
     note:
-      en: "Invasive carcinoma with tubular features: angulated glands lined by one or two rows of crowded cells in desmoplastic stroma (an outer row can pass for myoepithelial cells on H&E); the author's p63 and calponin stains on this case show no myoepithelial cells."
-      fr: "Carcinome invasif à composante tubuleuse : des glandes anguleuses bordées d’une ou deux rangées de cellules serrées dans un stroma desmoplastique (une rangée externe peut passer pour des cellules myoépithéliales en HE) ; les immunomarquages p63 et calponine de l’auteur sur ce cas ne montrent aucune cellule myoépithéliale."
-      de: "Invasives Karzinom mit tubulären Anteilen: eckige Drüsen mit ein- bis zweireihigem, dicht gedrängtem Epithel in desmoplastischem Stroma (eine äußere Reihe kann in der HE wie Myoepithelzellen aussehen); die p63- und Calponin-Färbungen des Autors an diesem Fall zeigen keine Myoepithelzellen."
+      en: "Invasive carcinoma with tubular features: angulated glands in desmoplastic stroma, lined by one or two rows of crowded cells. The outer row can pass for myoepithelial cells on H&E, but the author's p63 and calponin stains on this case show none."
+      fr: "Carcinome invasif à composante tubuleuse : des glandes anguleuses dans un stroma desmoplastique, bordées d’une ou deux rangées de cellules serrées. En HE, la rangée externe peut passer pour des cellules myoépithéliales, mais les marquages p63 et calponine de l’auteur n’en montrent aucune dans ce cas."
+      de: "Invasives Karzinom mit tubulären Anteilen: eckige Drüsen in desmoplastischem Stroma, ausgekleidet von ein bis zwei Reihen dicht gedrängter Zellen. Die äußere Reihe kann in der HE wie Myoepithel aussehen, aber die p63- und Calponin-Färbungen des Autors zeigen in diesem Fall keine Myoepithelzellen."
   - id: tubular-carcinoma
     image:
       src: invasion-tiles/tubular-carcinoma.jpg
@@ -119,7 +119,7 @@ candidates:
     valid: false
     note:
       en: "DCIS with comedo necrosis: a distended duct filled by tumour cells with central necrosis, but with a smooth, intact outline. In situ, not invasive."
-      fr: "CCIS avec nécrose comédonienne : un canal distendu rempli de cellules tumorales avec une nécrose centrale, mais au contour lisse et intact. In situ, pas invasif."
+      fr: "CCIS avec comédonécrose : un canal distendu, rempli de cellules tumorales et nécrosé au centre, mais au contour lisse et intact. In situ, pas invasif."
       de: "DCIS mit Komedonekrose: ein erweiterter Gang voller Tumorzellen mit zentraler Nekrose, aber mit glatter, intakter Außenkontur. In situ, nicht invasiv."
   - id: dcis-micropapillary
     image:
@@ -135,7 +135,7 @@ candidates:
     valid: false
     note:
       en: "Micropapillary DCIS: tumour cells form tufts inside one duct; the duct contour and its myoepithelial rim are intact."
-      fr: "CCIS micropapillaire : les cellules tumorales forment des touffes à l’intérieur d’un canal ; le contour du canal et sa bordure myoépithéliale sont intacts."
+      fr: "CCIS micropapillaire : les cellules tumorales forment de petites projections à l’intérieur d’un canal ; le contour du canal et sa couche myoépithéliale sont intacts."
       de: "Mikropapilläres DCIS: Tumorzellen bilden Büschel innerhalb eines Gangs; Gangkontur und myoepithelialer Saum sind intakt."
   - id: dcis-cancerization
     image:
@@ -151,8 +151,8 @@ candidates:
     valid: false
     note:
       en: "DCIS with cancerization of a lobule: tumour cells fill pre-existing acini, which keep their rounded, smooth outlines and rim. A classic mimic of invasive nests in fat."
-      fr: "CCIS avec cancérisation lobulaire : les cellules tumorales remplissent des acini préexistants, qui gardent leurs contours arrondis et lisses et leur bordure. Un piège classique qui imite des nids invasifs dans la graisse."
-      de: "DCIS mit Läppchenkanzerisierung: Tumorzellen füllen vorbestehende Azini, die ihre runde, glatte Kontur und ihren Saum behalten. Ein klassischer Imitator invasiver Nester im Fett."
+      fr: "CCIS avec cancérisation lobulaire : les cellules tumorales remplissent des acini préexistants, qui gardent leurs contours arrondis et lisses et leur bordure. Un piège classique : on les confond facilement avec des nids invasifs dans la graisse."
+      de: "DCIS mit Läppchenkanzerisierung: Tumorzellen füllen vorbestehende Azini, die ihre runde, glatte Kontur und ihren Saum behalten. Sie sind leicht mit invasiven Nestern im Fett zu verwechseln."
   - id: normal-acinus
     image:
       src: invasion-tiles/normal-acinus.jpg
@@ -186,9 +186,9 @@ candidates:
       fr: "Lobules normaux : beaucoup de petits acini serrés, mais chaque lobule garde un contour lisse et son propre stroma intralobulaire, et chaque acinus a une couche myoépithéliale."
       de: "Normale Läppchen: viele kleine, dicht gepackte Azini, aber jedes Läppchen behält einen glatten Rand und sein eigenes intralobuläres Stroma, und jeder Azinus hat eine Myoepithelschicht."
 reveal:
-  en: "Invasive carcinoma means tumour cells outside the duct-lobular system: irregular nests, cords or open tubules directly in stroma or fat, with no myoepithelial layer or basement membrane around them, often in a desmoplastic reaction. In situ nests, however large, necrotic or spread into lobules, are bounded by a myoepithelial layer and basement membrane, usually with a thin rim of their own stroma; invasive nests touch stroma or fat directly, whatever their shape. When H&E is not enough, myoepithelial markers (p63, calponin, smooth muscle myosin heavy chain) settle it. Images: Mikael Häggström (CC0) and de Bel et al. (CC BY 4.0), Wikimedia Commons."
-  fr: "Un carcinome invasif, ce sont des cellules tumorales hors du système canalo-lobulaire : des nids, des travées ou des tubes ouverts irréguliers directement dans le stroma ou la graisse, sans couche myoépithéliale ni membrane basale autour, souvent dans une réaction desmoplastique. Les nids in situ, même grands, nécrotiques ou étendus aux lobules, sont bordés d’une couche myoépithéliale et d’une membrane basale, souvent avec un mince liseré de stroma propre ; les nids invasifs touchent directement le stroma ou la graisse, quelle que soit leur forme. Quand la HE ne suffit pas, les marqueurs myoépithéliaux (p63, calponine, chaîne lourde de la myosine du muscle lisse) tranchent. Images : Mikael Häggström (CC0) et de Bel et al. (CC BY 4.0), Wikimedia Commons."
-  de: "Invasives Karzinom heißt: Tumorzellen außerhalb des duktulo-lobulären Systems, also unregelmäßige Nester, Stränge oder offene Tubuli direkt in Stroma oder Fett, ohne Myoepithelschicht oder Basalmembran darum herum, oft mit desmoplastischer Stromareaktion. In-situ-Nester, so groß, nekrotisch oder in Läppchen ausgedehnt sie auch sind, werden von einer Myoepithelschicht und einer Basalmembran begrenzt, meist mit einem schmalen eigenen Stromasaum; invasive Nester grenzen direkt an Stroma oder Fett, egal welche Form sie haben. Reicht die HE nicht aus, entscheiden Myoepithelmarker (p63, Calponin, glattmuskuläre Myosin-Schwerkette). Bilder: Mikael Häggström (CC0) und de Bel et al. (CC BY 4.0), Wikimedia Commons."
+  en: "Carcinoma is invasive once tumour cells lie outside the ducts and lobules, directly in stroma or fat. What separates it from carcinoma in situ is the border of the nests, not their size or shape. In situ nests, however large or necrotic, are enclosed by a myoepithelial layer and a basement membrane. Invasive nests, cords and tubules have neither, and the stroma around them is often desmoplastic. When H&E is not enough, myoepithelial markers (p63, calponin, smooth muscle myosin heavy chain) settle it. Images: Mikael Häggström (CC0) and de Bel et al. (CC BY 4.0), Wikimedia Commons."
+  fr: "Un carcinome est invasif dès que des cellules tumorales se trouvent hors des canaux et des lobules, directement dans le stroma ou la graisse. Ce qui le distingue d’un carcinome in situ, c’est la bordure des nids, pas leur taille ni leur forme. Les nids in situ, même grands ou nécrotiques, sont entourés d’une couche myoépithéliale et d’une membrane basale. Les nids, travées et tubes invasifs n’ont ni l’une ni l’autre, et le stroma qui les entoure est souvent desmoplastique. Quand la HE ne suffit pas, les marqueurs myoépithéliaux (p63, calponine, chaîne lourde de la myosine du muscle lisse) permettent de trancher. Images : Mikael Häggström (CC0) et de Bel et al. (CC BY 4.0), Wikimedia Commons."
+  de: "Ein Karzinom ist invasiv, sobald Tumorzellen außerhalb der Gänge und Läppchen liegen, direkt im Stroma oder im Fett. Vom Carcinoma in situ unterscheidet es sich durch den Rand der Nester, nicht durch ihre Größe oder Form. In-situ-Nester sind immer von einer Myoepithelschicht und einer Basalmembran umschlossen, auch wenn sie groß oder nekrotisch sind. Invasiven Nestern, Strängen und Tubuli fehlt beides, und das Stroma um sie herum ist oft desmoplastisch. Reicht die HE-Färbung nicht aus, entscheiden Myoepithelmarker (p63, Calponin, glattmuskuläre Myosin-Schwerkette). Bilder: Mikael Häggström (CC0) und de Bel et al. (CC BY 4.0), Wikimedia Commons."
 sources:
   - kind: website
     label: "Mikael Häggström, breast histopathology micrographs (own work, CC0 1.0, H&E), Wikimedia Commons: invasive ductal carcinoma at intermediate and high magnification, with tubular features; tubular carcinoma at low and high magnification; DCIS with comedo necrosis; micropapillary DCIS; DCIS with lobular cancerization; sclerosing adenosis; normal breast acinus"

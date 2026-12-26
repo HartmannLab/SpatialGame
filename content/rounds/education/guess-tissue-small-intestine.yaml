@@ -17,7 +17,7 @@ prompt:
   de: "Tippe auf jeden Dünndarmschnitt."
 hint:
   en: "Look for tiny fingers sticking out into open space, each lined by a neat row of cells."
-  fr: "Cherche de petits doigts qui dépassent dans un espace vide, chacun bordé d’une rangée de cellules bien alignées."
+  fr: "Cherche de petits doigts qui s’avancent dans un espace vide, chacun bordé d’une rangée de cellules bien alignées."
   de: "Achte auf winzige Finger, die in einen freien Raum ragen, jeder von einer ordentlichen Zellreihe gesäumt."
 candidates:
   # --- valid: small intestine (duodenum is its first part) ---
@@ -25,9 +25,9 @@ candidates:
     image:
       src: guess-tissue-small-intestine/si-a.jpg
       alt:
-        en: "Micrograph, brown and blue stain: long, parallel finger shapes separated by white gaps, each edged with round pale bubbles."
-        fr: "Image au microscope, coloration brun et bleu : de longues formes en doigts parallèles séparées par des espaces blancs, chacune bordée de bulles pâles et rondes."
-        de: "Mikroskopaufnahme, braun-blau gefärbt: lange, parallele Fingerformen, getrennt durch weiße Spalten, jede mit runden blassen Bläschen gesäumt."
+        en: "Micrograph, brown and blue stain: long, parallel fingers edged with round pale bubbles, their rounded tips ending in white space; below them, a few round islands."
+        fr: "Image au microscope, coloration brun et bleu : de longs doigts parallèles bordés de bulles pâles et rondes, dont le bout arrondi finit dans un espace blanc ; en dessous, quelques îlots ronds."
+        de: "Mikroskopaufnahme, braun-blau gefärbt: lange, parallele Finger, gesäumt von runden blassen Bläschen, deren runde Spitzen in einem weißen Raum enden; darunter ein paar runde Inseln."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/small+intestine"
@@ -35,16 +35,16 @@ candidates:
     valid: true
     tier: 1
     note:
-      en: "Small intestine: long villi side by side, full of pale goblet cells that keep the surface slippery."
-      fr: "Intestin grêle : de longues villosités côte à côte, pleines de cellules caliciformes pâles qui gardent la surface glissante."
-      de: "Dünndarm: lange Darmzotten nebeneinander, voller blasser Becherzellen, die die Oberfläche gleitfähig halten."
+      en: "Small intestine: long fingers (villi) side by side, full of pale goblet cells, whose mucus keeps the surface slippery."
+      fr: "Intestin grêle : de longs doigts (villosités) côte à côte, pleins de cellules caliciformes pâles, dont le mucus garde la surface glissante."
+      de: "Dünndarm: lange Finger (Darmzotten) nebeneinander, voller blasser Becherzellen, deren Schleim die Oberfläche gleitfähig hält."
   - id: si-b
     image:
       src: guess-tissue-small-intestine/si-b.jpg
       alt:
         en: "Micrograph, brown and blue stain: broad, leaf-like fingers floating in white space, each with a dotted core and a smooth edge of cells."
         fr: "Image au microscope, coloration brun et bleu : de larges doigts en forme de feuille qui flottent dans l’espace blanc, chacun avec un cœur moucheté et un bord lisse de cellules."
-        de: "Mikroskopaufnahme, braun-blau gefärbt: breite, blattartige Finger, die im weißen Raum schweben, jeder mit gesprenkeltem Kern und glattem Zellrand."
+        de: "Mikroskopaufnahme, braun-blau gefärbt: breite, blattartige Finger, die im weißen Raum schweben, jeder innen gesprenkelt und mit glattem Zellrand."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/duodenum"
@@ -52,9 +52,9 @@ candidates:
     valid: true
     tier: 1
     note:
-      en: "Small intestine: villi from its first part (duodenum), right after the stomach."
-      fr: "Intestin grêle : des villosités de sa première partie (duodénum), juste après l’estomac."
-      de: "Dünndarm: Zotten aus seinem ersten Abschnitt (Zwölffingerdarm), gleich nach dem Magen."
+      en: "Small intestine: fingers (villi) from its first part (duodenum), right after the stomach."
+      fr: "Intestin grêle : des doigts (villosités) de sa première partie (duodénum), juste après l’estomac."
+      de: "Dünndarm: Finger (Darmzotten) aus seinem ersten Abschnitt, dem Zwölffingerdarm, gleich nach dem Magen."
   - id: si-c
     image:
       src: guess-tissue-small-intestine/si-c.jpg
@@ -69,9 +69,9 @@ candidates:
     valid: true
     tier: 2
     note:
-      en: "Small intestine: some villi are cut lengthwise (fingers), others across, so they look like round islands."
-      fr: "Intestin grêle : certaines villosités sont coupées dans la longueur (des doigts), d’autres en travers, donc elles ressemblent à des îlots ronds."
-      de: "Dünndarm: Manche Zotten sind längs geschnitten (Finger), andere quer, deshalb sehen sie wie runde Inseln aus."
+      en: "Small intestine: some fingers (villi) are cut lengthwise. Others are cut across and look like round islands."
+      fr: "Intestin grêle : certains doigts (villosités) sont coupés dans la longueur. D’autres sont coupés en travers et ressemblent à des îlots ronds."
+      de: "Dünndarm: Manche Finger (Darmzotten) sind längs geschnitten. Andere sind quer geschnitten und sehen wie runde Inseln aus."
   - id: si-d
     image:
       src: guess-tissue-small-intestine/si-d.jpg
@@ -86,9 +86,9 @@ candidates:
     valid: true
     tier: 3
     note:
-      en: "Small intestine too: short villi at the edge, and below them the glands at their base (crypts), where new gut cells are born."
-      fr: "De l’intestin grêle aussi : de courtes villosités au bord, et en dessous les glandes à leur base (cryptes), où naissent les nouvelles cellules de l’intestin."
-      de: "Auch Dünndarm: kurze Zotten am Rand und darunter die Drüsen an ihrem Grund (Krypten), wo neue Darmzellen entstehen."
+      en: "Small intestine: short fingers (villi) at the edge, and below them the glands at their base (crypts), where new gut cells are born."
+      fr: "Intestin grêle : de courts doigts (villosités) au bord, et en dessous les glandes à leur base (cryptes), où naissent les nouvelles cellules de l’intestin."
+      de: "Dünndarm: kurze Finger (Darmzotten) am Rand und darunter die Drüsen an ihrem Grund (Krypten), wo neue Darmzellen entstehen."
   # --- decoys: kidney, skeletal muscle, heart muscle ---
   - id: kidney-a
     image:
@@ -103,9 +103,9 @@ candidates:
       modified: true
     valid: false
     note:
-      en: "Kidney: little balls of blood vessels that filter the blood (glomeruli), surrounded by tiny tubes (tubules) that turn the filtrate into urine."
-      fr: "Rein : de petites pelotes de vaisseaux sanguins qui filtrent le sang (glomérules), entourées de minuscules tubes (tubules) qui transforment le filtrat en urine."
-      de: "Niere: kleine Knäuel aus Blutgefäßen, die das Blut filtern (Glomeruli), umgeben von winzigen Röhrchen (Tubuli), die das Filtrat zu Urin machen."
+      en: "Kidney: little balls of blood vessels that filter the blood (glomeruli), surrounded by tiny tubes (tubules) that turn the filtered liquid into urine."
+      fr: "Rein : de petites pelotes de vaisseaux sanguins qui filtrent le sang (glomérules), entourées de minuscules tubes (tubules) qui transforment le liquide filtré en urine."
+      de: "Niere: kleine Knäuel aus Blutgefäßen, die das Blut filtern (Glomeruli), umgeben von winzigen Röhrchen (Tubuli), die aus der gefilterten Flüssigkeit Urin machen."
   - id: kidney-b
     image:
       src: guess-tissue-small-intestine/kidney-b.jpg
@@ -119,9 +119,9 @@ candidates:
       modified: true
     valid: false
     note:
-      en: "Kidney: kidney tubules cut lengthwise. They are hollow tubes packed tightly together, not fingers sticking out into open space."
-      fr: "Rein : des tubules rénaux coupés dans la longueur. Ce sont des tubes creux serrés les uns contre les autres, pas des doigts qui dépassent dans un espace vide."
-      de: "Niere: längs geschnittene Nierenkanälchen. Es sind hohle Röhren, dicht aneinandergepackt, keine Finger, die in freien Raum ragen."
+      en: "Kidney: its tiny tubes (tubules), cut lengthwise. They are hollow and packed tightly together, not fingers sticking out into open space."
+      fr: "Rein : ses minuscules tubes (tubules), coupés dans la longueur. Ils sont creux et serrés les uns contre les autres. Ce ne sont pas des doigts qui s’avancent dans un espace vide."
+      de: "Niere: ihre winzigen Röhrchen (Tubuli), längs geschnitten. Sie sind hohl und liegen dicht an dicht. Es sind keine Finger, die in einen freien Raum ragen."
   - id: muscle-a
     image:
       src: guess-tissue-small-intestine/muscle-a.jpg
@@ -144,7 +144,7 @@ candidates:
       alt:
         en: "Micrograph, brown and blue stain: long, thick brown ribbons lying side by side across the whole tile, with a few cracks between them."
         fr: "Image au microscope, coloration brun et bleu : de longs et épais rubans bruns couchés côte à côte sur toute l’image, avec quelques fentes entre eux."
-        de: "Mikroskopaufnahme, braun-blau gefärbt: lange, dicke braune Bänder, die nebeneinander über das ganze Bild liegen, mit ein paar Rissen dazwischen."
+        de: "Mikroskopaufnahme, braun-blau gefärbt: lange, dicke braune Bänder, die nebeneinander über das ganze Bild verlaufen, mit ein paar Rissen dazwischen."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/skeletal+muscle"
@@ -167,9 +167,9 @@ candidates:
       modified: true
     valid: false
     note:
-      en: "Heart muscle (cardiac muscle): shorter, branching fibres that work together to make every heartbeat."
-      fr: "Muscle du cœur (muscle cardiaque) : des fibres plus courtes et ramifiées qui travaillent ensemble à chaque battement."
-      de: "Herzmuskel: kürzere, verzweigte Fasern, die bei jedem Herzschlag zusammenarbeiten."
+      en: "Heart muscle (cardiac muscle): its fibres are shorter than in arm and leg muscles, and they branch. They work together to make every heartbeat."
+      fr: "Muscle du cœur (muscle cardiaque) : ses fibres sont plus courtes que celles des bras et des jambes, et ramifiées. Elles travaillent ensemble à chaque battement."
+      de: "Herzmuskel: Seine Fasern sind kürzer als die in Arm- und Beinmuskeln, und sie verzweigen sich. Bei jedem Herzschlag arbeiten sie zusammen."
   - id: heart-b
     image:
       src: guess-tissue-small-intestine/heart-b.jpg
@@ -183,9 +183,9 @@ candidates:
       modified: true
     valid: false
     note:
-      en: "Heart muscle again: a solid block of fibres with no open space and no fingers."
-      fr: "Encore du muscle cardiaque : un bloc plein de fibres, sans espace vide ni doigts."
-      de: "Wieder Herzmuskel: ein dichter Block aus Fasern, ohne freien Raum und ohne Finger."
+      en: "Heart muscle: a solid block of fibres with no open space and no fingers."
+      fr: "Muscle cardiaque : un bloc compact de fibres, sans espace vide ni doigts."
+      de: "Herzmuskel: ein dichter Block aus Fasern, ohne freien Raum und ohne Finger."
 reveal:
   - speaker: noly
     text:
@@ -195,8 +195,8 @@ reveal:
   - speaker: lumma
     text:
       en: "Kidney tubes and muscle fibres look stripy too, but they are packed tight. In coeliac disease, gluten makes the immune system damage the villi, so food is soaked up less well."
-      fr: "Les tubes du rein et les fibres des muscles aussi font des rayures, mais ils sont serrés. Dans la maladie cœliaque, le gluten pousse le système immunitaire à abîmer les villosités, donc la nourriture est moins bien absorbée."
-      de: "Nierenröhrchen und Muskelfasern sehen auch streifig aus, liegen aber dicht gepackt. Bei Zöliakie bringt Gluten das Immunsystem dazu, die Darmzotten zu schädigen, deshalb wird Nahrung schlechter aufgenommen."
+      fr: "Les tubes du rein et les fibres des muscles dessinent aussi des rayures, mais ils sont serrés les uns contre les autres. Dans la maladie cœliaque, le gluten pousse le système immunitaire à abîmer les villosités, donc la nourriture est moins bien absorbée."
+      de: "Nierenröhrchen und Muskelfasern sehen auch streifig aus, liegen aber dicht an dicht. Bei Zöliakie bringt Gluten das Immunsystem dazu, die Darmzotten zu schädigen, deshalb wird Nahrung schlechter aufgenommen."
 sources:
   - kind: website
     label: "Human Protein Atlas, licence and citation guidelines (CC BY 4.0; image credit: Human Protein Atlas)"
@@ -207,7 +207,7 @@ sources:
   - kind: database
     label: "Human Protein Atlas v26: GAPDH (ENSG00000111640), antibody HPA040067, normal small intestine and duodenum"
     url: "https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/small+intestine"
-    note: "Organ from HPA metadata (tissue name and SNOMED code). si-a: https://images.proteinatlas.org/40067/100847_A_6_2.jpg ('Small intestine'), crop x 400-1800, y 500-1900. si-c: 100847_A_4_2.jpg ('Small intestine'), crop x 600-2000, y 400-1800. si-d: 100847_A_5_2.jpg ('Small intestine'), crop x 300-1700, y 900-2300. si-b: 100847_A_7_2.jpg ('Duodenum', https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/duodenum), crop x 1000-2400, y 700-2100. Originals 3000x3000 px; crops downscaled to 400 px."
+    note: "Organ from HPA metadata (tissue name and SNOMED code). si-a: https://images.proteinatlas.org/40067/100847_A_6_2.jpg ('Small intestine'), crop x 250-1650, y 1200-2600. si-c: 100847_A_4_2.jpg ('Small intestine'), crop x 600-2000, y 400-1800. si-d: 100847_A_5_2.jpg ('Small intestine'), crop x 300-1700, y 900-2300. si-b: 100847_A_7_2.jpg ('Duodenum', https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/duodenum), crop x 1000-2400, y 700-2100. Originals 3000x3000 px; crops downscaled to 400 px."
   - kind: database
     label: "Human Protein Atlas v26: GAPDH, antibody HPA040067, normal kidney"
     url: "https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/kidney"

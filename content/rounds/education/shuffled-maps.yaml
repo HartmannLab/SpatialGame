@@ -8,14 +8,14 @@ topics: [spatial-omics, cancer, statistics]
 context:
   en: "Every dot is a real cell in a piece of colon cancer, coloured by its type. In some maps, a computer shuffled the colours."
   fr: "Chaque point est une vraie cellule d’un morceau de cancer du côlon, colorée selon son type. Sur certaines cartes, un ordinateur a mélangé les couleurs."
-  de: "Jeder Punkt ist eine echte Zelle aus einem Stück Darmkrebs, gefärbt nach ihrem Typ. Auf manchen Karten hat ein Computer die Farben vertauscht."
+  de: "Jeder Punkt ist eine echte Zelle aus einem Stück Darmkrebs, gefärbt nach ihrem Typ. Auf manchen Karten hat ein Computer die Farben durcheinandergemischt."
 prompt:
   en: "Which maps show the real tissue?"
   fr: "Quelles cartes montrent le vrai tissu ?"
   de: "Welche Karten zeigen das echte Gewebe?"
 hint:
   en: "In real tissue, cells of the same kind often stick together."
-  fr: "Dans un vrai tissu, les cellules du même type restent souvent ensemble."
+  fr: "Dans un vrai tissu, les cellules du même type sont souvent regroupées."
   de: "In echtem Gewebe halten Zellen der gleichen Art oft zusammen."
 candidates:
   # --- valid: the map as measured ---
@@ -85,8 +85,8 @@ candidates:
     tier: 3
     note:
       en: "Real, and tricky: this tissue is more mixed, but pink and green cells still keep to their own corners."
-      fr: "Vraie carte, et difficile : ce tissu est plus mélangé, mais les cellules roses et vertes gardent quand même leurs coins."
-      de: "Echt, und knifflig: Dieses Gewebe ist gemischter, aber rosa und grüne Zellen bleiben trotzdem in ihren Ecken."
+      fr: "Vraie carte, et difficile : ce tissu est plus mélangé, mais les cellules roses et vertes restent quand même plutôt entre elles."
+      de: "Echt, und knifflig: Hier sind die Zelltypen weniger klar getrennt, aber rosa und grüne Zellen bleiben trotzdem eher unter sich."
   # --- decoys: same dots, same number of each colour, colours shuffled ---
   - id: shuffled-a
     image:
@@ -101,9 +101,9 @@ candidates:
       modified: true
     valid: false
     note:
-      en: "Shuffled: the cells are where they were, but every colour is sprinkled evenly."
-      fr: "Mélangée : les cellules sont à leur place, mais chaque couleur est saupoudrée partout."
-      de: "Vertauscht: Die Zellen sitzen, wo sie waren, aber jede Farbe ist gleichmäßig verstreut."
+      en: "Shuffled: the cells haven't moved, but every colour is now scattered evenly."
+      fr: "Mélangée : les cellules n’ont pas bougé, mais chaque couleur est maintenant éparpillée partout."
+      de: "Gemischt: Die Zellen haben sich nicht bewegt, aber jede Farbe ist jetzt gleichmäßig verstreut."
   - id: shuffled-b
     image:
       src: shuffled-maps/shuffled-b.webp
@@ -117,9 +117,9 @@ candidates:
       modified: true
     valid: false
     note:
-      en: "Shuffled: the stripes come from where the cells sit, not from their types."
-      fr: "Mélangée : les rayures viennent de la position des cellules, pas de leur type."
-      de: "Vertauscht: Die Streifen kommen von der Lage der Zellen, nicht von ihrem Typ."
+      en: "Shuffled: you may see faint stripes, but they only show where the cells sit. Within them, all colours are mixed."
+      fr: "Mélangée : on devine des rayures, mais elles montrent seulement où sont les cellules. À l’intérieur, toutes les couleurs sont mélangées."
+      de: "Gemischt: Man ahnt Streifen, aber sie zeigen nur, wo Zellen sitzen. Darin sind alle Farben gemischt."
   - id: shuffled-c
     image:
       src: shuffled-maps/shuffled-c.webp
@@ -133,9 +133,9 @@ candidates:
       modified: true
     valid: false
     note:
-      en: "Shuffled: same cells, same number of each type, no neighbourhoods left."
-      fr: "Mélangée : mêmes cellules, même nombre de chaque type, mais plus aucun quartier."
-      de: "Vertauscht: gleiche Zellen, gleiche Anzahl jedes Typs, aber keine Nachbarschaften mehr."
+      en: "Shuffled: there are as many cells of each type as in the real tissue, but the groups are gone."
+      fr: "Mélangée : il y a autant de cellules de chaque type que dans le vrai tissu, mais il n’y a plus de groupes."
+      de: "Gemischt: Es gibt von jedem Typ so viele Zellen wie im echten Gewebe, aber die Gruppen sind weg."
   - id: shuffled-d
     image:
       src: shuffled-maps/shuffled-d.webp
@@ -150,19 +150,19 @@ candidates:
     valid: false
     note:
       en: "Shuffled: like confetti, no colour has a place of its own."
-      fr: "Mélangée : comme des confettis, aucune couleur n’a sa place à elle."
-      de: "Vertauscht: wie Konfetti, keine Farbe hat einen eigenen Platz."
+      fr: "Mélangée : comme des confettis, aucune couleur n’a de coin à elle."
+      de: "Gemischt: wie Konfetti, keine Farbe hat einen eigenen Bereich."
 reveal:
   - speaker: noly
     text:
       en: "Shuffling is a real research trick! Scientists mix up the cell types thousands of times to learn what pure chance looks like (permutation test)."
       fr: "Mélanger, c’est une vraie astuce de recherche ! Les scientifiques mélangent les types de cellules des milliers de fois pour savoir à quoi ressemble le pur hasard (test de permutation)."
-      de: "Vertauschen ist ein echter Forschungstrick! Man mischt die Zelltypen tausendfach, um zu lernen, wie reiner Zufall aussieht (Permutationstest)."
+      de: "Mischen ist ein echter Forschungstrick! Man mischt die Zelltypen Tausende Male neu, um zu sehen, wie reiner Zufall aussieht (Permutationstest)."
   - speaker: lumma
     text:
-      en: "If cells huddle together much more than in the shuffled maps, it is no accident. The cell counts are the same in both, so only a map can tell you!"
-      fr: "Si des cellules se serrent bien plus que sur les cartes mélangées, ce n’est pas un hasard. Le nombre de cellules est le même, donc seule une carte peut te le dire !"
-      de: "Drängen sich Zellen viel stärker zusammen als auf den vertauschten Karten, ist das kein Zufall. Die Zellzahlen sind gleich, also verrät es dir nur die Karte!"
+      en: "If cells huddle together much more than in the shuffled maps, it is no accident. Shuffling doesn't change how many cells of each type there are, so only a map can tell you, not a count!"
+      fr: "Si des cellules sont bien plus regroupées que sur les cartes mélangées, ce n’est pas un hasard. Mélanger ne change pas le nombre de cellules de chaque type : seule une carte peut donc te le dire, pas un comptage !"
+      de: "Drängen sich Zellen viel stärker zusammen als auf den gemischten Karten, ist das kein Zufall. Das Mischen ändert nicht, wie viele Zellen es von jedem Typ gibt. Zählen reicht also nicht, das verrät dir nur eine Karte!"
 sources:
   - kind: literature
     label: "Schürch CM et al. (2020) Coordinated cellular neighborhoods orchestrate antitumoral immunity at the colorectal cancer invasive front. Cell 182:1341-1359"

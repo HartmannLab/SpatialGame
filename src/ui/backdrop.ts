@@ -1,6 +1,6 @@
 // The scene behind every screen: a pixel sky, and the Earth turning slowly at the end of the page. The planet sits below
 // the content instead of under it, so text never has to be read against continents.
-import { EARTH_H, EARTH_ROWS, EARTH_W } from "../art/earth-map";
+import { facing, groundAt, hex, type Rgb } from "../art/planet";
 
 /** Screen pixels per drawn pixel. */
 const PX = 4;
@@ -10,13 +10,9 @@ const FPS = 8;
 /** Latitude at the top of the horizon: high enough to show Europe and Asia, Africa and the Americas passing by. */
 const TILT = (47 * Math.PI) / 180;
 
-type Rgb = [number, number, number];
-const hex = (c: string): Rgb => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)) as Rgb;
 const COLOURS: Record<string, Rgb> = { o: hex("#4a9bdc"), l: hex("#79cf82"), d: hex("#ecd394"), i: hex("#f3fbff") };
 const CLOUD = hex("#ffffff");
 const HALO = ["#9fd8f7", "#5f8fd6", "#3f4f9c"].map(hex);
-
-const MAP: string[] = EARTH_ROWS.split(",").map((r) => r.replace(/([a-z])(\d+)/g, (_, k: string, n: string) => k.repeat(Number(n))));
 
 /** A few drifting cloud banks: [longitude, latitude, half width, half height] in degrees. */
 const CLOUDS = [[-160, 24, 16, 3], [-118, 8, 20, 2.5], [-70, 34, 14, 3], [-32, 14, 22, 2.5], [6, 38, 12, 2.5], [48, 4, 18, 3], [84, 26, 15, 2.5], [126, 12, 20, 3], [158, 36, 15, 2.5]];
@@ -69,8 +65,7 @@ function horizon(canvas: HTMLCanvasElement, width: number): Horizon {
 function turn({ ctx, img, ground }: Horizon, degrees: number): void {
   for (const g of ground) {
     const lon = (((g.lon + degrees) % 360) + 360) % 360; // 0 = 180 W, as in the map
-    const row = MAP[Math.min(EARTH_H - 1, Math.floor(((90 - g.lat) / 180) * EARTH_H))];
-    const c = isCloud(lon - 180 + degrees * 0.12, g.lat) ? CLOUD : COLOURS[row[Math.floor((lon / 360) * EARTH_W)]];
+    const c = isCloud(lon - 180 + degrees * 0.12, g.lat) ? CLOUD : COLOURS[groundAt(g.lat, lon)];
     for (let k = 0; k < 3; k++) img.data[g.i + k] = Math.min(255, c[k] * g.shade);
     img.data[g.i + 3] = 255;
   }
@@ -112,7 +107,7 @@ export function startBackdrop(): void {
 
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const start = performance.now();
-  const angle = () => (still.matches ? 175 : 175 + ((performance.now() - start) / 1000 / TURN_S) * 360);
+  const angle = () => (still.matches ? 175 : facing(175, (performance.now() - start) / 1000, TURN_S));
   let scene: Horizon;
   let size = "";
   const build = () => {

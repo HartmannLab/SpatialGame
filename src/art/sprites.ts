@@ -146,6 +146,25 @@ export const TEXT_SPRITES: Record<string, string[]> = {
     "..kkkkkkkkkkkk..",
     "...k.k....k.k...",
   ],
+  // Before a timed round.
+  stopwatch: [
+    ".....kkkkk.....",
+    ".....kSSSk.....",
+    "......kSk...kk.",
+    "....kkkkkkk.kk.",
+    "..kkwwwwwwwkk..",
+    ".kkwwwwkwwwwkk.",
+    ".kwwwwwrwwwwwk.",
+    "kwwwwwwrwwwwwwk",
+    "kwwwwwwrwwwwwwk",
+    "kwkwwwwrrrrwkwk",
+    "kwwwwwwwwwwwwwk",
+    "kswwwwwwwwwwwsk",
+    ".kswwwwwwwwwsk.",
+    ".kksswwkwwsskk.",
+    "..kkksssssskk..",
+    "....kkkkkkk....",
+  ],
   // A tiny, gender-neutral scientist being beamed up: chin-length bob, dot eyes, and a long lab coat
   // (lapels in a V, front opening, breast pocket with a pen) over a plain top.
   scientist: [

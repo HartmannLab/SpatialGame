@@ -129,7 +129,7 @@ answers:
       de: ["Bilateralfilter", "Bilateraler Filter"]
     note:
       en: "Counts through scikit-image's rank.mean_bilateral (Fiji's Bilateral Filter sits under Plugins)."
-      fr: "Compte grâce à rank.mean_bilateral de scikit-image (le Bilateral Filter de Fiji est dans Plugins)."
+      fr: "Compte grâce à rank.mean_bilateral de scikit-image (le Bilateral Filter de Fiji est dans le menu Plugins)."
       de: "Zählt über scikit-images rank.mean_bilateral (Fijis Bilateral Filter steht unter Plugins)."
   - canonical: "Wiener"
     aliases: ["Wiener filter", "Wiener deconvolution"]
@@ -145,22 +145,22 @@ answers:
     aliases: ["Farid filter", "Farid h", "Farid v", "Farid-Simoncelli"]
     tier: 3
     note:
-      en: "Farid and Simoncelli's derivative filters, a more rotation-invariant cousin of Sobel."
-      fr: "Les filtres dérivatifs de Farid et Simoncelli, un cousin de Sobel moins sensible à la rotation."
-      de: "Die Ableitungsfilter von Farid und Simoncelli, ein rotationsinvarianterer Verwandter von Sobel."
+      en: "Farid and Simoncelli's derivative filters, more rotation-invariant than Sobel."
+      fr: "Les filtres dérivatifs de Farid et Simoncelli, moins sensibles à la rotation que Sobel."
+      de: "Die Ableitungsfilter von Farid und Simoncelli, weniger rotationsempfindlich als Sobel."
   - canonical: "Frangi"
     aliases: ["Frangi vesselness", "Frangi filter", "Vesselness"]
     tier: 3
     note:
       en: "Hessian eigenvalues turned into a vesselness score (Frangi 1998)."
-      fr: "Les valeurs propres de la hessienne converties en score de vascularité (Frangi 1998)."
+      fr: "Convertit les valeurs propres de la hessienne en un score de ressemblance à un vaisseau, la « vesselness » (Frangi 1998)."
       de: "Eigenwerte der Hesse-Matrix, umgerechnet in einen Vesselness-Score (Frangi 1998)."
   - canonical: "Sato"
     aliases: ["Sato filter", "Sato tubeness", "Tubeness"]
     tier: 3
     note:
       en: "A Hessian-based tubeness filter for curvilinear structures (Sato 1998)."
-      fr: "Un filtre de tubularité fondé sur la hessienne, pour les structures curvilignes (Sato 1998)."
+      fr: "Un filtre de « tubeness » fondé sur la hessienne, pour les structures curvilignes (Sato 1998)."
       de: "Ein Hesse-basierter Tubeness-Filter für kurvilineare Strukturen (Sato 1998)."
   - canonical: "Meijering"
     aliases: ["Meijering filter", "Meijering neuriteness", "Neuriteness"]
@@ -255,9 +255,9 @@ answers:
       fr: ["Rehaussement du contraste", "Amélioration du contraste"]
       de: ["Kontrastverstärkung", "Kontrastverbesserung"]
     note:
-      en: "scikit-image's rank.enhance_contrast: each pixel moves to its local minimum or maximum, whichever is closer."
-      fr: "rank.enhance_contrast de scikit-image : chaque pixel prend son minimum ou son maximum local, le plus proche des deux."
-      de: "scikit-images rank.enhance_contrast: Jedes Pixel springt auf sein lokales Minimum oder Maximum, je nachdem, was näher liegt."
+      en: "scikit-image's rank.enhance_contrast: each pixel takes the value of its local minimum or maximum, whichever is closer."
+      fr: "rank.enhance_contrast de scikit-image : chaque pixel prend la valeur du minimum ou du maximum local, la plus proche des deux."
+      de: "scikit-images rank.enhance_contrast: Jedes Pixel erhält den Wert seines lokalen Minimums oder Maximums, je nachdem, was näher liegt."
   - canonical: "Local histogram equalization"
     aliases: ["Local histogram equalisation", "Local equalization", "Local equalisation", "Adaptive histogram equalization", "Adaptive histogram equalisation", "AHE", "Rank equalize", "Rank equalise"]
     tier: 3
@@ -265,9 +265,9 @@ answers:
       fr: ["Égalisation locale d'histogramme", "Égalisation locale", "Égalisation adaptative d'histogramme"]
       de: ["Lokaler Histogrammausgleich", "Lokale Histogrammequalisierung", "Adaptiver Histogrammausgleich"]
     note:
-      en: "The rank filters' local version (rank.equalize), one histogram per neighbourhood."
-      fr: "La version locale des filtres de rang (rank.equalize), un histogramme par voisinage."
-      de: "Die lokale Version der Rangfilter (rank.equalize), ein Histogramm pro Nachbarschaft."
+      en: "scikit-image's rank.equalize: one histogram per neighbourhood instead of one for the whole image."
+      fr: "rank.equalize de scikit-image : un histogramme par voisinage au lieu d'un seul pour toute l'image."
+      de: "scikit-images rank.equalize: ein Histogramm pro Nachbarschaft statt eines für das ganze Bild."
   - canonical: "Subtract local mean"
     aliases: ["Subtract mean", "Mean subtraction", "Local mean subtraction", "Subtract mean percentile"]
     tier: 3
@@ -330,9 +330,9 @@ wrong:
       fr: ["Égalisation d'histogramme", "Égalisation"]
       de: ["Histogrammausgleich", "Histogrammequalisierung", "Histogrammangleichung"]
     note:
-      en: "In skimage.exposure (and Fiji's Process menu), not in the filter lists; the local rank version counts."
-      fr: "Dans skimage.exposure (et le menu Process de Fiji), pas dans les listes de filtres ; la version locale des filtres de rang compte."
-      de: "In skimage.exposure (und Fijis Process-Menü), nicht in den Filterlisten; die lokale Version der Rangfilter zählt."
+      en: "In skimage.exposure (and Fiji's Process menu), not in the filter lists; the rank filters' local equalization does count."
+      fr: "Dans skimage.exposure (et le menu Process de Fiji), pas dans les listes de filtres ; l'égalisation locale des filtres de rang, elle, compte."
+      de: "In skimage.exposure (und Fijis Process-Menü), nicht in den Filterlisten; der lokale Histogrammausgleich der Rangfilter zählt dagegen."
   - text: "Rolling ball"
     aliases: ["Rolling-ball background subtraction", "Subtract background", "Background subtraction"]
     names:
@@ -421,9 +421,9 @@ wrong:
       fr: "Des méthodes de restauration (skimage.restoration, menus Noise et Plugins de Fiji), absentes des listes de filtres."
       de: "Restaurierungsmethoden (skimage.restoration, Fijis Noise- und Plugins-Menü), nicht in den Filterlisten."
 reveal:
-  en: "Counted: the filter functions of scikit-image's filters module, including its rank filters, and the entries of Fiji's Process › Filters menu, one answer per filter (Gaussian = Gaussian Blur, Frangi = Frangi Vesselness, 2D and 3D versions once). Not counted: thresholds, segmentation, transforms, other morphology (opening, closing) and restoration methods filed elsewhere. Sobel, Prewitt, Scharr, Roberts and Farid approximate the image gradient; Frangi, Sato and Meijering read Hessian eigenvalues to enhance tubes such as vessels and neurites."
-  fr: "Comptés : les fonctions de filtrage du module filters de scikit-image, filtres de rang compris, et les entrées du menu Process › Filters de Fiji, une réponse par filtre (Gaussian = Gaussian Blur, Frangi = Frangi Vesselness, versions 2D et 3D une seule fois). Non comptés : seuillages, segmentation, transformées, autres opérations morphologiques (ouverture, fermeture) et méthodes de restauration rangées ailleurs. Sobel, Prewitt, Scharr, Roberts et Farid approchent le gradient de l'image ; Frangi, Sato et Meijering lisent les valeurs propres de la hessienne pour rehausser les structures tubulaires comme les vaisseaux et les neurites."
-  de: "Gezählt: die Filterfunktionen des filters-Moduls von scikit-image einschließlich der Rangfilter und die Einträge in Fijis Menü Process › Filters, eine Antwort pro Filter (Gaussian = Gaussian Blur, Frangi = Frangi Vesselness, 2D- und 3D-Versionen einmal). Nicht gezählt: Schwellenwertverfahren, Segmentierung, Transformationen, sonstige Morphologie (Öffnung, Schließung) und Restaurierungsmethoden, die anderswo stehen. Sobel, Prewitt, Scharr, Roberts und Farid nähern den Bildgradienten an; Frangi, Sato und Meijering nutzen Eigenwerte der Hesse-Matrix, um röhrenförmige Strukturen wie Gefäße und Neuriten hervorzuheben."
+  en: "Counted: the filter functions of scikit-image's filters module, including its rank filters, and the entries of Fiji's Process › Filters menu. Each filter is one answer (Gaussian = Gaussian Blur, Frangi = Frangi Vesselness, 2D and 3D versions together). Not counted: thresholds, segmentation, transforms, other morphology (opening, closing) and restoration methods filed elsewhere. Sobel, Prewitt, Scharr, Roberts and Farid approximate the image gradient; Frangi, Sato and Meijering use Hessian eigenvalues to enhance tubes such as vessels and neurites."
+  fr: "Réponses comptées : les fonctions de filtrage du module filters de scikit-image, filtres de rang compris, et les entrées du menu Process › Filters de Fiji. Chaque filtre compte une seule fois (Gaussian = Gaussian Blur, Frangi = Frangi Vesselness, versions 2D et 3D ensemble). Non comptés : seuillages, segmentation, transformées, autres opérations morphologiques (ouverture, fermeture) et méthodes de restauration rangées ailleurs. Sobel, Prewitt, Scharr, Roberts et Farid approchent le gradient de l'image ; Frangi, Sato et Meijering utilisent les valeurs propres de la hessienne pour rehausser les structures tubulaires comme les vaisseaux et les neurites."
+  de: "Gezählt wurden die Filterfunktionen des filters-Moduls von scikit-image einschließlich der Rangfilter und die Einträge in Fijis Menü Process › Filters. Jeder Filter zählt einmal (Gaussian = Gaussian Blur, Frangi = Frangi Vesselness, 2D- und 3D-Version zusammen). Nicht gezählt: Schwellenwertverfahren, Segmentierung, Transformationen, sonstige Morphologie (Öffnung, Schließung) und Restaurierungsmethoden, die anderswo stehen. Sobel, Prewitt, Scharr, Roberts und Farid nähern den Bildgradienten an; Frangi, Sato und Meijering nutzen Eigenwerte der Hesse-Matrix, um röhrenförmige Strukturen wie Gefäße und Neuriten hervorzuheben."
 sources:
   - kind: website
     label: "scikit-image 0.26.0 API reference: skimage.filters (function list, read 2026-12-13)"

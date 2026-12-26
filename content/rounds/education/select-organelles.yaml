@@ -11,7 +11,7 @@ context:
   de: "Organellen sind die kleinen Abteile in einer Zelle, jedes mit einer eigenen Aufgabe."
 prompt:
   en: "Which of these are organelles found in human cells?"
-  fr: "Lesquels sont des organites présents dans les cellules humaines ?"
+  fr: "Parmi ces éléments, lesquels sont des organites des cellules humaines ?"
   de: "Was davon sind Organellen, die in menschlichen Zellen vorkommen?"
 candidates:
   - id: nucleus
@@ -19,9 +19,9 @@ candidates:
     valid: true
     tier: 1
     note:
-      en: "The cell's control room, wrapped in a double membrane, where the DNA is kept."
-      fr: "La salle de contrôle de la cellule, entourée d’une double membrane, où l’ADN est rangé."
-      de: "Die Schaltzentrale der Zelle, umhüllt von einer doppelten Membran, in der die DNA aufbewahrt wird."
+      en: "The cell's control room, where the DNA is kept. It is wrapped in a double membrane."
+      fr: "La salle de contrôle de la cellule, où l’ADN est rangé. Une double membrane l’entoure."
+      de: "Die Schaltzentrale der Zelle, in der die DNA aufbewahrt wird. Eine doppelte Membran umhüllt sie."
   - id: mitochondrion
     label: { en: "Mitochondrion", fr: "Mitochondrie", de: "Mitochondrium" }
     valid: true
@@ -45,14 +45,14 @@ candidates:
     note:
       en: "A stack of flat membrane pouches that finishes, sorts and labels proteins for delivery, like a post office."
       fr: "Une pile de poches plates de membrane qui termine, trie et étiquette les protéines avant leur livraison, comme un bureau de poste."
-      de: "Ein Stapel flacher Membrantaschen, der Proteine fertigstellt, sortiert und für die Zustellung beschriftet, wie eine Post."
+      de: "Ein Stapel flacher Membrantaschen, der Proteine fertigstellt, sortiert und für die Zustellung beschriftet, wie ein Postamt."
   - id: lysosome
     label: { en: "Lysosome", fr: "Lysosome", de: "Lysosom" }
     valid: true
     tier: 2
     note:
       en: "A small bag of digestive enzymes: the cell's recycling centre. When one of its enzymes is missing, waste piles up and causes rare diseases (lysosomal storage diseases)."
-      fr: "Un petit sac d’enzymes digestives : le centre de recyclage de la cellule. Quand une de ses enzymes manque, les déchets s’accumulent et causent de rares maladies (maladies de surcharge lysosomale)."
+      fr: "Un petit sac d’enzymes digestives : le centre de recyclage de la cellule. Quand une de ses enzymes manque, les déchets s’accumulent et causent des maladies rares (maladies de surcharge lysosomale)."
       de: "Ein kleiner Beutel voller Verdauungsenzyme: das Recyclingzentrum der Zelle. Fehlt eines seiner Enzyme, häuft sich Abfall an und verursacht seltene Krankheiten (lysosomale Speicherkrankheiten)."
   - id: peroxisome
     label: { en: "Peroxisome", fr: "Peroxysome", de: "Peroxisom" }
@@ -80,7 +80,7 @@ candidates:
     label: { en: "Belly button", fr: "Nombril", de: "Bauchnabel" }
     valid: false
     note:
-      en: "That's the little scar left by your umbilical cord, on the outside of your whole body. It's made of millions of cells!"
+      en: "That's the little scar left by your umbilical cord, on the outside of your body. It's made of millions of cells!"
       fr: "C’est la petite cicatrice laissée par ton cordon ombilical, à l’extérieur de ton corps. Il est fait de millions de cellules !"
       de: "Das ist die kleine Narbe, die deine Nabelschnur hinterlassen hat, außen an deinem Körper. Der Nabel besteht aus Millionen von Zellen!"
   - id: haemoglobin
@@ -95,7 +95,7 @@ reveal:
     text:
       en: "Organelles are little rooms inside a cell, each with its own job. I love knowing which proteins live in which room!"
       fr: "Les organites sont de petites pièces à l’intérieur d’une cellule, chacune avec son propre travail. J’adore savoir quelles protéines vivent dans quelle pièce !"
-      de: "Organellen sind kleine Räume in einer Zelle, jeder mit seiner eigenen Aufgabe. Ich liebe es zu wissen, welche Proteine in welchem Raum wohnen!"
+      de: "Organellen sind kleine Räume in einer Zelle, jeder mit seiner eigenen Aufgabe. Ich will immer wissen, welche Proteine in welchem Raum wohnen!"
   - speaker: noly
     text:
       en: "And the mitochondria were once free-living bacteria that moved in for good (endosymbiosis), more than a billion years ago!"

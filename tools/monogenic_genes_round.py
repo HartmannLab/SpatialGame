@@ -436,7 +436,7 @@ WRONG: list[dict] = [
         "en": "SMN2 copy number changes how severe spinal muscular atrophy is, but loss of SMN1 causes it. Try SMN1!",
         "fr": f"Le nombre de copies de SMN2 module la sévérité de l'amyotrophie spinale, mais c'est la perte de SMN1 "
               f"qui la cause. Essaie SMN1{NBSP}!",
-        "de": "Die Kopienzahl von SMN2 bestimmt, wie schwer die spinale Muskelatrophie verläuft, verursacht wird sie "
+        "de": "Die Kopienzahl von SMN2 beeinflusst, wie schwer die spinale Muskelatrophie verläuft, verursacht wird sie "
               "aber durch den Verlust von SMN1. Versuch es mit SMN1!"}},
     {"text": "HLA-B27", "aliases": ["HLA-B", "HLA B27", "B27"], "must_not": ["HLA-B"], "note": {
         "en": "A strong risk factor for ankylosing spondylitis, not a single-gene cause.",
@@ -461,7 +461,7 @@ WRONG: list[dict] = [
     {"text": "MYC", "aliases": ["c-Myc"], "must_not": ["MYC"], "note": {
         "en": "Its famous changes, such as the Burkitt lymphoma translocation, are acquired in tumour cells, not "
               "inherited.",
-        "fr": "Ses altérations célèbres, comme la translocation du lymphome de Burkitt, sont acquises dans les "
+        "fr": "Ses altérations les plus connues, comme la translocation du lymphome de Burkitt, sont acquises dans les "
               "cellules tumorales, pas héritées.",
         "de": "Seine bekannten Veränderungen, etwa die Translokation beim Burkitt-Lymphom, entstehen erst in "
               "Tumorzellen und werden nicht vererbt."}},
@@ -488,8 +488,8 @@ WRONG: list[dict] = [
               "glomerulopathy.",
         "fr": f"Un allèle de risque de la maladie d'Alzheimer{NBSP}; APOE lui-même compte grâce à une maladie rénale "
               f"rare, la glomérulopathie à lipoprotéines.",
-        "de": "Ein Risikoallel für Alzheimer; APOE selbst zählt über eine seltene Nierenkrankheit, die "
-              "Lipoprotein-Glomerulopathie."}},
+        "de": "Ein Risikoallel für Alzheimer; APOE selbst zählt wegen einer seltenen Nierenkrankheit, "
+              "der Lipoprotein-Glomerulopathie."}},
 ]
 
 # Unlisted genes whose common protein name is one typo from an accepted alias (the typo tolerance would credit the
@@ -503,12 +503,18 @@ NEAR_WRONG = [
 
 
 def not_listed_note(form: str, near: str | None = None) -> dict[str, str]:
-    lead = {"en": f"Close to {near}, but ", "fr": f"Ressemble à {near}, mais ", "de": f"Ähnelt {near}, aber "} if near else \
-        {"en": "", "fr": "", "de": ""}
-    en = f"{form} is not listed as a monogenic disease gene by Orphanet or ClinGen."
-    return {"en": lead["en"] + en if near else en,
-            "fr": lead["fr"] + f"Orphanet et ClinGen ne répertorient pas {form} comme gène de maladie monogénique.",
-            "de": lead["de"] + f"Orphanet und ClinGen führen {form} nicht als Gen einer monogenen Krankheit."}
+    """True for every unlisted gene, also those that ClinGen lists with weaker evidence (PIGB is "Moderate")."""
+    form_fr, form_de = form.replace("cadherin", "cadhérine"), form.replace("cadherin", "Cadherin")
+    lead = {"en": f"Spelled almost like a synonym of {near}, but ", "fr": f"S'écrit presque comme un synonyme de {near}, mais ",
+            "de": f"Schreibt sich fast wie ein Synonym von {near}, aber "} if near else {"en": "", "fr": "", "de": ""}
+    if near and near[0] in "AEIOUY":
+        lead["fr"] = f"S'écrit presque comme un synonyme d'{near}, mais "
+    return {"en": lead["en"] + f"{form} does not count: neither Orphanet nor ClinGen (Strong or Definitive evidence) "
+                               f"links it to a single-gene disease.",
+            "fr": lead["fr"] + f"{form_fr} ne compte pas{NBSP}: ni Orphanet ni ClinGen (niveau de preuve «{NBSP}Strong{NBSP}» ou "
+                               f"«{NBSP}Definitive{NBSP}») n'indique de lien avec une maladie monogénique.",
+            "de": lead["de"] + f"{form_de} zählt nicht: Weder Orphanet noch ClinGen (Evidenz „Strong“ oder „Definitive“) "
+                               f"verknüpft es mit einer monogenen Krankheit."}
 
 
 # Textbook monogenic disease genes checked for the reviewer report (sanity check of the source).
@@ -1016,33 +1022,30 @@ def and_list(items: list[str], lang: str) -> str:
 
 PROMPT = {
     "en": "Name as many genes as you can whose mutations cause an inherited single-gene (monogenic) disease.",
-    "fr": "Cite autant de gènes que possible dont les mutations causent une maladie héréditaire due à un seul gène "
-          "(monogénique).",
-    "de": "Nenne so viele Gene wie möglich, deren Mutationen eine erbliche Krankheit verursachen, die auf ein "
-          "einzelnes Gen zurückgeht (monogen).",
+    "fr": "Cite le plus possible de gènes dont les mutations causent une maladie héréditaire monogénique (due à un seul "
+          "gène).",
+    "de": "Nenne so viele Gene wie möglich, deren Mutationen eine monogene Erbkrankheit verursachen.",
 }
 PROMPT_NOTE = {"en": "(source: Orphanet, ClinGen)", "fr": f"(sources{NBSP}: Orphanet, ClinGen)",
                "de": "(Quellen: Orphanet, ClinGen)"}
 
 
 def reveal_text(n: int, manual: list[str]) -> dict[str, str]:
-    k = len(manual)
-    three = {"en": {3: "three"}.get(k, str(k)), "fr": {3: "trois"}.get(k, str(k)), "de": {3: "drei"}.get(k, str(k))}
     return {
-        "en": f"This round accepts {num(n, 'en')} genes: those Orphanet lists with disease-causing germline "
-              f"mutations, those with Definitive or Strong evidence for a monogenic disease in ClinGen, and "
-              f"{and_list(manual, 'en')}, {three['en']} textbook genes neither source lists as causal. In 2017, 87% "
-              f"of the Mendelian disease genes reported that year were found by sequencing, mostly of exomes.",
-        "fr": f"Cette observation accepte {num(n, 'fr')} gènes{NBSP}: ceux qu'Orphanet répertorie avec des mutations "
-              f"germinales causales, ceux dont le lien avec une maladie monogénique est jugé Definitive ou Strong "
-              f"par ClinGen, et {and_list(manual, 'fr')}, {three['fr']} gènes classiques qu'aucune des deux sources ne "
-              f"classe comme causaux. En 2017, 87{NBSP}% des gènes de maladies mendéliennes publiés cette année-là "
-              f"ont été trouvés par séquençage, surtout d'exomes.",
-        "de": f"Diese Beobachtung akzeptiert {num(n, 'de')} Gene: alle, die Orphanet mit krankheitsverursachenden "
-              f"Keimbahnmutationen listet, alle, deren Zusammenhang mit einer monogenen Krankheit ClinGen als "
-              f"„Definitive“ oder „Strong“ einstuft, sowie {and_list(manual, 'de')}, {three['de']} Lehrbuchgene, die "
-              f"keine der beiden Quellen als ursächlich führt. 2017 wurden 87{NBSP}% der in jenem Jahr beschriebenen "
-              f"Gene mendelscher Krankheiten durch Sequenzierung gefunden, meist von Exomen.",
+        "en": f"This round accepts {num(n, 'en')} genes. Most come from Orphanet, which lists them with disease-causing "
+              f"germline mutations. ClinGen adds genes with Definitive or Strong evidence for a monogenic disease. "
+              f"{and_list(manual, 'en')} were added by hand: they are textbook disease genes that neither source lists as "
+              f"causal. Of the Mendelian disease genes reported in 2017, 87% were found by sequencing, mostly of exomes.",
+        "fr": f"Cette observation accepte {num(n, 'fr')} gènes. La plupart viennent d'Orphanet, qui leur associe des "
+              f"mutations germinales causales. ClinGen ajoute les gènes dont le lien avec une maladie monogénique est jugé "
+              f"«{NBSP}Definitive{NBSP}» ou «{NBSP}Strong{NBSP}». {and_list(manual, 'fr')} ont été ajoutés à la main{NBSP}: ce sont "
+              f"des gènes classiques, qu'aucune des deux sources ne classe comme causaux. Parmi les gènes de maladies "
+              f"mendéliennes publiés en 2017, 87{NBSP}% ont été trouvés par séquençage, surtout d'exomes.",
+        "de": f"Diese Beobachtung akzeptiert {num(n, 'de')} Gene. Die meisten stammen aus Orphanet, das sie mit "
+              f"krankheitsverursachenden Keimbahnmutationen führt. ClinGen ergänzt Gene, deren Zusammenhang mit einer "
+              f"monogenen Krankheit als „Definitive“ oder „Strong“ eingestuft ist. {and_list(manual, 'de')} wurden von Hand "
+              f"ergänzt: Es sind Lehrbuchgene, die keine der beiden Quellen als ursächlich führt. Von den 2017 beschriebenen "
+              f"Genen mendelscher Krankheiten wurden 87{NBSP}% durch Sequenzierung gefunden, meist von Exomen.",
     }
 
 

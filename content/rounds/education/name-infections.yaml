@@ -560,9 +560,9 @@ answers:
     aliases: ["prion disease", "prion diseases", "prions", "CJD", "Creutzfeldt-Jakob disease", "Creutzfeldt Jakob", "vCJD", "variant CJD", "mad cow disease", "BSE", "bovine spongiform encephalopathy", "kuru"]
     tier: 3
     note:
-      en: "Prions are misfolded proteins, not germs; most CJD isn't caught, but prions can spread in rare cases, so prion diseases count."
-      fr: "Les prions sont des protéines mal repliées, pas des microbes ; la plupart des MCJ ne s’attrapent pas, mais les prions peuvent se transmettre dans de rares cas, donc les maladies à prions comptent."
-      de: "Prionen sind falsch gefaltete Proteine, keine Keime; die meisten CJK-Fälle sind nicht ansteckend, aber in seltenen Fällen werden Prionen übertragen, deshalb zählen Prionenkrankheiten."
+      en: "Prions are misfolded proteins, not germs. Most people with CJD didn't catch it, but in rare cases prions can spread, so prion diseases count."
+      fr: "Les prions sont des protéines mal repliées, pas des microbes. La plupart des cas de MCJ ne viennent pas d’une contagion, mais les prions peuvent se transmettre dans de rares cas. Les maladies à prions comptent donc."
+      de: "Prionen sind falsch gefaltete Proteine, keine Keime. Die meisten CJK-Kranken haben sich nicht angesteckt, aber in seltenen Fällen werden Prionen übertragen. Deshalb zählen Prionenkrankheiten."
     names:
       fr: ["Maladie à prions (MCJ)", "Maladie à prions", "Maladies à prions", "Maladie de Creutzfeldt-Jakob", "MCJ", "Maladie de la vache folle", "Vache folle", "ESB"]
       de: ["Prionenkrankheit (CJK)", "Prionenkrankheit", "Prionenerkrankung", "Prionen", "Creutzfeldt-Jakob-Krankheit", "CJK", "Rinderwahnsinn"]
@@ -865,7 +865,7 @@ wrong:
     aliases: ["STIs", "STD", "STDs", "sexually transmitted infection", "sexually transmitted infections", "sexually transmitted disease", "sexually transmitted diseases", "venereal disease", "VD"]
     note:
       en: "Which one? Chlamydia, gonorrhoea, syphilis and others each count."
-      fr: "Laquelle ? Chlamydia, gonorrhée, syphilis et d’autres comptent chacune."
+      fr: "Laquelle ? La chlamydiose, la gonorrhée, la syphilis et d’autres comptent, chacune à part."
       de: "Welche? Chlamydien, Tripper, Syphilis und andere zählen jeweils einzeln."
     names:
       fr: ["IST", "MST", "Infection sexuellement transmissible", "Infections sexuellement transmissibles", "Maladie sexuellement transmissible", "Maladie vénérienne"]
@@ -965,7 +965,7 @@ wrong:
     note:
       en: "Asthma is a long-term condition of the airways, not an infection. Colds can set it off, though!"
       fr: "L’asthme est une maladie chronique des voies respiratoires, pas une infection. Un rhume peut quand même le déclencher !"
-      de: "Asthma ist eine langwierige Erkrankung der Atemwege, keine Infektion. Erkältungen können es aber auslösen!"
+      de: "Asthma ist eine chronische Erkrankung der Atemwege, keine Infektion. Erkältungen können es aber auslösen!"
     names:
       fr: ["Asthme"]
   - text: "diabetes"
@@ -1007,9 +1007,9 @@ wrong:
   - text: "tooth decay"
     aliases: ["cavities", "cavity", "caries", "dental caries"]
     note:
-      en: "Tooth decay starts when mouth bacteria turn sugar into acid. Those bacteria live in nearly everyone's mouth and sugar is the main driver, so global health studies group it with the non-infectious diseases."
-      fr: "La carie commence quand les bactéries de la bouche transforment le sucre en acide. Ces bactéries vivent dans presque toutes les bouches et le sucre est le principal coupable, donc les études mondiales sur la santé la rangent parmi les maladies non infectieuses."
-      de: "Karies beginnt, wenn Mundbakterien Zucker in Säure verwandeln. Diese Bakterien leben in fast jedem Mund, und Zucker ist der Hauptauslöser, deshalb zählen globale Gesundheitsstudien Karies zu den nicht übertragbaren Krankheiten."
+      en: "Tooth decay starts when mouth bacteria turn sugar into acid. Nearly everyone carries those bacteria, and sugar is the main cause. That's why global health studies count tooth decay as a non-infectious disease."
+      fr: "La carie commence quand les bactéries de la bouche transforment le sucre en acide. Presque tout le monde a ces bactéries, et le sucre est le principal coupable. C’est pourquoi les études mondiales sur la santé rangent la carie parmi les maladies non infectieuses."
+      de: "Karies beginnt, wenn Mundbakterien Zucker in Säure verwandeln. Fast jeder Mensch hat diese Bakterien, und Zucker ist die Hauptursache. Deshalb zählen globale Gesundheitsstudien Karies zu den nicht übertragbaren Krankheiten."
     names:
       fr: ["Carie", "Carie dentaire"]
       de: ["Karies", "Zahnkaries", "Zahnfäule", "Zahnfaeule", "Loch im Zahn"]
@@ -1027,7 +1027,7 @@ wrong:
     note:
       en: "Snakebite is on the WHO list of neglected tropical diseases, but it's a poisoning by venom, not an infection."
       fr: "La morsure de serpent figure sur la liste de l’OMS des maladies tropicales négligées, mais c’est un empoisonnement par le venin, pas une infection."
-      de: "Schlangenbisse stehen auf der WHO-Liste der vernachlässigten Tropenkrankheiten, sind aber eine Vergiftung durch Gift, keine Infektion."
+      de: "Schlangenbisse stehen auf der WHO-Liste der vernachlässigten Tropenkrankheiten. Ein Biss ist aber eine Vergiftung, keine Infektion."
     names:
       fr: ["Morsure de serpent", "Envenimation"]
       de: ["Schlangenbiss", "Schlangenbisse"]
@@ -1040,8 +1040,8 @@ reveal:
   - speaker: noly
     text:
       en: "Germs don't spread evenly through a body: they settle in some spots, and immune cells rush to meet them there. Earthling researchers map those meeting points cell by cell to learn how the body fights back!"
-      fr: "Les microbes ne se répartissent pas partout pareil dans le corps : ils s’installent à certains endroits, et les cellules immunitaires foncent à leur rencontre. Les chercheurs terriens cartographient ces points de rencontre cellule par cellule pour comprendre comment le corps se défend !"
-      de: "Keime verteilen sich nicht gleichmäßig im Körper: Sie siedeln sich an bestimmten Stellen an, und Immunzellen eilen dorthin. Die Forschenden der Erdlinge kartieren diese Treffpunkte Zelle für Zelle, um zu verstehen, wie sich der Körper wehrt!"
+      fr: "Les microbes ne se répartissent pas de façon égale dans le corps : ils s’installent à certains endroits, et les cellules immunitaires foncent à leur rencontre. Les chercheurs terriens cartographient ces points de rencontre cellule par cellule pour comprendre comment le corps se défend !"
+      de: "Keime verteilen sich nicht gleichmäßig im Körper: Sie siedeln sich an bestimmten Stellen an, und Immunzellen eilen dorthin. Forschende auf der Erde kartieren diese Treffpunkte Zelle für Zelle, um zu verstehen, wie sich der Körper wehrt!"
 sources:
   - kind: website
     label: "WHO fact sheets (one per infectious disease: influenza, hepatitis A to E, measles, malaria, tuberculosis, Ebola, rabies, plague, cholera, dengue, mpox, meningitis, sepsis and more)"

@@ -8,8 +8,8 @@ status: draft
 topics: [histology]
 context:
   en: "This is the real lining of a large intestine. It is packed with glands: tiny tubes that make slippery mucus, here cut across."
-  fr: "Voici la vraie paroi d'un gros intestin. Elle est remplie de glandes : de petits tubes qui fabriquent un mucus glissant, ici coupés en travers."
-  de: "Das ist die echte Schleimhaut eines Dickdarms. Sie ist voller Drüsen: winziger Röhren, die glitschigen Schleim bilden, hier quer durchgeschnitten."
+  fr: "Voici la muqueuse (la paroi intérieure) d'un vrai gros intestin. Elle est remplie de glandes : de petits tubes qui fabriquent un mucus glissant, ici coupés en travers."
+  de: "Das ist die echte Schleimhaut eines Dickdarms. Sie ist voller Drüsen. Das sind winzige Röhren, die glitschigen Schleim bilden, hier quer durchgeschnitten."
 prompt:
   en: "Tap three glands."
   fr: "Sélectionne trois glandes."
@@ -17,12 +17,12 @@ prompt:
 hint:
   en: "Look for neat rings of purple dots around a paler, bubbly middle."
   fr: "Cherche des anneaux réguliers de points violets autour d'un milieu plus pâle, plein de bulles."
-  de: "Achte auf ordentliche Ringe aus lila Punkten um eine hellere, blasige Mitte."
+  de: "Achte auf ordentliche Ringe aus lila Punkten um eine hellere Mitte voller Bläschen."
 image:
   src: colon-glands-he/colon-crypts-haggstrom.jpg
   alt:
     en: "H&E micrograph of colon lining: many round rings of purple dots with pale centres scattered over the right and top, a dense purple crowd of small cells at the bottom left, a band of pink fibres, and a pale, nearly empty gap in the middle."
-    fr: "Micrographie HE de la paroi du côlon : de nombreux anneaux ronds de points violets à centre pâle, éparpillés à droite et en haut, une foule dense de petites cellules violettes en bas à gauche, une bande de fibres roses et, au milieu, un espace pâle presque vide."
+    fr: "Micrographie HE de la muqueuse du côlon : de nombreux anneaux ronds de points violets à centre pâle, éparpillés à droite et en haut, une foule dense de petites cellules violettes en bas à gauche, une bande de fibres roses et, au milieu, un espace pâle presque vide."
     de: "HE-Mikroskopbild der Dickdarmschleimhaut: viele runde Ringe aus violetten Punkten mit blasser Mitte, rechts und oben verteilt, unten links eine dichte violette Menge kleiner Zellen, ein Band aus rosa Fasern und in der Mitte eine blasse, fast leere Lücke."
   credit: "Mikael Häggström, M.D., \"Histology of subepithelial lymphoid aggregate of the colon\", CC0, via Wikimedia Commons (cropped and resized)"
   license: CC0-1.0
@@ -117,14 +117,14 @@ targets:
 reveal:
   - speaker: lumma
     text:
-      en: "Each ring is a crypt, a tiny tube in the gut lining, seen here in a classic pink and purple stain (H&E). Its pale, bubbly cells (goblet cells) make mucus, and stem cells at the bottom of each crypt renew the whole lining every few days."
-      fr: "Chaque anneau est une crypte, un minuscule tube dans la paroi de l'intestin, vu ici dans une coloration rose et violette classique (HE). Ses cellules pâles, pleines de bulles (les cellules caliciformes), fabriquent le mucus, et des cellules souches au fond de chaque crypte renouvellent toute la paroi en quelques jours à peine."
-      de: "Jeder Ring ist eine Krypte, eine winzige Röhre in der Darmschleimhaut, hier in einer klassischen Färbung in Rosa und Lila (HE). Ihre blassen Zellen voller Bläschen (Becherzellen) machen Schleim, und Stammzellen am Boden jeder Krypte erneuern die ganze Schleimhaut alle paar Tage."
+      en: "Each ring is a crypt, a tiny tube in the gut lining. Its pale, bubbly cells (goblet cells) make mucus. Stem cells at the bottom of each crypt renew the whole lining every few days. The pink and purple come from a classic stain (H&E)."
+      fr: "Chaque anneau est une crypte, un minuscule tube de la muqueuse. Ses cellules pâles, pleines de bulles (les cellules caliciformes), fabriquent le mucus. Au fond de chaque crypte, des cellules souches renouvellent toute la muqueuse en quelques jours. Le rose et le violet viennent d'une coloration classique (HE)."
+      de: "Jeder Ring ist eine Krypte, eine winzige Röhre in der Darmschleimhaut. Ihre blassen Zellen voller Bläschen (Becherzellen) machen Schleim. Stammzellen am Boden jeder Krypte erneuern die ganze Schleimhaut alle paar Tage. Rosa und Lila stammen von einer klassischen Färbung (HE)."
   - speaker: noly
     text:
       en: "And the dense purple crowd at the bottom left? Immune cells (a lymphoid aggregate) standing guard just under the lining, right next to all the microbes that live in your gut!"
-      fr: "Et la foule violette bien serrée en bas à gauche ? Des cellules immunitaires (un agrégat lymphoïde) qui montent la garde juste sous la paroi, tout près de tous les microbes qui vivent dans ton intestin !"
-      de: "Und die dichte violette Menge unten links? Immunzellen (ein lymphoides Aggregat), die direkt unter der Schleimhaut Wache halten, gleich neben all den Mikroben, die in deinem Darm leben!"
+      fr: "Et la foule violette bien serrée en bas à gauche ? Des cellules immunitaires (un agrégat lymphoïde) qui montent la garde juste sous la muqueuse, tout près de tous les microbes qui vivent dans ton intestin !"
+      de: "Und das dichte violette Gedränge unten links? Immunzellen (ein lymphoides Aggregat), die direkt unter der Schleimhaut Wache halten, gleich neben all den Mikroben, die in deinem Darm leben!"
 sources:
   - kind: website
     label: "Mikael Häggström, \"Histology of subepithelial lymphoid aggregate of the colon\" (H&E), CC0, Wikimedia Commons file page"

@@ -1,6 +1,6 @@
 # Game plan (living document)
 
-Status: **v0.10.0** (2026-12-22): the postcard look with a stamp album, varied sessions, shorter questions with optional hints, and four rounds built from real tumour cell maps. Planning rounds 1–16 are answered (see `decisions.md`). The APK runs on Android. Audience rules are in `content-guidelines.md`, translation rules in `translation-guide.md`. Items marked _TBD_ are listed under Open questions.
+Status: **v0.11.0** (2026-12-26): every text re-read and corrected in English, French and German, two cell-map rounds rebuilt, a "Get ready" card before timed rounds, and a spinning Earth on the home page. Planning rounds 1–16 are answered (see `decisions.md`). The APK runs on Android. Audience rules are in `content-guidelines.md`, translation rules in `translation-guide.md`. Items marked _TBD_ are listed under Open questions.
 
 ## Pitch
 
@@ -23,7 +23,7 @@ These are settled; see `decisions.md`.
 | Type | Mechanic | Used in |
 |---|---|---|
 | **Pick until you bust** | A grid of up to 10 text or image candidates. Tap valid ones one by one: tier 1 = 10 pts, tier 2 = 25, tier 3 = 50. **Stop** banks the points. A wrong pick ends the round and halves its points. | Education (main), Expert |
-| **Name it** | Single mode: type one answer before the timer ends. Multi mode: name as many as you can (e.g. 45 s); distinct answers add up towards a par score. Retries are allowed until time's up. The answer scores by tier, so obvious answers float. Only for closed answer sets. Matching is exact on canonical names and aliases after normalisation. One typo is forgiven only for answers of 8 characters or more. | Mostly Expert |
+| **Name it** | A "Get ready" card first; the player starts the clock. Single mode: type one answer before the timer ends. Multi mode: name as many as you can (e.g. 45 s); distinct answers add up towards a par score. Retries are allowed until time's up. The answer scores by tier, so obvious answers float. Only for closed answer sets. Matching is exact on canonical names and aliases after normalisation. One typo is forgiven only for answers of 8 characters or more. | Mostly Expert |
 | **Spot the region** | Tap on a tissue image or spatial map. Each distinct target found counts, up to the number of taps. Give up / Stop banks what was found. | Both |
 | **Guess the number** | Type an estimate of one well-defined quantity (a zoom factor, a count per area). Full points inside the sourced range, then linearly fewer per power of ten off (default: half at 10× off, nothing at 100× off). The reveal shows the answer and the guess on a log scale. | Education (so far) |
 

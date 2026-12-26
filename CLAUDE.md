@@ -45,7 +45,7 @@ npm run android:apk    # debug APK (needs JDK 21 + Android SDK; CI does it: .git
 - `src/images/`: synthetic image generators (H&E, multiplex, spot maps). They return the exact targets.
 - `src/art/sprites.ts`: pixel sprites. Characters are text maps; ladder icons are drawn in code, snapped to pixels and outlined.
 - `src/ui/`: the screens (intro, title, session, summary with recap), dialogue bubbles, the zoom strip, reviewer mode (`reviewer.ts`: triple-tap the title UFO) and the `#review` content-review page.
-- The look is "postcards" (see `docs/decisions.md`, round 16): `src/ui/backdrop.ts` (pixel sky, turning Earth), `src/ui/ink.ts` (rubber stamps), `src/ui/postage.ts` (postage stamps) and `src/game/album.ts` (the collection, on the device only).
+- The look is "postcards" (see `docs/decisions.md`, round 16): `src/ui/backdrop.ts` (pixel sky, turning Earth), `src/ui/globe.ts` (the home page's spinning Earth), `src/ui/ink.ts` (rubber stamps), `src/ui/postage.ts` (postage stamps) and `src/game/album.ts` (the collection, on the device only).
 - `src/story/characters.ts`: the two hosts (names, sides, sprite moods); `src/ui/host.ts` handles their idle motion and blinks.
 - `content/credits.yaml`: the credits screen (reviewers from round files are added automatically).
 - `android/`: the Capacitor Android project (generated; web assets are copied in by `cap sync`).

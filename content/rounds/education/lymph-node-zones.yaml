@@ -7,9 +7,9 @@ type: spot
 status: draft
 topics: [histology, immunology]
 context:
-  en: "This is a real lymph node, one of your body's immune stations. Each purple dot is a cell."
-  fr: "Voici un vrai ganglion lymphatique, l’une des stations immunitaires de ton corps. Chaque point violet est une cellule."
-  de: "Das ist ein echter Lymphknoten, eine der Immunstationen deines Körpers. Jeder lila Punkt ist eine Zelle."
+  en: "This is a real lymph node, one of your body's immune stations. Each purple dot is the nucleus of a cell."
+  fr: "Voici un vrai ganglion lymphatique, l’une des stations immunitaires de ton corps. Chaque point violet est le noyau d'une cellule."
+  de: "Das ist ein echter Lymphknoten, eine der Immunstationen deines Körpers. Jeder lila Punkt ist der Kern einer Zelle."
 prompt:
   en: "Tap the two meeting points where immune cells learn to fight a germ."
   fr: "Sélectionne les deux points de rendez-vous où les cellules immunitaires apprennent à combattre un microbe."

@@ -11,17 +11,17 @@ context:
   fr: "Ganglion lymphatique humain. Le brun marque un type de lymphocytes, B ou T : on ne te dit pas lequel."
   de: "Menschlicher Lymphknoten. Braun markiert eine Art von Lymphozyten, B- oder T-Zellen: Welche, verraten wir nicht."
 prompt:
-  en: "Work it out from the pattern, then tap the T-cell zone."
-  fr: "Déduis-le du motif, puis sélectionne la zone T."
-  de: "Leite es aus dem Muster ab und tippe dann auf die T-Zell-Zone."
+  en: "Work out which one from the pattern, then tap the T-cell zone."
+  fr: "Déduis-le de la disposition des cellules, puis sélectionne la zone T."
+  de: "Schließe aus dem Muster, welche es sind, und tippe dann auf die T-Zell-Zone."
 prompt_note:
   en: "(source: Human Protein Atlas)"
   fr: "(source : Human Protein Atlas)"
   de: "(Quelle: Human Protein Atlas)"
 hint:
-  en: "B cells pack into dense, round follicles under the capsule, which is at the lower right here."
-  fr: "Les lymphocytes B se serrent en follicules denses et ronds sous la capsule, ici en bas à droite."
-  de: "B-Zellen drängen sich in dichten, runden Follikeln unter der Kapsel, die hier unten rechts liegt."
+  en: "B cells form dense follicles just under the capsule. Here, the capsule is at the lower right."
+  fr: "Les lymphocytes B forment des follicules denses juste sous la capsule. Ici, la capsule est en bas à droite."
+  de: "B-Zellen bilden dichte Follikel direkt unter der Kapsel. Die Kapsel liegt hier unten rechts."
 image:
   src: lymph-node-architecture/ms4a1-lymph-node.jpg
   alt:
@@ -57,9 +57,9 @@ targets:
       - [0.32, 0.08]
     label: { en: "T-cell zone (paracortex)", fr: "Zone T (paracortex)", de: "T-Zell-Zone (Parakortex)" }
 reveal:
-  en: "The brown marker is CD20 (MS4A1), so brown means B cells. B cells pack into dense, sharply bounded follicles in the outer cortex, just under the capsule (left, bottom and right here). The T-cell zone is the paracortex: the wide, loosely bounded CD20-negative area deeper in the node, with only scattered B cells passing through and high endothelial venules where lymphocytes enter from the blood. The pale band at the lower right is the capsule with perinodal fat. Image: Human Protein Atlas v26, CC BY 4.0, cropped and downscaled."
-  fr: "Le marqueur brun est CD20 (MS4A1) : brun signifie donc lymphocytes B. Les lymphocytes B se regroupent en follicules denses et nettement délimités dans le cortex externe, juste sous la capsule (ici à gauche, en bas et à droite). La zone T, c'est le paracortex : la vaste zone CD20-négative aux limites floues, plus profonde dans le ganglion, que seuls quelques lymphocytes B traversent, et où les veinules à endothélium épais laissent entrer les lymphocytes venus du sang. La bande pâle en bas à droite est la capsule avec la graisse périganglionnaire. Image : Human Protein Atlas v26, CC BY 4.0, recadrée et réduite."
-  de: "Der braune Marker ist CD20 (MS4A1), Braun bedeutet also B-Zellen. B-Zellen sammeln sich in dichten, scharf begrenzten Follikeln in der äußeren Rinde direkt unter der Kapsel (hier links, unten und rechts). Die T-Zell-Zone ist der Parakortex: der breite, unscharf begrenzte CD20-negative Bereich tiefer im Knoten, durch den nur vereinzelt B-Zellen wandern und in dem hochendotheliale Venolen Lymphozyten aus dem Blut eintreten lassen. Das blasse Band unten rechts ist die Kapsel mit perinodalem Fettgewebe. Bild: Human Protein Atlas v26, CC BY 4.0, zugeschnitten und verkleinert."
+  en: "The pattern tells you which cells are brown: the dense areas just under the capsule (left, bottom and right here) are follicles, so brown means B cells. The marker is CD20 (MS4A1). The T-cell zone is the paracortex, the wide CD20-negative area deeper in the node. Only scattered B cells pass through it, and lymphocytes enter it from the blood through high endothelial venules. The pale band at the lower right is the capsule with perinodal fat. Image: Human Protein Atlas v26, CC BY 4.0, cropped and downscaled."
+  fr: "La disposition des cellules brunes indique leur type : les zones denses juste sous la capsule (ici à gauche, en bas et à droite) sont des follicules, donc le brun marque les lymphocytes B. Le marqueur est CD20 (MS4A1). La zone T est le paracortex, la vaste zone CD20-négative située plus en profondeur dans le ganglion. Seuls quelques lymphocytes B la traversent, et les lymphocytes venus du sang y entrent par les veinules à endothélium épais. La bande pâle en bas à droite est la capsule, avec la graisse périganglionnaire. Image : Human Protein Atlas v26, CC BY 4.0, recadrée et réduite."
+  de: "Das Muster verrät, welche Zellen braun sind: Die dichten Bereiche direkt unter der Kapsel (hier links, unten und rechts) sind Follikel, Braun bedeutet also B-Zellen. Der Marker ist CD20 (MS4A1). Die T-Zell-Zone ist der Parakortex, der breite CD20-negative Bereich tiefer im Knoten. Nur vereinzelte B-Zellen wandern hindurch, und Lymphozyten aus dem Blut treten dort über hochendotheliale Venolen ein. Das blasse Band unten rechts ist die Kapsel mit perinodalem Fettgewebe. Bild: Human Protein Atlas v26, CC BY 4.0, zugeschnitten und verkleinert."
 sources:
   - kind: website
     label: "Human Protein Atlas, licence and citation guidelines (CC BY 4.0; image credit: Human Protein Atlas)"

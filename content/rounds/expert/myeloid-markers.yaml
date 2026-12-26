@@ -25,9 +25,9 @@ answers:
     aliases: []
     tier: 1
     note:
-      en: "Haemoglobin-haptoglobin scavenger receptor on monocytes and macrophages, often read as 'M2-like' or resident."
-      fr: "Récepteur scavenger du complexe hémoglobine-haptoglobine sur les monocytes et les macrophages, souvent interprété comme « M2-like » ou résident."
-      de: "Hämoglobin-Haptoglobin-Scavenger-Rezeptor auf Monozyten und Makrophagen, oft als „M2-like“ oder gewebsresident gedeutet."
+      en: "Haemoglobin-haptoglobin scavenger receptor on monocytes and macrophages, often used as a marker of 'M2-like' or resident macrophages."
+      fr: "Récepteur scavenger du complexe hémoglobine-haptoglobine sur les monocytes et les macrophages, souvent utilisé comme marqueur des macrophages « M2-like » ou résidents."
+      de: "Hämoglobin-Haptoglobin-Scavenger-Rezeptor auf Monozyten und Makrophagen, oft als Marker für „M2-like“ oder gewebsresidente Makrophagen verwendet."
   - canonical: "CD14"
     aliases: []
     tier: 1
@@ -44,7 +44,7 @@ answers:
     tier: 1
     note:
       en: "CD11c: dendritic cells and many macrophages (alveolar ones are bright); also some B and NK cells."
-      fr: "CD11c : cellules dendritiques et nombreux macrophages (très marqués pour les alvéolaires) ; aussi certains lymphocytes B et cellules NK."
+      fr: "CD11c : cellules dendritiques et nombreux macrophages (les alvéolaires l'expriment fortement) ; aussi certains lymphocytes B et cellules NK."
       de: "CD11c: dendritische Zellen und viele Makrophagen (alveoläre stark positiv); auch manche B- und NK-Zellen."
   - canonical: "MRC1"
     aliases: ["CD206", "mannose receptor"]
@@ -52,7 +52,7 @@ answers:
     names: { fr: ["MRC1", "récepteur du mannose", "récepteur au mannose"] }
     note:
       en: "CD206: 'M2-like' and resident macrophages, some DCs, and also liver sinusoidal and lymphatic endothelium."
-      fr: "CD206 : macrophages « M2-like » et résidents, certaines DC, et aussi l'endothélium sinusoïdal hépatique et lymphatique."
+      fr: "CD206 : macrophages « M2-like » et résidents, certaines DC, et aussi l'endothélium lymphatique et celui des sinusoïdes hépatiques."
       de: "CD206: „M2-like“ und gewebsresidente Makrophagen, manche DCs sowie Lebersinusoid- und Lymphendothel."
   # --- tier 2: well known, common in panels, or the standard stain for one myeloid lineage ---
   - canonical: "HLA-DRA"
@@ -71,9 +71,9 @@ answers:
     aliases: ["CD16", "CD16a", "FcγRIIIa", "FcgRIIIa"]
     tier: 2
     note:
-      en: "CD16a marks non-classical and intermediate monocytes and some macrophages, but also NK cells. Neutrophils carry the sister CD16b (FCGR3B)."
-      fr: "CD16a marque les monocytes non classiques et intermédiaires et certains macrophages, mais aussi les cellules NK. Les neutrophiles portent l'isoforme sœur CD16b (FCGR3B)."
-      de: "CD16a kennzeichnet nicht-klassische und intermediäre Monozyten und manche Makrophagen, aber auch NK-Zellen. Neutrophile tragen die Schwesterform CD16b (FCGR3B)."
+      en: "CD16a marks non-classical and intermediate monocytes and some macrophages, but also NK cells. Neutrophils carry CD16b, encoded by FCGR3B."
+      fr: "CD16a marque les monocytes non classiques et intermédiaires et certains macrophages, mais aussi les cellules NK. Les neutrophiles portent CD16b, codé par FCGR3B."
+      de: "CD16a kennzeichnet nicht-klassische und intermediäre Monozyten und manche Makrophagen, aber auch NK-Zellen. Neutrophile tragen CD16b, codiert von FCGR3B."
   - canonical: "FCGR1A"
     aliases: ["CD64", "FcγRI", "FcgRI"]
     tier: 2
@@ -101,7 +101,7 @@ answers:
   - canonical: "S100A9"
     aliases: ["MRP14", "calgranulin B", "MAC387"]
     tier: 2
-    note: { en: "Neutrophils and monocytes; MAC387 is a classic antibody against it.", fr: "Neutrophiles et monocytes ; MAC387 est un anticorps classique dirigé contre elle.", de: "Neutrophile und Monozyten; MAC387 ist ein klassischer Antikörper dagegen." }
+    note: { en: "Neutrophils and monocytes; MAC387 is a classic antibody against S100A9.", fr: "Neutrophiles et monocytes ; MAC387 est un anticorps classique contre S100A9.", de: "Neutrophile und Monozyten; MAC387 ist ein klassischer Antikörper gegen S100A9." }
   - canonical: "TREM2"
     aliases: []
     tier: 2
@@ -121,15 +121,15 @@ answers:
     aliases: ["B7-2"]
     tier: 2
     note:
-      en: "Co-stimulatory on DCs, monocytes and macrophages, but also on activated B cells."
-      fr: "Costimulateur sur les DC, les monocytes et les macrophages, mais aussi sur les lymphocytes B activés."
-      de: "Kostimulatorisch auf DCs, Monozyten und Makrophagen, aber auch auf aktivierten B-Zellen."
+      en: "Co-stimulatory molecule on DCs, monocytes and macrophages, but also on activated B cells."
+      fr: "Molécule de costimulation des DC, des monocytes et des macrophages, mais aussi des lymphocytes B activés."
+      de: "Kostimulatorisches Molekül auf DCs, Monozyten und Makrophagen, aber auch auf aktivierten B-Zellen."
   - canonical: "CD80"
     aliases: ["B7-1", "B7.1"]
     tier: 2
     note:
       en: "Co-stimulatory B7-1 on activated DCs and macrophages (a common 'M1-like' panel marker, with CD86), but also on activated B cells."
-      fr: "B7-1 costimulateur sur les DC et macrophages activés (marqueur « M1-like » courant des panels, avec CD86), mais aussi sur les lymphocytes B activés."
+      fr: "B7-1, molécule de costimulation des DC et des macrophages activés (marqueur « M1-like » courant dans les panels, avec CD86), mais aussi des lymphocytes B activés."
       de: "Kostimulatorisches B7-1 auf aktivierten DCs und Makrophagen (ein gängiger „M1-like“-Panelmarker, zusammen mit CD86), aber auch auf aktivierten B-Zellen."
   - canonical: "MPO"
     aliases: ["myeloperoxidase"]
@@ -193,21 +193,21 @@ answers:
     tier: 2
     note:
       en: "Complement C1q: hallmark of tissue-resident and C1Q+ tumour-associated macrophages."
-      fr: "C1q du complément : signature des macrophages résidents et des macrophages associés aux tumeurs C1Q+."
+      fr: "C1q du complément : typique des macrophages résidents et des macrophages C1Q+ associés aux tumeurs."
       de: "Komplement C1q: Kennzeichen gewebsresidenter und C1Q+ tumorassoziierter Makrophagen."
   - canonical: "C1QB"
     aliases: []
     tier: 2
     note:
       en: "Complement C1q: hallmark of tissue-resident and C1Q+ tumour-associated macrophages."
-      fr: "C1q du complément : signature des macrophages résidents et des macrophages associés aux tumeurs C1Q+."
+      fr: "C1q du complément : typique des macrophages résidents et des macrophages C1Q+ associés aux tumeurs."
       de: "Komplement C1q: Kennzeichen gewebsresidenter und C1Q+ tumorassoziierter Makrophagen."
   - canonical: "C1QC"
     aliases: []
     tier: 2
     note:
       en: "Complement C1q: hallmark of tissue-resident and C1Q+ tumour-associated macrophages."
-      fr: "C1q du complément : signature des macrophages résidents et des macrophages associés aux tumeurs C1Q+."
+      fr: "C1q du complément : typique des macrophages résidents et des macrophages C1Q+ associés aux tumeurs."
       de: "Komplement C1q: Kennzeichen gewebsresidenter und C1Q+ tumorassoziierter Makrophagen."
   # --- tier 3: harder to recall; mostly single-cell transcriptomics or subtype-specific markers ---
   - canonical: "FCN1"
@@ -232,9 +232,9 @@ answers:
     aliases: ["apolipoprotein E"]
     tier: 3
     note:
-      en: "Lipid-handling TAM and microglia marker in scRNA-seq, but astrocytes and hepatocytes make lots of it too."
-      fr: "Marqueur des TAM et de la microglie qui gèrent les lipides en scRNA-seq, mais les astrocytes et les hépatocytes en produisent aussi beaucoup."
-      de: "Marker lipidverarbeitender TAMs und Mikroglia in scRNA-seq, aber auch Astrozyten und Hepatozyten bilden viel davon."
+      en: "In scRNA-seq, a marker of lipid-handling TAMs and microglia. Astrocytes and hepatocytes also make a lot of it."
+      fr: "En scRNA-seq, un marqueur des TAM et de la microglie au métabolisme lipidique actif. Les astrocytes et les hépatocytes en produisent aussi beaucoup."
+      de: "In scRNA-seq ein Marker lipidverarbeitender TAMs und Mikroglia. Auch Astrozyten und Hepatozyten bilden viel davon."
   - canonical: "FOLR2"
     aliases: ["folate receptor beta"]
     tier: 3
@@ -244,7 +244,7 @@ answers:
     tier: 3
     note:
       en: "Perivascular resident macrophages, but also lymphatic and liver sinusoidal endothelium."
-      fr: "Macrophages résidents périvasculaires, mais aussi l'endothélium lymphatique et sinusoïdal hépatique."
+      fr: "Macrophages résidents périvasculaires, mais aussi l'endothélium lymphatique et celui des sinusoïdes hépatiques."
       de: "Perivaskuläre gewebsresidente Makrophagen, aber auch Lymph- und Lebersinusoidendothel."
   - canonical: "CD5L"
     aliases: []
@@ -269,9 +269,9 @@ answers:
     aliases: ["P2Y12"]
     tier: 3
     note:
-      en: "Homeostatic microglia (lost when they activate). Also the platelet ADP receptor."
-      fr: "Microglie homéostatique (perdu lors de son activation). C'est aussi le récepteur plaquettaire de l'ADP."
-      de: "Homöostatische Mikroglia (geht bei ihrer Aktivierung verloren). Auch der ADP-Rezeptor der Thrombozyten."
+      en: "Homeostatic microglia; expression is lost when they activate. Platelets carry it too, as a receptor for ADP."
+      fr: "Microglie homéostatique ; l'expression se perd quand la microglie s'active. Les plaquettes le portent aussi, comme récepteur de l'ADP."
+      de: "Homöostatische Mikroglia; die Expression geht bei ihrer Aktivierung verloren. Auch Thrombozyten tragen ihn, als Rezeptor für ADP."
   - canonical: "TMEM119"
     aliases: []
     tier: 3
@@ -290,7 +290,7 @@ answers:
   - canonical: "CLEC9A"
     aliases: ["DNGR-1", "CD370"]
     tier: 3
-    note: { en: "DNGR-1: cross-presenting cDC1.", fr: "DNGR-1 : cDC1 à présentation croisée.", de: "DNGR-1: kreuzpräsentierende cDC1." }
+    note: { en: "DNGR-1: cross-presenting cDC1.", fr: "DNGR-1 : cDC1, spécialisées dans la présentation croisée.", de: "DNGR-1: kreuzpräsentierende cDC1." }
   - canonical: "XCR1"
     aliases: []
     tier: 3
@@ -353,7 +353,7 @@ answers:
   - canonical: "OLR1"
     aliases: ["LOX-1"]
     tier: 3
-    note: { en: "LOX-1: proposed marker of PMN-MDSCs in human cancer; also on endothelium.", fr: "LOX-1 : marqueur proposé des PMN-MDSC dans les cancers humains ; aussi sur l'endothélium.", de: "LOX-1: vorgeschlagener Marker für PMN-MDSCs bei Krebs des Menschen; auch auf Endothel." }
+    note: { en: "LOX-1: proposed marker of PMN-MDSCs in human cancer; also on endothelium.", fr: "LOX-1 : marqueur proposé des PMN-MDSC dans les cancers humains ; aussi sur l'endothélium.", de: "LOX-1: vorgeschlagener Marker menschlicher PMN-MDSCs bei Krebs; auch auf Endothel." }
   - canonical: "TPSB2"
     aliases: []
     tier: 3
@@ -425,9 +425,9 @@ wrong:
       fr: "Les cytokératines marquent les cellules épithéliales et tumorales : c'est le canal tumeur habituel des panels spatiaux, pas un marqueur myéloïde."
       de: "Zytokeratine markieren Epithel- und Tumorzellen: der übliche Tumorkanal in räumlichen Panels, kein myeloischer Marker."
 reveal:
-  en: "Myeloid cells include monocytes, macrophages, dendritic cells, granulocytes and mast cells. Tiers follow how readily a marker comes to mind, guided by how often it appears in tissue panels: CD68, CD163, CD14, CD11b, CD11c and CD206 are common in multiplex immunofluorescence and imaging mass cytometry panels, while the rarest answers mostly come from single-cell transcriptomics or subtype-specific work. Few markers are exclusive, so panels combine several, such as CD68 with CD163, or CD14 with CD16."
-  fr: "Les cellules myéloïdes comprennent les monocytes, les macrophages, les cellules dendritiques, les granulocytes et les mastocytes. Les niveaux de rareté suivent la facilité avec laquelle un marqueur vient à l'esprit, guidés par sa fréquence dans les panels tissulaires : CD68, CD163, CD14, CD11b, CD11c et CD206 sont courants dans les panels d'immunofluorescence multiplexe et de cytométrie de masse par imagerie, tandis que les réponses les plus rares viennent surtout de la transcriptomique single-cell ou de travaux centrés sur un sous-type. Peu de marqueurs sont exclusifs, donc les panels en combinent plusieurs, comme CD68 avec CD163, ou CD14 avec CD16."
-  de: "Zu den myeloischen Zellen gehören Monozyten, Makrophagen, dendritische Zellen, Granulozyten und Mastzellen. Die Seltenheitsstufen richten sich danach, wie leicht einem ein Marker einfällt, orientiert daran, wie oft er in Gewebepanels vorkommt: CD68, CD163, CD14, CD11b, CD11c und CD206 sind in Panels für Multiplex-Immunfluoreszenz und bildgebende Massenzytometrie üblich, während die seltensten Antworten meist aus der Single-Cell-Transkriptomik oder subtypspezifischen Arbeiten stammen. Nur wenige Marker sind exklusiv, daher kombinieren Panels mehrere, etwa CD68 mit CD163 oder CD14 mit CD16."
+  en: "Myeloid cells include monocytes, macrophages, dendritic cells, granulocytes and mast cells. Few of their markers are exclusive, so panels combine several, such as CD68 with CD163, or CD14 with CD16. The most common answers here are the usual markers of multiplex immunofluorescence and imaging mass cytometry panels: CD68, CD163, CD14, CD11b, CD11c and CD206. The rarest ones mostly come from single-cell transcriptomics or from work on one subtype."
+  fr: "Les cellules myéloïdes comprennent les monocytes, les macrophages, les cellules dendritiques, les granulocytes et les mastocytes. Peu de leurs marqueurs sont exclusifs, donc les panels en combinent plusieurs, comme CD68 et CD163, ou CD14 et CD16. Les réponses les plus courantes sont ici les marqueurs habituels des panels d'immunofluorescence multiplexe et de cytométrie de masse par imagerie : CD68, CD163, CD14, CD11b, CD11c et CD206. Les plus rares viennent surtout de la transcriptomique en cellule unique ou de travaux sur un seul sous-type."
+  de: "Zu den myeloischen Zellen gehören Monozyten, Makrophagen, dendritische Zellen, Granulozyten und Mastzellen. Nur wenige ihrer Marker sind exklusiv, daher kombinieren Panels mehrere, etwa CD68 mit CD163 oder CD14 mit CD16. Die häufigsten Antworten sind hier die üblichen Marker in Panels für Multiplex-Immunfluoreszenz und bildgebende Massenzytometrie: CD68, CD163, CD14, CD11b, CD11c und CD206. Die seltensten stammen meist aus der Single-Cell-Transkriptomik oder aus Arbeiten zu einem einzelnen Subtyp."
 sources:
   - kind: database
     label: "HGNC: approved symbols, alias and previous symbols (CC0), fetched 2026-12-04"

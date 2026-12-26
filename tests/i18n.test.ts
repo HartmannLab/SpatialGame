@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import en from "../src/i18n/en.json";
 import fr from "../src/i18n/fr.json";
 import de from "../src/i18n/de.json";
+import { noBreaks, typeset } from "../src/i18n";
 import { listYaml, readContentFile } from "../src/content/node-load";
 import { TRANSLATED, type RoundT, type ScaleLadderT, type TranslationsT } from "../src/content/schema";
 import { stripLanguages, unreviewedLanguages } from "../src/content/strip";
@@ -24,6 +25,28 @@ function texts(v: unknown, path = ""): { path: string; text: Record<string, stri
   if (typeof obj.en === "string") return [{ path, text: obj as Record<string, string> }];
   return Object.entries(obj).flatMap(([k, x]) => texts(x, path ? `${path}.${k}` : k));
 }
+
+describe("line breaks", () => {
+  it("keeps cell types and units on one line, and changes nothing else", () => {
+    expect(noBreaks("28% T cells in 500 µm")).toBe("28% T\u00a0cells in 500\u00a0µm");
+    expect(noBreaks("28 % T-Zellen, T-Zell-Anteil")).toBe("28\u00a0% T-\u2060Zellen, T-\u2060Zell-Anteil");
+    expect(noBreaks("les lymphocytes T et la zone B")).toBe("les lymphocytes\u00a0T et la zone\u00a0B");
+    expect(noBreaks("snRNA-seq (p. ex. Visium), z. B. Xenium")).toBe("snRNA-\u2060seq (p.\u00a0ex.\u00a0Visium), z.\u00a0B.\u00a0Xenium");
+    expect(noBreaks("200 cells, 5 minutes, les cellules tumorales")).toBe("200 cells, 5 minutes, les cellules tumorales");
+  });
+});
+
+describe("quote marks", () => {
+  it("shows curly apostrophes in every language, however they were typed", () => {
+    expect(typeset("don't, CXCR5's, the cells' own", "en")).toBe("don’t, CXCR5’s, the cells’ own");
+    expect(typeset("l'os et l’ARN d'une cellule", "fr")).toBe("l’os et l’ARN d’une cellule");
+  });
+  it("gives English quotes one style and leaves primes and other languages' quotes alone", () => {
+    expect(typeset(`These 'hot' tumours ("in place"): 'don't eat me'`, "en")).toBe("These “hot” tumours (“in place”): “don’t eat me”");
+    expect(typeset("the 5' and 3' ends", "en")).toBe("the 5' and 3' ends");
+    expect(typeset("„in situ“", "de")).toBe("„in situ“");
+  });
+});
 
 describe("interface strings", () => {
   for (const [lang, table] of [["fr", fr], ["de", de]] as const) {

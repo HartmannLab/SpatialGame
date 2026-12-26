@@ -6,23 +6,23 @@ type: spot
 status: draft
 topics: [sampling, cancer, immunology]
 context:
-  en: "Colorectal cancer, one dot per cell. Pink: tumour; yellow: T cells (14% overall); grey: others. You can image only one window, the size of the white square."
-  fr: "Cancer colorectal, un point par cellule. Rose : tumeur ; jaune : lymphocytes T (14 % au total) ; gris : autres. Tu ne peux imager qu'une fenêtre, de la taille du carré blanc."
-  de: "Darmkrebs, ein Punkt pro Zelle. Rosa: Tumor; Gelb: T-Zellen (insgesamt 14 %); Grau: andere. Du kannst nur ein Fenster aufnehmen, so groß wie das weiße Quadrat."
+  en: "Four fields from the invasive front of one patient's colorectal cancer, each 500 µm wide, a field size used in MIBI. Yellow: T cells; pink: tumour cells; grey: other cells."
+  fr: "Cancer colorectal d'un patient : quatre champs du front d'invasion, de 500 µm de côté, une taille de champ utilisée en MIBI. Jaune : lymphocytes T ; rose : cellules tumorales ; gris : autres cellules."
+  de: "Vier Bildfelder von der Invasionsfront eines Darmkrebspatienten, je 500 µm breit, eine bei MIBI verwendete Größe. Gelb: T-Zellen; Rosa: Tumorzellen; Grau: andere Zellen."
 prompt:
-  en: "Tap where that window would at least double the T-cell share."
-  fr: "Sélectionne un endroit où cette fenêtre doublerait au moins la part de lymphocytes T."
-  de: "Tippe dorthin, wo dieses Fenster den T-Zell-Anteil mindestens verdoppeln würde."
+  en: "You can image only one. Tap the field whose share of T cells is closest to that of all four together."
+  fr: "Tu ne peux en imager qu'un seul. Sélectionne celui dont la part de lymphocytes T est la plus proche de celle des quatre réunis."
+  de: "Du kannst nur eines aufnehmen. Tippe auf das Feld, dessen T-Zell-Anteil dem aller vier zusammen am nächsten kommt."
 hint:
-  en: "It is the share that counts, not the number: look for yellow with little else around it."
-  fr: "C'est la part qui compte, pas le nombre : cherche du jaune avec peu d'autres cellules autour."
-  de: "Es zählt der Anteil, nicht die Anzahl: Achte auf Gelb, um das wenig anderes liegt."
+  en: "The share is the number of yellow dots divided by all dots in the field. A field with few cells can have a high share."
+  fr: "La part, c'est le nombre de points jaunes divisé par le nombre total de points du champ. Un champ pauvre en cellules peut avoir une part élevée."
+  de: "Der Anteil ist die Zahl der gelben Punkte geteilt durch alle Punkte im Feld. Auch ein Feld mit wenigen Zellen kann einen hohen Anteil haben."
 image:
-  src: misleading-window/t-cell-map.webp
+  src: misleading-window/four-fields.webp
   alt:
-    en: "Dot map of a tumour: pink dots fill the right two thirds, grey and yellow dots the left side; a white square at the lower right shows the window size."
-    fr: "Carte de points d'une tumeur : des points roses remplissent les deux tiers droits, des points gris et jaunes le côté gauche ; un carré blanc en bas à droite montre la taille de la fenêtre."
-    de: "Punktkarte eines Tumors: Rosa Punkte füllen die rechten zwei Drittel, graue und gelbe Punkte die linke Seite; ein weißes Quadrat unten rechts zeigt die Fenstergröße."
+    en: "Four dot maps in a square. Upper left: mostly grey dots, few yellow. Upper right: mostly yellow. Lower left: crowded, with yellow, pink and grey mixed. Lower right: grey, a group of pink on the left, some yellow."
+    fr: "Quatre cartes de points disposées en carré. En haut à gauche : surtout du gris, peu de jaune. En haut à droite : surtout du jaune. En bas à gauche : dense, jaune, rose et gris mélangés. En bas à droite : du gris, un groupe rose à gauche, un peu de jaune."
+    de: "Vier Punktkarten im Quadrat. Oben links: vor allem graue Punkte, wenige gelbe. Oben rechts: vor allem gelbe. Unten links: dicht, Gelb, Rosa und Grau gemischt. Unten rechts: Grau, links eine rosa Gruppe, etwas Gelb."
   credit: "Drawn from the cell positions and types of Schürch et al. (2020) Cell 182:1341, CC BY 4.0 (doi:10.17632/mpjzbtfgfr.1)"
   license: CC-BY-4.0
   source_url: "https://data.mendeley.com/datasets/mpjzbtfgfr/1"
@@ -30,12 +30,12 @@ image:
 taps: 1
 targets:
   - shape: polygon
-    points: [[0.435, 0.918], [0.269, 0.919], [0.185, 0.849], [0.13, 0.834], [0.103, 0.806], [0.107, 0.778], [0.083, 0.759], [0.074, 0.722], [0.07, 0.593], [0.083, 0.438], [0.13, 0.431], [0.191, 0.454], [0.211, 0.481], [0.203, 0.509], [0.212, 0.537], [0.273, 0.676], [0.315, 0.718], [0.35, 0.731], [0.458, 0.861]]
-    label: { en: "At least twice the overall T-cell share", fr: "Au moins deux fois la part globale de lymphocytes T", de: "Mindestens das Doppelte des gesamten T-Zell-Anteils" }
+    points: [[0.006, 0.52], [0.481, 0.52], [0.481, 0.994], [0.006, 0.994]]
+    label: { en: "28% T cells, as in all four together", fr: "28 % de lymphocytes T, comme dans les quatre réunis", de: "28 % T-Zellen, wie in allen vier zusammen" }
 reveal:
-  en: "A 100 µm window centred in the outlined area would report 28% T cells or more, up to four times the true 14%, while a window on the right would find almost none. Both images would be perfectly good; only the choice of field misleads. T cells cluster, so small fields and single tissue cores vary widely. Several fields, chosen by rule or at random rather than for looking interesting, keep the estimate honest. Data: CODEX, Schürch et al. 2020."
-  fr: "Une fenêtre de 100 µm centrée dans la zone entourée donnerait 28 % de lymphocytes T ou plus, jusqu'à quatre fois les 14 % réels, alors qu'une fenêtre à droite n'en trouverait presque aucun. Les deux images seraient très bonnes ; seul le choix du champ trompe. Les lymphocytes T se regroupent, donc les petits champs et les carottes uniques varient beaucoup. Plusieurs champs, choisis selon une règle ou au hasard et non parce qu'ils ont l'air intéressants, gardent l'estimation honnête. Données : CODEX, Schürch et al. 2020."
-  de: "Ein 100-µm-Fenster in der Mitte des umrandeten Bereichs würde 28 % T-Zellen oder mehr melden, bis zum Vierfachen der wahren 14 %, während ein Fenster rechts fast keine fände. Beide Bilder wären einwandfrei; nur die Wahl des Ausschnitts täuscht. T-Zellen treten in Gruppen auf, deshalb schwanken kleine Ausschnitte und einzelne Stanzen stark. Mehrere Ausschnitte, nach einer Regel oder zufällig gewählt und nicht, weil sie interessant aussehen, halten die Schätzung ehrlich. Daten: CODEX, Schürch et al. 2020."
+  en: "The lower left field holds 28% T cells, and so do the four fields together. The others hold 10% (upper left), 19% (lower right) and 63% (upper right). Each image is technically sound, yet three of the four would misjudge how many T cells this patient's tumour contains. Several fields per tumour, chosen at random or by a fixed rule and not because they look interesting, give a more reliable estimate. Even these four are not the whole tumour: the authors chose regions rich in immune cells. Data: CODEX, Schürch et al. 2020."
+  fr: "Le champ en bas à gauche contient 28 % de lymphocytes T, tout comme les quatre champs réunis. Les autres en contiennent 10 % (en haut à gauche), 19 % (en bas à droite) et 63 % (en haut à droite). Chaque image est techniquement correcte, mais trois sur quatre donneraient une idée fausse de l'infiltration T chez ce patient. Plusieurs champs par tumeur, choisis au hasard ou selon une règle fixe et non parce qu'ils paraissent intéressants, donnent une estimation plus fiable. Et même ces quatre champs ne représentent pas toute la tumeur : les auteurs ont choisi des régions riches en cellules immunitaires. Données : CODEX, Schürch et al. 2020."
+  de: "Das Feld unten links enthält 28 % T-Zellen, genau wie alle vier Felder zusammen. Die anderen enthalten 10 % (oben links), 19 % (unten rechts) und 63 % (oben rechts). Jedes Bild ist technisch einwandfrei, doch drei der vier würden einen falschen Eindruck davon geben, wie viele T-Zellen der Tumor enthält. Mehrere Felder pro Tumor, zufällig oder nach einer festen Regel gewählt und nicht, weil sie interessant aussehen, ergeben eine verlässlichere Schätzung. Selbst diese vier stehen nicht für den ganzen Tumor: Ausgewählt wurden Bereiche mit vielen Immunzellen. Daten: CODEX, Schürch et al. 2020."
 sources:
   - kind: literature
     label: "Schürch CM et al. (2020) Coordinated cellular neighborhoods orchestrate antitumoral immunity at the colorectal cancer invasive front. Cell 182:1341-1359"
@@ -45,15 +45,24 @@ sources:
     url: "https://data.mendeley.com/datasets/mpjzbtfgfr/1"
     note: "File CRC_clusters_neighborhoods_markers.csv (258,385 cells): columns X, Y, File Name and ClusterName. Images and numbers are made by tools/crc_maps.py. Cell types are grouped: tumour cells; T cells (all CD3+ clusters and Tregs); B cells; macrophages, monocytes and dendritic cells; everything else (smooth muscle, stroma, vessels, granulocytes, plasma cells...). Debris, undefined and mixed clusters are left out. 0.377 µm per pixel."
   - kind: literature
+    label: "Keren L et al. (2019) MIBI-TOF: a multiplexed imaging platform relates cellular phenotypes and tissue structure. Sci Adv 5:eaax5851"
+    url: "https://doi.org/10.1126/sciadv.aax5851"
+    note: "Field sizes: 500 x 500 µm (e.g. breast carcinoma, Fig. 2) and 800 x 800 µm (breast carcinoma, Fig. 1)."
+  - kind: literature
     label: "Bost P et al. (2023) Optimizing multiplexed imaging experimental design through tissue spatial segregation estimation. Nat Methods 20:418-423"
     url: "https://doi.org/10.1038/s41592-022-01692-z"
 review:
   drafted_by: "Claude (draft)"
   reviewed_by: []
   notes: >-
-    Region reg018_B, central 540 µm, 1,237 cells, 13.6% T cells. Target: every window centre where a 100 x 100 µm window holds at least
-    20 cells and at least twice the overall share (about 10% of the area; maximum 4.5x before smoothing). Computed by
-    tools/crc_maps.py. Real fields of view are larger (often 0.5 to 1 mm); the small window keeps the point visible on one core.
+    Patient 25: regions reg050_B (upper left, 1,153 cells, 9.8% T cells), reg050_A (upper right, 811 cells, 63.3%), reg049_A
+    (lower left, 1,769 cells, 28.5%) and reg049_B (lower right, 890 cells, 19.0%), each cropped to its central 500 x 500 µm. All
+    cells pooled: 28.1%; plain mean of the four shares: 30.1%. The lower left field is closest either way, by more than 8 points.
+    Computed by tools/crc_maps.py. The paper imaged four 0.6 mm cores per patient, leukocyte-dense regions of the invasive front;
+    it does not say outright that all four come from one tumour nodule. An 800 µm field, also usual in MIBI, does not fit on
+    these cores.
+    2026-12-26 (lead): the first versions asked where an 80 µm window would mislead, a size nobody images. Redesigned around real
+    fields of view.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

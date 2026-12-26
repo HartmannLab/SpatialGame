@@ -7,17 +7,17 @@ status: draft
 topics: [technologies, mass-spectrometry-imaging, metabolomics]
 prompt:
   en: "What can MALDI imaging routinely map in a tissue section without antibodies or probes?"
-  fr: "Que peut cartographier en routine l'imagerie MALDI dans une coupe de tissu, sans anticorps ni sondes ?"
-  de: "Was kann MALDI-Bildgebung routinemäßig in einem Gewebeschnitt kartieren, ohne Antikörper oder Sonden?"
+  fr: "Que peut-on cartographier en routine par imagerie MALDI dans une coupe de tissu, sans anticorps ni sondes ?"
+  de: "Was lässt sich mit MALDI-Imaging routinemäßig in einem Gewebeschnitt kartieren, ohne Antikörper oder Sonden?"
 candidates:
   - id: lipids
     label: { en: "Lipids (e.g. phospholipids)", fr: "Lipides (p. ex. phospholipides)", de: "Lipide (z. B. Phospholipide)" }
     valid: true
     tier: 1
     note:
-      en: "Abundant and easy to ionise: lipid imaging is the bread and butter of MALDI imaging, usually on fresh-frozen sections."
-      fr: "Abondants et faciles à ioniser : l'imagerie des lipides est le pain quotidien de l'imagerie MALDI, en général sur coupes congelées."
-      de: "Reichlich vorhanden und leicht ionisierbar: Lipid-Imaging ist das tägliche Brot des MALDI-Imagings, meist an Gefrierschnitten."
+      en: "Lipids are abundant and easy to ionise. They are the standard target of MALDI imaging, usually on fresh-frozen sections."
+      fr: "Les lipides sont abondants et faciles à ioniser. Ce sont les cibles classiques de l'imagerie MALDI, en général sur coupes congelées."
+      de: "Lipide sind reichlich vorhanden und leicht zu ionisieren. Sie sind das klassische Ziel des MALDI-Imagings, meist an Gefrierschnitten."
   - id: metabolites
     label: { en: "Small-molecule metabolites", fr: "Métabolites (petites molécules)", de: "Niedermolekulare Metabolite" }
     valid: true
@@ -39,9 +39,9 @@ candidates:
     valid: true
     tier: 2
     note:
-      en: "Where MALDI imaging started (Caprioli et al. 1997). Intact proteins up to roughly 20–25 kDa, or larger ones as peptides after on-tissue trypsin digestion."
-      fr: "Les débuts de l'imagerie MALDI (Caprioli et al. 1997). Protéines intactes jusqu'à environ 20–25 kDa, ou plus grandes sous forme de peptides après digestion trypsique sur coupe."
-      de: "Damit begann das MALDI-Imaging (Caprioli et al. 1997). Intakte Proteine bis etwa 20–25 kDa, größere als Peptide nach tryptischem Verdau auf dem Schnitt."
+      en: "Peptides and proteins were the first targets of MALDI imaging (Caprioli et al. 1997). Proteins up to roughly 20–25 kDa are imaged intact, larger ones as peptides after on-tissue trypsin digestion."
+      fr: "Les peptides et les protéines ont été les premières cibles de l'imagerie MALDI (Caprioli et al. 1997). Les protéines jusqu'à environ 20–25 kDa sont imagées intactes, les plus grandes sous forme de peptides, après digestion trypsique sur coupe."
+      de: "Peptide und Proteine waren die ersten Ziele des MALDI-Imagings (Caprioli et al. 1997). Proteine bis etwa 20–25 kDa werden intakt abgebildet, größere als Peptide nach tryptischem Verdau auf dem Schnitt."
   - id: n-glycans
     label: { en: "N-glycans (after on-tissue PNGase F)", fr: "N-glycanes (après PNGase F sur coupe)", de: "N-Glykane (nach PNGase F auf dem Schnitt)" }
     valid: true
@@ -49,28 +49,28 @@ candidates:
     note:
       en: "PNGase F sprayed on the section releases N-glycans from proteins in place, then MALDI maps them, even in FFPE tissue (Powers et al. 2014)."
       fr: "La PNGase F pulvérisée sur la coupe libère sur place les N-glycanes des protéines, puis le MALDI les cartographie, même dans du tissu FFPE (Powers et al. 2014)."
-      de: "Auf den Schnitt gesprühte PNGase F setzt N-Glykane vor Ort von den Proteinen frei, die MALDI dann kartiert, sogar in FFPE-Gewebe (Powers et al. 2014)."
+      de: "Auf den Schnitt gesprühte PNGase F löst die N-Glykane direkt im Gewebe von den Proteinen. MALDI kartiert sie dann, sogar in FFPE-Gewebe (Powers et al. 2014)."
   - id: isotope-tracers
     label: { en: "Stable-isotope-labelled metabolites from tracers", fr: "Métabolites marqués aux isotopes stables (traceurs)", de: "Mit stabilen Isotopen markierte Tracer-Metabolite" }
     valid: true
     tier: 3
     note:
-      en: "Give a stable-isotope-labelled nutrient (13C, or deuterium), then image the labelled metabolites: regional metabolic activity, not just levels (Louie et al. 2013; Wang et al. 2022; Schwaiger-Haber et al. 2023)."
-      fr: "On administre un nutriment marqué aux isotopes stables (13C ou deutérium), puis on image les métabolites marqués : l'activité métabolique régionale, pas seulement les niveaux (Louie et al. 2013 ; Wang et al. 2022 ; Schwaiger-Haber et al. 2023)."
-      de: "Man verabreicht einen mit stabilen Isotopen markierten Nährstoff (13C oder Deuterium) und bildet dann die markierten Metabolite ab: regionale Stoffwechselaktivität statt nur Konzentrationen (Louie et al. 2013; Wang et al. 2022; Schwaiger-Haber et al. 2023)."
+      en: "The animal receives a tracer labelled with a stable isotope (13C or deuterium), then MALDI images the labelled metabolites. This shows regional metabolic activity, not just levels (Louie et al. 2013; Wang et al. 2022; Schwaiger-Haber et al. 2023)."
+      fr: "L'animal reçoit un traceur marqué par un isotope stable (13C ou deutérium), puis on image les métabolites marqués. On voit ainsi l'activité métabolique de chaque région, et pas seulement les concentrations (Louie et al. 2013 ; Wang et al. 2022 ; Schwaiger-Haber et al. 2023)."
+      de: "Das Tier erhält einen Tracer mit einem stabilen Isotop (13C oder Deuterium), danach werden die markierten Metabolite abgebildet. Das zeigt die regionale Stoffwechselaktivität und nicht nur Konzentrationen (Louie et al. 2013; Wang et al. 2022; Schwaiger-Haber et al. 2023)."
   - id: mrna
     label: { en: "mRNA transcripts, identified by sequence", fr: "Transcrits ARNm, identifiés par leur séquence", de: "mRNA-Transkripte, anhand ihrer Sequenz identifiziert" }
     valid: false
     note:
-      en: "MALDI imaging does not read nucleic-acid sequences, and intact mRNAs are far too large to ionise and identify in tissue. Spatial RNA needs probes or barcodes."
-      fr: "L'imagerie MALDI ne lit pas les séquences d'acides nucléiques, et les ARNm intacts sont bien trop grands pour être ionisés et identifiés dans le tissu. L'ARN spatial passe par des sondes ou des barcodes."
-      de: "MALDI-Imaging liest keine Nukleinsäuresequenzen, und intakte mRNAs sind viel zu groß, um im Gewebe ionisiert und identifiziert zu werden. Räumliche RNA-Daten brauchen Sonden oder Barcodes."
+      en: "MALDI imaging does not read nucleic-acid sequences, and intact mRNAs are far too large to ionise and identify in tissue. Mapping RNA takes probes or barcodes."
+      fr: "L'imagerie MALDI ne lit pas les séquences d'acides nucléiques, et les ARNm intacts sont bien trop grands pour être ionisés et identifiés dans le tissu. Pour cartographier l'ARN, il faut des sondes ou des codes-barres."
+      de: "MALDI-Imaging liest keine Nukleinsäuresequenzen, und intakte mRNAs sind viel zu groß, um im Gewebe ionisiert und identifiziert zu werden. Um RNA zu kartieren, braucht man Sonden oder Barcodes."
   - id: chromatin
     label: { en: "Chromatin accessibility", fr: "Accessibilité de la chromatine", de: "Chromatin-Zugänglichkeit" }
     valid: false
     note:
       en: "A property of DNA in nuclei, measured with transposase-based assays (e.g. spatial ATAC-seq), not by mass."
-      fr: "Une propriété de l'ADN dans les noyaux, mesurée par des tests à base de transposase (p. ex. spatial ATAC-seq), pas par la masse."
+      fr: "Une propriété de l'ADN dans les noyaux, mesurée par des méthodes à transposase (p. ex. spatial ATAC-seq), pas par la masse."
       de: "Eine Eigenschaft der DNA im Zellkern, gemessen mit Transposase-basierten Assays (z. B. Spatial ATAC-seq), nicht über die Masse."
   - id: large-proteins
     label: { en: "Intact proteins above ~100 kDa (e.g. IgG)", fr: "Protéines intactes de plus de ~100 kDa (p. ex. IgG)", de: "Intakte Proteine über ~100 kDa (z. B. IgG)" }
@@ -87,9 +87,9 @@ candidates:
       fr: "Le MALDI est une méthode d'ionisation douce : il ionise des molécules et n'atomise pas le tissu. Les cartes de teneur élémentaire totale relèvent de la LA-ICP-MS (ou de la SIMS)."
       de: "MALDI ist eine weiche Ionisierungsmethode: Sie ionisiert Moleküle und atomisiert das Gewebe nicht. Die Kartierung des Gesamtelementgehalts ist Sache von LA-ICP-MS (oder SIMS)."
 reveal:
-  en: "MALDI imaging needs no stains and is untargeted: a laser desorbs molecules from a matrix-coated section, and each pixel gets a mass spectrum. It shines for lipids, metabolites, drugs, glycans and small proteins, and with isotope tracers it maps metabolic activity. It does not read nucleic-acid sequences, and total element maps need LA-ICP-MS."
-  fr: "L'imagerie MALDI ne nécessite aucune coloration et n'est pas ciblée : un laser désorbe les molécules d'une coupe recouverte de matrice, et chaque pixel reçoit un spectre de masse. Elle excelle pour les lipides, les métabolites, les médicaments, les glycanes et les petites protéines, et avec des traceurs isotopiques elle cartographie l'activité métabolique. Elle ne lit pas les séquences d'acides nucléiques, et les cartes de teneur élémentaire totale demandent la LA-ICP-MS."
-  de: "MALDI-Imaging braucht keine Färbung und ist ungezielt: Ein Laser desorbiert Moleküle aus einem matrixbeschichteten Schnitt, und jedes Pixel erhält ein Massenspektrum. Stark ist es bei Lipiden, Metaboliten, Wirkstoffen, Glykanen und kleinen Proteinen, und mit Isotopen-Tracern kartiert es Stoffwechselaktivität. Nukleinsäuresequenzen liest es nicht, und für die Kartierung des Gesamtelementgehalts braucht es LA-ICP-MS."
+  en: "MALDI imaging is untargeted and needs no stains. A laser desorbs molecules from a matrix-coated section, and each pixel gets a mass spectrum. The method therefore maps what ionises well and can be told apart by mass: lipids, metabolites, drugs, glycans and small proteins. With isotope tracers, it also shows metabolic activity. It does not read nucleic-acid sequences, and total element maps need LA-ICP-MS."
+  fr: "L'imagerie MALDI n'est pas ciblée et ne demande aucune coloration. Un laser désorbe les molécules d'une coupe recouverte de matrice, et un spectre de masse est enregistré pour chaque pixel. La méthode cartographie donc ce qui s'ionise bien et se distingue par sa masse : lipides, métabolites, médicaments, glycanes et petites protéines. Avec des traceurs isotopiques, elle montre aussi l'activité métabolique. Elle ne lit pas les séquences d'acides nucléiques, et la teneur totale en éléments se cartographie par LA-ICP-MS."
+  de: "MALDI-Imaging ist ungezielt und braucht keine Färbung. Ein Laser desorbiert Moleküle aus einem matrixbeschichteten Schnitt, und für jedes Pixel wird ein Massenspektrum aufgenommen. Kartieren lässt sich also, was gut ionisiert und sich an der Masse unterscheiden lässt: Lipide, Metabolite, Wirkstoffe, Glykane und kleine Proteine. Mit Isotopen-Tracern zeigt die Methode auch Stoffwechselaktivität. Nukleinsäuresequenzen liest sie nicht, und für die Kartierung des Gesamtelementgehalts braucht es LA-ICP-MS."
 sources:
   - kind: literature
     label: "Caprioli, Farmer & Gile (1997) Molecular imaging of biological samples: localization of peptides and proteins using MALDI-TOF MS. Anal Chem 69:4751-4760"

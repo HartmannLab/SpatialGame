@@ -35,9 +35,9 @@ candidates:
     valid: true
     tier: 1
     note:
-      en: "Secondary follicle-like TLS next to an oesophageal squamous cell carcinoma: a round follicle with a pale germinal centre of larger cells, ringed by small lymphocytes (the authors confirmed CD21+ and CD23+ follicular dendritic cell networks)."
-      fr: "TLS de type follicule secondaire à côté d'un carcinome épidermoïde de l'œsophage : un follicule rond avec un centre germinatif pâle fait de cellules plus grandes, entouré de petits lymphocytes (les auteurs ont confirmé des réseaux de cellules dendritiques folliculaires CD21+ et CD23+)."
-      de: "Sekundärfollikel-artige TLS neben einem Plattenepithelkarzinom des Ösophagus: ein runder Follikel mit hellem Keimzentrum aus größeren Zellen, umringt von kleinen Lymphozyten (die Autoren bestätigten CD21+ und CD23+ Netzwerke follikulärer dendritischer Zellen)."
+      en: "Secondary follicle-like TLS next to an oesophageal squamous cell carcinoma: a follicle with a pale germinal centre of larger cells, ringed by small lymphocytes. The authors confirmed a network of CD21+ and CD23+ follicular dendritic cells."
+      fr: "TLS de type follicule secondaire à côté d'un carcinome épidermoïde de l'œsophage : un follicule avec un centre germinatif pâle fait de cellules plus grandes, entouré de petits lymphocytes. Les auteurs ont confirmé la présence d'un réseau de cellules dendritiques folliculaires CD21+ et CD23+."
+      de: "Sekundärfollikel-artige TLS neben einem Plattenepithelkarzinom des Ösophagus: ein Follikel mit hellem Keimzentrum aus größeren Zellen, umringt von kleinen Lymphozyten. Die Autoren haben ein Netzwerk aus CD21+ und CD23+ follikulären dendritischen Zellen nachgewiesen."
   - id: tls-crohn-like
     image:
       src: tls-panels/tls-crohn-like.jpg
@@ -53,7 +53,7 @@ candidates:
     tier: 2
     note:
       en: "Crohn's-like lymphoid reaction beyond the invasive edge of a colorectal carcinoma: discrete lymphoid aggregates, here one with a pale germinal-centre-like core. These aggregates are TLS."
-      fr: "Réaction lymphoïde de type Crohn au-delà du front d'invasion d'un carcinome colorectal : des agrégats lymphoïdes distincts, ici l'un avec un cœur pâle évoquant un centre germinatif. Ces agrégats sont des TLS."
+      fr: "Réaction lymphoïde de type Crohn au-delà du front d'invasion d'un carcinome colorectal : des agrégats lymphoïdes distincts, dont un au cœur pâle qui évoque un centre germinatif. Ces agrégats sont des TLS."
       de: "Crohn-ähnliche lymphoide Reaktion jenseits der Invasionsfront eines kolorektalen Karzinoms: abgegrenzte lymphoide Aggregate, hier eines mit hellem, keimzentrumsartigem Kern. Diese Aggregate sind TLS."
   - id: tls-primary-follicle
     image:
@@ -87,8 +87,8 @@ candidates:
     tier: 3
     note:
       en: "Early TLS (oesophageal cancer): a dense but loosely bounded lymphocyte aggregate without a follicular dendritic cell network (CD21- and CD23-negative), the first maturation stage."
-      fr: "TLS précoce (cancer de l'œsophage) : un agrégat lymphocytaire dense mais mal délimité, sans réseau de cellules dendritiques folliculaires (CD21 et CD23 négatif), le premier stade de maturation."
-      de: "Frühe TLS (Ösophaguskarzinom): ein dichtes, aber locker begrenztes Lymphozytenaggregat ohne Netzwerk follikulärer dendritischer Zellen (CD21- und CD23-negativ), das erste Reifestadium."
+      fr: "TLS précoce (cancer de l'œsophage) : un agrégat de lymphocytes dense mais mal délimité, sans réseau de cellules dendritiques folliculaires (négatif pour CD21 et CD23). C'est le premier stade de maturation."
+      de: "Frühe TLS (Ösophaguskarzinom): ein dichtes, aber unscharf begrenztes Lymphozytenaggregat ohne Netzwerk follikulärer dendritischer Zellen (CD21- und CD23-negativ), das erste Reifestadium."
   # --- decoys: immune cells or nodules that are not TLS ---
   - id: tils-stromal
     image:
@@ -103,9 +103,9 @@ candidates:
       modified: true
     valid: false
     note:
-      en: "Stromal tumour-infiltrating lymphocytes between colorectal cancer glands (the authors' 50% TIL example): many lymphocytes, but scattered, with no aggregate or follicle."
-      fr: "Lymphocytes infiltrant la tumeur dans le stroma entre des glandes de cancer colorectal (l'exemple à 50 % de TIL des auteurs) : de nombreux lymphocytes, mais dispersés, sans agrégat ni follicule."
-      de: "Stromale tumorinfiltrierende Lymphozyten zwischen Drüsen eines kolorektalen Karzinoms (das 50-%-TIL-Beispiel der Autoren): viele Lymphozyten, aber verstreut, ohne Aggregat oder Follikel."
+      en: "Tumour-infiltrating lymphocytes (TILs) in the stroma between colorectal cancer glands; the authors use this field as their example of 50% TILs. There are many lymphocytes, but they are scattered, with no aggregate or follicle."
+      fr: "Lymphocytes infiltrant la tumeur (TIL), dans le stroma entre les glandes d'un cancer colorectal ; les auteurs montrent ce champ comme exemple de 50 % de TIL. Les lymphocytes sont nombreux, mais dispersés, sans agrégat ni follicule."
+      de: "Tumorinfiltrierende Lymphozyten (TILs) im Stroma zwischen den Drüsen eines kolorektalen Karzinoms; die Autoren zeigen dieses Feld als Beispiel für 50 % TILs. Es sind viele Lymphozyten, aber sie liegen verstreut, ohne Aggregat oder Follikel."
   - id: tils-intraepithelial
     image:
       src: tls-panels/tils-intraepithelial.jpg
@@ -155,9 +155,9 @@ candidates:
       fr: "Un granulome non nécrosant dans une colite de Crohn : un nodule compact de macrophages épithélioïdes pâles (histiocytes) entouré de lymphocytes, pas un follicule lymphoïde."
       de: "Ein nicht nekrotisierendes Granulom bei Crohn-Kolitis: ein kompakter Knoten aus blassen epitheloiden Makrophagen (Histiozyten) mit Lymphozyten ringsum, kein lymphoider Follikel."
 reveal:
-  en: "A TLS is an organised lymphoid aggregate that forms in non-lymphoid tissue: a B-cell follicle, often with a follicular dendritic cell network and, when mature, a germinal centre, next to a T-cell zone with high endothelial venules. On H&E, maturation runs from dense lymphocyte aggregates (early TLS) to round primary and secondary follicle-like TLS, the latter with a pale germinal centre; the Crohn's-like reaction of colorectal cancer is made of such aggregates. Not TLS: lymphocytes scattered in tumour epithelium or stroma (TILs), stroma with few immune cells, and a granuloma, a compact cluster of epithelioid macrophages. In several cancers, TLS, especially mature ones, are associated with better outcomes and response to immune checkpoint blockade. Images: Hayashi et al. 2023 and Iseki et al. 2018 (CC BY 4.0), Wikimedia Commons (Nephron, CC BY-SA 3.0; M. Häggström, CC0); cropped and resized."
-  fr: "Une TLS est un agrégat lymphoïde organisé qui se forme dans un tissu non lymphoïde : un follicule B, souvent avec un réseau de cellules dendritiques folliculaires et, une fois mature, un centre germinatif, à côté d'une zone T avec des veinules à endothélium épais (HEV). En HE, la maturation va des agrégats lymphocytaires denses (TLS précoces) aux TLS rondes de type follicule primaire puis secondaire, ces dernières avec un centre germinatif pâle ; la réaction de type Crohn du cancer colorectal est faite de tels agrégats. Ne sont pas des TLS : les lymphocytes dispersés dans l'épithélium tumoral ou le stroma (TIL), un stroma pauvre en cellules immunitaires, et un granulome, amas compact de macrophages épithélioïdes. Dans plusieurs cancers, les TLS, surtout matures, sont associées à une évolution plus favorable et à la réponse aux inhibiteurs de checkpoint immunitaire. Images : Hayashi et al. 2023 et Iseki et al. 2018 (CC BY 4.0), Wikimedia Commons (Nephron, CC BY-SA 3.0 ; M. Häggström, CC0) ; recadrées et redimensionnées."
-  de: "Eine TLS ist ein organisiertes lymphoides Aggregat, das sich in nicht-lymphoidem Gewebe bildet: ein B-Zell-Follikel, oft mit einem Netzwerk follikulärer dendritischer Zellen und, wenn reif, einem Keimzentrum, neben einer T-Zell-Zone mit hochendothelialen Venolen. In der HE-Färbung reicht die Reifung von dichten Lymphozytenaggregaten (frühe TLS) bis zu runden primär- und sekundärfollikelartigen TLS, letztere mit hellem Keimzentrum; die Crohn-ähnliche Reaktion des kolorektalen Karzinoms besteht aus solchen Aggregaten. Keine TLS: in Tumorepithel oder Stroma verstreute Lymphozyten (TILs), Stroma mit wenigen Immunzellen und ein Granulom, ein kompakter Haufen epitheloider Makrophagen. Bei mehreren Krebsarten sind TLS, besonders reife, mit einem besseren Outcome und dem Ansprechen auf Immun-Checkpoint-Blockade verbunden. Bilder: Hayashi et al. 2023 und Iseki et al. 2018 (CC BY 4.0), Wikimedia Commons (Nephron, CC BY-SA 3.0; M. Häggström, CC0); zugeschnitten und verkleinert."
+  en: "A TLS is an organised lymphoid aggregate that forms in non-lymphoid tissue: a B-cell follicle next to a T-cell zone. It starts as a dense lymphocyte aggregate (early TLS), then becomes a round follicle with a network of follicular dendritic cells. In the most mature stage, the follicle has a pale germinal centre. Many lymphocytes are not enough: scattered TILs lack this organisation. In several cancers, TLS, especially mature ones, are associated with better outcomes and with response to immune checkpoint inhibitors. Images: Hayashi et al. 2023 and Iseki et al. 2018 (CC BY 4.0), Wikimedia Commons (Nephron, CC BY-SA 3.0; M. Häggström, CC0); cropped and resized."
+  fr: "Une TLS est un agrégat lymphoïde organisé qui se forme dans un tissu non lymphoïde : un follicule B à côté d'une zone T. Elle commence par un agrégat dense de lymphocytes (TLS précoce), puis devient un follicule rond avec un réseau de cellules dendritiques folliculaires. Au stade le plus mature, le follicule a un centre germinatif pâle. Un grand nombre de lymphocytes ne suffit pas : des TIL dispersés n'ont pas cette organisation. Dans plusieurs cancers, les TLS, surtout matures, sont associées à un meilleur pronostic et à la réponse aux inhibiteurs de points de contrôle immunitaires. Images : Hayashi et al. 2023 et Iseki et al. 2018 (CC BY 4.0), Wikimedia Commons (Nephron, CC BY-SA 3.0 ; M. Häggström, CC0) ; recadrées et redimensionnées."
+  de: "Eine TLS ist ein organisiertes lymphoides Aggregat, das sich in nicht-lymphoidem Gewebe bildet: ein B-Zell-Follikel neben einer T-Zell-Zone. Sie beginnt als dichtes Lymphozytenaggregat (frühe TLS) und wird dann zu einem runden Follikel mit einem Netzwerk follikulärer dendritischer Zellen. Im reifsten Stadium hat der Follikel ein helles Keimzentrum. Viele Lymphozyten allein reichen nicht: Verstreuten TILs fehlt diese Organisation. Bei mehreren Krebsarten sind TLS, vor allem reife, mit einer besseren Prognose und dem Ansprechen auf Immun-Checkpoint-Inhibitoren verbunden. Bilder: Hayashi et al. 2023 und Iseki et al. 2018 (CC BY 4.0), Wikimedia Commons (Nephron, CC BY-SA 3.0; M. Häggström, CC0); zugeschnitten und verkleinert."
 sources:
   - kind: literature
     label: "Hayashi Y, Makino T, Sato E et al. (2023) Density and maturity of peritumoral tertiary lymphoid structures in oesophageal squamous cell carcinoma predicts patient survival and response to immune checkpoint inhibitors. Br J Cancer 128:2175-2185 (CC BY 4.0)"

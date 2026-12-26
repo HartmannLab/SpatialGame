@@ -5,10 +5,14 @@ mode: education
 type: pick
 status: draft
 topics: [cancer, immunology, spatial-omics]
+context:
+  en: "Researchers map where immune cells sit in and around tumours."
+  fr: "Les scientifiques cartographient les cellules immunitaires dans les tumeurs et autour d’elles."
+  de: "Forschende kartieren, wo Immunzellen in Tumoren und um sie herum sitzen."
 prompt:
-  en: "Where a cell sits matters! Researchers map immune cells in and around tumours. Which of these are true?"
-  fr: "L’endroit où se trouve une cellule compte ! Les scientifiques cartographient les cellules immunitaires dans les tumeurs et autour. Parmi ces affirmations, lesquelles sont vraies ?"
-  de: "Es kommt darauf an, wo eine Zelle sitzt! Forschende kartieren Immunzellen in und um Tumoren. Was davon stimmt?"
+  en: "Which of these statements about tumours and immune cells are true?"
+  fr: "Quelles affirmations sur les tumeurs et les cellules immunitaires sont vraies ?"
+  de: "Welche dieser Aussagen über Tumoren und Immunzellen stimmen?"
 candidates:
   - id: packed
     label:
@@ -29,9 +33,9 @@ candidates:
     valid: true
     tier: 1
     note:
-      en: "These 'cold' tumours look like an immune desert. Researchers are testing ways to warm them up."
-      fr: "Ces tumeurs « froides » ressemblent à un désert immunitaire. Les scientifiques testent des moyens de les réchauffer."
-      de: "Diese „kalten“ Tumoren sehen aus wie eine Immunwüste. Forschende testen Wege, sie aufzuwärmen."
+      en: "These 'cold' tumours look like an immune desert. Researchers are testing ways to 'warm them up', so that immune cells move in."
+      fr: "Ces tumeurs « froides » ressemblent à un désert immunitaire. Les scientifiques testent des moyens de les « réchauffer », c’est-à-dire d’y attirer des cellules immunitaires."
+      de: "Diese „kalten“ Tumoren sehen aus wie eine Immunwüste. Forschende testen Wege, sie „aufzuwärmen“, also Immunzellen hineinzulocken."
   - id: stuck-edge
     label:
       en: "Immune cells can get stuck at a tumour's edge"
@@ -41,7 +45,7 @@ candidates:
     tier: 2
     note:
       en: "In some tumours, immune cells gather around the border but can't get in ('immune-excluded' tumours). Maps show exactly where they stop."
-      fr: "Dans certaines tumeurs, les cellules immunitaires se massent autour de la bordure sans pouvoir entrer (tumeurs « immuno-exclues »). Les cartes montrent exactement où elles s’arrêtent."
+      fr: "Dans certaines tumeurs, les cellules immunitaires se massent au bord sans pouvoir entrer (tumeurs « immuno-exclues »). Les cartes montrent exactement où elles s’arrêtent."
       de: "In manchen Tumoren sammeln sich Immunzellen am Rand, kommen aber nicht hinein („immunexkludierte“ Tumoren). Die räumliche Kartierung zeigt genau, wo sie haltmachen."
   - id: tcells-colon
     label:
@@ -52,8 +56,8 @@ candidates:
     tier: 2
     note:
       en: "In colon cancer, many T cells in the tumour and at its edge are linked to a lower chance of the cancer coming back (recurrence)."
-      fr: "Dans le cancer du côlon, beaucoup de lymphocytes T dans la tumeur et à sa bordure sont associés à un risque plus faible que le cancer revienne (récidive)."
-      de: "Bei Dickdarmkrebs gehen viele T-Zellen im Tumor und an seinem Rand mit einer geringeren Wahrscheinlichkeit einher, dass der Krebs zurückkommt (Rezidiv)."
+      fr: "Dans le cancer du côlon, les récidives (le retour du cancer) sont en général moins fréquentes quand beaucoup de lymphocytes T se trouvent dans la tumeur et à son bord."
+      de: "Bei Dickdarmkrebs sind Rückfälle (Rezidive) meist seltener, wenn viele T-Zellen im Tumor und an seinem Rand sitzen."
   - id: immunotherapy
     label:
       en: "Some medicines help immune cells attack cancer (immunotherapy)"
@@ -62,20 +66,20 @@ candidates:
     valid: true
     tier: 2
     note:
-      en: "It helps some people a lot, and maps like these help researchers learn why it works for some and not others."
-      fr: "Elle aide beaucoup certaines personnes, et des cartes comme celles-ci aident les scientifiques à comprendre pourquoi elle marche chez certains et pas chez d’autres."
-      de: "Sie hilft manchen Menschen sehr, und solche Kartierungen helfen Forschenden zu verstehen, warum sie bei manchen wirkt und bei anderen nicht."
+      en: "These medicines help some people a lot, but they don't work for everyone."
+      fr: "Ces médicaments aident beaucoup certaines personnes, mais ils ne marchent pas chez tout le monde."
+      de: "Diese Medikamente helfen manchen Menschen sehr, wirken aber nicht bei allen."
   - id: helping-grow
     label:
       en: "Some immune cells in a tumour end up helping it grow"
-      fr: "Certaines cellules immunitaires d’une tumeur finissent par l’aider à grandir"
+      fr: "Certaines cellules immunitaires d’une tumeur finissent par l’aider à grossir"
       de: "Manche Immunzellen in einem Tumor helfen ihm am Ende beim Wachsen"
     valid: true
     tier: 3
     note:
-      en: "Tumours can trick some immune cells, such as certain macrophages, into protecting them and helping them grow instead of attacking."
-      fr: "Les tumeurs peuvent duper certaines cellules immunitaires, comme certains macrophages, qui se mettent alors à les protéger et à les aider à grandir au lieu de les attaquer."
-      de: "Tumoren können manche Immunzellen, etwa bestimmte Makrophagen, so austricksen, dass sie den Tumor schützen und ihm beim Wachsen helfen, statt ihn anzugreifen."
+      en: "Tumours can trick some immune cells, such as certain macrophages. Instead of attacking the tumour, these cells protect it and help it grow."
+      fr: "Les tumeurs peuvent duper certaines cellules immunitaires, comme certains macrophages. Au lieu d’attaquer la tumeur, ces cellules la protègent et l’aident à grossir."
+      de: "Tumoren können manche Immunzellen austricksen, etwa bestimmte Makrophagen. Statt den Tumor anzugreifen, schützen diese Zellen ihn und helfen ihm beim Wachsen."
   - id: alphabetical
     label:
       en: "Immune cells queue in alphabetical order"
@@ -113,9 +117,9 @@ candidates:
       de: "Immunzellen verteilen sich meist gleichmäßig in Tumoren"
     valid: false
     note:
-      en: "Far from it: they can crowd in, gather at the edge or be almost absent, and there are many kinds (T cells, B cells, macrophages...). That's why maps matter!"
-      fr: "Loin de là : elles peuvent s’entasser, se masser au bord ou être presque absentes, et il en existe de nombreux types (lymphocytes T, lymphocytes B, macrophages…). Voilà pourquoi les cartes comptent !"
-      de: "Ganz und gar nicht: Sie können sich drängen, am Rand sammeln oder fast fehlen, und es gibt viele Arten (T-Zellen, B-Zellen, Makrophagen und mehr). Darum ist die räumliche Kartierung so wichtig!"
+      en: "Far from it: they can crowd in, gather at the edge or be almost absent. That's why maps matter!"
+      fr: "Loin de là : elles peuvent s’entasser à l’intérieur, se masser au bord ou être presque absentes. Voilà pourquoi les cartes comptent !"
+      de: "Ganz und gar nicht: Sie können sich im Tumor drängen, sich am Rand sammeln oder fast fehlen. Darum ist die räumliche Kartierung so wichtig!"
 reveal:
   - speaker: noly
     text:

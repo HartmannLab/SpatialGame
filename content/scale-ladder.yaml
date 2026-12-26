@@ -63,7 +63,7 @@ levels:
     fact:
       en: "A bean-shaped filter. Together, the two kidneys filter about 180 litres of plasma a day."
       fr: "Un filtre en forme de haricot. À eux deux, les reins filtrent environ 180 litres de plasma par jour."
-      de: "Ein bohnenförmiger Filter. Zusammen filtern die beiden Nieren rund 180 Liter Plasma am Tag."
+      de: "Ein bohnenförmiger Filter. Zusammen reinigen die beiden Nieren rund 180 Liter Plasma am Tag."
     sources:
       - kind: literature
         label: "Emamian et al. (1993) Kidney dimensions at sonography: correlation with age, sex, and habitus in 665 adult volunteers. AJR 160:83-86 (median length 11.2 cm left, 10.9 cm right)"
@@ -88,9 +88,9 @@ levels:
       size_label: "24 mm"
       sprite: eye
       fact:
-        en: "One size fits nearly all: about 24 mm across in adults, whoever they are."
-        fr: "Presque une taille unique : environ 24 mm de large chez les adultes, qui que ce soit."
-        de: "Fast eine Einheitsgröße: bei Erwachsenen etwa 24 mm breit, ganz gleich, bei wem."
+        en: "Nearly the same size in everyone: about 24 mm across in adults."
+        fr: "Presque la même taille pour tout le monde : environ 24 mm de large chez les adultes."
+        de: "Bei fast allen gleich groß: etwa 24 mm breit bei Erwachsenen."
       sources:
         - kind: literature
           label: "Bekerman I, Gottlieb P, Vaiman M (2014) Variations in eyeball diameters of the healthy adults. J Ophthalmol 2014:503645 (CT of 250 adults: about 24 mm, no significant difference by sex, age or ethnicity)"
@@ -103,8 +103,8 @@ levels:
     sprite: lobule
     fact:
       en: "The liver's repeating tile: blood seeps from the edges towards a central vein."
-      fr: "Le motif répété du foie : le sang s'écoule doucement des bords vers une veine centrale."
-      de: "Das Kachelmuster der Leber: Blut sickert von den Rändern zu einer Zentralvene in der Mitte."
+      fr: "Le motif qui se répète dans tout le foie : le sang s'écoule doucement des bords vers une veine centrale."
+      de: "Das Muster, das sich in der ganzen Leber wiederholt: Blut sickert von den Rändern zu einer Zentralvene in der Mitte."
     sources:
       - kind: literature
         label: "Lau et al. (2021) The Voronoi theory of the normal liver lobular architecture and its applicability in hepatic zonation. Sci Rep 11:9343 (mean lobule area 0.89 mm²; median circumcircle diameter 1.3 mm)"
@@ -117,7 +117,7 @@ levels:
     sprite: glomerulus
     fact:
       en: "Tiny balls of capillaries. Each kidney packs roughly a million of these blood filters."
-      fr: "De minuscules pelotes de capillaires. Chaque rein abrite environ un million de ces filtres à sang."
+      fr: "De minuscules pelotes de capillaires. Chaque rein contient environ un million de ces filtres."
       de: "Winzige Knäuel aus Kapillaren. Jede Niere hat rund eine Million dieser Blutfilter."
     sources:
       - kind: literature
@@ -209,7 +209,7 @@ levels:
     sprite: lysosome
     fact:
       en: "The cell's recycling bin: a tiny acid bath (pH about 4.5-5) that digests old parts."
-      fr: "Le bac de recyclage de la cellule : un minuscule bain d'acide (pH d'environ 4,5 à 5) qui digère les vieilles pièces."
+      fr: "Le bac de recyclage de la cellule : un minuscule bain d'acide (pH d'environ 4,5 à 5) qui digère les éléments usés."
       de: "Die Recyclingtonne der Zelle: ein winziges Säurebad (pH etwa 4,5 bis 5), das alte Teile verdaut."
     sources:
       - kind: database
@@ -241,7 +241,7 @@ levels:
     sprite: antibody
     fact:
       en: "A Y-shaped molecule that grabs one specific target. Spatial proteomics uses them as tiny flags."
-      fr: "Une molécule en forme de Y qui attrape une cible bien précise. La protéomique spatiale s'en sert comme de petits drapeaux."
+      fr: "Une molécule en forme de Y qui attrape une cible bien précise. La protéomique spatiale s'en sert comme de minuscules étiquettes."
       de: "Ein Y-förmiges Molekül, das ein ganz bestimmtes Ziel packt. „Spatial Proteomics“ (räumliche Proteomik) nutzt Antikörper als winzige Fähnchen."
     sources:
       - kind: literature

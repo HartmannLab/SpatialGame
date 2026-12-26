@@ -25,9 +25,9 @@ candidates:
     image:
       src: tissue-lineup/duodenum.jpg
       alt:
-        en: "IHC micrograph: broad finger-like projections with goblet cells, over a row of crypts, and a strip of loose tissue at the top right."
-        fr: "Micrographie d’IHC : de larges projections en doigt avec des cellules caliciformes, au-dessus d’une rangée de cryptes, et une bande de tissu lâche en haut à droite."
-        de: "IHC-Aufnahme: breite fingerförmige Fortsätze mit Becherzellen über einer Reihe von Krypten, oben rechts ein Streifen lockeres Gewebe."
+        en: "IHC micrograph: broad finger-like projections with goblet cells at the bottom, a row of crypts above them, and a strip of loose tissue at the top right."
+        fr: "Micrographie d'IHC : en bas, de larges projections en doigt de gant avec des cellules caliciformes ; au-dessus, une rangée de cryptes, et une bande de tissu lâche en haut à droite."
+        de: "IHC-Aufnahme: unten breite fingerförmige Fortsätze mit Becherzellen, darüber eine Reihe von Krypten, oben rechts ein Streifen lockeres Gewebe."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/duodenum"
@@ -60,7 +60,7 @@ candidates:
       src: tissue-lineup/rectum.jpg
       alt:
         en: "IHC micrograph: straight, evenly spaced test-tube glands full of pale goblet cells, running down from a flat surface."
-        fr: "Micrographie d’IHC : des glandes droites en éprouvette, régulièrement espacées, pleines de cellules caliciformes pâles, qui descendent depuis une surface plane."
+        fr: "Micrographie d'IHC : des glandes droites en forme de tube à essai, régulièrement espacées, pleines de cellules caliciformes pâles, qui partent d'une surface plane."
         de: "IHC-Aufnahme: gerade, gleichmäßig verteilte reagenzglasförmige Drüsen voller blasser Becherzellen, die von einer flachen Oberfläche abgehen."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
       license: CC-BY-4.0
@@ -86,9 +86,9 @@ candidates:
     valid: true
     tier: 2
     note:
-      en: "Stomach (upper stomach): gastric pits lined by foveolar mucous cells over oxyntic glands; no goblet cells."
+      en: "Stomach (upper part): gastric pits lined by foveolar mucous cells over oxyntic glands; no goblet cells."
       fr: "Estomac (partie haute) : cryptes gastriques bordées de cellules mucipares fovéolaires, au-dessus des glandes oxyntiques ; pas de cellules caliciformes."
-      de: "Magen (oberer Magen): Foveolae, ausgekleidet von foveolären Schleimzellen, über oxyntischen Drüsen; keine Becherzellen."
+      de: "Magen (oberer Teil): Foveolae, ausgekleidet von foveolären Schleimzellen, über oxyntischen Drüsen; keine Becherzellen."
   - id: oesophagus
     image:
       src: tissue-lineup/oesophagus.jpg
@@ -129,7 +129,7 @@ candidates:
       alt:
         en: "IHC micrograph: large glands with folded, strongly stained epithelium and wide lumens, in a pale, streaming fibromuscular stroma."
         fr: "Micrographie d’IHC : de grandes glandes à épithélium plissé, fortement marqué, avec de larges lumières, dans un stroma fibromusculaire pâle et ondulant."
-        de: "IHC-Aufnahme: große Drüsen mit gefaltetem, stark gefärbtem Epithel und weiten Lumina in blassem, strömendem fibromuskulärem Stroma."
+        de: "IHC-Aufnahme: große Drüsen mit gefaltetem, stark gefärbtem Epithel und weiten Lumina in blassem fibromuskulärem Stroma mit wellig verlaufenden Fasern."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000111640-GAPDH/tissue/prostate"
@@ -168,9 +168,9 @@ candidates:
       modified: true
     valid: false
     note:
-      en: "Thyroid again: follicles, here with pale or retracted colloid, in a fibrous stroma."
-      fr: "Encore la thyroïde : des follicules, ici au colloïde pâle ou rétracté, dans un stroma fibreux."
-      de: "Wieder Schilddrüse: Follikel, hier mit blassem oder retrahiertem Kolloid, in fibrösem Stroma."
+      en: "Thyroid: follicles, here with pale or retracted colloid, in a fibrous stroma."
+      fr: "Thyroïde : follicules, ici au colloïde pâle ou rétracté, dans un stroma fibreux."
+      de: "Schilddrüse: Follikel, hier mit blassem oder retrahiertem Kolloid, in fibrösem Stroma."
   - id: bladder
     image:
       src: tissue-lineup/bladder.jpg
@@ -188,9 +188,9 @@ candidates:
       fr: "Vessie : urothélium (épithélium transitionnel) sur un chorion lâche."
       de: "Harnblase: Urothel (Übergangsepithel) über lockerer Lamina propria."
 reveal:
-  en: "Digestive tract cores: duodenum (villi over crypts), colon and rectum (goblet-cell-rich crypts, cut across and lengthwise), upper stomach (foveolae over oxyntic glands) and oesophagus (non-keratinised stratified squamous epithelium over muscularis mucosae), the least obvious because it lacks glandular mucosa. Decoys: endometrium (glands in a cellular stroma, the closest look-alike to intestinal crypts, but no goblet cells), prostate (infolded glands in fibromuscular stroma), thyroid (colloid follicles) and urinary bladder (urothelium). One antibody (GAPDH, a broadly expressed housekeeping enzyme) on every core, so the call rests on architecture, as with H&E. Images: Human Protein Atlas v26 tissue microarrays, CC BY 4.0, cropped and downscaled."
-  fr: "Carottes du tube digestif : duodénum (villosités au-dessus des cryptes), côlon et rectum (cryptes riches en cellules caliciformes, coupées en travers et dans la longueur), estomac haut (cryptes gastriques au-dessus des glandes oxyntiques) et œsophage (épithélium pavimenteux stratifié non kératinisé sur la musculaire muqueuse), le moins évident car il n’a pas de muqueuse glandulaire. Leurres : endomètre (glandes dans un stroma cellulaire, le plus proche des cryptes intestinales, mais sans cellules caliciformes), prostate (glandes plissées dans un stroma fibromusculaire), thyroïde (follicules de colloïde) et vessie (urothélium). Un seul anticorps (GAPDH, une enzyme de ménage largement exprimée) sur chaque carotte, donc la décision repose sur l’architecture, comme en HE. Images : Human Protein Atlas v26, puces tissulaires, CC BY 4.0, recadrées et réduites."
-  de: "Stanzen aus dem Verdauungstrakt: Duodenum (Zotten über Krypten), Kolon und Rektum (becherzellreiche Krypten, quer und längs geschnitten), oberer Magen (Foveolae über oxyntischen Drüsen) und Ösophagus (unverhorntes mehrschichtiges Plattenepithel über der Muscularis mucosae), der am wenigsten offensichtliche, weil ihm die Drüsenschleimhaut fehlt. Distraktoren: Endometrium (Drüsen in zellreichem Stroma, den Darmkrypten am ähnlichsten, aber ohne Becherzellen), Prostata (eingefaltete Drüsen in fibromuskulärem Stroma), Schilddrüse (Kolloidfollikel) und Harnblase (Urothel). Ein einziger Antikörper (GAPDH, ein breit exprimiertes Housekeeping-Enzym) auf jeder Stanze, die Entscheidung beruht also auf der Architektur, wie bei der HE-Färbung. Bilder: Human Protein Atlas v26, Tissue-Microarrays, CC BY 4.0, zugeschnitten und verkleinert."
+  en: "All cores carry the same GAPDH stain, so the call rests on architecture, as with H&E. Most of the digestive tract has a glandular mucosa: pits and glands in the stomach, villi over crypts in the duodenum, and goblet-cell-rich crypts without villi in the colon and rectum. The oesophagus is the exception, with a stratified squamous epithelium instead. The closest look-alike is the endometrium: its glands resemble intestinal crypts, but have no goblet cells and sit in a densely cellular stroma. Images: Human Protein Atlas v26 tissue microarrays, CC BY 4.0, cropped and downscaled."
+  fr: "Toutes les carottes portent le même marquage GAPDH : c'est donc l'architecture qui permet de trancher, comme avec une coloration HE. Presque tout le tube digestif a une muqueuse glandulaire : cryptes et glandes gastriques dans l'estomac, villosités au-dessus de cryptes dans le duodénum, cryptes riches en cellules caliciformes et sans villosités dans le côlon et le rectum. L'œsophage fait exception, avec un épithélium pavimenteux stratifié. Le tissu le plus trompeur est l'endomètre : ses glandes ressemblent à des cryptes intestinales, mais elles n'ont pas de cellules caliciformes et se trouvent dans un stroma très cellulaire. Images : Human Protein Atlas v26, puces tissulaires, CC BY 4.0, recadrées et réduites."
+  de: "Alle Stanzen tragen dieselbe GAPDH-Färbung, also entscheidet die Architektur, wie bei der HE-Färbung. Fast der ganze Verdauungstrakt hat eine Drüsenschleimhaut: Foveolae und Drüsen im Magen, Zotten über Krypten im Duodenum, becherzellreiche Krypten ohne Zotten in Kolon und Rektum. Die Ausnahme ist der Ösophagus mit seinem mehrschichtigen Plattenepithel. Am leichtesten zu verwechseln ist das Endometrium: Seine Drüsen ähneln Darmkrypten, haben aber keine Becherzellen und liegen in sehr zellreichem Stroma. Bilder: Human Protein Atlas v26, Tissue-Microarrays, CC BY 4.0, zugeschnitten und verkleinert."
 sources:
   - kind: website
     label: "Human Protein Atlas, licence and citation guidelines (CC BY 4.0; image credit: Human Protein Atlas)"

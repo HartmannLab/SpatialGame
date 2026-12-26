@@ -23,7 +23,7 @@ candidates:
     tier: 1
     note:
       en: "Patients are usually told what their tissue could be used for, and are free to say no. Researchers then generally get the sample under a code number, not the patient's name (pseudonymisation)."
-      fr: "Les patients apprennent en général à quoi leur tissu pourrait servir, et ils sont libres de refuser. Les scientifiques reçoivent ensuite le plus souvent l’échantillon sous un numéro de code, sans le nom du patient (pseudonymisation)."
+      fr: "On explique en général aux patients à quoi leur tissu pourrait servir, et ils sont libres de refuser. Les scientifiques reçoivent ensuite le plus souvent l’échantillon sous un numéro de code, sans le nom du patient (pseudonymisation)."
       de: "Patientinnen und Patienten erfahren in der Regel, wofür ihr Gewebe verwendet werden könnte, und dürfen frei Nein sagen. Forschende bekommen die Probe dann meist unter einer Code-Nummer, ohne den Namen (Pseudonymisierung)."
   - id: biopsy
     label:
@@ -39,14 +39,14 @@ candidates:
   - id: slicing
     label:
       en: "Cutting it into very thin slices (microtome sectioning)"
-      fr: "Le couper en sections très fines (coupe au microtome)"
+      fr: "En faire des coupes très fines (microtomie)"
       de: "Sehr dünne Schnitte davon anfertigen (Mikrotomie)"
     valid: true
     tier: 1
     note:
-      en: "A slicing machine with a razor-sharp blade shaves the wax block into slices a few thousandths of a millimetre thick (about 5 µm), which are laid flat on glass slides."
-      fr: "Une machine à trancher munie d’une lame très affûtée débite le bloc de cire en sections de quelques millièmes de millimètre (environ 5 µm), posées à plat sur des lames de verre."
-      de: "Eine Schneidemaschine mit rasiermesserscharfer Klinge schneidet vom Wachsblock Schnitte von wenigen tausendstel Millimetern (etwa 5 µm) ab, die flach auf Objektträger gelegt werden."
+      en: "A machine with a razor-sharp blade shaves the wax block into slices a few thousandths of a millimetre thick (about 5 µm). They are laid flat on glass slides."
+      fr: "Un appareil au couteau très affûté taille dans le bloc de cire des coupes épaisses de quelques millièmes de millimètre (environ 5 µm). On les pose ensuite à plat sur des lames de verre."
+      de: "Eine Maschine mit rasiermesserscharfer Klinge hobelt vom Wachsblock Schnitte ab, die nur wenige tausendstel Millimeter dick sind (etwa 5 µm). Sie werden flach auf Objektträger gelegt."
   - id: fixation
     label:
       en: "Soaking it in a preservative so it doesn't decay (fixation)"
@@ -83,7 +83,7 @@ candidates:
   - id: splicing
     label:
       en: "Snipping unneeded pieces out of its RNA (RNA splicing)"
-      fr: "Couper les morceaux inutiles de son ARN (épissage de l’ARN)"
+      fr: "Retirer les morceaux inutiles de son ARN (épissage de l’ARN)"
       de: "Unnötige Stücke aus seiner RNA herausschneiden (RNA-Spleißen)"
     valid: false
     note:
@@ -97,9 +97,9 @@ candidates:
       de: "Seine Sequenzierergebnisse nach Barcode sortieren (Demultiplexing)"
     valid: false
     note:
-      en: "That's done much later, by a computer. Labs often read many samples together in one sequencing run, each with its own DNA barcode; a program then sorts the mixed results back by sample."
-      fr: "Ça se fait bien plus tard, par ordinateur. Les labos lisent souvent beaucoup d’échantillons ensemble en un seul passage de séquençage, chacun avec son propre code-barres d’ADN ; un programme trie ensuite les résultats mélangés par échantillon."
-      de: "Das passiert viel später, am Computer. Labore lesen oft viele Proben gemeinsam in einem Sequenzierlauf, jede mit ihrem eigenen DNA-Barcode; ein Programm sortiert die gemischten Ergebnisse danach wieder nach Proben."
+      en: "That's done much later, by a computer. Labs often read many samples together in one sequencing run, each with its own DNA barcode. A program then sorts the mixed results back by sample."
+      fr: "Ça se fait bien plus tard, par ordinateur. Les labos séquencent souvent beaucoup d’échantillons ensemble, chacun avec son propre code-barres d’ADN. Un programme trie ensuite les résultats mélangés et les rattache au bon échantillon."
+      de: "Das passiert viel später, am Computer. Labore sequenzieren oft viele Proben gemeinsam, jede mit ihrem eigenen DNA-Barcode. Ein Programm ordnet die gemischten Ergebnisse danach wieder den einzelnen Proben zu."
   - id: dissociation
     label:
       en: "Breaking it up into separate cells (tissue dissociation)"
@@ -107,9 +107,9 @@ candidates:
       de: "Es in einzelne Zellen zerlegen (Gewebedissoziation)"
     valid: false
     note:
-      en: "That's the route for single-cell studies, and it scrambles where every cell sat. For a map, the tissue stays whole and is cut into slices."
-      fr: "Ça, c’est la voie des études single-cell, et ça brouille la position de chaque cellule. Pour une carte, le tissu reste entier et on le découpe en sections."
-      de: "Das ist der Weg für Single-Cell-Studien, und dabei geht verloren, wo jede Zelle saß. Für eine räumliche Kartierung bleibt das Gewebe ganz, und man fertigt Schnitte davon an."
+      en: "That's done to study cells one by one (single-cell studies), but then nobody can tell where each cell sat. For a map, the tissue stays whole and is cut into slices."
+      fr: "C’est ce qu’on fait pour étudier les cellules une par une (études en cellule unique), mais on ne sait plus ensuite où se trouvait chacune. Pour une carte, le tissu reste entier et on en fait des coupes."
+      de: "Das macht man, um Zellen einzeln zu untersuchen (Single-Cell-Studien), aber dabei geht verloren, wo jede Zelle saß. Für eine räumliche Kartierung bleibt das Gewebe ganz, und man fertigt Schnitte davon an."
   - id: fermentation
     label:
       en: "Letting microbes work on it, as in yoghurt (fermentation)"

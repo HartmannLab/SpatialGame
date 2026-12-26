@@ -35,7 +35,7 @@ candidates:
       fr: "Le squelette de T. rex le plus complet jamais trouvé mesure environ 12 m, du museau au bout de la queue."
       de: "Das vollständigste T.-rex-Skelett, das je gefunden wurde, ist etwa 12 m lang, von der Schnauze bis zur Schwanzspitze."
   - id: killer-whale
-    label: { en: "An adult killer whale (length)", fr: "Un orque adulte (longueur)", de: "Ein erwachsener Orca (Länge)" }
+    label: { en: "An adult killer whale (length)", fr: "Une orque adulte (longueur)", de: "Ein erwachsener Orca (Länge)" }
     valid: true
     tier: 2
     note:

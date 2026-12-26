@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { facing, groundAt } from "../src/art/planet";
 import { PALETTE, TEXT_SPRITES } from "../src/art/sprites";
 import { dailyPick, dateKey, recordDailyRun } from "../src/game/daily";
 import { arrange, composeSession, type Interaction, type Traits } from "../src/game/variety";
@@ -159,6 +160,22 @@ describe("daily selection", () => {
   });
   it("formats local dates", () => {
     expect(dateKey(new Date(2026, 0, 5))).toBe("2026-01-05");
+  });
+});
+
+describe("the turning Earth", () => {
+  it("knows land from sea", () => {
+    const at = (lat: number, lon: number) => groundAt(lat, lon + 180);
+    expect(at(49, 8.6)).toBe("l"); // Heidelberg
+    expect(at(23, 10)).toBe("d"); // Sahara
+    expect(at(30, -45)).toBe("o"); // Atlantic
+    expect(at(-85, 0)).toBe("i"); // Antarctica
+    expect(at(23, 10 + 720)).toBe("d");
+    expect(at(23, 10 - 720)).toBe("d");
+  });
+  it("turns eastwards, so the continents pass from left to right", () => {
+    expect(facing(195, 0, 45)).toBe(195);
+    expect(facing(195, 45 / 4, 45)).toBe(105);
   });
 });
 

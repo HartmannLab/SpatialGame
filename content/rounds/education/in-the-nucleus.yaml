@@ -84,22 +84,22 @@ candidates:
       de: "Proteine in Bläschen verpacken, um sie aus der Zelle zu schicken (Sekretion)"
     valid: false
     note:
-      en: "That's the Golgi apparatus, the cell's post office, out in the cytoplasm."
-      fr: "Ça, c’est l’appareil de Golgi, la poste de la cellule, dehors dans le cytoplasme."
+      en: "That's the job of the Golgi apparatus, the cell's post office, out in the cytoplasm."
+      fr: "Ça, c’est le travail de l’appareil de Golgi, la poste de la cellule. Il se trouve hors du noyau, dans le cytoplasme."
       de: "Das macht der Golgi-Apparat, die Poststelle der Zelle, draußen im Zytoplasma."
   - id: most-proteins
     label: { en: "Building most of the cell's proteins (translation)", fr: "Fabriquer la plupart des protéines de la cellule (traduction)", de: "Die meisten Proteine der Zelle bauen (Translation)" }
     valid: false
     note:
-      en: "Ribosomes build proteins outside the nucleus, in the cytoplasm. That's why RNA copies have to leave the nucleus first, and proteins needed inside are carried back in."
-      fr: "Les ribosomes fabriquent les protéines hors du noyau, dans le cytoplasme. C’est pourquoi les copies en ARN doivent d’abord sortir du noyau, et les protéines utiles à l’intérieur doivent ensuite y être ramenées."
-      de: "Ribosomen bauen Proteine außerhalb des Zellkerns, im Zytoplasma. Deshalb müssen die RNA-Kopien zuerst den Zellkern verlassen, und Proteine, die drinnen gebraucht werden, werden wieder hineingebracht."
+      en: "Ribosomes build proteins outside the nucleus, in the cytoplasm. That's why RNA copies have to leave the nucleus first. Proteins needed inside are then carried in."
+      fr: "Les ribosomes fabriquent les protéines hors du noyau, dans le cytoplasme. C’est pourquoi les copies en ARN doivent d’abord sortir du noyau. Les protéines utiles à l’intérieur y sont ensuite transportées."
+      de: "Ribosomen bauen Proteine außerhalb des Zellkerns, im Zytoplasma. Deshalb müssen die RNA-Kopien zuerst den Zellkern verlassen. Proteine, die drinnen gebraucht werden, werden danach hineingebracht."
 reveal:
   - speaker: lumma
     text:
-      en: "The nucleus keeps the DNA, copies it, fixes it and sends out RNA copies of genes. But the proteins are built outside, so many of them have to be shipped back in. I love knowing who works where!"
-      fr: "Le noyau garde l’ADN, le copie, le répare et fait sortir des copies des gènes en ARN. Mais les protéines sont fabriquées dehors, donc beaucoup doivent y être renvoyées. J’adore savoir qui travaille où !"
-      de: "Der Zellkern bewahrt die DNA auf, kopiert sie, repariert sie und schickt RNA-Kopien von Genen hinaus. Aber die Proteine werden draußen gebaut, also müssen viele zurück hineingeschickt werden. Ich liebe es zu wissen, wer wo arbeitet!"
+      en: "The nucleus keeps the DNA, copies it, fixes it and sends out RNA copies of genes. But proteins are built outside, so the ones that work in the nucleus have to be shipped in. I love knowing who works where!"
+      fr: "Le noyau garde l’ADN, le copie, le répare et fait sortir des copies des gènes en ARN. Mais les protéines sont fabriquées dehors : celles qui travaillent dans le noyau doivent donc y être livrées. J’adore savoir qui travaille où !"
+      de: "Der Zellkern bewahrt die DNA auf, kopiert sie, repariert sie und schickt RNA-Kopien von Genen hinaus. Aber die Proteine werden draußen gebaut. Wer im Zellkern arbeitet, muss also erst hineingeliefert werden. Ich will immer genau wissen, wer wo arbeitet!"
   - speaker: noly
     text:
       en: "And pathologists check the size and shape of nuclei to spot sick cells, such as cancer cells. A good look at the control room tells you a lot!"

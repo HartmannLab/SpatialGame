@@ -91,13 +91,13 @@ reveal:
   - speaker: noly
     text:
       en: "What a team! Alarm signals call white blood cells out of the vessels, and the germ-eaters (phagocytes) clean up the splinter site."
-      fr: "Quelle équipe ! Les signaux d'alarme font sortir les globules blancs des vaisseaux, et les mangeurs de microbes (phagocytes) nettoient le coin de l'écharde."
+      fr: "Quelle équipe ! Les signaux d'alarme font sortir les globules blancs des vaisseaux, et les mangeurs de microbes (phagocytes) nettoient tout autour de l'écharde."
       de: "Was für ein Team! Alarmsignale rufen weiße Blutkörperchen aus den Gefäßen, und die Fresszellen (Phagozyten) räumen rund um den Splitter auf."
   - speaker: lumma
     text:
-      en: "Where each defender sits matters, and spatial omics can map them. Vaccines train this same team before a germ ever shows up!"
-      fr: "L'endroit où se trouve chaque défenseur compte, et l'omique spatiale peut les cartographier. Les vaccins entraînent cette même équipe avant même qu'un microbe se montre !"
-      de: "Wo jeder Verteidiger sitzt, ist wichtig, und „Spatial Omics“ (räumliche Omik) kann sie kartieren. Impfungen trainieren genau dieses Team, bevor sich überhaupt ein Keim zeigt!"
+      en: "It matters where each defender sits, and spatial omics can put them all on a map. Vaccines train this same team before a germ ever shows up!"
+      fr: "L'endroit où se trouve chaque défenseur compte, et l'omique spatiale peut tous les placer sur une carte. Les vaccins entraînent cette même équipe avant même qu'un microbe se montre !"
+      de: "Es kommt darauf an, wo jeder Verteidiger sitzt, und genau das kann „Spatial Omics“ (räumliche Omik) kartieren. Impfungen trainieren genau dieses Team, bevor sich überhaupt ein Keim zeigt!"
 sources:
   - kind: textbook
     label: "OpenStax Anatomy and Physiology 2e, section 21.2: Barrier defenses and the innate immune response (heat, redness, pain and swelling; phagocytes; chemokines attract cells from longer distances; complement membrane attack complex kills certain pathogens)"

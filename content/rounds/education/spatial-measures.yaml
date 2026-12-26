@@ -15,7 +15,7 @@ candidates:
     tier: 1
     note:
       en: "The classic readout: which genes are switched on (gene expression), and exactly where in the tissue."
-      fr: "La mesure classique : quels gènes sont allumés (expression génique), et où exactement dans le tissu."
+      fr: "La mesure classique : quels gènes sont actifs (expression génique), et où exactement dans le tissu."
       de: "Der Klassiker: welche Gene angeschaltet sind (Genexpression), und wo genau im Gewebe."
   - id: proteins
     label: { en: "Proteins", fr: "Protéines", de: "Proteine" }
@@ -38,9 +38,9 @@ candidates:
     valid: true
     tier: 2
     note:
-      en: "Mass spectrometry imaging (for example MALDI) maps hundreds of small molecules, such as sugars and fats, across a slice. The brain has a very distinctive fat map!"
-      fr: "L’imagerie par spectrométrie de masse (par exemple MALDI) cartographie des centaines de petites molécules, comme des sucres et des graisses, sur toute une coupe. Le cerveau a une carte des graisses très particulière !"
-      de: "Bildgebende Massenspektrometrie (zum Beispiel MALDI) kartiert Hunderte kleiner Moleküle wie Zucker und Fette über einen ganzen Schnitt. Im Gehirn ergibt das ein ganz besonderes Fettmuster!"
+      en: "Mass spectrometry imaging (for example MALDI) maps hundreds of small molecules, such as sugars and fats, across a slice."
+      fr: "L’imagerie par spectrométrie de masse (par exemple MALDI) cartographie des centaines de petites molécules, comme des sucres et des graisses, sur toute une coupe."
+      de: "Bildgebende Massenspektrometrie (zum Beispiel MALDI) kartiert Hunderte kleiner Moleküle wie Zucker und Fette über einen ganzen Schnitt."
   - id: open-chromatin
     label: { en: "Which DNA is unpacked, ready to be read (open chromatin)", fr: "Quel ADN est déplié, prêt à être lu (chromatine ouverte)", de: "Welche DNA ausgepackt und lesebereit ist (offenes Chromatin)" }
     valid: true
@@ -54,9 +54,9 @@ candidates:
     valid: true
     tier: 3
     note:
-      en: "Spatial DNA methods show where tumour cells carrying different mutations or extra DNA copies grow."
-      fr: "Des méthodes spatiales qui lisent l’ADN montrent où poussent les cellules tumorales porteuses de différentes mutations ou de copies d’ADN en trop."
-      de: "Räumliche DNA-Methoden zeigen, wo Tumorzellen mit unterschiedlichen Mutationen oder zusätzlichen DNA-Kopien wachsen."
+      en: "Some methods read DNA position by position across the slice. In a tumour, they show where cells with different mutations, or with extra copies of DNA, sit."
+      fr: "Certaines méthodes lisent l’ADN position par position sur la coupe. Dans une tumeur, elles montrent où se trouvent les cellules qui portent telle ou telle mutation, ou des copies d’ADN en trop."
+      de: "Manche Methoden lesen die DNA im Schnitt Position für Position. In einem Tumor zeigen sie, wo Zellen mit verschiedenen Mutationen oder zusätzlichen DNA-Kopien sitzen."
   - id: star-sign
     label: { en: "Its star sign", fr: "Son signe astrologique", de: "Sein Sternzeichen" }
     valid: false
@@ -88,13 +88,13 @@ candidates:
 reveal:
   - speaker: noly
     text:
-      en: "A tissue slice is a treasure map! Researchers used maps like these to see where the COVID-19 virus was hiding in lungs."
-      fr: "Une coupe de tissu, c’est une carte au trésor ! Des scientifiques ont utilisé des cartes comme celles-ci pour voir où se cachait le virus de la COVID-19 dans les poumons."
-      de: "Ein Gewebeschnitt ist eine Schatzkarte! Mit solchen Kartierungen haben Forschende gesehen, wo sich das COVID-19-Virus in der Lunge versteckte."
+      en: "A tissue slice is a treasure map! With spatial maps, researchers have seen where the COVID-19 virus was hiding in lungs."
+      fr: "Une coupe de tissu, c’est une carte au trésor ! Grâce à des cartes spatiales, des scientifiques ont vu où se cachait le virus de la COVID-19 dans les poumons."
+      de: "Ein Gewebeschnitt ist eine Schatzkarte! Mit räumlicher Kartierung haben Forschende gesehen, wo sich das COVID-19-Virus in der Lunge versteckte."
   - speaker: lumma
     text:
       en: "Spatial omics reads RNA, proteins, fats, sugars and even DNA changes, without losing track of where each one sits."
-      fr: "L’omique spatiale lit l’ARN, les protéines, les graisses, les sucres et même les changements de l’ADN, sans perdre de vue où se trouve chacun."
+      fr: "L’omique spatiale lit l’ARN, les protéines, les graisses, les sucres et même les changements de l’ADN, sans perdre de vue où se trouve chaque molécule."
       de: "Räumliche Omik liest RNA, Proteine, Fette, Zucker und sogar DNA-Veränderungen, ohne aus den Augen zu verlieren, wo alles sitzt."
 sources:
   - kind: literature

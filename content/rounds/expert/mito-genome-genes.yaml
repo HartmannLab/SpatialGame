@@ -23,7 +23,7 @@ answers:
     note:
       en: "Complex IV core subunit, and the classic DNA barcode for telling animal species apart."
       fr: "Sous-unité centrale du complexe IV, et le code-barres ADN classique pour distinguer les espèces animales."
-      de: "Kernuntereinheit von Komplex IV und der klassische DNA-Barcode zur Unterscheidung von Tierarten."
+      de: "Zentrale Untereinheit von Komplex IV und der klassische DNA-Barcode zur Unterscheidung von Tierarten."
     names: { fr: ["MT-CO1", "cytochrome c oxydase I", "sous-unité 1 de la cytochrome c oxydase"], de: ["MT-CO1", "Cytochrom-c-Oxidase I", "Cytochrom-c-Oxidase-Untereinheit 1"] }
   - canonical: "MT-CO2"
     aliases: ["COX2", "COII", "COXII", "CO2", "cytochrome c oxidase II", "cytochrome c oxidase subunit 2"]
@@ -86,17 +86,17 @@ answers:
     aliases: ["12S rRNA", "12S", "RNR1", "12S ribosomal RNA", "MOTS-c"]
     tier: 2
     note:
-      en: "12S rRNA. It also hides the short ORF for the micropeptide MOTS-c."
-      fr: "L'ARNr 12S. Il cache aussi le court ORF du micropeptide MOTS-c."
-      de: "12S-rRNA. Im Gen steckt außerdem der kurze ORF des Mikropeptids MOTS-c."
+      en: "12S rRNA. The gene also contains the short ORF for the micropeptide MOTS-c."
+      fr: "L'ARNr 12S. Le gène contient aussi le court ORF du micropeptide MOTS-c."
+      de: "12S-rRNA. Das Gen enthält außerdem den kurzen ORF des Mikropeptids MOTS-c."
     names: { fr: ["MT-RNR1", "ARNr 12S", "ARN ribosomique 12S"] }
   - canonical: "MT-RNR2"
     aliases: ["16S rRNA", "16S", "RNR2", "16S ribosomal RNA", "humanin"]
     tier: 2
     note:
-      en: "16S rRNA. It also hides the short ORF for the micropeptide humanin."
-      fr: "L'ARNr 16S. Il cache aussi le court ORF du micropeptide humanine."
-      de: "16S-rRNA. Im Gen steckt außerdem der kurze ORF des Mikropeptids Humanin."
+      en: "16S rRNA. The gene also contains the short ORF for the micropeptide humanin."
+      fr: "L'ARNr 16S. Le gène contient aussi le court ORF du micropeptide humanine."
+      de: "16S-rRNA. Das Gen enthält außerdem den kurzen ORF des Mikropeptids Humanin."
     names: { fr: ["MT-RNR2", "ARNr 16S", "ARN ribosomique 16S"] }
   # --- 22 tRNA genes ---
   - canonical: "MT-TF"
@@ -287,20 +287,20 @@ wrong:
   - text: "POLG"
     aliases: ["POLG1", "polymerase gamma"]
     note:
-      en: "The mtDNA polymerase is nuclear-encoded. The mitochondrion outsources its own copying!"
-      fr: "La polymérase de l'ADNmt est codée par le génome nucléaire. La mitochondrie sous-traite sa propre copie !"
-      de: "Die mtDNA-Polymerase ist im Zellkern codiert. Das Mitochondrium lagert sein eigenes Kopieren aus!"
+      en: "The mtDNA polymerase is nuclear-encoded: mitochondria import the enzyme that copies their genome."
+      fr: "La polymérase de l'ADNmt est codée par le génome nucléaire : les mitochondries importent l'enzyme qui copie leur génome."
+      de: "Die mtDNA-Polymerase ist im Zellkern codiert: Mitochondrien importieren das Enzym, das ihr Genom kopiert."
     names: { fr: ["ADN polymérase gamma"], de: ["DNA-Polymerase gamma"] }
   - text: "D-loop"
     aliases: ["MT-DLOOP", "control region"]
     note:
-      en: "The control region holds the replication origin and promoters, but no gene."
-      fr: "La région de contrôle contient l'origine de réplication et des promoteurs, mais aucun gène."
-      de: "Die Kontrollregion enthält den Replikationsursprung und Promotoren, aber kein Gen."
+      en: "The control region holds the origin of heavy-strand replication and the promoters, but no gene."
+      fr: "La région de contrôle contient l'origine de réplication du brin lourd et les promoteurs, mais aucun gène."
+      de: "Die Kontrollregion enthält den Replikationsursprung des schweren Strangs und die Promotoren, aber kein Gen."
     names: { fr: ["boucle D", "région de contrôle"], de: ["Kontrollregion", "D-Schleife"] }
 reveal:
   en: "The human mitochondrial genome (16,569 bp) encodes 13 proteins, 2 rRNAs and 22 tRNAs. In single-cell and spatial QC, a high fraction of MT- reads often flags stressed or damaged cells, but some tissues, such as heart and kidney, are naturally mitochondria-rich."
-  fr: "Le génome mitochondrial humain (16 569 pb) code 13 protéines, 2 ARNr et 22 ARNt. En contrôle qualité single-cell et spatial, une forte proportion de reads MT- signale souvent des cellules stressées ou endommagées, mais certains tissus, comme le cœur et le rein, sont naturellement riches en mitochondries."
+  fr: "Le génome mitochondrial humain (16 569 pb) code pour 13 protéines, 2 ARNr et 22 ARNt. En contrôle qualité, sur des données en cellule unique ou spatiales, une forte proportion de reads MT- signale souvent des cellules stressées ou endommagées. Mais certains tissus, comme le cœur et le rein, sont naturellement riches en mitochondries."
   de: "Das menschliche Mitochondriengenom (16.569 bp) codiert 13 Proteine, 2 rRNAs und 22 tRNAs. In der Single-Cell- und Spatial-QC weist ein hoher Anteil an MT-Reads oft auf gestresste oder geschädigte Zellen hin, doch manche Gewebe wie Herz und Niere sind von Natur aus reich an Mitochondrien."
 sources:
   - kind: database

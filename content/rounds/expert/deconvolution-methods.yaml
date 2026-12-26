@@ -39,8 +39,8 @@ candidates:
     valid: true
     tier: 2
     note:
-      en: "Conditional autoregressive deconvolution: borrows information from neighbouring spots, and can impute a refined map (Ma & Zhou 2022)."
-      fr: "Déconvolution autorégressive conditionnelle : emprunte de l'information aux spots voisins et peut imputer une carte plus fine (Ma & Zhou 2022)."
+      en: "Conditional autoregressive deconvolution: uses information from neighbouring spots, and can impute the cell-type composition at a finer resolution (Ma & Zhou 2022)."
+      fr: "Déconvolution autorégressive conditionnelle : utilise l'information des spots voisins et peut imputer la composition en types cellulaires à une résolution plus fine (Ma & Zhou 2022)."
       de: "Bedingt autoregressive Dekonvolution: nutzt Information benachbarter Spots und kann die Zelltyp-Zusammensetzung in höherer Auflösung imputieren (Ma & Zhou 2022)."
   - id: stereoscope
     label: { en: "stereoscope", fr: "stereoscope", de: "stereoscope" }
@@ -48,7 +48,7 @@ candidates:
     tier: 3
     note:
       en: "Probabilistic negative-binomial model fitted on single-cell data, one of the first spot deconvolution tools (Andersson et al. 2020)."
-      fr: "Modèle probabiliste binomial négatif ajusté sur des données single-cell, l'un des premiers outils de déconvolution de spots (Andersson et al. 2020)."
+      fr: "Modèle probabiliste binomial négatif ajusté sur des données en cellule unique, l'un des premiers outils de déconvolution de spots (Andersson et al. 2020)."
       de: "Probabilistisches negativ-binomiales Modell, an Single-Cell-Daten angepasst, eines der ersten Tools zur Spot-Dekonvolution (Andersson et al. 2020)."
   - id: destvi
     label: { en: "DestVI", fr: "DestVI", de: "DestVI" }
@@ -62,16 +62,16 @@ candidates:
     label: { en: "SPARK-X", fr: "SPARK-X", de: "SPARK-X" }
     valid: false
     note:
-      en: "A non-parametric test for spatially variable genes. It finds patterned genes, not cell-type mixtures."
-      fr: "Un test non paramétrique de gènes spatialement variables. Il trouve des gènes à motif spatial, pas des mélanges de types cellulaires."
-      de: "Ein nichtparametrischer Test auf räumlich variable Gene. Er findet räumlich gemusterte Gene, keine Zelltyp-Mischungen."
+      en: "A non-parametric test for spatially variable genes. It finds genes with a spatial pattern, not cell-type mixtures."
+      fr: "Un test non paramétrique pour détecter les gènes spatialement variables. Il trouve des gènes à motif spatial, pas des mélanges de types cellulaires."
+      de: "Ein nichtparametrischer Test auf räumlich variable Gene. Er findet Gene mit einem räumlichen Muster, keine Zelltyp-Mischungen."
   - id: cellphonedb
     label: { en: "CellPhoneDB", fr: "CellPhoneDB", de: "CellPhoneDB" }
     valid: false
     note:
-      en: "A curated ligand–receptor database and method for cell–cell communication."
-      fr: "Une base de données curée de paires ligand–récepteur et une méthode d'analyse de la communication cellule–cellule."
-      de: "Eine kuratierte Ligand-Rezeptor-Datenbank und Methode für Zell-Zell-Kommunikation."
+      en: "A curated ligand–receptor database and method for cell–cell communication. It infers interactions between cell types, not the mixture in a spot."
+      fr: "Une base de données de paires ligand–récepteur, vérifiées manuellement, et une méthode d'analyse de la communication intercellulaire. Elle infère des interactions entre types cellulaires, pas le mélange d'un spot."
+      de: "Eine kuratierte Ligand-Rezeptor-Datenbank und Methode für Zell-Zell-Kommunikation. Sie leitet Interaktionen zwischen Zelltypen ab, nicht die Mischung in einem Spot."
   - id: stagate
     label: { en: "STAGATE", fr: "STAGATE", de: "STAGATE" }
     valid: false
@@ -88,7 +88,7 @@ candidates:
       de: "Bayes'sche Zellsegmentierung für bildbasierte Spatial Transcriptomics: Sie ordnet Moleküle Zellen zu, entmischt aber keine Spots."
 reveal:
   en: "A 55 µm Visium spot captures RNA from several cells at once. Deconvolution estimates the cell-type mixture of each spot, usually from a single-cell reference. The other tools are staples of spatial analysis too, but for spatial domains, spatially variable genes, cell–cell communication or segmentation."
-  fr: "Un spot Visium de 55 µm capte l'ARN de plusieurs cellules à la fois. La déconvolution estime la composition en types cellulaires de chaque spot, en général à partir d'une référence single-cell. Les autres outils sont aussi des classiques de l'analyse spatiale, mais pour les domaines spatiaux, les gènes spatialement variables, la communication cellule–cellule ou la segmentation."
+  fr: "Un spot Visium de 55 µm capte l'ARN de plusieurs cellules à la fois. La déconvolution estime la composition en types cellulaires de chaque spot, en général à partir d'une référence en cellule unique. Les autres outils sont aussi des classiques de l'analyse spatiale, mais pour les domaines spatiaux, les gènes spatialement variables, la communication intercellulaire ou la segmentation."
   de: "Ein 55-µm-Visium-Spot erfasst RNA aus mehreren Zellen zugleich. Die Dekonvolution schätzt die Zelltyp-Zusammensetzung jedes Spots, meist anhand einer Single-Cell-Referenz. Die übrigen Tools sind ebenfalls Standards der räumlichen Analyse, aber für räumliche Domänen, räumlich variable Gene, Zell-Zell-Kommunikation oder Segmentierung."
 sources:
   - kind: literature

@@ -8,15 +8,15 @@ status: draft
 topics: [histology, cancer]
 context:
   en: "This real slice of large intestine shows healthy lining and a cancer side by side."
-  fr: "Cette vraie coupe de gros intestin montre côte à côte une paroi saine et un cancer."
-  de: "Dieser echte Schnitt durch den Dickdarm zeigt gesunde Schleimhaut und einen Krebs nebeneinander."
+  fr: "Cette vraie coupe de gros intestin montre côte à côte une muqueuse saine (la paroi intérieure) et un cancer."
+  de: "Dieser echte Schnitt durch den Dickdarm zeigt gesunde Schleimhaut und Krebs nebeneinander."
 prompt:
   en: "Tap the cancer."
   fr: "Sélectionne le cancer."
   de: "Tippe auf den Krebs."
 hint:
   en: "Healthy lining is tidy, with neat ring-shaped glands. Cancer looks crowded, darker and messy."
-  fr: "Une paroi saine est bien rangée, avec de jolies glandes en anneau. Le cancer paraît entassé, plus sombre et en désordre."
+  fr: "Une muqueuse saine est bien rangée, avec des glandes en anneau. Le cancer, lui, est plus sombre, plus serré et en désordre."
   de: "Gesunde Schleimhaut ist ordentlich, mit ringförmigen Drüsen. Krebs wirkt gedrängt, dunkler und unordentlich."
 image:
   src: spot-tumour/colorectal-adenocarcinoma-nephron.jpg
@@ -44,7 +44,7 @@ reveal:
   - speaker: lumma
     text:
       en: "Cancer cells crowd together with big, dark nuclei and build messy, branching glands instead of the neat round ones of the healthy lining."
-      fr: "Les cellules cancéreuses s’entassent, avec de gros noyaux sombres, et construisent des glandes ramifiées en désordre au lieu des jolies glandes rondes de la paroi saine."
+      fr: "Les cellules cancéreuses s’entassent, avec de gros noyaux sombres. Elles construisent des glandes ramifiées et en désordre, au lieu des glandes rondes et bien rangées de la muqueuse saine."
       de: "Krebszellen drängen sich mit großen, dunklen Zellkernen zusammen und bauen unordentliche, verzweigte Drüsen statt der ordentlichen runden Drüsen der gesunden Schleimhaut."
   - speaker: noly
     text:

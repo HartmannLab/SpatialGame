@@ -7,8 +7,8 @@ status: draft
 topics: [cancer, cell-biology, histology]
 prompt:
   en: "Which of these are signs that cells might be cancerous?"
-  fr: "Lesquels sont des signes que des cellules pourraient être cancéreuses ?"
-  de: "Was davon sind Zeichen dafür, dass Zellen Krebszellen sein könnten?"
+  fr: "Quels signes font penser que des cellules pourraient être cancéreuses ?"
+  de: "Was davon deutet darauf hin, dass Zellen Krebszellen sein könnten?"
 candidates:
   - id: divide-nonstop
     label: { en: "They keep dividing without stopping", fr: "Elles se divisent sans jamais s'arrêter", de: "Sie hören nie auf, sich zu teilen" }
@@ -16,8 +16,8 @@ candidates:
     tier: 1
     note:
       en: "Healthy cells divide only when they get the signal to, and stop when told. Cancer cells ignore those signals."
-      fr: "Les cellules saines ne se divisent que lorsqu'elles en reçoivent le signal, et s'arrêtent quand on le leur dit. Les cellules cancéreuses ignorent ces signaux."
-      de: "Gesunde Zellen teilen sich nur, wenn sie das Signal dazu bekommen, und hören auf, wenn man es ihnen sagt. Krebszellen ignorieren diese Signale."
+      fr: "Les cellules saines ne se divisent que lorsqu'elles en reçoivent le signal, et s'arrêtent quand un autre signal le demande. Les cellules cancéreuses ignorent ces signaux."
+      de: "Gesunde Zellen teilen sich nur, wenn sie das Signal dazu bekommen, und hören auf, wenn ein anderes Signal sie stoppt. Krebszellen ignorieren diese Signale."
   - id: invade
     label: { en: "They push into places they don't belong (invasion)", fr: "Elles s'incrustent là où elles n'ont rien à faire (invasion)", de: "Sie dringen ein, wo sie nicht hingehören (Invasion)" }
     valid: true
@@ -39,17 +39,17 @@ candidates:
     valid: true
     tier: 2
     note:
-      en: "Healthy cells of one kind look alike. In many cancers they come in all sizes and shapes, in a disorganised pattern."
-      fr: "Les cellules saines d'un même type se ressemblent. Dans beaucoup de cancers, elles ont toutes les tailles et toutes les formes, et sont rangées en désordre."
-      de: "Gesunde Zellen einer Sorte sehen gleich aus. Bei vielen Krebsarten gibt es sie in allen Größen und Formen, ungeordnet durcheinander."
+      en: "Healthy cells of one kind look alike. In many cancers, the cells come in all sizes and shapes and lie in a jumble."
+      fr: "Les cellules saines d'un même type se ressemblent. Dans beaucoup de cancers, les cellules ont des tailles et des formes très différentes, et sont disposées en désordre."
+      de: "Gesunde Zellen einer Sorte sehen gleich aus. Bei vielen Krebsarten haben die Zellen ganz verschiedene Größen und Formen und liegen kreuz und quer durcheinander."
   - id: new-vessels
     label: { en: "They make new blood vessels grow towards them (angiogenesis)", fr: "Elles font pousser de nouveaux vaisseaux sanguins vers elles (angiogenèse)", de: "Sie lassen neue Blutgefäße zu sich wachsen (Angiogenese)" }
     valid: true
     tier: 2
     note:
-      en: "Tumours send out chemical signals that make new blood vessels grow and feed them. Some cancer medicines block this."
-      fr: "Les tumeurs envoient des signaux chimiques qui font pousser de nouveaux vaisseaux sanguins pour les nourrir. Certains médicaments contre le cancer bloquent cela."
-      de: "Tumoren senden chemische Signale aus, die neue Blutgefäße wachsen lassen, und diese versorgen sie dann. Manche Krebsmedikamente blockieren das."
+      en: "Tumours send out chemical signals that make new blood vessels grow and feed them. Some cancer medicines block this growth."
+      fr: "Les tumeurs envoient des signaux chimiques qui font pousser de nouveaux vaisseaux sanguins pour les nourrir. Certains médicaments contre le cancer bloquent cette croissance."
+      de: "Tumoren senden chemische Signale aus, die neue Blutgefäße wachsen lassen. Diese versorgen dann den Tumor. Manche Krebsmedikamente blockieren dieses Wachstum."
   - id: hide-immune
     label: { en: "They hide from the immune system (immune evasion)", fr: "Elles se cachent du système immunitaire (échappement immunitaire)", de: "Sie verstecken sich vor dem Immunsystem (Immunevasion)" }
     valid: true
@@ -59,7 +59,7 @@ candidates:
       fr: "Normalement, le système immunitaire élimine les cellules défectueuses. Les cellules cancéreuses trouvent des astuces pour se cacher, et certains médicaments récents (l'immunothérapie) aident le système immunitaire à les repérer de nouveau."
       de: "Normalerweise beseitigt das Immunsystem fehlerhafte Zellen. Krebszellen finden Tricks, um sich zu verstecken, und einige neuere Medikamente (Immuntherapie) helfen dem Immunsystem, sie wieder zu erkennen."
   - id: crab-shape
-    label: { en: "Cells lined up in the shape of a crab", fr: "Des cellules alignées en forme de crabe", de: "Zellen, die sich als Krebs mit Scheren aufreihen" }
+    label: { en: "Cells lined up in the shape of a crab", fr: "Des cellules alignées en forme de crabe", de: "Zellen, aufgereiht zu einem Krebs mit Scheren" }
     valid: false
     note:
       en: "The word cancer means crab: a tumour with its spreading arms reminded Hippocrates of one, a 'karkinos' in Greek. But cells never line up as a crab!"
@@ -82,18 +82,18 @@ candidates:
   - id: stop-when-touching
     label:
       en: "They stop growing when they touch their neighbours (contact inhibition)"
-      fr: "Elles arrêtent de pousser quand elles touchent leurs voisines (inhibition de contact)"
+      fr: "Elles cessent de croître quand elles touchent leurs voisines (inhibition de contact)"
       de: "Sie hören auf zu wachsen, wenn sie ihre Nachbarn berühren (Kontakthemmung)"
     valid: false
     note:
-      en: "That's what healthy cells do. Cancer cells lose this good manner and keep piling up."
+      en: "That's what healthy cells do. Cancer cells lose these good manners and keep piling up."
       fr: "C'est ce que font les cellules saines. Les cellules cancéreuses perdent ces bonnes manières et continuent de s'entasser."
       de: "Das machen gesunde Zellen. Krebszellen verlieren diese guten Manieren und türmen sich immer weiter auf."
 reveal:
   - speaker: lumma
     text:
       en: "Pathologists spot many of these clues in tissue slices. Spatial omics adds a map of which genes are switched on (expressed) in each cell, right where it sits."
-      fr: "Les pathologistes repèrent beaucoup de ces indices dans des coupes de tissu. L'omique spatiale y ajoute une carte des gènes allumés (exprimés) dans chaque cellule, là où elle se trouve."
+      fr: "Les pathologistes repèrent beaucoup de ces indices dans des coupes de tissu. L'omique spatiale y ajoute une carte des gènes activés (exprimés) dans chaque cellule, là où elle se trouve."
       de: "In der Pathologie erkennt man viele dieser Hinweise in Gewebeschnitten. „Spatial Omics“ (räumliche Omik) kartiert zusätzlich, welche Gene in jeder Zelle eingeschaltet (exprimiert) sind, genau dort, wo sie sitzt."
   - speaker: noly
     text:

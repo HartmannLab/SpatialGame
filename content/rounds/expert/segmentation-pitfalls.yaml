@@ -7,7 +7,7 @@ status: draft
 topics: [quality-control, segmentation, imaging]
 prompt:
   en: "What often goes wrong when molecules are assigned to cells in imaging data?"
-  fr: "Qu'est-ce qui se passe souvent mal quand on attribue des molécules aux cellules dans des données d'imagerie ?"
+  fr: "Qu'est-ce qui pose souvent problème quand on attribue les molécules aux cellules dans des données d'imagerie ?"
   de: "Was geht oft schief, wenn Moleküle in Bilddaten Zellen zugeordnet werden?"
 candidates:
   - id: misassignment
@@ -23,8 +23,8 @@ candidates:
     valid: true
     tier: 1
     note:
-      en: "With only DAPI, masks are nuclei grown by a fixed distance, which misses cytoplasm in big cells and crosses into neighbours in dense tissue."
-      fr: "Avec le DAPI seul, les masques sont des noyaux agrandis d'une distance fixe, ce qui manque le cytoplasme des grandes cellules et empiète sur les voisines dans un tissu dense."
+      en: "With only DAPI, the masks are nuclei grown by a fixed distance. They miss cytoplasm in big cells and cross into neighbours in dense tissue."
+      fr: "Avec le DAPI seul, les masques sont des noyaux agrandis d'une distance fixe. Ils n'englobent pas tout le cytoplasme des grandes cellules et empiètent sur les voisines dans un tissu dense."
       de: "Mit DAPI allein sind die Masken um einen festen Abstand vergrößerte Kerne: Bei großen Zellen wird so Zytoplasma verfehlt, in dichtem Gewebe ragen die Masken in Nachbarzellen."
   - id: under-segmentation
     label: { en: "Touching cells merged into one (under-segmentation)", fr: "Cellules accolées fusionnées en une seule (sous-segmentation)", de: "Sich berührende Zellen verschmolzen (Untersegmentierung)" }
@@ -48,7 +48,7 @@ candidates:
     tier: 3
     note:
       en: "Compact masks miss axons, dendrites and glial processes, so their transcripts end up unassigned or in other cells."
-      fr: "Des masques compacts manquent les axones, les dendrites et les prolongements gliaux, dont les transcrits restent non attribués ou finissent dans d'autres cellules."
+      fr: "Des masques compacts n'incluent ni les axones, ni les dendrites, ni les prolongements gliaux, dont les transcrits restent non attribués ou finissent dans d'autres cellules."
       de: "Kompakte Masken verfehlen Axone, Dendriten und Gliafortsätze, deren Transkripte dann nicht zugeordnet werden oder in anderen Zellen landen."
   - id: domain-shift
     label: { en: "Models trained on other tissues or stains", fr: "Modèles entraînés sur d'autres tissus ou colorations", de: "Auf anderen Geweben oder Färbungen trainierte Modelle" }
@@ -62,34 +62,34 @@ candidates:
     label: { en: "Adding a membrane stain to DAPI worsens assignment", fr: "Ajouter un marquage membranaire au DAPI dégrade l'attribution", de: "Membranfärbung zusätzlich zu DAPI verschlechtert die Zuordnung" }
     valid: false
     note:
-      en: "The opposite: membrane or cytoplasm markers next to a nuclear stain improve whole-cell segmentation, which is why newer imaging workflows add cell-boundary stains (Greenwald et al. 2022)."
-      fr: "C'est l'inverse : des marqueurs membranaires ou cytoplasmiques en plus d'un marquage nucléaire améliorent la segmentation des cellules entières, c'est pourquoi les workflows d'imagerie récents ajoutent des marquages des limites cellulaires (Greenwald et al. 2022)."
-      de: "Im Gegenteil: Membran- oder Zytoplasmamarker zusätzlich zur Kernfärbung verbessern die Ganzzellsegmentierung, weshalb neuere Imaging-Workflows Zellgrenzfärbungen ergänzen (Greenwald et al. 2022)."
+      en: "The opposite: membrane or cytoplasm markers next to a nuclear stain improve whole-cell segmentation (Greenwald et al. 2022). That is why newer imaging workflows add cell-boundary stains."
+      fr: "C'est l'inverse : des marqueurs membranaires ou cytoplasmiques en plus d'un marquage nucléaire améliorent la segmentation des cellules entières (Greenwald et al. 2022). C'est pourquoi les workflows d'imagerie récents ajoutent un marquage des contours cellulaires."
+      de: "Im Gegenteil: Membran- oder Zytoplasmamarker zusätzlich zur Kernfärbung verbessern die Ganzzellsegmentierung (Greenwald et al. 2022). Deshalb ergänzen neuere Imaging-Workflows Zellgrenzfärbungen."
   - id: index-hopping
-    label: { en: "Index hopping between pooled sequencing libraries", fr: "Index hopping entre librairies de séquençage poolées", de: "Index Hopping zwischen gepoolten Sequenzier-Libraries" }
+    label: { en: "Index hopping between pooled sequencing libraries", fr: "Index hopping entre bibliothèques de séquençage poolées", de: "Index Hopping zwischen gepoolten Sequenzier-Libraries" }
     valid: false
     note:
-      en: "A sequencer artefact, where reads swap sample indices. Imaging-based data never go through library pooling."
-      fr: "Un artefact du séquenceur, où des reads échangent leurs index d'échantillon. Les données d'imagerie ne passent jamais par un pooling de librairies."
-      de: "Ein Sequenzierartefakt, bei dem Reads ihre Probenindizes tauschen. Imaging-basierte Daten durchlaufen nie ein Library-Pooling."
+      en: "A sequencer artefact, where reads swap sample indices. In imaging-based methods, no libraries are pooled for sequencing."
+      fr: "Un artefact du séquenceur : des reads échangent leurs index d'échantillon. Les méthodes par imagerie ne séquencent pas de bibliothèques poolées."
+      de: "Ein Sequenzierartefakt, bei dem Reads ihre Probenindizes tauschen. Bei Imaging-Methoden werden keine Libraries für die Sequenzierung gepoolt."
   - id: dissociation-stress
     label: { en: "Dissociation-induced stress genes", fr: "Gènes de stress induits par la dissociation", de: "Dissoziationsbedingte Stressgene" }
     valid: false
     note:
-      en: "Enzymatic dissociation induces immediate-early genes in scRNA-seq. Sections are fixed in place, which is one reason to use spatial methods."
-      fr: "La dissociation enzymatique induit des gènes de réponse précoce immédiate en scRNA-seq. Les coupes sont fixées en place, ce qui est une des raisons d'utiliser des méthodes spatiales."
-      de: "Enzymatische Dissoziation induziert bei scRNA-seq Immediate-Early-Gene. Schnitte sind an Ort und Stelle fixiert, ein Grund, räumliche Methoden zu nutzen."
+      en: "Enzymatic dissociation induces immediate-early genes in scRNA-seq. A tissue section is fixed without being dissociated, which is one reason to use spatial methods."
+      fr: "En scRNA-seq, la dissociation enzymatique induit des gènes précoces immédiats. Une coupe de tissu est fixée sans être dissociée : c'est l'une des raisons d'utiliser des méthodes spatiales."
+      de: "Bei scRNA-seq induziert die enzymatische Dissoziation Immediate-Early-Gene. Ein Gewebeschnitt wird fixiert, ohne dissoziiert zu werden: ein Grund, räumliche Methoden zu nutzen."
   - id: spot-averaging
     label: { en: "Several cells averaged in each 55 µm spot", fr: "Plusieurs cellules moyennées dans chaque spot de 55 µm", de: "Mehrere Zellen pro 55-µm-Spot gemittelt" }
     valid: false
     note:
-      en: "A resolution limit of standard spot arrays, solved by deconvolution. No segmentation is involved."
-      fr: "Une limite de résolution des arrays à spots standard, résolue par la déconvolution. Aucune segmentation n'intervient."
-      de: "Eine Auflösungsgrenze klassischer Spot-Arrays, gelöst durch Dekonvolution. Segmentierung spielt dabei keine Rolle."
+      en: "A resolution limit of standard spot arrays, addressed by deconvolution. No segmentation is involved."
+      fr: "Une limite de résolution des puces à spots standard, que l'on traite par déconvolution. Aucune segmentation n'intervient."
+      de: "Eine Auflösungsgrenze klassischer Spot-Arrays, der man mit Dekonvolution begegnet. Segmentierung spielt dabei keine Rolle."
 reveal:
-  en: "Segmentation turns transcripts or pixels into cells, and every boundary error moves molecules between cells: merged or split cells, nuclei-only masks, missed processes, and models that do not transfer to new tissues. Sequencer and dissociation artefacts belong to other technologies."
-  fr: "La segmentation transforme des transcrits ou des pixels en cellules, et chaque erreur de contour déplace des molécules d'une cellule à l'autre : cellules fusionnées ou scindées, masques limités aux noyaux, prolongements manqués et modèles qui ne se transposent pas à de nouveaux tissus. Les artefacts de séquenceur et de dissociation relèvent d'autres technologies."
-  de: "Segmentierung macht aus Transkripten oder Pixeln Zellen, und jeder Grenzfehler verschiebt Moleküle zwischen Zellen: verschmolzene oder geteilte Zellen, reine Kernmasken, verfehlte Fortsätze und Modelle, die sich nicht auf neue Gewebe übertragen lassen. Sequenzier- und Dissoziationsartefakte gehören zu anderen Technologien."
+  en: "Segmentation decides which cell each transcript or pixel belongs to. Every boundary error therefore moves molecules between cells or leaves them without a cell. Nuclei-only masks, dense tissue, large or branched cells and models trained on other tissues all make such errors more likely. Index hopping, dissociation stress and averaging several cells per spot are problems of sequencing-based methods."
+  fr: "La segmentation décide à quelle cellule appartient chaque transcrit ou pixel. Chaque erreur de contour déplace donc des molécules d'une cellule à l'autre ou les laisse sans cellule. Les masques limités aux noyaux, les tissus denses, les cellules grandes ou ramifiées et les modèles entraînés sur d'autres tissus favorisent ces erreurs. L'index hopping, le stress de dissociation et la moyenne de plusieurs cellules par spot sont des problèmes de méthodes par séquençage."
+  de: "Die Segmentierung entscheidet, zu welcher Zelle jedes Transkript oder Pixel gehört. Jeder Grenzfehler verschiebt deshalb Moleküle zwischen Zellen oder lässt sie ohne Zelle. Reine Kernmasken, dichtes Gewebe, große oder verzweigte Zellen und auf anderen Geweben trainierte Modelle machen solche Fehler wahrscheinlicher. Index Hopping, Dissoziationsstress und die Mittelung mehrerer Zellen pro Spot sind Probleme sequenzierbasierter Methoden."
 sources:
   - kind: literature
     label: "Petukhov et al. (2022) Cell segmentation in imaging-based spatial transcriptomics (Baysor). Nat Biotechnol 40:345-354"

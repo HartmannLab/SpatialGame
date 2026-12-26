@@ -8,7 +8,7 @@ topics: [computational-methods, spatial-statistics]
 prompt:
   en: "Which of these analyses use the spatial coordinates in their computation?"
   fr: "Lesquelles de ces analyses utilisent les coordonnées spatiales dans leur calcul ?"
-  de: "Welche dieser Analysen verwenden die räumlichen Koordinaten in ihrer Berechnung?"
+  de: "Welche dieser Analysen beziehen die räumlichen Koordinaten in die Berechnung ein?"
 candidates:
   - id: svg
     label: { en: "Spatially variable genes (e.g. SpatialDE, SPARK)", fr: "Gènes spatialement variables (p. ex. SpatialDE, SPARK)", de: "Räumlich variable Gene (z. B. SpatialDE, SPARK)" }
@@ -26,41 +26,41 @@ candidates:
     valid: true
     tier: 1
     note:
-      en: "The graph links cells that touch, are among each other's nearest neighbours or lie within a set radius in the tissue, all from the coordinates or cell outlines; the test counts how often two cell types are linked, against label permutations."
-      fr: "Le graphe relie les cellules qui se touchent, qui comptent parmi les plus proches voisines l'une de l'autre ou qui se trouvent dans un rayon donné dans le tissu, le tout à partir des coordonnées ou des contours cellulaires ; le test compte combien de fois deux types cellulaires sont reliés, par rapport à des permutations des étiquettes."
-      de: "Der Graph verbindet Zellen, die sich berühren, gegenseitig zu den nächsten Nachbarn gehören oder im Gewebe innerhalb eines festen Radius liegen, alles anhand der Koordinaten oder Zellumrisse; der Test zählt, wie oft zwei Zelltypen verbunden sind, im Vergleich zu Label-Permutationen."
+      en: "The graph links cells that touch, are nearest neighbours or lie within a set radius, based on their coordinates or outlines. The test counts the links between two cell types and compares the count with random label permutations."
+      fr: "Le graphe relie les cellules qui se touchent, celles qui sont plus proches voisines ou celles situées dans un rayon donné, d'après leurs coordonnées ou leurs contours. Le test compare le nombre de liens entre deux types cellulaires à celui obtenu en permutant les étiquettes au hasard."
+      de: "Der Graph verbindet Zellen, die sich berühren, nächste Nachbarn sind oder innerhalb eines festen Radius liegen, anhand ihrer Koordinaten oder Umrisse. Der Test zählt die Verbindungen zwischen zwei Zelltypen und vergleicht die Zahl mit zufälligen Label-Permutationen."
   - id: ripleys-k
     label: { en: "Ripley's K (or L) function", fr: "Fonction K (ou L) de Ripley", de: "Ripleys K- (oder L-)Funktion" }
     valid: true
     tier: 2
     note:
       en: "Point-pattern statistic: are cells of a type clustered, random or dispersed at each radius?"
-      fr: "Statistique de processus ponctuel : les cellules d'un type sont-elles agrégées, aléatoires ou dispersées à chaque rayon ?"
-      de: "Punktmuster-Statistik: Sind Zellen eines Typs bei jedem Radius geclustert, zufällig oder dispers verteilt?"
+      fr: "Statistique de processus ponctuel : pour chaque rayon, les cellules d'un type sont-elles agrégées, dispersées ou réparties au hasard ?"
+      de: "Punktmuster-Statistik: Sind die Zellen eines Typs je nach Radius geclustert, zufällig oder regelmäßig verteilt?"
   - id: spatial-domains
     label: { en: "Spatial domains with neighbour smoothing (e.g. BANKSY)", fr: "Domaines spatiaux avec lissage par les voisins (p. ex. BANKSY)", de: "Räumliche Domänen mit Nachbarglättung (z. B. BANKSY)" }
     valid: true
     tier: 2
     note:
       en: "BayesSpace, BANKSY and similar tools borrow information from neighbouring spots or cells, so domains are spatially coherent."
-      fr: "BayesSpace, BANKSY et des outils similaires empruntent de l'information aux spots ou cellules voisins, si bien que les domaines sont spatialement cohérents."
-      de: "BayesSpace, BANKSY und ähnliche Tools leihen sich Information von benachbarten Spots oder Zellen, sodass die Domänen räumlich zusammenhängend sind."
+      fr: "BayesSpace, BANKSY et des outils similaires utilisent aussi l'information des spots ou cellules voisins, ce qui donne des domaines cohérents dans l'espace."
+      de: "BayesSpace, BANKSY und ähnliche Tools nutzen auch die Information benachbarter Spots oder Zellen, sodass räumlich zusammenhängende Domänen entstehen."
   - id: spatial-ccc
-    label: { en: "Optimal-transport cell–cell communication (e.g. COMMOT)", fr: "Communication cellule–cellule par transport optimal (p. ex. COMMOT)", de: "Zell-Zell-Kommunikation per Optimal Transport (z. B. COMMOT)" }
+    label: { en: "Optimal-transport cell–cell communication (e.g. COMMOT)", fr: "Communication intercellulaire par transport optimal (p. ex. COMMOT)", de: "Zell-Zell-Kommunikation per Optimal Transport (z. B. COMMOT)" }
     valid: true
     tier: 3
     note:
-      en: "Ligand–receptor signalling is only allowed, or weighted, within a distance limit, using optimal transport over the coordinates."
-      fr: "La signalisation ligand–récepteur n'est autorisée, ou pondérée, qu'en deçà d'une distance limite, par transport optimal sur les coordonnées."
-      de: "Ligand-Rezeptor-Signale sind nur innerhalb einer Distanzgrenze erlaubt oder gewichtet, per Optimal Transport über die Koordinaten."
+      en: "Optimal transport matches ligands with receptors at a cost that depends on their distance in the tissue, and only within a distance limit."
+      fr: "Le transport optimal associe ligands et récepteurs avec un coût qui dépend de leur distance dans le tissu, et seulement en deçà d'une distance limite."
+      de: "Optimal Transport ordnet Liganden und Rezeptoren einander zu. Die Kosten hängen von ihrer Distanz im Gewebe ab, und jenseits einer Distanzgrenze gibt es keine Zuordnung."
   - id: getis-ord
     label: { en: "Getis–Ord Gi* hotspots", fr: "Hotspots Gi* de Getis–Ord", de: "Getis-Ord-Gi*-Hotspots" }
     valid: true
     tier: 3
     note:
-      en: "A local statistic from geography: is a value higher around this location than expected? Needs spatial weights."
-      fr: "Une statistique locale issue de la géographie : une valeur est-elle plus élevée qu'attendu autour de cette position ? Nécessite des poids spatiaux."
-      de: "Eine lokale Statistik aus der Geografie: Ist ein Wert um diesen Ort höher als erwartet? Braucht räumliche Gewichte."
+      en: "A local statistic from geography: are the values around a location higher than expected? It needs spatial weights, which come from the coordinates."
+      fr: "Une statistique locale issue de la géographie : les valeurs autour d'une position sont-elles plus élevées qu'attendu ? Elle a besoin de poids spatiaux, tirés des coordonnées."
+      de: "Eine lokale Statistik aus der Geografie: Sind die Werte rund um einen Ort höher als erwartet? Sie braucht räumliche Gewichte, die aus den Koordinaten stammen."
   - id: hvg
     label: { en: "Highly variable genes (e.g. Seurat's vst)", fr: "Gènes hautement variables (p. ex. vst de Seurat)", de: "Hochvariable Gene (z. B. vst in Seurat)" }
     valid: false
@@ -83,13 +83,13 @@ candidates:
     label: { en: "Spot deconvolution (e.g. RCTD, SPOTlight)", fr: "Déconvolution des spots (p. ex. RCTD, SPOTlight)", de: "Spot-Dekonvolution (z. B. RCTD, SPOTlight)" }
     valid: false
     note:
-      en: "Both estimate each spot's mixture on its own (RCTD stores the coordinates but does not use them to deconvolve); spatially aware deconvolution (e.g. CARD) was developed precisely to add neighbourhood information."
-      fr: "Les deux estiment le mélange de chaque spot isolément (RCTD stocke les coordonnées mais ne s'en sert pas pour la déconvolution) ; la déconvolution spatialement informée (p. ex. CARD) a justement été développée pour ajouter l'information de voisinage."
-      de: "Beide schätzen die Mischung jedes Spots für sich (RCTD speichert die Koordinaten, nutzt sie aber nicht zur Dekonvolution); räumlich informierte Dekonvolution (z. B. CARD) wurde gerade entwickelt, um Nachbarschaftsinformation einzubeziehen."
+      en: "RCTD and SPOTlight estimate the cell mixture of each spot on its own. RCTD stores the coordinates but does not use them to deconvolve. Spatially aware methods such as CARD were developed to add neighbourhood information."
+      fr: "RCTD et SPOTlight estiment le mélange cellulaire de chaque spot isolément. RCTD stocke les coordonnées, mais ne s'en sert pas pour la déconvolution. Des méthodes spatiales comme CARD ont justement été développées pour ajouter l'information du voisinage."
+      de: "RCTD und SPOTlight schätzen die Zellmischung jedes Spots für sich. RCTD speichert die Koordinaten, nutzt sie aber nicht zur Dekonvolution. Räumlich informierte Methoden wie CARD wurden gerade entwickelt, um Nachbarschaftsinformation einzubeziehen."
 reveal:
-  en: "Many spatial analyses are single-cell analyses run on spatial data, and never look at the coordinates. The question is where the neighbours come from: the tissue, or expression space. Spatially variable genes, autocorrelation across the tissue (Moran's I, Gi*), point patterns (Ripley's K), enrichment and co-occurrence on spatial neighbours, smoothed domains and distance-limited communication are the ones that use the coordinates."
-  fr: "Beaucoup d'analyses spatiales sont des analyses single-cell appliquées à des données spatiales, qui ne regardent jamais les coordonnées. La question est de savoir d'où viennent les voisins : du tissu ou de l'espace d'expression. Les gènes spatialement variables, l'autocorrélation à travers le tissu (I de Moran, Gi*), les processus ponctuels (K de Ripley), l'enrichissement et la co-occurrence sur des voisins spatiaux, les domaines lissés et la communication limitée par la distance sont celles qui utilisent les coordonnées."
-  de: "Viele räumliche Analysen sind Single-Cell-Analysen, die auf räumliche Daten angewandt werden und nie auf die Koordinaten schauen. Die Frage ist, woher die Nachbarn kommen: aus dem Gewebe oder aus dem Expressionsraum. Räumlich variable Gene, Autokorrelation über das Gewebe (Morans I, Gi*), Punktmuster (Ripleys K), Anreicherung und Kookkurrenz auf räumlichen Nachbarn, geglättete Domänen und distanzbegrenzte Kommunikation sind diejenigen, die die Koordinaten nutzen."
+  en: "Many analyses of spatial data are single-cell analyses that never use the coordinates. A neighbour graph is not spatial in itself: what matters is whether the neighbours come from the tissue or from expression space. Methods that use the coordinates look for patterns across the tissue (spatially variable genes, Moran's I, Gi*), describe how cells are arranged (Ripley's K, neighbourhood enrichment, co-occurrence), or build distances and neighbours into their model (spatial domains, distance-limited communication)."
+  fr: "Beaucoup d'analyses de données spatiales sont des analyses en cellule unique qui n'utilisent jamais les coordonnées. Un graphe de voisinage n'est pas spatial en soi : tout dépend de l'origine des voisins, le tissu ou l'espace d'expression. Les méthodes qui utilisent les coordonnées cherchent des motifs dans le tissu (gènes spatialement variables, I de Moran, Gi*), décrivent la disposition des cellules (K de Ripley, enrichissement de voisinage, co-occurrence) ou intègrent distances et voisins dans leur modèle (domaines spatiaux, communication limitée par la distance)."
+  de: "Viele Analysen räumlicher Daten sind Single-Cell-Analysen, die die Koordinaten nie verwenden. Ein Nachbarschaftsgraph ist nicht von sich aus räumlich: Entscheidend ist, ob die Nachbarn aus dem Gewebe oder aus dem Expressionsraum stammen. Methoden, die die Koordinaten nutzen, suchen Muster im Gewebe (räumlich variable Gene, Morans I, Gi*), beschreiben die Anordnung der Zellen (Ripleys K, Nachbarschaftsanreicherung, Kookkurrenz) oder beziehen Distanzen und Nachbarn in ihr Modell ein (räumliche Domänen, distanzbegrenzte Kommunikation)."
 sources:
   - kind: literature
     label: "Palla et al. (2022) Squidpy: a scalable framework for spatial omics analysis. Nat Methods 19:171-178"

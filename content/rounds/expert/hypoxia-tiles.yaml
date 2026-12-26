@@ -8,8 +8,8 @@ status: draft
 topics: [metabolism, cancer, histology]
 context:
   en: "Tumour cores stained for CA9 (brown), a protein that cells make when their low-oxygen programme (HIF) is on."
-  fr: "Carottes tumorales marquées pour CA9 (brun), une protéine que les cellules produisent quand leur programme de manque d'oxygène (HIF) est actif."
-  de: "Tumorstanzen mit CA9-Färbung (braun), einem Protein, das Zellen bilden, wenn ihr Sauerstoffmangel-Programm (HIF) aktiv ist."
+  fr: "Carottes tumorales marquées pour CA9 (brun), une protéine que les cellules produisent quand leur programme de réponse au manque d'oxygène (HIF) est actif."
+  de: "Tumorstanzen, gefärbt auf CA9 (braun). Zellen bilden dieses Protein, wenn ihr Sauerstoffmangel-Programm (HIF) aktiv ist."
 prompt:
   en: "Which staining patterns are most consistent with oxygen deprivation caused by limited oxygen diffusion?"
   fr: "Quels motifs de marquage correspondent le mieux à un manque d'oxygène dû à une diffusion limitée de l'oxygène ?"
@@ -28,9 +28,9 @@ candidates:
     image:
       src: hypoxia-tiles/hn-nests.jpg
       alt:
-        en: "Round tissue core: pale tumour nests in blue stroma; the centres of several nests are dark brown, their edges pale."
-        fr: "Carotte de tissu ronde : des nids tumoraux pâles dans un stroma bleu ; le centre de plusieurs nids est brun foncé, leurs bords pâles."
-        de: "Runde Gewebestanze: blasse Tumornester in blauem Stroma; die Mitte mehrerer Nester ist dunkelbraun, ihre Ränder sind blass."
+        en: "Round tissue core: tumour nests in blue stroma. The large nest at the top is brown inside and pale along its edge; several small nests at the bottom are brown throughout, others are pale."
+        fr: "Carotte de tissu ronde : des nids tumoraux dans un stroma bleu. Le grand nid du haut est brun à l'intérieur et pâle au bord ; en bas, plusieurs petits nids sont entièrement bruns, d'autres sont pâles."
+        de: "Runde Gewebestanze: Tumornester in blauem Stroma. Das große Nest oben ist innen braun und am Rand blass; unten sind mehrere kleine Nester ganz braun, andere blass."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000107159-CA9/cancer/head+and+neck+cancer"
@@ -38,9 +38,9 @@ candidates:
     valid: true
     tier: 1
     note:
-      en: "Head and neck squamous cell carcinoma: CA9 fills the centres of the tumour nests, the cells farthest from the vessels in the stroma, while the nest edges stay negative (Beasley et al. 2001)."
-      fr: "Carcinome épidermoïde de la tête et du cou : CA9 remplit le centre des nids tumoraux, les cellules les plus éloignées des vaisseaux du stroma, tandis que les bords des nids restent négatifs (Beasley et al. 2001)."
-      de: "Plattenepithelkarzinom im Kopf-Hals-Bereich: CA9 füllt die Mitte der Tumornester, also die Zellen, die am weitesten von den Gefäßen im Stroma entfernt sind, während die Ränder der Nester negativ bleiben (Beasley et al. 2001)."
+      en: "Head and neck squamous cell carcinoma: CA9 comes in patches. In the large nest at the top, the edge facing the stroma is pale and the brown cells lie deeper, farther from the vessels (Beasley et al. 2001). Some small nests at the bottom are brown throughout."
+      fr: "Carcinome épidermoïde de la tête et du cou : CA9 forme des plages. Dans le grand nid du haut, le bord tourné vers le stroma est pâle et les cellules brunes sont plus en profondeur, plus loin des vaisseaux (Beasley et al. 2001). En bas, quelques petits nids sont entièrement bruns."
+      de: "Plattenepithelkarzinom im Kopf-Hals-Bereich: CA9 tritt fleckig auf. Im großen Nest oben ist der Rand zum Stroma blass, die braunen Zellen liegen tiefer, weiter weg von den Gefäßen (Beasley et al. 2001). Unten sind einige kleine Nester ganz braun."
   - id: glioma-bands
     image:
       src: hypoxia-tiles/glioma-bands.jpg
@@ -57,14 +57,14 @@ candidates:
     note:
       en: "Glioma: broad bands of CA9-positive tumour cells, the typical pattern of hypoxic cells around necrosis in high-grade glioma (Haapasalo et al. 2006)."
       fr: "Gliome : de larges bandes de cellules tumorales CA9-positives, l'aspect typique des cellules hypoxiques autour de la nécrose dans les gliomes de haut grade (Haapasalo et al. 2006)."
-      de: "Gliom: breite Bänder CA9-positiver Tumorzellen, das typische Bild hypoxischer Zellen um Nekrosen in höhergradigen Gliomen (Haapasalo et al. 2006)."
+      de: "Gliom: breite Bänder CA9-positiver Tumorzellen, das typische Bild hypoxischer Zellen um Nekrosen in hochgradigen Gliomen (Haapasalo et al. 2006)."
   - id: hn-nests-2
     image:
       src: hypoxia-tiles/hn-nests-2.jpg
       alt:
-        en: "Round tissue core, partly cut off: tumour nests in blue stroma; a few nests are brown in their middle, most are pale."
-        fr: "Carotte de tissu ronde, en partie tronquée : des nids tumoraux dans un stroma bleu ; quelques nids sont bruns en leur milieu, la plupart sont pâles."
-        de: "Runde, teilweise angeschnittene Gewebestanze: Tumornester in blauem Stroma; einige Nester sind in der Mitte braun, die meisten blass."
+        en: "Round tissue core, partly cut off: tumour nests in blue stroma; a few nests are partly brown, most are pale."
+        fr: "Carotte de tissu ronde, en partie tronquée : des nids tumoraux dans un stroma bleu ; quelques nids sont en partie bruns, la plupart sont pâles."
+        de: "Runde, teilweise angeschnittene Gewebestanze: Tumornester in blauem Stroma; einige Nester sind teilweise braun, die meisten blass."
       credit: "Image credit: Human Protein Atlas, v26.proteinatlas.org (Uhlén et al. 2015, Science, doi:10.1126/science.1260419)"
       license: CC-BY-4.0
       source_url: "https://v26.proteinatlas.org/ENSG00000107159-CA9/cancer/head+and+neck+cancer"
@@ -72,9 +72,9 @@ candidates:
     valid: true
     tier: 2
     note:
-      en: "Another head and neck squamous cell carcinoma: CA9 only in the middle of some nests. Hypoxia is patchy, so neighbouring nests can differ."
-      fr: "Un autre carcinome épidermoïde de la tête et du cou : CA9 seulement au milieu de quelques nids. L'hypoxie est hétérogène, et des nids voisins peuvent différer."
-      de: "Ein weiteres Plattenepithelkarzinom im Kopf-Hals-Bereich: CA9 nur in der Mitte einiger Nester. Hypoxie ist fleckig, benachbarte Nester können sich unterscheiden."
+      en: "Head and neck squamous cell carcinoma: CA9 only in parts of some nests. Hypoxia is patchy, so neighbouring nests can differ."
+      fr: "Carcinome épidermoïde de la tête et du cou : CA9 seulement dans certaines parties de quelques nids. L'hypoxie est hétérogène, et des nids voisins peuvent différer."
+      de: "Plattenepithelkarzinom im Kopf-Hals-Bereich: CA9 nur in Teilen einiger Nester. Hypoxie ist fleckig, benachbarte Nester können sich unterscheiden."
   # --- decoys: clear-cell renal cell carcinoma, CA9 on without hypoxia (pseudohypoxia) ---
   - id: kidney
     image:
@@ -89,9 +89,9 @@ candidates:
       modified: true
     valid: false
     note:
-      en: "Clear-cell renal cell carcinoma: CA9 in almost every cell, right next to a dense capillary network. Loss of VHL keeps HIF on even with oxygen (pseudohypoxia), so this diffuse pattern does not point to limited oxygen diffusion (Wiesener et al. 2001)."
-      fr: "Carcinome rénal à cellules claires : CA9 dans presque toutes les cellules, juste à côté d'un réseau capillaire dense. La perte de VHL maintient HIF actif même en présence d'oxygène (pseudo-hypoxie) : ce motif diffus n'indique donc pas une diffusion limitée de l'oxygène (Wiesener et al. 2001)."
-      de: "Klarzelliges Nierenzellkarzinom: CA9 in fast jeder Zelle, direkt neben einem dichten Kapillarnetz. Der Verlust von VHL hält HIF auch mit Sauerstoff aktiv (Pseudohypoxie), deshalb spricht dieses diffuse Muster nicht für begrenzte Sauerstoffdiffusion (Wiesener et al. 2001)."
+      en: "Clear-cell renal cell carcinoma: CA9 in almost every cell, right next to a dense capillary network. Loss of VHL keeps HIF on even with oxygen (pseudohypoxia). This diffuse pattern therefore does not point to limited oxygen diffusion (Wiesener et al. 2001)."
+      fr: "Carcinome rénal à cellules claires : CA9 dans presque toutes les cellules, juste à côté d'un réseau capillaire dense. La perte de VHL maintient HIF actif même en présence d'oxygène (pseudo-hypoxie). Ce motif diffus n'indique donc pas une diffusion limitée de l'oxygène (Wiesener et al. 2001)."
+      de: "Klarzelliges Nierenzellkarzinom: CA9 in fast jeder Zelle, direkt neben einem dichten Kapillarnetz. Der Verlust von VHL hält HIF auch bei vorhandenem Sauerstoff aktiv (Pseudohypoxie). Dieses diffuse Muster spricht deshalb nicht für begrenzte Sauerstoffdiffusion (Wiesener et al. 2001)."
   - id: kidney-2
     image:
       src: hypoxia-tiles/kidney-2.jpg
@@ -105,9 +105,9 @@ candidates:
       modified: true
     valid: false
     note:
-      en: "Another clear-cell renal cell carcinoma: diffuse CA9 like this is typical of the tumour type and reflects VHL loss, whatever the oxygen level."
-      fr: "Un autre carcinome rénal à cellules claires : un marquage CA9 diffus comme celui-ci est typique de ce type de tumeur et reflète la perte de VHL, quel que soit le niveau d'oxygène."
-      de: "Ein weiteres klarzelliges Nierenzellkarzinom: Diffuses CA9 wie hier ist typisch für diesen Tumortyp und spiegelt den VHL-Verlust wider, unabhängig vom Sauerstoffgehalt."
+      en: "Clear-cell renal cell carcinoma: diffuse CA9 like this is typical of the tumour type and reflects VHL loss, whatever the oxygen level."
+      fr: "Carcinome rénal à cellules claires : un marquage CA9 diffus comme celui-ci est typique de ce type de tumeur et reflète la perte de VHL, quel que soit le niveau d'oxygène."
+      de: "Klarzelliges Nierenzellkarzinom: Diffuses CA9 wie hier ist typisch für diesen Tumortyp und spiegelt den VHL-Verlust wider, unabhängig vom Sauerstoffgehalt."
   - id: kidney-3
     image:
       src: hypoxia-tiles/kidney-3.jpg
@@ -121,13 +121,13 @@ candidates:
       modified: true
     valid: false
     note:
-      en: "Clear-cell renal cell carcinoma again: every clear cell has CA9 on its membrane, though none of them is far from a capillary."
-      fr: "Encore un carcinome rénal à cellules claires : chaque cellule claire porte CA9 sur sa membrane, alors qu'aucune n'est loin d'un capillaire."
-      de: "Wieder ein klarzelliges Nierenzellkarzinom: Jede helle Zelle trägt CA9 auf ihrer Membran, obwohl keine weit von einer Kapillare entfernt ist."
+      en: "Clear-cell renal cell carcinoma: every clear cell has CA9 on its membrane, though none of them is far from a capillary."
+      fr: "Carcinome rénal à cellules claires : chaque cellule claire porte CA9 sur sa membrane, alors qu'aucune n'est loin d'un capillaire."
+      de: "Klarzelliges Nierenzellkarzinom: Jede helle Zelle trägt CA9 auf ihrer Membran, obwohl keine weit von einer Kapillare entfernt ist."
 reveal:
-  en: "CA9 is a HIF target, so in most tumours it marks hypoxia: cells far from perfused vessels, in the centres of tumour nests and around necrosis, in a patchy pattern with a sharp edge. But HIF can be on without hypoxia. In clear-cell renal cell carcinoma, loss of VHL stabilises HIF in every cell (pseudohypoxia), so CA9 is diffuse, right next to capillaries. Such tumours can still hold hypoxic areas; CA9 just can't show where. Before reading a hypoxia stain or a hypoxia gene score in spatial data as low oxygen, check where the signal sits relative to vessels, and in which tissue. Images: Human Protein Atlas v26, CC BY 4.0, downscaled."
-  fr: "CA9 est une cible de HIF : dans la plupart des tumeurs, il marque donc l'hypoxie, c'est-à-dire les cellules loin des vaisseaux perfusés, au centre des nids tumoraux et autour de la nécrose, en plages hétérogènes aux bords nets. Mais HIF peut être actif sans hypoxie. Dans le carcinome rénal à cellules claires, la perte de VHL stabilise HIF dans toutes les cellules (pseudo-hypoxie) : CA9 y est diffus, juste à côté des capillaires. Ces tumeurs peuvent quand même contenir des zones hypoxiques, mais CA9 ne permet pas de les voir. Avant de lire un marquage d'hypoxie ou un score de gènes d'hypoxie dans des données spatiales comme un manque d'oxygène, regarde où se trouve le signal par rapport aux vaisseaux, et dans quel tissu. Images : Human Protein Atlas v26, CC BY 4.0, réduites."
-  de: "CA9 ist ein HIF-Zielgen und markiert deshalb in den meisten Tumoren Hypoxie: Zellen fern von durchbluteten Gefäßen, in der Mitte von Tumornestern und um Nekrosen, fleckig und scharf begrenzt. HIF kann aber auch ohne Hypoxie aktiv sein. Im klarzelligen Nierenzellkarzinom stabilisiert der Verlust von VHL HIF in jeder Zelle (Pseudohypoxie), daher ist CA9 dort diffus, direkt neben den Kapillaren. Hypoxische Bereiche kann es in solchen Tumoren trotzdem geben, nur zeigt CA9 sie nicht an. Bevor man eine Hypoxiefärbung oder einen Hypoxie-Genscore in räumlichen Daten als Sauerstoffmangel liest, sollte man prüfen, wo das Signal relativ zu den Gefäßen liegt und in welchem Gewebe. Bilder: Human Protein Atlas v26, CC BY 4.0, verkleinert."
+  en: "CA9 is a HIF target, so in most tumours it marks hypoxia: patches with a sharp edge, far from perfused vessels. But HIF can be on without hypoxia. In clear-cell renal cell carcinoma, loss of VHL stabilises HIF in every tumour cell (pseudohypoxia), so CA9 is diffuse, even right next to capillaries. Such tumours can still hold hypoxic areas, but CA9 can't show where. Hypoxia gene scores in spatial data need care too. Before reading them as low oxygen, check which tissue it is and where the signal sits relative to the vessels. Images: Human Protein Atlas v26, CC BY 4.0, downscaled."
+  fr: "CA9 est une cible de HIF : dans la plupart des tumeurs, il marque donc l'hypoxie, en plages aux bords nets, loin des vaisseaux perfusés. Mais HIF peut être actif sans hypoxie. Dans le carcinome rénal à cellules claires, la perte de VHL stabilise HIF dans toutes les cellules tumorales (pseudo-hypoxie) : CA9 y est diffus, même juste à côté des capillaires. Ces tumeurs peuvent quand même contenir des zones hypoxiques, mais CA9 ne permet pas de les repérer. La prudence vaut aussi pour les scores de gènes d'hypoxie dans les données spatiales. Avant d'y lire un manque d'oxygène, regarde de quel tissu il s'agit et où se trouve le signal par rapport aux vaisseaux. Images : Human Protein Atlas v26, CC BY 4.0, réduites."
+  de: "CA9 ist ein HIF-Zielgen und markiert deshalb in den meisten Tumoren Hypoxie: scharf begrenzte Flecken, fern von durchbluteten Gefäßen. HIF kann aber auch ohne Hypoxie aktiv sein. Im klarzelligen Nierenzellkarzinom stabilisiert der Verlust von VHL HIF in jeder Tumorzelle (Pseudohypoxie), daher ist CA9 dort diffus, auch direkt neben Kapillaren. Hypoxische Bereiche kann es in solchen Tumoren trotzdem geben, nur zeigt CA9 sie nicht an. Vorsicht gilt auch bei Hypoxie-Genscores in räumlichen Daten. Bevor du sie als Sauerstoffmangel deutest, prüfe, um welches Gewebe es geht und wo das Signal relativ zu den Gefäßen liegt. Bilder: Human Protein Atlas v26, CC BY 4.0, verkleinert."
 sources:
   - kind: website
     label: "Human Protein Atlas, licence and citation guidelines (CC BY 4.0; image credit: Human Protein Atlas)"
@@ -168,6 +168,9 @@ review:
     2026-12-22 (lead): shorter prompt, split into context, question and optional hint; terms come after the answer.
     2026-12-22 (lead): the question asks which patterns fit limited oxygen diffusion, and no longer implies that clear-cell
     tumours have no hypoxic regions; notes and reveal say so too.
+    2026-12-25 (lead): the options appear in random order, so no note says "again" or "another" any more.
+    2026-12-26, PLEASE CHECK (pathologist): in hn-nests, several small nests at the bottom are CA9-positive right up to the stroma.
+    The earlier note said that all nest edges stay negative; it now describes the picture. If this weakens the tile, swap it.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

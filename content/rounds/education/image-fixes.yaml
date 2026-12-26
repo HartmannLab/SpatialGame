@@ -95,9 +95,9 @@ candidates:
     image:
       src: image-fixes/dye-clump.jpg
       alt:
-        en: "Fluorescence micrograph of cells with blue nuclei in green cell bodies; a long, bright red streak with ragged edges lies across them near the top right."
-        fr: "Image de microscopie à fluorescence de cellules aux noyaux bleus dans des corps cellulaires verts ; une longue traînée rouge vif aux bords irréguliers les recouvre en haut à droite."
-        de: "Fluoreszenzmikroskopische Aufnahme von Zellen mit blauen Zellkernen in grünen Zellkörpern; ein langer, leuchtend roter Streifen mit ausgefransten Rändern liegt oben rechts quer darüber."
+        en: "Fluorescence micrograph of cells with blue nuclei in green cell bodies; a long, bright red streak with ragged edges lies near the top right."
+        fr: "Image de microscopie à fluorescence de cellules aux noyaux bleus dans des corps cellulaires verts ; une longue traînée rouge vif aux bords irréguliers se trouve en haut à droite."
+        de: "Fluoreszenzmikroskopische Aufnahme von Zellen mit blauen Zellkernen in grünen Zellkörpern; ein langer, leuchtend roter Streifen mit ausgefransten Rändern liegt oben rechts."
       credit: "Gustafsdottir SM et al. (2013) PLoS One, Cell Painting dataset, via the Image Data Resource (idr0036)"
       license: CC0-1.0
       source_url: "https://idr.openmicroscopy.org/webclient/img_detail/1988712/"
@@ -105,9 +105,9 @@ candidates:
     valid: true
     tier: 2
     note:
-      en: "A clump of dye that didn't dissolve (a precipitate) lies on top of the cells. It has no nucleus: its glow comes from no cell at all."
-      fr: "Un amas de colorant mal dissous (un précipité) est posé sur les cellules. Il n’a pas de noyau : sa lueur ne vient d’aucune cellule."
-      de: "Ein Klumpen ungelöster Farbstoff (ein Präzipitat) liegt auf den Zellen. Er hat keinen Zellkern: Sein Leuchten stammt von gar keiner Zelle."
+      en: "The bright red streak is a clump of dye that didn't dissolve (a precipitate). It has no nucleus: its glow comes from no cell at all."
+      fr: "La traînée rouge vif est un amas de colorant mal dissous (un précipité). Elle n’a pas de noyau : sa lueur ne vient d’aucune cellule."
+      de: "Der leuchtend rote Streifen ist ein Klumpen ungelöster Farbstoff (ein Präzipitat). Er hat keinen Zellkern: Sein Leuchten stammt von gar keiner Zelle."
   # --- decoys: clean fields from the same dataset ---
   - id: clean-a
     image:
@@ -123,7 +123,7 @@ candidates:
     valid: false
     note:
       en: "Sharp, evenly lit and clean: ready to measure. The few extra-bright round cells are real cells, often ones that are dividing."
-      fr: "Nette, éclairée de façon régulière et propre : prête à être mesurée. Les quelques cellules rondes très brillantes sont de vraies cellules, souvent en train de se diviser."
+      fr: "Nette, propre et éclairée de façon régulière : prête à être mesurée. Les quelques cellules rondes très brillantes sont de vraies cellules, souvent en train de se diviser."
       de: "Scharf, gleichmäßig ausgeleuchtet und sauber: bereit zum Messen. Die wenigen besonders hellen runden Zellen sind echte Zellen, oft solche, die sich gerade teilen."
   - id: clean-b
     image:
@@ -138,9 +138,9 @@ candidates:
       modified: true
     valid: false
     note:
-      en: "A good photo: every nucleus has a crisp edge and it looks even all over."
-      fr: "Une bonne photo : chaque noyau a un bord net, et tout a l’air régulier."
-      de: "Ein gutes Foto: Jeder Zellkern hat einen klaren Rand, und alles wirkt gleichmäßig."
+      en: "A good photo: every nucleus has a crisp edge, and the light is even all over."
+      fr: "Une bonne photo : chaque noyau a un bord net, et la lumière est régulière partout."
+      de: "Ein gutes Foto: Jeder Zellkern hat einen klaren Rand, und das Licht ist überall gleichmäßig."
   - id: clean-c
     image:
       src: image-fixes/clean-c.jpg
@@ -170,9 +170,9 @@ candidates:
       modified: true
     valid: false
     note:
-      en: "A good photo: sharp and evenly lit. The green network inside each cell is made of inner membranes (endoplasmic reticulum), not something lying on top."
-      fr: "Une bonne photo : nette et éclairée de façon régulière. Le réseau vert dans chaque cellule est fait de membranes internes (réticulum endoplasmique), pas de quelque chose posé dessus."
-      de: "Ein gutes Foto: scharf und gleichmäßig ausgeleuchtet. Das grüne Netz in jeder Zelle besteht aus inneren Membranen (endoplasmatisches Retikulum) und liegt nicht obendrauf."
+      en: "A good photo: sharp and evenly lit. The green network belongs to the cells: it is made of inner membranes (endoplasmic reticulum)."
+      fr: "Une bonne photo : nette et éclairée de façon régulière. Le réseau vert appartient aux cellules : il est fait de membranes internes (réticulum endoplasmique)."
+      de: "Ein gutes Foto: scharf und gleichmäßig ausgeleuchtet. Das grüne Netz gehört zu den Zellen: Es besteht aus inneren Membranen (endoplasmatisches Retikulum)."
   - id: clean-e
     image:
       src: image-fixes/clean-e.jpg
@@ -187,19 +187,19 @@ candidates:
     valid: false
     note:
       en: "Sharp, evenly lit and nothing on top: ready to measure."
-      fr: "Nette, éclairée de façon régulière et rien posé dessus : prête à être mesurée."
+      fr: "Nette, éclairée de façon régulière, sans rien de posé dessus : prête à être mesurée."
       de: "Scharf, gleichmäßig ausgeleuchtet und nichts obendrauf: bereit zum Messen."
 reveal:
   - speaker: lumma
     text:
       en: "A computer measures how brightly each cell glows to tell how much of a molecule it holds. Blur, overly bright patches or fluff spoil those numbers, so such photos get repaired or left out (quality control)."
-      fr: "Un ordinateur mesure l’intensité de la lueur de chaque cellule pour savoir combien elle contient d’une molécule. Le flou, la surexposition ou les peluches faussent ces chiffres, donc ces photos sont réparées ou mises de côté (contrôle qualité)."
+      fr: "Un ordinateur mesure la luminosité de chaque cellule pour savoir quelle quantité d’une molécule elle contient. Le flou, la surexposition ou les peluches faussent ces chiffres, donc ces photos sont réparées ou mises de côté (contrôle qualité)."
       de: "Ein Computer misst, wie hell jede Zelle leuchtet, um zu erkennen, wie viel von einem Molekül sie enthält. Unschärfe, Überstrahlung oder Fusseln verfälschen diese Zahlen, deshalb werden solche Fotos repariert oder aussortiert (Qualitätskontrolle)."
   - speaker: noly
     text:
-      en: "Dye clumps are the most common flaw (artefact): in one check of these photo collections, about one photo in four had one! Computers can leave out just the spoilt part. Clean numbers help show how drug candidates change cells!"
-      fr: "Les amas de colorant sont le défaut (artefact) le plus courant : dans un contrôle de ces collections de photos, environ une photo sur quatre en avait un ! Les ordinateurs peuvent écarter seulement la partie abîmée. Des chiffres propres aident à montrer comment des candidats médicaments changent les cellules !"
-      de: "Farbstoffklumpen sind der häufigste Fehler (Artefakt): Bei einer Prüfung dieser Fotosammlungen hatte etwa jedes vierte Foto einen! Computer können nur den verdorbenen Teil weglassen. Saubere Zahlen helfen zu zeigen, wie Wirkstoffkandidaten Zellen verändern!"
+      en: "Dye clumps are the most common flaw (artefact): in one of these photo collections, about one in four of the photos checked had one! A computer can leave out just the spoilt part. Clean numbers help show how drug candidates change cells!"
+      fr: "Les amas de colorant sont le défaut (artefact) le plus courant : dans l’une de ces collections, environ une photo contrôlée sur quatre en avait un ! Un ordinateur peut n’écarter que la partie abîmée. Des chiffres fiables aident à montrer comment des candidats-médicaments changent les cellules !"
+      de: "Farbstoffklumpen sind der häufigste Fehler (Artefakt): In einer dieser Fotosammlungen hatte etwa jedes vierte geprüfte Foto einen! Ein Computer kann gezielt nur den verdorbenen Teil weglassen. Saubere Zahlen helfen zu zeigen, wie Wirkstoffkandidaten Zellen verändern!"
 sources:
   - kind: database
     label: "Image Data Resource, idr0016-wawer-bioactivecompoundprofiling (screen 1251): human U2OS cells, compound Cell Painting experiment. Study licence CC0 1.0, copyright Wawer et al."

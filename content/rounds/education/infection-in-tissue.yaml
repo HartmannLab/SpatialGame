@@ -7,7 +7,7 @@ status: draft
 topics: [infection, immunology, spatial-omics, disease]
 context:
   en: "Researchers map a thin slice of infected tissue, for example a lung with COVID-19, to see what sits where."
-  fr: "Des scientifiques dressent la carte d’une fine coupe de tissu infecté, par exemple un poumon avec la COVID-19, pour voir ce qui se trouve où."
+  fr: "Des scientifiques dressent la carte d’une fine coupe de tissu infecté, par exemple un poumon avec la COVID-19, pour voir où se trouve quoi."
   de: "Forschende kartieren einen dünnen Schnitt aus infiziertem Gewebe, zum Beispiel einer Lunge mit COVID-19, um zu sehen, was wo sitzt."
 prompt:
   en: "Which of these could the map show?"
@@ -38,20 +38,20 @@ candidates:
     valid: true
     tier: 2
     note:
-      en: "In COVID-19 lungs, maps found the virus in the cells lining the tiny air sacs (alveoli), among others."
-      fr: "Dans les poumons atteints de COVID-19, les cartes ont trouvé le virus entre autres dans les cellules qui tapissent les minuscules sacs d’air (les alvéoles)."
+      en: "In COVID-19 lungs, maps showed the virus in the cells lining the tiny air sacs (alveoli), among others."
+      fr: "Dans les poumons atteints de COVID-19, les cartes ont montré le virus dans les cellules qui tapissent les minuscules sacs d’air (les alvéoles), entre autres."
       de: "In Lungen mit COVID-19 zeigte die Kartierung das Virus unter anderem in den Zellen, die die winzigen Lungenbläschen auskleiden."
   - id: alarm-genes
     label:
       en: "Which genes nearby cells switch on to fight back"
-      fr: "Quels gènes les cellules voisines allument pour se défendre"
+      fr: "Quels gènes les cellules voisines activent pour se défendre"
       de: "Welche Gene Zellen in der Nähe zur Abwehr anschalten"
     valid: true
     tier: 2
     note:
-      en: "Patches with the virus switched on different alarm genes (interferon response genes) from patches without it."
-      fr: "Les zones avec le virus allumaient d’autres gènes d’alarme (des gènes de réponse à l’interféron) que les zones sans virus."
-      de: "Bereiche mit Virus schalteten andere Alarmgene an (Interferon-Antwortgene) als Bereiche ohne Virus."
+      en: "In patches with the virus, cells switched on different alarm genes (interferon response genes) than in patches without it."
+      fr: "Là où se trouvait le virus, les cellules activaient d’autres gènes d’alarme (des gènes de réponse à l’interféron) que là où il était absent."
+      de: "Wo das Virus saß, schalteten die Zellen andere Alarmgene an (Interferon-Antwortgene) als dort, wo es fehlte."
   - id: damage
     label: { en: "Which parts of the tissue are damaged", fr: "Quelles parties du tissu sont abîmées", de: "Welche Teile des Gewebes geschädigt sind" }
     valid: true
@@ -69,7 +69,7 @@ candidates:
     tier: 3
     note:
       en: "In tuberculosis, immune cells gather around the bacteria in balls called granulomas. They can hold germs in, though some bacteria survive inside. Maps show who sits where in each one."
-      fr: "Dans la tuberculose, les cellules immunitaires se regroupent autour des bactéries en boules appelées granulomes. Elles peuvent retenir les microbes, même si certaines bactéries survivent à l’intérieur. Les cartes montrent qui se trouve où dans chacune."
+      fr: "Dans la tuberculose, les cellules immunitaires se regroupent autour des bactéries en boules appelées granulomes. Elles peuvent retenir les microbes, même si certaines bactéries survivent à l’intérieur. Les cartes montrent qui se trouve où dans chaque boule."
       de: "Bei Tuberkulose sammeln sich Immunzellen in Kugeln um die Bakterien, den sogenannten Granulomen. Sie können Keime festhalten, doch manche Bakterien überleben darin. Die räumliche Kartierung zeigt, wer in jeder Kugel wo sitzt."
   - id: breakfast
     label: { en: "What the germs had for breakfast", fr: "Ce que les microbes ont mangé au petit-déjeuner", de: "Was die Keime zum Frühstück hatten" }
@@ -107,7 +107,7 @@ reveal:
     text:
       en: "Germs, defenders and damage, all on one map! Maps like these (spatial omics) showed how COVID-19 harms the lungs, patch by patch."
       fr: "Microbes, défenseurs et dégâts, tout sur une seule carte ! Des cartes comme celles-ci (omique spatiale) ont montré comment la COVID-19 abîme les poumons, zone par zone."
-      de: "Keime, Verteidiger und Schäden, alles auf einen Blick! Solche Kartierungen („Spatial Omics“, räumliche Omik) haben gezeigt, wie COVID-19 die Lunge schädigt, Fleck für Fleck."
+      de: "Keime, Verteidiger und Schäden, alles auf einen Blick! Solche Kartierungen („Spatial Omics“, räumliche Omik) haben gezeigt, wie COVID-19 die Lunge schädigt, Stelle für Stelle."
   - speaker: lumma
     text:
       en: "In tuberculosis, they show how immune cells gather around bacteria in little balls. TB is preventable and curable, and knowing who sits where helps researchers look for even better treatments."

@@ -16,9 +16,9 @@ candidates:
     valid: true
     tier: 1
     note:
-      en: "Crypt-base columnar stem cells sit between Paneth cells, which with surrounding mesenchymal cells supply Wnt, EGF and Notch signals; their progeny move up onto the villi."
-      fr: "Les cellules souches cylindriques du fond des cryptes se logent entre les cellules de Paneth, qui fournissent avec les cellules mésenchymateuses voisines les signaux Wnt, EGF et Notch ; leur descendance migre vers les villosités."
-      de: "Die säulenförmigen Stammzellen der Kryptenbasis liegen zwischen Paneth-Zellen, die zusammen mit umgebenden Mesenchymzellen Wnt-, EGF- und Notch-Signale liefern; ihre Nachkommen wandern hinauf auf die Zotten."
+      en: "Crypt-base columnar stem cells sit between Paneth cells. Together with surrounding mesenchymal cells, Paneth cells supply Wnt, EGF and Notch signals. The stem cells' progeny move up onto the villi."
+      fr: "Les cellules souches cylindriques du fond des cryptes se logent entre les cellules de Paneth. Celles-ci fournissent, avec les cellules mésenchymateuses voisines, les signaux Wnt, EGF et Notch. La descendance des cellules souches migre vers les villosités."
+      de: "Die säulenförmigen Stammzellen der Kryptenbasis liegen zwischen Paneth-Zellen. Diese liefern zusammen mit den umgebenden Mesenchymzellen Wnt-, EGF- und Notch-Signale. Die Nachkommen der Stammzellen wandern hinauf auf die Zotten."
   - id: gc-zones
     label: { en: "Germinal centre: centroblasts dark zone, FDCs light zone", fr: "Centre germinatif : centroblastes en zone sombre, FDC en zone claire", de: "Keimzentrum: Zentroblasten in dunkler, FDCs in heller Zone" }
     valid: true
@@ -56,9 +56,9 @@ candidates:
     valid: true
     tier: 3
     note:
-      en: "Most haematopoietic stem cells sit next to sinusoids, supported by perivascular stromal cells (LepR+, CXCL12-abundant) and endothelium; this perivascular niche has largely replaced the older endosteal view."
-      fr: "La plupart des cellules souches hématopoïétiques se trouvent près des sinusoïdes, soutenues par des cellules stromales périvasculaires (LepR+, riches en CXCL12) et par l'endothélium ; cette niche périvasculaire a largement remplacé l'ancienne vision endostéale."
-      de: "Die meisten hämatopoetischen Stammzellen liegen an Sinusoiden, gestützt von perivaskulären Stromazellen (LepR+, CXCL12-reich) und Endothel; diese perivaskuläre Nische hat die ältere endosteale Sicht weitgehend abgelöst."
+      en: "Most haematopoietic stem cells (HSCs) sit next to sinusoids, supported by perivascular stromal cells (LepR+, CXCL12-abundant) and endothelium. This perivascular model has largely replaced the older endosteal one."
+      fr: "La plupart des cellules souches hématopoïétiques (CSH) se trouvent au contact des sinusoïdes, soutenues par des cellules stromales périvasculaires (LepR+, riches en CXCL12) et par l'endothélium. Ce modèle périvasculaire a largement remplacé l'ancien modèle endostéal."
+      de: "Die meisten hämatopoetischen Stammzellen (HSZ) liegen an Sinusoiden, unterstützt von perivaskulären Stromazellen (LepR+, CXCL12-reich) und Endothel. Dieses perivaskuläre Modell hat das ältere endosteale weitgehend abgelöst."
   - id: paneth-villus
     label: { en: "Small intestine: Paneth cells at the villus tips", fr: "Intestin grêle : cellules de Paneth au sommet des villosités", de: "Dünndarm: Paneth-Zellen an den Zottenspitzen" }
     valid: false
@@ -84,13 +84,13 @@ candidates:
     label: { en: "Kidney: macula densa in the proximal tubule", fr: "Rein : macula densa dans le tubule proximal", de: "Niere: Macula densa im proximalen Tubulus" }
     valid: false
     note:
-      en: "The macula densa is a patch of the distal tubule wall where it touches its own glomerulus's arterioles, part of the juxtaglomerular apparatus that senses salt."
-      fr: "La macula densa est une plage de la paroi du tubule distal, là où il touche les artérioles de son propre glomérule : elle fait partie de l'appareil juxtaglomérulaire, qui détecte le sel."
-      de: "Die Macula densa ist ein Abschnitt der Wand des distalen Tubulus, wo er die Arteriolen seines eigenen Glomerulus berührt, Teil des juxtaglomerulären Apparats, der den Salzgehalt misst."
+      en: "The macula densa is a patch of the distal tubule wall, where the tubule touches the arterioles of its own glomerulus. It is part of the juxtaglomerular apparatus, which senses salt."
+      fr: "La macula densa est une zone de la paroi du tubule distal, là où il touche les artérioles de son propre glomérule. Elle fait partie de l'appareil juxtaglomérulaire, qui détecte le sel."
+      de: "Die Macula densa ist ein Abschnitt in der Wand des distalen Tubulus, dort, wo er die Arteriolen seines eigenen Glomerulus berührt. Sie gehört zum juxtaglomerulären Apparat, der den Salzgehalt misst."
 reveal:
-  en: "Tissue architecture is the original spatial biology. Stem cells live in niches that hold and instruct them (crypt base, hair follicle bulge, under the muscle basal lamina, next to marrow vessels), and immune tissues split tasks by place (germinal centre dark and light zones, thymic cortex and medulla). These textbook structures make good positive controls for any new spatial method."
-  fr: "L'architecture tissulaire est la biologie spatiale originelle. Les cellules souches vivent dans des niches qui les retiennent et les instruisent (fond des cryptes, bulge du follicule pileux, sous la lame basale du muscle, près des vaisseaux de la moelle), et les tissus immunitaires se répartissent les tâches selon le lieu (zones sombre et claire du centre germinatif, cortex et médullaire du thymus). Ces structures de manuel font de bons contrôles positifs pour toute nouvelle méthode spatiale."
-  de: "Gewebearchitektur ist die Urform der Spatial Biology. Stammzellen leben in Nischen, die sie halten und steuern (Kryptengrund, Bulge des Haarfollikels, unter der Basallamina der Muskelfaser, an Gefäßen des Knochenmarks), und Immungewebe verteilen Aufgaben nach Ort (dunkle und helle Zone des Keimzentrums, Thymusrinde und -mark). Diese Lehrbuchstrukturen eignen sich gut als Positivkontrollen für jede neue räumliche Methode."
+  en: "Histology was spatial biology long before the term existed: a cell's position goes with its function. Stem cells live in niches, next to cells that support them and send them signals. Immune organs divide their work between zones, such as the dark and light zones of a germinal centre or the cortex and medulla of the thymus. These textbook structures make good positive controls for any new spatial method."
+  fr: "L'histologie faisait de la biologie spatiale bien avant que le terme existe : la position d'une cellule va de pair avec sa fonction. Les cellules souches vivent dans des niches, à côté de cellules qui les soutiennent et leur envoient des signaux. Les organes immunitaires répartissent leur travail entre plusieurs zones, comme les zones sombre et claire du centre germinatif ou le cortex et la médullaire du thymus. Ces structures bien connues font de bons contrôles positifs pour toute nouvelle méthode spatiale."
+  de: "Die Histologie war schon Spatial Biology, bevor es den Begriff gab: Die Position einer Zelle hängt mit ihrer Aufgabe zusammen. Stammzellen leben in Nischen, neben Zellen, die sie unterstützen und ihnen Signale geben. Immunorgane verteilen ihre Arbeit auf Zonen, etwa die dunkle und die helle Zone eines Keimzentrums oder Rinde und Mark des Thymus. Diese Lehrbuchstrukturen eignen sich gut als Positivkontrollen für jede neue räumliche Methode."
 sources:
   - kind: literature
     label: "Sato T et al. (2011) Paneth cells constitute the niche for Lgr5 stem cells in intestinal crypts. Nature 469:415-418"

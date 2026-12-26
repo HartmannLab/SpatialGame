@@ -8,15 +8,15 @@ status: draft
 topics: [histology]
 context:
   en: "This is real lung tissue. Most of it is thin-walled air sacs, where the air you breathe arrives."
-  fr: "Voici un vrai tissu de poumon. L'essentiel, ce sont des sacs d'air aux parois fines, où arrive l'air que tu respires."
-  de: "Das ist echtes Lungengewebe. Das meiste sind dünnwandige Luftbläschen, in denen deine Atemluft ankommt."
+  fr: "Voici du vrai tissu de poumon. Il est surtout fait de petits sacs d'air aux parois fines, où arrive l'air que tu respires."
+  de: "Das ist echtes Lungengewebe. Es besteht vor allem aus dünnwandigen Lungenbläschen, in denen deine Atemluft ankommt."
 prompt:
   en: "Tap three blood vessels."
   fr: "Sélectionne trois vaisseaux sanguins."
   de: "Tippe auf drei Blutgefäße."
 hint:
   en: "Vessels are tubes with a wall of their own, packed with bright red blood cells."
-  fr: "Les vaisseaux sont des tubes avec leur propre paroi, remplis de globules rouge vif."
+  fr: "Les vaisseaux sont des tubes qui ont leur propre paroi. Ils sont remplis de globules rouges, d'un rouge vif."
   de: "Gefäße sind Röhren mit eigener Wand, vollgepackt mit leuchtend roten Blutkörperchen."
 image:
   src: blood-vessels/normal-lung-yale-rosen.jpg
@@ -60,13 +60,13 @@ targets:
 reveal:
   - speaker: lumma
     text:
-      en: "Blood vessels are tubes with a wall. The big round one is a small artery bringing blood to the air sacs, whose thin walls are a web of tiny vessels (capillaries) where red blood cells pick up oxygen."
-      fr: "Les vaisseaux sanguins sont des tubes avec une paroi. Le gros rond est une petite artère qui apporte le sang aux sacs d'air, dont les fines parois forment un réseau de minuscules vaisseaux (les capillaires) où les globules rouges se chargent en oxygène."
-      de: "Blutgefäße sind Röhren mit einer Wand. Das große runde ist eine kleine Arterie, die Blut zu den Lungenbläschen bringt. Deren dünne Wände sind ein Netz aus winzigen Gefäßen (Kapillaren), in denen rote Blutkörperchen Sauerstoff aufnehmen."
+      en: "See the big round vessel at the bottom left? It's a small artery bringing blood to the air sacs. Their thin walls are a web of tiny vessels (capillaries), where red blood cells pick up oxygen."
+      fr: "Tu vois le gros vaisseau rond en bas à gauche ? C'est une petite artère qui apporte le sang aux sacs d'air. Leurs fines parois forment un réseau de minuscules vaisseaux (les capillaires), où les globules rouges se chargent en oxygène."
+      de: "Siehst du das große runde Gefäß unten links? Das ist eine kleine Arterie, die Blut zu den Lungenbläschen bringt. Deren dünne Wände sind ein Netz aus winzigen Gefäßen (Kapillaren), in denen rote Blutkörperchen Sauerstoff aufnehmen."
   - speaker: noly
     text:
-      en: "And that loose red clump in an air sac? No wall around it, so not a vessel: just a few spilled blood cells. Tumours, by the way, send signals to grow new vessels (angiogenesis), and some cancer medicines block that!"
-      fr: "Et ce petit amas rouge, tout seul dans un sac d'air ? Pas de paroi autour, donc pas un vaisseau : juste quelques globules échappés. Au fait, les tumeurs envoient des signaux pour faire pousser de nouveaux vaisseaux (angiogenèse), et certains médicaments contre le cancer bloquent ça !"
+      en: "And that loose red clump in an air sac? No wall around it, so not a vessel: just a few spilled blood cells. Tumours, by the way, send signals that make new vessels grow (angiogenesis), and some cancer medicines block that!"
+      fr: "Et ce petit amas rouge, tout seul dans un sac d'air ? Pas de paroi autour, donc pas un vaisseau : juste quelques globules échappés. Au fait, les tumeurs envoient des signaux pour faire pousser de nouveaux vaisseaux (angiogenèse), et certains médicaments contre le cancer bloquent ça !"
       de: "Und der lose rote Klumpen in einem Lungenbläschen? Keine Wand drumherum, also kein Gefäß: nur ein paar ausgetretene Blutkörperchen. Tumoren senden übrigens Signale, damit neue Gefäße wachsen (Angiogenese), und manche Krebsmedikamente blockieren das!"
 sources:
   - kind: website

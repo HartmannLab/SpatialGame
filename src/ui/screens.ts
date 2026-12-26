@@ -16,11 +16,13 @@ import { playSpot } from "../rounds/spot";
 import { note, revealSummary, revealView, say } from "./dialogue";
 import { clear, clicked, h, wait } from "./dom";
 import { showCredits } from "./credits";
+import { globe } from "./globe";
 import { hostSprite } from "./host";
 import { showIntro } from "./intro";
 import { askLeave, releaseBack, trapBack } from "./leave";
 import { levelLabel, postage, showPostage } from "./postage";
 import { promptCard } from "./prompt";
+import { getReady } from "./ready";
 import { isReviewer, onTripleTap, toggleReviewer } from "./reviewer";
 import { zoomStrip } from "./zoom";
 
@@ -107,7 +109,7 @@ export function showTitle(): void {
     showTitle();
     toast(t(on ? "reviewer.on" : "reviewer.off"));
   });
-  const scene = h("div", { class: "title-scene", "aria-hidden": "true" }, ufo, sprite("earth", 6, "earth"), h("div", { class: "poster-host left" }, hostSprite("lumma", "happy", 4).el), h("div", { class: "poster-host right" }, hostSprite("noly", "happy", 4).el));
+  const scene = h("div", { class: "title-scene", "aria-hidden": "true" }, ufo, globe("earth"), h("div", { class: "poster-host left" }, hostSprite("lumma", "happy", 4).el), h("div", { class: "poster-host right" }, hostSprite("noly", "happy", 4).el));
   const reviewed = allRounds.filter((r) => r.status === "reviewed").length;
   // Language: the current flag; tapping it opens the offered languages (release builds only offer reviewed translations).
   const flags = LANGUAGES.length > 1 ? languageMenu() : null;
@@ -150,7 +152,7 @@ function albumEl(): HTMLElement {
   return h(
     "section",
     { class: "album" },
-    h("h2", {}, t("album.title"), " ", h("span", {}, t("album.count", { n: have, total: levels.length }))),
+    h("h2", {}, h("span", {}, t("album.title")), " ", h("span", { class: "album-count" }, t("album.count", { n: have, total: levels.length }))),
     h(
       "div",
       { class: "album-page" },
@@ -158,7 +160,7 @@ function albumEl(): HTMLElement {
         h(
           "button",
           { class: "album-slot", type: "button", "aria-label": album[l.id] ? levelLabel(l) : t("album.empty"), onclick: () => showPostage(l, i, album[l.id], Math.ceil((fractionForLevel(i, levels.length) * usual) / 10) * 10) },
-          postage(l, i, 38, Boolean(album[l.id])),
+          postage(l, i, 48, Boolean(album[l.id])),
         ),
       ),
     ),
@@ -261,6 +263,9 @@ async function runSession(kind: Kind): Promise<void> {
     const dots = h("div", { class: "progress" }, ...rounds.map((_, j) => h("span", { class: j < i ? "done" : j === i ? "now" : "" })));
     const score = h("span", { class: "score" }, pts(total));
     const body = h("div", { class: "round-body" });
+    const question = promptCard(round);
+    // A timed round first says so; its question appears together with the running clock.
+    const ready = round.type === "name" ? getReady(round) : null;
     root.append(
       h(
         "div",
@@ -272,9 +277,15 @@ async function runSession(kind: Kind): Promise<void> {
       ),
       dots,
       isReviewer() ? h("p", { class: "round-id" }, `id: ${round.id}`) : "",
-      promptCard(round),
+      ready?.el ?? question,
       body,
     );
+    if (ready) {
+      await ready.started;
+      if (!ready.el.isConnected) return;
+      ready.el.replaceWith(question);
+      window.scrollTo(0, 0);
+    }
     const outcome = await play(round, body);
     if (!body.isConnected) return; // the player left for the title screen (or a new session): drop this one
     results.push(outcome.result);

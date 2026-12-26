@@ -68,9 +68,9 @@ answers:
       "seb derm", "cradle cap"]
     tier: 1
     note:
-      en: "Dandruff is the mildest form of seborrhoeic dermatitis, so they count as one answer."
-      fr: "Les pellicules sont la forme la plus légère de la dermatite séborrhéique, donc elles comptent pour une seule réponse."
-      de: "Schuppen sind die mildeste Form der seborrhoischen Dermatitis, deshalb zählen sie als eine Antwort."
+      en: "Dandruff is the mildest form of seborrhoeic dermatitis, so the two count as one answer."
+      fr: "Les pellicules sont la forme la plus légère de la dermatite séborrhéique, donc les deux comptent pour une seule réponse."
+      de: "Schuppen sind die mildeste Form der seborrhoischen Dermatitis, deshalb zählen beide als eine Antwort."
     names:
       fr: ["Pellicules (dermatite séborrhéique)", "Pellicules", "Dermatite séborrhéique", "Eczéma séborrhéique",
         "Croûtes de lait"]
@@ -637,8 +637,8 @@ wrong:
     aliases: ["skin infections", "bacterial skin infection", "viral skin infection", "fungal skin infection", "fungal infection", "fungus"]
     note:
       en: "Which one? Impetigo, cellulitis, ringworm and athlete's foot are a few that count."
-      fr: "Laquelle ? L’impétigo, la cellulite infectieuse, la teigne et le pied d’athlète en font partie."
-      de: "Welche? Impetigo, Wundrose, Hautpilz und Fußpilz sind ein paar, die zählen."
+      fr: "Laquelle ? L’impétigo, la cellulite infectieuse, la teigne et le pied d’athlète, par exemple, comptent."
+      de: "Welche? Impetigo, Wundrose, Hautpilz und Fußpilz zählen zum Beispiel."
     names:
       fr: ["Infection de la peau", "Infection cutanée", "Infection fongique", "Mycose", "Champignon", "Champignons"]
       de: ["Hautinfektion", "Hautinfekt", "Pilzinfektion", "Pilz"]
@@ -676,7 +676,7 @@ wrong:
     aliases: []
     note:
       en: "Cellulite is a normal dimpling of the fat layer under the skin, not a skin condition."
-      fr: "La cellulite (peau d’orange) est un capiton normal de la graisse sous la peau, pas une maladie de peau. Si tu pensais à l’infection, essaie « cellulite infectieuse » !"
+      fr: "La cellulite (peau d’orange), ce sont des creux tout à fait normaux dans la graisse sous la peau, pas une maladie de peau. Si tu pensais à l’infection, essaie « cellulite infectieuse » !"
       de: "Cellulite ist eine normale Dellenbildung im Fettgewebe unter der Haut, keine Hauterkrankung."
     names:
       fr: ["Peau d’orange", "Capitons"]
@@ -687,7 +687,7 @@ wrong:
     note:
       en: "Cuts, bruises, burns and bites are injuries, not skin conditions. Sunburn counts: health guides list it as a skin reaction to UV light."
       fr: "Les coupures, les bleus, les brûlures et les piqûres sont des blessures, pas des affections de la peau. Le coup de soleil compte : les guides de santé le classent comme une réaction de la peau aux UV."
-      de: "Schnitte, blaue Flecken, Verbrennungen und Stiche sind Verletzungen, keine Hauterkrankungen. Sonnenbrand zählt: Gesundheitsratgeber führen ihn als Reaktion der Haut auf UV-Licht."
+      de: "Schnittwunden, blaue Flecken, Verbrennungen und Stiche sind Verletzungen, keine Hauterkrankungen. Sonnenbrand zählt: Gesundheitsratgeber führen ihn als Reaktion der Haut auf UV-Licht."
     names:
       fr: ["Coupure", "Coupures", "Bleu", "Bleus", "Ecchymose", "Brûlure", "Brûlures", "Égratignure", "Égratignures",
         "Écorchure", "Plaie", "Plaies", "Piqûre", "Piqûres", "Piqûre d’insecte", "Piqûres d’insectes",
@@ -710,8 +710,8 @@ wrong:
     aliases: ["varicose vein"]
     note:
       en: "Varicose veins are swollen veins under the skin, a blood vessel condition. The itchy varicose eczema they can cause does count!"
-      fr: "Les varices sont des veines gonflées sous la peau, un problème de vaisseaux sanguins. L’eczéma variqueux qui démange, qu’elles peuvent provoquer, compte !"
-      de: "Krampfadern sind geschwollene Venen unter der Haut, ein Problem der Blutgefäße. Das juckende Stauungsekzem, das sie auslösen können, zählt!"
+      fr: "Les varices sont des veines gonflées sous la peau, un problème de vaisseaux sanguins. Elles peuvent provoquer un eczéma variqueux, qui démange : lui, il compte !"
+      de: "Krampfadern sind geschwollene Venen unter der Haut, ein Problem der Blutgefäße. Das juckende Stauungsekzem, das sie auslösen können, zählt aber!"
     names:
       fr: ["Varices", "Varice"]
       de: ["Krampfadern", "Krampfader", "Varizen"]
@@ -720,11 +720,11 @@ reveal:
     text:
       en: "We listed conditions of the skin, hair and nails from Earthling health guides: rashes, skin infections, lumps and bumps, and skin cancers. Freckles, wrinkles and scars are normal, and cuts or bruises are injuries, so they weren't on our list."
       fr: "Nous avons listé les affections de la peau, des cheveux et des ongles d’après les guides de santé terriens : éruptions, infections de la peau, boules et bosses, et cancers de la peau. Les taches de rousseur, les rides et les cicatrices sont normales, et les coupures ou les bleus sont des blessures, donc ils n’étaient pas sur notre liste."
-      de: "Wir haben Erkrankungen von Haut, Haaren und Nägeln aus den Gesundheitsratgebern der Erdlinge gesammelt: Ausschläge, Hautinfektionen, Knoten und Beulen und Hautkrebs. Sommersprossen, Falten und Narben sind normal, und Schnitte oder blaue Flecken sind Verletzungen, deshalb standen sie nicht auf unserer Liste."
+      de: "Wir haben Erkrankungen von Haut, Haaren und Nägeln aus den Gesundheitsratgebern der Erdlinge gesammelt: Ausschläge, Hautinfektionen, Knoten, Beulen und Hautkrebs. Sommersprossen, Falten und Narben sind normal, und Schnittwunden oder blaue Flecken sind Verletzungen, deshalb standen sie nicht auf unserer Liste."
   - speaker: noly
     text:
       en: "Skin is packed with immune cells right under the surface. Researchers map where they sit in psoriasis, eczema and melanoma to see what goes wrong, and what helps!"
-      fr: "La peau est remplie de cellules immunitaires juste sous la surface. Les chercheurs cartographient où elles se trouvent dans le psoriasis, l’eczéma et le mélanome pour voir ce qui se dérègle, et ce qui aide !"
+      fr: "La peau est remplie de cellules immunitaires juste sous la surface. Les chercheurs cartographient leur position dans le psoriasis, l’eczéma et le mélanome pour voir ce qui se dérègle, et ce qui aide !"
       de: "Die Haut steckt direkt unter der Oberfläche voller Immunzellen. Forschende kartieren, wo sie bei Schuppenflechte, Neurodermitis und Melanom sitzen, um zu sehen, was schiefläuft und was hilft!"
 sources:
   - kind: website

@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["numpy", "scipy", "scikit-image", "pillow"]
+# dependencies = ["numpy", "scipy", "pillow"]
 # ///
 """Cell maps for four rounds, drawn from real single-cell positions (CODEX, colorectal cancer).
 
@@ -10,14 +10,12 @@ Input: data/raw/crc-codex/cells.csv (gitignored), the columns File Name, X:X, Y:
 CRC_clusters_neighborhoods_markers.csv. Run `uv run tools/crc_maps.py --fetch` once to stream those columns (the full
 file is 223 MB and is not kept).
 Run from the repository root; it rewrites content/images/<round>/ and prints
-the numbers quoted in the rounds, plus the target polygon of misleading-window.
+the numbers quoted in the rounds, plus the corners of the four fields of misleading-window.
 """
-import csv, collections, io, json, os, sys, urllib.request
+import csv, collections, io, os, sys, urllib.request
 import numpy as np
 from PIL import Image, ImageDraw
-from scipy import ndimage as ndi
 from scipy.spatial import cKDTree
-from skimage import measure
 
 CELLS = "data/raw/crc-codex/cells.csv"
 FILE = "https://data.mendeley.com/public-files/datasets/mpjzbtfgfr/files/c24351b3-76d7-444f-9edf-0246356b0c78/file_downloaded"
@@ -52,9 +50,8 @@ def load():
         if c: f[r["File Name"]].append((float(r["X:X"])*UM, float(r["Y:Y"])*UM, c, r["groups"], r["patients"]))
     return {k: (np.array([[a[0], a[1]] for a in v]), np.array([a[2] for a in v]), v[0][3], v[0][4]) for k, v in f.items()}
 
-from PIL import Image, ImageDraw
 BG = (29, 24, 56)
-COL = {"tumour": (255, 111, 158), "T": (255, 215, 94), "B": (96, 180, 255), "mac": (95, 212, 150), "other": (122, 113, 168)}
+COL = {"tumour": (255, 111, 158), "T": (255, 215, 94), "B": (96, 180, 255), "mac": (95, 212, 150), "other": (146, 146, 152)}
 def crop(xy, t, size=540, cx=None, cy=None):
     mn, mx = xy.min(0), xy.max(0); c = np.array([cx if cx is not None else (mn[0]+mx[0])/2, cy if cy is not None else (mn[1]+mx[1])/2]); o = c - size/2
     k = ((xy >= o) & (xy < o + size)).all(1); return xy[k] - o, t[k]
@@ -104,30 +101,28 @@ for n, k in (("in-a", "reg045_A"), ("in-b", "reg031_A"), ("in-c", "reg003_B"), (
 size = 420; xy, t = crop(*D["reg013_B"][:2], size=size); t = np.where(t == "tumour", "tumour", "other"); S = spots(size, off=(35, 40))
 sm, v = spotmap(xy, t, S, size); save(sm, "spots-from-cells", "spot-map", 85); shown.append(("spot-map", sm.resize((400, 400))))
 inside = (((xy[:, None] - S[None])**2).sum(2) < 27.5**2).any(1)
-gap = t.copy(); gap[~inside] = rng.permutation(gap[~inside]); isl = t.copy(); isl[~inside] = "other"; mir = xy*[-1, 1] + [size, 0]; flip = xy*[1, -1] + [0, size]; mix = rng.permutation(t)
+gap = t.copy(); gap[~inside] = rng.permutation(gap[~inside]); isl = t.copy(); isl[~inside] = "other"; mix = rng.permutation(t)
+# Decoys keep every cell in place (no turning or mirroring: serial sections could be turned, so that would be arguable).
+btw = np.where(inside, "other", t)  # tumour cells only where no spot looks
+dil = t.copy(); near = ((xy[:, None] - S[None])**2).sum(2).argmin(1); r2 = np.random.default_rng(7)
+for zone in [np.flatnonzero((t == "tumour") & inside & (near == i)) for i in range(len(S))] + [np.flatnonzero((t == "tumour") & ~inside)]:
+    dil[r2.permutation(zone)[:round(len(zone)/2)]] = "other"  # half of the tumour cells replaced, spot by spot
 def ringed(a, b):
     im = draw(a, b, size=size, col=tum, r_um=4.2).resize((1600, 1600), Image.LANCZOS); d = ImageDraw.Draw(im); f = 1600/size
     for x, y in S: d.ellipse([(x-27.5)*f, (y-27.5)*f, (x+27.5)*f, (y+27.5)*f], outline=(255, 248, 239), width=7)
     return im.resize((400, 400), Image.LANCZOS)
-for n, a, b in (("real", xy, t), ("islands", xy, isl), ("gaps-shuffled", xy, gap), ("mirrored", mir, t), ("flipped", flip, t), ("all-shuffled", xy, mix)):
+for n, a, b in (("real", xy, t), ("islands", xy, isl), ("gaps-shuffled", xy, gap), ("between", xy, btw), ("diluted", xy, dil), ("all-shuffled", xy, mix)):
     add("spots-from-cells", n, ringed(a, b)); w = spotmap(a, b, S, size)[1]
+    print("spots", n, [None if x is None else round(100*float(x)) for x in w])
     diff = [abs((p or 0)-(q or 0)) for p, q in zip(v, w)]; info["spots " + n] = ("same spot map" if v == w else f"differs in {sum(x > .25 for x in diff)} of {len(v)} spots by more than 25 points", round(100*float((b == 'tumour').mean())))
-# C: where a small window overestimates the T-cell share
-k = "reg018_B"; xy, t = crop(*D[k][:2], size=540); base = float((t == "T").mean()); im = draw(xy, t, size=540, px=640, col=two, r_um=4.4, ss=3)
-d = ImageDraw.Draw(im); w = 640*100/540; d.rectangle([640-w-10, 640-w-10, 640-10, 640-10], outline=(255, 248, 239), width=3); save(im, "misleading-window", "t-cell-map", 82)
-g = np.arange(0, 541, 5.); M = np.zeros((len(g), len(g)))
-for i, y in enumerate(g):
-    for j, x in enumerate(g):
-        q = (abs(xy[:, 0]-x) < 50) & (abs(xy[:, 1]-y) < 50); ok = 40 <= x <= 500 and 40 <= y <= 500 and q.sum() >= 20
-        M[i, j] = (t[q] == "T").mean()/base if ok else 0
-polys = []
-for c in measure.find_contours(np.pad(ndi.gaussian_filter(M, .8), 1), 2.0):
-    c = measure.approximate_polygon((c-1)*5/540, .008)[:-1, ::-1]
-    if len(c) > 3 and abs(sum(c[i-1][0]*c[i][1]-c[i][0]*c[i-1][1] for i in range(len(c))))/2 > .002: polys.append([[round(float(min(1, max(0, a))), 3), round(float(min(1, max(0, b))), 3)] for a, b in c])
-info["window"] = (k, len(t), "overall T share", round(base, 3), "best", round(float(M.max()), 1), "area >=2x", round(float((M >= 2).mean()), 3), "polys", len(polys))
-side = lambda x0, x1: float(np.mean(M[(g >= 40) & (g <= 500)][:, (g >= x0) & (g <= x1)])); sm = ndi.gaussian_filter(M, .8); info["window shares"] = ("max in target", round(float(sm.max()), 2), "median right third", round(float(np.median(M[(g >= 40) & (g <= 500)][:, (g >= 360) & (g <= 500)])) * base, 3))
-print("targets:", json.dumps(polys)); o = im.copy(); d = ImageDraw.Draw(o)
-for p in polys: q = [(a*640, b*640) for a, b in p]; d.line(q + [q[0]], fill=(0, 255, 0), width=4)
-shown.append(("window+targets", o.resize((400, 400))))
+# C: four fields of one patient's tumour. Which single field comes closest to the four together? 500 um is a field size
+# that multiplexed imaging studies use; the regions are 720 x 540 um, so each field is the centre of one region.
+W, G, PX = 500, 20, 800; side = (PX - G)/2; im = Image.new("RGB", (PX, PX), (255, 248, 239)); cells = hits = 0; fields = []
+for i, k in enumerate(("reg050_B", "reg050_A", "reg049_A", "reg049_B")):  # upper left, upper right, lower left, lower right
+    xy, t = crop(*D[k][:2], size=W); isT = t == "T"; cells += len(t); hits += isT.sum(); x, y = (i % 2)*(side + G), (i//2)*(side + G)
+    im.paste(draw(xy, t, size=W, px=round(side), col=two, r_um=4.6), (round(x), round(y)))
+    fields.append((k, "patient " + D[k][3], len(t), round(100*float(isT.mean()), 1), [round(float(v)/PX, 3) for v in (x, y, x + side, y + side)]))
+save(im, "misleading-window", "four-fields", 82); shown.append(("four fields", im.resize((400, 400), Image.LANCZOS)))
+info["fields"] = (*fields, "all four together", round(100*float(hits/cells), 1), "mean of the four", round(float(np.mean([f[3] for f in fields])), 1))
 [print(a, b) for a, b in info.items()]
-os.makedirs("data/raw/crc-codex", exist_ok=True); sheet(shown, 7, "data/raw/crc-codex/contact-sheet.jpg", w=205)
+sheet(shown, 7, "data/raw/crc-codex/contact-sheet.jpg", w=205)

@@ -19,12 +19,12 @@ status: draft
 topics: [disease, history, society]
 prompt:
   en: "Name as many people as you can who became a public face of a disease or medical condition."
-  fr: "Nomme autant de personnes que possible devenues le visage public d'une maladie ou d'un problème de santé."
+  fr: "Cite autant de personnes que possible qui sont devenues le visage d'une maladie ou d'un problème de santé."
   de: "Nenne so viele Menschen wie möglich, die zum öffentlichen Gesicht einer Krankheit oder eines Leidens wurden."
 prompt_note:
-  en: "Patients, relatives or campaigners, including for research. (sources: patient foundations, archives and research papers)"
-  fr: "Patients, proches ou militants, y compris pour la recherche. (sources : associations de patients, archives et articles de recherche)"
-  de: "Betroffene, Angehörige oder Engagierte, auch für die Forschung. (Quellen: Patientenstiftungen, Archive und Fachartikel)"
+  en: "Patients, relatives, campaigners, or people whose case advanced research. (sources: patient foundations, archives and research papers)"
+  fr: "Patients, proches, militants, ou personnes dont le cas a fait avancer la recherche. (sources : associations de patients, archives et articles de recherche)"
+  de: "Betroffene, Angehörige, Engagierte oder Menschen, deren Fall die Forschung vorangebracht hat. (Quellen: Patientenstiftungen, Archive und Fachartikel)"
 time_limit_s: 60
 suggest_typos: true
 multi: true
@@ -35,9 +35,9 @@ answers:
     aliases: ["Lacks", "Henrietta"]
     tier: 1
     note:
-      en: "Her cervical cancer cells, taken in 1951 without her knowledge or consent, became HeLa, the first lasting human cell line; her family now has a say in access to its genome data."
-      fr: "Ses cellules de cancer du col de l'utérus, prélevées en 1951 à son insu et sans son consentement, sont devenues HeLa, la première lignée de cellules humaines durable ; sa famille a désormais son mot à dire sur l'accès à son génome."
-      de: "Ihre Gebärmutterhalskrebszellen, 1951 ohne ihr Wissen und ihre Zustimmung entnommen, wurden zu HeLa, der ersten dauerhaften menschlichen Zelllinie; ihre Familie entscheidet heute beim Zugang zu deren Genomdaten mit."
+      en: "Her cervical cancer cells, taken in 1951 without her knowledge or consent, became HeLa, the first immortal human cell line; her family now has a say in access to its genome data."
+      fr: "Ses cellules de cancer du col de l'utérus, prélevées en 1951 à son insu et sans son consentement, sont devenues HeLa, la première lignée cellulaire humaine immortelle ; sa famille a désormais son mot à dire sur l'accès aux données du génome de HeLa."
+      de: "Ihre Gebärmutterhalskrebszellen, 1951 ohne ihr Wissen und ihre Zustimmung entnommen, wurden zu HeLa, der ersten unsterblichen menschlichen Zelllinie; ihre Familie entscheidet heute mit, wer Zugang zu den HeLa-Genomdaten erhält."
   - canonical: "Angelina Jolie"
     aliases: ["Jolie", "Angelina", "Angelina Jolie Pitt"]
     tier: 1
@@ -57,8 +57,8 @@ answers:
     tier: 1
     note:
       en: "Physicist who lived with motor neurone disease (ALS) for 55 years, from age 21, and was a patron of a UK charity for the disease."
-      fr: "Physicien qui a vécu 55 ans avec la maladie de Charcot (SLA), depuis ses 21 ans, et parrainait une association britannique consacrée à cette maladie."
-      de: "Physiker, der ab seinem 21. Lebensjahr 55 Jahre mit ALS lebte und Schirmherr einer britischen Hilfsorganisation für diese Krankheit war."
+      fr: "Physicien qui a vécu 55 ans avec la maladie de Charcot (SLA), à partir de ses 21 ans, et qui parrainait une association britannique consacrée à cette maladie."
+      de: "Physiker, der ab dem Alter von 21 Jahren 55 Jahre lang mit ALS lebte und Schirmherr einer britischen Hilfsorganisation für diese Krankheit war."
   - canonical: "Lou Gehrig"
     aliases: ["Gehrig", "Lou Gherig", "Gherig", "Henry Louis Gehrig"]
     tier: 1
@@ -70,8 +70,8 @@ answers:
     aliases: ["Magic", "Earvin Johnson", "Earvin Magic Johnson"]
     tier: 1
     note:
-      en: "Basketball star who announced in 1991 that he had HIV, changing how many people saw the virus, and has campaigned on HIV since."
-      fr: "Star du basket qui a annoncé en 1991 être séropositif, changeant le regard de beaucoup sur le virus, et milite depuis contre le VIH."
+      en: "Basketball star who announced in 1991 that he had HIV, which changed the way many people saw the virus; he has campaigned on HIV since."
+      fr: "Star du basket qui a annoncé en 1991 être séropositif, ce qui a changé le regard de beaucoup de gens sur le virus ; il s'engage depuis dans la lutte contre le VIH."
       de: "Basketballstar, der 1991 bekannt gab, HIV-positiv zu sein, damit den Blick vieler auf das Virus veränderte und sich seither gegen HIV engagiert."
   - canonical: "Christopher Reeve"
     aliases: ["Reeve", "Reeves", "Christopher Reeves", "Chris Reeve"]
@@ -85,7 +85,7 @@ answers:
     tier: 1
     note:
       en: "Singer who confirmed he had AIDS a day before he died in 1991; his bandmates and manager then set up an AIDS charity in his name."
-      fr: "Chanteur qui a confirmé être atteint du sida la veille de sa mort en 1991 ; ses musiciens et son manager ont ensuite créé une association de lutte contre le sida à son nom."
+      fr: "Chanteur qui a confirmé être atteint du sida la veille de sa mort en 1991 ; les autres membres du groupe et son manager ont ensuite créé une association de lutte contre le sida à son nom."
       de: "Sänger, der einen Tag vor seinem Tod 1991 bestätigte, an AIDS erkrankt zu sein; seine Bandkollegen und sein Manager gründeten danach eine AIDS-Stiftung in seinem Namen."
   - canonical: "Muhammad Ali"
     aliases: ["Ali", "Muhammed Ali", "Mohammed Ali", "Cassius Clay"]
@@ -108,7 +108,7 @@ answers:
     tier: 2
     note:
       en: "Teenager with haemophilia who got HIV from a blood product and fought to go back to school; a US HIV care programme bears his name."
-      fr: "Adolescent hémophile, contaminé par le VIH via un produit sanguin, qui s'est battu pour retourner à l'école ; un programme américain de soins du VIH porte son nom."
+      fr: "Adolescent hémophile, contaminé par le VIH via un produit sanguin, qui s'est battu pour retourner à l'école ; un programme américain de prise en charge du VIH porte son nom."
       de: "Jugendlicher mit Hämophilie, der sich über ein Blutprodukt mit HIV infizierte und für seine Rückkehr in die Schule kämpfte; ein US-Programm zur HIV-Versorgung trägt seinen Namen."
   - canonical: "Emily Whitehead"
     aliases: ["Whitehead", "Emily"]
@@ -122,9 +122,9 @@ answers:
     tier: 2
     names: { fr: ["Timothy Ray Brown", "patient de Berlin"], de: ["Timothy Ray Brown", "Berliner Patient"] }
     note:
-      en: "The \"Berlin patient\", first person cured of HIV, after stem cell transplants for leukaemia from a donor lacking a working CCR5 gene."
-      fr: "Le « patient de Berlin », première personne guérie du VIH, après des greffes de cellules souches contre une leucémie, d'un donneur dépourvu de gène CCR5 fonctionnel."
-      de: "Der „Berliner Patient“, der erste von HIV geheilte Mensch, nach Stammzelltransplantationen gegen Leukämie von einem Spender ohne funktionierendes CCR5-Gen."
+      en: "The \"Berlin patient\", the first person cured of HIV: the stem cell transplants he had for leukaemia came from a donor without a working CCR5 gene."
+      fr: "Le « patient de Berlin », première personne guérie du VIH : les greffes de cellules souches reçues contre sa leucémie venaient d'un donneur sans gène CCR5 fonctionnel."
+      de: "Der „Berliner Patient“, der erste von HIV geheilte Mensch: Die Stammzelltransplantate, die er gegen Leukämie erhielt, kamen von einem Spender ohne funktionierendes CCR5-Gen."
   - canonical: "Henry Molaison"
     aliases: ["Molaison", "HM", "Patient HM", "Henry Gustav Molaison"]
     tier: 2
@@ -152,21 +152,21 @@ answers:
     names: { fr: ["Diana, princesse de Galles", "princesse Diana"], de: ["Diana, Prinzessin von Wales", "Prinzessin Diana"] }
     note:
       en: "In 1987 she shook hands with patients with AIDS without gloves, challenging the fear that HIV spreads by touch."
-      fr: "En 1987, elle a serré sans gants la main de patients atteints du sida, défiant la peur d'une transmission du VIH par le toucher."
+      fr: "En 1987, elle a serré la main de patients atteints du sida sans porter de gants, alors que beaucoup craignaient que le VIH se transmette par le toucher."
       de: "1987 schüttelte sie Menschen mit AIDS ohne Handschuhe die Hand und stellte sich damit gegen die Angst, HIV werde durch Berührung übertragen."
   - canonical: "Elizabeth Taylor"
     aliases: ["Liz Taylor", "Dame Elizabeth Taylor", "Elizabeth Rosemond Taylor"]
     tier: 2
     note:
-      en: "Actor who in 1985 became founding chair of an AIDS research foundation, one of the first stars to campaign on AIDS."
-      fr: "Actrice qui a présidé dès 1985 une fondation de recherche sur le sida, l'une des premières stars à s'engager contre le sida."
-      de: "Schauspielerin, die 1985 Gründungsvorsitzende einer AIDS-Forschungsstiftung wurde, als einer der ersten Stars, die sich gegen AIDS engagierten."
+      en: "Actor and one of the first stars to campaign on AIDS; in 1985 she became founding chair of an AIDS research foundation."
+      fr: "Actrice et l'une des premières stars à s'engager contre le sida ; en 1985, elle est devenue la première présidente d'une fondation de recherche sur cette maladie."
+      de: "Schauspielerin und einer der ersten Stars, die sich gegen AIDS engagierten; 1985 wurde sie Gründungsvorsitzende einer AIDS-Forschungsstiftung."
   - canonical: "Franklin D. Roosevelt"
     aliases: ["FDR", "Roosevelt", "Franklin Roosevelt", "Franklin Delano Roosevelt", "President Roosevelt"]
     tier: 2
     note:
       en: "Paralysed in 1921 by an illness diagnosed as polio; as US president he founded the polio foundation that funded the Salk vaccine."
-      fr: "Paralysé en 1921 par une maladie diagnostiquée comme la polio ; président des États-Unis, il a fondé la fondation contre la polio qui a financé le vaccin de Salk."
+      fr: "Paralysé en 1921 par une maladie diagnostiquée comme la polio ; devenu président des États-Unis, il a créé la fondation contre la polio qui a financé le vaccin de Salk."
       de: "1921 durch eine als Kinderlähmung diagnostizierte Krankheit gelähmt; als US-Präsident gründete er die Polio-Stiftung, die den Salk-Impfstoff finanzierte."
   - canonical: "Jesse Gelsinger"
     aliases: ["Gelsinger"]
@@ -196,21 +196,21 @@ answers:
     tier: 2
     note:
       en: "Had adrenoleukodystrophy (ALD); his parents Augusto and Michaela developed \"Lorenzo's oil\", later studied in boys diagnosed before symptoms."
-      fr: "Atteint d'adrénoleucodystrophie (ALD) ; ses parents, Augusto et Michaela, ont mis au point l'« huile de Lorenzo », étudiée ensuite chez des garçons diagnostiqués avant les symptômes."
-      de: "Hatte Adrenoleukodystrophie (ALD); seine Eltern Augusto und Michaela entwickelten „Lorenzos Öl“, das später bei Jungen untersucht wurde, die vor den ersten Symptomen diagnostiziert waren."
+      fr: "Atteint d'adrénoleucodystrophie (ALD) ; ses parents, Augusto et Michaela, ont mis au point l'« huile de Lorenzo », étudiée ensuite chez des garçons diagnostiqués avant l'apparition des symptômes."
+      de: "Hatte Adrenoleukodystrophie (ALD); seine Eltern Augusto und Michaela entwickelten „Lorenzos Öl“, das später bei Jungen untersucht wurde, deren Krankheit vor den ersten Symptomen erkannt worden war."
   - canonical: "Joseph Meister"
     aliases: ["Meister"]
     tier: 2
     note:
-      en: "In 1885, aged 9, he was the first person publicly reported saved by Pasteur's rabies vaccine after a dog bite."
+      en: "In 1885, aged 9, he was the first person publicly reported to have been saved by Pasteur's rabies vaccine, after a dog bite."
       fr: "En 1885, à 9 ans, il a été la première personne présentée publiquement comme sauvée par le vaccin de Pasteur contre la rage, après une morsure de chien."
       de: "1885 war er mit 9 Jahren nach einem Hundebiss der erste Mensch, dessen Rettung durch Pasteurs Tollwutimpfstoff öffentlich bekannt wurde."
   - canonical: "James Phipps"
     aliases: ["Phipps"]
     tier: 2
     note:
-      en: "In 1796, aged 8, he was the boy Edward Jenner inoculated with cowpox and then tested against smallpox, the experiment that launched vaccination."
-      fr: "En 1796, à 8 ans, il a été inoculé par Edward Jenner avec la vaccine puis exposé à la variole : l'expérience qui a lancé la vaccination."
+      en: "In 1796, aged 8, he was inoculated with cowpox by Edward Jenner and then exposed to smallpox: the experiment that launched vaccination."
+      fr: "En 1796, quand il avait 8 ans, Edward Jenner lui a inoculé la vaccine, puis l'a exposé à la variole : c'est l'expérience qui a lancé la vaccination."
       de: "1796 impfte Edward Jenner den Achtjährigen mit Kuhpocken und setzte ihn dann den Pocken aus: das Experiment, mit dem die Impfung begann."
   - canonical: "Lance Armstrong"
     aliases: ["Armstrong"]
@@ -224,7 +224,7 @@ answers:
     tier: 2
     note:
       en: "Singer who set up an AIDS foundation in 1992 that funds HIV prevention and care."
-      fr: "Chanteur qui a créé en 1992 une fondation contre le sida finançant la prévention et les soins du VIH."
+      fr: "Chanteur qui a créé en 1992 une fondation contre le sida, qui finance la prévention et la prise en charge du VIH."
       de: "Sänger, der 1992 eine AIDS-Stiftung gründete, die HIV-Prävention und -Versorgung finanziert."
   - canonical: "Rock Hudson"
     aliases: ["Hudson"]
@@ -238,8 +238,8 @@ answers:
     tier: 2
     note:
       en: "Former South African president who started the 46664 HIV awareness campaign, named after his prison number, and in 2005 said publicly that his son had died of AIDS."
-      fr: "Ancien président sud-africain qui a lancé la campagne de sensibilisation au VIH 46664, d'après son numéro de prisonnier, et a dit publiquement en 2005 que son fils était mort du sida."
-      de: "Ehemaliger Präsident Südafrikas, der die HIV-Aufklärungskampagne 46664 nach seiner Häftlingsnummer startete und 2005 öffentlich sagte, dass sein Sohn an AIDS gestorben war."
+      fr: "Ancien président sud-africain qui a lancé « 46664 », une campagne de sensibilisation au VIH portant son numéro de prisonnier, et qui a dit publiquement en 2005 que son fils était mort du sida."
+      de: "Ehemaliger Präsident Südafrikas, der die HIV-Aufklärungskampagne „46664“ startete, benannt nach seiner Häftlingsnummer, und 2005 öffentlich sagte, dass sein Sohn an AIDS gestorben war."
 
   # --- Tier 3: deeper cuts, campaigners known in one field or country, and research patients ---
   - canonical: "Einar Gustafson"
@@ -261,7 +261,7 @@ answers:
     tier: 3
     note:
       en: "Her mother had Huntington's disease; through the Hereditary Disease Foundation she championed the Venezuelan family study that helped find the HD gene in 1993."
-      fr: "Sa mère avait la maladie de Huntington ; par la Hereditary Disease Foundation, elle a porté l'étude des familles vénézuéliennes qui a aidé à trouver le gène en 1993."
+      fr: "Sa mère avait la maladie de Huntington ; avec la Hereditary Disease Foundation, elle a porté l'étude de familles vénézuéliennes qui a aidé à trouver le gène de la maladie en 1993."
       de: "Ihre Mutter hatte Chorea Huntington; über die Hereditary Disease Foundation trieb sie die Studie venezolanischer Familien voran, die 1993 half, das Huntington-Gen zu finden."
   - canonical: "Jimmy Carter"
     aliases: ["Carter", "James Earl Carter", "President Carter"]
@@ -275,8 +275,8 @@ answers:
     tier: 3
     note:
       en: "Comedian who hosted a yearly telethon for muscular dystrophy from 1966 to 2010."
-      fr: "Humoriste qui a animé chaque année un téléthon pour la myopathie de 1966 à 2010."
-      de: "Komiker, der von 1966 bis 2010 jährlich eine Spendengala im Fernsehen für Muskeldystrophie moderierte."
+      fr: "Humoriste qui a animé chaque année, de 1966 à 2010, un téléthon contre la dystrophie musculaire."
+      de: "Komiker, der von 1966 bis 2010 jedes Jahr eine Fernseh-Spendengala gegen Muskeldystrophie moderierte."
   - canonical: "Jim Valvano"
     aliases: ["Valvano", "Jimmy V", "Jim V", "Jimmy Valvano", "James Valvano"]
     tier: 3
@@ -316,15 +316,15 @@ answers:
     aliases: ["Goody"]
     tier: 3
     note:
-      en: "TV personality who shared her cervical cancer publicly until her death in 2009; cervical screening in England rose after."
-      fr: "Personnalité de la télévision qui a partagé publiquement son cancer du col de l'utérus jusqu'à sa mort en 2009 ; le dépistage a ensuite augmenté en Angleterre."
-      de: "TV-Persönlichkeit, die ihren Gebärmutterhalskrebs bis zu ihrem Tod 2009 öffentlich machte; danach nahm die Krebsvorsorge in England zu."
+      en: "TV personality who spoke publicly about her cervical cancer until her death in 2009; cervical screening in England rose afterwards."
+      fr: "Personnalité de la télévision qui a parlé publiquement de son cancer du col de l'utérus jusqu'à sa mort en 2009 ; le dépistage a ensuite augmenté en Angleterre."
+      de: "TV-Persönlichkeit, die bis zu ihrem Tod 2009 öffentlich über ihren Gebärmutterhalskrebs sprach; danach gingen in England mehr Frauen zur Früherkennung."
   - canonical: "Katie Couric"
     aliases: ["Couric", "Katherine Couric"]
     tier: 3
     note:
       en: "TV host who, after her husband died of colon cancer, had a colonoscopy on air in 2000; colonoscopy rates rose after."
-      fr: "Présentatrice qui, après la mort de son mari d'un cancer du côlon, a subi une coloscopie en direct en 2000 ; le nombre de coloscopies a ensuite augmenté."
+      fr: "Présentatrice qui, après la mort de son mari d'un cancer du côlon, a passé une coloscopie devant les caméras en 2000 ; le nombre de coloscopies a ensuite augmenté."
       de: "Moderatorin, die sich nach dem Tod ihres Mannes an Darmkrebs 2000 vor laufender Kamera einer Darmspiegelung unterzog; danach stieg die Zahl der Darmspiegelungen."
   - canonical: "Susan G. Komen"
     aliases: ["Komen", "Susan Komen", "Suzy Komen", "Nancy Brinker"]
@@ -351,9 +351,9 @@ answers:
     aliases: ["Guthrie", "Woodrow Wilson Guthrie", "Marjorie Guthrie"]
     tier: 3
     note:
-      en: "Folk singer who died of Huntington's disease in 1967; his wife Marjorie then founded the group that became the Huntington's Disease Society of America."
-      fr: "Chanteur folk mort de la maladie de Huntington en 1967 ; sa femme Marjorie a alors fondé l'association devenue la Huntington's Disease Society of America."
-      de: "Folksänger, der 1967 an Chorea Huntington starb; seine Frau Marjorie gründete daraufhin die Gruppe, aus der die Huntington's Disease Society of America wurde."
+      en: "Folk singer who died of Huntington's disease in 1967; that same year, Marjorie Guthrie founded the group that became the Huntington's Disease Society of America."
+      fr: "Chanteur folk mort de la maladie de Huntington en 1967 ; la même année, Marjorie Guthrie a fondé l'association devenue la Huntington's Disease Society of America."
+      de: "Folksänger, der 1967 an Chorea Huntington starb; im selben Jahr gründete Marjorie Guthrie die Gruppe, aus der die Huntington's Disease Society of America wurde."
   - canonical: "Sam Berns"
     aliases: ["Berns", "Sampson Berns"]
     tier: 3
@@ -424,13 +424,13 @@ answers:
     note:
       en: "The \"London patient\", second person cured of HIV after a stem cell transplant for lymphoma, who went public in 2020."
       fr: "Le « patient de Londres », deuxième personne guérie du VIH après une greffe de cellules souches contre un lymphome, qui a révélé son identité en 2020."
-      de: "Der „Londoner Patient“, der zweite nach einer Stammzelltransplantation gegen ein Lymphom von HIV geheilte Mensch, der 2020 an die Öffentlichkeit ging."
+      de: "Der „Londoner Patient“, der als zweiter Mensch von HIV geheilt wurde, nach einer Stammzelltransplantation gegen ein Lymphom; 2020 ging er an die Öffentlichkeit."
   - canonical: "Rita Hayworth"
     aliases: ["Hayworth", "Yasmin Aga Khan", "Princess Yasmin Aga Khan", "Margarita Cansino"]
     tier: 3
     note:
       en: "Actor diagnosed with Alzheimer's disease in 1981; her daughter Yasmin Aga Khan has raised awareness and funds for Alzheimer's research ever since."
-      fr: "Actrice chez qui la maladie d'Alzheimer a été diagnostiquée en 1981 ; sa fille Yasmin Aga Khan mobilise depuis l'attention et des fonds pour la recherche sur Alzheimer."
+      fr: "Actrice chez qui la maladie d'Alzheimer a été diagnostiquée en 1981 ; sa fille Yasmin Aga Khan s'engage depuis pour faire connaître la maladie et financer la recherche."
       de: "Schauspielerin, bei der 1981 Alzheimer diagnostiziert wurde; ihre Tochter Yasmin Aga Khan setzt sich seitdem für Aufklärung und Spenden für die Alzheimer-Forschung ein."
   - canonical: "Nkosi Johnson"
     aliases: ["Nkosi", "Xolani Nkosi"]
@@ -444,30 +444,30 @@ answers:
     tier: 3
     note:
       en: "French singer and actor who has raised funds against AIDS since 1985 and in 1994 became the first president of the charity now called Sidaction."
-      fr: "Chanteuse et actrice française qui collecte des fonds contre le sida depuis 1985 et a présidé en 1994 l'association devenue Sidaction."
+      fr: "Chanteuse et actrice française qui collecte des fonds contre le sida depuis 1985 et qui est devenue en 1994 la première présidente de l'association aujourd'hui appelée Sidaction."
       de: "Französische Sängerin und Schauspielerin, die seit 1985 Geld gegen AIDS sammelt und 1994 erste Präsidentin des heute Sidaction genannten Vereins wurde."
 wrong:
   - text: "Fox"
     note:
-      en: "Two people named Fox count: add a first name."
-      fr: "Deux personnes nommées Fox comptent : ajoute un prénom."
-      de: "Zwei Menschen namens Fox zählen: Ergänze einen Vornamen."
+      en: "Two people called Fox are on the list: add the first name."
+      fr: "Il y a deux Fox dans la liste : ajoute le prénom."
+      de: "Auf der Liste stehen zwei Personen namens Fox: Ergänze den Vornamen."
   - text: "Moore"
     note:
-      en: "Two people named Moore count: add a first name."
-      fr: "Deux personnes nommées Moore comptent : ajoute un prénom."
-      de: "Zwei Menschen namens Moore zählen: Ergänze einen Vornamen."
+      en: "Two people called Moore are on the list: add the first name."
+      fr: "Il y a deux Moore dans la liste : ajoute le prénom."
+      de: "Auf der Liste stehen zwei Personen namens Moore: Ergänze den Vornamen."
   - text: "Terry"
     note:
-      en: "Two Terrys count: add a surname."
-      fr: "Deux Terry comptent : ajoute un nom de famille."
-      de: "Zwei Terrys zählen: Ergänze einen Nachnamen."
+      en: "Two people called Terry are on the list: add the surname."
+      fr: "Il y a deux Terry dans la liste : ajoute le nom de famille."
+      de: "Auf der Liste stehen zwei Personen namens Terry: Ergänze den Nachnamen."
   - text: "Brown"
     aliases: ["Johnson", "Taylor", "Lewis", "White", "Ford", "Gray", "Grey", "Quinn", "Thomas", "Thompson", "John", "Renaud"]
     note:
-      en: "Too common alone: type the full name."
-      fr: "Trop courant seul : tape le nom complet."
-      de: "Allein zu häufig: Tippe den vollen Namen."
+      en: "This name is too common on its own: type the full name."
+      fr: "Ce nom est trop courant : tape le nom complet."
+      de: "Dieser Name ist zu häufig: Tippe den vollständigen Namen."
   - text: "Michael"
     aliases: ["Elizabeth", "Mary", "Nancy", "Line"]
     note:
@@ -484,33 +484,33 @@ wrong:
   - text: "Sidney Farber"
     aliases: ["Farber"]
     note:
-      en: "Doctors only count as patients or campaigners. The child his clinic's cancer fund was named after counts."
-      fr: "Les médecins ne comptent que comme patients ou militants. L'enfant qui a donné son nom au fonds contre le cancer de sa clinique compte."
-      de: "Ärzte zählen nur als Betroffene oder Engagierte. Das Kind, nach dem der Krebsfonds seiner Klinik benannt ist, zählt."
+      en: "Doctors count only if they were patients or campaigners themselves. The child who gave his clinic's cancer fund its name does count."
+      fr: "Les médecins ne comptent que s'ils ont eux-mêmes été patients ou militants. L'enfant qui a donné son nom au fonds contre le cancer de sa clinique, lui, compte."
+      de: "Ärzte zählen nur, wenn sie selbst erkrankt waren oder sich engagiert haben. Das Kind, nach dem der Krebsfonds seiner Klinik benannt ist, zählt dagegen."
   - text: "Louis Pasteur"
     aliases: ["Pasteur"]
     note:
-      en: "Scientists only count as patients or campaigners. The first person he vaccinated against rabies counts."
-      fr: "Les scientifiques ne comptent que comme patients ou militants. La première personne qu'il a vaccinée contre la rage compte."
-      de: "Wissenschaftler zählen nur als Betroffene oder Engagierte. Der erste Mensch, den er gegen Tollwut impfte, zählt."
+      en: "Scientists count only if they were patients or campaigners themselves. The first person he vaccinated against rabies does count."
+      fr: "Les scientifiques ne comptent que s'ils ont eux-mêmes été patients ou militants. La première personne qu'il a vaccinée contre la rage, elle, compte."
+      de: "Wissenschaftler zählen nur, wenn sie selbst erkrankt waren oder sich engagiert haben. Der erste Mensch, den er gegen Tollwut impfte, zählt dagegen."
   - text: "Edward Jenner"
     aliases: ["Jenner"]
     note:
-      en: "Scientists only count as patients or campaigners. The boy he first vaccinated counts."
-      fr: "Les scientifiques ne comptent que comme patients ou militants. Le garçon qu'il a vacciné en premier compte."
-      de: "Wissenschaftler zählen nur als Betroffene oder Engagierte. Der Junge, den er als Ersten impfte, zählt."
+      en: "Scientists count only if they were patients or campaigners themselves. The boy he first vaccinated does count."
+      fr: "Les scientifiques ne comptent que s'ils ont eux-mêmes été patients ou militants. Le garçon qu'il a vacciné en premier, lui, compte."
+      de: "Wissenschaftler zählen nur, wenn sie selbst erkrankt waren oder sich engagiert haben. Der Junge, den er als Ersten impfte, zählt dagegen."
   - text: "Jonas Salk"
     aliases: ["Salk"]
     note:
-      en: "Scientists only count as patients or campaigners. The US president whose polio foundation funded his vaccine counts."
-      fr: "Les scientifiques ne comptent que comme patients ou militants. Le président des États-Unis dont la fondation contre la polio a financé son vaccin compte."
-      de: "Wissenschaftler zählen nur als Betroffene oder Engagierte. Der US-Präsident, dessen Polio-Stiftung seinen Impfstoff finanzierte, zählt."
+      en: "Scientists count only if they were patients or campaigners themselves. The US president whose polio foundation funded his vaccine does count."
+      fr: "Les scientifiques ne comptent que s'ils ont eux-mêmes été patients ou militants. Le président des États-Unis dont la fondation contre la polio a financé son vaccin, lui, compte."
+      de: "Wissenschaftler zählen nur, wenn sie selbst erkrankt waren oder sich engagiert haben. Der US-Präsident, dessen Polio-Stiftung seinen Impfstoff finanzierte, zählt dagegen."
   - text: "Marie Curie"
     aliases: ["Curie", "Maria Sklodowska-Curie"]
     note:
-      en: "Scientists only count as patients or campaigners, not for their research."
-      fr: "Les scientifiques ne comptent que comme patients ou militants, pas pour leurs recherches."
-      de: "Wissenschaftler zählen nur als Betroffene oder Engagierte, nicht für ihre Forschung."
+      en: "Scientists count only if they were patients or campaigners themselves, not for their research."
+      fr: "Les scientifiques ne comptent que s'ils ont eux-mêmes été patients ou militants, pas pour leurs recherches."
+      de: "Wissenschaftler zählen nur, wenn sie selbst erkrankt waren oder sich engagiert haben, nicht für ihre Forschung."
   - text: "Ice Bucket Challenge"
     aliases: ["ALS Ice Bucket Challenge"]
     note:
@@ -536,9 +536,9 @@ wrong:
       fr: "C'est la SLA. Nomme le joueur de baseball qui lui a donné son nom."
       de: "Das ist ALS. Nenne den Baseballspieler, nach dem sie benannt ist."
 reveal:
-  en: "This round accepts 58 people: patients or families who went public with a diagnosis to raise awareness or research funds, long-time champions who fronted one disease's cause, and people whose named case or cells changed research. Scientists and doctors count only in those roles. In June and July 2013, after Angelina Jolie wrote about her BRCA1 mutation, UK referrals to breast cancer family-history clinics and genetics services were nearly 2.5 times those a year earlier."
-  fr: "Cette observation accepte 58 personnes : des patients ou des familles qui ont rendu public un diagnostic pour sensibiliser ou financer la recherche, des personnalités engagées de longue date pour une maladie, et des personnes dont le cas ou les cellules, connus sous leur nom, ont fait avancer la recherche. Les scientifiques et les médecins ne comptent que dans ces rôles. En juin et juillet 2013, après le texte d'Angelina Jolie sur sa mutation BRCA1, les orientations vers les consultations d'oncogénétique du sein au Royaume-Uni ont été près de 2,5 fois plus nombreuses qu'un an plus tôt."
-  de: "Diese Beobachtung akzeptiert 58 Personen: Betroffene oder Familien, die eine Diagnose öffentlich machten, um aufzuklären oder Forschungsgelder zu sammeln, langjährige Fürsprecher einer Krankheit und Menschen, deren namentlich bekannter Fall oder deren Zellen die Forschung voranbrachten. Wissenschaftler und Ärzte zählen nur in diesen Rollen. Im Juni und Juli 2013, nachdem Angelina Jolie über ihre BRCA1-Mutation geschrieben hatte, gab es in Großbritannien fast 2,5-mal so viele Überweisungen an Brustkrebs-Familiensprechstunden und genetische Beratungsstellen wie ein Jahr zuvor."
+  en: "This round accepts 58 people. Some are patients or families who made a diagnosis public to raise awareness or research funds. Others campaigned against one disease for years, or their case or cells, known by name, changed research. Scientists and doctors count only in those roles. One public story can change what many people do: in June and July 2013, after Angelina Jolie wrote about her BRCA1 mutation, UK referrals to breast cancer family-history clinics and genetics services were nearly 2.5 times those a year earlier."
+  fr: "Cette observation accepte 58 personnes. Les unes sont des patients ou des proches qui ont rendu public un diagnostic pour sensibiliser ou financer la recherche. Les autres se sont engagées pendant des années contre une maladie, ou bien leur cas ou leurs cellules, connus sous leur nom, ont fait avancer la recherche. Les scientifiques et les médecins ne comptent que dans ces rôles. Un seul témoignage peut faire agir beaucoup de gens : en juin et juillet 2013, après le texte d'Angelina Jolie sur sa mutation BRCA1, près de 2,5 fois plus de personnes qu'un an plus tôt ont été adressées aux consultations britanniques de cancer du sein familial et d'oncogénétique."
+  de: "Diese Beobachtung akzeptiert 58 Personen. Die einen sind Betroffene oder Angehörige, die eine Diagnose öffentlich machten, um aufzuklären oder Forschungsgelder zu sammeln. Die anderen engagierten sich jahrelang gegen eine Krankheit, oder ihr namentlich bekannter Fall oder ihre Zellen brachten die Forschung voran. Wissenschaftler und Ärzte zählen nur in diesen Rollen. Eine einzige öffentliche Geschichte kann viele Menschen zum Handeln bringen: Im Juni und Juli 2013, nachdem Angelina Jolie über ihre BRCA1-Mutation geschrieben hatte, gab es in Großbritannien fast 2,5-mal so viele Überweisungen an Brustkrebs-Familiensprechstunden und genetische Beratungsstellen wie ein Jahr zuvor."
 sources:
   - kind: literature
     label: "Henrietta Lacks: Hudson KL, Collins FS (2013) Family matters. Nature 500:141-142 (NIH agreement with the Lacks family on HeLa genome data)"

@@ -15,85 +15,85 @@ prompt:
   de: "Welche dieser Ursachen können das erklären?"
 candidates:
   - id: merged
-    label: { en: "Touching cells merged into one mask", fr: "Cellules accolées fusionnées en un seul masque", de: "Anliegende Zellen zu einer Maske verschmolzen" }
+    label: { en: "Touching cells merged into one mask", fr: "Cellules accolées fusionnées en un seul masque", de: "Benachbarte Zellen zu einer Maske verschmolzen" }
     valid: true
     tier: 1
     note:
       en: "Under-segmentation in dense tissue makes a T cell and an epithelial cell one object that carries both lineages' markers."
       fr: "La sous-segmentation dans un tissu dense fait d'un lymphocyte T et d'une cellule épithéliale un seul objet, qui porte les marqueurs des deux lignées."
-      de: "Untersegmentierung in dichtem Gewebe macht eine T-Zelle und eine Epithelzelle zu einem Objekt, das die Marker beider Linien trägt."
+      de: "Untersegmentierung in dichtem Gewebe macht aus einer T-Zelle und einer Epithelzelle ein einziges Objekt, das die Marker beider Linien trägt."
   - id: lateral
-    label: { en: "Signal from a touching neighbour crossing the border", fr: "Signal d'une voisine accolée qui franchit la limite", de: "Signal einer anliegenden Nachbarzelle über die Grenze" }
+    label: { en: "Signal from a touching neighbour crossing the border", fr: "Signal d'une cellule voisine qui franchit la limite", de: "Signal einer Nachbarzelle über die Zellgrenze hinweg" }
     valid: true
     tier: 1
     note:
-      en: "Even with good masks, signal at a shared membrane is partly assigned to the adjacent cell (lateral spillover), giving implausible CD3+ keratin+ cells. REDSEA-type corrections target it."
-      fr: "Même avec de bons masques, le signal d'une membrane commune est en partie attribué à la cellule adjacente (spillover latéral), ce qui donne des cellules CD3+ kératine+ peu plausibles. Des corrections de type REDSEA le ciblent."
-      de: "Selbst mit guten Masken wird Signal an einer gemeinsamen Membran teils der angrenzenden Zelle zugeordnet (lateraler Spillover), was unplausible CD3+-Keratin+-Zellen ergibt. Korrekturen wie REDSEA zielen darauf."
+      en: "Even with good masks, part of the signal at a shared membrane is assigned to the neighbouring cell (lateral spillover). The result is implausible CD3+ keratin+ cells. Corrections such as REDSEA target this effect."
+      fr: "Même avec de bons masques, une partie du signal d'une membrane commune est attribuée à la cellule voisine (spillover latéral). On obtient alors des cellules CD3+ kératine+ peu plausibles. Des corrections comme REDSEA visent cet effet."
+      de: "Selbst mit guten Masken wird ein Teil des Signals an einer gemeinsamen Membran der Nachbarzelle zugeordnet (lateraler Spillover). So entstehen unplausible Zellen, die CD3+ und Keratin+ sind. Korrekturen wie REDSEA setzen hier an."
   - id: crosstalk
     label: { en: "Contamination from a T-cell marker's channel", fr: "Contamination par le canal d'un marqueur de lymphocyte T", de: "Kontamination aus dem Kanal eines T-Zell-Markers" }
     valid: true
     tier: 2
     note:
-      en: "Signal of a T-cell marker leaks into the keratin channel: isotope impurities, oxides (+16) or neighbouring masses in mass-based imaging, spectral bleed-through in fluorescence. Compensation corrects it."
-      fr: "Le signal d'un marqueur des lymphocytes T déborde dans le canal de la kératine : impuretés isotopiques, oxydes (+16) ou masses voisines en imagerie par spectrométrie de masse, débordement spectral en fluorescence. La compensation le corrige."
-      de: "Signal eines T-Zell-Markers gelangt in den Keratin-Kanal: Isotopenverunreinigungen, Oxide (+16) oder benachbarte Massen beim massenbasierten Imaging, spektrales Durchbluten bei Fluoreszenz. Kompensation korrigiert das."
+      en: "The signal of a T-cell marker leaks into the keratin channel. In mass-based imaging, this comes from isotope impurities, oxides (+16) or neighbouring masses; in fluorescence, from spectral bleed-through. Compensation corrects it."
+      fr: "Le signal d'un marqueur des lymphocytes T déborde dans le canal de la kératine. En imagerie par spectrométrie de masse, cela vient d'impuretés isotopiques, d'oxydes (+16) ou de masses voisines ; en fluorescence, du chevauchement des spectres. La compensation corrige ce débordement."
+      de: "Das Signal eines T-Zell-Markers gelangt in den Keratin-Kanal. Beim massenbasierten Imaging liegt das an Isotopenverunreinigungen, Oxiden (+16) oder benachbarten Massen, bei Fluoreszenz am spektralen Übersprechen. Eine Kompensation korrigiert das."
   - id: antibody
     label: { en: "A keratin antibody that also binds off-target", fr: "Un anticorps anti-kératine qui se lie aussi hors cible", de: "Ein Keratin-Antikörper mit Off-Target-Bindung" }
     valid: true
     tier: 2
     note:
-      en: "Cross-reactivity puts 'keratin' on cells without keratin. Hence antibody validation on control tissues before a panel is used."
-      fr: "Une réactivité croisée met de la « kératine » sur des cellules qui n'en ont pas. D'où la validation des anticorps sur des tissus témoins avant d'utiliser un panel."
-      de: "Kreuzreaktivität bringt „Keratin“ auf Zellen ohne Keratin. Daher werden Antikörper vor dem Einsatz in einem Panel an Kontrollgeweben validiert."
+      en: "A cross-reactive antibody gives a 'keratin' signal on cells without keratin. This is why antibodies are validated on control tissues before a panel is used."
+      fr: "Un anticorps à réactivité croisée donne un signal « kératine » sur des cellules qui n'en ont pas. C'est pourquoi on valide les anticorps sur des tissus témoins avant d'utiliser un panel."
+      de: "Ein kreuzreaktiver Antikörper liefert ein „Keratin“-Signal auf Zellen ohne Keratin. Deshalb werden Antikörper an Kontrollgeweben validiert, bevor ein Panel zum Einsatz kommt."
   - id: diffusion
-    label: { en: "Keratin transcripts diffusing before capture", fr: "Transcrits de kératine diffusés avant la capture", de: "Keratin-Transkripte, die vor der Erfassung diffundieren" }
+    label: { en: "Keratin transcripts diffusing before capture", fr: "Transcrits de kératine qui diffusent avant la capture", de: "Keratin-Transkripte, die vor dem Einfangen diffundieren" }
     valid: true
     tier: 2
     note:
       en: "In sequencing-based spatial transcriptomics, RNA released during permeabilisation drifts sideways before capture, so neighbouring spots or bins pick up epithelial transcripts."
-      fr: "En transcriptomique spatiale par séquençage, l'ARN libéré lors de la perméabilisation dérive latéralement avant la capture : les spots ou bins voisins captent des transcrits épithéliaux."
-      de: "Bei sequenzierbasierter Spatial Transcriptomics driftet bei der Permeabilisierung freigesetzte RNA vor der Erfassung seitlich, sodass benachbarte Spots oder Bins epitheliale Transkripte aufnehmen."
+      fr: "En transcriptomique spatiale par séquençage, l'ARN libéré lors de la perméabilisation diffuse latéralement avant la capture. Les spots ou bins voisins captent donc des transcrits épithéliaux."
+      de: "Bei sequenzierbasierter Spatial Transcriptomics diffundiert die RNA, die bei der Permeabilisierung frei wird, seitlich, bevor sie eingefangen wird. So nehmen benachbarte Spots oder Bins epitheliale Transkripte auf."
   - id: overlap
-    label: { en: "An epithelial cell above or below it in the section", fr: "Une cellule épithéliale au-dessus ou en dessous dans la coupe", de: "Eine Epithelzelle darüber oder darunter im Schnitt" }
+    label: { en: "An epithelial cell above or below the T cell in the section", fr: "Une cellule épithéliale superposée au lymphocyte T dans la coupe", de: "Eine Epithelzelle über oder unter der T-Zelle im Schnitt" }
     valid: true
     tier: 3
     note:
-      en: "A section is several micrometres thick and is analysed as a 2D image, so cells that overlap in depth share pixels. Border-based spillover corrections cannot fix this."
-      fr: "Une coupe fait plusieurs micromètres d'épaisseur et s'analyse comme une image 2D : des cellules qui se chevauchent en profondeur partagent des pixels. Les corrections de spillover fondées sur les limites cellulaires n'y peuvent rien."
-      de: "Ein Schnitt ist mehrere Mikrometer dick und wird als 2D-Bild ausgewertet, sodass Zellen, die sich in der Tiefe überlappen, Pixel teilen. Grenzbasierte Spillover-Korrekturen können das nicht beheben."
+      en: "A section is several micrometres thick but is analysed as a 2D image, so cells that overlap in depth share pixels. Spillover corrections based on cell borders cannot fix this."
+      fr: "Une coupe fait plusieurs micromètres d'épaisseur mais s'analyse comme une image 2D : les cellules qui se chevauchent en profondeur partagent donc des pixels. Les corrections de spillover fondées sur les limites cellulaires n'y peuvent rien."
+      de: "Ein Schnitt ist mehrere Mikrometer dick, wird aber als 2D-Bild ausgewertet. Zellen, die sich in der Tiefe überlappen, teilen sich deshalb Pixel. Spillover-Korrekturen an den Zellgrenzen können das nicht beheben."
   - id: fixation
-    label: { en: "Keratin epitopes masked by over-fixation", fr: "Épitopes de kératine masqués par une surfixation", de: "Durch Überfixierung maskierte Keratin-Epitope" }
+    label: { en: "Keratin epitopes masked by over-fixation", fr: "Épitopes de kératine masqués par une surfixation", de: "Keratin-Epitope, die durch Überfixierung maskiert sind" }
     valid: false
     note:
       en: "Over-fixation weakens staining. It can hide keratin, never add it to T cells."
       fr: "La surfixation affaiblit le marquage. Elle peut masquer la kératine, jamais en ajouter aux lymphocytes T."
       de: "Überfixierung schwächt die Färbung. Sie kann Keratin verbergen, aber T-Zellen nie welches hinzufügen."
   - id: detection
-    label: { en: "Transcripts lost to low detection efficiency", fr: "Transcrits perdus par une faible efficacité de détection", de: "Durch geringe Detektionseffizienz verlorene Transkripte" }
+    label: { en: "Transcripts lost to low detection efficiency", fr: "Transcrits perdus à cause d'une faible efficacité de détection", de: "Transkripte, die wegen geringer Detektionseffizienz fehlen" }
     valid: false
     note:
       en: "Losing molecules lowers counts everywhere. It cannot put keratin transcripts into T cells."
-      fr: "Perdre des molécules baisse les comptages partout. Cela ne peut pas mettre des transcrits de kératine dans les lymphocytes T."
-      de: "Verlorene Moleküle senken die Counts überall. Das kann keine Keratin-Transkripte in T-Zellen bringen."
+      fr: "Perdre des molécules fait baisser les comptages partout, mais n'ajoute pas de transcrits de kératine aux lymphocytes T."
+      de: "Gehen Moleküle verloren, sinken die Counts überall. Keratin-Transkripte gelangen dadurch nicht in T-Zellen."
   - id: dissociation
-    label: { en: "Stress genes induced by tissue dissociation", fr: "Gènes de stress induits par la dissociation du tissu", de: "Durch Gewebedissoziation induzierte Stressgene" }
+    label: { en: "Stress genes induced by tissue dissociation", fr: "Gènes de stress induits par la dissociation du tissu", de: "Stressgene als Folge der Gewebedissoziation" }
     valid: false
     note:
       en: "An scRNA-seq artefact (immediate-early genes after enzymatic dissociation). Intact sections skip that step, and stress genes are not keratins anyway."
-      fr: "Un artefact du scRNA-seq (gènes de réponse précoce après dissociation enzymatique). Les coupes intactes sautent cette étape, et les gènes de stress ne sont de toute façon pas des kératines."
-      de: "Ein scRNA-seq-Artefakt (Immediate-Early-Gene nach enzymatischer Dissoziation). Intakte Schnitte überspringen diesen Schritt, und Stressgene sind ohnehin keine Keratine."
+      fr: "Un artefact du scRNA-seq (gènes de réponse immédiate après dissociation enzymatique). Avec des coupes intactes, cette étape disparaît, et les gènes de stress ne sont de toute façon pas des kératines."
+      de: "Ein scRNA-seq-Artefakt (Immediate-Early-Gene nach enzymatischer Dissoziation). Bei intakten Schnitten entfällt dieser Schritt, und Stressgene sind ohnehin keine Keratine."
   - id: permutations
     label: { en: "Too few permutations in the neighbourhood test", fr: "Trop peu de permutations dans le test de voisinage", de: "Zu wenige Permutationen im Nachbarschaftstest" }
     valid: false
     note:
       en: "A real limit on neighbourhood-enrichment p-values, but the test runs after annotation, on cell labels. It cannot change any cell's marker signal."
-      fr: "Une vraie limite des valeurs p d'enrichissement de voisinage, mais le test tourne après l'annotation, sur les étiquettes des cellules. Il ne peut changer le signal d'aucun marqueur."
-      de: "Eine echte Grenze der p-Werte der Nachbarschaftsanreicherung, aber der Test läuft nach der Annotation auf den Zell-Labels. Er kann das Markersignal keiner Zelle verändern."
+      fr: "Une vraie limite pour les valeurs p de l'enrichissement de voisinage, mais le test se fait après l'annotation, sur les étiquettes des cellules. Il ne peut changer le signal d'aucun marqueur."
+      de: "Das begrenzt zwar die p-Werte der Nachbarschaftsanreicherung, aber der Test läuft erst nach der Annotation, auf den Zell-Labels. Er kann das Markersignal keiner Zelle verändern."
 reveal:
-  en: "Double-positive cells usually come from mixing, not biology: merged masks, signal crossing a shared border, cells overlapping in the section's depth, channel crosstalk, off-target antibodies, or RNA diffusing before capture in sequencing-based methods. Causes that only remove signal, and analyses run after annotation, cannot add a marker."
-  fr: "Les cellules doublement positives viennent en général d'un mélange, pas de la biologie : masques fusionnés, signal qui franchit une limite commune, cellules qui se chevauchent dans l'épaisseur de la coupe, spillover entre canaux, anticorps hors cible, ou ARN qui diffuse avant la capture dans les méthodes par séquençage. Les causes qui ne font qu'enlever du signal, et les analyses faites après l'annotation, ne peuvent pas ajouter un marqueur."
-  de: "Doppelt positive Zellen entstehen meist durch Vermischung, nicht durch Biologie: verschmolzene Masken, Signal über eine gemeinsame Grenze, Zellen, die sich in der Schnitttiefe überlappen, Crosstalk zwischen Kanälen, Off-Target-Antikörper oder RNA, die bei sequenzierbasierten Methoden vor der Erfassung diffundiert. Ursachen, die nur Signal entfernen, und Analysen nach der Annotation können keinen Marker hinzufügen."
+  en: "Keratin on T cells usually means misplaced signal, not biology. The error can arise at three stages. In the section, cells overlap in depth, and RNA can diffuse before capture. During staining and imaging, antibodies can bind off-target and channels can leak into each other. During segmentation, neighbouring cells can be merged or share the signal at their border. A cause can only add a marker if it brings in signal from elsewhere. Lost signal, or an analysis run after annotation, cannot do that."
+  fr: "De la kératine sur des lymphocytes T révèle en général un signal mal attribué, pas un phénomène biologique. L'erreur peut survenir à trois étapes. Dans la coupe, des cellules se chevauchent en profondeur et l'ARN peut diffuser avant la capture. Au marquage et à l'imagerie, un anticorps peut se lier hors cible et un canal déborder sur un autre. À la segmentation, des cellules voisines peuvent être fusionnées ou se partager le signal de leur limite commune. Pour ajouter un marqueur, une cause doit apporter du signal venu d'ailleurs. Une perte de signal ou une analyse faite après l'annotation ne le peut pas."
+  de: "Keratin auf T-Zellen geht meist auf falsch zugeordnetes Signal zurück, nicht auf Biologie. Der Fehler kann an drei Stellen entstehen. Im Schnitt überlappen sich Zellen in der Tiefe, und RNA kann vor dem Einfangen diffundieren. Bei Färbung und Bildgebung können Antikörper off-target binden und Kanäle ineinander übersprechen. Bei der Segmentierung können Nachbarzellen verschmelzen oder sich das Signal an ihrer Grenze teilen. Ein zusätzlicher Marker setzt voraus, dass Signal von woanders hinzukommt. Signalverluste und Analysen nach der Annotation können das nicht bewirken."
 sources:
   - kind: literature
     label: "Milosevic (2023) Different approaches to Imaging Mass Cytometry data analysis (lateral spillover giving CD3/PanCK-positive cells; RedSEA cannot correct overlapping cells or channel crosstalk; causes of crosstalk). Bioinform Adv 3:vbad046"

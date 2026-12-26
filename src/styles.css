@@ -939,8 +939,33 @@ dialog.ask::backdrop {
   border: 1px solid #000;
 }
 
+/* before a timed round */
+.ready {
+  text-align: center;
+  text-wrap: balance;
+}
+.ready-clock {
+  margin: 4px auto 10px;
+}
+.ready p {
+  margin: 8px 0 0;
+}
+
 /* name it */
+.timer-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.timer-left {
+  min-width: 40px;
+  text-align: right;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  color: var(--cream);
+}
 .timer {
+  flex: 1;
   height: 12px;
   border: 3px solid var(--ink);
   border-radius: 999px;
@@ -1158,19 +1183,34 @@ dialog.ask::backdrop {
   font-size: 18px;
   color: var(--yellow);
 }
-.album h2 span {
+.album h2 {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 10px;
+}
+.album-count {
   font-family: var(--font);
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: 800;
   color: var(--cream);
 }
+/* 15 stamps: three full rows of five, straight in their places. */
 .album-page {
+  display: grid;
+  grid-template-columns: repeat(5, max-content);
+  justify-content: center;
+  gap: 9px 11px;
+}
+.album .postage {
+  rotate: 0deg;
+}
+.new-stamps .album-page {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 5px 3px;
 }
 .album-slot {
-  padding: 1px;
+  padding: 0;
   background: none;
   border: 0;
   cursor: pointer;
@@ -1407,6 +1447,8 @@ h1,
 .cand-tier,
 .intro-hint {
   font-family: var(--font-display);
+  /* The pixel font's own space is only a fifth of an em: words run together. */
+  word-spacing: 0.12em;
 }
 
 /* Name it (multi): answers found so far */

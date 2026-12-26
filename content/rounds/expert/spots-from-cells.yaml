@@ -6,26 +6,26 @@ type: pick
 status: draft
 topics: [resolution, spatial-transcriptomics, cancer]
 context:
-  en: "A spot map (55 µm spots, 100 µm apart), coloured by the share of tumour cells: yellow high, purple low."
-  fr: "Une carte par spots (55 µm, espacés de 100 µm), colorée selon la part de cellules tumorales : jaune élevée, violet faible."
-  de: "Eine Spot-Karte (55 µm große Spots, 100 µm Abstand), gefärbt nach dem Anteil der Tumorzellen: Gelb hoch, Lila niedrig."
+  en: "This is what a method with 55 µm spots would measure in a tumour. Each disc is one spot. Its colour shows the share of tumour cells, from dark purple (0%) to yellow (nearly 100%)."
+  fr: "Voici ce que mesurerait, dans une tumeur, une méthode à spots de 55 µm. Chaque disque est un spot. Sa couleur indique la part de cellules tumorales, du violet foncé (0 %) au jaune (presque 100 %)."
+  de: "Das würde eine Methode mit 55-µm-Spots in einem Tumor messen. Jeder Farbpunkt ist ein Spot. Seine Farbe zeigt den Anteil der Tumorzellen, von Dunkellila (0 %) bis Gelb (fast 100 %)."
 prompt:
-  en: "Which of these single-cell maps would give exactly this spot map?"
-  fr: "Lesquelles de ces cartes à cellules uniques donneraient exactement cette carte par spots ?"
-  de: "Welche dieser Einzelzellkarten würden genau diese Spot-Karte ergeben?"
+  en: "Which of these tissues would give exactly this map?"
+  fr: "Lesquels de ces tissus donneraient exactement cette carte ?"
+  de: "Welche dieser Gewebe würden genau diese Karte ergeben?"
 prompt_note:
-  en: "Pink: tumour cells; grey: other cells; circles: the spots."
-  fr: "Rose : cellules tumorales ; gris : autres cellules ; cercles : les spots."
-  de: "Rosa: Tumorzellen; Grau: andere Zellen; Kreise: die Spots."
+  en: "Circles: where the spots lie. Pink: tumour cells; grey: other cells."
+  fr: "Cercles : emplacement des spots. Rose : cellules tumorales ; gris : autres cellules."
+  de: "Kreise: Lage der Spots. Rosa: Tumorzellen; Grau: andere Zellen."
 hint:
-  en: "A spot only sees the cells inside its circle."
-  fr: "Un spot ne voit que les cellules à l'intérieur de son cercle."
-  de: "Ein Spot sieht nur die Zellen in seinem Kreis."
+  en: "A spot measures only the cells inside its circle. The cells between the circles are never measured."
+  fr: "Un spot ne mesure que les cellules à l'intérieur de son cercle. Les cellules entre les cercles ne sont jamais mesurées."
+  de: "Ein Spot misst nur die Zellen in seinem Kreis. Die Zellen zwischen den Kreisen werden nie gemessen."
 image:
   src: spots-from-cells/spot-map.webp
   alt:
     en: "Spot map on a dark background: five spots at the lower left are yellow or lime, all others are purple or blue."
-    fr: "Carte par spots sur fond sombre : cinq spots en bas à gauche sont jaunes ou vert clair, tous les autres sont violets ou bleus."
+    fr: "Carte de spots sur fond sombre : cinq spots en bas à gauche sont jaunes ou vert clair, tous les autres sont violets ou bleus."
     de: "Spot-Karte auf dunklem Grund: Fünf Spots unten links sind gelb oder hellgrün, alle anderen lila oder blau."
   credit: "Drawn from the cell positions and types of Schürch et al. (2020) Cell 182:1341, CC BY 4.0 (doi:10.17632/mpjzbtfgfr.1)"
   license: CC-BY-4.0
@@ -38,8 +38,8 @@ candidates:
       src: spots-from-cells/real.webp
       alt:
         en: "Single-cell map: one compact island of pink cells at the lower left, covering several circles."
-        fr: "Carte à cellules uniques : un îlot compact de cellules roses en bas à gauche, qui couvre plusieurs cercles."
-        de: "Einzelzellkarte: eine kompakte Insel rosa Zellen unten links, die mehrere Kreise bedeckt."
+        fr: "Carte cellule par cellule : un îlot compact de cellules roses en bas à gauche, qui couvre plusieurs cercles."
+        de: "Karte mit allen Zellen: eine kompakte Insel rosa Zellen unten links, die mehrere Kreise bedeckt."
       credit: "Drawn from the cell positions and types of Schürch et al. (2020) Cell 182:1341, CC BY 4.0 (doi:10.17632/mpjzbtfgfr.1)"
       license: CC-BY-4.0
       source_url: "https://data.mendeley.com/datasets/mpjzbtfgfr/1"
@@ -47,16 +47,16 @@ candidates:
     valid: true
     tier: 1
     note:
-      en: "The measured tissue: one compact tumour island."
-      fr: "Le tissu mesuré : un îlot tumoral compact."
-      de: "Das gemessene Gewebe: eine kompakte Tumorinsel."
+      en: "The map was made from this tissue: one compact tumour."
+      fr: "La carte a été faite à partir de ce tissu : une tumeur compacte."
+      de: "Aus diesem Gewebe wurde die Karte erstellt: ein kompakter Tumor."
   - id: islands
     image:
       src: spots-from-cells/islands.webp
       alt:
         en: "Single-cell map: pink cells only inside a few circles at the lower left, grey cells everywhere between."
-        fr: "Carte à cellules uniques : des cellules roses seulement dans quelques cercles en bas à gauche, du gris partout entre eux."
-        de: "Einzelzellkarte: rosa Zellen nur in einigen Kreisen unten links, dazwischen überall graue Zellen."
+        fr: "Carte cellule par cellule : des cellules roses seulement dans quelques cercles en bas à gauche, du gris partout entre eux."
+        de: "Karte mit allen Zellen: rosa Zellen nur in einigen Kreisen unten links, dazwischen überall graue Zellen."
       credit: "Drawn from the cell positions and types of Schürch et al. (2020) Cell 182:1341, CC BY 4.0 (doi:10.17632/mpjzbtfgfr.1)"
       license: CC-BY-4.0
       source_url: "https://data.mendeley.com/datasets/mpjzbtfgfr/1"
@@ -64,16 +64,16 @@ candidates:
     valid: true
     tier: 2
     note:
-      en: "Tumour cells only inside the spots, with 10% tumour cells instead of 34%. The spots cannot tell: nobody looks between them."
-      fr: "Des cellules tumorales seulement dans les spots, 10 % au lieu de 34 %. Les spots n'y voient rien : personne ne regarde entre eux."
-      de: "Tumorzellen nur in den Spots, 10 % statt 34 %. Die Spots merken nichts: Zwischen ihnen schaut niemand hin."
+      en: "Tumour cells lie only inside the spots: 10% of all cells instead of 34%. The cells between the spots are not measured, so the map does not change."
+      fr: "Les cellules tumorales se trouvent uniquement dans les spots : 10 % des cellules au lieu de 34 %. Les cellules entre les spots ne sont pas mesurées, donc la carte ne change pas."
+      de: "Tumorzellen liegen nur in den Spots: 10 % aller Zellen statt 34 %. Die Zellen zwischen den Spots werden nicht gemessen, also ändert sich die Karte nicht."
   - id: gaps-shuffled
     image:
       src: spots-from-cells/gaps-shuffled.webp
       alt:
         en: "Single-cell map: pink and grey cells are mixed everywhere, but some circles at the lower left hold mostly pink cells."
-        fr: "Carte à cellules uniques : cellules roses et grises mélangées partout, mais quelques cercles en bas à gauche contiennent surtout du rose."
-        de: "Einzelzellkarte: rosa und graue Zellen überall gemischt, aber einige Kreise unten links enthalten vor allem rosa Zellen."
+        fr: "Carte cellule par cellule : cellules roses et grises mélangées partout, mais quelques cercles en bas à gauche contiennent surtout du rose."
+        de: "Karte mit allen Zellen: rosa und graue Zellen überall gemischt, aber einige Kreise unten links enthalten vor allem rosa Zellen."
       credit: "Drawn from the cell positions and types of Schürch et al. (2020) Cell 182:1341, CC BY 4.0 (doi:10.17632/mpjzbtfgfr.1)"
       license: CC-BY-4.0
       source_url: "https://data.mendeley.com/datasets/mpjzbtfgfr/1"
@@ -81,62 +81,62 @@ candidates:
     valid: true
     tier: 3
     note:
-      en: "Every cell between the spots was shuffled. The tissue looks completely different; the spot map does not change at all."
-      fr: "Toutes les cellules entre les spots ont été mélangées. Le tissu n'a plus rien à voir ; la carte par spots ne change pas du tout."
-      de: "Alle Zellen zwischen den Spots wurden vertauscht. Das Gewebe sieht völlig anders aus; die Spot-Karte ändert sich gar nicht."
+      en: "The cells between the spots were shuffled. The tissue looks very different, but every spot still holds the same cells, so the map does not change."
+      fr: "Les cellules situées entre les spots ont été mélangées. Le tissu a l'air très différent, mais chaque spot contient toujours les mêmes cellules, donc la carte ne change pas."
+      de: "Die Zellen zwischen den Spots wurden durchmischt. Das Gewebe sieht ganz anders aus, aber jeder Spot enthält noch dieselben Zellen, also ändert sich die Karte nicht."
   # --- decoys: different cells inside the spots ---
-  - id: mirrored
+  - id: between
     image:
-      src: spots-from-cells/mirrored.webp
+      src: spots-from-cells/between.webp
       alt:
-        en: "Single-cell map: one compact island of pink cells at the lower right."
-        fr: "Carte à cellules uniques : un îlot compact de cellules roses en bas à droite."
-        de: "Einzelzellkarte: eine kompakte Insel rosa Zellen unten rechts."
+        en: "Single-cell map: a compact area of pink cells at the lower left, but every circle on it holds only grey cells."
+        fr: "Carte cellule par cellule : une zone compacte de cellules roses en bas à gauche, mais chaque cercle posé dessus ne contient que des cellules grises."
+        de: "Karte mit allen Zellen: ein kompakter Bereich rosa Zellen unten links, aber jeder Kreis darauf enthält nur graue Zellen."
       credit: "Drawn from the cell positions and types of Schürch et al. (2020) Cell 182:1341, CC BY 4.0 (doi:10.17632/mpjzbtfgfr.1)"
       license: CC-BY-4.0
       source_url: "https://data.mendeley.com/datasets/mpjzbtfgfr/1"
       modified: true
     valid: false
     note:
-      en: "Mirrored: the island sits under other spots."
-      fr: "En miroir : l'îlot se trouve sous d'autres spots."
-      de: "Gespiegelt: Die Insel liegt unter anderen Spots."
-  - id: flipped
+      en: "The tumour cells lie only between the spots. No spot measures any of them, so every disc would be dark purple."
+      fr: "Les cellules tumorales se trouvent uniquement entre les spots. Aucun spot n'en mesure, donc tous les disques seraient violet foncé."
+      de: "Die Tumorzellen liegen nur zwischen den Spots. Kein Spot misst sie, also wären alle Farbpunkte dunkellila."
+  - id: diluted
     image:
-      src: spots-from-cells/flipped.webp
+      src: spots-from-cells/diluted.webp
       alt:
-        en: "Single-cell map: one compact island of pink cells at the upper left."
-        fr: "Carte à cellules uniques : un îlot compact de cellules roses en haut à gauche."
-        de: "Einzelzellkarte: eine kompakte Insel rosa Zellen oben links."
+        en: "Single-cell map: at the lower left, pink and grey cells are mixed about half and half, inside the circles and between them."
+        fr: "Carte cellule par cellule : en bas à gauche, cellules roses et grises mélangées à peu près moitié-moitié, dans les cercles et entre eux."
+        de: "Karte mit allen Zellen: Unten links sind rosa und graue Zellen etwa halb und halb gemischt, in den Kreisen und dazwischen."
       credit: "Drawn from the cell positions and types of Schürch et al. (2020) Cell 182:1341, CC BY 4.0 (doi:10.17632/mpjzbtfgfr.1)"
       license: CC-BY-4.0
       source_url: "https://data.mendeley.com/datasets/mpjzbtfgfr/1"
       modified: true
     valid: false
     note:
-      en: "Turned upside down: the wrong spots would light up."
-      fr: "Retournée : ce ne sont pas les bons spots qui s'allumeraient."
-      de: "Auf den Kopf gestellt: Die falschen Spots würden leuchten."
+      en: "Half of the tumour cells were replaced by other cells. The yellow discs would turn blue-green (about 50%)."
+      fr: "La moitié des cellules tumorales a été remplacée par d'autres cellules. Les disques jaunes deviendraient bleu-vert (environ 50 %)."
+      de: "Die Hälfte der Tumorzellen wurde durch andere Zellen ersetzt. Die gelben Farbpunkte würden blaugrün (etwa 50 %)."
   - id: all-shuffled
     image:
       src: spots-from-cells/all-shuffled.webp
       alt:
         en: "Single-cell map: pink and grey cells are mixed everywhere, inside and outside the circles."
-        fr: "Carte à cellules uniques : cellules roses et grises mélangées partout, dans les cercles et entre eux."
-        de: "Einzelzellkarte: rosa und graue Zellen überall gemischt, in den Kreisen und dazwischen."
+        fr: "Carte cellule par cellule : cellules roses et grises mélangées partout, dans les cercles et entre eux."
+        de: "Karte mit allen Zellen: rosa und graue Zellen überall gemischt, in den Kreisen und dazwischen."
       credit: "Drawn from the cell positions and types of Schürch et al. (2020) Cell 182:1341, CC BY 4.0 (doi:10.17632/mpjzbtfgfr.1)"
       license: CC-BY-4.0
       source_url: "https://data.mendeley.com/datasets/mpjzbtfgfr/1"
       modified: true
     valid: false
     note:
-      en: "Every cell was shuffled, inside the spots too: each spot would show a middling share, about 34%."
-      fr: "Toutes les cellules ont été mélangées, dans les spots aussi : chaque spot montrerait une part moyenne, environ 34 %."
-      de: "Alle Zellen wurden vertauscht, auch in den Spots: Jeder Spot würde einen mittleren Anteil zeigen, etwa 34 %."
+      en: "All cells were shuffled, including those inside the spots. Most discs would show a share close to the overall 34%."
+      fr: "Toutes les cellules ont été mélangées, y compris dans les spots. La plupart des disques indiqueraient une part proche de celle de l'ensemble du tissu, 34 %."
+      de: "Alle Zellen wurden durchmischt, auch die in den Spots. Die meisten Farbpunkte würden einen Anteil nahe dem Gesamtwert von 34 % zeigen."
 reveal:
-  en: "Three very different tissues, one identical spot map. With 55 µm spots 100 µm apart, only about 27% of the area is measured, and each spot averages the cells it covers. Deconvolution can estimate the mixture inside a spot, but not how its cells are arranged, nor anything about the gaps. Continuous arrays with small bins and imaging-based methods avoid both limits, each with trade-offs of their own. Data: CODEX of colorectal cancer, Schürch et al. 2020."
-  fr: "Trois tissus très différents, une seule et même carte par spots. Avec des spots de 55 µm espacés de 100 µm, seulement 27 % environ de la surface est mesurée, et chaque spot fait la moyenne des cellules qu'il couvre. La déconvolution peut estimer le mélange dans un spot, mais pas la disposition de ses cellules, ni ce qui se passe entre les spots. Les puces continues à petits carrés et les méthodes par imagerie évitent ces deux limites, avec leurs propres compromis. Données : CODEX de cancer colorectal, Schürch et al. 2020."
-  de: "Drei sehr verschiedene Gewebe, eine identische Spot-Karte. Bei 55-µm-Spots mit 100 µm Abstand werden nur etwa 27 % der Fläche gemessen, und jeder Spot mittelt über die Zellen, die er bedeckt. Dekonvolution kann die Mischung in einem Spot schätzen, aber nicht die Anordnung seiner Zellen und nichts über die Lücken. Durchgehende Arrays mit kleinen Bins und bildgebende Methoden umgehen beide Grenzen, mit jeweils eigenen Kompromissen. Daten: CODEX von Darmkrebs, Schürch et al. 2020."
+  en: "Three very different tissues give exactly the same map, because every spot holds the same cells in all three. With 55 µm spots placed 100 µm apart, only about 27% of the area is measured, and each spot returns a single average of the cells it covers. Deconvolution can estimate which cell types a spot contains, but not how they are arranged, nor what lies between the spots. Arrays with small bins and no gaps, and imaging-based methods, avoid both limits but have drawbacks of their own. Data: CODEX of colorectal cancer, Schürch et al. 2020."
+  fr: "Trois tissus très différents donnent exactement la même carte, car chaque spot y contient les mêmes cellules. Avec des spots de 55 µm espacés de 100 µm, seuls 27 % environ de la surface sont mesurés, et chaque spot ne fournit qu'une moyenne des cellules qu'il couvre. La déconvolution peut estimer quels types cellulaires un spot contient, mais pas comment ils sont disposés, ni ce qui se trouve entre les spots. Les puces à petits carrés jointifs et les méthodes par imagerie évitent ces deux limites, mais ont leurs propres inconvénients. Données : CODEX de cancer colorectal, Schürch et al. 2020."
+  de: "Drei sehr verschiedene Gewebe ergeben genau dieselbe Karte, weil jeder Spot in allen dreien dieselben Zellen enthält. Bei 55-µm-Spots im Abstand von 100 µm werden nur etwa 27 % der Fläche gemessen, und jeder Spot liefert nur einen Mittelwert der Zellen, die er bedeckt. Dekonvolution kann schätzen, welche Zelltypen ein Spot enthält, aber nicht, wie sie angeordnet sind oder was zwischen den Spots liegt. Lückenlose Arrays mit kleinen Bins und bildgebende Methoden umgehen beide Grenzen, haben aber eigene Nachteile. Daten: CODEX von Darmkrebs, Schürch et al. 2020."
 sources:
   - kind: literature
     label: "Schürch CM et al. (2020) Coordinated cellular neighborhoods orchestrate antitumoral immunity at the colorectal cancer invasive front. Cell 182:1341-1359"
@@ -153,10 +153,13 @@ review:
   drafted_by: "Claude (draft)"
   reviewed_by: []
   notes: >-
-    Region reg013_B, central 420 µm, tumour cells against all others. The script checks that the three valid maps give exactly the
-    same value in every spot, and that each decoy differs by more than 25 percentage points in 8 to 14 of the 23 spots. A real spot
-    assay measures RNA, not cell counts, so larger or more active cells would weigh more; the round ignores that. First round to use
-    an image above the options (`image` on a pick round).
+    Region reg013_B, central 420 µm, tumour cells against all others. Every option keeps all cells in place and only changes their
+    types. The script checks that the three valid maps give exactly the same value in every spot, and that each decoy differs by
+    more than 25 percentage points in 5 to 14 of the 23 spots. A real spot assay measures RNA, not cell counts, so larger or more
+    active cells would weigh more; the round ignores that. First round to use an image above the options (`image` on a pick round).
+    2026-12-25 (lead): the wording was hard to grasp, and the mirrored and upside-down decoys were arguable (consecutive sections
+    can be turned over). Reworded; the question is now "which of these tissues would give exactly this map" (2026-12-26); the two decoys are now tumour cells only between
+    the spots, and a tumour diluted by half.
 translations:
   fr: { status: draft, translated_by: Claude }
   de: { status: draft, translated_by: Claude }

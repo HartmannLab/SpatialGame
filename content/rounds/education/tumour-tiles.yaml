@@ -17,7 +17,7 @@ prompt:
   de: "Welche Bilder zeigen Krebs?"
 hint:
   en: "Healthy lining has tidy, evenly spaced glands: tubes, or rings when cut across."
-  fr: "Une paroi saine a des glandes bien rangées, à intervalles réguliers : des tubes, ou des anneaux s’ils sont coupés en travers."
+  fr: "Une muqueuse saine (la paroi intérieure) a des glandes bien rangées, à intervalles réguliers : des tubes, ou des anneaux s’ils sont coupés en travers."
   de: "Gesunde Schleimhaut hat ordentliche Drüsen in gleichmäßigem Abstand: Röhren oder, quer geschnitten, Ringe."
 candidates:
   # --- valid: colorectal adenocarcinoma ---
@@ -42,9 +42,9 @@ candidates:
     image:
       src: tumour-tiles/tumour-pt2.jpg
       alt:
-        en: "H&E micrograph: small, irregular purple glands with debris, scattered through streaming pink tissue."
+        en: "H&E micrograph: small, irregular purple glands with debris, scattered through pink tissue with wavy fibres."
         fr: "Image au microscope en coloration HE : de petites glandes violettes irrégulières avec des débris, éparpillées dans un tissu rose aux fibres ondulantes."
-        de: "HE-gefärbte Mikroskopaufnahme: kleine, unregelmäßige lila Drüsen mit Trümmern, verstreut in rosa Gewebe mit fließenden Fasersträngen."
+        de: "HE-gefärbte Mikroskopaufnahme: kleine, unregelmäßige lila Drüsen mit Trümmern, verstreut in rosa Gewebe mit gewellten Fasern."
       credit: "CoRus13, \"Colorectal adenocarcinoma - pT2, intermed. mag.\", CC BY-SA 4.0, via Wikimedia Commons (cropped and resized; this version is also CC BY-SA 4.0)"
       license: CC-BY-SA-4.0
       source_url: "https://commons.wikimedia.org/wiki/File:Colorectal_adenocarcinoma_-_pT2,_intermed._mag.jpg"
@@ -104,7 +104,7 @@ candidates:
     valid: false
     note:
       en: "Healthy colon lining: straight, evenly spaced glands (crypts) packed with pale goblet cells that make mucus."
-      fr: "Paroi saine du côlon : des glandes droites et régulièrement espacées (des cryptes), remplies de cellules caliciformes pâles, en forme de coupe, qui fabriquent du mucus."
+      fr: "Muqueuse saine du côlon : des glandes droites et régulièrement espacées (des cryptes), remplies de cellules pâles en forme de calice (cellules caliciformes) qui fabriquent du mucus."
       de: "Gesunde Dickdarmschleimhaut: gerade, gleichmäßig verteilte Drüsen (Krypten) voller blasser Becherzellen, die Schleim bilden."
   - id: normal-b
     image:
@@ -120,7 +120,7 @@ candidates:
     valid: false
     note:
       en: "Healthy colon: the crypts end neatly at the bottom of the lining, like test tubes in a rack."
-      fr: "Côlon sain : les cryptes s’arrêtent proprement au fond de la paroi, comme des éprouvettes sur leur support."
+      fr: "Côlon sain : les cryptes s’arrêtent proprement au fond de la muqueuse, comme des éprouvettes sur leur support."
       de: "Gesunder Dickdarm: Die Krypten enden ordentlich am Boden der Schleimhaut, wie Reagenzgläser in einem Ständer."
   - id: normal-c
     image:
@@ -162,9 +162,9 @@ reveal:
       de: "Gesunde Dickdarmdrüsen stehen in Reih und Glied wie Reagenzgläser, voller blasser Becherzellen, die Schleim bilden."
   - speaker: noly
     text:
-      en: "Cancer glands lose that order: crowded, oddly shaped, with dark nuclei, and they push into places they don't belong (invasion), like muscle and fat!"
-      fr: "Les glandes cancéreuses perdent cet ordre : entassées, de forme bizarre, avec des noyaux sombres, et elles s’enfoncent là où elles n’ont rien à faire (invasion), comme dans le muscle et la graisse !"
-      de: "Krebsdrüsen verlieren diese Ordnung: gedrängt, seltsam geformt, mit dunklen Zellkernen, und sie dringen dorthin vor, wo sie nicht hingehören (Invasion), etwa in Muskel und Fett!"
+      en: "Cancer glands lose that order. They are crowded and oddly shaped, with dark nuclei. And they push into places where they don't belong (invasion), like muscle and fat!"
+      fr: "Les glandes cancéreuses perdent cet ordre. Elles sont entassées et de forme bizarre, avec des noyaux sombres. Et elles s’enfoncent là où elles n’ont rien à faire (invasion), comme dans le muscle et la graisse !"
+      de: "Krebsdrüsen verlieren diese Ordnung. Sie sind gedrängt und seltsam geformt, mit dunklen Zellkernen. Und sie dringen dorthin vor, wo sie nicht hingehören (Invasion), etwa in Muskel und Fett!"
 sources:
   - kind: website
     label: "CoRus13, \"Colorectal adenocarcinoma - pT3, high mag.1\" (own work, CC BY-SA 4.0), Wikimedia Commons"

@@ -6,9 +6,9 @@ type: pick
 status: draft
 topics: [quality-control, computational-methods, imaging]
 context:
-  en: "Your cell-type annotation never finds a cell type you expected in this tissue."
-  fr: "Ton annotation ne trouve jamais un type cellulaire que tu attendais dans ce tissu."
-  de: "Deine Zelltyp-Annotation findet einen Zelltyp nie, den du in diesem Gewebe erwartet hast."
+  en: "A cell type you expected in this tissue never appears in your annotation."
+  fr: "Un type cellulaire que tu attendais dans ce tissu n'apparaît jamais dans ton annotation."
+  de: "Ein Zelltyp, den du in diesem Gewebe erwartet hast, taucht in deiner Annotation nie auf."
 prompt:
   en: "Which of these could explain it?"
   fr: "Lesquelles de ces causes peuvent l'expliquer ?"
@@ -21,22 +21,22 @@ candidates:
     note:
       en: "Without a marker that separates it from related types, the type merges into one of them. Panels are designed around the populations they must resolve."
       fr: "Sans marqueur qui le sépare des types apparentés, le type se fond dans l'un d'eux. Les panels se conçoivent autour des populations qu'ils doivent distinguer."
-      de: "Ohne einen Marker, der ihn von verwandten Typen trennt, geht der Typ in einem von ihnen auf. Panels werden um die Populationen herum entworfen, die sie auflösen sollen."
+      de: "Ohne einen Marker, der ihn von verwandten Typen trennt, geht der Typ in einem von ihnen auf. Panels stellt man deshalb nach den Populationen zusammen, die sie unterscheiden sollen."
   - id: antibody
-    label: { en: "A marker antibody never titrated or validated", fr: "Un anticorps de marqueur jamais titré ni validé", de: "Ein nie titrierter oder validierter Marker-Antikörper" }
+    label: { en: "A marker antibody never titrated or validated", fr: "Un anticorps jamais titré ni validé pour son marqueur", de: "Ein nie titrierter oder validierter Marker-Antikörper" }
     valid: true
     tier: 1
     note:
-      en: "An antibody that does not work in this tissue, fixation or conjugate gives no usable signal, so the type it defines is never called. Titration and validation on control tissue catch this."
-      fr: "Un anticorps qui ne fonctionne pas dans ce tissu, avec cette fixation ou sous ce conjugué ne donne aucun signal exploitable : le type qu'il définit n'est jamais identifié. La titration et la validation sur tissu témoin le détectent."
-      de: "Ein Antikörper, der in diesem Gewebe, mit dieser Fixierung oder als dieses Konjugat nicht funktioniert, liefert kein brauchbares Signal, sodass der Typ, den er definiert, nie erkannt wird. Titration und Validierung an Kontrollgewebe decken das auf."
+      en: "An antibody can fail in this tissue, with this fixation or once conjugated. It then gives no usable signal, and the type it defines is never called. Titration and validation on control tissue catch this."
+      fr: "Un anticorps peut ne pas marcher dans ce tissu, avec cette fixation ou une fois conjugué. Il ne donne alors aucun signal exploitable, et le type qu'il définit n'est jamais identifié. La titration et la validation sur tissu témoin permettent de le repérer."
+      de: "Ein Antikörper kann in diesem Gewebe, mit dieser Fixierung oder nach der Konjugation versagen. Er liefert dann kein brauchbares Signal, und der Typ, den er definiert, wird nie erkannt. Titration und Validierung an Kontrollgewebe decken das auf."
   - id: training
-    label: { en: "Too few examples of it to train a classifier", fr: "Trop peu d'exemples pour entraîner un classifieur", de: "Zu wenige Beispiele, um einen Klassifikator zu trainieren" }
+    label: { en: "Too few examples of it to train a classifier", fr: "Trop peu d'exemples de ce type pour entraîner un classifieur", de: "Zu wenige Beispiele davon, um einen Klassifikator zu trainieren" }
     valid: true
     tier: 2
     note:
       en: "Supervised classifiers learn little from a handful of examples and favour the large classes, so a rare type can end up never predicted."
-      fr: "Les classifieurs supervisés apprennent peu de quelques exemples et favorisent les grandes classes : un type rare peut finir par n'être jamais prédit."
+      fr: "Les classifieurs supervisés apprennent peu à partir de quelques exemples et favorisent les grandes classes : un type rare peut finir par n'être jamais prédit."
       de: "Überwachte Klassifikatoren lernen aus wenigen Beispielen kaum etwas und bevorzugen große Klassen, sodass ein seltener Typ am Ende nie vorhergesagt wird."
   - id: reference
     label: { en: "A reference atlas that lacks that type", fr: "Un atlas de référence où ce type manque", de: "Ein Referenzatlas, dem dieser Typ fehlt" }
@@ -59,9 +59,9 @@ candidates:
     valid: true
     tier: 3
     note:
-      en: "If a channel is scaled to its maximum without clipping, a few hot-pixel cells set that maximum and squeeze every real positive cell towards zero, where thresholds and classifiers miss them."
-      fr: "Si un canal est mis à l'échelle de son maximum sans écrêtage, quelques cellules à pixels chauds fixent ce maximum et tassent toutes les vraies cellules positives près de zéro, où seuils et classifieurs les manquent."
-      de: "Wird ein Kanal ohne Kappen auf sein Maximum skaliert, bestimmen wenige Zellen mit Hot Pixels dieses Maximum und drücken alle echten positiven Zellen gegen null, wo Schwellenwerte und Klassifikatoren sie verfehlen."
+      en: "Without clipping, a few cells with hot pixels set the maximum of the channel. Scaling to 0–1 then squeezes every truly positive cell towards zero, where thresholds and classifiers miss it."
+      fr: "Sans écrêtage, quelques cellules à pixels chauds fixent le maximum du canal. La mise à l'échelle 0–1 tasse alors toutes les vraies cellules positives près de zéro, où les seuils et les classifieurs les manquent."
+      de: "Ohne Kappen bestimmen wenige Zellen mit Hot Pixels das Maximum des Kanals. Die Skalierung auf 0–1 drückt dann alle echt positiven Zellen gegen null, wo Schwellenwerte und Klassifikatoren sie übersehen."
   - id: high-resolution
     label: { en: "Clustering resolution set too high", fr: "Résolution du clustering trop élevée", de: "Zu hohe Clustering-Auflösung" }
     valid: false
@@ -73,20 +73,20 @@ candidates:
     label: { en: "Far more training examples of it than of others", fr: "Bien plus d'exemples d'entraînement de ce type que des autres", de: "Weit mehr Trainingsbeispiele davon als von anderen" }
     valid: false
     note:
-      en: "Class imbalance in its favour pushes a classifier to over-call the type, the opposite of never finding it."
-      fr: "Un déséquilibre des classes en sa faveur pousse un classifieur à surestimer ce type, l'inverse de ne jamais le trouver."
-      de: "Ein Klassenungleichgewicht zu seinen Gunsten bringt einen Klassifikator dazu, den Typ zu oft vorherzusagen, das Gegenteil davon, ihn nie zu finden."
+      en: "Class imbalance in its favour makes a classifier call the type too often, not miss it."
+      fr: "Un déséquilibre des classes en sa faveur pousse un classifieur à prédire ce type trop souvent, pas à l'oublier."
+      de: "Ein Klassenungleichgewicht zu seinen Gunsten führt dazu, dass ein Klassifikator den Typ zu oft vorhersagt, nicht zu selten."
   - id: radius
     label: { en: "Too large a radius in the neighbourhood analysis", fr: "Un rayon trop grand dans l'analyse de voisinage", de: "Ein zu großer Radius in der Nachbarschaftsanalyse" }
     valid: false
     note:
-      en: "It blurs which cell types sit together, but the analysis runs on labels already assigned. It cannot remove a type from the annotation."
-      fr: "Il brouille quels types cellulaires sont voisins, mais l'analyse porte sur des étiquettes déjà attribuées. Il ne peut pas retirer un type de l'annotation."
-      de: "Er verwischt, welche Zelltypen beieinander liegen, aber die Analyse läuft auf bereits vergebenen Labels. Er kann keinen Typ aus der Annotation entfernen."
+      en: "Too large a radius blurs which cell types sit together. But the neighbourhood analysis runs on labels already assigned, so it cannot remove a type from the annotation."
+      fr: "Avec un rayon trop grand, on distingue mal quels types cellulaires sont voisins. Mais l'analyse de voisinage porte sur des étiquettes déjà attribuées : elle ne peut pas retirer un type de l'annotation."
+      de: "Bei einem zu großen Radius ist schlecht zu erkennen, welche Zelltypen beieinanderliegen. Die Nachbarschaftsanalyse läuft aber auf bereits vergebenen Labels und kann keinen Typ aus der Annotation entfernen."
 reveal:
-  en: "A type that never appears is missing from the panel, the reagents, the model or the data scale: no separating marker, an antibody that does not work, too few training examples, a reference without that type, coarse clustering, or a scale squashed by unclipped outliers. Sometimes it is truly absent. Over-clustering, class imbalance in its favour and analyses run after annotation cannot hide it."
-  fr: "Un type qui n'apparaît jamais manque dans le panel, les réactifs, le modèle ou l'échelle des données : pas de marqueur qui le sépare, un anticorps qui ne fonctionne pas, trop peu d'exemples d'entraînement, une référence sans ce type, un clustering grossier, ou une échelle écrasée par des valeurs aberrantes non écrêtées. Parfois, il est vraiment absent. Le sur-clustering, un déséquilibre des classes en sa faveur et les analyses faites après l'annotation ne peuvent pas le cacher."
-  de: "Ein Typ, der nie auftaucht, fehlt im Panel, in den Reagenzien, im Modell oder in der Datenskala: kein trennender Marker, ein Antikörper, der nicht funktioniert, zu wenige Trainingsbeispiele, eine Referenz ohne diesen Typ, grobes Clustering oder eine von ungekappten Ausreißern gestauchte Skala. Manchmal fehlt er wirklich. Over-Clustering, ein Klassenungleichgewicht zu seinen Gunsten und Analysen nach der Annotation können ihn nicht verbergen."
+  en: "A cell type can be lost at every step that leads to a label: panel design, staining, scaling, clustering, and training or reference data. Steps after the annotation, such as a neighbourhood analysis, cannot hide it. Finer clusters or more training examples of the type make it easier to find, not harder. And sometimes the type is truly absent from the tissue."
+  fr: "Un type cellulaire peut se perdre à chaque étape qui mène à son étiquette : conception du panel, marquage, mise à l'échelle, clustering, données d'entraînement ou de référence. Les étapes qui suivent l'annotation, comme l'analyse de voisinage, ne peuvent pas le faire disparaître. Des clusters plus fins ou davantage d'exemples d'entraînement le rendent plus facile à trouver, pas l'inverse. Et parfois, ce type est vraiment absent du tissu."
+  de: "Ein Zelltyp kann bei jedem Schritt verloren gehen, der zu seinem Label führt: Panel-Design, Färbung, Skalierung, Clustering, Trainings- oder Referenzdaten. Schritte nach der Annotation, etwa eine Nachbarschaftsanalyse, können ihn nicht verschwinden lassen. Mit feineren Clustern oder mehr Trainingsbeispielen findet man ihn leichter, nicht schwerer. Und manchmal fehlt der Typ wirklich im Gewebe."
 sources:
   - kind: literature
     label: "Hickey et al. (2022) Spatial mapping of protein composition and tissue organization: a primer for multiplexed antibody-based imaging (panel design, antibody validation). Nat Methods 19:284-295"

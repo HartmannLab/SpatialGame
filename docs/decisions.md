@@ -374,3 +374,23 @@ The Education Daily played to the end and the Expert Daily to round 5; all 78 ro
   - **The Earth** turns slowly at the end of every page, below the content, so text never sits on it. It stands still if the player's device asks for less motion.
   - **Wording:** nothing says "send" or "post" about results, since players could take it for sharing on social media; the button stays "Copy result". The end screen gives the exact points missing to the next place, not "good answers".
 - **Version:** 0.10.0 (session rules, zoom, look and new interactions).
+
+## 2026-12-25: Feedback on v0.10.0
+
+- **Timed rounds start with "Get ready"** (lead: players were surprised by the clock, or only noticed it when time was up). A card says that the round is timed, for how long, and what to do; the question appears and the clock starts when the player taps "Start the clock". The seconds left are written next to the bar.
+- **The home page's Earth spins** on an upright axis: the pole stays under the UFO. It shows the real continents, like the horizon. Both now turn eastwards, as the real one does (the horizon turned the wrong way in v0.10.0).
+- **Stamp album:** three rows of five, straight and evenly spaced.
+- **Hints say something concrete** (lead, on `liver-central-veins`: "meaningless" in French). No riddles, no figures of speech.
+- **Notes stand alone** (lead, on `hypoxia-tiles`): options appear in random order, so no note says "again", "another" or "too". Fixed in five rounds; tested.
+- **`spots-from-cells`:** the question is now "Which of these tissues would give exactly this map?" (see 2026-12-26). The mirrored and upside-down decoys are gone, since consecutive sections can be turned over. The new ones test the idea itself: tumour cells only between the spots, and a tumour diluted by half.
+
+## 2026-12-26: Second look at the texts
+
+- **All texts re-read, in each language on its own** (lead: "try not to be sloppy"). Seven rules now say what a text must pass ("Is this text good enough?" in `content-guidelines.md`); the glossary gained "carte de spots" (never "carte par spots"), "en cellule unique", "taille de la bibliothèque" and others.
+- **Expert reveals are short:** about 90 words, never more than 120. They give the principle and don't repeat the notes.
+- **Numbers must be ones people really use** (lead, on the 80 µm window of `misleading-window`: "seems very arbitrary"). The round now shows four real fields of one patient, 500 µm wide, a size used in MIBI (800 µm doesn't fit on the 0.6 mm cores of this dataset). The player picks the one field that comes closest to all four together: 28%, against 10, 19 and 63% in the others. The player's own window (`tap_window`) is gone from the engine.
+- **One mark for each job:** the game shows ’ for every apostrophe and “ ” for English quotes, however they were typed, and keeps "T cells", "500 µm", "snRNA-seq" and "p. ex. Visium" on one line (`typeset` in `src/i18n/index.ts`).
+- **One French word per term:** "puce" (not "array"), "codes-barres" (not "barcodé"), "communication intercellulaire". The glossary in `translation-guide.md` has about 30 new rows.
+- **Facts corrected on the way:** the Huntington group was founded in the year Woody Guthrie died, not after his death; PIGB is in ClinGen, but only as "Moderate"; white matter gives few UMIs because it holds few neurons, not few cells; the notes on the head-and-neck tiles of `hypoxia-tiles` and the fat tile of `invasion-tiles` now say what the pictures show.
+- **`guess-tissue-small-intestine`:** tile si-a is a new crop of the same core, because the old one missed the villi and looked like colon.
+- **German tiers** are "häufig / weniger häufig / selten!": "seltener" sounded rarer than "selten".

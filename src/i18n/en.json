@@ -112,7 +112,7 @@
   "estimate.low": "About {factor}× too low · +{points} pts",
   "estimate.high": "About {factor}× too high · +{points} pts",
   "estimate.answer": "Answer: {value}",
-  "estimate.range": "anything from {low} to {high} counts as spot on",
+  "estimate.range": "anything from {low} to {high} is spot on",
   "estimate.yours": "Your guess: {value}",
   "estimate.recap": "You guessed {guess}; the answer is {answer}.",
   "name.rarity": "The rarer your answer, the more points: common {t1} · uncommon {t2} · rare {t3}.",
@@ -141,5 +141,11 @@
   "summary.next": "{points} more points would have taken us to {name} ({size}).",
   "summary.deepest": "That's as deep as it goes. Nothing smaller on our map!",
   "intro.8": "Every good answer zooms us in further, and there's a stamp for every place we reach. Ready?",
-  "summary.nextOne": "{points} more point would have taken us to {name} ({size})."
+  "summary.nextOne": "{points} more point would have taken us to {name} ({size}).",
+  "ready.title": "Get ready: this one is timed!",
+  "ready.one": "You will have {n} seconds to type one answer.",
+  "ready.many": "You will have {n} seconds to name as many as you can.",
+  "ready.note": "The question appears when you start the clock.",
+  "ready.start": "Start the clock",
+  "name.seconds": "{n} s"
 }

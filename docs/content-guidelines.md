@@ -44,9 +44,24 @@ What that means for each round:
 ## Short questions (2026-12-22, both modes)
 
 - **One question, short.** `prompt` holds only the question or task (at most 130 characters in English). What the player must know first goes into `context`: one or two short sentences (at most 190 characters), shown above it in lighter type. A test checks both limits.
-- **Help is optional.** "What to look for" goes into `hint`, which the player opens if they want. It costs nothing.
+- **Help is optional.** "What to look for" goes into `hint`, which the player opens if they want. It costs nothing. A hint says something concrete to look for or to know, in plain words: no riddles and no figures of speech, which also translate badly (lead, 2026-12-25).
+- **Every note stands alone** (lead, 2026-12-25): options appear in random order, so a note can't say "again", "another", "too" or refer to an option "above". A test catches the usual words.
+- **Thresholds are fixed numbers** ("25% T cells or more"), not comparisons that leave open with what ("double").
+- **Decoys must stay wrong in a real experiment** (lead, 2026-12-25): a mirrored or turned map is arguable, since sections can be mounted either way.
 - **Terms come after the answer.** Words like basement membrane, carcinoma in situ or H&E are introduced in the notes and the reveal, once the player has something to attach them to. This takes precedence over "real terms in brackets" for prompts: a prompt names a term only when the question needs it.
 - Model: `invasion-spot`.
+
+## Is this text good enough? (lead, 2026-12-26)
+
+The lead sent texts back twice as sloppy. Every context, question, hint, note and reveal must pass this list, in each language on its own.
+
+1. **It can be read once.** One idea per sentence, about 20 words at most. No "and ..., and ..." chains, no sentence held together by three commas, brackets inside brackets, or a colon after a colon.
+2. **Every pointing word has something to point at.** "Same", "this", "it", "such", "there" must refer to something the player has just read or can see. Bad: "Which tissues would give the same spot map?" (the same as what?). Good: "Which of these tissues would give this spot map?", with the map right below.
+3. **It says the thing itself.** No figures of speech in Expert mode ("tames the variance", "the spatial twist", "drives", "nobody looks between them"), and no riddles anywhere. Education may be playful, but the fact must still be stated plainly.
+4. **A note answers "why is this right (or wrong) for the question asked?"**, not "what else do I know about it?".
+5. **The reveal adds what the notes can't:** the principle behind the round. It doesn't repeat the notes one by one. Expert: about 90 words, never more than 120.
+6. **Numbers are explained by their setting.** A size, a threshold or a window is one that people really use, and the text says so ("0.8 mm, the size of a MIBI field"). An arbitrary number is a reason to rework the round.
+7. **French and German are written, not transposed.** Read them without looking at the English: would a French or German researcher (Expert) or a curious friend (Education) put it like that? If only someone who knows the English sentence understands it, rewrite it. Shared words follow the glossary in `translation-guide.md`.
 
 **Landmarks and comparisons** (scale ladder, estimates, reveals) use things with a well-established size that the player can picture: an eyeball, an egg cell, planet Earth. "Small", "large" or "a dot" is not a size.
 

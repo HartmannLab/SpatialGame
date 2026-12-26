@@ -7,24 +7,24 @@ status: draft
 topics: [cell-biology, immunology, blood]
 prompt:
   en: "Your blood is a busy river. Which of these normally travel along in it?"
-  fr: "Ton sang est une rivière très animée. Parmi ces propositions, lesquelles y circulent normalement ?"
-  de: "Dein Blut ist ein geschäftiger Fluss. Was davon reist normalerweise darin mit?"
+  fr: "Ton sang est une rivière très animée. Qu'est-ce qui y circule normalement ?"
+  de: "Dein Blut ist wie ein Fluss, auf dem viel los ist. Was reist normalerweise darin mit?"
 candidates:
   - id: red-blood-cells
     label: { en: "Red blood cells", fr: "Globules rouges", de: "Rote Blutkörperchen" }
     valid: true
     tier: 1
     note:
-      en: "They carry oxygen, and they are the most numerous cells in your body. They even throw out their nucleus to make room."
-      fr: "Ils transportent l'oxygène, et ce sont les cellules les plus nombreuses de ton corps. Ils vont jusqu'à jeter leur noyau pour faire de la place."
-      de: "Sie transportieren Sauerstoff und sind die zahlreichsten Zellen in deinem Körper. Sie werfen sogar ihren Zellkern hinaus, um Platz zu schaffen."
+      en: "They are the most numerous cells in your body. They carry oxygen, and they even throw out their nucleus to make more room for it."
+      fr: "Ce sont les cellules les plus nombreuses de ton corps. Ils transportent l'oxygène, et ils jettent même leur noyau pour lui faire plus de place."
+      de: "Sie sind die zahlreichsten Zellen in deinem Körper. Sie transportieren Sauerstoff und werfen sogar ihren Zellkern hinaus, um mehr Platz dafür zu schaffen."
   - id: white-blood-cells
     label: { en: "White blood cells", fr: "Globules blancs", de: "Weiße Blutkörperchen" }
     valid: true
     tier: 1
     note:
       en: "The germ fighters. Several kinds of them are hiding on this board!"
-      fr: "Les combattants anti-microbes. Plusieurs de leurs familles se cachent dans cette grille !"
+      fr: "Les combattants anti-microbes. Plusieurs de leurs familles se cachent dans cette grille !"
       de: "Die Keimbekämpfer. Mehrere Sorten von ihnen verstecken sich auf diesem Spielfeld!"
   - id: platelets
     label: { en: "Platelets", fr: "Plaquettes", de: "Blutplättchen" }
@@ -56,47 +56,47 @@ candidates:
     tier: 3
     note:
       en: "The most common white blood cells (about half to two-thirds of them): fast first responders that rush out to swallow bacteria (phagocytosis)."
-      fr: "Les globules blancs les plus courants (de la moitié aux deux tiers environ) : des premiers secours rapides, qui foncent avaler les bactéries (phagocytose)."
+      fr: "Les globules blancs les plus courants (de la moitié aux deux tiers environ). Ces secouristes arrivent les premiers et foncent avaler les bactéries (phagocytose)."
       de: "Die häufigsten weißen Blutkörperchen (etwa die Hälfte bis zwei Drittel): schnelle Ersthelfer, die losstürmen, um Bakterien zu verschlucken (Phagozytose)."
   - id: nerve-cells
     label: { en: "Nerve cells", fr: "Cellules nerveuses", de: "Nervenzellen" }
     valid: false
     note:
       en: "They stay put in the brain, spinal cord and nerves. Some stretch over a metre, from your spine to your toes!"
-      fr: "Elles restent en place dans le cerveau, la moelle épinière et les nerfs. Certaines s'étirent sur plus d'un mètre, de ta colonne vertébrale jusqu'à tes orteils !"
+      fr: "Elles restent en place dans le cerveau, la moelle épinière et les nerfs. Certaines s'étirent sur plus d'un mètre, de ta colonne vertébrale jusqu'à tes orteils !"
       de: "Sie bleiben, wo sie sind: in Gehirn, Rückenmark und Nerven. Manche sind über einen Meter lang, von der Wirbelsäule bis zu den Zehen!"
   - id: muscle-cells
     label: { en: "Muscle cells", fr: "Cellules musculaires", de: "Muskelzellen" }
     valid: false
     note:
       en: "They stay anchored in your muscles (and in the walls of your blood vessels!). Arm and leg muscle cells can be centimetres long: far too big to ride along."
-      fr: "Elles restent ancrées dans tes muscles (et dans la paroi de tes vaisseaux sanguins !). Celles des bras et des jambes peuvent mesurer plusieurs centimètres : bien trop grandes pour se laisser emporter."
+      fr: "Elles restent ancrées dans tes muscles (et dans la paroi de tes vaisseaux sanguins !). Celles des bras et des jambes peuvent mesurer plusieurs centimètres : bien trop grandes pour se laisser emporter."
       de: "Sie bleiben in deinen Muskeln verankert (und in den Wänden deiner Blutgefäße!). Muskelzellen in Armen und Beinen können zentimeterlang sein: viel zu groß zum Mitreisen."
   - id: fat-cells
     label: { en: "Fat cells", fr: "Cellules graisseuses", de: "Fettzellen" }
     valid: false
     note:
       en: "They stay in your fat tissue. The fats measured in a blood test travel as tiny packages of fat and protein (lipoproteins), not as cells."
-      fr: "Elles restent dans ton tissu graisseux. Les graisses mesurées lors d'une prise de sang voyagent dans de minuscules paquets de graisse et de protéines (des lipoprotéines), pas sous forme de cellules."
+      fr: "Elles restent dans ton tissu graisseux. Les graisses mesurées lors d'une analyse de sang voyagent dans de minuscules paquets de graisse et de protéines (des lipoprotéines), pas sous forme de cellules."
       de: "Sie bleiben in deinem Fettgewebe. Die Blutfette, die bei einer Blutuntersuchung gemessen werden, reisen als winzige Päckchen aus Fett und Eiweiß (Lipoproteine), nicht als Zellen."
   - id: air-bubbles
     label: { en: "Air bubbles", fr: "Bulles d'air", de: "Luftblasen" }
     valid: false
     note:
-      en: "Not in healthy blood! Oxygen does travel in it, but mostly stuck to haemoglobin, a red protein inside red blood cells, plus a tiny bit dissolved. Never as bubbles."
-      fr: "Pas dans un sang en bonne santé ! L'oxygène y voyage bien, mais surtout accroché à l'hémoglobine, une protéine rouge présente dans les globules rouges, et un tout petit peu dissous. Jamais en bulles."
-      de: "Nicht in gesundem Blut! Sauerstoff reist zwar darin mit, aber vor allem an Hämoglobin gebunden, einem roten Eiweiß in den roten Blutkörperchen, und ein winziger Teil gelöst. Niemals als Blasen."
+      en: "Not in healthy blood! Blood does carry oxygen, but never as bubbles. Nearly all of it is stuck to haemoglobin, a red protein inside red blood cells."
+      fr: "Pas chez une personne en bonne santé ! Le sang transporte bien de l'oxygène, mais jamais en bulles. Presque tout est accroché à l'hémoglobine, une protéine rouge présente dans les globules rouges."
+      de: "Nicht in gesundem Blut! Blut transportiert zwar Sauerstoff, aber niemals als Blasen. Fast der ganze Sauerstoff hängt am Hämoglobin, einem roten Eiweiß in den roten Blutkörperchen."
 reveal:
   - speaker: noly
     text:
       en: "A pinhead-sized drop of Earthling blood holds millions of red cells and thousands of white cells. Doctors count them in a blood test: extra white cells can mean the body is fighting an infection!"
-      fr: "Une goutte de sang terrien grosse comme une tête d'épingle contient des millions de globules rouges et des milliers de globules blancs. Les médecins les comptent lors d'une prise de sang : trop de globules blancs peut vouloir dire que le corps combat une infection !"
+      fr: "Une goutte de sang terrien grosse comme une tête d'épingle contient des millions de globules rouges et des milliers de globules blancs. Les médecins les comptent lors d'une analyse de sang : trop de globules blancs peut vouloir dire que le corps combat une infection !"
       de: "Ein stecknadelkopfgroßer Tropfen Erdlingsblut enthält Millionen rote und Tausende weiße Blutkörperchen. Bei einer Blutuntersuchung werden sie gezählt: Mehr weiße Blutkörperchen als sonst können bedeuten, dass der Körper gegen eine Infektion kämpft!"
   - speaker: lumma
     text:
-      en: "But most of their cells stay at home in their tissue. That's why spatial omics maps cells right where they live."
-      fr: "Mais la plupart de leurs cellules restent chez elles, dans leur tissu. C'est pour ça que l'omique spatiale cartographie les cellules là où elles vivent."
-      de: "Aber die meisten ihrer Zellen bleiben zu Hause in ihrem Gewebe. Deshalb kartiert „Spatial Omics“ (räumliche Omik) Zellen genau dort, wo sie leben."
+      en: "But most kinds of Earthling cells stay at home in their tissue. That's why spatial omics maps cells right where they live."
+      fr: "Mais chez les Terriens, la plupart des types de cellules restent chez eux, dans leur tissu. C'est pour ça que l'omique spatiale cartographie les cellules là où elles vivent."
+      de: "Aber die meisten Zellarten der Erdlinge bleiben zu Hause in ihrem Gewebe. Deshalb kartiert „Spatial Omics“ (räumliche Omik) Zellen genau dort, wo sie leben."
 sources:
   - kind: textbook
     label: "Dean L. (2005) Blood Groups and Red Cell Antigens, chapter 1: Blood and the cells it contains. NCBI Bookshelf NBK2263"

@@ -6,14 +6,14 @@ status: draft
 topics: [anatomy, scale]
 prompt:
   en: "Which of these are organs of the human body?"
-  fr: "Parmi ces propositions, lesquelles sont des organes du corps humain ?"
+  fr: "Parmi ces propositions, lesquelles sont des organes du corps humain ?"
   de: "Welche davon sind Organe des menschlichen Körpers?"
 candidates:
   - id: heart
     label: { en: "Heart", fr: "Cœur", de: "Herz" }
     valid: true
     tier: 1
-    note: { en: "A muscular pump that beats about 100,000 times a day.", fr: "Une pompe musclée qui bat environ 100 000 fois par jour.", de: "Eine Muskelpumpe, die etwa 100.000-mal am Tag schlägt." }
+    note: { en: "A muscular pump that beats about 100,000 times a day.", fr: "Une pompe faite de muscle, qui bat environ 100 000 fois par jour.", de: "Eine Muskelpumpe, die etwa 100.000-mal am Tag schlägt." }
   - id: brain
     label: { en: "Brain", fr: "Cerveau", de: "Gehirn" }
     valid: true
@@ -67,21 +67,21 @@ candidates:
     note:
       en: "An organelle: a tiny 'organ' inside a cell, about a micrometre long, that makes energy."
       fr: "Un organite : un minuscule « organe » à l'intérieur d'une cellule, long d'environ un micromètre, qui produit de l'énergie."
-      de: "Ein Organell: ein winziges „Organ“ in einer Zelle, etwa einen Mikrometer lang, das Energie liefert."
+      de: "Eine Organelle: ein winziges „Organ“ in einer Zelle, etwa einen Mikrometer lang, das Energie liefert."
   - id: butterflies
     label: { en: "Butterflies in your stomach", fr: "Papillons dans le ventre", de: "Schmetterlinge im Bauch" }
     valid: false
     note:
       en: "Just a fluttery feeling when you're nervous. Your stomach itself is a real organ, though!"
-      fr: "Juste une sensation de chatouillis quand tu as le trac. Ton estomac, lui, est un vrai organe !"
+      fr: "Juste une sensation de chatouillis quand tu as le trac. Ton estomac, lui, est un vrai organe !"
       de: "Nur ein flatterndes Gefühl, wenn du aufgeregt bist. Dein Magen selbst ist aber ein echtes Organ!"
   - id: dna
     label: { en: "DNA", fr: "ADN", de: "DNA" }
     valid: false
     note:
-      en: "The molecule that stores your genes, in almost every cell. That's the molecular level, the smallest of all here."
-      fr: "La molécule qui garde tes gènes, dans presque chaque cellule. C'est le niveau des molécules, le plus petit de tous ici."
-      de: "Das Molekül, in dem deine Gene gespeichert sind, in fast jeder Zelle. Das ist die Ebene der Moleküle, die kleinste von allen hier."
+      en: "DNA is a molecule, far smaller than an organ. It stores your genes in almost every cell of your body."
+      fr: "L'ADN est une molécule, bien plus petite qu'un organe. Il garde tes gènes dans presque toutes les cellules de ton corps."
+      de: "DNA ist ein Molekül, viel kleiner als ein Organ. Sie speichert deine Gene in fast jeder Zelle deines Körpers."
 reveal:
   - speaker: noly
     text:

@@ -25,8 +25,8 @@ status: draft
 topics: [histology, cells, disease]
 prompt:
   en: "Name as many cell types named after a person as you can."
-  fr: "Cite autant de types cellulaires nommés d'après une personne que possible."
-  de: "Nenne so viele nach einer Person benannte Zelltypen wie möglich."
+  fr: "Cite autant de types cellulaires que possible qui portent le nom d'une personne."
+  de: "Nenne so viele Zelltypen wie möglich, die nach einer Person benannt sind."
 prompt_note:
   en: "(sources: Cell Ontology, NCI Thesaurus)"
   fr: "(sources : Cell Ontology, NCI Thesaurus)"
@@ -45,7 +45,7 @@ answers:
       fr: ["Cellule de Purkinje", "Cellules de Purkinje", "neurone de Purkinje", "neurones de Purkinje"]
       de: ["Purkinje-Zelle", "Purkinje-Zellen", "Purkinje-Neurone"]
     note:
-      en: "Output neurons of the cerebellar cortex; Purkyně's fibres in the heart count separately."
+      en: "Output neurons of the cerebellar cortex; the Purkinje fibres of the heart count separately."
       fr: "Neurones de sortie du cortex cérébelleux ; les fibres de Purkinje du cœur comptent à part."
       de: "Ausgangsneurone der Kleinhirnrinde; die Purkinje-Fasern des Herzens zählen extra."
   # CL:0002573 (Theodor Schwann)
@@ -123,9 +123,9 @@ answers:
       fr: ["Cellule de Merkel", "Cellules de Merkel"]
       de: ["Merkel-Zelle", "Merkel-Zellen", "Merkel-Tastzelle", "Merkel-Tastzellen"]
     note:
-      en: "Touch-sensing cells of the epidermis, and the origin of Merkel cell carcinoma."
-      fr: "Cellules du toucher de l'épiderme, à l'origine du carcinome à cellules de Merkel."
-      de: "Tastzellen der Epidermis und Ursprung des Merkelzellkarzinoms."
+      en: "Touch-sensing cells of the epidermis. Merkel cell carcinoma is named after them."
+      fr: "Cellules tactiles de l'épiderme. Le carcinome à cellules de Merkel leur doit son nom."
+      de: "Tastzellen der Epidermis. Das Merkelzellkarzinom ist nach ihnen benannt."
   # CL:0008049 (Volodymyr Betz)
   - canonical: "Betz cell"
     aliases: ["Betz cells", "Betz", "Betz's cell", "Betz's cells", "pyramidal cell of Betz", "Betz neuron", "Betz neurons"]
@@ -180,7 +180,7 @@ answers:
     note:
       en: "Reelin-secreting neurons that pattern the developing cortex."
       fr: "Neurones sécréteurs de reeline qui organisent le cortex en développement."
-      de: "Reelin-sezernierende Neurone, die den sich entwickelnden Kortex ordnen."
+      de: "Reelin sezernierende Neurone, die den entstehenden Kortex organisieren."
   # CL:0002088 (Santiago Ramón y Cajal)
   - canonical: "Interstitial cell of Cajal"
     aliases: ["interstitial cells of Cajal", "ICC", "ICCs", "interstitial Cajal cell", "interstitial Cajal cells", "Cajal interstitial cell", "Cajal interstitial cells"]
@@ -223,7 +223,7 @@ answers:
       de: ["Reed-Sternberg-Zelle", "Reed-Sternberg-Zellen", "Sternberg-Reed-Zelle", "Sternberg-Reed-Zellen", "Sternberg-Riesenzelle", "Sternberg-Riesenzellen"]
     note:
       en: "Large, often binucleated, B-cell-derived tumour cells of classic Hodgkin lymphoma."
-      fr: "Grandes cellules tumorales souvent binucléées, issues de lymphocytes B, du lymphome de Hodgkin classique."
+      fr: "Grandes cellules tumorales du lymphome de Hodgkin classique, souvent binucléées et issues de lymphocytes B."
       de: "Große, oft zweikernige Tumorzellen aus B-Zellen beim klassischen Hodgkin-Lymphom."
   # NCIT:C12562 (Theodor Langhans)
   - canonical: "Langhans giant cell"
@@ -233,8 +233,8 @@ answers:
       fr: ["Cellule géante de Langhans", "Cellules géantes de Langhans", "cellule de Langhans", "cellules de Langhans", "cellule géante de Langerhans", "cellules géantes de Langerhans"]
       de: ["Langhans-Riesenzelle", "Langhans-Riesenzellen", "Langhans-Zelle", "Langhans-Zellen", "Langerhans-Riesenzelle", "Langerhans-Riesenzellen"]
     note:
-      en: "Fused macrophages with a horseshoe of nuclei in tuberculous granulomas; 'Langerhans giant cell' is a classic mix-up, accepted."
-      fr: "Macrophages fusionnés aux noyaux en fer à cheval, dans les granulomes tuberculeux ; « cellule géante de Langerhans » est une confusion classique, acceptée."
+      en: "Fused macrophages with nuclei arranged in a horseshoe, in tuberculous granulomas; the classic mix-up 'Langerhans giant cell' is accepted too."
+      fr: "Macrophages fusionnés aux noyaux disposés en fer à cheval, dans les granulomes tuberculeux ; la confusion classique « cellule géante de Langerhans » est aussi acceptée."
       de: "Verschmolzene Makrophagen mit hufeisenförmig angeordneten Kernen in tuberkulösen Granulomen; „Langerhans-Riesenzelle“ ist eine klassische Verwechslung und zählt auch."
   # --- Tier 3: specialist eponyms (neuroscience, inner ear, endocrine, non-human, pathology) ---
   # CL:0000632 hepatic stellate cell, exact synonym (Toshio Ito)
@@ -257,8 +257,8 @@ answers:
       de: ["Renshaw-Zelle", "Renshaw-Zellen"]
     note:
       en: "Spinal interneurons that feed inhibition back onto motor neurons."
-      fr: "Interneurones spinaux qui renvoient une inhibition sur les motoneurones."
-      de: "Rückenmarksinterneurone, die Motoneurone rückwirkend hemmen."
+      fr: "Interneurones spinaux qui inhibent en retour les motoneurones."
+      de: "Rückenmarksinterneurone, die Motoneurone rückläufig hemmen."
   # CL:4023076 Martinotti neuron (Carlo Martinotti, 1889, a student of Camillo Golgi)
   - canonical: "Martinotti cell"
     aliases: ["Martinotti cells", "Martinotti", "Martinotti's cell", "Martinotti's cells", "Martinotti neuron", "Martinotti neurons"]
@@ -334,7 +334,7 @@ answers:
       de: ["Böttcher-Zelle", "Boettcher-Zelle", "Böttcher-Zellen", "Boettcher-Zellen"]
     note:
       en: "Cells beneath the Claudius cells, only in the basal turn of the cochlea."
-      fr: "Cellules sous les cellules de Claudius, seulement dans le tour basal de la cochlée."
+      fr: "Cellules situées sous les cellules de Claudius, uniquement dans le tour basal de la cochlée."
       de: "Zellen unter den Claudius-Zellen, nur in der basalen Windung der Cochlea."
   # CL:1000191 pillar cell, exact synonyms 'pillar cell of Corti', 'rod cell of Corti' (Alfonso Corti)
   - canonical: "Pillar cell of Corti"
@@ -377,9 +377,9 @@ answers:
       fr: ["Cellule de Hürthle", "Cellules de Hürthle", "cellule d'Askanazy", "cellules d'Askanazy"]
       de: ["Hürthle-Zelle", "Huerthle-Zelle", "Hürthle-Zellen", "Huerthle-Zellen", "Askanazy-Zelle", "Askanazy-Zellen"]
     note:
-      en: "A misnomer: Askanazy described these oncocytic cells, and WHO 2022 now calls them 'oncocytic'."
-      fr: "Un nom erroné : c'est Askanazy qui a décrit ces cellules oncocytaires, et l'OMS 2022 dit désormais « oncocytaires »."
-      de: "Eine Fehlbenennung: Askanazy beschrieb diese onkozytären Zellen, und die WHO 2022 nennt sie jetzt „onkozytär“."
+      en: "A misnomer: Askanazy described these cells, and the 2022 WHO classification calls them 'oncocytic cells'."
+      fr: "Un nom erroné : c'est Askanazy qui a décrit ces cellules, et la classification OMS de 2022 les appelle « cellules oncocytaires »."
+      de: "Eine Fehlbenennung: Askanazy beschrieb diese Zellen, und die WHO-Klassifikation von 2022 nennt sie „onkozytäre Zellen“."
   # CL:2000056 (Theodor Meynert)
   - canonical: "Meynert cell"
     aliases: ["Meynert cells", "Meynert", "Meynert's cell", "Meynert's cells", "solitary cell of Meynert", "solitary cells of Meynert"]
@@ -388,9 +388,9 @@ answers:
       fr: ["Cellule de Meynert", "Cellules de Meynert", "cellule solitaire de Meynert", "cellules solitaires de Meynert"]
       de: ["Meynert-Zelle", "Meynert-Zellen"]
     note:
-      en: "Large solitary pyramidal neurons deep (layers 5–6) in the primary visual cortex."
-      fr: "Grands neurones pyramidaux solitaires, en profondeur (couches 5–6) dans le cortex visuel primaire."
-      de: "Große solitäre Pyramidenneurone tief (Schichten 5–6) im primären visuellen Kortex."
+      en: "Large solitary pyramidal neurons in the deep layers (5–6) of the primary visual cortex."
+      fr: "Grands neurones pyramidaux solitaires des couches profondes (5–6) du cortex visuel primaire."
+      de: "Große solitäre Pyramidenneurone in den tiefen Schichten (5–6) des primären visuellen Kortex."
   # CL:4030039 (Constantin von Economo)
   - canonical: "von Economo neuron"
     aliases: ["von Economo neurons", "von Economo", "Economo", "Economo neuron", "Economo neurons", "von Economo cell", "von Economo cells", "VEN", "VENs"]
@@ -465,9 +465,9 @@ answers:
       fr: ["Neurone de Dogiel de type II", "Neurones de Dogiel de type II", "cellule de Dogiel de type II", "cellules de Dogiel de type II"]
       de: ["Dogiel-Typ-II-Neuron", "Dogiel-Typ-II-Neurone", "Dogiel-Typ-II-Zelle", "Dogiel-Typ-II-Zellen"]
     note:
-      en: "Smooth, multiaxonal enteric neurons: the gut's own sensory neurons."
-      fr: "Neurones entériques lisses et multiaxonaux : les neurones sensoriels propres à l'intestin."
-      de: "Glatte, multiaxonale enterische Neurone: die eigenen Sinnesneurone des Darms."
+      en: "Enteric neurons with a smooth cell body and several axons: the gut's own sensory neurons."
+      fr: "Neurones entériques à corps cellulaire lisse et à plusieurs axones : les neurones sensoriels propres à l'intestin."
+      de: "Enterische Neurone mit glattem Zellkörper und mehreren Axonen: die eigenen Sinnesneurone des Darms."
   # CL:0002080 pancreatic centro-acinar cell, exact synonym (Paul Langerhans)
   - canonical: "Centroacinar cell of Langerhans"
     aliases: ["centroacinar cells of Langerhans"]
@@ -553,9 +553,9 @@ answers:
       fr: ["Cellule de Hodgkin", "Cellules de Hodgkin"]
       de: ["Hodgkin-Zelle", "Hodgkin-Zellen"]
     note:
-      en: "The mononuclear partner of the Reed–Sternberg cell in classic Hodgkin lymphoma."
-      fr: "Le partenaire mononucléé de la cellule de Reed-Sternberg dans le lymphome de Hodgkin classique."
-      de: "Der einkernige Partner der Reed-Sternberg-Zelle beim klassischen Hodgkin-Lymphom."
+      en: "The mononuclear counterpart of the Reed–Sternberg cell in classic Hodgkin lymphoma."
+      fr: "L'équivalent mononucléé de la cellule de Reed-Sternberg dans le lymphome de Hodgkin classique."
+      de: "Das einkernige Gegenstück zur Reed-Sternberg-Zelle beim klassischen Hodgkin-Lymphom."
   # NCIT:C36732 (Karl Touton)
   - canonical: "Touton giant cell"
     aliases: ["Touton giant cells", "Touton", "Touton cell", "Touton cells", "Touton's cell", "Touton's cells"]
@@ -770,7 +770,7 @@ wrong:
     note:
       en: "A nuclear body, not a cell."
       fr: "Un corps nucléaire, pas une cellule."
-      de: "Ein Kernkörperchen, keine Zelle."
+      de: "Eine Struktur im Zellkern, keine Zelle."
   - text: "islets of Langerhans"
     aliases: ["islet of Langerhans", "islet", "islet cell", "islet cells", "pancreatic islet", "islet of Langerhans cell", "islet of Langerhans cells"]
     names:
@@ -832,7 +832,7 @@ wrong:
       de: ["Aschoff-Knötchen", "Aschoff-Knoetchen", "Aschoff-Körperchen", "Aschoff-Koerperchen"]
     note:
       en: "A nodule, not a cell, but cells inside it carry eponyms."
-      fr: "Un nodule, pas une cellule, mais des cellules à l'intérieur portent des éponymes."
+      fr: "Un nodule, pas une cellule, mais certaines cellules qu'il contient portent un éponyme."
       de: "Ein Knötchen, keine Zelle, aber Zellen darin tragen Eponyme."
   - text: "Pick"
     aliases: ["Pick cell", "Pick cells", "Pick body", "Pick bodies", "Pick disease"]
@@ -860,7 +860,7 @@ wrong:
     note:
       en: "'Virchow cells' means different cells in different sources (leprosy macrophages, bone cells), so it's left out."
       fr: "« Cellules de Virchow » désigne des cellules différentes selon les sources (macrophages de la lèpre, cellules osseuses), donc elles sont exclues."
-      de: "„Virchow-Zellen“ meint je nach Quelle verschiedene Zellen (Lepra-Makrophagen, Knochenzellen), daher nicht dabei."
+      de: "„Virchow-Zellen“ meint je nach Quelle verschiedene Zellen (Lepra-Makrophagen, Knochenzellen), daher zählen sie hier nicht."
   - text: "Türk cell"
     aliases: ["Türk cells", "Tuerk cell", "Tuerk cells", "Türk", "Tuerk", "Creutzfeldt cell", "Creutzfeldt cells", "Creutzfeldt", "Creutzfeldt astrocyte", "Creutzfeldt astrocytes"]
     names:
@@ -926,8 +926,8 @@ wrong:
       de: "Zelllinien, nach den Patienten benannt, von denen sie stammen, keine Zelltypen."
 reveal:
   en: "Counted: cell types named after a person in the Cell Ontology (any species) or the NCI Thesaurus, healthy or diseased, plus Anitschkow and Aschoff cells from pathology textbooks. Bodies, glands, organelles and structures such as the islets of Langerhans didn't count. Hodgkin and Reed–Sternberg cells together usually make up only 0.1–2% of the cells in Hodgkin lymphoma; the rest are immune cells around them."
-  fr: "Comptés : les types cellulaires nommés d'après une personne dans la Cell Ontology (toutes espèces) ou le NCI Thesaurus, sains ou pathologiques, plus les cellules d'Anitschkow et d'Aschoff des manuels de pathologie. Les corps, glandes, organites et structures comme les îlots de Langerhans ne comptaient pas. Les cellules de Hodgkin et de Reed-Sternberg ne forment ensemble, en général, que 0,1 à 2 % des cellules d'un lymphome de Hodgkin ; le reste, ce sont les cellules immunitaires autour d'elles."
-  de: "Gezählt: nach einer Person benannte Zelltypen in der Cell Ontology (alle Spezies) oder im NCI Thesaurus, gesund oder krankhaft, dazu Anitschkow- und Aschoff-Zellen aus Pathologie-Lehrbüchern. Körperchen, Drüsen, Organellen und Strukturen wie die Langerhans-Inseln zählten nicht. Hodgkin- und Reed-Sternberg-Zellen machen zusammen meist nur 0,1–2 % der Zellen eines Hodgkin-Lymphoms aus; der Rest sind Immunzellen um sie herum."
+  fr: "Réponses comptées : les types cellulaires nommés d'après une personne dans la Cell Ontology (toutes espèces) ou le NCI Thesaurus, sains ou pathologiques, plus les cellules d'Anitschkow et d'Aschoff des manuels de pathologie. Les corps, glandes, organites et structures comme les îlots de Langerhans ne comptaient pas. Les cellules de Hodgkin et de Reed-Sternberg réunies ne forment en général que 0,1 à 2 % des cellules d'un lymphome de Hodgkin ; le reste, ce sont les cellules immunitaires qui les entourent."
+  de: "Gezählt wurden nach einer Person benannte Zelltypen in der Cell Ontology (alle Spezies) oder im NCI Thesaurus, ob gesund oder krankhaft, dazu Anitschkow- und Aschoff-Zellen aus Pathologie-Lehrbüchern. Körperchen, Drüsen, Organellen und Strukturen wie die Langerhans-Inseln zählten nicht. Hodgkin- und Reed-Sternberg-Zellen machen zusammen meist nur 0,1–2 % der Zellen eines Hodgkin-Lymphoms aus; der Rest sind Immunzellen um sie herum."
 sources:
   - kind: database
     label: "Cell Ontology (CL), release 2026-11-13: term names and EXACT synonyms of cell types of any species (ids in the comments), browsed via EMBL-EBI OLS"
