@@ -108,10 +108,6 @@ The data tool `tools/hpa_mito_round.py` (uv) regenerates the HPA mitochondrial-p
    - optional PWA or APK wrapper
 5. **Later:** more round types, more languages, a teacher page.
 
-## Milestone: Girls' Day, 22 April 2027
-
-The lab will run one session with the game, in person, as part of a day-long programme organised by a partner (lead, 2026-12-26). Girls' Day is for school years 5 and up, so what counts most is Education mode in German: reviewed rounds, reviewed German texts, and a build that also works without a network connection.
-
 ## Next steps (proposal, 2026-12-04)
 
 1. **First review round (1–2 weeks):**

@@ -30,3 +30,6 @@ data/cache/
 
 # Generated review sheet (npm run review-sheet)
 review/review-sheet.csv
+
+# Private notes, never committed
+private/

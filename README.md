@@ -1,10 +1,18 @@
 # Spatial Visitors
 
+[![APK downloads](https://img.shields.io/github/downloads/HartmannLab/SpatialGame/spatial-visitors.apk?displayAssetName=false&label=APK%20downloads&color=8fd3a8)](https://github.com/HartmannLab/SpatialGame/releases) [![Web games](https://img.shields.io/github/downloads/HartmannLab/SpatialGame/v0.11.0/opened.txt?displayAssetName=false&label=Web%20games&color=f7d56e)](https://hartmannlab.github.io/SpatialGame/)
+
 **Real science, played as a game.** Find the cancer in a real tissue slice, work out which tumours let immune cells in, and zoom from planet Earth down to DNA. The images and maps come from real human tissue and cells, and every question shows its sources.
 
 It is about *spatial omics*: the research that maps which genes and proteins are at work in our bodies, right where the cells live.
 
-[![APK downloads](https://img.shields.io/github/downloads/HartmannLab/SpatialGame/spatial-visitors.apk?displayAssetName=false&label=APK%20downloads&color=8fd3a8)](https://github.com/HartmannLab/SpatialGame/releases) [![Web games](https://img.shields.io/github/downloads/HartmannLab/SpatialGame/v0.11.0/opened.txt?displayAssetName=false&label=Web%20games&color=f7d56e)](https://hartmannlab.github.io/SpatialGame/)
+<table>
+<tr>
+<td align="center">
+<a href="https://hartmannlab.github.io/SpatialGame/"><img src="docs/img/play-qr.png" width="130" alt="QR code that opens the game in the browser"></a>
+<br><b>Scan&nbsp;to&nbsp;play&nbsp;on&nbsp;your&nbsp;phone</b>
+</td>
+<td>
 
 ### ▶ [Play now in your browser](https://hartmannlab.github.io/SpatialGame/)
 
@@ -12,7 +20,9 @@ It is about *spatial omics*: the research that maps which genes and proteins are
 
 Free, no account, no ads, no tracking of personal information. In English, French and German.
 
-<img src="docs/img/play-qr.png" width="120" alt="QR code of the game's web address" align="right">
+</td>
+</tr>
+</table>
 
 ![The title screen, a round that asks in which tumours T cells mix with the cancer cells, and the end screen, a postcard from the place the score reached](docs/img/screens.png)
 

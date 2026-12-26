@@ -402,6 +402,4 @@ The Education Daily played to the end and the Expert Daily to round 5; all 78 ro
   - It relies on a side effect of GitHub's download counts, so it may stop working one day; the game doesn't depend on it.
 - **"No outside services while the game runs" will change before v1** (lead), to collect feedback and results from players who agree. How, where the data goes and what players are told is still to be designed. This supersedes the 2026-12-04 decisions "Rarity from priors only" and "Zero running cost, no external servers" only once that is settled.
 - **README:** badges for the APK downloads and the "Web games" (opens). The opener now says that this is real science played as a game, instead of introducing Lumma and Noly, and promises "no tracking of personal information" (lead).
-- **Where results could be kept:** the institute can host a server if one is needed. Results kept on GitHub (for example a scoreboard) will be looked at as a temporary or additional option.
-- **Target date: Girls' Day, Thursday 22 April 2027** (lead): one in-person session with the game, within a day-long programme organised by a partner.
 - **No version bump** (lead): players see one new line in the credits and nothing else, so the website is updated under 0.11.0 and no new APK is built.
