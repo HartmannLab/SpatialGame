@@ -4,7 +4,7 @@
 
 It is about *spatial omics*: the research that maps which genes and proteins are at work in our bodies, right where the cells live.
 
-[![APK downloads](https://img.shields.io/github/downloads/HartmannLab/SpatialGame/spatial-visitors.apk?label=APK%20downloads&color=8fd3a8)](https://github.com/HartmannLab/SpatialGame/releases) [![Web games](https://img.shields.io/github/downloads/HartmannLab/SpatialGame/v0.11.0/opened.txt?label=Web%20games&color=f7d56e)](https://hartmannlab.github.io/SpatialGame/)
+[![APK downloads](https://img.shields.io/github/downloads/HartmannLab/SpatialGame/spatial-visitors.apk?displayAssetName=false&label=APK%20downloads&color=8fd3a8)](https://github.com/HartmannLab/SpatialGame/releases) [![Web games](https://img.shields.io/github/downloads/HartmannLab/SpatialGame/v0.11.0/opened.txt?displayAssetName=false&label=Web%20games&color=f7d56e)](https://hartmannlab.github.io/SpatialGame/)
 
 ### ▶ [Play now in your browser](https://hartmannlab.github.io/SpatialGame/)
 
