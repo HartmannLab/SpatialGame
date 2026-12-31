@@ -73,7 +73,7 @@ candidates:
     label:
       en: "Some immune cells in a tumour end up helping it grow"
       fr: "Certaines cellules immunitaires d’une tumeur finissent par l’aider à grossir"
-      de: "Manche Immunzellen in einem Tumor helfen ihm am Ende beim Wachsen"
+      de: "Manche Immunzellen im Tumor helfen ihm beim Wachsen"
     valid: true
     tier: 3
     note:

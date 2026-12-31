@@ -6,17 +6,17 @@ type: pick
 status: draft
 topics: [spatial-omics, cancer, statistics]
 context:
-  en: "Every dot is a real cell in a piece of colon cancer, coloured by its type. In some maps, a computer shuffled the colours."
-  fr: "Chaque point est une vraie cellule d’un morceau de cancer du côlon, colorée selon son type. Sur certaines cartes, un ordinateur a mélangé les couleurs."
-  de: "Jeder Punkt ist eine echte Zelle aus einem Stück Darmkrebs, gefärbt nach ihrem Typ. Auf manchen Karten hat ein Computer die Farben durcheinandergemischt."
+  en: "Each dot is a cell in colon cancer, each colour a cell type. Are the types arranged by chance? To find out, scientists compare the real map with fakes, where a computer shuffled the colours."
+  fr: "Chaque point est une cellule d’un cancer du côlon, chaque couleur un type de cellule. Ces types sont-ils répartis au hasard ? Pour le savoir, les scientifiques comparent la vraie carte à de fausses cartes, où un ordinateur a mélangé les couleurs."
+  de: "Jeder Punkt ist eine Zelle aus einem Stück Darmkrebs, jede Farbe steht für einen Zelltyp. Sind die Zelltypen zufällig verteilt? Um das herauszufinden, vergleicht man die echte Karte mit Zufallskarten, auf denen ein Computer die Farben vertauscht hat."
 prompt:
-  en: "Which maps show the real tissue?"
-  fr: "Quelles cartes montrent le vrai tissu ?"
-  de: "Welche Karten zeigen das echte Gewebe?"
+  en: "Which of these maps are real?"
+  fr: "Quelles sont les vraies cartes ?"
+  de: "Welche dieser Karten sind echt?"
 hint:
   en: "In real tissue, cells of the same kind often stick together."
   fr: "Dans un vrai tissu, les cellules du même type sont souvent regroupées."
-  de: "In echtem Gewebe halten Zellen der gleichen Art oft zusammen."
+  de: "In echtem Gewebe sitzen Zellen des gleichen Typs oft beieinander."
 candidates:
   # --- valid: the map as measured ---
   - id: real-a
@@ -155,9 +155,9 @@ candidates:
 reveal:
   - speaker: noly
     text:
-      en: "Shuffling is a real research trick! Scientists mix up the cell types thousands of times to learn what pure chance looks like (permutation test)."
-      fr: "Mélanger, c’est une vraie astuce de recherche ! Les scientifiques mélangent les types de cellules des milliers de fois pour savoir à quoi ressemble le pur hasard (test de permutation)."
-      de: "Mischen ist ein echter Forschungstrick! Man mischt die Zelltypen Tausende Male neu, um zu sehen, wie reiner Zufall aussieht (Permutationstest)."
+      en: "One fake map isn't enough! Scientists shuffle the colours thousands of times to learn what pure chance looks like (permutation test)."
+      fr: "Une seule fausse carte ne suffit pas ! Les scientifiques mélangent les couleurs des milliers de fois pour savoir à quoi ressemble le pur hasard (test de permutation)."
+      de: "Eine einzige Zufallskarte reicht nicht! Man mischt die Farben Tausende Male neu, um zu sehen, wie reiner Zufall aussieht (Permutationstest)."
   - speaker: lumma
     text:
       en: "If cells huddle together much more than in the shuffled maps, it is no accident. Shuffling doesn't change how many cells of each type there are, so only a map can tell you, not a count!"

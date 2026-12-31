@@ -9,7 +9,11 @@ const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 export function zoomStrip(levels: ScaleLevelT[], startIdx: number): { el: HTMLElement; goTo: (idx: number) => Promise<void> } {
   const scope = h("div", { class: "mini-scope" });
   const name = h("strong", {});
-  const rungs = levels.map((lv) => h("span", { class: "rung", title: `${lt(lv.name)} (${localNumber(lv.size_label)})` }));
+  const rungs = levels.map((lv, i) => {
+    const rung = h("span", { class: "rung", title: `${lt(lv.name)} (${localNumber(lv.size_label)})` });
+    rung.style.setProperty("--i", String(i));
+    return rung;
+  });
   const el = h(
     "div",
     { class: "zoom-strip" },
@@ -30,6 +34,8 @@ export function zoomStrip(levels: ScaleLevelT[], startIdx: number): { el: HTMLEl
         await wait(280);
         show(++current);
       }
+      // Nothing deeper: the scope glows and the ladder does a wave.
+      el.classList.toggle("deepest", current === levels.length - 1);
     },
   };
 }

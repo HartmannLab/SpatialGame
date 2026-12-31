@@ -16,6 +16,7 @@ import { playSpot } from "../rounds/spot";
 import { note, revealSummary, revealView, say } from "./dialogue";
 import { clear, clicked, h, wait } from "./dom";
 import { showCredits } from "./credits";
+import { burstOfPairs, turningHelix } from "./deepest";
 import { globe } from "./globe";
 import { hostSprite } from "./host";
 import { showIntro } from "./intro";
@@ -363,15 +364,19 @@ async function showSummary(results: RoundResult[], kind: Kind, animate: boolean,
   const place = h("p", { class: "summary-place" }, t("summary.zooming"));
   root.append(card, place);
   const show = (i: number) => {
+    const deepest = i === levels.length - 1;
+    const picture = deepest ? turningHelix(animate) : sprite(levels[i].sprite ?? "", 7, "zoom-in poster-place");
+    art.classList.toggle("deepest", deepest);
     art.replaceChildren(
       h("p", { class: "poster-greeting" }, t("summary.greeting")),
       // "Greetings from a kidney" is one phrase; "Bons baisers !" stands alone, so the place starts with a capital.
       h("h2", {}, t("summary.greeting").endsWith("!") ? capitalize(lt(levels[i].name)) : lt(levels[i].name)),
-      sprite(levels[i].sprite ?? "", 7, "zoom-in poster-place"),
+      picture,
       h("span", { class: "poster-size" }, localNumber(levels[i].size_label)),
       h("div", { class: "poster-host left" }, hosts[0]),
       h("div", { class: "poster-host right" }, hosts[1]),
     );
+    if (deepest && animate) burstOfPairs(picture);
   };
   const happy: Mood = idx >= levels.length / 2 ? "wow" : "happy";
   const hosts = [hostSprite("lumma", happy, 3).el, hostSprite("noly", happy, 3).el];

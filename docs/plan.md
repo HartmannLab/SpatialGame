@@ -1,6 +1,6 @@
 # Game plan (living document)
 
-Status: **v0.11.0** (2026-12-26): every text re-read and corrected in English, French and German, two cell-map rounds rebuilt, a "Get ready" card before timed rounds, and a spinning Earth on the home page. Planning rounds 1–16 are answered (see `decisions.md`). The APK runs on Android. Audience rules are in `content-guidelines.md`, translation rules in `translation-guide.md`. Items marked _TBD_ are listed under Open questions.
+Status: **v0.11.1** (2026-12-31): early feedback on v0.11.0. `shuffled-maps` explains itself before playing, reaching the DNA double helix is celebrated, and the drawings of the scale ladder were checked for scientific errors. Before that, **v0.11.0** (2026-12-26): every text re-read and corrected in English, French and German, two cell-map rounds rebuilt, a "Get ready" card before timed rounds, and a spinning Earth on the home page. Planning rounds 1–16 are answered (see `decisions.md`). The APK runs on Android. Audience rules are in `content-guidelines.md`, translation rules in `translation-guide.md`. Items marked _TBD_ are listed under Open questions.
 
 ## Pitch
 

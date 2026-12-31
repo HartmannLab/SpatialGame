@@ -1,5 +1,7 @@
 // Pixel sprites. Characters are hand-drawn as text maps; scale-ladder icons are drawn small in code,
 // then snapped to hard pixels and outlined so everything shares one sprite-art look.
+import { strandAt } from "./helix";
+import { groundAt } from "./planet";
 
 export const PALETTE: Record<string, string> = {
   k: "#2b2140", // outline
@@ -213,12 +215,20 @@ const line = (c: CanvasRenderingContext2D, pts: number[][], stroke: string, w: n
 /** 20x20 drawings, one per scale-ladder sprite id. */
 const ICONS: Record<string, Draw> = {
   earth: (c) => {
-    disc(c, 10, 10, 9, 9, "#4fa3e0");
-    disc(c, 6.5, 7, 3.2, 2.4, "#6fcf7f");
-    disc(c, 13.5, 12, 3.4, 2.8, "#6fcf7f");
-    disc(c, 6, 14, 2, 1.5, "#6fcf7f");
-    disc(c, 12.5, 4.5, 1.8, 1.2, "#6fcf7f");
-    disc(c, 10, 1.8, 3, 1, "#ffffff");
+    // The real continents, with Europe and Africa facing us, seen from a little above the equator.
+    const tilt = (20 * Math.PI) / 180;
+    const ground = { o: "#4fa3e0", l: "#6fcf7f", d: "#ecd394", i: "#ffffff" };
+    for (let y = 0; y < 20; y++)
+      for (let x = 0; x < 20; x++) {
+        const px = (x + 0.5 - 10) / 9.6;
+        const py = (10 - y - 0.5) / 9.6;
+        const pz = Math.sqrt(1 - px * px - py * py); // towards the viewer
+        if (!(pz > 0)) continue;
+        const lat = Math.asin(py * Math.cos(tilt) + pz * Math.sin(tilt)) * (180 / Math.PI);
+        const lon = Math.atan2(px, pz * Math.cos(tilt) - py * Math.sin(tilt)) * (180 / Math.PI);
+        c.fillStyle = ground[lat > 73 ? "i" : groundAt(lat, lon + 195)];
+        c.fillRect(x, y, 1, 1);
+      }
   },
   city: (c) => {
     c.fillStyle = "#9fa8d6";
@@ -245,16 +255,22 @@ const ICONS: Record<string, Draw> = {
     c.globalCompositeOperation = "destination-out";
     disc(c, 15.5, 10, 3.2, 3.2, "#000");
     c.globalCompositeOperation = "source-over";
-    line(c, [[12.5, 10], [18, 9]], "#e8475f", 1.6);
-    line(c, [[12.5, 11], [18, 13]], "#7ec8f2", 1.6);
+    // At the hilum: renal artery (red), renal vein (blue), and the ureter running down to the bladder.
+    line(c, [[12.2, 11.5], [14.2, 13.5], [14.6, 19]], "#ffd75e", 1.6);
+    line(c, [[12.5, 8.6], [19, 7.4]], "#e8475f", 1.6);
+    line(c, [[12.5, 10.6], [19, 10.6]], "#7ec8f2", 1.8);
   },
   slide: (c) => {
-    c.fillStyle = "#dff3ff";
-    c.fillRect(0.5, 5.5, 19, 9);
-    c.fillStyle = "#f4f4f4";
-    c.fillRect(0.5, 5.5, 5, 9);
-    disc(c, 12.5, 10, 4.5, 3, "#f08fb0");
-    disc(c, 13.5, 9.5, 1.5, 1, "#c94f75");
+    // One capture area: a square field of spots inside its frame of fiducial dots, with a tissue section on it.
+    c.fillStyle = "#e6f4ff";
+    c.fillRect(0, 0, 20, 20);
+    c.fillStyle = "#3b528b";
+    for (let i = 1; i < 19; i += 2)
+      for (const [x, y] of [[i, 1], [18, i], [19 - i, 18], [1, 19 - i]]) c.fillRect(x, y, 1, 1);
+    disc(c, 9.4, 10.4, 5.6, 4.6, "#f08fb0");
+    disc(c, 12.4, 8, 3.4, 3, "#f08fb0");
+    disc(c, 8, 11.4, 1.8, 1.4, "#c94f75");
+    disc(c, 12.6, 8.4, 1.2, 1.2, "#c94f75");
   },
   lobule: (c) => {
     c.fillStyle = "#e8a07a";
@@ -297,8 +313,12 @@ const ICONS: Record<string, Draw> = {
     disc(c, 12.2, 11.6, 0.9, 0.9, "#3f4bb0");
   },
   glomerulus: (c) => {
-    disc(c, 10, 10, 9, 9, "#ffe0ea");
-    disc(c, 10, 10.5, 6.5, 6.5, "#f08fb0");
+    // A tuft of capillaries in Bowman's capsule. Blood enters and leaves at the vascular pole (bottom) through two
+    // arterioles; the filtrate leaves at the urinary pole (top) into the tubule.
+    c.fillStyle = "#ffe0ea";
+    c.fillRect(8, 0, 4, 4);
+    disc(c, 10, 10, 8.8, 8, "#ffe0ea");
+    disc(c, 10, 10.5, 6.3, 6, "#f08fb0");
     c.strokeStyle = "#c94f75";
     c.lineWidth = 1.1;
     [[8, 8, 2.2], [12, 9, 2.4], [9, 13, 2.3], [13, 13, 1.8]].forEach(([x, y, r]) => {
@@ -306,38 +326,43 @@ const ICONS: Record<string, Draw> = {
       c.arc(x, y, r, 0, Math.PI * 2);
       c.stroke();
     });
-    line(c, [[10, 17], [10, 19.5]], "#e8475f", 2);
+    line(c, [[8.8, 15.5], [6.8, 19.5]], "#e8475f", 1.8);
+    line(c, [[11.2, 15.5], [13.2, 19.5]], "#e8475f", 1.8);
   },
   spot: (c) => {
-    for (let row = 0; row < 4; row++)
-      for (let col = 0; col < 4; col++) {
-        const x = 3 + col * 4.6 + (row % 2) * 2.3;
-        const y = 3 + row * 4.4;
-        if (x < 19) disc(c, x, y, 1.7, 1.7, "#3b528b");
+    // Spots in staggered rows. All have the same size, and their distance (100 µm) is nearly twice their width (55 µm).
+    c.fillStyle = "#e6f4ff";
+    c.fillRect(0, 0, 20, 20);
+    for (const [y, xs] of [[2, [-3, 4, 11, 18]], [8, [1, 8, 15]], [14, [-3, 4, 11, 18]]] as const)
+      for (const x of xs) {
+        c.fillStyle = x === 8 ? "#fde725" : "#3b528b";
+        c.fillRect(x + 1, y, 2, 4);
+        c.fillRect(x, y + 1, 4, 2);
       }
-    disc(c, 10.2, 11.8, 2.8, 2.8, "#fde725");
   },
   cell: (c) => {
-    // A polygonal tissue cell (like a hepatocyte), nucleus off-centre, a few organelles.
-    c.fillStyle = "#d9f4e4";
+    // A liver cell: polygonal, a round nucleus in the middle, and plenty of mitochondria.
+    c.fillStyle = "#f3c9b0";
     c.beginPath();
     [[3, 4], [11, 1], [18, 5], [18, 14], [10, 19], [2, 15]].forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
     c.closePath();
     c.fill();
-    disc(c, 12.5, 8.5, 3.2, 3, "#6c8cff");
-    disc(c, 13, 8, 1, 1, "#3c5bd6");
-    disc(c, 6, 12, 2, 1, "#ffb06b");
-    disc(c, 9.5, 15, 1.6, 0.9, "#ffb06b");
-    line(c, [[5, 7], [8, 6], [9, 9]], "#b39ae0", 1);
+    disc(c, 10, 10, 3.6, 3.6, "#6c8cff");
+    disc(c, 10.8, 9.2, 1, 1, "#3c5bd6");
+    [[5, 7], [9, 4], [14.5, 5.5], [15.5, 11], [13, 15], [7.5, 15.5], [4.5, 12]].forEach(([x, y]) => disc(c, x, y, 1.4, 0.8, "#d9764a"));
   },
   rbc: (c) => {
     disc(c, 10, 10, 9, 9, "#e8475f");
     disc(c, 10, 10, 4, 4, "#f58796");
   },
   mitochondrion: (c) => {
-    disc(c, 10, 10, 9.5, 5.5, "#ffb06b");
-    disc(c, 10, 10, 7.8, 3.9, "#ffd8a8");
-    line(c, [[3.5, 10], [5, 7], [6.5, 13], [8, 7], [9.5, 13], [11, 7], [12.5, 13], [14, 7], [15.5, 13], [16.5, 10]], "#e07b39", 1.1);
+    // Two membranes; the inner one folds inwards from both sides (cristae).
+    disc(c, 10, 10, 9.8, 6, "#e07b39");
+    disc(c, 10, 10, 8.4, 4.7, "#ffe3bd");
+    for (let i = 0; i < 5; i++) {
+      const x = 4.5 + i * 2.75;
+      line(c, i % 2 ? [[x, 15], [x, 9]] : [[x, 5], [x, 11]], "#e07b39", 1.1);
+    }
   },
   lysosome: (c) => {
     disc(c, 10, 10, 8, 8, "#c9b6ff");
@@ -345,13 +370,17 @@ const ICONS: Record<string, Draw> = {
   },
   ribosome: (c) => {
     // Two subunits (large below, small above) with the messenger RNA running through the channel between them.
-    disc(c, 10, 14, 9, 5.6, "#4f9bd9"); // large subunit
-    disc(c, 8, 13, 4.6, 2.2, "#7ec8f2");
-    disc(c, 10, 4.8, 6.8, 3.9, "#9fd8f7"); // small subunit
-    disc(c, 8.6, 3.8, 3.4, 1.6, "#d6f0ff");
-    line(c, [[2.6, 9.6], [17.4, 9.6]], "#2b2140", 3.2); // the channel
-    line(c, [[0.3, 10.8], [2, 9.6], [18, 9.6], [19.7, 10.8]], "#e8475f", 1.5); // mRNA
-    [4.5, 7.5, 10.5, 13.5].forEach((x) => line(c, [[x, 9.6], [x, 8.4]], "#ff9fb5", 0.9)); // its bases
+    disc(c, 10, 15.2, 9, 4.8, "#4f9bd9"); // large subunit
+    disc(c, 8, 14.8, 4.6, 1.6, "#7ec8f2");
+    disc(c, 10, 4.4, 6.8, 4.2, "#9fd8f7"); // small subunit
+    disc(c, 8.6, 3.4, 3.4, 1.6, "#d6f0ff");
+    c.fillStyle = "#2b2140"; // the channel
+    c.fillRect(2, 8, 16, 4);
+    c.fillStyle = "#e8475f"; // mRNA, held by the small subunit
+    c.fillRect(0, 8, 20, 2);
+    // Its bases face the large subunit: the tRNAs that read them sit between the two.
+    c.fillStyle = "#ffc2cf";
+    [4, 7, 10, 13, 16].forEach((x) => c.fillRect(x, 10, 1, 2));
   },
   microscope: (c) => {
     // Classic upright microscope, facing left. Parts get distinct colours so the silhouette reads at icon size.
@@ -378,15 +407,31 @@ const ICONS: Record<string, Draw> = {
     line(c, [[13.5, 10.5], [18, 5]], "#8fe3b0", 2);
   },
   dna: (c) => {
-    const a: number[][] = [];
-    const b: number[][] = [];
-    for (let y = 0.5; y <= 19.5; y += 0.5) {
-      a.push([10 + 6 * Math.sin(y * 0.5), y]);
-      b.push([10 - 6 * Math.sin(y * 0.5), y]);
+    // Same geometry as the large helix (art/helix.ts): right-handed, so the strand in front climbs to the right.
+    const at = (s: 0 | 1, y: number) => strandAt(s, y + 1, 2.6, 5.5, 22);
+    const px = (x: number, y: number, w: number, hh: number, fill: string) => {
+      c.fillStyle = fill;
+      c.fillRect(Math.round(x), Math.round(y), w, hh);
+    };
+    const strands = (front: boolean, outline: boolean) => {
+      for (const s of [0, 1] as const)
+        for (let y = 0; y <= 19; y += 0.2) {
+          const { x, depth } = at(s, y);
+          if (depth >= 0 !== front) continue;
+          if (outline) px(8 + x, y - 1, 4, 3, "#2b2140");
+          else px(9 + x, y, 2, 1, front ? ["#7ec8f2", "#ff9fb5"][s] : ["#4f97c9", "#d46f8d"][s]);
+        }
+    };
+    strands(false, false);
+    for (let y = 1; y < 19; y += 3) {
+      const [a, b] = [at(0, y).x, at(1, y).x].sort((m, n) => m - n);
+      px(10 + a, y, Math.round(b - a), 1, "#ffd75e");
     }
-    for (let y = 1.5; y < 19; y += 2.6) line(c, [[10 + 6 * Math.sin(y * 0.5), y], [10 - 6 * Math.sin(y * 0.5), y]], "#ffd75e", 1);
-    line(c, a, "#7ec8f2", 2);
-    line(c, b, "#ff9fb5", 2);
+    // The front strands get an outline only where they cross something; the sprite's own outline does the rest.
+    c.globalCompositeOperation = "source-atop";
+    strands(true, true);
+    c.globalCompositeOperation = "source-over";
+    strands(true, false);
   },
 };
 

@@ -63,6 +63,10 @@ The lead sent texts back twice as sloppy. Every context, question, hint, note an
 6. **Numbers are explained by their setting.** A size, a threshold or a window is one that people really use, and the text says so ("0.8 mm, the size of a MIBI field"). An arbitrary number is a reason to rework the round.
 7. **French and German are written, not transposed.** Read them without looking at the English: would a French or German researcher (Expert) or a curious friend (Education) put it like that? If only someone who knows the English sentence understands it, rewrite it. Shared words follow the glossary in `translation-guide.md`.
 
+8. **The set-up makes sense before playing** (lead, 2026-12-31, on `shuffled-maps`). If a round shows something made up or altered, such as a randomised control, a simulation or a computed map, the context says what it is and which question researchers answer with it. An explanation in the reveal comes too late.
+
+**Drawings must be right too** (lead, 2026-12-31: "Make sure illustrations are scientifically sound"). A drawing may be simplified, but nothing in it may be wrong, even at 20 pixels. Check handedness, what is in front, relative sizes and distances, how many vessels go in and out, and which side faces which. DNA is right-handed: the strand in front runs from lower left to upper right.
+
 **Landmarks and comparisons** (scale ladder, estimates, reveals) use things with a well-established size that the player can picture: an eyeball, an egg cell, planet Earth. "Small", "large" or "a dot" is not a size.
 
 ## What to write next (lead, 2026-12-22)

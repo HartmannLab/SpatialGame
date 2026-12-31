@@ -37,7 +37,7 @@ candidates:
     note:
       en: "Supervised classifiers learn little from a handful of examples and favour the large classes, so a rare type can end up never predicted."
       fr: "Les classifieurs supervisés apprennent peu à partir de quelques exemples et favorisent les grandes classes : un type rare peut finir par n'être jamais prédit."
-      de: "Überwachte Klassifikatoren lernen aus wenigen Beispielen kaum etwas und bevorzugen große Klassen, sodass ein seltener Typ am Ende nie vorhergesagt wird."
+      de: "Überwachte Klassifikatoren lernen aus wenigen Beispielen kaum etwas und bevorzugen große Klassen, sodass ein seltener Typ womöglich nie vorhergesagt wird."
   - id: reference
     label: { en: "A reference atlas that lacks that type", fr: "Un atlas de référence où ce type manque", de: "Ein Referenzatlas, dem dieser Typ fehlt" }
     valid: true

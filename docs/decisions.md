@@ -402,3 +402,16 @@ The Education Daily played to the end and the Expert Daily to round 5; all 78 ro
 - **"No outside services while the game runs" will change before v1** (lead), to collect feedback and results from players who agree. How, where the data goes and what players are told is still to be designed. This supersedes the 2026-12-04 decisions "Rarity from priors only" and "Zero running cost, no external servers" only once that is settled.
 - **README:** badges for the APK downloads and the "Web games" (opens). The opener now says that this is real science played as a game, instead of introducing Lumma and Noly, and promises "no tracking of personal information" (lead).
 - **No version bump** (lead): players see one new line in the credits and nothing else, so the website is updated under 0.11.0 and no new APK is built.
+
+## 2026-12-31: Early feedback on v0.11.0
+
+- **`shuffled-maps` explains itself before playing** (lead: it wasn't clear what the fake tissues are and why they matter). The context now asks whether cell types are arranged by chance, and says that scientists compare the real map with shuffled ones to find out. This is now rule 8 of "Is this text good enough?" in `content-guidelines.md`.
+- **German:** no "am Ende" for the English "end up" (lead: a literal translation). Fixed in `tumour-immune-map` and `annotation-missing-type`; noted in `translation-guide.md`.
+- **Reaching the DNA double helix is celebrated** (lead). On the end screen a double helix grows and turns in front of golden rays, and base pairs (A–T, G–C) fly out of it; in the last round's zoom strip the scope glows and the ladder does a wave. The helix has the proportions of B-DNA: right-handed, 3.4 nm per turn for a width of 2 nm, 10.5 base pairs per turn, a minor and a major groove. With "reduce motion" switched on, the helix stands still and nothing flies.
+- **All drawings checked for scientific errors** (lead: "Make sure illustrations are scientifically sound"). Redrawn in the scale ladder:
+  - DNA: one strand was always in front, so the two were not wound around each other.
+  - Ribosome: the bases of the mRNA pointed at the small subunit; they face the tRNAs, towards the large one.
+  - Visium spots: now all the same size and 100 µm apart (they nearly touched). Visium capture area: the square with its fiducial frame, not a whole slide.
+  - Earth: the real continents. Kidney: with its ureter. Glomerulus: two arterioles and the tubule. Liver cell: a round nucleus in the middle and many mitochondria. Mitochondrion: folds of the inner membrane.
+  - The README overview figure uses these drawings and now counts the rounds itself.
+- **Version:** 0.11.1 (texts, drawings and one visual effect; no change to scoring or round types).

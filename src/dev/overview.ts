@@ -6,6 +6,7 @@ import nunitoUrl from "../fonts/nunito-latin-wght-normal.woff2";
 import pixelifyUrl from "../fonts/pixelify-sans-latin-wght-normal.woff2";
 import { PALETTE, sprite } from "../art/sprites";
 import { DESIGNS, renderGrid, upscale } from "./icons";
+import { allRounds } from "../content";
 
 const W = 1600;
 const H = 900;
@@ -227,10 +228,10 @@ const html = `
       <p>A cute phone game about spatial omics, made by a research lab together with Claude</p>
     </div>
     <div class="stats">
-      <div class="stat"><b>57</b> rounds, <b>3</b> round types</div>
+      <div class="stat"><b>${allRounds.length}</b> rounds, <b>${new Set(allRounds.map((r) => r.type)).size}</b> round types</div>
       <div class="stat">English · Français · Deutsch</div>
-      <div class="stat">Works offline, no tracking</div>
-      <div class="stat">v0.1 → v0.6.1 in <b>4</b> days</div>
+      <div class="stat">Works offline, no personal data</div>
+      <div class="stat">v0.1 → v0.11 in <b>3</b> weeks</div>
     </div>
   </div>
 
@@ -262,7 +263,7 @@ const html = `
       `→ <b>drafts</b>: rounds, translations, code`)}
     ${card(3, "var(--sky)", "The game", "Content + engine", s("ufo", 3), `
       <ul>
-        <li>3 round types: <b>Pick until you bust</b>, <b>Name as many</b>, <b>Spot the region</b></li>
+        <li><b>Pick until you bust</b>, <b>Name as many</b>, <b>Spot the region</b>, <b>Guess the number</b></li>
         <li>Rarer valid answers score more; your score zooms in from Earth to DNA:</li>
       </ul>
       <div>
@@ -291,7 +292,7 @@ const html = `
   <div class="actor" style="left:940px">${s("phone", 4)}<div><b>Citizen testers</b>
     <p>Play test builds on their phones and tell us what confuses or delights them</p></div></div>
 
-  <div class="footer">Static web game and Android app · collects no player data · open source (AGPL-3.0) · a Hartmann Lab side project</div>
+  <div class="footer">Static web game and Android app · collects no personal data · open source (AGPL-3.0) · a Hartmann Lab side project</div>
 </div>`;
 
 function stars(frame: HTMLElement): void {

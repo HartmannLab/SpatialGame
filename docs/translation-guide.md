@@ -60,6 +60,7 @@ The game is written in English and translated into French (France) and German (G
 - **Not word for word.** Translate what the sentence says, then read it without the English. Typical slips so far:
   - French: "une carte par spots", "une enzyme qui rattrape ce que les autres ont manqué", "la réaction est faite de tels agrégats", "Attention dans un tissu", possessives and passives where French uses an article or "on".
   - German: noun chains and participles copied from English, "Vorsicht im Gewebe", "Outcome", "macht Sinn", English commas.
+  - "end up" is not "am Ende": "helfen ihm am Ende beim Wachsen" → "helfen ihm beim Wachsen".
 - **Length:** pick labels and buttons should stay close to the English length (phone screens, 2-column grids). In a text pick round, if any label in any language is longer than 34 characters, the round switches to one column in all languages.
 - Keep pick labels from giving away validity, as in English (see "Jargon" in `content-guidelines.md`).
 
